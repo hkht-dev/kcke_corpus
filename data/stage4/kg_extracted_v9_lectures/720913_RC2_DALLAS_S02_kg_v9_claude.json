@@ -1,0 +1,3994 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_720913_RC2_DALLAS_S02",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "720913_RC2_DALLAS_S02",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "720913_RC2_DALLAS.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_720913_RC2_DALLAS_S02",
+    "lecture_id": "720913_RC2_DALLAS",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "720913_RC2_DALLAS_S02",
+    "segment_index": 2,
+    "total_segments": 5,
+    "previous_segment_id": "720913_RC2_DALLAS_S01",
+    "next_segment_id": "720913_RC2_DALLAS_S03",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 720913_RC2_DALLAS_S02>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 720913_RC2_DALLAS_S02>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_16_23",
+      "SB_6_1_13"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 85,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "mixed",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English with substantial untranscribed Hindi passages ([Hindi]) and quoted Sanskrit verses (BG 16.23, SB 6.1.13).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary); audience members (Young Indian boy, Indian Mātājī, Pradyumna, Devotee, Svarūpa Dāmodara — context)",
+    "section_type": "qa_segment",
+    "date": "1972-09-13",
+    "place": "Dallas",
+    "language": "mixed",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Room Conversations",
+    "source_path_or_reference": "720913_RC2_DALLAS",
+    "canonical_source_reference": "Room Conversation, Dallas, September 13, 1972 — segment S02",
+    "raw_text_ref": "LECTURE_720913_RC2_DALLAS_S02",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "720913_RC2_DALLAS",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1972-09-13",
+    "location": "Dallas",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "720913_RC2_DALLAS_S02",
+    "segment_index": 2,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "POINTER: target segment text between markers (Dallas Room Conversation S02). Quoted verses BG 16.23 and SB 6.1.13 are emitted as scriptural_source_nodes, not merged into transcript wording.",
+    "verse_refs": [
+      "SB_6_1_13",
+      "BG_16_23"
+    ],
+    "segment_discussed_refs": [
+      "BG_16_23",
+      "SB_6_1_13"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_16_23",
+      "SB_6_1_13"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "720913_RC2_DALLAS_S02_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "[Hindi] ...Śāstra means Vedic revealed scriptures just like Bhagavad-gītā.",
+        "source_text_reference": "S02 turn T006",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720913_RC2_DALLAS_S02_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "sa",
+        "turn_script": "Latin",
+        "text_or_pointer": "Vedas, Upaniṣads.",
+        "source_text_reference": "S02 turn T008",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720913_RC2_DALLAS_S02_T024",
+        "speaker": "Pradyumna",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Recites BG 16.23 Sanskrit and translation: 'But he who discards scriptural injunctions and acts according to his own whims attains neither perfection, nor happiness, nor the supreme destination.'",
+        "source_text_reference": "S02 turn T024",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720913_RC2_DALLAS_S02_T029",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "That's it. Simply waste of time. [Hindi] Ramakrishna mission [Hindi]",
+        "source_text_reference": "S02 turn T029",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720913_RC2_DALLAS_S02_T037",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "if I can be blessed then you can be blessed also, I am also like you. How these boys are becoming blessed?",
+        "source_text_reference": "S02 turn T037",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720913_RC2_DALLAS_S02_T040",
+        "speaker": "Devotee",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "One question Śrīla Prabhupāda is... what to do when the children grow older, when they approached the age of marriage. How should it be done?",
+        "source_text_reference": "S02 turns T040/T042",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720913_RC2_DALLAS_S02_T043",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oh, let them grow old, now they are all minors... that consideration we shall see when they are 16 years old.",
+        "source_text_reference": "S02 turn T043",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720913_RC2_DALLAS_S02_T047",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Man 24 years. According to Vedic system, girls 16 years and boys 25, they should be married... In brahmacārī life there is no sex life, in vānaprastha there is no sex life, in sannyāsa there is no sex life... Only in the married, young married couples, they are allowed sex life, no other.",
+        "source_text_reference": "S02 turn T047",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720913_RC2_DALLAS_S02_T049",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Tapasā brahmacaryeṇa tyāgena yamena [SB 6.1.13]... the human life is meant for tapasyā, not to become like cats and dogs... That is Vedic civilisation, tapasyā.",
+        "source_text_reference": "S02 turn T049",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "720913_RC2_DALLAS_S02",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_720913_RC2_DALLAS_S02",
+      "node_type": "LectureSegment",
+      "label": "Dallas Room Conversation — Segment S02",
+      "work_id": "720913_RC2_DALLAS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_16_23",
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "parent_node_id": "720913_RC2_DALLAS",
+      "source_text_reference": "S02 full segment",
+      "canonical_source_reference": "Room Conversation, Dallas, 1972-09-13, S02",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries and id taken verbatim from input manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720913_RC2_DALLAS_S02_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "BG 16.23 recited/read within S02",
+      "work_id": "BG",
+      "chapter_id": "16",
+      "verse_id": "BG_16_23",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_16_23"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "parent_node_id": "LECTURE_720913_RC2_DALLAS_S02",
+      "source_text_reference": "S02 opening recitation and turn T024",
+      "canonical_source_reference": "Bhagavad-gītā As It Is 16.23",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "reader_context",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited with reference marker Bg. 16.23 and Prabhupāda's translation glossed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720913_RC2_DALLAS_S02_CIT_002",
+      "node_type": "ScripturalCitation",
+      "label": "SB 6.1.13 quoted within S02",
+      "work_id": "SB",
+      "chapter_id": "6.1",
+      "verse_id": "SB_6_1_13",
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "parent_node_id": "LECTURE_720913_RC2_DALLAS_S02",
+      "source_text_reference": "S02 turn T049",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 6.1.13",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Partial Sanskrit quote with explicit [SB 6.1.13] marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_720913_RC2_DALLAS_S02_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Śāstra means Vedic revealed scriptures just like Bhagavad-gītā. ... Vedas, Upaniṣads.",
+      "english_rendering_for_retrieval": "Śāstra means the Vedic revealed scriptures, such as Bhagavad-gītā, the Vedas, and the Upaniṣads.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "parent_ref": "720913_RC2_DALLAS_S02_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Śāstra means Vedic revealed scriptures just like Bhagavad-gītā. Vedas, Upaniṣads.",
+      "source_text_reference": "S02 turns T006, T008",
+      "summary": "Prabhupāda defines śāstra as the Vedic revealed scriptures, citing Bhagavad-gītā, the Vedas and the Upaniṣads.",
+      "answers_questions": [
+        "What is meant by śāstra?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Philology and Sanskrit Semantics",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct explicit definition stated by Prabhupāda in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720913_RC2_DALLAS_S02_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That's it. Simply waste of time. [Hindi] Ramakrishna mission [Hindi]",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_23"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "parent_ref": "720913_RC2_DALLAS_S02_T029",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "That's it. Simply waste of time. Ramakrishna mission.",
+      "source_text_reference": "S02 turns T024–T029",
+      "summary": "Applying BG 16.23, Prabhupāda concludes that discarding scriptural injunctions and acting on one's own whims (as, he says, the Ramakrishna Mission does) is simply a waste of time.",
+      "answers_questions": [
+        "What happens when one disregards śāstra?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_002",
+        "LECTURE_720913_RC2_DALLAS_S02_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_REL_002",
+        "LECTURE_720913_RC2_DALLAS_S02_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse cited explicitly; application to Ramakrishna Mission is comparative-critique touching Māyāvāda-adjacent group, needs senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720913_RC2_DALLAS_S02_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Everyone can be blessed, why I am? ... if I can be blessed then you can be blessed also, I am also like you. How these boys are becoming blessed?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "parent_ref": "720913_RC2_DALLAS_S02_T035",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Everyone can be blessed... if I can be blessed then you can be blessed also, I am also like you. How these boys are becoming blessed?",
+      "source_text_reference": "S02 turns T035, T037",
+      "summary": "In response to being called blessed, Prabhupāda humbly teaches that spiritual blessing is available to everyone through the process, not reserved for one person.",
+      "answers_questions": [
+        "Who can become spiritually blessed?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement but partly rhetorical/humble; interpretive to render as doctrinal claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720913_RC2_DALLAS_S02_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "According to Vedic system, girls 16 years and boys 25, they should be married. There must be difference of age 8 to 10 years... And before that none of them should have sex life... they should simply engage themselves in Kṛṣṇa consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "parent_ref": "720913_RC2_DALLAS_S02_T047",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "According to Vedic system, girls 16 years and boys 25, they should be married. There must be difference of age 8 to 10 years... before that none of them should have sex life... they should simply engage themselves in Kṛṣṇa consciousness.",
+      "source_text_reference": "S02 turns T043, T047",
+      "summary": "Vedic marriage system: girls married at 16, boys at about 25, with an age gap of 8–10 years; before marriage celibacy is maintained and youth engage in Kṛṣṇa consciousness to mature spiritually, mentally and bodily.",
+      "answers_questions": [
+        "At what age should children be married according to Vedic culture?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_005",
+        "LECTURE_720913_RC2_DALLAS_S02_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_REL_010",
+        "LECTURE_720913_RC2_DALLAS_S02_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_INS_001",
+        "LECTURE_720913_RC2_DALLAS_S02_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit practical instruction; minor internal inconsistency between 'boys 25' and 'Man 24 years'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720913_RC2_DALLAS_S02_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "In brahmacārī life there is no sex life, in vānaprastha there is no sex life, in sannyāsa there is no sex life. Out of the four stages in three stages there is no sex life. Only in the married, young married couples, they are allowed sex life, no other.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "parent_ref": "720913_RC2_DALLAS_S02_T047",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "In brahmacārī life there is no sex life, in vānaprastha there is no sex life, in sannyāsa there is no sex life... Only in the married, young married couples, they are allowed sex life, no other.",
+      "source_text_reference": "S02 turn T047",
+      "summary": "Among the four āśramas, sex life is permitted only to gṛhasthas (young married couples); brahmacārī, vānaprastha and sannyāsa are celibate.",
+      "answers_questions": [
+        "In which āśramas is sex life permitted?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty",
+        "Sādhana and Practice",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_REL_012"
+      ],
+      "process_chain_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clear, explicit classification of the four āśramas and sex-life regulation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720913_RC2_DALLAS_S02_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Tapasā brahmacaryeṇa tyāgena yamena [SB 6.1.13]... the human life is meant for tapasyā, not to become like cats and dogs. Then what is the difference between cats and dogs? That is Vedic civilisation, tapasyā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "parent_ref": "720913_RC2_DALLAS_S02_T049",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "DOCTRINE",
+      "chunk_text_or_pointer": "the human life is meant for tapasyā, not to become like cats and dogs... That is Vedic civilisation, tapasyā.",
+      "source_text_reference": "S02 turn T049",
+      "summary": "Citing SB 6.1.13, Prabhupāda teaches that human life is meant for tapasyā (austerity), not animal-like sense gratification; austerity is the essence of Vedic civilisation.",
+      "answers_questions": [
+        "What is the purpose of human life?",
+        "What distinguishes human life from animal life?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Ethics and Character",
+        "Sādhana and Practice",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_REL_014",
+        "LECTURE_720913_RC2_DALLAS_S02_REL_015",
+        "LECTURE_720913_RC2_DALLAS_S02_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit verse citation and clear doctrinal statement on the purpose of human life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_720913_RC2_DALLAS_S02_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "śāstra",
+      "legacy_transliteration": null,
+      "base_form": "śāstra",
+      "english_gloss": "Vedic revealed scripture",
+      "grammar_note": null,
+      "source_text_reference": "S02 turn T006",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Sastra"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and glossed in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720913_RC2_DALLAS_S02_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "tapasyā",
+      "legacy_transliteration": null,
+      "base_form": "tapasyā",
+      "english_gloss": "austerity, penance",
+      "grammar_note": null,
+      "source_text_reference": "S02 turn T049",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Tapasya"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken repeatedly and glossed in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720913_RC2_DALLAS_S02_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brahmacārī",
+      "legacy_transliteration": null,
+      "base_form": "brahmacārī",
+      "english_gloss": "celibate student; first āśrama",
+      "grammar_note": null,
+      "source_text_reference": "S02 turn T047",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_BrahmacariAshrama"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly used in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720913_RC2_DALLAS_S02_ST_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vānaprastha",
+      "legacy_transliteration": null,
+      "base_form": "vānaprastha",
+      "english_gloss": "retired life; third āśrama",
+      "grammar_note": null,
+      "source_text_reference": "S02 turn T047",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_VanaprasthaAshrama"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly used in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720913_RC2_DALLAS_S02_ST_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sannyāsa",
+      "legacy_transliteration": null,
+      "base_form": "sannyāsa",
+      "english_gloss": "renounced order; fourth āśrama",
+      "grammar_note": null,
+      "source_text_reference": "S02 turn T047",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SannyasaAshrama"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly used in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Sastra",
+      "label": "Śāstra (Vedic revealed scripture)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "scripture",
+        "revealed scripture",
+        "scriptural injunction"
+      ],
+      "sanskrit_labels": [
+        "śāstra"
+      ],
+      "description": "The Vedic revealed scriptures that give authoritative injunctions for action.",
+      "canonical_definition": "Śāstra means the Vedic revealed scriptures, such as Bhagavad-gītā, the Vedas and the Upaniṣads.",
+      "definition_source_refs": [
+        "S02 turn T006"
+      ],
+      "source_occurrence_refs": [
+        "S02 turns T006, T008, T012, T025"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720913_RC2_DALLAS_S02_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_INS_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sastra",
+        "Concept_RevealedScripture"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined by Prabhupāda in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhagavadGita",
+      "label": "Bhagavad-gītā",
+      "type": "theological_entity",
+      "aliases": [
+        "Gītā",
+        "BG"
+      ],
+      "sanskrit_labels": [
+        "Bhagavad-gītā"
+      ],
+      "description": "A principal Vedic scripture, cited as an example of śāstra.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turns T006, T007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavadGita"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly as an example of śāstra.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vedas",
+      "label": "Vedas",
+      "type": "theological_entity",
+      "aliases": [
+        "Veda"
+      ],
+      "sanskrit_labels": [
+        "Veda"
+      ],
+      "description": "The Vedic scriptures, cited as an example of śāstra.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn T008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vedas"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly as an example of śāstra.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Upanisads",
+      "label": "Upaniṣads",
+      "type": "theological_entity",
+      "aliases": [
+        "Upaniṣad"
+      ],
+      "sanskrit_labels": [
+        "Upaniṣad"
+      ],
+      "description": "The Upaniṣadic scriptures, cited as an example of śāstra.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn T008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Upanisads"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly as an example of śāstra.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RamakrishnaMission",
+      "label": "Ramakrishna Mission",
+      "type": "modern_concept",
+      "aliases": [
+        "Ramakrishna mission"
+      ],
+      "sanskrit_labels": [],
+      "description": "A modern religious institution which, Prabhupāda states, disregards śāstra; characterized here as acting against scriptural injunction.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn T029"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RamakrishnaMission"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly; critique touches a Māyāvāda-adjacent group, senior review advised.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ActingOnOwnWhim",
+      "label": "Acting according to one's own whims (kāma-kārataḥ)",
+      "type": "refuted_view",
+      "aliases": [
+        "whimsical action",
+        "ignoring scriptural injunction"
+      ],
+      "sanskrit_labels": [
+        "kāma-kārataḥ"
+      ],
+      "description": "Acting out of personal desire while discarding scriptural injunctions, which the Gītā says yields neither perfection, happiness, nor the supreme goal.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turns T024–T028"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_INS_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ActingOnOwnWhim",
+        "Concept_KamaKaratah"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly grounded in the recited BG 16.23.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VedicMarriageSystem",
+      "label": "Vedic marriage system",
+      "type": "domain_concept",
+      "aliases": [
+        "Vedic marriage"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Vedic social arrangement in which girls are married at about 16 and boys at about 25, with an 8–10 year age difference, and celibacy before marriage.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn T047"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_INS_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VedicMarriageSystem"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly described practical system.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FourAshramas",
+      "label": "Four āśramas",
+      "type": "domain_concept",
+      "aliases": [
+        "four orders of life"
+      ],
+      "sanskrit_labels": [
+        "āśrama"
+      ],
+      "description": "The four spiritual orders of life in Vedic society: brahmacārī, gṛhastha, vānaprastha and sannyāsa.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn T047"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FourAshramas",
+        "Concept_Varnashrama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Four orders enumerated explicitly in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BrahmacariAshrama",
+      "label": "Brahmacārī āśrama",
+      "type": "state",
+      "aliases": [
+        "celibate student life"
+      ],
+      "sanskrit_labels": [
+        "brahmacārī"
+      ],
+      "description": "The celibate student order of life; no sex life.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn T047"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720913_RC2_DALLAS_S02_ST_003"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BrahmacariAshrama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named celibate order.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GrhasthaAshrama",
+      "label": "Gṛhastha āśrama (married life)",
+      "type": "state",
+      "aliases": [
+        "married life",
+        "young married couples"
+      ],
+      "sanskrit_labels": [
+        "gṛhastha"
+      ],
+      "description": "The householder order; the only āśrama in which regulated sex life is permitted.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn T047"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GrhasthaAshrama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly identified as the only order allowing sex life.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VanaprasthaAshrama",
+      "label": "Vānaprastha āśrama",
+      "type": "state",
+      "aliases": [
+        "retired life"
+      ],
+      "sanskrit_labels": [
+        "vānaprastha"
+      ],
+      "description": "The retired order of life; no sex life.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn T047"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720913_RC2_DALLAS_S02_ST_004"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VanaprasthaAshrama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named celibate order.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SannyasaAshrama",
+      "label": "Sannyāsa āśrama",
+      "type": "state",
+      "aliases": [
+        "renounced order"
+      ],
+      "sanskrit_labels": [
+        "sannyāsa"
+      ],
+      "description": "The renounced order of life; no sex life.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn T047"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720913_RC2_DALLAS_S02_ST_005"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SannyasaAshrama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named celibate order.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RegulatedSexLife",
+      "label": "Regulated sex life",
+      "type": "practice",
+      "aliases": [
+        "married sex life"
+      ],
+      "sanskrit_labels": [],
+      "description": "Sex life permitted only within gṛhastha (married) life and forbidden before marriage and in the other three āśramas.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn T047"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_006",
+        "LECTURE_720913_RC2_DALLAS_S02_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_INS_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RegulatedSexLife"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described regulation of sex life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Tapasya",
+      "label": "Tapasyā (austerity)",
+      "type": "practice",
+      "aliases": [
+        "austerity",
+        "penance"
+      ],
+      "sanskrit_labels": [
+        "tapasyā"
+      ],
+      "description": "Austerity; the purpose of human life and the basis of Vedic civilisation, distinguishing humans from animals.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn T049"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720913_RC2_DALLAS_S02_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Tapasya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central term repeatedly used and glossed with scriptural support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrsnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "practice",
+      "aliases": [
+        "KC"
+      ],
+      "sanskrit_labels": [],
+      "description": "The devotional engagement in which youth should absorb themselves before marriage to mature spiritually, mentally and bodily.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn T047"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrsnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly prescribed for youth before marriage.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VedicCivilisation",
+      "label": "Vedic civilisation",
+      "type": "domain_concept",
+      "aliases": [
+        "Vedic culture"
+      ],
+      "sanskrit_labels": [],
+      "description": "The culture founded on scriptural injunction, the āśrama system, and tapasyā as the purpose of human life.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turns T047, T049"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VedicCivilisation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term used explicitly and tied to tapasyā and the āśrama system.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HumanLife",
+      "label": "Human life",
+      "type": "ontological_entity",
+      "aliases": [
+        "human form of life"
+      ],
+      "sanskrit_labels": [],
+      "description": "The human form of life, which is meant for tapasyā rather than animal-like sense gratification.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn T049"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HumanLife"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Subject of the explicit purpose-of-life claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DivineBlessing",
+      "label": "Spiritual blessing",
+      "type": "state",
+      "aliases": [
+        "being blessed",
+        "mercy"
+      ],
+      "sanskrit_labels": [],
+      "description": "The blessed spiritual condition which Prabhupāda says is available to everyone, not reserved for one person.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turns T035, T037"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DivineBlessing"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived from a partly rhetorical statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Pradyumna",
+      "label": "Pradyumna",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "A devotee present who located and recited Bhagavad-gītā 16.23 with its translation at Prabhupāda's request.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turns T011–T028"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Pradyumna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named speaker in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_720913_RC2_DALLAS_S02_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Śāstra means Vedic revealed scriptures just like Bhagavad-gītā. Vedas, Upaniṣads.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "claim_text": "Śāstra means the Vedic revealed scriptures, such as Bhagavad-gītā, the Vedas and the Upaniṣads.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turns T006, T008",
+      "basis_chunk_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct definitional statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720913_RC2_DALLAS_S02_CL_002",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "sa",
+      "original_claim_text_or_pointer": "yaḥ śāstra-vidhim utsṛjya vartate kāma-kārataḥ na sa siddhim avāpnoti na sukhaṁ na parāṁ gatim (Bg. 16.23)",
+      "english_rendering_for_retrieval": "He who discards scriptural injunctions and acts according to his own whims attains neither perfection, nor happiness, nor the supreme destination.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_23"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "claim_text": "One who discards scriptural injunctions and acts according to his own whims attains neither perfection, nor happiness, nor the supreme destination.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turns T024–T028 (BG 16.23 recited and translated)",
+      "basis_chunk_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse recited with reference marker and endorsed by Prabhupāda within the conversation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720913_RC2_DALLAS_S02_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That's it. Simply waste of time. Ramakrishna mission.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_23"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "claim_text": "The Ramakrishna Mission, by disregarding śāstra and acting on its own whims, achieves nothing — its endeavor is simply a waste of time.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S02 turn T029",
+      "basis_chunk_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Critique partly in untranscribed Hindi; sensitive (Māyāvāda-adjacent group).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720913_RC2_DALLAS_S02_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Everyone can be blessed... if I can be blessed then you can be blessed also, I am also like you.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "claim_text": "Spiritual blessing is available to everyone and is not the exclusive possession of any one person.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turns T035, T037",
+      "basis_chunk_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Partly rhetorical/humble statement rendered as claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720913_RC2_DALLAS_S02_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "According to Vedic system, girls 16 years and boys 25, they should be married. There must be difference of age 8 to 10 years.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "claim_text": "According to the Vedic system girls should be married at about 16 and boys at about 25, with an age difference of 8 to 10 years.",
+      "claim_type": "sociological",
+      "source_text_reference": "S02 turn T047",
+      "basis_chunk_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit but with a minor internal age inconsistency (24 vs 25).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720913_RC2_DALLAS_S02_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "And before that none of them should have sex life... they should simply engage themselves in Kṛṣṇa consciousness. Then spiritually, mentally, bodily they become grown up.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "claim_text": "Before marriage, youth should abstain from sex life and engage in Kṛṣṇa consciousness, by which they mature spiritually, mentally and bodily.",
+      "claim_type": "practical",
+      "source_text_reference": "S02 turn T047",
+      "basis_chunk_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit practical instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720913_RC2_DALLAS_S02_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "In brahmacārī life there is no sex life, in vānaprastha there is no sex life, in sannyāsa there is no sex life... Only in the married, young married couples, they are allowed sex life, no other.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "claim_text": "Of the four āśramas, sex life is permitted only to gṛhasthas (young married couples); brahmacārī, vānaprastha and sannyāsa are all celibate.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn T047",
+      "basis_chunk_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clear explicit classification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720913_RC2_DALLAS_S02_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the human life is meant for tapasyā, not to become like cats and dogs... That is Vedic civilisation, tapasyā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "claim_text": "Human life is meant for tapasyā (austerity), not for animal-like sense gratification; austerity is the basis of Vedic civilisation and distinguishes humans from animals.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn T049 (citing SB 6.1.13)",
+      "basis_chunk_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Ethics and Character",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit doctrinal statement supported by cited verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_001",
+      "applies_to_verse_ids": [
+        "BG_16_23"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "LECTURE_720913_RC2_DALLAS_S02",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_720913_RC2_DALLAS_S02_SSN_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 opening recitation and turn T024",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_002",
+      "applies_to_verse_ids": [
+        "BG_16_23"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "LECTURE_720913_RC2_DALLAS_S02_SSN_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_720913_RC2_DALLAS_S02_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turns T024–T028",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse directly states the claim content.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority (P0A, BG) applies to this edge; surrounding conversational claim stays P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_003",
+      "applies_to_verse_ids": [
+        "BG_16_23"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "LECTURE_720913_RC2_DALLAS_S02_SSN_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_720913_RC2_DALLAS_S02_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S02 turns T024–T029",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse used to refute acting against śāstra.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "LECTURE_720913_RC2_DALLAS_S02_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_Sastra",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn T006",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "Concept_BhagavadGita",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Sastra",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn T006",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Bhagavad-gītā named as an example of śāstra.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "BG is an instance/member of śāstra.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "Concept_Vedas",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Sastra",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Vedas named as an example of śāstra.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "Concept_Upanisads",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Sastra",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Upaniṣads named as an example of śāstra.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "Concept_RamakrishnaMission",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Sastra",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn T029 (and S01 context)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda contrasts the Mission with adherence to śāstra.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "Concept_ActingOnOwnWhim",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Sastra",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turns T024–T028",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse opposes whimsical action to scriptural injunction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "LECTURE_720913_RC2_DALLAS_S02_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_VedicMarriageSystem",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn T047",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim describes the Vedic marriage system.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "Concept_VedicMarriageSystem",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_VedicCivilisation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn T047",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Marriage system presented as part of Vedic civilisation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "LECTURE_720913_RC2_DALLAS_S02_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_FourAshramas",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn T047",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim enumerates the four āśramas and their sex-life rule.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "Concept_RegulatedSexLife",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_GrhasthaAshrama",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn T047",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Sex life permitted only within the gṛhastha order.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_014",
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "LECTURE_720913_RC2_DALLAS_S02_SSN_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_720913_RC2_DALLAS_S02_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn T049",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 6.1.13 cited to support the tapasyā claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_015",
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "LECTURE_720913_RC2_DALLAS_S02",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_720913_RC2_DALLAS_S02_SSN_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 turn T049",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse partial-quoted with explicit marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "Concept_VedicCivilisation",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Tapasya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn T049",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "\"That is Vedic civilisation, tapasyā.\"",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "LECTURE_720913_RC2_DALLAS_S02_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_DivineBlessing",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turns T035, T037",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Blessing availability stated rhetorically.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "Concept_HumanLife",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Tapasya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn T049",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "\"human life is meant for tapasyā.\"",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "Concept_BrahmacariAshrama",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_FourAshramas",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn T047",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated member of the four āśramas.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Member-to-collective per enumerable-collective rule.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "Concept_GrhasthaAshrama",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_FourAshramas",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn T047",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated member of the four āśramas.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "Concept_VanaprasthaAshrama",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_FourAshramas",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn T047",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated member of the four āśramas.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "Concept_SannyasaAshrama",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_FourAshramas",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn T047",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated member of the four āśramas.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "Concept_FourAshramas",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_VedicCivilisation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn T047",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Āśrama system presented as part of Vedic civilisation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "LECTURE_720913_RC2_DALLAS_S02_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_KrsnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn T047",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Youth prescribed to engage in Kṛṣṇa consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "LECTURE_720913_RC2_DALLAS_S02_INS_003",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_Sastra",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turns T024–T029",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Follow śāstra rather than one's own whims.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_026",
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "LECTURE_720913_RC2_DALLAS_S02_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_720913_RC2_DALLAS_S02_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn T049",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Cats-and-dogs comparison illustrates the purpose-of-human-life claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_027",
+      "applies_to_verse_ids": [
+        "BG_16_23"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "Person_Pradyumna",
+      "source_node_type": "Concept",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_720913_RC2_DALLAS_S02_SSN_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 turn T024",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Pradyumna reads the verse aloud.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720913_RC2_DALLAS_S02_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "source_node_id": "LECTURE_720913_RC2_DALLAS_S02_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_720913_RC2_DALLAS_S02_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S02 turns T040–T047",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Question and answer sit in the same segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_720913_RC2_DALLAS_S02_EV_001",
+      "applies_to_verse_ids": [
+        "BG_16_23"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S02 turns T024–T028",
+      "canonical_source_reference": "Bhagavad-gītā As It Is 16.23",
+      "raw_text_pointer": "yaḥśāstra-vidhim utsṛjya vartate kāma-kārataḥ na sa siddhim avāpnoti na sukhaṁ na parāṁ gatim",
+      "short_evidence_phrase": "He who discards scriptural injunctions... attains neither perfection, nor happiness, nor the supreme destination.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited with explicit reference marker and translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720913_RC2_DALLAS_S02_EV_002",
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S02 turn T049",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 6.1.13",
+      "raw_text_pointer": "tapasā brahmacaryeṇa tyāgena yamena",
+      "short_evidence_phrase": "human life is meant for tapasyā",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse quoted with explicit marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720913_RC2_DALLAS_S02_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turns T006, T008",
+      "canonical_source_reference": "Room Conversation, Dallas, 1972-09-13, S02",
+      "raw_text_pointer": "Śāstra means Vedic revealed scriptures just like Bhagavad-gītā. Vedas, Upaniṣads.",
+      "short_evidence_phrase": "Śāstra means Vedic revealed scriptures",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation of Prabhupāda's definitional statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720913_RC2_DALLAS_S02_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turns T035, T037",
+      "canonical_source_reference": "Room Conversation, Dallas, 1972-09-13, S02",
+      "raw_text_pointer": "if I can be blessed then you can be blessed also, I am also like you.",
+      "short_evidence_phrase": "everyone can be blessed",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Partly rhetorical statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720913_RC2_DALLAS_S02_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turns T043, T047",
+      "canonical_source_reference": "Room Conversation, Dallas, 1972-09-13, S02",
+      "raw_text_pointer": "According to Vedic system, girls 16 years and boys 25... Only in the married, young married couples, they are allowed sex life, no other.",
+      "short_evidence_phrase": "Vedic marriage ages and āśrama sex-life regulation",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation of Prabhupāda's answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_720913_RC2_DALLAS_S02_SSN_001",
+      "applies_to_verse_ids": [
+        "BG_16_23"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 16.23",
+      "citation_text_or_pointer": "S02 opening recitation and turn T024",
+      "quoted_text_as_appears": "yaḥśāstra-vidhim utsṛjya / vartate kāma-kārataḥ / na sa siddhim avāpnoti / na sukhaṁ na parāṁ gatim",
+      "quoted_text_iast": "yaḥ śāstra-vidhim utsṛjya vartate kāma-kārataḥ na sa siddhim avāpnoti na sukhaṁ na parāṁ gatim",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "But he who discards scriptural injunctions and acts according to his own whims attains neither perfection, nor happiness, nor the supreme destination.",
+      "citation_marker_text": "Bg. 16.23",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "720913_RC2_DALLAS_S02_T024",
+        "LECTURE_720913_RC2_DALLAS_S02"
+      ],
+      "citation_function": "refutes_view",
+      "supports_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_002",
+        "LECTURE_720913_RC2_DALLAS_S02_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Sastra",
+        "Concept_ActingOnOwnWhim"
+      ],
+      "normalized_reference_candidate": "BG_16_23",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (text); Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yaḥ śāstra-vidhim utsṛjya",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_16_23",
+      "linked_prabhupada_translation_node_candidate_id": "BG_16_23_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_16_23_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turns T024–T028",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited with explicit reference marker and Prabhupāda's translation glossed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium"
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_720913_RC2_DALLAS_S02_SSN_001_tail",
+      "note": "Continuation of SSN_001 trailing fields truncated at output limit.",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_720913_RC2_DALLAS_S02_SSN_002",
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 6.1.13",
+      "citation_text_or_pointer": "S02 turn T049",
+      "quoted_text_as_appears": "Tapasā brahmacaryeṇa tyāgena yamena",
+      "quoted_text_iast": "tapasā brahmacaryeṇa tyāgena yamena",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[SB 6.1.13]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "720913_RC2_DALLAS_S02_T049",
+        "LECTURE_720913_RC2_DALLAS_S02"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Tapasya",
+        "Concept_HumanLife",
+        "Concept_VedicCivilisation"
+      ],
+      "normalized_reference_candidate": "SB_6_1_13",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (text); Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tapasā brahmacaryeṇa",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_6_1_13",
+      "linked_prabhupada_translation_node_candidate_id": "SB_6_1_13_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_6_1_13_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turn T049",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial Sanskrit quote with explicit reference marker; only first line recited.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_720913_RC2_DALLAS_S02_AN_001",
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Human life not meant to become like cats and dogs",
+      "source_domain": "animals (cats and dogs) absorbed in sense gratification",
+      "target_domain": "humans who live only for sense gratification without tapasyā",
+      "analogy_summary": "A human life spent only in sense gratification, without austerity, reduces the person to the level of cats and dogs; the distinction of human life is tapasyā.",
+      "illustrates_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_HumanLife",
+        "Concept_Tapasya"
+      ],
+      "source_text_reference": "S02 turn T049",
+      "limitations": "The comparison targets the absence of austerity/discrimination, not a claim that humans are literally animals; humans uniquely possess the capacity for tapasyā.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison explicitly drawn in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_720913_RC2_DALLAS_S02_RV_001",
+      "applies_to_verse_ids": [
+        "BG_16_23"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "One can succeed while ignoring śāstra and acting on one's own whims",
+      "view_summary": "The view that a person who discards scriptural injunctions and acts according to his own whims can still attain perfection, happiness, or the supreme goal — attributed here by Prabhupāda to the Ramakrishna Mission's disregard of śāstra.",
+      "who_or_what_holds_view": "Those who act whimsically; characterized here as the Ramakrishna Mission (per Prabhupāda)",
+      "refuted_by_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_002",
+        "LECTURE_720913_RC2_DALLAS_S02_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_001"
+      ],
+      "source_text_reference": "S02 turns T024–T029",
+      "refutation_reason": "BG 16.23 states that discarding scriptural injunctions yields neither perfection, happiness, nor the supreme destination; hence such endeavor is a waste of time.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly refuted via cited verse; group-attribution partly in untranscribed Hindi.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_720913_RC2_DALLAS_S02_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Four āśramas and the regulation of sex life",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S02 turn T047",
+      "central_claim_id": "LECTURE_720913_RC2_DALLAS_S02_CL_007",
+      "related_concept_ids": [
+        "Concept_FourAshramas",
+        "Concept_RegulatedSexLife"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Sādhana and Practice"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_720913_RC2_DALLAS_S02_PC_001_STEP_001",
+          "step_label": "brahmacārī (celibate student)",
+          "step_description": "In brahmacārī life there is no sex life.",
+          "source_text_reference": "S02 turn T047",
+          "related_concept_ids": [
+            "Concept_BrahmacariAshrama"
+          ],
+          "leads_to_step_id": "LECTURE_720913_RC2_DALLAS_S02_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_720913_RC2_DALLAS_S02_PC_001_STEP_002",
+          "step_label": "gṛhastha (married couple)",
+          "step_description": "Only young married couples (gṛhastha) are allowed sex life.",
+          "source_text_reference": "S02 turn T047",
+          "related_concept_ids": [
+            "Concept_GrhasthaAshrama",
+            "Concept_RegulatedSexLife"
+          ],
+          "leads_to_step_id": "LECTURE_720913_RC2_DALLAS_S02_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_720913_RC2_DALLAS_S02_PC_001_STEP_003",
+          "step_label": "vānaprastha (retired)",
+          "step_description": "In vānaprastha life there is no sex life.",
+          "source_text_reference": "S02 turn T047",
+          "related_concept_ids": [
+            "Concept_VanaprasthaAshrama"
+          ],
+          "leads_to_step_id": "LECTURE_720913_RC2_DALLAS_S02_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_720913_RC2_DALLAS_S02_PC_001_STEP_004",
+          "step_label": "sannyāsa (renounced)",
+          "step_description": "In sannyāsa life there is no sex life.",
+          "source_text_reference": "S02 turn T047",
+          "related_concept_ids": [
+            "Concept_SannyasaAshrama"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Classification of the four āśramas by sex-life regulation; framed as progression though the segment presents it as a classification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_720913_RC2_DALLAS_S02_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Marry girls at about 16 and boys at about 25, keeping an age difference of 8 to 10 years, according to the Vedic system.",
+      "basis_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_VedicMarriageSystem"
+      ],
+      "source_text_reference": "S02 turn T047",
+      "application_domains": [
+        "devotee_training",
+        "family_counseling",
+        "class_material"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit practical instruction with minor internal age inconsistency.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720913_RC2_DALLAS_S02_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Before marriage, youth should abstain from sex life and simply engage in Kṛṣṇa consciousness, so they mature spiritually, mentally and bodily.",
+      "basis_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_KrsnaConsciousness",
+        "Concept_RegulatedSexLife"
+      ],
+      "source_text_reference": "S02 turn T047",
+      "application_domains": [
+        "devotee_training",
+        "gurukula",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit practical instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720913_RC2_DALLAS_S02_INS_003",
+      "applies_to_verse_ids": [
+        "BG_16_23"
+      ],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Act according to the injunctions of śāstra (Vedic revealed scripture), not according to one's own whims, otherwise one attains neither perfection, happiness, nor the supreme goal.",
+      "basis_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Sastra",
+        "Concept_ActingOnOwnWhim"
+      ],
+      "source_text_reference": "S02 turns T024–T029",
+      "application_domains": [
+        "epistemology",
+        "preaching_content",
+        "devotee_training"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction grounded in BG 16.23 as applied in the conversation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_720913_RC2_DALLAS_S02_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "Devotee asks about children's marriage age",
+      "narrator_or_speaker": "Devotee / Prabhupāda",
+      "speaker_status": "disciple",
+      "story_summary": "A devotee asks Śrīla Prabhupāda what to do when the gurukula children grow older and approach the age of marriage; Prabhupāda replies that the matter will be considered when they are 16, and explains the Vedic marriage ages and āśrama sex-life regulations.",
+      "characters_or_persons": [
+        "Devotee",
+        "Prabhupāda"
+      ],
+      "places": [
+        "Dallas"
+      ],
+      "time_context": "1972-09-13 room conversation",
+      "source_text_reference": "S02 turns T038–T047",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_005",
+        "LECTURE_720913_RC2_DALLAS_S02_CL_006",
+        "LECTURE_720913_RC2_DALLAS_S02_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_VedicMarriageSystem",
+        "Concept_FourAshramas"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_IC_004",
+        "LECTURE_720913_RC2_DALLAS_S02_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Clear Q&A dialogue context within the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Dialogue context; doctrinal weight rests on the linked claims, not on the anecdote itself.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Epistemology",
+    "Hermeneutics and Interpretation",
+    "Comparative Philosophy",
+    "Modern Commentary Layer",
+    "Sociology",
+    "Dharma and Duty",
+    "Sādhana and Practice",
+    "Ethics and Character",
+    "Bhakti Science",
+    "Ontology",
+    "Anthropology of Life Forms",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_720913_RC2_DALLAS_S02_FLAG_001",
+      "topic": "Critique of the Ramakrishna Mission (Māyāvāda-adjacent group)",
+      "node_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_003",
+        "LECTURE_720913_RC2_DALLAS_S02_RV_001",
+        "Concept_RamakrishnaMission"
+      ],
+      "reason": "Comparative/sectarian critique touching a Māyāvāda-adjacent institution; senior review advised before public/preaching use.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_720913_RC2_DALLAS_S02_FLAG_002",
+      "topic": "Marriage, women's dependence, and sex-life regulation",
+      "node_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_005",
+        "LECTURE_720913_RC2_DALLAS_S02_CL_006",
+        "LECTURE_720913_RC2_DALLAS_S02_CL_007"
+      ],
+      "reason": "Socially sensitive instructions; contextual (conversational, P0C) and should not be universalized without senior review.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "transcript_language",
+      "layer_or_field": "speaker_turns (Hindi portions)",
+      "description": "Numerous turns are logged only as [Hindi] or [indistinct], so part of the exchange (including some of Prabhupāda's teaching and the audience's questions) could not be extracted.",
+      "impact": "medium",
+      "action_required": "Obtain a Hindi transcription/translation to recover additional claims and Q&A content."
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "SB 6.1.13 full text",
+      "description": "Only the opening line 'tapasā brahmacaryeṇa tyāgena yamena' was recited; the remaining pādas and translation are absent in this segment.",
+      "impact": "low",
+      "action_required": "Normalize against canonical SB 6.1.13 during citation-registry pass."
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No audio timestamps supplied; timestamp_status is PENDING_ALIGNMENT.",
+      "impact": "none",
+      "action_required": "Align timestamps later; node IDs are stable, so no re-extraction needed."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input manifest tagged Prabhupāda speaker_turns and answer_nodes as P0B. Per the governing authority-inheritance rule for RC/MW/IV units (this lecture_id is a Room Conversation, metadata authority_code P0C), all Prabhupāda-authored nodes were emitted as P0C (can_define_siddhanta:false). Turn-level P0B was NOT propagated. A human may review whether any statement warrants higher tier.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Critique of the Ramakrishna Mission (Māyāvāda-adjacent) and socially sensitive marriage/sex-life instructions present; senior review advised for the Ramakrishna-related nodes.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Minor internal inconsistency: Prabhupāda says 'Man 24 years' and then 'boys 25'. Both preserved; CL_005 flags the discrepancy.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "BG 16.23 'find out this verse' request originates in S01 and the tapasyā/'cats and dogs' theme continues into S03; emitted as cross_segment_link_candidates, not as finished edges.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "No new emergent_discoveries: all content maps to existing domains, node types, relationship verbs, and chunk/claim types.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": true,
+    "warnings": [
+      "Prabhupāda turn-level authority normalized from input P0B to P0C per RC authority-inheritance rule."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 4,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 2,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "WARNING",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Significant untranscribed Hindi reduces coverage of the exchange.",
+      "Prabhupāda authority normalized to P0C per RC inheritance rule (input said P0B)."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_720913_RC2_DALLAS_S02_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "720913_RC2_DALLAS_S02_T040",
+      "question_text_or_pointer": "What to do when the children grow older and approach the age of marriage — how should it be done?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S02 turns T040, T042",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_720913_RC2_DALLAS_S02_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720913_RC2_DALLAS_S02"
+      ],
+      "answered_by_turn_id": "720913_RC2_DALLAS_S02_T047",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_720913_RC2_DALLAS_S02_CL_005",
+        "LECTURE_720913_RC2_DALLAS_S02_CL_006",
+        "LECTURE_720913_RC2_DALLAS_S02_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S02 turns T043, T047",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda directly answers the marriage-age question; authority normalized to P0C per RC rule.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_720913_RC2_DALLAS_S02_XLINK_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_720913_RC2_DALLAS_S02_SSN_001",
+      "to_segment_id": "720913_RC2_DALLAS_S01",
+      "to_reference_hint": "Prabhupāda's request at end of S01: 'Find out this verse, yaḥ śāstra-vidhim utsṛjya' (regarding Ramakrishna Mission not caring for śāstra).",
+      "evidence_span_or_pointer": "S02 opening recitation of BG 16.23 answers the S01 request.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "The verse recited here directly fulfills the S01 request.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_720913_RC2_DALLAS_S02_XLINK_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_720913_RC2_DALLAS_S02_CL_008",
+      "to_segment_id": "720913_RC2_DALLAS_S03",
+      "to_reference_hint": "S03 opens with SB 5.5.1 (Ṛṣabhadeva: human life not meant to work hard like hogs and dogs; tapo divyaṁ) continuing the tapasyā / 'cats and dogs' theme.",
+      "evidence_span_or_pointer": "S02 T049 'not to become like cats and dogs... tapasyā' continues into S03.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit thematic continuation into the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing emerged: all content in this segment maps cleanly onto existing domains, node types, relationship verbs, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_720913_RC2_DALLAS_S02",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept nodes use global canonical IDs (Concept_*, Person_*) per the registry convention; all segment-local nodes use the LECTURE_720913_RC2_DALLAS_S02_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Characterization of the Ramakrishna Mission as 'simply waste of time' / 'bogus' (contextual, from S01–S02)"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Frame as Prabhupāda's conversational critique that disregarding śāstra yields no spiritual result (per BG 16.23), rather than as a standalone doctrinal pronouncement.",
+    "notes": "Critique is conversational (P0C) and cannot define siddhānta; retain as supporting/contextual only."
+  },
+  "repair_log": [
+    {
+      "issue_type": "wrong_id_prefix",
+      "original_value": "speaker_turns/answer authority_code = P0B (from input manifest)",
+      "corrected_value": "P0C (authority_family SRILA_PRABHUPADA_PRIMARY, can_define_siddhanta:false)",
+      "reason": "Governing authority-inheritance rule: RC/MW/IV room-conversation units are P0C on every node; P0B must not be emitted for these units.",
+      "review_required": true
+    },
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 2 further block(s). Merged: scriptural_source_nodes_continued -> scriptural_source_nodes (+2); analogies taken from continuation; refuted_views taken from continuation; process_chains taken from continuation; instructions taken from continuation; stories_or_events taken from continuation; domain_tags taken from continuation; siddhanta_validation_flags taken from continuation; source_gap_report taken from continuation; validation_warnings taken from continuation; postprocessing taken from continuation; quality_report taken from continuation …. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-01T03:56:28"
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Recover untranscribed Hindi to complete Q&A and teaching coverage.",
+      "Senior review of Ramakrishna Mission critique nodes before preaching/public use."
+    ],
+    "minor_improvements": [
+      "Reconcile 'Man 24 years' vs 'boys 25' age discrepancy during review."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

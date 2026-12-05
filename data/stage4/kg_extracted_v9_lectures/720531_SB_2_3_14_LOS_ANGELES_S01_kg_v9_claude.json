@@ -1,0 +1,2941 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_720531_SB_2_3_14_LOS_ANGELES_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 99,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "720531_SB_2_3_14_LOS_ANGELES_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.284",
+    "source_manifest": "720531_SB_2_3_14_LOS_ANGELES.json",
+    "prompt_version": "05_LECTURE_AUDIO_COMPLETE_PROMPT_v9_4"
+  },
+  "source_record": {
+    "source_id": "LECTURE_720531_SB_2_3_14_LOS_ANGELES_S01",
+    "lecture_id": "720531_SB_2_3_14_LOS_ANGELES",
+    "title": "Śrīmad-Bhāgavatam 2.3.14–15",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "720531_SB_2_3_14_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "total_segments": 6,
+    "previous_segment_id": null,
+    "next_segment_id": "720531_SB_2_3_14_LOS_ANGELES_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 720531_SB_2_3_14_LOS_ANGELES_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 720531_SB_2_3_14_LOS_ANGELES_S01>>>",
+    "lecture_topic_refs": [
+      "SB_2_3_14",
+      "SB_2_3_15"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "SB_2_3_14"
+    ],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 95,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": null,
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English lecture with quoted Sanskrit verse (SB 2.3.14) and its IAST synonyms/translation read from the book.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "SB",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (lecture); verse/synonyms/translation/purport are his written Śrīmad-Bhāgavatam 2.3.14 (P0A) read aloud",
+    "section_type": "lecture_segment",
+    "date": "1972-05-31",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "720531_SB_2_3_14_LOS_ANGELES / segment S01",
+    "canonical_source_reference": "Śrīmad-Bhāgavatam 2.3.14 lecture, Los Angeles, 31 May 1972, segment 1",
+    "raw_text_ref": "target segment S01 text",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": true,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "720531_SB_2_3_14_LOS_ANGELES",
+    "lecture_title": "Śrīmad-Bhāgavatam 2.3.14–15",
+    "date_iso": "1972-05-31",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "720531_SB_2_3_14_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Verse recitation of SB 2.3.14, word-for-word synonyms, translation, Prabhupāda's brief instruction to hear attentively, and the reading of the SB 2.3.14 purport up to 'playing exactly like the social, political or religious leaders.'",
+    "verse_refs": [
+      "SB_2_3_14"
+    ],
+    "segment_discussed_refs": [
+      "SB_2_3_14"
+    ],
+    "target_segment_basis_type": "verse_quoted",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "SB_2_3_14"
+    ],
+    "basis_ref_confidence_score_percent": 96,
+    "speaker_turns": [
+      {
+        "turn_id": "720531_SB_2_3_14_LOS_ANGELES_S01_T001",
+        "speaker": "Pradyumna",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oṁ namo bhagavate vāsudevāya (x3). Page 142, text 14. [leads chanting of verse SB 2.3.14]",
+        "source_text_reference": "S01 turn T001",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720531_SB_2_3_14_LOS_ANGELES_S01_T002",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Any? Next, anyone? ... That's all. [verse repeated] Now word meaning?",
+        "source_text_reference": "S01 turn T002",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720531_SB_2_3_14_LOS_ANGELES_S01_T003",
+        "speaker": "Pradyumna",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Word-for-word synonyms of SB 2.3.14 and translation: 'O learned Sūta Gosvāmī! Please continue to explain such topics to us...'",
+        "source_text_reference": "S01 turn T003",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720531_SB_2_3_14_LOS_ANGELES_S01_T004",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "[aside to devotee] What is this? You stop all this. Hear attentively. Don't divert your attention in that way. Hmm. Then?",
+        "source_text_reference": "S01 turn T004",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720531_SB_2_3_14_LOS_ANGELES_S01_T005",
+        "speaker": "Pradyumna",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Reads SB 2.3.14 purport (Prabhupāda-authored, P0A) from 'As we have already quoted above from the Bhakti-rasāmṛta-sindhu of Rūpa Gosvāmī...' up to '...playing exactly like the social, political or religious leaders.'",
+        "source_text_reference": "S01 turn T005",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "720531_SB_2_3_14_LOS_ANGELES_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Purport paragraph read in T005 (SB 2.3.14 purport).",
+        "source_text_reference": "S01 turn T005",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01",
+      "node_type": "LectureSegment",
+      "label": "SB 2.3.14 lecture, segment 1",
+      "work_id": "720531_SB_2_3_14_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": "SB_2_3_14",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "720531_SB_2_3_14_LOS_ANGELES",
+      "source_text_reference": "S01",
+      "canonical_source_reference": "SB 2.3.14 lecture, Los Angeles, 1972-05-31, segment 1",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity clearly delimited by markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: hear attentively",
+      "work_id": "720531_SB_2_3_14_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn T004",
+      "canonical_source_reference": "SB 2.3.14 lecture, segment 1, turn 4",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_T005",
+      "node_type": "ScriptureRecitation",
+      "label": "Reading of SB 2.3.14 purport",
+      "work_id": "SB",
+      "chapter_id": "SB_2_3",
+      "verse_id": "SB_2_3_14",
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn T005",
+      "canonical_source_reference": "SB 2.3.14 purport (read aloud)",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "reader_context",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim reading of Prabhupāda-authored SB 2.3.14 purport (P0A) by a reader; content authority is P0A, delivery is reader_context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "720531_SB_2_3_14_LOS_ANGELES_S01_IC_001",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "etac chuśrūṣatāṁ vidvan / sūta no 'rhasi bhāṣitum / kathā hari-kathodarkāḥ / satāṁ syuḥ sadasi dhruvam — 'O learned Sūta Gosvāmī! Please continue to explain such topics to us... the topics which result in the discussion of the Lord Hari should certainly be discussed in the assembly of devotees.'",
+      "english_rendering_for_retrieval": "Topics culminating in discussion of Lord Hari should be discussed in the assembly of devotees.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720531_SB_2_3_14_LOS_ANGELES_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "SB 2.3.14 verse + translation as recited in T001/T003.",
+      "source_text_reference": "S01 turns T001, T003",
+      "summary": "The sages ask Sūta Gosvāmī to continue hari-kathā because such topics should be discussed in the assembly of devotees.",
+      "answers_questions": [
+        "Where should topics of the Lord be discussed?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "DIRECT_VERSE",
+      "claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_INS_002"
+      ],
+      "story_or_event_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_ST_001"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse and translation recited verbatim from SB 2.3.14.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720531_SB_2_3_14_LOS_ANGELES_S01_IC_002",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "even mundane things, if dovetailed in the service of the Lord Śrī Kṛṣṇa, are accepted as transcendental... Rāmāyaṇa and Mahābhārata... are also accepted as Vedic literature because they are compiled in connection with the activities of the Lord.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720531_SB_2_3_14_LOS_ANGELES_S01_T005",
+      "parent_paragraph_id": "720531_SB_2_3_14_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Mundane things dovetailed in Kṛṣṇa's service become transcendental; the epics are Vedic literature because connected to the Lord's activities.",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "summary": "Dovetailing principle: mundane material becomes transcendental when connected with the Lord's activities.",
+      "answers_questions": [
+        "Why are Rāmāyaṇa and Mahābhārata accepted as Vedic literature?"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "EXPLICIT_PURPORT",
+      "claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_001",
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Read verbatim from the SB 2.3.14 purport.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720531_SB_2_3_14_LOS_ANGELES_S01_IC_003",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Mahābhārata is accepted as the fifth division of the Vedas... Bhagavad-gītā is also part of the Mahābhārata... full of the Lord's instruction for the less intelligent class of men.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720531_SB_2_3_14_LOS_ANGELES_S01_T005",
+      "parent_paragraph_id": "720531_SB_2_3_14_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Mahābhārata is the fifth Veda; Bhagavad-gītā is part of it.",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "summary": "Mahābhārata is the fifth division of the Vedas (accepted by great sages); BG is part of Mahābhārata.",
+      "answers_questions": [
+        "What is the status of Mahābhārata and Bhagavad-gītā among Vedic literatures?"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "evidence_type": "EXPLICIT_PURPORT",
+      "claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_003",
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_004"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Read verbatim from the SB 2.3.14 purport.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720531_SB_2_3_14_LOS_ANGELES_S01_IC_004",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Some less intelligent men say that Bhagavad-gītā is not meant for householders, but such foolish men forget that Bhagavad-gītā was explained to a gṛhastha like Arjuna, and spoken by the Lord in His role as a gṛhastha.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720531_SB_2_3_14_LOS_ANGELES_S01_T005",
+      "parent_paragraph_id": "720531_SB_2_3_14_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 4,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Refutation of the view that BG is not for householders.",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "summary": "The claim that BG is not for householders is refuted: BG was spoken to the gṛhastha Arjuna by the Lord in a gṛhastha role.",
+      "answers_questions": [
+        "Is Bhagavad-gītā meant only for renunciants?"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Dharma and Duty",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "REFUTED_VIEW",
+      "claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Read verbatim from the SB 2.3.14 purport.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720531_SB_2_3_14_LOS_ANGELES_S01_IC_005",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Bhagavad-gītā... is for the beginners in the transcendental science, and Śrīmad-Bhāgavatam is for the graduates and postgraduates in the transcendental science.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720531_SB_2_3_14_LOS_ANGELES_S01_T005",
+      "parent_paragraph_id": "720531_SB_2_3_14_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 5,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "BG for beginners; SB for graduates/postgraduates in transcendental science.",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "summary": "Progression in transcendental education: Bhagavad-gītā for beginners, Śrīmad-Bhāgavatam for advanced.",
+      "answers_questions": [
+        "What is the level of Bhagavad-gītā versus Śrīmad-Bhāgavatam?"
+      ],
+      "domain_tags": [
+        "Education",
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "EXPLICIT_PURPORT",
+      "claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_005"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Read verbatim from the SB 2.3.14 purport.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720531_SB_2_3_14_LOS_ANGELES_S01_IC_006",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "such literatures should be discussed in the assembly of the devotees. Unless they are discussed by devotees, such literatures cannot be relished by the higher class of men.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720531_SB_2_3_14_LOS_ANGELES_S01_T005",
+      "parent_paragraph_id": "720531_SB_2_3_14_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 6,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Transcendental literatures should be discussed in the assembly of devotees.",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "summary": "Transcendental literatures must be discussed among devotees; otherwise they appear mundane and cannot be relished.",
+      "answers_questions": [
+        "How should transcendental literatures be discussed?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "EXPLICIT_PURPORT",
+      "claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Read verbatim from the SB 2.3.14 purport.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720531_SB_2_3_14_LOS_ANGELES_S01_IC_007",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "the Lord is not impersonal in the ultimate issue. He is the Supreme Person, and He has His different activities. He is the leader of all living entities, and He descends at His will and by His personal energy to reclaim the fallen souls, playing exactly like the social, political or religious leaders.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720531_SB_2_3_14_LOS_ANGELES_S01_T005",
+      "parent_paragraph_id": "720531_SB_2_3_14_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The Lord is the Supreme Person, not impersonal; He descends by His personal energy to reclaim fallen souls.",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "summary": "Siddhanta conclusion: the Lord is the Supreme Person (not impersonal) who descends by His own energy to reclaim fallen souls.",
+      "answers_questions": [
+        "Is the Supreme ultimately personal or impersonal?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy",
+        "Soteriology"
+      ],
+      "evidence_type": "EXPLICIT_PURPORT",
+      "claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_007",
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Read verbatim from the purport; Kṛṣṇa-tattva/avatāra-tattva sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720531_SB_2_3_14_LOS_ANGELES_S01_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Hear attentively. Don't divert your attention in that way.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720531_SB_2_3_14_LOS_ANGELES_S01_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Prabhupāda instructs the devotees to hear attentively and not divert attention.",
+      "source_text_reference": "S01 turn T004",
+      "summary": "Prabhupāda's spoken instruction to hear attentively during the class.",
+      "answers_questions": [
+        "What attitude should one bring while hearing hari-kathā?"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_010"
+      ],
+      "relationship_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct Prabhupāda utterance in the target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "720531_SB_2_3_14_LOS_ANGELES_S01_SW_hari_katha_udarkah",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "synonym_word",
+      "sanskrit": null,
+      "iast": "hari-kathā-udarkāḥ",
+      "legacy_transliteration": null,
+      "base_form": "hari-kathā-udarka",
+      "english_gloss": "result in the topics of the Lord",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn T003 (SB 2.3.14 synonyms)",
+      "is_original_word_to_word_entry": true,
+      "compound_term_components": [
+        "hari",
+        "kathā",
+        "udarka"
+      ],
+      "related_concepts": [
+        "Concept_HariKatha"
+      ],
+      "related_sanskrit_terms": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_SW_kathah"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Word-for-word synonym line present in transcript.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720531_SB_2_3_14_LOS_ANGELES_S01_SW_satam",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "synonym_word",
+      "sanskrit": null,
+      "iast": "satām",
+      "legacy_transliteration": null,
+      "base_form": "sat",
+      "english_gloss": "of the devotees",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn T003 (SB 2.3.14 synonyms)",
+      "is_original_word_to_word_entry": true,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_AssemblyOfDevotees"
+      ],
+      "related_sanskrit_terms": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_SW_sadasi"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Word-for-word synonym line present in transcript.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720531_SB_2_3_14_LOS_ANGELES_S01_SW_sadasi",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "synonym_word",
+      "sanskrit": null,
+      "iast": "sadasi",
+      "legacy_transliteration": null,
+      "base_form": "sadas",
+      "english_gloss": "in the assembly of",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn T003 (SB 2.3.14 synonyms)",
+      "is_original_word_to_word_entry": true,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_AssemblyOfDevotees"
+      ],
+      "related_sanskrit_terms": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_SW_satam"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Word-for-word synonym line present in transcript.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720531_SB_2_3_14_LOS_ANGELES_S01_SW_dhruvam",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "synonym_word",
+      "sanskrit": null,
+      "iast": "dhruvam",
+      "legacy_transliteration": null,
+      "base_form": "dhruva",
+      "english_gloss": "certainly",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn T003 (SB 2.3.14 synonyms)",
+      "is_original_word_to_word_entry": true,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Word-for-word synonym line present in transcript.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720531_SB_2_3_14_LOS_ANGELES_S01_SW_kathah",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "synonym_word",
+      "sanskrit": null,
+      "iast": "kathāḥ",
+      "legacy_transliteration": null,
+      "base_form": "kathā",
+      "english_gloss": "topics",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn T003 (SB 2.3.14 synonyms)",
+      "is_original_word_to_word_entry": true,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_HariKatha"
+      ],
+      "related_sanskrit_terms": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_SW_hari_katha_udarkah"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Word-for-word synonym line present in transcript.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720531_SB_2_3_14_LOS_ANGELES_S01_TT_grhastha",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "scope": "purport_paragraph",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "gṛhastha",
+      "legacy_transliteration": null,
+      "base_form": "gṛhastha",
+      "english_gloss": "householder / family man",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Grhastha"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term used verbatim in purport.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_HariKatha",
+      "label": "Hari-kathā (topics of the Lord)",
+      "type": "domain_concept",
+      "aliases": [
+        "topics of the Lord Hari",
+        "kathā of Hari"
+      ],
+      "sanskrit_labels": [
+        "hari-kathā"
+      ],
+      "description": "Discussion and topics that culminate in the glorification of the Supreme Lord Hari.",
+      "canonical_definition": "Topics which result in the discussion of the Lord Hari.",
+      "definition_source_refs": [
+        "S01 turn T003"
+      ],
+      "source_occurrence_refs": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_SW_hari_katha_udarkah",
+        "720531_SB_2_3_14_LOS_ANGELES_S01_SW_kathah"
+      ],
+      "defined_by_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HariKatha",
+        "Concept_KrishnaKatha",
+        "Concept_TopicsOfTheLord"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named and glossed in the verse and synonyms.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AssemblyOfDevotees",
+      "label": "Assembly of devotees (satāṁ sadasi)",
+      "type": "domain_concept",
+      "aliases": [
+        "society of great devotees",
+        "assembly of the devotees"
+      ],
+      "sanskrit_labels": [
+        "satāṁ sadasi"
+      ],
+      "description": "The gathering of pure devotees in which transcendental topics of the Lord are properly discussed and relished.",
+      "canonical_definition": "The assembly of devotees in which hari-kathā should be discussed.",
+      "definition_source_refs": [
+        "S01 turn T003",
+        "S01 turn T005"
+      ],
+      "source_occurrence_refs": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_001",
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_SW_satam",
+        "720531_SB_2_3_14_LOS_ANGELES_S01_SW_sadasi"
+      ],
+      "defined_by_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AssemblyOfDevotees",
+        "Concept_Sadhu_Sanga"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly present in verse and purport.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TranscendentalLiterature",
+      "label": "Transcendental literature",
+      "type": "domain_concept",
+      "aliases": [
+        "Vedic literature connected with the Lord"
+      ],
+      "sanskrit_labels": [],
+      "description": "Literature that, being connected with the activities of the Lord, is spiritual and non-mundane even when containing histories and worldly facts.",
+      "canonical_definition": "Mundane material dovetailed with the Lord's activities becomes transcendental literature.",
+      "definition_source_refs": [
+        "S01 turn T005"
+      ],
+      "source_occurrence_refs": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_001",
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_TranscendentalLiterature",
+        "Concept_Dovetailing"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described in purport; canonical concept ID needs registry check.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Bhagavan_SupremePerson",
+      "label": "Bhagavān, the Supreme Person",
+      "type": "theological_entity",
+      "aliases": [
+        "Supreme Person",
+        "the Lord",
+        "Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "Bhagavān"
+      ],
+      "description": "The Supreme Lord who is ultimately personal, possessing His own activities, energies, and form; not impersonal.",
+      "canonical_definition": "The Lord is not impersonal in the ultimate issue; He is the Supreme Person with His own activities.",
+      "definition_source_refs": [
+        "S01 turn T005"
+      ],
+      "source_occurrence_refs": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_007",
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhagavan",
+        "Concept_SupremePersonalityOfGodhead",
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in purport; Kṛṣṇa-tattva sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Avatara_Descent",
+      "label": "Descent of the Lord (avatāra)",
+      "type": "theological_entity",
+      "aliases": [
+        "descent to reclaim fallen souls"
+      ],
+      "sanskrit_labels": [
+        "avatāra"
+      ],
+      "description": "The Lord descends by His own will and personal energy to reclaim the fallen souls, acting like social, political or religious leaders.",
+      "canonical_definition": "The Lord descends at His will and by His personal energy to reclaim the fallen souls.",
+      "definition_source_refs": [
+        "S01 turn T005"
+      ],
+      "source_occurrence_refs": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Avatara",
+        "Concept_DescentOfTheLord"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated in purport; avatāra-tattva sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Grhastha",
+      "label": "Gṛhastha (householder)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "householder",
+        "family man"
+      ],
+      "sanskrit_labels": [
+        "gṛhastha"
+      ],
+      "description": "The householder āśrama; the purport notes BG was spoken to a gṛhastha (Arjuna) by the Lord in a gṛhastha role.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T005"
+      ],
+      "source_occurrence_refs": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_TT_grhastha"
+      ],
+      "defined_by_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Grhastha",
+        "Concept_HouseholderAshrama"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in purport.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Impersonalism",
+      "label": "Impersonalism (the view that the Lord is impersonal)",
+      "type": "refuted_view",
+      "aliases": [
+        "Māyāvāda impersonalism",
+        "propaganda that the Lord is impersonal"
+      ],
+      "sanskrit_labels": [],
+      "description": "The refuted doctrine that the Supreme is ultimately impersonal, without activity, name, or form.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T005"
+      ],
+      "source_occurrence_refs": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Impersonalism",
+        "Concept_Mayavada"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Refuted view referenced in the purport's conclusion; Māyāvāda sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_SutaGosvami",
+      "label": "Sūta Gosvāmī",
+      "type": "person",
+      "aliases": [
+        "Sūta"
+      ],
+      "sanskrit_labels": [
+        "sūta"
+      ],
+      "description": "The learned speaker of Śrīmad-Bhāgavatam addressed by the sages in SB 2.3.14 and asked to continue hari-kathā.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T003"
+      ],
+      "source_occurrence_refs": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_001",
+        "720531_SB_2_3_14_LOS_ANGELES_S01_ST_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_SutaGosvami"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named in the verse and translation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_RupaGosvami",
+      "label": "Rūpa Gosvāmī",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Author of the Bhakti-rasāmṛta-sindhu, cited in the SB 2.3.14 purport regarding dovetailing mundane things in the Lord's service.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T005"
+      ],
+      "source_occurrence_refs": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_RupaGosvami"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named in the purport as author of BRS.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Arjuna",
+      "label": "Arjuna",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The gṛhastha to whom Bhagavad-gītā was explained; cited in the purport to refute the view that BG is not for householders.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T005"
+      ],
+      "source_occurrence_refs": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Arjuna"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named in the purport.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CL_001",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "even mundane things, if dovetailed in the service of the Lord Śrī Kṛṣṇa, are accepted as transcendental.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Even mundane things, if dovetailed in the service of Lord Śrī Kṛṣṇa, are accepted as transcendental.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "basis_chunk_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "EXPLICIT_PURPORT",
+      "evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001",
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from purport, citing Bhakti-rasāmṛta-sindhu.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CL_002",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the epics or the histories of Rāmāyaṇa and Mahābhārata... are also accepted as Vedic literature because they are compiled in connection with the activities of the Lord.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Rāmāyaṇa and Mahābhārata are accepted as Vedic literature because they are compiled in connection with the activities of the Lord.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "basis_chunk_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "EXPLICIT_PURPORT",
+      "evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from purport.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CL_003",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Mahābhārata is accepted as the fifth division of the Vedas after its first four divisions, namely Sāma, Yajur, Ṛg and Atharva... great sages and authorities accept it as the fifth division of the Vedas.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Mahābhārata is accepted by great sages and authorities as the fifth division of the Vedas after Sāma, Yajur, Ṛg, and Atharva.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "basis_chunk_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "EXPLICIT_PURPORT",
+      "evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from purport.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CL_004",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Bhagavad-gītā is also part of the Mahābhārata, and it is full of the Lord's instruction for the less intelligent class of men.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Bhagavad-gītā is part of the Mahābhārata and is full of the Lord's instruction for the less intelligent class of men.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "basis_chunk_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "EXPLICIT_PURPORT",
+      "evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from purport.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CL_005",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Bhagavad-gītā... is for the beginners in the transcendental science, and Śrīmad-Bhāgavatam is for the graduates and postgraduates in the transcendental science.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Bhagavad-gītā is for beginners in the transcendental science, and Śrīmad-Bhāgavatam is for graduates and postgraduates.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "basis_chunk_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "EXPLICIT_PURPORT",
+      "evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Education",
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from purport.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CL_006",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the topics which result in the discussion of the Lord Hari should certainly be discussed in the assembly of devotees... Unless they are discussed by devotees, such literatures cannot be relished by the higher class of men.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Topics culminating in the discussion of the Lord Hari should be discussed in the assembly of devotees; without being discussed by devotees such literatures cannot be relished by the higher class of men.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns T003, T005 (SB 2.3.14 verse and purport)",
+      "basis_chunk_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_001",
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_006"
+      ],
+      "evidence_type": "DIRECT_VERSE",
+      "evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_002",
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in verse and purport.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CL_007",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the Lord is not impersonal in the ultimate issue. He is the Supreme Person, and He has His different activities.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The Lord is not impersonal in the ultimate issue; He is the Supreme Person with His own activities.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "basis_chunk_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_007"
+      ],
+      "evidence_type": "EXPLICIT_PURPORT",
+      "evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from purport; Kṛṣṇa-tattva sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CL_008",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He is the leader of all living entities, and He descends at His will and by His personal energy to reclaim the fallen souls, playing exactly like the social, political or religious leaders.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The Lord is the leader of all living entities and descends at His will by His personal energy to reclaim the fallen souls.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "basis_chunk_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_007"
+      ],
+      "evidence_type": "EXPLICIT_PURPORT",
+      "evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from purport; avatāra-tattva sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CL_009",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Bhagavad-gītā was explained to a gṛhastha like Arjuna, and spoken by the Lord in His role as a gṛhastha.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Bhagavad-gītā was explained to a gṛhastha (Arjuna) and spoken by the Lord in His role as a gṛhastha, so it is not meant only for renunciants.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "basis_chunk_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "EXPLICIT_PURPORT",
+      "evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from purport; corrects a refuted view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Hear attentively. Don't divert your attention in that way.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "claim_text": "One should hear the reading of the scripture attentively and not divert one's attention.",
+      "claim_type": "instruction",
+      "source_text_reference": "S01 turn T004",
+      "basis_chunk_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_008"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct spoken instruction by Prabhupāda in the target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "720531_SB_2_3_14_LOS_ANGELES_S01_REL_001",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_T004",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720531_SB_2_3_14_LOS_ANGELES_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T004",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states this instruction directly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720531_SB_2_3_14_LOS_ANGELES_S01_REL_003",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CL_009",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "evidence_type": "EXPLICIT_PURPORT",
+      "evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Purport explicitly refutes the view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720531_SB_2_3_14_LOS_ANGELES_S01_REL_004",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "evidence_type": "EXPLICIT_PURPORT",
+      "evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Purport conclusion affirms personalism against impersonalism; Māyāvāda sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720531_SB_2_3_14_LOS_ANGELES_S01_REL_005",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns T001, T003 (SB 2.3.14)",
+      "evidence_type": "DIRECT_VERSE",
+      "evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "The verse itself states topics of Hari should be discussed in assembly of devotees.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720531_SB_2_3_14_LOS_ANGELES_S01_REL_006",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T005 (purport citing Bhakti-rasāmṛta-sindhu)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "S2",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Purport attributes the dovetailing principle to Rūpa Gosvāmī's BRS.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720531_SB_2_3_14_LOS_ANGELES_S01_REL_007",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_AssemblyOfDevotees",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "evidence_type": "EXPLICIT_PURPORT",
+      "evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Purport prescribes discussion of such literatures within the devotee assembly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720531_SB_2_3_14_LOS_ANGELES_S01_REL_008",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_A_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The 'playing like social/political/religious leaders' comparison illustrates the Lord's descent.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "720531_SB_2_3_14_LOS_ANGELES_S01_EV_001",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "scope": "purport_paragraph",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport, read aloud)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 2.3.14 purport",
+      "raw_text_pointer": "720531_SB_2_3_14_LOS_ANGELES_S01_P001",
+      "short_evidence_phrase": "the Lord is not impersonal in the ultimate issue. He is the Supreme Person...",
+      "evidence_type": "EXPLICIT_PURPORT",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim reading of Prabhupāda's written SB 2.3.14 purport.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720531_SB_2_3_14_LOS_ANGELES_S01_EV_002",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turns T001, T003 (SB 2.3.14 verse and translation)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 2.3.14",
+      "raw_text_pointer": "720531_SB_2_3_14_LOS_ANGELES_S01_CIT_001",
+      "short_evidence_phrase": "kathā hari-kathodarkāḥ satāṁ syuḥ sadasi dhruvam",
+      "evidence_type": "DIRECT_VERSE",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse and translation recited verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720531_SB_2_3_14_LOS_ANGELES_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T004",
+      "canonical_source_reference": "SB 2.3.14 lecture, segment 1, turn 4",
+      "raw_text_pointer": "720531_SB_2_3_14_LOS_ANGELES_S01_T004",
+      "short_evidence_phrase": "Hear attentively. Don't divert your attention.",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct Prabhupāda utterance.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 2.3.14",
+      "citation_text_or_pointer": "S01 turns T001, T003",
+      "quoted_text_as_appears": "etac chuśrūṣatāṁ vidvan / sūta no 'rhasi bhāṣitum / kathā hari-kathodarkāḥ / satāṁ syuḥ sadasi dhruvam",
+      "quoted_text_iast": "etac chuśrūṣatāṁ vidvan sūta no 'rhasi bhāṣitum kathā hari-kathodarkāḥ satāṁ syuḥ sadasi dhruvam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "O learned Sūta Gosvāmī! Please continue to explain such topics to us, because we are all eager to hear. Besides that, the topics which result in the discussion of the Lord Hari should certainly be discussed in the assembly of devotees.",
+      "citation_marker_text": "SB 2.3.14",
+      "appears_in_paragraph_id": "720531_SB_2_3_14_LOS_ANGELES_S01_T003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_T001",
+        "720531_SB_2_3_14_LOS_ANGELES_S01_T003"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_HariKatha",
+        "Concept_AssemblyOfDevotees"
+      ],
+      "normalized_reference_candidate": "SB_2_3_14",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); Vyāsadeva / Sūta Gosvāmī (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "etac chuśrūṣatāṁ vidvan",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_2_3_14",
+      "linked_prabhupada_translation_node_candidate_id": "SB_2_3_14_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_2_3_14_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_2_3_14"
+      ],
+      "normalization_confidence_score_percent": 96,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turns T001, T003",
+      "evidence_type": "DIRECT_VERSE",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "The class verse itself, recited with synonyms and translation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhakti-rasāmṛta-sindhu",
+      "source_reference": "Bhakti-rasāmṛta-sindhu (of Rūpa Gosvāmī)",
+      "citation_text_or_pointer": "As we have already quoted above from the Bhakti-rasāmṛta-sindhu of Rūpa Gosvāmī, even mundane things, if dovetailed in the service of the Lord Śrī Kṛṣṇa, are accepted as transcendental.",
+      "quoted_text_as_appears": "As we have already quoted above from the Bhakti-rasāmṛta-sindhu of Rūpa Gosvāmī",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bhakti-rasāmṛta-sindhu of Rūpa Gosvāmī",
+      "appears_in_paragraph_id": "720531_SB_2_3_14_LOS_ANGELES_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_T005"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_TranscendentalLiterature",
+        "Person_RupaGosvami"
+      ],
+      "normalized_reference_candidate": "BRS",
+      "quoted_source_work_type": "acarya_work",
+      "quoted_source_category": "acarya_work",
+      "quoted_source_author_name": "Rūpa Gosvāmī",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhakti-rasāmṛta-sindhu / The Nectar of Devotion",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S2",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced by name in the purport without a specific passage; BRS is rendered by Prabhupāda as Nectar of Devotion (S2), pending registry verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S2",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "720531_SB_2_3_14_LOS_ANGELES_S01_A_001",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "scope": "purport_paragraph",
+      "analogy_type": "purport_analogy",
+      "title_or_label": "The Lord descends playing like social/political/religious leaders",
+      "source_domain": "social, political, or religious leaders reclaiming/guiding people",
+      "target_domain": "the Lord's descent by His personal energy to reclaim fallen souls",
+      "analogy_summary": "Just as social, political, or religious leaders act among people, the Lord descends by His own will and energy to reclaim the fallen souls — but as the Supreme Person, not an ordinary leader.",
+      "illustrates_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Avatara_Descent",
+        "Concept_Bhagavan_SupremePerson"
+      ],
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "limitations": "The comparison is only functional; unlike mundane leaders the Lord is transcendental, all-powerful, and descends by His own personal energy, not conditioned by karma.",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison explicit in purport; avatāra sensitivity noted.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "720531_SB_2_3_14_LOS_ANGELES_S01_RV_001",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "scope": "purport_paragraph",
+      "view_label": "Bhagavad-gītā is not meant for householders",
+      "view_summary": "Some less intelligent men say that Bhagavad-gītā is not meant for householders.",
+      "who_or_what_holds_view": "less intelligent / foolish men",
+      "refuted_by_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_009"
+      ],
+      "corrected_view_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_009"
+      ],
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "refutation_reason": "BG was explained to the gṛhastha Arjuna and spoken by the Lord in a gṛhastha role.",
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly refuted in the purport.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "720531_SB_2_3_14_LOS_ANGELES_S01_RV_002",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "scope": "purport_paragraph",
+      "view_label": "The Lord is ultimately impersonal",
+      "view_summary": "The view that the Supreme is impersonal in the ultimate issue, without His own activities.",
+      "who_or_what_holds_view": "impersonalists",
+      "refuted_by_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_007"
+      ],
+      "corrected_view_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_007",
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_008"
+      ],
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "refutation_reason": "The purport concludes the Lord is not impersonal but the Supreme Person with His own activities.",
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied refutation by the concluding statement; Māyāvāda sensitivity.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "720531_SB_2_3_14_LOS_ANGELES_S01_RV_003",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "scope": "purport_paragraph",
+      "view_label": "Mahābhārata is not part of the Vedas",
+      "view_summary": "The less intelligent class of men do not accept Mahābhārata as part of the Vedas.",
+      "who_or_what_holds_view": "the less intelligent class of men",
+      "refuted_by_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_003"
+      ],
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "refutation_reason": "Great sages and authorities accept Mahābhārata as the fifth division of the Vedas.",
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly contrasted in the purport.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "720531_SB_2_3_14_LOS_ANGELES_S01_PC_001",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "process_chain_scope": "quoted_scripture",
+      "title": "Progression in transcendental science",
+      "process_type": "epistemic_spiritual_qualification_sequence",
+      "source_text_reference": "S01 turn T005 (SB 2.3.14 purport)",
+      "central_claim_id": "720531_SB_2_3_14_LOS_ANGELES_S01_CL_005",
+      "related_concept_ids": [
+        "Concept_TranscendentalLiterature"
+      ],
+      "domain_tags": [
+        "Education",
+        "Epistemology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "720531_SB_2_3_14_LOS_ANGELES_S01_PC_001_STEP_001",
+          "step_label": "Bhagavad-gītā (beginner)",
+          "step_description": "One begins the transcendental science with Bhagavad-gītā, the high philosophy of Vedic wisdom for beginners.",
+          "source_text_reference": "S01 turn T005",
+          "related_concept_ids": [],
+          "leads_to_step_id": "720531_SB_2_3_14_LOS_ANGELES_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "720531_SB_2_3_14_LOS_ANGELES_S01_PC_001_STEP_002",
+          "step_label": "Śrīmad-Bhāgavatam (graduate/postgraduate)",
+          "step_description": "One advances to Śrīmad-Bhāgavatam, which is for the graduates and postgraduates in the transcendental science.",
+          "source_text_reference": "S01 turn T005",
+          "related_concept_ids": [],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "EXPLICIT_PURPORT",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "A two-stage educational progression stated in the purport.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "720531_SB_2_3_14_LOS_ANGELES_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "lecture_segment_specific",
+      "instruction_type": "practice_instruction",
+      "instruction": "Hear the reading of the scripture attentively and do not divert your attention.",
+      "basis_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_HariKatha"
+      ],
+      "source_text_reference": "S01 turn T004",
+      "application_domains": [
+        "devotee_training",
+        "class_conduct"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct spoken instruction by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "720531_SB_2_3_14_LOS_ANGELES_S01_INS_002",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Discuss transcendental literatures (topics of the Lord) with full confidence in the assembly/society of devotees.",
+      "basis_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_AssemblyOfDevotees",
+        "Concept_HariKatha",
+        "Concept_TranscendentalLiterature"
+      ],
+      "source_text_reference": "S01 turns T003, T005 (SB 2.3.14 verse and purport)",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "study_material"
+      ],
+      "evidence_type": "EXPLICIT_PURPORT",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly prescribed in verse and purport.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "720531_SB_2_3_14_LOS_ANGELES_S01_ST_001",
+      "applies_to_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01"
+      ],
+      "story_scope": "quoted_scripture",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "Sages request Sūta Gosvāmī to continue hari-kathā",
+      "narrator_or_speaker": "Sūta Gosvāmī / assembled sages (within SB)",
+      "speaker_status": "not_applicable",
+      "story_summary": "In SB 2.3.14 the assembled sages, eager to hear, request the learned Sūta Gosvāmī to continue explaining topics of the Lord, noting such topics should be discussed in the assembly of devotees.",
+      "characters_or_persons": [
+        "Sūta Gosvāmī",
+        "assembled sages"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "S01 turn T003 (SB 2.3.14 verse/translation)",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_HariKatha",
+        "Concept_AssemblyOfDevotees",
+        "Person_SutaGosvami"
+      ],
+      "related_verse_ids": [
+        "SB_2_3_14"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_IC_001"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Dialogue setting drawn from the recited verse and its translation.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "It is a dialogue-context frame within the verse, not an independent narrative episode.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Bhakti Science",
+    "Theology / Bhagavat-tattva",
+    "Hermeneutics and Interpretation",
+    "Scriptural Citation Layer",
+    "Epistemology",
+    "Education",
+    "Comparative Philosophy",
+    "Soteriology",
+    "Preaching and Mission Layer",
+    "Dharma and Duty",
+    "Sādhana and Practice"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "720531_SB_2_3_14_LOS_ANGELES_S01_SVF_001",
+      "topic": "Kṛṣṇa-tattva / avatāra-tattva / Māyāvāda impersonalism",
+      "related_node_ids": [
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_007",
+        "720531_SB_2_3_14_LOS_ANGELES_S01_CL_008",
+        "720531_SB_2_3_14_LOS_ANGELES_S01_RV_002",
+        "Concept_Bhagavan_SupremePerson",
+        "Concept_Avatara_Descent"
+      ],
+      "reason": "The purport's conclusion on the personal nature of the Lord and His descent, and the refutation of impersonalism, are Siddhanta-sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "TIMESTAMPS_NOT_ALIGNED",
+      "description": "timestamp_start/timestamp_end are null; timestamp_status is PENDING_ALIGNMENT. Only one inline marker [06:34] present in T003.",
+      "impact": "No confidence penalty; segment identity preserved via segment_id and turn ids."
+    },
+    {
+      "gap_type": "CHAR_OFFSETS_NOT_SUPPLIED",
+      "description": "char_start/char_end for the segment were provided as 0/null in input and are recorded as null.",
+      "impact": "Traceability relies on segment id and turn ids; later alignment can backfill offsets."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "warning_type": "READER_DELIVERED_P0A_CONTENT",
+      "issue": "The verse, synonyms, translation, and purport were read aloud by Pradyumna (reader_context), but the content is Prabhupāda-authored SB 2.3.14 (P0A). Claims were assigned P0A content authority with reader delivery noted; senior confirmation recommended.",
+      "review_priority": "P2_MEDIUM"
+    },
+    {
+      "warning_type": "CROSS_REFERENCE_TO_PRIOR_TEXT",
+      "issue": "Purport says 'As we have already quoted above from the Bhakti-rasāmṛta-sindhu' — 'above' refers to earlier book text, not a prior lecture segment (S01 is the first segment). Modeled as BRS citation reference_only.",
+      "review_priority": "P3_LOW"
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "PASS",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 5,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Reader-delivered P0A content: verse/purport read by Pradyumna but authored by Prabhupāda; senior confirmation recommended for Kṛṣṇa/avatāra/Māyāvāda-sensitive conclusions."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "720531_SB_2_3_14_LOS_ANGELES_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "720531_SB_2_3_14_LOS_ANGELES_S01_T005",
+      "to_segment_id": "720531_SB_2_3_14_LOS_ANGELES_S02",
+      "to_reference_hint": "The purport sentence 'He descends... playing exactly like the social, political or religious leaders' continues into S02 ('Because such roles ultimately culminate in the discussion of topics of the Lord...').",
+      "evidence_span_or_pointer": "End of S01 T005 flows directly into S02 opening.",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "The purport reading is unbroken across the S01/S02 boundary.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing emerged that the registered domains, node types, relationship types, or chunk/claim types cannot represent; all material mapped to existing schema.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_720531_SB_2_3_14_LOS_ANGELES_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept and Person nodes use canonical registry-style IDs (Concept_*, Person_*) per the global concept registry rule; all segment-specific objects use the segment prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "'the Lord is not impersonal... He is the Supreme Person' (personalism vs impersonalism)",
+      "'descends... by His personal energy to reclaim the fallen souls' (avatāra-tattva)"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Retain purport wording verbatim; flag for senior review rather than rewording, as these are Prabhupāda's own P0A statements.",
+    "notes": "Content is Prabhupāda's own written purport; risk is contextual sensitivity, not doctrinal error."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human/senior confirmation of P0A vs P0B authority for reader-delivered verse and purport content.",
+      "Registry verification of Bhakti-rasāmṛta-sindhu authority tier (S2 vs S3)."
+    ],
+    "minor_improvements": [
+      "Backfill char offsets and timestamps when alignment is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

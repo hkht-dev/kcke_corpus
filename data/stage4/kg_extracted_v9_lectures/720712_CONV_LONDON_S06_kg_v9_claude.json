@@ -1,0 +1,4442 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_720712_CONV_LONDON_S06",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 96,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "720712_CONV_LONDON_S06",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "720712_CONV_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_720712_CONV_LONDON_S06",
+    "lecture_id": "720712_CONV_LONDON",
+    "title": "Lecture",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "720712_CONV_LONDON_S06",
+    "segment_index": 6,
+    "total_segments": 9,
+    "previous_segment_id": "720712_CONV_LONDON_S05",
+    "next_segment_id": "720712_CONV_LONDON_S07",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 720712_CONV_LONDON_S06>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 720712_CONV_LONDON_S06>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "general_address",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_10_12",
+      "KU_2_2_13"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 70,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 40,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "public"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with Sanskrit verses quoted (Bg 10.12, Kaṭha Upaniṣad 2.2.13) and Sanskrit theological terms.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1972-07-12",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "720712_CONV_LONDON / segment S06",
+    "canonical_source_reference": "Śrīla Prabhupāda Lecture, London, 12 July 1972, segment 6",
+    "raw_text_ref": "LECTURE_720712_CONV_LONDON_S06",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": "720712_CONV_LONDON_S06",
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "720712_CONV_LONDON",
+    "lecture_title": "Lecture",
+    "date_iso": "1972-07-12",
+    "location": "London",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "720712_CONV_LONDON_S06",
+    "segment_index": 6,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Similarly, this chance, this human form of body, is a junction... that is God. Supreme powerful.",
+    "verse_refs": [],
+    "segment_discussed_refs": [
+      "BG_10_12",
+      "KU_2_2_13"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "public_address_context",
+    "target_segment_basis_refs": [
+      "BG_10_12",
+      "KU_2_2_13"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "720712_CONV_LONDON_S06_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Similarly, this chance, this human form of body, is a junction... Similarly, you go on searching who is the most powerful... that is God.",
+        "source_text_reference": "720712_CONV_LONDON_S06 turn 1 (Prabhupāda)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "720712_CONV_LONDON_S06",
+    "paragraphs": [
+      {
+        "paragraph_id": "720712_CONV_LONDON_S06_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Similarly, this chance, this human form of body, is a junction... That achievement you can do in this human form of life.",
+        "source_text_reference": "720712_CONV_LONDON_S06 para 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "720712_CONV_LONDON_S06_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "So anyone who is attempting to get eternal, blissful life of knowledge, he is intelligent man... That is called bhāgavata-dharma.",
+        "source_text_reference": "720712_CONV_LONDON_S06 para 2",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "720712_CONV_LONDON_S06_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "So it is a great science... and mold your life as Brahman.",
+        "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "720712_CONV_LONDON_S06_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "So this Kṛṣṇa consciousness movement is how to mold this life... God is also a person like you, like me. But He is very, very powerful.",
+        "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "720712_CONV_LONDON_S06_P005",
+        "paragraph_number": 5,
+        "paragraph_text_or_pointer": "Here, in our relative position, I see that I am powerful... nobody is more powerful than Him, that is God.",
+        "source_text_reference": "720712_CONV_LONDON_S06 para 5",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_720712_CONV_LONDON_S06_SEG",
+      "node_type": "LectureSegment",
+      "label": "Lecture segment S06 (London, 12 July 1972)",
+      "work_id": "720712_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_10_12",
+        "KU_2_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "parent_node_id": "720712_CONV_LONDON",
+      "source_text_reference": "720712_CONV_LONDON_S06",
+      "canonical_source_reference": "Lecture, London, 12 July 1972, segment 6",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicit from markers.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720712_CONV_LONDON_S06_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (S06)",
+      "work_id": "720712_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_10_12",
+        "KU_2_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "parent_node_id": "LECTURE_720712_CONV_LONDON_S06_SEG",
+      "source_text_reference": "720712_CONV_LONDON_S06 turn 1",
+      "canonical_source_reference": "Lecture, London, 12 July 1972, segment 6, Prabhupāda turn",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Single Prabhupāda monologue turn; speaker inferred (no explicit marker) but contextually certain.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_720712_CONV_LONDON_S06_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Similarly, this chance, this human form of body, is a junction. From animal forms of life, by gradual process of evolution, I have come to this human form of life... You can get your eternal life. That is called arthadam. That achievement you can do in this human form of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "parent_ref": "720712_CONV_LONDON_S06_P001",
+      "parent_paragraph_id": "720712_CONV_LONDON_S06_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "The human form of body is a junction reached from animal forms by gradual evolution; from here one can be promoted to higher planetary systems, the spiritual world, or eternal life — this valuable achievement is called arthadam.",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 1",
+      "summary": "Human life as a junction; its unique capacity for promotion/eternal life (arthadam).",
+      "answers_questions": [
+        "What is special about human life?",
+        "What is arthadam?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Soteriology",
+        "Anthropology of Life Forms"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_001",
+        "LECTURE_720712_CONV_LONDON_S06_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_REL_001",
+        "LECTURE_720712_CONV_LONDON_S06_REL_002"
+      ],
+      "process_chain_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in segment; arthadam defined earlier but used explicitly here.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720712_CONV_LONDON_S06_IC_002",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So anyone who is attempting to get eternal, blissful life of knowledge, he is intelligent man. Otherwise, one who is spoiling his life simply for animal propensities---eating, sleeping, mating---he's no better than animal. That's all. Cats and dog. Polished cat, polished dog maybe, but he is animal.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "parent_ref": "720712_CONV_LONDON_S06_P002",
+      "parent_paragraph_id": "720712_CONV_LONDON_S06_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "One who strives for eternal blissful life of knowledge is intelligent; one who lives only for animal propensities (eating, sleeping, mating) is no better than an animal — a 'polished' animal.",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 2",
+      "summary": "Intelligent human vs. 'polished animal' living only for bodily needs.",
+      "answers_questions": [
+        "Who is intelligent?",
+        "What makes a human no better than an animal?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_REL_003",
+        "LECTURE_720712_CONV_LONDON_S06_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated with analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720712_CONV_LONDON_S06_IC_003",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This bhāgavata-dharma means that how to get out of these four defects of material life, or four miserable condition of material life---birth, death, old age and disease---and get eternal, blissful life of knowledge. That is called bhāgavata-dharma. So it is a great science. It is not sentiment... provided he is serious about getting out of these material clutches and regain his spiritual life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "parent_ref": "720712_CONV_LONDON_S06_P003",
+      "parent_paragraph_id": "720712_CONV_LONDON_S06_P003",
+      "chunk_sequence_number": 3,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Bhāgavata-dharma is the process of getting free from the four miseries (birth, death, old age, disease) and attaining eternal blissful life of knowledge; it is a great science, not sentiment, achievable by anyone serious.",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 2-3",
+      "summary": "Definition of bhāgavata-dharma as a science of liberation from the four miseries.",
+      "answers_questions": [
+        "What is bhāgavata-dharma?",
+        "Who can achieve it?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Eschatology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_004",
+        "LECTURE_720712_CONV_LONDON_S06_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_REL_004",
+        "LECTURE_720712_CONV_LONDON_S06_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definition stated in segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720712_CONV_LONDON_S06_IC_004",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So Vedic civilization is aimed at this point... But they were concerned how to get out of these material clutches and regain our original position. That is called mukti, liberation. Liberation means to be situated in our original position.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "parent_ref": "720712_CONV_LONDON_S06_P003",
+      "parent_paragraph_id": "720712_CONV_LONDON_S06_P003",
+      "chunk_sequence_number": 4,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Vedic civilization aims at getting free from material clutches and regaining one's original position, which is called mukti (liberation); liberation means being situated in one's original constitutional position.",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+      "summary": "Vedic civilization's aim and the definition of mukti/liberation.",
+      "answers_questions": [
+        "What is the aim of Vedic civilization?",
+        "What is liberation (mukti)?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_006",
+        "LECTURE_720712_CONV_LONDON_S06_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_REL_006",
+        "LECTURE_720712_CONV_LONDON_S06_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definition of mukti stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720712_CONV_LONDON_S06_IC_005",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We are part and parcel of God. God... Just like gold and part and parcel of gold is also gold. Therefore the Vedic literature says that \"You try to understand that you are also Brahman---God is Supreme Brahman; you are also Brahman---and mold your life as Brahman.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "parent_ref": "720712_CONV_LONDON_S06_P003",
+      "parent_paragraph_id": "720712_CONV_LONDON_S06_P003",
+      "chunk_sequence_number": 5,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "The living entity is part and parcel of God and thus also Brahman, as a part of gold is also gold; God is the Supreme Brahman while the living entity is Brahman, and one should mold one's life accordingly.",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+      "summary": "Jīva as part and parcel of God / qualitatively Brahman (gold analogy), with God as Supreme Brahman.",
+      "answers_questions": [
+        "How is the living entity related to God?",
+        "Are we Brahman?"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology",
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_REL_007",
+        "LECTURE_720712_CONV_LONDON_S06_REL_017",
+        "LECTURE_720712_CONV_LONDON_S06_REL_018"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated, but jīva-tattva / Māyāvāda-sensitive wording ('you are also Brahman') requires qualified senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720712_CONV_LONDON_S06_IC_006",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So this Kṛṣṇa consciousness movement is how to mold this life to understand that we are all Brahman and our original source is the Paraṁ-brahma. Just like Arjuna accepted Kṛṣṇa, paraṁ brahma paraṁ dhāma pavitraṁ paramaṁ bhavān [Bg. 10.12]... nityo nityānāṁ cetanaś cetanānām eko bahūnāṁ vidadhāti kāmān [Kaṭha Upaniṣad 2.2.13]. \"God\" means He is also a living entity as you are, as I am... But He is very, very powerful.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_10_12",
+        "KU_2_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "parent_ref": "720712_CONV_LONDON_S06_P004",
+      "parent_paragraph_id": "720712_CONV_LONDON_S06_P004",
+      "chunk_sequence_number": 6,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "The KC movement trains one to understand all living beings as Brahman whose original source is Paraṁ-brahma, Kṛṣṇa — accepted by Arjuna (Bg 10.12) and the Vedas (Kaṭha Up 2.2.13); God is a person/living entity like us but supremely powerful.",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "summary": "Kṛṣṇa as Paraṁ-brahma and God as supreme living person, supported by Bg 10.12 and Kaṭha Upaniṣad 2.2.13.",
+      "answers_questions": [
+        "Who is the original source of all living beings?",
+        "Is God a person?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jīva-tattva",
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_009",
+        "LECTURE_720712_CONV_LONDON_S06_CL_010",
+        "LECTURE_720712_CONV_LONDON_S06_CL_011"
+      ],
+      "relationship_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_REL_008",
+        "LECTURE_720712_CONV_LONDON_S06_REL_009",
+        "LECTURE_720712_CONV_LONDON_S06_REL_010",
+        "LECTURE_720712_CONV_LONDON_S06_REL_019",
+        "LECTURE_720712_CONV_LONDON_S06_REL_020"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_INS_002"
+      ],
+      "story_or_event_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Two scriptural verses quoted explicitly; Kṛṣṇa-tattva / jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720712_CONV_LONDON_S06_IC_007",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Here, in our relative position, I see that I am powerful; somebody is less powerful than me; and somebody is more powerful than me. This is relative world. Nobody can say that \"I am the most powerful...\" Similarly, you go on searching who is the most powerful... nobody is more powerful than Him, that is God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "parent_ref": "720712_CONV_LONDON_S06_P005",
+      "parent_paragraph_id": "720712_CONV_LONDON_S06_P005",
+      "chunk_sequence_number": 7,
+      "chunk_type": "ARGUMENT_CONCLUSION",
+      "chunk_text_or_pointer": "In the relative material world power is relative and no one can claim supreme power; by searching for the progressively most powerful one arrives at God, than whom no one is more powerful.",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 5",
+      "summary": "God defined as the supreme powerful via the relativity-of-power argument.",
+      "answers_questions": [
+        "How can one recognize God?",
+        "What distinguishes God from all others?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_012"
+      ],
+      "relationship_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_REL_011",
+        "LECTURE_720712_CONV_LONDON_S06_REL_021"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Argument stated clearly and completely in segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_720712_CONV_LONDON_S06_ST_arthadam",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "arthadam",
+      "legacy_transliteration": null,
+      "base_form": "arthada",
+      "english_gloss": "that which gives (great) meaning/profit; the valuable achievement attainable in human life",
+      "grammar_note": null,
+      "source_text_reference": "720712_CONV_LONDON_S06 para 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Arthadam",
+        "Concept_HumanFormOfLife"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken; gloss given contextually here and defined in earlier segments.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720712_CONV_LONDON_S06_ST_bhagavata_dharma",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhāgavata-dharma",
+      "legacy_transliteration": null,
+      "base_form": "bhāgavata-dharma",
+      "english_gloss": "the process/duty of surrendering to God and reviving one's relationship with Him; here, freedom from the four miseries and attainment of eternal blissful life of knowledge",
+      "grammar_note": null,
+      "source_text_reference": "720712_CONV_LONDON_S06 para 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_BhagavataDharma"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term defined explicitly in segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720712_CONV_LONDON_S06_ST_mukti",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "mukti",
+      "legacy_transliteration": null,
+      "base_form": "mukti",
+      "english_gloss": "liberation; being situated in one's original constitutional position",
+      "grammar_note": null,
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Mukti",
+        "Concept_OriginalConstitutionalPosition"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Defined explicitly in segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720712_CONV_LONDON_S06_ST_brahman",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brahman",
+      "legacy_transliteration": null,
+      "base_form": "brahman",
+      "english_gloss": "spirit; the living entity is Brahman, God is Supreme Brahman (Paraṁ-brahma)",
+      "grammar_note": null,
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3-4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Brahman",
+        "Concept_ParamBrahma"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720712_CONV_LONDON_S06_ST_param_brahma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term used and contextually glossed; theologically sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720712_CONV_LONDON_S06_ST_param_brahma",
+      "applies_to_verse_ids": [
+        "BG_10_12"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "paraṁ brahma",
+      "legacy_transliteration": null,
+      "base_form": "para-brahman",
+      "english_gloss": "the Supreme Brahman; the original source of all living entities, identified as Kṛṣṇa",
+      "grammar_note": null,
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_ParamBrahma",
+        "Concept_Krishna"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720712_CONV_LONDON_S06_ST_brahman"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term used explicitly; supported by Bg 10.12 quotation.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_HumanFormOfLife",
+      "label": "Human form of life",
+      "type": "ontological_entity",
+      "aliases": [
+        "human birth",
+        "human body"
+      ],
+      "sanskrit_labels": [
+        "mānuṣa janma"
+      ],
+      "description": "The human form of body, described as a 'junction' reached from animal forms by gradual evolution, uniquely capable of spiritual achievement.",
+      "canonical_definition": "The rarely obtained human embodiment from which the soul can be promoted to higher planets, the spiritual world, or eternal life.",
+      "definition_source_refs": [
+        "720712_CONV_LONDON_S06 para 1"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 1-2"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720712_CONV_LONDON_S06_ST_arthadam"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_001",
+        "LECTURE_720712_CONV_LONDON_S06_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Anthropology of Life Forms",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HumanLife",
+        "Concept_HumanBirth"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept of segment, directly described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Arthadam",
+      "label": "Arthadam (valuable achievement of human life)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "meaningful gain",
+        "spiritual profit"
+      ],
+      "sanskrit_labels": [
+        "arthadam"
+      ],
+      "description": "The great profit/achievement — promotion to higher planets, the spiritual world, or eternal life — attainable uniquely in the human form.",
+      "canonical_definition": "That which affords meaningful (spiritual) benefit, achievable in the human form of life.",
+      "definition_source_refs": [
+        "720712_CONV_LONDON_S06 para 1"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 1"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720712_CONV_LONDON_S06_ST_arthadam"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualProfit"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term used; gloss carried from earlier segments.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhagavataDharma",
+      "label": "Bhāgavata-dharma",
+      "type": "practice",
+      "aliases": [
+        "devotional science",
+        "process of surrender to God"
+      ],
+      "sanskrit_labels": [
+        "bhāgavata-dharma"
+      ],
+      "description": "The science of getting free from the four miseries of material life and attaining eternal blissful life of knowledge by reviving one's relationship with God.",
+      "canonical_definition": "The process of liberation from material miseries and attainment of eternal blissful life of knowledge; a great science, not sentiment.",
+      "definition_source_refs": [
+        "720712_CONV_LONDON_S06 para 2"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 2-3"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720712_CONV_LONDON_S06_ST_bhagavata_dharma"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_004",
+        "LECTURE_720712_CONV_LONDON_S06_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavataDharma_canonical"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Defined explicitly in segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Evolution",
+      "label": "Gradual evolution through species",
+      "type": "process",
+      "aliases": [
+        "transmigration through species",
+        "gradual process of evolution"
+      ],
+      "sanskrit_labels": [],
+      "description": "The gradual movement of the soul through animal forms of life up to the human form.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Anthropology of Life Forms",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpeciesEvolution"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced within the junction description.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HigherPlanetarySystem",
+      "label": "Higher planetary systems",
+      "type": "place",
+      "aliases": [
+        "higher planets"
+      ],
+      "sanskrit_labels": [],
+      "description": "Higher material destinations to which one may be promoted from the human form.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Mentioned as a possible destination.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualWorld",
+      "label": "Spiritual world",
+      "type": "place",
+      "aliases": [
+        "spiritual kingdom"
+      ],
+      "sanskrit_labels": [],
+      "description": "The transcendental destination to which one may be promoted, associated with eternal life.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vaikuntha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Mentioned as a possible destination.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_EternalLife",
+      "label": "Eternal blissful life of knowledge",
+      "type": "state",
+      "aliases": [
+        "eternal life",
+        "sac-cid-ananda life"
+      ],
+      "sanskrit_labels": [],
+      "description": "The eternal, blissful life of knowledge that is the goal attainable in the human form, contrasted with the four miseries of material life.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 1-2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_002",
+        "LECTURE_720712_CONV_LONDON_S06_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Repeatedly named as the goal in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FourMiseriesOfMaterialLife",
+      "label": "Four miseries of material life",
+      "type": "domain_concept",
+      "aliases": [
+        "birth death old age disease",
+        "four defects of material life"
+      ],
+      "sanskrit_labels": [],
+      "description": "The four miserable conditions of material existence: birth, death, old age, and disease.",
+      "canonical_definition": "Birth, death, old age, and disease — the fourfold suffering of embodied material life.",
+      "definition_source_refs": [
+        "720712_CONV_LONDON_S06 para 2"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_JanmaMrtyuJaraVyadhi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Mukti",
+      "label": "Mukti (liberation)",
+      "type": "state",
+      "aliases": [
+        "liberation"
+      ],
+      "sanskrit_labels": [
+        "mukti"
+      ],
+      "description": "Liberation, defined as being situated in one's original constitutional position.",
+      "canonical_definition": "To be situated in one's original (constitutional, spiritual) position.",
+      "definition_source_refs": [
+        "720712_CONV_LONDON_S06 para 3"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 3"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720712_CONV_LONDON_S06_ST_mukti"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_007"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Liberation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined; liberation is doctrinally sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_OriginalConstitutionalPosition",
+      "label": "Original constitutional position",
+      "type": "state",
+      "aliases": [
+        "original position",
+        "spiritual position"
+      ],
+      "sanskrit_labels": [
+        "svarūpa"
+      ],
+      "description": "The living entity's original spiritual position as part and parcel of God, regained through liberation.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_006",
+        "LECTURE_720712_CONV_LONDON_S06_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_007"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Soteriology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Svarupa"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as the goal of liberation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahman",
+      "label": "Brahman (spirit; the living entity as Brahman)",
+      "type": "theological_entity",
+      "aliases": [
+        "spirit soul"
+      ],
+      "sanskrit_labels": [
+        "brahman"
+      ],
+      "description": "Spirit; the living entity is Brahman as part and parcel of the Supreme Brahman, qualitatively one but quantitatively subordinate.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 3-4"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720712_CONV_LONDON_S06_ST_brahman"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_008",
+        "LECTURE_720712_CONV_LONDON_S06_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_008"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_INS_002"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology",
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Brahman_canonical"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva / Māyāvāda-sensitive; must preserve distinction from Supreme Brahman.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ParamBrahma",
+      "label": "Paraṁ-brahma (Supreme Brahman)",
+      "type": "theological_entity",
+      "aliases": [
+        "Para-brahman",
+        "Supreme Brahman"
+      ],
+      "sanskrit_labels": [
+        "paraṁ brahma"
+      ],
+      "description": "The Supreme Brahman, the original source of all living entities, identified as Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 4"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720712_CONV_LONDON_S06_ST_param_brahma"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_009",
+        "LECTURE_720712_CONV_LONDON_S06_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_010"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jīva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ParaBrahman"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa-tattva sensitive; supported by Bg 10.12.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IndividualSoul",
+      "label": "Individual soul / living entity (part and parcel of God)",
+      "type": "theological_entity",
+      "aliases": [
+        "jīva",
+        "living entity",
+        "spirit soul"
+      ],
+      "sanskrit_labels": [
+        "jīva",
+        "ātmā"
+      ],
+      "description": "The living entity, eternally part and parcel of God, qualitatively Brahman but subordinate to and distinct from the Supreme.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 3-4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_008"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_INS_002"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Jiva",
+        "Concept_LivingEntity"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva core concept; distinction from Supreme must be preserved.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (Supreme Personality of Godhead)",
+      "type": "theological_entity",
+      "aliases": [
+        "God",
+        "Supreme Lord",
+        "Bhagavān"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, identified as Paraṁ-brahma and the supreme powerful person, the original source of all living entities.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 4-5"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720712_CONV_LONDON_S06_ST_param_brahma"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_010",
+        "LECTURE_720712_CONV_LONDON_S06_CL_011"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_010",
+        "LECTURE_720712_CONV_LONDON_S06_EV_011"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna_canonical"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa-tattva; supported by Bg 10.12.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Arjuna",
+      "label": "Arjuna",
+      "type": "person",
+      "aliases": [
+        "Dhanañjaya",
+        "Pārtha"
+      ],
+      "sanskrit_labels": [
+        "arjuna"
+      ],
+      "description": "The devotee who accepted Kṛṣṇa as Paraṁ-brahma in the Bhagavad-gītā (Bg 10.12), cited here as scriptural precedent.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_010"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Arjuna_canonical"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly as accepting Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremePowerful",
+      "label": "God as the supreme powerful",
+      "type": "theological_entity",
+      "aliases": [
+        "the most powerful",
+        "supreme power"
+      ],
+      "sanskrit_labels": [],
+      "description": "The defining feature of God: the person than whom no one is more powerful, arrived at by searching the relative gradations of power.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "720712_CONV_LONDON_S06 para 5"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 4-5"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_011",
+        "LECTURE_720712_CONV_LONDON_S06_CL_012"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_012"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_INS_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly argued definition in segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VedicCivilization",
+      "label": "Vedic civilization",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Civilization aimed at liberation from material clutches rather than industrial/material enterprise.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Described directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousnessMovement",
+      "label": "Kṛṣṇa consciousness movement",
+      "type": "domain_concept",
+      "aliases": [
+        "KC movement"
+      ],
+      "sanskrit_labels": [],
+      "description": "The movement that trains one to mold life so as to understand all beings as Brahman whose original source is Paraṁ-brahma.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_009"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_INS_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Described directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AnimalPropensities",
+      "label": "Animal propensities (eating, sleeping, mating)",
+      "type": "domain_concept",
+      "aliases": [
+        "bodily propensities"
+      ],
+      "sanskrit_labels": [],
+      "description": "The bodily activities shared with animals; living only for them reduces a human to a 'polished animal'.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S06 para 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_720712_CONV_LONDON_S06_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "this human form of body, is a junction. From animal forms of life, by gradual process of evolution, I have come to this human form of life. Now I have to make out next what life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "claim_text": "The human form of life is a junction reached from animal forms by gradual evolution, where the soul must determine its next destination.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 1",
+      "basis_chunk_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720712_CONV_LONDON_S06_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You can promote yourself to the higher planetary system. You can promote yourself to the spiritual world. You can get your eternal life. That is called arthadam.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "claim_text": "In the human form one can be promoted to higher planetary systems, to the spiritual world, or to eternal life — this achievement is called arthadam.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 1",
+      "basis_chunk_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720712_CONV_LONDON_S06_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "anyone who is attempting to get eternal, blissful life of knowledge, he is intelligent man. Otherwise, one who is spoiling his life simply for animal propensities---eating, sleeping, mating---he's no better than animal.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "claim_text": "One who strives for eternal blissful life of knowledge is intelligent; one who spoils life only on animal propensities (eating, sleeping, mating) is no better than an animal.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 2",
+      "basis_chunk_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720712_CONV_LONDON_S06_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This bhāgavata-dharma means that how to get out of these four defects of material life... birth, death, old age and disease---and get eternal, blissful life of knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "claim_text": "Bhāgavata-dharma is the process of getting out of the four miseries of material life (birth, death, old age, disease) and attaining eternal blissful life of knowledge.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 2",
+      "basis_chunk_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definition.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720712_CONV_LONDON_S06_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So it is a great science. It is not sentiment... And anyone can achieve this benefit in this human form of life. Anyone... provided he is serious about getting out of these material clutches and regain his spiritual life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "claim_text": "Bhāgavata-dharma is a great science, not sentiment, and anyone serious about getting out of material clutches can achieve it in the human form of life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+      "basis_chunk_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720712_CONV_LONDON_S06_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So Vedic civilization is aimed at this point. Therefore you don't find in the Vedic civilization industrial enterprise... But they were concerned how to get out of these material clutches and regain our original position. That is called mukti, liberation.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "claim_text": "Vedic civilization is aimed at getting out of material clutches and regaining the original position (mukti), rather than at industrial/material enterprise.",
+      "claim_type": "sociological",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+      "basis_chunk_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720712_CONV_LONDON_S06_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Liberation means to be situated in our original position.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "claim_text": "Liberation (mukti) means to be situated in one's original constitutional position.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+      "basis_chunk_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_007"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definition; doctrinally sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720712_CONV_LONDON_S06_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "We are part and parcel of God... Just like gold and part and parcel of gold is also gold. Therefore the Vedic literature says... \"you are also Brahman---God is Supreme Brahman; you are also Brahman---and mold your life as Brahman.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "claim_text": "The living entity is part and parcel of God and therefore also Brahman, as a part of gold is also gold; God is the Supreme Brahman while the living entity is Brahman.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+      "basis_chunk_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_008"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology",
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva / Māyāvāda-sensitive; qualitative-oneness-with-quantitative-distinction must be preserved to avoid impersonalist misreading.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720712_CONV_LONDON_S06_CL_009",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So this Kṛṣṇa consciousness movement is how to mold this life to understand that we are all Brahman and our original source is the Paraṁ-brahma.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "claim_text": "The Kṛṣṇa consciousness movement trains one to understand that all living beings are Brahman and that their original source is the Paraṁ-brahma.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "basis_chunk_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_009"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Theology / Bhagavat-tattva",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; jīva/Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720712_CONV_LONDON_S06_CL_010",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Just like Arjuna accepted Kṛṣṇa, paraṁ brahma paraṁ dhāma pavitraṁ paramaṁ bhavān [Bg. 10.12] = \"Kṛṣṇa, You are Para-brahman.\" That is accepted by the Vedas.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_10_12",
+        "KU_2_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "claim_text": "Kṛṣṇa is Paraṁ-brahma (the Supreme Brahman), as accepted by Arjuna (Bg 10.12) and confirmed by the Vedas.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "basis_chunk_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_010"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Supported by quoted Bg 10.12; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720712_CONV_LONDON_S06_CL_011",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "\"God\" means He is also a living entity as you are, as I am... similarly, God is also a person like you, like me. But He is very, very powerful.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "KU_2_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "claim_text": "God is also a person / living entity like the individual living beings, but He is supremely powerful.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "basis_chunk_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_011"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Supported by Kaṭha Upaniṣad 2.2.13; personalism / God-jīva distinction sensitive (chief living entity among living entities).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720712_CONV_LONDON_S06_CL_012",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This is relative world. Nobody can say that \"I am the most powerful...\" Similarly, you go on searching who is the most powerful... nobody is more powerful than Him, that is God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "claim_text": "In the relative material world power is relative and no one can claim to be the most powerful; God is He than whom no one is more powerful.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 5",
+      "basis_chunk_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_012"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Argument stated completely.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_720712_CONV_LONDON_S06_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720712_CONV_LONDON_S06_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct speaker-claim link.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_HumanFormOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Arthadam",
+      "target_node_type": "Concept",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Human life yields arthadam per segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_720712_CONV_LONDON_S06_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720712_CONV_LONDON_S06_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct speaker-claim link.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_720712_CONV_LONDON_S06_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720712_CONV_LONDON_S06_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct speaker-claim link.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_BhagavataDharma",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Mukti",
+      "target_node_type": "Concept",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 2-3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Bhāgavata-dharma frees from miseries → liberation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_VedicCivilization",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Mukti",
+      "target_node_type": "Concept",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Vedic civilization aimed at mukti.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_008"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "'We are part and parcel of God.'",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Part-and-parcel: qualitative oneness with quantitative distinction; not identity.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_008",
+      "applies_to_verse_ids": [
+        "BG_10_12"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_720712_CONV_LONDON_S06_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_720712_CONV_LONDON_S06_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_010"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Bg 10.12 quoted in segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_009",
+      "applies_to_verse_ids": [
+        "BG_10_12"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_720712_CONV_LONDON_S06_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_720712_CONV_LONDON_S06_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_010"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse adduced to support Kṛṣṇa=Paraṁ-brahma.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_010",
+      "applies_to_verse_ids": [
+        "KU_2_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_720712_CONV_LONDON_S06_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_720712_CONV_LONDON_S06_CL_011",
+      "target_node_type": "Claim",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_011"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Kaṭha Up 2.2.13 adduced for God as chief eternal living being.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_720712_CONV_LONDON_S06_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720712_CONV_LONDON_S06_CL_012",
+      "target_node_type": "Claim",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_012"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct speaker-claim link.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_Evolution",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_HumanFormOfLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Gradual evolution reaches the human form.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_HumanFormOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_SpiritualWorld",
+      "target_node_type": "Concept",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Promotion to spiritual world possible from human form.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_HumanFormOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_HigherPlanetarySystem",
+      "target_node_type": "Concept",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Promotion to higher planets possible from human form.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_AnimalPropensities",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_BhagavataDharma",
+      "target_node_type": "Concept",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Living only for animal propensities is contrasted with the human mission of bhāgavata-dharma.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_Mukti",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_OriginalConstitutionalPosition",
+      "target_node_type": "Concept",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_007"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Liberation explicitly defined as original position.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_Brahman",
+      "target_node_type": "Concept",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_008"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "'You are also Brahman' — living entity is Brahman qualitatively; distinction from Supreme Brahman must be preserved.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Must not be read as impersonal identity with the Supreme.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_ParamBrahma",
+      "target_node_type": "Concept",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_009"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "'our original source is the Paraṁ-brahma' — soul subordinate to Supreme Brahman.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_019",
+      "applies_to_verse_ids": [
+        "BG_10_12"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_ParamBrahma",
+      "target_node_type": "Concept",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_010"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa accepted as Paraṁ-brahma (Bg 10.12).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_SupremePowerful",
+      "target_node_type": "Concept",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4-5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_012"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "God defined as the supreme powerful person.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousnessMovement",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_OriginalConstitutionalPosition",
+      "target_node_type": "Concept",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_009"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "KC movement molds life to realize Brahman identity / original source.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_FourMiseriesOfMaterialLife",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_EternalLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Freedom from four miseries → eternal blissful life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_720712_CONV_LONDON_S06_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_720712_CONV_LONDON_S06_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_008"
+      ],
+      "domain_tags": [
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Gold analogy illustrates jīva being Brahman.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_720712_CONV_LONDON_S06_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_720712_CONV_LONDON_S06_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 2",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "'Polished cat/dog' illustrates a materially refined but spiritually ignorant human.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_720712_CONV_LONDON_S06_AN_003",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_720712_CONV_LONDON_S06_CL_012",
+      "target_node_type": "Claim",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 5",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_012"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Searching the relative gradations of power illustrates how to recognize God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_720712_CONV_LONDON_S06_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_720712_CONV_LONDON_S06_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim refutes the notion that living for bodily needs is advanced civilization.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_027",
+      "applies_to_verse_ids": [
+        "BG_10_12"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_720712_CONV_LONDON_S06_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Arjuna",
+      "target_node_type": "Concept",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_010"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Arjuna is the character accepting Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_028",
+      "applies_to_verse_ids": [
+        "BG_10_12"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_720712_CONV_LONDON_S06_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_EV_010"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa is accepted as Paraṁ-brahma in the referenced episode.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720712_CONV_LONDON_S06_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_720712_CONV_LONDON_S06_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_720712_CONV_LONDON_S06_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "720712_CONV_LONDON_S06",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_720712_CONV_LONDON_S06_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 1",
+      "canonical_source_reference": "Lecture, London, 12 July 1972, segment 6",
+      "raw_text_pointer": "this human form of body, is a junction. From animal forms of life, by gradual process of evolution, I have come to this human form of life.",
+      "short_evidence_phrase": "human form of body is a junction",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from segment.",
+      "review_priority": "P2_MEDIUM"
+    },
+    {
+      "evidence_id": "LECTURE_720712_CONV_LONDON_S06_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 1",
+      "canonical_source_reference": "Lecture, London, 12 July 1972, segment 6",
+      "raw_text_pointer": "this human form of body, is a junction. From animal forms of life, by gradual process of evolution, I have come to this human form of life.",
+      "short_evidence_phrase": "human form of body is a junction",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720712_CONV_LONDON_S06_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 1",
+      "canonical_source_reference": "Lecture, London, 12 July 1972, segment 6",
+      "raw_text_pointer": "You can promote yourself to the higher planetary system. You can promote yourself to the spiritual world. You can get your eternal life. That is called arthadam.",
+      "short_evidence_phrase": "promotion / eternal life = arthadam",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720712_CONV_LONDON_S06_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 2",
+      "canonical_source_reference": "Lecture, London, 12 July 1972, segment 6",
+      "raw_text_pointer": "one who is spoiling his life simply for animal propensities---eating, sleeping, mating---he's no better than animal... Polished cat, polished dog maybe, but he is animal.",
+      "short_evidence_phrase": "polished cat, polished dog... but he is animal",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720712_CONV_LONDON_S06_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 2",
+      "canonical_source_reference": "Lecture, London, 12 July 1972, segment 6",
+      "raw_text_pointer": "This bhāgavata-dharma means that how to get out of these four defects of material life... birth, death, old age and disease---and get eternal, blissful life of knowledge.",
+      "short_evidence_phrase": "bhāgavata-dharma = freedom from four miseries",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720712_CONV_LONDON_S06_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+      "canonical_source_reference": "Lecture, London, 12 July 1972, segment 6",
+      "raw_text_pointer": "So it is a great science. It is not sentiment... And anyone can achieve this benefit in this human form of life.",
+      "short_evidence_phrase": "a great science, not sentiment",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720712_CONV_LONDON_S06_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+      "canonical_source_reference": "Lecture, London, 12 July 1972, segment 6",
+      "raw_text_pointer": "So Vedic civilization is aimed at this point. Therefore you don't find in the Vedic civilization industrial enterprise... concerned how to get out of these material clutches and regain our original position.",
+      "short_evidence_phrase": "Vedic civilization aimed at regaining original position",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim from segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720712_CONV_LONDON_S06_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+      "canonical_source_reference": "Lecture, London, 12 July 1972, segment 6",
+      "raw_text_pointer": "That is called mukti, liberation. Liberation means to be situated in our original position.",
+      "short_evidence_phrase": "Liberation means to be situated in our original position",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim definition from segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720712_CONV_LONDON_S06_EV_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+      "canonical_source_reference": "Lecture, London, 12 July 1972, segment 6",
+      "raw_text_pointer": "We are part and parcel of God... Just like gold and part and parcel of gold is also gold... \"you are also Brahman---God is Supreme Brahman; you are also Brahman---and mold your life as Brahman.\"",
+      "short_evidence_phrase": "part and parcel of God; gold is also gold; you are also Brahman",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720712_CONV_LONDON_S06_EV_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "canonical_source_reference": "Lecture, London, 12 July 1972, segment 6",
+      "raw_text_pointer": "So this Kṛṣṇa consciousness movement is how to mold this life to understand that we are all Brahman and our original source is the Paraṁ-brahma.",
+      "short_evidence_phrase": "we are all Brahman and our original source is the Paraṁ-brahma",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim; jīva/Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720712_CONV_LONDON_S06_EV_010",
+      "applies_to_verse_ids": [
+        "BG_10_12"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "canonical_source_reference": "Bhagavad-gītā 10.12 (quoted)",
+      "raw_text_pointer": "paraṁ brahma paraṁ dhāma pavitraṁ paramaṁ bhavān [Bg. 10.12] = \"Kṛṣṇa, You are Para-brahman.\"",
+      "short_evidence_phrase": "paraṁ brahma paraṁ dhāma pavitraṁ paramaṁ bhavān",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim; quoted-source authority P0A (Prabhupāda-commented BG).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720712_CONV_LONDON_S06_EV_011",
+      "applies_to_verse_ids": [
+        "KU_2_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "canonical_source_reference": "Kaṭha Upaniṣad 2.2.13 (quoted)",
+      "raw_text_pointer": "nityo nityānāṁ cetanaś cetanānām eko bahūnāṁ vidadhāti kāmān [Kaṭha Upaniṣad 2.2.13]",
+      "short_evidence_phrase": "nityo nityānāṁ cetanaś cetanānām",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Upaniṣadic verse quoted verbatim; quoted-source authority S1.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720712_CONV_LONDON_S06_EV_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 5",
+      "canonical_source_reference": "Lecture, London, 12 July 1972, segment 6",
+      "raw_text_pointer": "Similarly, you go on searching who is the most powerful. If you are fortunate enough, if you can find out such a person the most powerful, nobody is more powerful than Him, that is God.",
+      "short_evidence_phrase": "nobody is more powerful than Him, that is God",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim argument from segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_720712_CONV_LONDON_S06_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_10_12"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bg. 10.12",
+      "citation_text_or_pointer": "720712_CONV_LONDON_S06 para 4",
+      "quoted_text_as_appears": "paraṁ brahma paraṁ dhāma pavitraṁ paramaṁ bhavān",
+      "quoted_text_iast": "paraṁ brahma paraṁ dhāma pavitraṁ paramaṁ bhavān",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Kṛṣṇa, You are Para-brahman (the Supreme Brahman, supreme abode, supremely pure).",
+      "citation_marker_text": "[Bg. 10.12]",
+      "appears_in_paragraph_id": "720712_CONV_LONDON_S06_P004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_ParamBrahma",
+        "Concept_Arjuna"
+      ],
+      "normalized_reference_candidate": "BG_10_12",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (verse spoken by Arjuna); translation/purport by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "paraṁ brahma paraṁ dhāma",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_10_12",
+      "linked_prabhupada_translation_node_candidate_id": "BG_10_12_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_10_12_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_10_12"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse partially quoted; reference explicit; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_720712_CONV_LONDON_S06_CIT_002",
+      "applies_to_verse_ids": [
+        "KU_2_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Kaṭha Upaniṣad",
+      "source_reference": "Kaṭha Upaniṣad 2.2.13",
+      "citation_text_or_pointer": "720712_CONV_LONDON_S06 para 4",
+      "quoted_text_as_appears": "nityo nityānāṁ cetanaś cetanānām eko bahūnāṁ vidadhāti kāmān",
+      "quoted_text_iast": "nityo nityānāṁ cetanaś cetanānām eko bahūnāṁ vidadhāti kāmān",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[Kaṭha Upaniṣad 2.2.13]",
+      "appears_in_paragraph_id": "720712_CONV_LONDON_S06_P004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_SupremePowerful",
+        "Concept_IndividualSoul"
+      ],
+      "normalized_reference_candidate": "KU_2_2_13",
+      "quoted_source_work_type": "upanisad",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "nityo nityānāṁ cetanaś cetanānām",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Kaṭha Upaniṣad",
+      "canonical_passage_candidate_id": "KU_2_2_13",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "KU_2_2_13"
+      ],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted verbatim with explicit reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_720712_CONV_LONDON_S06_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Gold and part of gold",
+      "source_domain": "Material substance (gold and its portion)",
+      "target_domain": "God and the living entity (Brahman)",
+      "analogy_summary": "As a part and parcel of gold is also gold, the living entity as part and parcel of God is also Brahman.",
+      "illustrates_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_IndividualSoul",
+        "Concept_Brahman",
+        "Concept_ParamBrahma"
+      ],
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3",
+      "limitations": "Illustrates qualitative sameness only; unlike inert gold, God and the living entity are conscious persons, and the part remains quantitatively subordinate and distinct from the whole — not identical with the Supreme as Māyāvāda would claim.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy stated explicitly.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_720712_CONV_LONDON_S06_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Polished cat, polished dog",
+      "source_domain": "A refined/groomed animal",
+      "target_domain": "A materially advanced human living only for bodily needs",
+      "analogy_summary": "A human who lives only for eating, sleeping, and mating — however materially refined — remains an animal, like a 'polished' cat or dog.",
+      "illustrates_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_AnimalPropensities",
+        "Concept_HumanFormOfLife"
+      ],
+      "source_text_reference": "720712_CONV_LONDON_S06 para 2",
+      "limitations": "Points to spiritual negligence, not a denial of the special human capacity for God consciousness; it does not say humans are literally animals.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy stated explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_720712_CONV_LONDON_S06_AN_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Searching for the most powerful",
+      "source_domain": "Relative gradations of power among persons",
+      "target_domain": "Recognition of God as the supremely powerful",
+      "analogy_summary": "Just as in the world one finds progressively more powerful persons, by continuing the search one arrives at the supremely powerful person, than whom none is greater — that is God.",
+      "illustrates_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_SupremePowerful",
+        "Concept_Krishna"
+      ],
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4-5",
+      "limitations": "Power is only one of God's opulences; the comparison establishes God's supremacy of power but does not exhaust His full personal nature.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy stated explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_720712_CONV_LONDON_S06_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Material comfort/propensities constitute advanced human civilization",
+      "view_summary": "The view that a human life devoted only to eating, sleeping, and mating — however materially refined — is advanced or sufficient.",
+      "who_or_what_holds_view": "Materialistic/modern civilization (implied)",
+      "refuted_by_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_004",
+        "LECTURE_720712_CONV_LONDON_S06_CL_005"
+      ],
+      "source_text_reference": "720712_CONV_LONDON_S06 para 2",
+      "refutation_reason": "Such activities are shared with animals; the special human capacity is to understand God, so a life limited to bodily needs makes one 'no better than animal'.",
+      "domain_tags": [
+        "Ethics and Character",
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Refutation clearly implied by the 'polished animal' teaching.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_720712_CONV_LONDON_S06_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Evolutionary junction and onward destiny",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "720712_CONV_LONDON_S06 para 1",
+      "central_claim_id": "LECTURE_720712_CONV_LONDON_S06_CL_001",
+      "related_concept_ids": [
+        "Concept_Evolution",
+        "Concept_HumanFormOfLife",
+        "Concept_HigherPlanetarySystem",
+        "Concept_SpiritualWorld",
+        "Concept_EternalLife"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Soteriology",
+        "Anthropology of Life Forms"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_720712_CONV_LONDON_S06_PC_001_STEP_001",
+          "step_label": "animal forms of life",
+          "step_description": "The soul passes through animal forms of life by gradual evolution.",
+          "source_text_reference": "720712_CONV_LONDON_S06 para 1",
+          "related_concept_ids": [
+            "Concept_Evolution"
+          ],
+          "leads_to_step_id": "LECTURE_720712_CONV_LONDON_S06_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_720712_CONV_LONDON_S06_PC_001_STEP_002",
+          "step_label": "human form (junction)",
+          "step_description": "The soul reaches the human form of life, a junction where the next destination is decided.",
+          "source_text_reference": "720712_CONV_LONDON_S06 para 1",
+          "related_concept_ids": [
+            "Concept_HumanFormOfLife"
+          ],
+          "leads_to_step_id": "LECTURE_720712_CONV_LONDON_S06_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_720712_CONV_LONDON_S06_PC_001_STEP_003",
+          "step_label": "choice of destination (arthadam)",
+          "step_description": "From the human form one may be promoted to higher planetary systems, to the spiritual world, or attain eternal life — the achievement called arthadam.",
+          "source_text_reference": "720712_CONV_LONDON_S06 para 1",
+          "related_concept_ids": [
+            "Concept_HigherPlanetarySystem",
+            "Concept_SpiritualWorld",
+            "Concept_EternalLife",
+            "Concept_Arthadam"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence explicitly described in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_720712_CONV_LONDON_S06_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Seriously endeavour in the human form of life to get out of material clutches and regain one's spiritual (original) position, rather than spoiling life on bodily propensities.",
+      "basis_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_003",
+        "LECTURE_720712_CONV_LONDON_S06_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavataDharma",
+        "Concept_Mukti",
+        "Concept_HumanFormOfLife"
+      ],
+      "source_text_reference": "720712_CONV_LONDON_S06 para 2-3",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "study_material"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical conclusion of the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720712_CONV_LONDON_S06_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that you are Brahman (part and parcel of God, whose original source is the Paraṁ-brahma) and mold your life accordingly.",
+      "basis_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_008",
+        "LECTURE_720712_CONV_LONDON_S06_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_Brahman",
+        "Concept_IndividualSoul",
+        "Concept_ParamBrahma",
+        "Concept_KrishnaConsciousnessMovement"
+      ],
+      "source_text_reference": "720712_CONV_LONDON_S06 para 3-4",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "class_material"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct instruction from Vedic literature as cited; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720712_CONV_LONDON_S06_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Go on searching for the supremely powerful person; the one than whom no one is more powerful is God.",
+      "basis_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_SupremePowerful",
+        "Concept_Krishna"
+      ],
+      "source_text_reference": "720712_CONV_LONDON_S06 para 5",
+      "application_domains": [
+        "preaching_content",
+        "class_material"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical epistemic method stated in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_720712_CONV_LONDON_S06_ST_001",
+      "applies_to_verse_ids": [
+        "BG_10_12"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S06"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Arjuna accepts Kṛṣṇa as Paraṁ-brahma",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Śrīla Prabhupāda references the Bhagavad-gītā episode in which Arjuna accepts Kṛṣṇa as Paraṁ-brahma (Bg 10.12), cited as precedent confirmed by the Vedas.",
+      "characters_or_persons": [
+        "Arjuna",
+        "Kṛṣṇa"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "720712_CONV_LONDON_S06 para 4",
+      "teaching_purpose": "supports_preaching",
+      "related_claim_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_Arjuna",
+        "Concept_Krishna",
+        "Concept_ParamBrahma"
+      ],
+      "related_verse_ids": [
+        "BG_10_12"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_IC_006"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Brief scriptural reference used to establish Kṛṣṇa's supremacy; supported by quoted Bg 10.12.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "A brief reference rather than a full narration; doctrinal weight rests on the quoted verse (Bg 10.12, P0A), not on the conversational framing.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ontology",
+    "Soteriology",
+    "Eschatology",
+    "Jīva-tattva",
+    "Theology / Bhagavat-tattva",
+    "Bhakti Science",
+    "Psychology",
+    "Ethics and Character",
+    "Sociology",
+    "Epistemology",
+    "Comparative Philosophy",
+    "Scriptural Citation Layer",
+    "Anthropology of Life Forms",
+    "Cosmology",
+    "Preaching and Mission Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_720712_CONV_LONDON_S06_SF_001",
+      "topic": "jiva-tattva / Mayavada risk",
+      "detail": "'You are also Brahman' / 'we are all Brahman' must be read as qualitative oneness with quantitative distinction (part and parcel, subordinate to Paraṁ-brahma), not impersonal identity with the Supreme.",
+      "related_node_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_008",
+        "LECTURE_720712_CONV_LONDON_S06_CL_009",
+        "LECTURE_720712_CONV_LONDON_S06_AN_001",
+        "Concept_Brahman",
+        "Concept_IndividualSoul"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_720712_CONV_LONDON_S06_SF_002",
+      "topic": "Krishna-tattva",
+      "detail": "Kṛṣṇa identified as Paraṁ-brahma and God as a person/living entity among living entities; requires senior review to preserve the Lord's distinction from and supremacy over the jīvas.",
+      "related_node_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_010",
+        "LECTURE_720712_CONV_LONDON_S06_CL_011",
+        "Concept_Krishna",
+        "Concept_ParamBrahma",
+        "Concept_SupremePowerful"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_720712_CONV_LONDON_S06_SF_003",
+      "topic": "liberation / mukti",
+      "detail": "Mukti defined as being situated in one's original constitutional position; liberation is a sensitive topic requiring senior review.",
+      "related_node_ids": [
+        "LECTURE_720712_CONV_LONDON_S06_CL_007",
+        "Concept_Mukti"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "Timestamps are null in the input manifest; timestamp_status set to PENDING_ALIGNMENT. Segment-prefixed stable IDs and paragraph pointers preserve alignment.",
+      "impact": "none",
+      "action_required": "later_timestamp_alignment"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "scriptural_source_nodes.char_start_in_paragraph/char_end_in_paragraph",
+      "description": "Character offsets within paragraphs were not supplied; paragraph ids are recorded instead.",
+      "impact": "low",
+      "action_required": "optional_offset_backfill"
+    },
+    {
+      "gap_type": "input_file_trace",
+      "layer_or_field": "input_file_trace",
+      "description": "No input file name/hash supplied; traceability limited to segment id and paragraph ids.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "Target segment S06 contains no audience Q&A (has_audience_qa=false); it is a single Prabhupāda teaching turn. Q&A appears in later segments (S07-S09).",
+      "impact": "none",
+      "action_required": "none"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input speaker_turn T001 carried authority_code P0B, but the lecture manifest/authority_profile for this CONV_LONDON unit is P0C (SRILA_PRABHUPADA_CONVERSATIONAL class). Per the mandatory inheritance rule, all extracted nodes were emitted as P0C and NOT upgraded to P0B. A human may decide whether a monologue-style address within a conversation unit deserves P0B; the pipeline must not act on this silently.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment contains jīva-tattva / Māyāvāda-sensitive ('you are also Brahman'), Kṛṣṇa-tattva (Kṛṣṇa=Paraṁ-brahma; God as person), and liberation (mukti) material; all affected nodes carry senior_review_required=true.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "RISKY_SIDDHANTA_PHRASE",
+      "detail": "'we are all Brahman' / 'you are also Brahman' can be misread as impersonal oneness; source qualifies it with part-and-parcel, gold analogy, Paraṁ-brahma as original source, and God as the supreme powerful person — distinction preserved.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Speaker turn marked turn_status INFERRED_NO_EXPLICIT_MARKER in the manifest; speaker inferred as Prabhupāda from context (contextually certain, single monologue turn).",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": [
+      "Authority downgraded/held at P0C per manifest despite P0B on input turn; see validation_warnings."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 20,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 16,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority held at P0C per manifest (input turn said P0B) — AUTHORITY_ESCALATION_SUGGESTED."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "WARNING",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority_code held at P0C per manifest though input speaker_turn specified P0B; flagged for senior decision.",
+      "Multiple jīva/Kṛṣṇa-tattva and liberation nodes require senior review before canonical import."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_720712_CONV_LONDON_S06_XL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_720712_CONV_LONDON_S06_CL_002",
+      "to_segment_id": "720712_CONV_LONDON_S04",
+      "to_reference_hint": "arthadam defined in S03/S04 (durlabhaṁ mānuṣaṁ janma tad apy adhruvam arthadam, SB 7.6.1)",
+      "evidence_span_or_pointer": "720712_CONV_LONDON_S06 para 1: 'That is called arthadam.'",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The term 'arthadam' used here was defined in earlier segments; segment relies on that prior definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_720712_CONV_LONDON_S06_XL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_720712_CONV_LONDON_S06_CL_004",
+      "to_segment_id": "720712_CONV_LONDON_S04",
+      "to_reference_hint": "bhāgavata-dharma as the process of understanding God, developed across S01-S05",
+      "evidence_span_or_pointer": "720712_CONV_LONDON_S06 para 2: 'This bhāgavata-dharma means...'",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Bhāgavata-dharma is the lecture's running theme; S06 continues and refines its definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_720712_CONV_LONDON_S06_XL_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_720712_CONV_LONDON_S06_CL_010",
+      "to_segment_id": "720712_CONV_LONDON_S07",
+      "to_reference_hint": "S07 continues on Kṛṣṇa as supreme (īśvaraḥ paramaḥ kṛṣṇaḥ [Bs 5.1]; mattaḥ parataraṁ nānyat [Bg 7.7]) and 'find out your relationship with Kṛṣṇa'",
+      "evidence_span_or_pointer": "720712_CONV_LONDON_S06 para 4-5: Kṛṣṇa as Paraṁ-brahma / supreme powerful",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "S07 directly continues the 'who is God / supreme powerful' theme with further scriptural support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No material beyond the registered domains/node/relationship/chunk types; segment is well covered by existing ontology (ontology, soteriology, jīva/Kṛṣṇa-tattva, scriptural citation).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_720712_CONV_LONDON_S06",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use canonical global registry prefix 'Concept_' per P0.5 and are not source-prefixed by design; all segment-specific nodes/claims/relationships/evidence/citations/chunks use the LECTURE_720712_CONV_LONDON_S06_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "you are also Brahman",
+      "we are all Brahman",
+      "God is also a living entity as you are, as I am"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "The living entity is Brahman qualitatively as an eternal part and parcel of the Supreme Brahman (Paraṁ-brahma, Kṛṣṇa), remaining eternally distinct from and subordinate to Him; God is the supreme, infinitely powerful person among all living beings, not merely an equal.",
+    "notes": "Source itself supplies the qualifying distinctions (part and parcel, gold analogy, Paraṁ-brahma as original source, God as supreme powerful person), so the risk is mitigated in context but flagged for senior review."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: evidence_records_continued -> evidence_records (+12); scriptural_source_nodes taken from continuation; analogies taken from continuation; refuted_views taken from continuation; process_chains taken from continuation; instructions taken from continuation; stories_or_events taken from continuation; domain_tags taken from continuation; siddhanta_validation_flags taken from continuation; source_gap_report taken from continuation; validation_warnings taken from continuation; postprocessing taken from continuation …. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-10-23T16:38:54"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Senior review required for jīva-tattva / Kṛṣṇa-tattva / liberation claims and the gold analogy before canonical import.",
+      "Resolve authority_code (P0C held per manifest vs. P0B on input turn) at human-review stage."
+    ],
+    "minor_improvements": [
+      "Backfill char offsets and timestamps when alignment is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

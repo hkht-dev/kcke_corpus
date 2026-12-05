@@ -1,0 +1,3371 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_720809_RC1_LONDON_S03",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "720809_RC1_LONDON_S03",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "720809_RC1_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_720809_RC1_LONDON_S03",
+    "lecture_id": "720809_RC1_LONDON",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "720809_RC1_LONDON_S03",
+    "segment_index": 3,
+    "total_segments": 4,
+    "previous_segment_id": "720809_RC1_LONDON_S02",
+    "next_segment_id": "720809_RC1_LONDON_S04",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 720809_RC1_LONDON_S03>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 720809_RC1_LONDON_S03>>>",
+    "lecture_topic_refs": [
+      "BG_2_18"
+    ],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_2_18"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English room conversation; Sanskrit varṇāśrama terms (brāhmaṇa, kṣatriya, vaiśya, śūdra) and a BG 2.18 citation marker occur within the English dialogue.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (with audience guests, Revatīnandana, Devotee)",
+    "section_type": "qa_segment",
+    "date": "1972-08-09",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Conversations",
+    "source_path_or_reference": "720809_RC1_LONDON / segment S03",
+    "canonical_source_reference": "Room Conversation, London, 9 August 1972, segment S03",
+    "raw_text_ref": "LECTURE_720809_RC1_LONDON_S03 target segment",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "KCKE pipeline manifest",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "720809_RC1_LONDON",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1972-08-09",
+    "location": "London",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "720809_RC1_LONDON_S03",
+    "segment_index": 3,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Bg. 2.18 / This Bhagavad-gītā is the first book of spiritual understanding ... through the four classes of men: brāhmaṇa, kṣatriya, vaiśya and śūdra.",
+    "verse_refs": [
+      "BG_2_18"
+    ],
+    "segment_discussed_refs": [
+      "BG_2_18"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_2_18"
+    ],
+    "basis_ref_confidence_score_percent": 78,
+    "speaker_turns": [
+      {
+        "turn_id": "720809_RC1_LONDON_S03_T000",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Bg. 2.18. This Bhagavad-gītā is the first book of spiritual understanding. Apart from understanding of God, that is different. First of all, let everyone understand this principle, that he is not this body. Then others, understanding, will follow easily. Otherwise it is entangled. Mixing.",
+        "source_text_reference": "S03 opening teaching paragraph",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720809_RC1_LONDON_S03_T001",
+        "speaker": "Guest",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "When it comes to studying the Bhagavad-gītā, this is within the scope of your acolytes who have got the time and the stimulus to do this.",
+        "source_text_reference": "S03 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720809_RC1_LONDON_S03_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He is opening schools. Bhagavad-gītā, we shall send so many teachers... As soon as you talk of Bhagavad-gītā, they take it, 'Oh, it is some Hindu God.' ... But actually this is the knowledge. Everyone is standing on a false platform... But the platform is false, basically.",
+        "source_text_reference": "S03 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720809_RC1_LONDON_S03_T016",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The ask questions like, 'If the human being is the most advanced species of life, then why is it that the human culture is in so much trouble, confused, whereas the animals, or lesser species, are living in peace?'",
+        "source_text_reference": "S03 turn 16 (devotee relaying children's question)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720809_RC1_LONDON_S03_T019",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That means the whole human civilization is challenged, that we have advanced human civilization, but we are less than animal. We cannot live even peacefully.",
+        "source_text_reference": "S03 turn 19",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720809_RC1_LONDON_S03_T022",
+        "speaker": "Guest (3)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The answer is, we have much to learn from animals. [laughs]",
+        "source_text_reference": "S03 turn 22",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720809_RC1_LONDON_S03_T023",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, we take animals lower than human being. But what you have done better than the animals? ... We claim that we are master of the animals, but you are less than animal. How one who is less than animal, he can master over the animal?",
+        "source_text_reference": "S03 turn 23",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720809_RC1_LONDON_S03_T025",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Now, the thing is that time is now ripe when actual spiritual education should be given. If not to all... Spiritual education is not meant for all. Just like, according to Bhagavad-gītā and our Vedic civilization, there are four classes of men = the brāhmaṇa, the kṣatriya, the vaiśya and the śūdra. The brāhmaṇa means the most intellectual person... Next class the politicians, administrators, taking charge of the state, how to protect you. Ah, kṣatriya.",
+        "source_text_reference": "S03 turn 25",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "720809_RC1_LONDON_S03 transcript",
+    "paragraphs": [
+      {
+        "paragraph_id": "720809_RC1_LONDON_S03_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Bg. 2.18. This Bhagavad-gītā is the first book of spiritual understanding ... Otherwise it is entangled. Mixing.",
+        "source_text_reference": "S03 opening paragraph",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_720809_RC1_LONDON_S03",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation London 1972-08-09 — Segment S03",
+      "work_id": "720809_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "parent_node_id": "720809_RC1_LONDON",
+      "source_text_reference": "S03 full segment",
+      "canonical_source_reference": "Room Conversation, London, 9 August 1972, S03",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly marked in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720809_RC1_LONDON_S03_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn — opening schools / false platform",
+      "work_id": "720809_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "parent_node_id": "LECTURE_720809_RC1_LONDON_S03",
+      "source_text_reference": "S03 turn 6",
+      "canonical_source_reference": "Room Conversation, London, 9 August 1972, S03 turn 6",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker for Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720809_RC1_LONDON_S03_T025",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn — four classes of men",
+      "work_id": "720809_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 25,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "parent_node_id": "LECTURE_720809_RC1_LONDON_S03",
+      "source_text_reference": "S03 turn 25",
+      "canonical_source_reference": "Room Conversation, London, 9 August 1972, S03 turn 25",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker for Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_720809_RC1_LONDON_S03_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This Bhagavad-gītā is the first book of spiritual understanding. Apart from understanding of God, that is different. First of all, let everyone understand this principle, that he is not this body. Then others, understanding, will follow easily. Otherwise it is entangled. Mixing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "parent_ref": "720809_RC1_LONDON_S03_T000",
+      "parent_paragraph_id": "720809_RC1_LONDON_S03_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Bhagavad-gītā is the first book of spiritual understanding; first everyone must understand he is not this body, then further understanding follows easily; otherwise it is entangled/mixing.",
+      "source_text_reference": "S03 opening paragraph",
+      "summary": "Prabhupāda frames BG as the first book of spiritual understanding and insists the not-this-body principle must be grasped before any further spiritual knowledge.",
+      "answers_questions": [
+        "Where does spiritual education begin?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_001",
+        "LECTURE_720809_RC1_LONDON_S03_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_REL_001"
+      ],
+      "process_chain_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement by Prabhupāda; conversational context limits doctrinal weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720809_RC1_LONDON_S03_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "He is opening schools. Bhagavad-gītā, we shall send so many teachers. That is not difficult. We are not getting support, sufficient; otherwise we can help everyone.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "parent_ref": "720809_RC1_LONDON_S03_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "The movement is opening schools and will send many Bhagavad-gītā teachers; this is not difficult and, with sufficient support, everyone could be helped.",
+      "source_text_reference": "S03 turn 6",
+      "summary": "Prabhupāda describes the preaching method of reaching a wider public — opening schools and sending BG teachers, limited only by support.",
+      "answers_questions": [
+        "How can these ideas reach a wider public?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; practical/organizational content.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720809_RC1_LONDON_S03_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "As soon as you talk of Bhagavad-gītā, they take it, 'Oh, it is some Hindu God.' Like that. Reject it. Biased. What can be done? But actually this is the knowledge. Everyone is standing on a false platform, and they are passing on as philosopher, scientist. But the platform is false, basically.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "parent_ref": "720809_RC1_LONDON_S03_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "People dismiss Bhagavad-gītā as 'some Hindu God' out of bias, yet it is actual knowledge; so-called philosophers and scientists stand on a basically false platform.",
+      "source_text_reference": "S03 turn 6",
+      "summary": "Prabhupāda refutes the biased dismissal of BG as sectarian 'Hindu God' talk and the pretension of modern philosophers/scientists standing on a false platform.",
+      "answers_questions": [
+        "Why is Bhagavad-gītā rejected, and is that rejection valid?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_004",
+        "LECTURE_720809_RC1_LONDON_S03_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear refutation statement by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720809_RC1_LONDON_S03_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That means the whole human civilization is challenged, that we have advanced human civilization, but we are less than animal. We cannot live even peacefully.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "parent_ref": "720809_RC1_LONDON_S03_T019",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Modern human civilization claims advancement yet cannot live peacefully, so it is effectively less than animal — the whole civilization is challenged.",
+      "source_text_reference": "S03 turn 19",
+      "summary": "Responding to the children's question, Prabhupāda argues that a civilization that cannot even live peacefully is less than animal, challenging its claimed advancement.",
+      "answers_questions": [
+        "Why is advanced human culture in trouble while animals live in peace?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology",
+        "Anthropology of Life Forms"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_STORY_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear critique statement; rhetorical but explicit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720809_RC1_LONDON_S03_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No, we take animals lower than human being. But what you have done better than the animals? This is the question. We claim that we are master of the animals, but you are less than animal. How one who is less than animal, he can master over the animal?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "parent_ref": "720809_RC1_LONDON_S03_T023",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Humans regard animals as lower and claim mastery over them, yet have done nothing better than animals; one who is less than animal cannot genuinely master the animal.",
+      "source_text_reference": "S03 turn 23",
+      "summary": "Prabhupāda counters the remark that we should learn from animals by exposing the contradiction: humans claim mastery over animals while behaving as less than animals.",
+      "answers_questions": [
+        "If human culture is worse, should we simply learn from animals?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Anthropology of Life Forms",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct refutation/counter-argument by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720809_RC1_LONDON_S03_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Now, the thing is that time is now ripe when actual spiritual education should be given. If not to all... Spiritual education is not meant for all.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "parent_ref": "720809_RC1_LONDON_S03_T025",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The time is ripe for actual spiritual education to be given, though spiritual education is not meant for all.",
+      "source_text_reference": "S03 turn 25",
+      "summary": "Prabhupāda states the time is ripe for genuine spiritual education, while noting it is not meant for everyone.",
+      "answers_questions": [
+        "Is spiritual education for everyone?"
+      ],
+      "domain_tags": [
+        "Education",
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; 'not meant for all' needs careful contextual reading.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720809_RC1_LONDON_S03_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like, according to Bhagavad-gītā and our Vedic civilization, there are four classes of men = the brāhmaṇa, the kṣatriya, the vaiśya and the śūdra. The brāhmaṇa means the most intellectual person---morally, spiritually and everything, scientifically, philosophically. That is a class. Next class the politicians, administrators, taking charge of the state, how to protect you. Ah, kṣatriya.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "parent_ref": "720809_RC1_LONDON_S03_T025",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "According to Bhagavad-gītā and Vedic civilization there are four classes of men — brāhmaṇa, kṣatriya, vaiśya, śūdra; brāhmaṇa is the most intellectual (moral, spiritual, scientific, philosophical) class, and kṣatriya is the politician/administrator who takes charge of the state and protection.",
+      "source_text_reference": "S03 turn 25",
+      "summary": "Prabhupāda defines the four Vedic social classes and characterizes the brāhmaṇa (most intellectual) and the kṣatriya (administrator/protector).",
+      "answers_questions": [
+        "What are the four classes of men in Vedic civilization?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty",
+        "Leadership and Political Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_009",
+        "LECTURE_720809_RC1_LONDON_S03_CL_010",
+        "LECTURE_720809_RC1_LONDON_S03_CL_011"
+      ],
+      "relationship_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_REL_007",
+        "LECTURE_720809_RC1_LONDON_S03_REL_008",
+        "LECTURE_720809_RC1_LONDON_S03_REL_009",
+        "LECTURE_720809_RC1_LONDON_S03_REL_010",
+        "LECTURE_720809_RC1_LONDON_S03_REL_011",
+        "LECTURE_720809_RC1_LONDON_S03_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit definition citing Bhagavad-gītā and Vedic civilization.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_720809_RC1_LONDON_S03_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brāhmaṇa",
+      "legacy_transliteration": "brahmana",
+      "base_form": "brāhmaṇa",
+      "english_gloss": "the most intellectual class of men — moral, spiritual, scientific and philosophical",
+      "grammar_note": null,
+      "source_text_reference": "S03 turn 25",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Brahmana",
+        "Concept_FourVarnas"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720809_RC1_LONDON_S03_SKT_002",
+        "LECTURE_720809_RC1_LONDON_S03_SKT_003",
+        "LECTURE_720809_RC1_LONDON_S03_SKT_004"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly spoken and glossed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720809_RC1_LONDON_S03_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kṣatriya",
+      "legacy_transliteration": "ksatriya",
+      "base_form": "kṣatriya",
+      "english_gloss": "politician/administrator class taking charge of the state and giving protection",
+      "grammar_note": null,
+      "source_text_reference": "S03 turn 25",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Kshatriya",
+        "Concept_FourVarnas"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720809_RC1_LONDON_S03_SKT_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly spoken and glossed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720809_RC1_LONDON_S03_SKT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vaiśya",
+      "legacy_transliteration": "vaisya",
+      "base_form": "vaiśya",
+      "english_gloss": "mercantile/productive class (named as the third of the four classes)",
+      "grammar_note": null,
+      "source_text_reference": "S03 turn 25",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Vaishya",
+        "Concept_FourVarnas"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720809_RC1_LONDON_S03_SKT_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term named in this segment; fuller gloss (mercantile) appears in S04 context only.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720809_RC1_LONDON_S03_SKT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "śūdra",
+      "legacy_transliteration": "sudra",
+      "base_form": "śūdra",
+      "english_gloss": "ordinary worker class (named as the fourth of the four classes)",
+      "grammar_note": null,
+      "source_text_reference": "S03 turn 25",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Shudra",
+        "Concept_FourVarnas"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720809_RC1_LONDON_S03_SKT_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term named in this segment; fuller gloss appears in S04 context only.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_BhagavadGita",
+      "label": "Bhagavad-gītā",
+      "type": "theological_entity",
+      "aliases": [
+        "Gītā",
+        "Bhagavad-gita"
+      ],
+      "sanskrit_labels": [
+        "bhagavad-gītā"
+      ],
+      "description": "The scripture presented by Prabhupāda as the first book of spiritual understanding, teaching that one is not this body.",
+      "canonical_definition": "Scripture spoken by Kṛṣṇa to Arjuna; here characterized as the first book of spiritual understanding.",
+      "definition_source_refs": [
+        "S03 opening paragraph"
+      ],
+      "source_occurrence_refs": [
+        "S03 opening paragraph",
+        "S03 turn 6",
+        "S03 turn 25"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavadGita",
+        "Concept_BG"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central subject repeatedly named in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualEducation",
+      "label": "Spiritual education",
+      "type": "domain_concept",
+      "aliases": [
+        "spiritual understanding"
+      ],
+      "sanskrit_labels": [],
+      "description": "Genuine education beginning with the understanding that one is not the body; said to be timely but not meant for all.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 opening paragraph",
+        "S03 turn 25"
+      ],
+      "source_occurrence_refs": [
+        "S03 opening paragraph",
+        "S03 turn 25"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_002",
+        "LECTURE_720809_RC1_LONDON_S03_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_INS_001",
+        "LECTURE_720809_RC1_LONDON_S03_INS_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualEducation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Recurring theme explicitly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SoulBodyDistinction",
+      "label": "Distinction between the self and the body (not this body)",
+      "type": "ontological_entity",
+      "aliases": [
+        "I am not this body",
+        "not the body principle"
+      ],
+      "sanskrit_labels": [],
+      "description": "The foundational principle that the living being is not the material body; grasping it is prerequisite to further spiritual understanding.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 opening paragraph"
+      ],
+      "source_occurrence_refs": [
+        "S03 opening paragraph"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_INS_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SoulBodyDistinction",
+        "Concept_NotThisBody"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Central ontological principle explicitly taught; jīva-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FalsePlatform",
+      "label": "False platform (of modern philosophy and science)",
+      "type": "modern_concept",
+      "aliases": [
+        "false basis",
+        "wrong platform"
+      ],
+      "sanskrit_labels": [],
+      "description": "The bodily-conception basis on which modern philosophers and scientists stand, held by Prabhupāda to be basically false.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S03 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FalsePlatform"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HumanCivilization",
+      "label": "Human civilization",
+      "type": "modern_concept",
+      "aliases": [
+        "human culture",
+        "advanced civilization"
+      ],
+      "sanskrit_labels": [],
+      "description": "Modern human society claiming advancement yet unable to live peacefully; characterized as less than animal.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turn 19"
+      ],
+      "source_occurrence_refs": [
+        "S03 turn 19",
+        "S03 turn 23"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HumanCivilization"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Discussed explicitly as critique subject.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AnimalLife",
+      "label": "Animal / lesser species",
+      "type": "ontological_entity",
+      "aliases": [
+        "animals",
+        "lesser species"
+      ],
+      "sanskrit_labels": [],
+      "description": "Lower species regarded as beneath the human being; used as a comparative measure of modern human failure.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turn 23"
+      ],
+      "source_occurrence_refs": [
+        "S03 turn 19",
+        "S03 turn 23"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AnimalLife",
+        "Concept_Animal"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced in comparison argument.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FourVarnas",
+      "label": "Four classes of men (varṇa)",
+      "type": "domain_concept",
+      "aliases": [
+        "four classes of men",
+        "varṇa system"
+      ],
+      "sanskrit_labels": [
+        "cātur-varṇya"
+      ],
+      "description": "The four Vedic social classes — brāhmaṇa, kṣatriya, vaiśya, śūdra — per Bhagavad-gītā and Vedic civilization.",
+      "canonical_definition": "According to Bhagavad-gītā and Vedic civilization, society comprises four classes of men.",
+      "definition_source_refs": [
+        "S03 turn 25"
+      ],
+      "source_occurrence_refs": [
+        "S03 turn 25"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720809_RC1_LONDON_S03_SKT_001",
+        "LECTURE_720809_RC1_LONDON_S03_SKT_002",
+        "LECTURE_720809_RC1_LONDON_S03_SKT_003",
+        "LECTURE_720809_RC1_LONDON_S03_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FourVarnas",
+        "Concept_Varnashrama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined with reference to BG/Vedic civilization.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahmana",
+      "label": "Brāhmaṇa",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "brahmana"
+      ],
+      "sanskrit_labels": [
+        "brāhmaṇa"
+      ],
+      "description": "The most intellectual class — moral, spiritual, scientific, philosophical; one who knows the Absolute Truth.",
+      "canonical_definition": "The most intellectual class of men.",
+      "definition_source_refs": [
+        "S03 turn 25"
+      ],
+      "source_occurrence_refs": [
+        "S03 turn 25"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720809_RC1_LONDON_S03_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Brahmana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Kshatriya",
+      "label": "Kṣatriya",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "ksatriya"
+      ],
+      "sanskrit_labels": [
+        "kṣatriya"
+      ],
+      "description": "The class of politicians/administrators who take charge of the state and give protection.",
+      "canonical_definition": "Administrator/protector class.",
+      "definition_source_refs": [
+        "S03 turn 25"
+      ],
+      "source_occurrence_refs": [
+        "S03 turn 25"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720809_RC1_LONDON_S03_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_011"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kshatriya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vaishya",
+      "label": "Vaiśya",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "vaisya"
+      ],
+      "sanskrit_labels": [
+        "vaiśya"
+      ],
+      "description": "The third of the four Vedic classes, named in this segment (mercantile/productive class).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turn 25"
+      ],
+      "source_occurrence_refs": [
+        "S03 turn 25"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720809_RC1_LONDON_S03_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vaishya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named but not fully glossed in this segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Shudra",
+      "label": "Śūdra",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "sudra"
+      ],
+      "sanskrit_labels": [
+        "śūdra"
+      ],
+      "description": "The fourth of the four Vedic classes, named in this segment (ordinary worker class).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turn 25"
+      ],
+      "source_occurrence_refs": [
+        "S03 turn 25"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720809_RC1_LONDON_S03_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Shudra"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named but not fully glossed in this segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_720809_RC1_LONDON_S03_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This Bhagavad-gītā is the first book of spiritual understanding.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "claim_text": "The Bhagavad-gītā is the first book of spiritual understanding.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 opening paragraph",
+      "basis_chunk_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720809_RC1_LONDON_S03_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "First of all, let everyone understand this principle, that he is not this body. Then others, understanding, will follow easily.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "claim_text": "One must first understand the principle that he is not this body; then all further spiritual understanding follows easily, otherwise it becomes entangled and mixed.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 opening paragraph",
+      "basis_chunk_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear doctrinal statement; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720809_RC1_LONDON_S03_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Bhagavad-gītā, we shall send so many teachers. That is not difficult.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "claim_text": "The movement is opening schools and can send many Bhagavad-gītā teachers to reach the wider public; it is not difficult, only limited by insufficient support.",
+      "claim_type": "practical",
+      "source_text_reference": "S03 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_007"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct practical statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720809_RC1_LONDON_S03_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "As soon as you talk of Bhagavad-gītā, they take it, 'Oh, it is some Hindu God.' ... Reject it. Biased. ... But actually this is the knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "claim_text": "People reject the Bhagavad-gītā out of bias, dismissing it as 'some Hindu God' talk, but it is actually genuine knowledge.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S03 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement refuting biased rejection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720809_RC1_LONDON_S03_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Everyone is standing on a false platform, and they are passing on as philosopher, scientist. But the platform is false, basically.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "claim_text": "Modern people posing as philosophers and scientists stand on a basically false platform (the bodily conception).",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S03 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct critique statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720809_RC1_LONDON_S03_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That means the whole human civilization is challenged, that we have advanced human civilization, but we are less than animal. We cannot live even peacefully.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "claim_text": "The whole of modern human civilization is challenged: despite claiming advancement, it is less than animal because it cannot even live peacefully.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S03 turn 19",
+      "basis_chunk_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Modern Commentary Layer",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit critique answering children's question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720809_RC1_LONDON_S03_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "We claim that we are master of the animals, but you are less than animal. How one who is less than animal, he can master over the animal?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "claim_text": "Humans claim mastery over animals yet have done nothing better than animals and behave as less than animals, so they cannot genuinely be masters of the animals.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S03 turn 23",
+      "basis_chunk_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct counter-argument statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720809_RC1_LONDON_S03_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Time is now ripe when actual spiritual education should be given. If not to all... Spiritual education is not meant for all.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "claim_text": "The time is ripe for actual spiritual education to be given, though such spiritual education is not meant for all.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 25",
+      "basis_chunk_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_008"
+      ],
+      "domain_tags": [
+        "Education",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; 'not meant for all' is context-bound and warrants review.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720809_RC1_LONDON_S03_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "According to Bhagavad-gītā and our Vedic civilization, there are four classes of men = the brāhmaṇa, the kṣatriya, the vaiśya and the śūdra.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "claim_text": "According to the Bhagavad-gītā and Vedic civilization there are four classes of men: brāhmaṇa, kṣatriya, vaiśya and śūdra.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 25",
+      "basis_chunk_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit definition citing BG and Vedic civilization.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720809_RC1_LONDON_S03_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The brāhmaṇa means the most intellectual person---morally, spiritually and everything, scientifically, philosophically.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "claim_text": "The brāhmaṇa is the most intellectual person — morally, spiritually, scientifically and philosophically advanced.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 25",
+      "basis_chunk_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720809_RC1_LONDON_S03_CL_011",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Next class the politicians, administrators, taking charge of the state, how to protect you. Ah, kṣatriya.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "claim_text": "The kṣatriya is the class of politicians and administrators who take charge of the state and provide protection.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 25",
+      "basis_chunk_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_006"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_720809_RC1_LONDON_S03_REL_001",
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "source_node_id": "720809_RC1_LONDON_S03_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720809_RC1_LONDON_S03_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 opening paragraph",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn clearly states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720809_RC1_LONDON_S03_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "source_node_id": "720809_RC1_LONDON_S03_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720809_RC1_LONDON_S03_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_007"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states the practical claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720809_RC1_LONDON_S03_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "source_node_id": "LECTURE_720809_RC1_LONDON_S03_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_720809_RC1_LONDON_S03_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S03 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim refutes the biased dismissal.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720809_RC1_LONDON_S03_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "source_node_id": "720809_RC1_LONDON_S03_T019",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720809_RC1_LONDON_S03_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 19",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states the critique claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720809_RC1_LONDON_S03_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "source_node_id": "LECTURE_720809_RC1_LONDON_S03_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_720809_RC1_LONDON_S03_REFUTEDVIEW_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S03 turn 23",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's counter refutes the 'learn from animals' remark.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720809_RC1_LONDON_S03_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "source_node_id": "720809_RC1_LONDON_S03_T025",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720809_RC1_LONDON_S03_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 25",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_008"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720809_RC1_LONDON_S03_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "source_node_id": "720809_RC1_LONDON_S03_T025",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_FourVarnas",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 25",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn defines the four classes.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720809_RC1_LONDON_S03_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "source_node_id": "Concept_Brahmana",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_FourVarnas",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 25",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Brāhmaṇa named as one of the four classes.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720809_RC1_LONDON_S03_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "source_node_id": "Concept_Kshatriya",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_FourVarnas",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 25",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṣatriya named as one of the four classes.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720809_RC1_LONDON_S03_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "source_node_id": "Concept_Vaishya",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_FourVarnas",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 25",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Vaiśya named as one of the four classes.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720809_RC1_LONDON_S03_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "source_node_id": "Concept_Shudra",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_FourVarnas",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 25",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Śūdra named as one of the four classes.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720809_RC1_LONDON_S03_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "source_node_id": "Concept_HumanCivilization",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_AnimalLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 19 and turn 23",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda contrasts failed human civilization with peaceful animal life.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720809_RC1_LONDON_S03_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "source_node_id": "LECTURE_720809_RC1_LONDON_S03_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_SpiritualEducation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 opening paragraph",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to understand not-this-body founds spiritual education.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720809_RC1_LONDON_S03_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "source_node_id": "LECTURE_720809_RC1_LONDON_S03_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "SUPPORTS_CLAIM",
+      "target_node_id": "LECTURE_720809_RC1_LONDON_S03_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turns 10-21",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Education",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The school-visit narrative frames and supports the civilization critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720809_RC1_LONDON_S03_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "source_node_id": "LECTURE_720809_RC1_LONDON_S03",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_720809_RC1_LONDON_S03_T025",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S03 turn 25",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment relationship.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720809_RC1_LONDON_S03_REL_016",
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "source_node_id": "720809_RC1_LONDON_S03_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "LECTURE_720809_RC1_LONDON_S03_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S03 opening 'Bg. 2.18' marker",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_EV_009"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Citation marker appears; verse itself recited in prior segment S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Reference-only; BG 2.18 was recited in S02, only the marker carries into S03.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_720809_RC1_LONDON_S03_EV_001",
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 opening paragraph",
+      "canonical_source_reference": "Room Conversation, London, 9 August 1972, S03",
+      "raw_text_pointer": "This Bhagavad-gītā is the first book of spiritual understanding.",
+      "short_evidence_phrase": "first book of spiritual understanding",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation from the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720809_RC1_LONDON_S03_EV_002",
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 opening paragraph",
+      "canonical_source_reference": "Room Conversation, London, 9 August 1972, S03",
+      "raw_text_pointer": "First of all, let everyone understand this principle, that he is not this body. Then others, understanding, will follow easily. Otherwise it is entangled. Mixing.",
+      "short_evidence_phrase": "understand he is not this body first",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720809_RC1_LONDON_S03_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 6",
+      "canonical_source_reference": "Room Conversation, London, 9 August 1972, S03 turn 6",
+      "raw_text_pointer": "they take it, 'Oh, it is some Hindu God.' ... But actually this is the knowledge. Everyone is standing on a false platform ... But the platform is false, basically.",
+      "short_evidence_phrase": "false platform; biased 'Hindu God' rejection",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation from the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720809_RC1_LONDON_S03_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 19",
+      "canonical_source_reference": "Room Conversation, London, 9 August 1972, S03 turn 19",
+      "raw_text_pointer": "we have advanced human civilization, but we are less than animal. We cannot live even peacefully.",
+      "short_evidence_phrase": "advanced yet less than animal",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation from the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720809_RC1_LONDON_S03_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 23",
+      "canonical_source_reference": "Room Conversation, London, 9 August 1972, S03 turn 23",
+      "raw_text_pointer": "We claim that we are master of the animals, but you are less than animal. How one who is less than animal, he can master over the animal?",
+      "short_evidence_phrase": "less than animal cannot master animal",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 83,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation from the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720809_RC1_LONDON_S03_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 25",
+      "canonical_source_reference": "Room Conversation, London, 9 August 1972, S03 turn 25",
+      "raw_text_pointer": "there are four classes of men = the brāhmaṇa, the kṣatriya, the vaiśya and the śūdra. The brāhmaṇa means the most intellectual person ... Next class the politicians, administrators, taking charge of the state ... kṣatriya.",
+      "short_evidence_phrase": "four classes of men defined",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation defining the varṇas.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720809_RC1_LONDON_S03_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 6",
+      "canonical_source_reference": "Room Conversation, London, 9 August 1972, S03 turn 6",
+      "raw_text_pointer": "He is opening schools. Bhagavad-gītā, we shall send so many teachers. That is not difficult. We are not getting support, sufficient; otherwise we can help everyone.",
+      "short_evidence_phrase": "opening schools, sending BG teachers",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation from the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720809_RC1_LONDON_S03_EV_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 25",
+      "canonical_source_reference": "Room Conversation, London, 9 August 1972, S03 turn 25",
+      "raw_text_pointer": "time is now ripe when actual spiritual education should be given. If not to all... Spiritual education is not meant for all.",
+      "short_evidence_phrase": "time ripe for spiritual education; not for all",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation from the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720809_RC1_LONDON_S03_EV_009",
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 opening 'Bg. 2.18' marker",
+      "canonical_source_reference": "Bhagavad-gītā 2.18 (reference marker)",
+      "raw_text_pointer": "Bg. 2.18",
+      "short_evidence_phrase": "BG 2.18 citation marker",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Citation marker only; verse recited in S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_720809_RC1_LONDON_S03_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bg. 2.18",
+      "citation_text_or_pointer": "Bg. 2.18 (marker at segment opening)",
+      "quoted_text_as_appears": "Bg. 2.18",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 2.18",
+      "appears_in_paragraph_id": "720809_RC1_LONDON_S03_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "720809_RC1_LONDON_S03_T000"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_001",
+        "LECTURE_720809_RC1_LONDON_S03_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavadGita",
+        "Concept_SoulBodyDistinction"
+      ],
+      "normalized_reference_candidate": "BG_2_18",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "antavanta ime dehā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_2_18",
+      "linked_prabhupada_translation_node_candidate_id": "BG_2_18_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_2_18_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S03 opening 'Bg. 2.18' marker",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Marker appears in the target segment but the verse text itself was recited in S02; treated as reference_only.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_720809_RC1_LONDON_S03_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Bhagavad-gītā is merely sectarian 'Hindu God' talk",
+      "view_summary": "The biased view that the Bhagavad-gītā is merely about 'some Hindu God' and can therefore be rejected.",
+      "who_or_what_holds_view": "General biased public who dismiss BG as sectarian",
+      "refuted_by_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_004"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_004"
+      ],
+      "source_text_reference": "S03 turn 6",
+      "refutation_reason": "Prabhupāda states that BG is actually genuine knowledge, not sectarian, and its rejection is mere bias.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "View explicitly reported and refuted in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_720809_RC1_LONDON_S03_REFUTEDVIEW_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "We have much to learn from animals",
+      "view_summary": "Guest (3)'s remark that, since human culture is troubled, we have much to learn from animals.",
+      "who_or_what_holds_view": "Guest (3)",
+      "refuted_by_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_007"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_007"
+      ],
+      "source_text_reference": "S03 turns 22-23",
+      "refutation_reason": "Prabhupāda responds that humans are meant to be masters of animals, and the real point is that modern humans behave as less than animals, not that animals are teachers.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Guest remark is semi-humorous; Prabhupāda's reply reframes rather than fully refutes.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_720809_RC1_LONDON_S03_PC_001",
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Understanding not-this-body first, then further understanding",
+      "process_type": "epistemic_spiritual_qualification_sequence",
+      "source_text_reference": "S03 opening paragraph",
+      "central_claim_id": "LECTURE_720809_RC1_LONDON_S03_CL_002",
+      "related_concept_ids": [
+        "Concept_SoulBodyDistinction",
+        "Concept_SpiritualEducation"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ontology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_720809_RC1_LONDON_S03_PC_001_STEP_001",
+          "step_label": "understand not this body",
+          "step_description": "Everyone first understands the principle that he is not this body.",
+          "source_text_reference": "S03 opening paragraph",
+          "related_concept_ids": [
+            "Concept_SoulBodyDistinction"
+          ],
+          "leads_to_step_id": "LECTURE_720809_RC1_LONDON_S03_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_720809_RC1_LONDON_S03_PC_001_STEP_002",
+          "step_label": "further understanding follows easily",
+          "step_description": "Once the not-this-body principle is grasped, all other spiritual understanding follows easily.",
+          "source_text_reference": "S03 opening paragraph",
+          "related_concept_ids": [
+            "Concept_SpiritualEducation"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Short but explicit sequence of understanding stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_720809_RC1_LONDON_S03_INS_001",
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "First let everyone understand the principle that he is not this body; then further spiritual understanding follows easily and does not become entangled.",
+      "basis_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_SoulBodyDistinction",
+        "Concept_SpiritualEducation"
+      ],
+      "source_text_reference": "S03 opening paragraph",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "study_material"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit pedagogical instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720809_RC1_LONDON_S03_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "application",
+      "instruction": "Actual spiritual education should now be given, recognizing that it is not meant for all and corresponds to the natural division into brāhmaṇa, kṣatriya, vaiśya and śūdra.",
+      "basis_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_008",
+        "LECTURE_720809_RC1_LONDON_S03_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritualEducation",
+        "Concept_FourVarnas"
+      ],
+      "source_text_reference": "S03 turn 25",
+      "application_domains": [
+        "preaching_content",
+        "education",
+        "social_organization"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Application drawn from explicit statements; 'not for all' is context-bound.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_720809_RC1_LONDON_S03_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "School visit where young children asked intelligent questions",
+      "narrator_or_speaker": "Prabhupāda (with a devotee relaying details)",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recounts recently visiting a school where young children (under about twelve) inquired very diligently, including the intelligent question of why, if the human being is the most advanced species, human culture is in so much trouble while animals and lesser species live in peace.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "school children",
+        "Devotee"
+      ],
+      "places": [
+        "a school (London area)"
+      ],
+      "time_context": "'the other day' (shortly before 9 August 1972)",
+      "source_text_reference": "S03 turns 10-21",
+      "teaching_purpose": "supports_preaching",
+      "related_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_HumanCivilization",
+        "Concept_AnimalLife",
+        "Concept_SpiritualEducation"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Education",
+        "Preaching and Mission Layer",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly narrated preaching episode within the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "An illustrative preaching anecdote, not a doctrinal proof; the children's question is relayed through a devotee.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Epistemology",
+    "Ontology",
+    "Jiva-tattva",
+    "Education",
+    "Sociology",
+    "Modern Commentary Layer",
+    "Comparative Philosophy",
+    "Preaching and Mission Layer",
+    "Leadership and Political Science",
+    "Anthropology of Life Forms",
+    "Dharma and Duty",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_720809_RC1_LONDON_S03_SF_001",
+      "topic": "jiva-tattva / soul-body distinction",
+      "reason": "The 'not this body' principle touches jīva-tattva; conversational authority (P0C) cannot define siddhānta.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (comparison used to explain a concept) occurs within the target segment; the coat/shirt and body-parts analogies belong to context segments S01 and S04.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps supplied; timestamp_status PENDING_ALIGNMENT. Char offsets not provided in input; segment ids preserve alignment.",
+      "impact": "low",
+      "action_required": "timestamp alignment in later pass"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "The 'not this body' / soul-body distinction touches jīva-tattva; claim CL_002 and its relationship/evidence carry senior_review_required true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns and lecture-prompt default assign P0B to Prabhupāda; however the inherited authority_profile for this RC (room conversation) unit is P0C (can_define_siddhanta false). Per the mandatory 'authority is inherited' rule for RC/MW/IV units, P0C was emitted on all Prabhupāda-sourced nodes. The quoted BG 2.18 citation retains its own quoted-source authority P0A with quoting-context P0B per schema enum.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "The 'not this body' topic and the BG 2.18 recitation continue from segments S01-S02; cross_segment_link_candidates recorded rather than importing context claims.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "analogies array empty — no analogy in target segment (see source_gap_report).",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 3,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 1,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority inherited as P0C per RC-unit rule despite P0B default in input speaker_turns."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_720809_RC1_LONDON_S03_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "720809_RC1_LONDON_S03_T005",
+      "question_text_or_pointer": "How are you able to reach a wider public with these ideas in a more condensed form?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S03 turn 5",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question answered in-segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_720809_RC1_LONDON_S03_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "720809_RC1_LONDON_S03_T016",
+      "question_text_or_pointer": "If the human being is the most advanced species, why is human culture in so much trouble while animals live in peace? (children's question relayed by a devotee)",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S03 turn 16",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Question relayed by devotee and answered by Prabhupāda in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_720809_RC1_LONDON_S03_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "answered_by_turn_id": "720809_RC1_LONDON_S03_T006",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S03 turn 6",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda directly answers the reach-wider-public question (schools, teachers).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_720809_RC1_LONDON_S03_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720809_RC1_LONDON_S03"
+      ],
+      "answered_by_turn_id": "720809_RC1_LONDON_S03_T019",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_720809_RC1_LONDON_S03_CL_006",
+        "LECTURE_720809_RC1_LONDON_S03_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S03 turns 19 and 23",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answers the children's question across turns 19 and 23.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_720809_RC1_LONDON_S03_XL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_720809_RC1_LONDON_S03_CIT_001",
+      "to_segment_id": "720809_RC1_LONDON_S02",
+      "to_reference_hint": "BG 2.18 recited in full in S02 (antavanta ime dehā nityasyoktāḥ śarīriṇaḥ)",
+      "evidence_span_or_pointer": "S03 opening 'Bg. 2.18' marker continues the recitation from S02",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The marker clearly carries over from the S02 recitation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_720809_RC1_LONDON_S03_XL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_720809_RC1_LONDON_S03_CL_002",
+      "to_segment_id": "720809_RC1_LONDON_S01",
+      "to_reference_hint": "'You are not this body' theme established in S01/S02 (coat-shirt analogy, BG 2.18)",
+      "evidence_span_or_pointer": "S03 'let everyone understand ... he is not this body' continues the not-this-body teaching from S01-S02",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear topical continuation of the central not-this-body argument.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_720809_RC1_LONDON_S03_XL_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_720809_RC1_LONDON_S03_CL_011",
+      "to_segment_id": "720809_RC1_LONDON_S04",
+      "to_reference_hint": "Four classes / kṣatriya explanation continues into S04 (vaiśya, śūdra, body-parts cooperation analogy)",
+      "evidence_span_or_pointer": "S03 ends mid-definition at 'kṣatriya'; S04 continues the varṇa explanation.",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment boundary falls within the running varṇa definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing beyond the registered schema/domains emerged; all content (soul-body distinction, varṇa classes, modern-civilization critique, preaching method) maps cleanly to existing domains, node, relationship and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_720809_RC1_LONDON_S03",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use canonical global registry style (Concept_*) per P0.5; all segment-local node IDs carry the LECTURE_720809_RC1_LONDON_S03 prefix. Turn IDs use the input-supplied 720809_RC1_LONDON_S03_T* form verbatim."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "Spiritual education is not meant for all",
+        "why_risky": "Context-bound statement that could be over-generalized; refers to qualification/varṇa, not exclusion from Kṛṣṇa consciousness.",
+        "handling": "Mark application/context-bound; retain senior review."
+      }
+    ],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Genuine spiritual education is to be given according to each person's qualification (the natural division of society), not uniformly imposed.",
+    "notes": "Jīva-tattva (not-this-body) flagged for senior review; conversational P0C authority cannot define siddhānta."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm inherited authority: input speaker_turns carried P0B while the RC-unit authority_profile is P0C; emitted P0C per mandatory inheritance rule — human to confirm.",
+      "Timestamp alignment pending."
+    ],
+    "minor_improvements": [
+      "Fuller glosses for vaiśya and śūdra appear only in context segment S04; consider enriching after cross-segment pass."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

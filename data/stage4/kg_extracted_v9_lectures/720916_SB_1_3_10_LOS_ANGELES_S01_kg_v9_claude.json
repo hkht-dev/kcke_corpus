@@ -1,0 +1,2637 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "720916_SB_1_3_10_LOS_ANGELES_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 99,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "720916_SB_1_3_10_LOS_ANGELES_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "720916_SB_1_3_10_LOS_ANGELES.json",
+    "prompt_version": "05_LECTURE_AUDIO_COMPLETE_PROMPT_v9_4"
+  },
+  "source_record": {
+    "source_id": "LECTURE_720916_SB_1_3_10_LOS_ANGELES_S01",
+    "lecture_id": "720916_SB_1_3_10_LOS_ANGELES",
+    "title": "Śrīmad-Bhāgavatam 1.3.10, Rādhāṣṭami",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "720916_SB_1_3_10_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "total_segments": 5,
+    "previous_segment_id": null,
+    "next_segment_id": "720916_SB_1_3_10_LOS_ANGELES_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 720916_SB_1_3_10_LOS_ANGELES_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 720916_SB_1_3_10_LOS_ANGELES_S01>>>",
+    "lecture_topic_refs": [
+      "SB_1_3_10"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": "Rādhāṣṭami",
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "SB_1_3_10"
+    ],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 90,
+    "lecture_basis_confidence_score_percent": 95,
+    "occasion_context_confidence_score_percent": 80,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "festival",
+      "occasion_name": "Rādhāṣṭami (appearance day of Śrīmatī Rādhārāṇī)",
+      "deity_or_person_honored": "Śrīmatī Rādhārāṇī",
+      "ceremony_stage": "main_talk",
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit verse (SB 1.3.10) and Sanskrit synonyms in Latin/IAST transliteration.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "SB",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (lecture); verse recited by Pradyumna",
+    "section_type": "lecture_segment",
+    "date": "1972-09-16",
+    "place": "Los Angeles",
+    "language": "en",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "720916_SB_1_3_10_LOS_ANGELES / segment S01",
+    "canonical_source_reference": "Śrīla Prabhupāda lecture on Śrīmad-Bhāgavatam 1.3.10, Los Angeles, 16 September 1972, segment 1",
+    "raw_text_ref": "TARGET SEGMENT 720916_SB_1_3_10_LOS_ANGELES_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": true,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": false,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": "720916_SB_1_3_10_LOS_ANGELES.json",
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "KCKE_pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "720916_SB_1_3_10_LOS_ANGELES",
+    "lecture_title": "Śrīmad-Bhāgavatam 1.3.10, Rādhāṣṭami",
+    "date_iso": "1972-09-16",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "720916_SB_1_3_10_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Opening kīrtana/invocation, recitation of SB 1.3.10 verse with synonyms and translation (Pradyumna), then Prabhupāda's opening teaching on sāṅkhya as complete description of creation, kāla-viplutam, six stages of material existence, and a modern-civilization critique of transport/petroleum.",
+    "verse_refs": [
+      "SB_1_3_10"
+    ],
+    "segment_discussed_refs": [
+      "SB_1_3_10"
+    ],
+    "target_segment_basis_type": "verse_quoted",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "SB_1_3_10"
+    ],
+    "basis_ref_confidence_score_percent": 95,
+    "speaker_turns": [
+      {
+        "turn_id": "720916_SB_1_3_10_LOS_ANGELES_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "[japa] [Govindam prayers playing; sings along] [leads singing of Jaya Rādhā-Mādhava] [prema-dhvani] Thank you very much.",
+        "source_text_reference": "S01 turn T001",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720916_SB_1_3_10_LOS_ANGELES_S01_T002",
+        "speaker": "Devotees",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "All glories to Śrīla Prabhupāda. [obeisances]",
+        "source_text_reference": "S01 turn T002",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720916_SB_1_3_10_LOS_ANGELES_S01_T003",
+        "speaker": "Pradyumna",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oṁ namo bhagavate vāsudevāya (x3). Śrīmad-Bhāgavatam, Canto One, Chapter 3, text 10. [recites verse SB 1.3.10]",
+        "source_text_reference": "S01 turn T003",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720916_SB_1_3_10_LOS_ANGELES_S01_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Ladies? [ladies chant] That's all right. Word meaning?",
+        "source_text_reference": "S01 turn T004",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720916_SB_1_3_10_LOS_ANGELES_S01_T005",
+        "speaker": "Pradyumna",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "[reads word-for-word synonyms] pañcamaḥ—the fifth one; ... vinirṇayam—exposition. Translation: 'The fifth incarnation, named Lord Kapila, is foremost amongst perfected beings. He gave an exposition of the creative elements and metaphysics to Āsuri Brāhmaṇa, for in course of time this knowledge had been lost.'",
+        "source_text_reference": "S01 turn T005",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720916_SB_1_3_10_LOS_ANGELES_S01_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So, sāṅkhyam. Sāṅkhyam means... Sam means complete; khyam means description. 'Complete description of creation.' Kāla-viplutam... six stages... scientists busy... petroleum diminishing... transport civilization creating difficulty...",
+        "source_text_reference": "S01 turn T006",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "720916_SB_1_3_10_LOS_ANGELES_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "720916_SB_1_3_10_LOS_ANGELES_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "So, sāṅkhyam. Sāṅkhyam means... Sam means complete; khyam means description. 'Complete description of creation.' Kāla-viplutam. There is complete description how the cosmic manifestation is created, but people forget it, kāla-viplutam.",
+        "source_text_reference": "S01 T006 para 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "720916_SB_1_3_10_LOS_ANGELES_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "So this knowledge is existing since the time of creation. Everything materially created has got six stages. The first stage is creation, and the second stage is growth. The third stage is maintenance, the fourth stage is production, the fifth stage is dwindling, and the sixth stage, vanishing. This is anything material.",
+        "source_text_reference": "S01 T006 para 2",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "720916_SB_1_3_10_LOS_ANGELES_S01_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "The scientists, they are very much busy... source of supply is being decreased. Just like petroleum... diminishing. Now, whole modern materialistic civilization is depending on the motorcars and aeroplanes, transportation...",
+        "source_text_reference": "S01 T006 para 3",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "720916_SB_1_3_10_LOS_ANGELES_S01_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "Formerly there was no need of going to see a friend thirty miles away... Now... we create friendship with a man who lives fifty miles away... Gaurasundara... Glasgow to London by aeroplane.",
+        "source_text_reference": "S01 T006 para 4",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "720916_SB_1_3_10_LOS_ANGELES_S01_P005",
+        "paragraph_number": 5,
+        "paragraph_text_or_pointer": "So we have created a civilization... facility for transport... but side by side, we have created another difficulty, that a man has to go to his work three hundred miles away... But they have no brain. They're thinking they're advancing...",
+        "source_text_reference": "S01 T006 para 5",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "SB 1.3.10 Lecture Segment 1 (Los Angeles, 1972-09-16)",
+      "work_id": "720916_SB_1_3_10_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": "SB_1_3_10",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "720916_SB_1_3_10_LOS_ANGELES",
+      "source_text_reference": "Target segment S01",
+      "canonical_source_reference": "SB 1.3.10 lecture, Los Angeles, 1972-09-16, segment 1",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity explicitly provided in input metadata.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda opening (kīrtana/prema-dhvani)",
+      "work_id": "720916_SB_1_3_10_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_SEG",
+      "source_text_reference": "S01 T001",
+      "canonical_source_reference": "SB 1.3.10 lecture, segment 1, turn 1",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_T003",
+      "node_type": "ScriptureRecitation",
+      "label": "Pradyumna recites SB 1.3.10",
+      "work_id": "720916_SB_1_3_10_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": "SB_1_3_10",
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_SEG",
+      "source_text_reference": "S01 T003",
+      "canonical_source_reference": "SB 1.3.10 lecture, segment 1, turn 3",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "reader_context",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit reader/reciter marker; verse text present.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (sāṅkhya, six stages, modern critique)",
+      "work_id": "720916_SB_1_3_10_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": "SB_1_3_10",
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_SEG",
+      "source_text_reference": "S01 T006",
+      "canonical_source_reference": "SB 1.3.10 lecture, segment 1, turn 6",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; primary teaching turn of the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "720916_SB_1_3_10_LOS_ANGELES_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So, sāṅkhyam. Sāṅkhyam means... Sam means complete; khyam means description. 'Complete description of creation.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720916_SB_1_3_10_LOS_ANGELES_S01_P001",
+      "parent_paragraph_id": "720916_SB_1_3_10_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Sāṅkhyam means: sam means complete; khyam means description — 'complete description of creation.'",
+      "source_text_reference": "S01 T006 para 1",
+      "summary": "Etymological definition of sāṅkhya as complete description of creation.",
+      "answers_questions": [
+        "What does sāṅkhya / sāṅkhyam mean?"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Cosmology",
+        "Ontology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated etymological definition by Prabhupāda in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720916_SB_1_3_10_LOS_ANGELES_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kāla-viplutam. There is complete description how the cosmic manifestation is created, but people forget it, kāla-viplutam. So this knowledge is existing since the time of creation.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720916_SB_1_3_10_LOS_ANGELES_S01_P001",
+      "parent_paragraph_id": "720916_SB_1_3_10_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "A complete description of how the cosmic manifestation is created exists since the time of creation, but people forget it in course of time (kāla-viplutam).",
+      "source_text_reference": "S01 T006 para 1-2",
+      "answers_questions": [
+        "What is kāla-viplutam?",
+        "Is knowledge of creation new?"
+      ],
+      "summary": "Complete knowledge of creation has existed since creation but is lost over time.",
+      "domain_tags": [
+        "Epistemology",
+        "Cosmology",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_002",
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_003"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720916_SB_1_3_10_LOS_ANGELES_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Everything materially created has got six stages. The first stage is creation, and the second stage is growth. The third stage is maintenance, the fourth stage is production, the fifth stage is dwindling, and the sixth stage, vanishing. This is anything material.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720916_SB_1_3_10_LOS_ANGELES_S01_P002",
+      "parent_paragraph_id": "720916_SB_1_3_10_LOS_ANGELES_S01_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "PROCESS_CHAIN",
+      "chunk_text_or_pointer": "Everything materially created passes through six stages: creation, growth, maintenance, production, dwindling, vanishing.",
+      "source_text_reference": "S01 T006 para 2",
+      "answers_questions": [
+        "What are the six stages of material existence (ṣaḍ-vikāra)?"
+      ],
+      "summary": "The six transformations of all material things.",
+      "domain_tags": [
+        "Ontology",
+        "Cosmology",
+        "Eschatology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_REL_002"
+      ],
+      "process_chain_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Six stages explicitly enumerated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720916_SB_1_3_10_LOS_ANGELES_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The scientists... the source of supply is being decreased. Just like petroleum... that is diminishing. Now, whole modern materialistic civilization is depending on the motorcars and aeroplanes, transportation. So if the petroleum supply is stopped, then what will be the condition of the society?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720916_SB_1_3_10_LOS_ANGELES_S01_P003",
+      "parent_paragraph_id": "720916_SB_1_3_10_LOS_ANGELES_S01_P003",
+      "chunk_sequence_number": 4,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Modern materialistic civilization depends on motorcars and aeroplanes (transport); its supply sources such as petroleum are diminishing, threatening society.",
+      "source_text_reference": "S01 T006 para 3",
+      "answers_questions": [
+        "What is the vulnerability of modern materialistic civilization?"
+      ],
+      "summary": "Critique of dependence on diminishing petroleum-based transport.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Economics",
+        "Sociology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_005"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_ST_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated contextual critique; not a doctrinal definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720916_SB_1_3_10_LOS_ANGELES_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We have created a facility for transport by motorcar or by aeroplane, but side by side, we have created another difficulty, that a man has to go to his work three hundred miles away... But they have no brain. They're thinking they're advancing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720916_SB_1_3_10_LOS_ANGELES_S01_P005",
+      "parent_paragraph_id": "720916_SB_1_3_10_LOS_ANGELES_S01_P005",
+      "chunk_sequence_number": 5,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Every so-called facility of transport creates a corresponding difficulty (long commutes); people mistake this for advancement though it lacks real intelligence.",
+      "source_text_reference": "S01 T006 para 4-5",
+      "answers_questions": [
+        "Is modern transport really advancement?"
+      ],
+      "summary": "Each material facility creates a corresponding difficulty; false sense of advancement.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology",
+        "Psychology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_ST_002"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit critique with refutation of 'advancement' notion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "720916_SB_1_3_10_LOS_ANGELES_S01_SW_pancamah",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "synonym_word",
+      "sanskrit": null,
+      "iast": "pañcamaḥ",
+      "legacy_transliteration": null,
+      "base_form": "pañcama",
+      "english_gloss": "the fifth one",
+      "grammar_note": null,
+      "source_text_reference": "S01 T005 (SB 1.3.10 synonyms)",
+      "is_original_word_to_word_entry": true,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KapilaAvatara"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Word-for-word synonym read from Prabhupāda's SB edition.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720916_SB_1_3_10_LOS_ANGELES_S01_SW_kapilah",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "synonym_word",
+      "sanskrit": null,
+      "iast": "kapilaḥ",
+      "legacy_transliteration": null,
+      "base_form": "kapila",
+      "english_gloss": "Kapila",
+      "grammar_note": null,
+      "source_text_reference": "S01 T005 (SB 1.3.10 synonyms)",
+      "is_original_word_to_word_entry": true,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KapilaAvatara"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Word-for-word synonym from SB edition.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720916_SB_1_3_10_LOS_ANGELES_S01_SW_nama",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "synonym_word",
+      "sanskrit": null,
+      "iast": "nāma",
+      "legacy_transliteration": null,
+      "base_form": "nāma",
+      "english_gloss": "of the name",
+      "grammar_note": null,
+      "source_text_reference": "S01 T005 (SB 1.3.10 synonyms)",
+      "is_original_word_to_word_entry": true,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Word-for-word synonym from SB edition.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720916_SB_1_3_10_LOS_ANGELES_S01_SW_siddhesah",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "synonym_word",
+      "sanskrit": null,
+      "iast": "siddheśaḥ",
+      "legacy_transliteration": null,
+      "base_form": "siddheśa",
+      "english_gloss": "the foremost amongst the perfect",
+      "grammar_note": null,
+      "source_text_reference": "S01 T005 (SB 1.3.10 synonyms)",
+      "is_original_word_to_word_entry": true,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KapilaAvatara"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Word-for-word synonym from SB edition.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720916_SB_1_3_10_LOS_ANGELES_S01_SW_kala",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "synonym_word",
+      "sanskrit": null,
+      "iast": "kāla",
+      "legacy_transliteration": null,
+      "base_form": "kāla",
+      "english_gloss": "time",
+      "grammar_note": null,
+      "source_text_reference": "S01 T005 (SB 1.3.10 synonyms)",
+      "is_original_word_to_word_entry": true,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Time"
+      ],
+      "related_sanskrit_terms": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CT_kala_viplutam"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Word-for-word synonym from SB edition.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720916_SB_1_3_10_LOS_ANGELES_S01_SW_viplutam",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "synonym_word",
+      "sanskrit": null,
+      "iast": "viplutam",
+      "legacy_transliteration": null,
+      "base_form": "vipluta",
+      "english_gloss": "lost",
+      "grammar_note": null,
+      "source_text_reference": "S01 T005 (SB 1.3.10 synonyms)",
+      "is_original_word_to_word_entry": true,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KalaViplutam"
+      ],
+      "related_sanskrit_terms": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CT_kala_viplutam"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Word-for-word synonym from SB edition.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720916_SB_1_3_10_LOS_ANGELES_S01_SW_provaca",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "synonym_word",
+      "sanskrit": null,
+      "iast": "provāca",
+      "legacy_transliteration": null,
+      "base_form": "pra-√vac",
+      "english_gloss": "said",
+      "grammar_note": null,
+      "source_text_reference": "S01 T005 (SB 1.3.10 synonyms)",
+      "is_original_word_to_word_entry": true,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Word-for-word synonym from SB edition.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720916_SB_1_3_10_LOS_ANGELES_S01_SW_asuraye",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "synonym_word",
+      "sanskrit": null,
+      "iast": "āsuraye",
+      "legacy_transliteration": null,
+      "base_form": "āsuri",
+      "english_gloss": "unto the brāhmaṇa named Āsuri",
+      "grammar_note": null,
+      "source_text_reference": "S01 T005 (SB 1.3.10 synonyms)",
+      "is_original_word_to_word_entry": true,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_AsuriBrahmana"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Word-for-word synonym from SB edition.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720916_SB_1_3_10_LOS_ANGELES_S01_SW_sankhyam",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "synonym_word",
+      "sanskrit": null,
+      "iast": "sāṅkhyam",
+      "legacy_transliteration": null,
+      "base_form": "sāṅkhya",
+      "english_gloss": "metaphysics",
+      "grammar_note": "Prabhupāda derives it in the segment as sam (complete) + khyam (description).",
+      "source_text_reference": "S01 T005 (SB 1.3.10 synonyms)",
+      "is_original_word_to_word_entry": true,
+      "compound_term_components": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_ET_sam",
+        "720916_SB_1_3_10_LOS_ANGELES_S01_ET_khyam"
+      ],
+      "related_concepts": [
+        "Concept_SankhyaPhilosophy"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Word-for-word synonym from SB edition; etymology given by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720916_SB_1_3_10_LOS_ANGELES_S01_SW_tattvagrama",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "synonym_word",
+      "sanskrit": null,
+      "iast": "tattva-grāma",
+      "legacy_transliteration": null,
+      "base_form": "tattva-grāma",
+      "english_gloss": "the sum total of the creative elements",
+      "grammar_note": null,
+      "source_text_reference": "S01 T005 (SB 1.3.10 synonyms)",
+      "is_original_word_to_word_entry": true,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_CreativeElements"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Word-for-word synonym from SB edition.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720916_SB_1_3_10_LOS_ANGELES_S01_SW_vinirnayam",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "synonym_word",
+      "sanskrit": null,
+      "iast": "vinirṇayam",
+      "legacy_transliteration": null,
+      "base_form": "vinirṇaya",
+      "english_gloss": "exposition",
+      "grammar_note": null,
+      "source_text_reference": "S01 T005 (SB 1.3.10 synonyms)",
+      "is_original_word_to_word_entry": true,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Word-for-word synonym from SB edition.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720916_SB_1_3_10_LOS_ANGELES_S01_ET_sam",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sam",
+      "legacy_transliteration": null,
+      "base_form": "sam",
+      "english_gloss": "complete",
+      "grammar_note": "Prefix component of sāṅkhya as explained by Prabhupāda in the lecture.",
+      "source_text_reference": "S01 T006 para 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SankhyaPhilosophy"
+      ],
+      "related_sanskrit_terms": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_SW_sankhyam"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Etymological component given by Prabhupāda in the lecture.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720916_SB_1_3_10_LOS_ANGELES_S01_ET_khyam",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "khyam",
+      "legacy_transliteration": null,
+      "base_form": "khyā",
+      "english_gloss": "description",
+      "grammar_note": "Component of sāṅkhya as explained by Prabhupāda in the lecture.",
+      "source_text_reference": "S01 T006 para 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SankhyaPhilosophy"
+      ],
+      "related_sanskrit_terms": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_SW_sankhyam"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Etymological component given by Prabhupāda in the lecture.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720916_SB_1_3_10_LOS_ANGELES_S01_CT_kala_viplutam",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "kāla-viplutam",
+      "legacy_transliteration": null,
+      "base_form": "kāla-vipluta",
+      "english_gloss": "lost in course of time",
+      "grammar_note": "Compound of kāla (time) + viplutam (lost); emphasized by Prabhupāda.",
+      "source_text_reference": "S01 T005-T006 (SB 1.3.10)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_SW_kala",
+        "720916_SB_1_3_10_LOS_ANGELES_S01_SW_viplutam"
+      ],
+      "related_concepts": [
+        "Concept_KalaViplutam"
+      ],
+      "related_sanskrit_terms": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_SW_kala",
+        "720916_SB_1_3_10_LOS_ANGELES_S01_SW_viplutam"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Compound present in verse and emphasized in lecture; component synonyms preserved separately.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_SankhyaPhilosophy",
+      "label": "Sāṅkhya philosophy",
+      "type": "domain_concept",
+      "aliases": [
+        "sāṅkhya",
+        "sāṅkhyam",
+        "analytical study of creation"
+      ],
+      "sanskrit_labels": [
+        "sāṅkhya",
+        "sāṅkhyam"
+      ],
+      "description": "Analytical science giving a complete description of the elements of creation; etymologically sam (complete) + khyam (description).",
+      "canonical_definition": "Sāṅkhya means the complete description of creation (sam = complete, khyam = description).",
+      "definition_source_refs": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_001"
+      ],
+      "source_occurrence_refs": [
+        "S01 T006 para 1"
+      ],
+      "related_sanskrit_terms": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_SW_sankhyam",
+        "720916_SB_1_3_10_LOS_ANGELES_S01_ET_sam",
+        "720916_SB_1_3_10_LOS_ANGELES_S01_ET_khyam"
+      ],
+      "defined_by_claim_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Cosmology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SankhyaPhilosophy",
+        "Concept_SankhyaYoga"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Defined directly in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KalaViplutam",
+      "label": "Kāla-viplutam (knowledge lost in course of time)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "kāla-viplutam",
+        "lost in course of time"
+      ],
+      "sanskrit_labels": [
+        "kāla-viplutam"
+      ],
+      "description": "The principle that eternally existing Vedic knowledge becomes lost or forgotten over the course of time, requiring re-exposition.",
+      "canonical_definition": "Knowledge of creation exists since creation but is lost in course of time (kāla-viplutam).",
+      "definition_source_refs": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_002"
+      ],
+      "source_occurrence_refs": [
+        "S01 T006 para 1"
+      ],
+      "related_sanskrit_terms": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CT_kala_viplutam"
+      ],
+      "defined_by_claim_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KalaViplutam"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly discussed in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SixStagesOfMaterialExistence",
+      "label": "Six stages of material existence (ṣaḍ-vikāra)",
+      "type": "process",
+      "aliases": [
+        "six changes",
+        "six transformations",
+        "creation growth maintenance production dwindling vanishing"
+      ],
+      "sanskrit_labels": [],
+      "description": "Everything materially created undergoes six stages: creation, growth, maintenance, production, dwindling, vanishing.",
+      "canonical_definition": "The six transformations of any material thing: creation, growth, maintenance, production, dwindling, vanishing.",
+      "definition_source_refs": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_004"
+      ],
+      "source_occurrence_refs": [
+        "S01 T006 para 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SixStagesOfMaterialExistence",
+        "Concept_SadVikara"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Six stages explicitly enumerated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KapilaAvatara",
+      "label": "Lord Kapila (fifth incarnation)",
+      "type": "theological_entity",
+      "aliases": [
+        "Kapila",
+        "Kapiladeva",
+        "Kapila Muni"
+      ],
+      "sanskrit_labels": [
+        "kapila"
+      ],
+      "description": "The fifth incarnation, foremost among the perfected (siddheśa), who expounded sāṅkhya and metaphysics to Āsuri Brāhmaṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 T003 (SB 1.3.10)",
+        "S01 T005 translation"
+      ],
+      "related_sanskrit_terms": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_SW_kapilah",
+        "720916_SB_1_3_10_LOS_ANGELES_S01_SW_pancamah"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KapilaAvatara",
+        "Concept_LordKapila"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named in the quoted verse and translation; avatāra-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AsuriBrahmana",
+      "label": "Āsuri Brāhmaṇa",
+      "type": "person",
+      "aliases": [
+        "Āsuri",
+        "Āsuri Brāhmaṇa"
+      ],
+      "sanskrit_labels": [
+        "āsuri"
+      ],
+      "description": "The brāhmaṇa to whom Lord Kapila gave the exposition of the creative elements and metaphysics (per SB 1.3.10).",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 T005 (SB 1.3.10 synonyms/translation)"
+      ],
+      "related_sanskrit_terms": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_SW_asuraye"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AsuriBrahmana"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in the quoted verse translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ModernMaterialisticCivilization",
+      "label": "Modern materialistic civilization",
+      "type": "modern_concept",
+      "aliases": [
+        "materialistic civilization",
+        "modern civilization"
+      ],
+      "sanskrit_labels": [],
+      "description": "Transport-dependent (motorcar/aeroplane) civilization relying on diminishing resources such as petroleum, which creates difficulties while being mistaken for advancement.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 T006 para 3-5"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_005",
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Economics",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ModernMaterialisticCivilization"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Described contextually in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "720916_SB_1_3_10_LOS_ANGELES_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Sāṅkhyam means... Sam means complete; khyam means description. 'Complete description of creation.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Sāṅkhya (sāṅkhyam) means the complete description of creation, from sam (complete) and khyam (description).",
+      "claim_type": "lexical",
+      "source_text_reference": "S01 T006 para 1",
+      "basis_chunk_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Cosmology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated etymology by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720916_SB_1_3_10_LOS_ANGELES_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "There is complete description how the cosmic manifestation is created, but people forget it, kāla-viplutam.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "claim_text": "A complete description of how the cosmic manifestation is created exists, but people forget it in course of time (kāla-viplutam).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 T006 para 1",
+      "basis_chunk_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Cosmology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720916_SB_1_3_10_LOS_ANGELES_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So this knowledge is existing since the time of creation.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "claim_text": "This knowledge (the complete description of creation / sāṅkhya) has existed since the time of creation.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 T006 para 2",
+      "basis_chunk_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Cosmology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720916_SB_1_3_10_LOS_ANGELES_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Everything materially created has got six stages. The first stage is creation... the sixth stage, vanishing. This is anything material.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Everything materially created passes through six stages: creation, growth, maintenance, production, dwindling, and vanishing.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 T006 para 2",
+      "basis_chunk_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology",
+        "Eschatology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Six stages explicitly enumerated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720916_SB_1_3_10_LOS_ANGELES_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Whole modern materialistic civilization is depending on the motorcars and aeroplanes, transportation. So if the petroleum supply is stopped, then what will be the condition of the society?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Modern materialistic civilization depends on petroleum-based transport (motorcars, aeroplanes); because such supply is diminishing, society is endangered.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 T006 para 3",
+      "basis_chunk_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Economics",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated contextual critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720916_SB_1_3_10_LOS_ANGELES_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "We have created a facility for transport... but side by side, we have created another difficulty, that a man has to go to his work three hundred miles away... But they have no brain. They're thinking they're advancing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Every material 'facility' of transport simultaneously creates a corresponding difficulty (long commutes), so what people call advancement is actually not real advancement.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 T006 para 4-5",
+      "basis_chunk_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit critique in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "720916_SB_1_3_10_LOS_ANGELES_S01_REL_001",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_SankhyaPhilosophy",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 T006 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Definition claim directly tied to the concept.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720916_SB_1_3_10_LOS_ANGELES_S01_REL_002",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 T006 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda teaching turn states the six-stage claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720916_SB_1_3_10_LOS_ANGELES_S01_REL_003",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 T006 para 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda refutes the notion that modern transport is real advancement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720916_SB_1_3_10_LOS_ANGELES_S01_REL_004",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_T003",
+      "source_node_type": "ScriptureRecitation",
+      "relationship_type": "QUOTES",
+      "target_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 T003 (SB 1.3.10)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited within the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720916_SB_1_3_10_LOS_ANGELES_S01_REL_005",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 T005-T006 (SB 1.3.10, kāla-viplutam)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse word kāla-viplutam directly supports the lost-knowledge claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720916_SB_1_3_10_LOS_ANGELES_S01_REL_006",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_T006",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720916_SB_1_3_10_LOS_ANGELES_S01_REL_007",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_PC_001",
+      "source_node_type": "ProcessChain",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_SixStagesOfMaterialExistence",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 T006 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Process chain instantiates the six-stage concept.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "720916_SB_1_3_10_LOS_ANGELES_S01_EV_001",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 T006 para 1",
+      "canonical_source_reference": "SB 1.3.10 lecture, LA 1972-09-16, segment 1",
+      "raw_text_pointer": "So, sāṅkhyam. Sāṅkhyam means... Sam means complete; khyam means description... kāla-viplutam.",
+      "short_evidence_phrase": "sāṅkhyam = sam + khyam; kāla-viplutam",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct lecture statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720916_SB_1_3_10_LOS_ANGELES_S01_EV_002",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 T006 para 2",
+      "canonical_source_reference": "SB 1.3.10 lecture, LA 1972-09-16, segment 1",
+      "raw_text_pointer": "Everything materially created has got six stages... creation... growth... maintenance... production... dwindling... vanishing.",
+      "short_evidence_phrase": "six stages of material existence",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct enumeration in lecture.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720916_SB_1_3_10_LOS_ANGELES_S01_EV_003",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 T006 para 3-5",
+      "canonical_source_reference": "SB 1.3.10 lecture, LA 1972-09-16, segment 1",
+      "raw_text_pointer": "Whole modern materialistic civilization is depending on the motorcars and aeroplanes... we have created another difficulty... they have no brain. They're thinking they're advancing.",
+      "short_evidence_phrase": "transport facility creates difficulty; false advancement",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct contextual critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.3.10",
+      "citation_text_or_pointer": "S01 T003 (verse) and T005 (synonyms + translation)",
+      "quoted_text_as_appears": "pañcamaḥ kapilo nāma\nsiddheśaḥ kāla-viplutam\nprovācāsuraye sāṅkhyaṁ\ntattva-grāma-vinirṇayam",
+      "quoted_text_iast": "pañcamaḥ kapilo nāma siddheśaḥ kāla-viplutam provācāsuraye sāṅkhyaṁ tattva-grāma-vinirṇayam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "The fifth incarnation, named Lord Kapila, is foremost amongst perfected beings. He gave an exposition of the creative elements and metaphysics to Āsuri Brāhmaṇa, for in course of time this knowledge had been lost.",
+      "citation_marker_text": "SB 1.3.10 / Śrīmad-Bhāgavatam, Canto One, Chapter 3, text 10",
+      "appears_in_paragraph_id": "720916_SB_1_3_10_LOS_ANGELES_S01_T003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_T003",
+        "720916_SB_1_3_10_LOS_ANGELES_S01_T005",
+        "720916_SB_1_3_10_LOS_ANGELES_S01_T006"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_001",
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_KapilaAvatara",
+        "Concept_SankhyaPhilosophy",
+        "Concept_KalaViplutam",
+        "Concept_AsuriBrahmana"
+      ],
+      "normalized_reference_candidate": "SB_1_3_10",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "pañcamaḥ kapilo nāma",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_1_3_10",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_3_10_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_3_10_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_3_10"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 T003 / T005",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse, synonyms, and translation explicitly recited in the segment; the title verse is actually quoted here.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "720916_SB_1_3_10_LOS_ANGELES_S01_RV_001",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Modern transport/technology civilization is real advancement",
+      "view_summary": "The view that creating motorcar and aeroplane transport facilities represents genuine human advancement.",
+      "who_or_what_holds_view": "Modern materialistic people / so-called advanced civilization",
+      "refuted_by_claim_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_006"
+      ],
+      "source_text_reference": "S01 T006 para 5",
+      "refutation_reason": "Each facility creates a corresponding difficulty (long commutes); so it is not real advancement — 'they have no brain.'",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly rejects the advancement claim.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "720916_SB_1_3_10_LOS_ANGELES_S01_PC_001",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Six stages of everything materially created",
+      "process_type": "ontological_temporal_sequence",
+      "source_text_reference": "S01 T006 para 2",
+      "central_claim_id": "720916_SB_1_3_10_LOS_ANGELES_S01_CL_004",
+      "related_concept_ids": [
+        "Concept_SixStagesOfMaterialExistence"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology",
+        "Eschatology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "720916_SB_1_3_10_LOS_ANGELES_S01_PC_001_STEP_001",
+          "step_label": "creation",
+          "step_description": "The material thing is created.",
+          "source_text_reference": "S01 T006 para 2",
+          "related_concept_ids": [],
+          "leads_to_step_id": "720916_SB_1_3_10_LOS_ANGELES_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "720916_SB_1_3_10_LOS_ANGELES_S01_PC_001_STEP_002",
+          "step_label": "growth",
+          "step_description": "It grows.",
+          "source_text_reference": "S01 T006 para 2",
+          "related_concept_ids": [],
+          "leads_to_step_id": "720916_SB_1_3_10_LOS_ANGELES_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "720916_SB_1_3_10_LOS_ANGELES_S01_PC_001_STEP_003",
+          "step_label": "maintenance",
+          "step_description": "It is maintained for some time.",
+          "source_text_reference": "S01 T006 para 2",
+          "related_concept_ids": [],
+          "leads_to_step_id": "720916_SB_1_3_10_LOS_ANGELES_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "720916_SB_1_3_10_LOS_ANGELES_S01_PC_001_STEP_004",
+          "step_label": "production",
+          "step_description": "It produces by-products.",
+          "source_text_reference": "S01 T006 para 2",
+          "related_concept_ids": [],
+          "leads_to_step_id": "720916_SB_1_3_10_LOS_ANGELES_S01_PC_001_STEP_005"
+        },
+        {
+          "step_number": 5,
+          "step_id": "720916_SB_1_3_10_LOS_ANGELES_S01_PC_001_STEP_005",
+          "step_label": "dwindling",
+          "step_description": "It dwindles / diminishes.",
+          "source_text_reference": "S01 T006 para 2",
+          "related_concept_ids": [],
+          "leads_to_step_id": "720916_SB_1_3_10_LOS_ANGELES_S01_PC_001_STEP_006"
+        },
+        {
+          "step_number": 6,
+          "step_id": "720916_SB_1_3_10_LOS_ANGELES_S01_PC_001_STEP_006",
+          "step_label": "vanishing",
+          "step_description": "It vanishes / is annihilated.",
+          "source_text_reference": "S01 T006 para 2",
+          "related_concept_ids": [],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Six ordered stages explicitly enumerated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "720916_SB_1_3_10_LOS_ANGELES_S01_INS_001",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that everything material passes through six stages (creation, growth, maintenance, production, dwindling, vanishing), so one should not mistake temporary material 'facilities' for real advancement.",
+      "basis_claim_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_004",
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_SixStagesOfMaterialExistence",
+        "Concept_ModernMaterialisticCivilization"
+      ],
+      "source_text_reference": "S01 T006 para 2-5",
+      "application_domains": [
+        "study_material",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction is implied by the teaching rather than stated as an explicit command.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "720916_SB_1_3_10_LOS_ANGELES_S01_ST_001",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "source_context",
+      "title_or_short_label": "Svarūpa Dāmodara's report on diminishing supply",
+      "narrator_or_speaker": "Śrīla Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda refers to a report that very morning by the devotee-scientist Svarūpa Dāmodara, speaking about an article that scientists are concerned that sources of supply (e.g. petroleum) are being decreased.",
+      "characters_or_persons": [
+        "Svarūpa Dāmodara"
+      ],
+      "places": [],
+      "time_context": "This morning (day of lecture, 1972-09-16)",
+      "source_text_reference": "S01 T006 para 3",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_ModernMaterialisticCivilization"
+      ],
+      "related_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Economics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced contemporaneous report used to support the critique.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A contemporary contextual report; not itself a doctrinal source.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "720916_SB_1_3_10_LOS_ANGELES_S01_ST_002",
+      "applies_to_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "practical_case",
+      "title_or_short_label": "Long-distance commuting as modern 'facility'",
+      "narrator_or_speaker": "Śrīla Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda cites practical observations: Gaurasundara commuting fifty miles to office in Hawaii; people in New York and Calcutta coming a hundred miles to work; workers flying from Glasgow to London — to show that modern transport facilities oblige people to travel vast distances for work, spending hours daily.",
+      "characters_or_persons": [
+        "Gaurasundara"
+      ],
+      "places": [
+        "Hawaii",
+        "New York",
+        "Calcutta",
+        "Glasgow",
+        "London",
+        "England"
+      ],
+      "time_context": null,
+      "source_text_reference": "S01 T006 para 4-5",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_ModernMaterialisticCivilization"
+      ],
+      "related_verse_ids": [
+        "SB_1_3_10"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "720916_SB_1_3_10_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical examples narrated to exemplify the critique.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Illustrative practical cases, not doctrinal evidence.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Philology and Sanskrit Semantics",
+    "Cosmology",
+    "Ontology",
+    "Epistemology",
+    "Eschatology",
+    "Modern Commentary Layer",
+    "Economics",
+    "Sociology",
+    "Theology / Bhagavat-tattva",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "720916_SB_1_3_10_LOS_ANGELES_S01_SVF_001",
+      "topic": "avatara_tattva",
+      "related_node_ids": [
+        "Concept_KapilaAvatara",
+        "720916_SB_1_3_10_LOS_ANGELES_S01_CIT_001"
+      ],
+      "reason": "Lord Kapila is named as the fifth incarnation; avatāra-tattva is sensitive and requires senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "TIMESTAMP_PARTIAL",
+      "description": "Only one intra-segment timestamp marker ([13:20]) is present; segment start/end timestamps are null.",
+      "impact": "Timestamp alignment pending; not penalized because char/segment identity preserved.",
+      "review_priority": "P3_LOW"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "warning_type": "EMPTY_ARRAY_EXPLAINED",
+      "array_name": "analogies",
+      "issue": "No true analogy (cross-domain comparison) occurs in this segment; the transport material is modern critique and practical cases, modeled as claims/stories.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "warning_type": "EMPTY_ARRAY_EXPLAINED",
+      "array_name": "question_nodes/answer_nodes",
+      "issue": "No audience Q&A occurs in this target segment (has_audience_qa flagged at lecture level pertains to later segments); only invocation, recitation, and Prabhupāda's opening teaching are present here.",
+      "review_priority": "P3_LOW"
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "PASS",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 2,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 2,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Input-file byte offsets unavailable; only logical references preserved.",
+      "Lord Kapila (avatāra-tattva) flagged for senior review."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "720916_SB_1_3_10_LOS_ANGELES_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "Concept_SankhyaPhilosophy",
+      "to_segment_id": "720916_SB_1_3_10_LOS_ANGELES_S02",
+      "to_reference_hint": "Prabhupāda continues explaining sāṅkhya philosophy as analytical study of the elements of creation (samyak khyāyate; vibration → sky → sound → air → fire → water → land).",
+      "evidence_span_or_pointer": "S01 T006: 'So, sāṅkhyam... Complete description of creation' continued into S02 'So the sāṅkhya philosophy, sāṅkhya philosophy is analytical study of the elements of creation.'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear thematic continuation of sāṅkhya into the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "720916_SB_1_3_10_LOS_ANGELES_S01_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "720916_SB_1_3_10_LOS_ANGELES_S01_CL_005",
+      "to_segment_id": "720916_SB_1_3_10_LOS_ANGELES_S03",
+      "to_reference_hint": "The diminishing-supply theme is developed in S03/S04 (scientists wasting time; food grains, rice, milk will diminish per SB 12.2).",
+      "evidence_span_or_pointer": "S01: 'the source of supply is being decreased... petroleum... diminishing' continued in S03 'things are diminishing. Actually, they'll diminish. It is already stated in the Śrīmad-Bhāgavatam.'",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Thematic continuation of diminishing-supply critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "720916_SB_1_3_10_LOS_ANGELES_S01_XL_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "Concept_KapilaAvatara",
+      "to_segment_id": "720916_SB_1_3_10_LOS_ANGELES_S03",
+      "to_reference_hint": "Kapiladeva as incarnation of God, Devahūti-putra, who gave sāṅkhya and bhakti-yoga, is expanded in S03.",
+      "evidence_span_or_pointer": "S01 CIT_001 (SB 1.3.10 naming Lord Kapila) → S03 'So Kapila Muni is incarnation of God. He described the sāṅkhya philosophy and bhakti-yoga.'",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Same subject (Kapila) elaborated later.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable domain/node/relationship/chunk type emerged; segment content maps cleanly onto existing schema (definition, process chain, modern critique, quoted scripture, practical-case stories).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "720916_SB_1_3_10_LOS_ANGELES_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Canonical concept IDs (Concept_*) intentionally use the global registry naming (merge_candidate), per P0.5; all segment-local node IDs carry the segment prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "No unsafe doctrinal wording; avatāra reference (Lord Kapila) routed to senior review as standard sensitivity handling."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Add byte-level input-file offsets when available.",
+      "Confirm Lord Kapila avatāra references in senior review."
+    ],
+    "minor_improvements": [
+      "Align intra-segment timestamp ([13:20]) once full alignment is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

@@ -1,0 +1,3821 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "720712_CONV_LONDON_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "720712_CONV_LONDON_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "720712_CONV_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_720712_CONV_LONDON_S01",
+    "lecture_id": "720712_CONV_LONDON",
+    "title": "Lecture",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "720712_CONV_LONDON_S01",
+    "segment_index": 1,
+    "total_segments": 9,
+    "previous_segment_id": null,
+    "next_segment_id": "720712_CONV_LONDON_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 720712_CONV_LONDON_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 720712_CONV_LONDON_S01>>>",
+    "lecture_topic_refs": [
+      "SB_10_22_35",
+      "SB_6_3_19",
+      "SB_1_1_2"
+    ],
+    "lecture_category_type": "general_address",
+    "lecture_occasion_name": "public saṅkīrtana program",
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "bhagavata-dharma",
+      "SB_10_22_35",
+      "SB_6_3_19",
+      "SB_1_1_2"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 70,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 65,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": "public saṅkīrtana program",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with Sanskrit verses (Śrīmad-Bhāgavatam) quoted within",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1972-07-12",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "720712_CONV_LONDON_S01",
+    "canonical_source_reference": "Conversation/Lecture, London, July 12, 1972, Segment 1",
+    "raw_text_ref": "720712_CONV_LONDON_S01 target segment text",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "720712_CONV_LONDON",
+    "lecture_title": "Lecture",
+    "date_iso": "1972-07-12",
+    "location": "London",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "720712_CONV_LONDON_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda thanks participants in the saṅkīrtana movement, states it was started by Lord Caitanya 500 years ago in West Bengal but is part of eternal bhāgavata-dharma explained by Prahlāda Mahārāja; defines dharma as the codes/laws of God, distinguishes dharma from mundane changeable 'religion', quotes SB 10.22.35, SB 6.3.19 and SB 1.1.2, and uses a state-law analogy to teach that God's laws must be obeyed.",
+    "verse_refs": [
+      "SB_10_22_35",
+      "SB_6_3_19",
+      "SB_1_1_2"
+    ],
+    "segment_discussed_refs": [
+      "SB_10_22_35",
+      "SB_6_3_19",
+      "SB_1_1_2"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "public_address_context",
+    "target_segment_basis_refs": [
+      "bhagavata-dharma",
+      "dharma"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "720712_CONV_LONDON_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I thank you very much for your participating in this saṅkīrtana movement. This movement was started by Lord Caitanya five hundred years ago in India, West Bengal. [aside about background sound]",
+        "source_text_reference": "S01 turn 1 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720712_CONV_LONDON_S01_T002",
+        "speaker": "Haṁsadūta",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "[indistinct] That's the speaker system, Prabhupāda.",
+        "source_text_reference": "S01 turn 2 (Haṁsadūta)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720712_CONV_LONDON_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But this movement is not five hundred years old... bhāgavata-dharma was explained by Prahlāda Mahārāja... quotes SB 10.22.35 and SB 6.3.19, defines dharma as the codes/laws of God.",
+        "source_text_reference": "S01 turn 3 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720712_CONV_LONDON_S01_T004",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "If the children are noisy, they can go outside and [indistinct].",
+        "source_text_reference": "S01 turn 4 (Devotee)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720712_CONV_LONDON_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "'Religion' is not a sufficient translation of dharma... dharma is unchangeable, the constitutional part of life... quotes SB 1.1.2 and SB 6.3.19; state-law analogy teaching obedience to God's laws.",
+        "source_text_reference": "S01 turn 5 (Prabhupāda)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "720712_CONV_LONDON_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_720712_CONV_LONDON_S01",
+      "node_type": "LectureSegment",
+      "label": "London Conversation/Lecture, July 12 1972, Segment 1",
+      "work_id": "720712_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_10_22_35",
+        "SB_6_3_19",
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "parent_node_id": "720712_CONV_LONDON",
+      "source_text_reference": "720712_CONV_LONDON_S01 full segment",
+      "canonical_source_reference": "Conversation/Lecture, London, July 12, 1972, Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly given in input manifest and markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720712_CONV_LONDON_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 1",
+      "work_id": "720712_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_720712_CONV_LONDON_S01",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720712_CONV_LONDON_S01_T003",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 3",
+      "work_id": "720712_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_10_22_35",
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_720712_CONV_LONDON_S01",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720712_CONV_LONDON_S01_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 5",
+      "work_id": "720712_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_1_2",
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_720712_CONV_LONDON_S01",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720712_CONV_LONDON_S01_T002",
+      "node_type": "AudienceContext",
+      "label": "Haṁsadūta turn 2 (logistical)",
+      "work_id": "720712_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_720712_CONV_LONDON_S01",
+      "source_text_reference": "S01 turn 2",
+      "canonical_source_reference": null,
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Non-authoritative audience logistical remark; explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720712_CONV_LONDON_S01_T004",
+      "node_type": "AudienceContext",
+      "label": "Devotee turn 4 (logistical)",
+      "work_id": "720712_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_720712_CONV_LONDON_S01",
+      "source_text_reference": "S01 turn 4",
+      "canonical_source_reference": null,
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Non-authoritative audience logistical remark; explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "720712_CONV_LONDON_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This movement was started by Lord Caitanya five hundred years ago in India, West Bengal.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "parent_ref": "720712_CONV_LONDON_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "This movement was started by Lord Caitanya five hundred years ago in India, West Bengal.",
+      "source_text_reference": "S01 turn 1",
+      "summary": "The saṅkīrtana movement was inaugurated by Lord Caitanya 500 years ago in West Bengal, India.",
+      "answers_questions": [
+        "Who started this saṅkīrtana movement and when?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "720712_CONV_LONDON_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "720712_CONV_LONDON_S01_REL_002",
+        "720712_CONV_LONDON_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and explicitly stated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720712_CONV_LONDON_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But this movement is not five hundred years old. It is coming since very, very long time... This is part of bhāgavata-dharma.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_22_35"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "parent_ref": "720712_CONV_LONDON_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "But this movement is not five hundred years old. It is coming since very, very long time. This is part of bhāgavata-dharma.",
+      "source_text_reference": "S01 turn 3",
+      "summary": "The movement is far older than 500 years; it is a part of the eternal bhāgavata-dharma.",
+      "answers_questions": [
+        "Is the movement only 500 years old?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "History / Sacred History"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "720712_CONV_LONDON_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "720712_CONV_LONDON_S01_REL_003",
+        "720712_CONV_LONDON_S01_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated; mild interpretation of 'eternal' from context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720712_CONV_LONDON_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Bhāgavata-dharma was explained by Prahlāda Mahārāja, a great devotee of Lord Nṛsiṁha-deva, Nārāyaṇa, some millions of years ago.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "parent_ref": "720712_CONV_LONDON_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Bhāgavata-dharma was explained by Prahlāda Mahārāja... millions of years ago. His father was Hiraṇyakaśipu, atheist... by the grace of Nārada Muni, from the womb of his mother he was initiated in Kṛṣṇa consciousness, and became a great devotee; at five years old he preached among his class fellows.",
+      "source_text_reference": "S01 turn 3",
+      "summary": "Prahlāda Mahārāja, initiated from the womb by Nārada Muni's grace despite his atheist father Hiraṇyakaśipu, preached Kṛṣṇa consciousness from boyhood — showing the antiquity of bhāgavata-dharma.",
+      "answers_questions": [
+        "Who explained bhāgavata-dharma and how ancient is it?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Bhakti Science",
+        "Education"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "720712_CONV_LONDON_S01_CL_003",
+        "720712_CONV_LONDON_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "720712_CONV_LONDON_S01_REL_018",
+        "720712_CONV_LONDON_S01_REL_019",
+        "720712_CONV_LONDON_S01_REL_020",
+        "720712_CONV_LONDON_S01_REL_021"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "720712_CONV_LONDON_S01_INS_002"
+      ],
+      "story_or_event_ids": [
+        "720712_CONV_LONDON_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Narrative directly given; touches avatāra-tattva (Nṛsiṁha) and guru-tattva (Nārada initiating), flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720712_CONV_LONDON_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Dharma means the codes of God, the laws of God---real dharma, or religion. Dharmaṁ tu sākṣād bhagavat-praṇītam.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "parent_ref": "720712_CONV_LONDON_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Dharma means the codes of God, the laws of God---real dharma, or religion. Dharma means the codes, the laws, which is given by God.",
+      "source_text_reference": "S01 turn 3",
+      "summary": "Dharma is defined as the codes/laws given by God — the real meaning of religion.",
+      "answers_questions": [
+        "What is the real meaning of dharma?"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Theology / Bhagavat-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "720712_CONV_LONDON_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "720712_CONV_LONDON_S01_REL_004",
+        "720712_CONV_LONDON_S01_REL_013",
+        "720712_CONV_LONDON_S01_REL_014",
+        "720712_CONV_LONDON_S01_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Definition explicitly stated and backed by quoted verse SB 6.3.19.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720712_CONV_LONDON_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So 'religion,' this English word, is not sufficient translation of the word dharma... religion means a kind of faith... But a dharma does not mean like that. Dharma means which you cannot change. It is the constitutional part of your life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "parent_ref": "720712_CONV_LONDON_S01_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "'Religion' is not a sufficient translation of dharma. Religion means a changeable faith; dharma means that which cannot be changed, the constitutional part of one's life.",
+      "source_text_reference": "S01 turn 5",
+      "summary": "The English 'religion' (a changeable faith) is an inadequate rendering of dharma, which is the unchangeable, constitutional nature of the living being.",
+      "answers_questions": [
+        "Why is 'religion' an insufficient translation of dharma?"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Dharma and Duty",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "720712_CONV_LONDON_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "720712_CONV_LONDON_S01_REL_005",
+        "720712_CONV_LONDON_S01_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit distinction stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720712_CONV_LONDON_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So Bhāgavata says, dharmaḥ projjhita-kaitavo 'tra. Dharma, the so-called religion, kaitava, which is cheating... thrown away, kicked away.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "parent_ref": "720712_CONV_LONDON_S01_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Śrīmad-Bhāgavatam (SB 1.1.2) rejects cheating religion (kaitava-dharma); projjhita means thrown away / kicked out completely. Real religion is the codes given by God.",
+      "source_text_reference": "S01 turn 5",
+      "summary": "Cheating / so-called religion (kaitava-dharma) is completely rejected by the Śrīmad-Bhāgavatam; real dharma is the law given by God.",
+      "answers_questions": [
+        "What does the Bhāgavata say about cheating religion?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Dharma and Duty",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "720712_CONV_LONDON_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "720712_CONV_LONDON_S01_REL_006",
+        "720712_CONV_LONDON_S01_REL_009",
+        "720712_CONV_LONDON_S01_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit refutation backed by quoted SB 1.1.2.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720712_CONV_LONDON_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like you may have some by-laws... but there is state law... 'Keep to the left'... Similarly, dharma is such a thing that you cannot disobey. You must obey, because it is the codes given by God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "parent_ref": "720712_CONV_LONDON_S01_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "As state law (e.g. 'keep to the left' in England, 'keep to the right' in America) must be obeyed and cannot be disregarded, so the laws of God (dharma) must be obeyed — and even more so.",
+      "source_text_reference": "S01 turn 5",
+      "summary": "State-law analogy: just as civic law must be obeyed, God's law (dharma) must be obeyed, even more strictly.",
+      "answers_questions": [
+        "Why must one obey dharma?"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Ethics and Character",
+        "Leadership and Political Science"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "720712_CONV_LONDON_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "720712_CONV_LONDON_S01_REL_007",
+        "720712_CONV_LONDON_S01_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "720712_CONV_LONDON_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly stated; application inferred directly from Prabhupāda's conclusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720712_CONV_LONDON_S01_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Prabhupāda aside about background noise ('What is that sound?') is logistical, not teaching content.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "[aside:] What is that sound? That sound cannot be stopped? ... It is disturbing. This child is...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "parent_ref": "720712_CONV_LONDON_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "[aside:] What is that sound? That sound cannot be stopped?",
+      "source_text_reference": "S01 turns 1/3 asides",
+      "summary": "Logistical asides about background noise; no doctrinal content.",
+      "answers_questions": [],
+      "domain_tags": [],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly logistical aside with no teaching claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "720712_CONV_LONDON_S01_ST_sankirtana",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "saṅkīrtana",
+      "legacy_transliteration": null,
+      "base_form": "saṅkīrtana",
+      "english_gloss": "congregational chanting of the holy names",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SankirtanaMovement",
+        "Concept_HareKrishnaMantra"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly used.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720712_CONV_LONDON_S01_ST_bhagavata_dharma",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhāgavata-dharma",
+      "legacy_transliteration": null,
+      "base_form": "bhāgavata-dharma",
+      "english_gloss": "the eternal occupational duty / religion of the living being in relation to God",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 3",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_BhagavataDharma"
+      ],
+      "related_sanskrit_terms": [
+        "720712_CONV_LONDON_S01_ST_dharma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Central term explicitly used and discussed.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720712_CONV_LONDON_S01_ST_dharma",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dharma",
+      "legacy_transliteration": null,
+      "base_form": "dharma",
+      "english_gloss": "the codes / laws given by God; the constitutional, unchangeable nature of the living being",
+      "grammar_note": null,
+      "source_text_reference": "S01 turns 3,5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Dharma",
+        "Concept_LawsOfGod"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly defined by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720712_CONV_LONDON_S01_ST_kaitava",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kaitava",
+      "legacy_transliteration": null,
+      "base_form": "kaitava",
+      "english_gloss": "cheating (cheating religion)",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Dharma"
+      ],
+      "related_sanskrit_terms": [
+        "720712_CONV_LONDON_S01_ST_projjhita"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly glossed by Prabhupāda as 'cheating'.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720712_CONV_LONDON_S01_ST_projjhita",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "projjhita",
+      "legacy_transliteration": null,
+      "base_form": "projjhita",
+      "english_gloss": "thrown away / kicked away completely (prakṛṣṭa-rūpeṇa ujjhita)",
+      "grammar_note": "Prabhupāda glosses projjhita = prakṛṣṭa-rūpeṇa ujjhita.",
+      "source_text_reference": "S01 turn 5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Dharma"
+      ],
+      "related_sanskrit_terms": [
+        "720712_CONV_LONDON_S01_ST_kaitava"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly glossed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_SankirtanaMovement",
+      "label": "Saṅkīrtana / Kṛṣṇa consciousness movement",
+      "type": "practice",
+      "aliases": [
+        "Kṛṣṇa consciousness movement",
+        "saṅkīrtana movement"
+      ],
+      "sanskrit_labels": [
+        "saṅkīrtana"
+      ],
+      "description": "The congregational chanting movement inaugurated by Lord Caitanya, understood here as part of the eternal bhāgavata-dharma.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 1,3"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S01_IC_001",
+        "720712_CONV_LONDON_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "720712_CONV_LONDON_S01_ST_sankirtana"
+      ],
+      "defined_by_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_001",
+        "720712_CONV_LONDON_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HareKrishnaMovement",
+        "Concept_SankirtanaYajna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced; registry merge pending.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhagavataDharma",
+      "label": "Bhāgavata-dharma",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "devotional religion",
+        "religion of the Bhāgavata"
+      ],
+      "sanskrit_labels": [
+        "bhāgavata-dharma"
+      ],
+      "description": "The eternal process of reviving one's relationship with God; the real religion of the living being, ancient and explained by Prahlāda Mahārāja.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S01_IC_002",
+        "720712_CONV_LONDON_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "720712_CONV_LONDON_S01_ST_bhagavata_dharma"
+      ],
+      "defined_by_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_002",
+        "720712_CONV_LONDON_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavataDharmaCanonical"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept explicitly named and discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Dharma",
+      "label": "Dharma",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "real religion",
+        "constitutional duty"
+      ],
+      "sanskrit_labels": [
+        "dharma"
+      ],
+      "description": "The codes/laws given by God; the unchangeable, constitutional nature of the living being, distinct from mundane changeable 'religion'.",
+      "canonical_definition": "The codes/laws given by God; that which cannot be changed, the constitutional part of one's life.",
+      "definition_source_refs": [
+        "S01 turns 3,5"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S01_IC_004",
+        "720712_CONV_LONDON_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "720712_CONV_LONDON_S01_ST_dharma"
+      ],
+      "defined_by_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_005",
+        "720712_CONV_LONDON_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "720712_CONV_LONDON_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DharmaCanonical"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined term, central to the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Religion",
+      "label": "Religion (mundane changeable faith)",
+      "type": "modern_concept",
+      "aliases": [
+        "faith",
+        "sectarian belief"
+      ],
+      "sanskrit_labels": [],
+      "description": "The English conception of religion as a kind of faith that can be changed (e.g. Hindu to Christian); contrasted by Prabhupāda with dharma.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SectarianReligion"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Contrasted concept explicitly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LawsOfGod",
+      "label": "Laws / codes of God",
+      "type": "theological_entity",
+      "aliases": [
+        "codes of God",
+        "bhagavat-praṇīta dharma"
+      ],
+      "sanskrit_labels": [
+        "bhagavat-praṇītam"
+      ],
+      "description": "The laws given directly by God, which constitute real dharma and which must be obeyed.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 3,5"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S01_IC_004",
+        "720712_CONV_LONDON_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "720712_CONV_LONDON_S01_ST_dharma"
+      ],
+      "defined_by_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "720712_CONV_LONDON_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DivineLaw"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly discussed; backed by SB 6.3.19.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremeLordGod",
+      "label": "God / Supreme Personality of Godhead",
+      "type": "theological_entity",
+      "aliases": [
+        "God",
+        "Bhagavān",
+        "Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "bhagavān"
+      ],
+      "description": "The Supreme Lord who gives the codes/laws (dharma) that living beings must obey.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 3,5"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S01_IC_004",
+        "720712_CONV_LONDON_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeLordKrishna",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa-tattva reference; flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LordCaitanya",
+      "label": "Lord Caitanya",
+      "type": "person",
+      "aliases": [
+        "Caitanya Mahāprabhu"
+      ],
+      "sanskrit_labels": [],
+      "description": "The person who inaugurated the saṅkīrtana movement five hundred years ago in West Bengal.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named; Caitanya-tattva (avatāra) sensitivity → senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PrahladaMaharaja",
+      "label": "Prahlāda Mahārāja",
+      "type": "person",
+      "aliases": [
+        "Prahlāda"
+      ],
+      "sanskrit_labels": [],
+      "description": "Great devotee of Lord Nṛsiṁha-deva, son of the atheist Hiraṇyakaśipu, who explained bhāgavata-dharma and preached from boyhood.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_003",
+        "720712_CONV_LONDON_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Prahlada"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named person, explicitly described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Hiranyakasipu",
+      "label": "Hiraṇyakaśipu",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The atheist father of Prahlāda Mahārāja who did not believe in God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HiranyakasipuCanonical"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named person, explicitly described as atheist father.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NaradaMuni",
+      "label": "Nārada Muni",
+      "type": "person",
+      "aliases": [
+        "Nārada"
+      ],
+      "sanskrit_labels": [],
+      "description": "The great sage by whose grace Prahlāda was initiated into Kṛṣṇa consciousness from within his mother's womb.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NaradaCanonical"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named; guru-tattva (initiating) sensitivity → senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LordNrsimhadeva",
+      "label": "Lord Nṛsiṁha-deva",
+      "type": "theological_entity",
+      "aliases": [
+        "Nṛsiṁha",
+        "Nārāyaṇa"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Lord of whom Prahlāda Mahārāja is a great devotee; an incarnation of Nārāyaṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Nrsimhadeva",
+        "Concept_Narayana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Avatāra-tattva reference → senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HareKrishnaMantra",
+      "label": "Hare Kṛṣṇa (holy name / chanting)",
+      "type": "practice",
+      "aliases": [
+        "chanting Hare Kṛṣṇa",
+        "holy name"
+      ],
+      "sanskrit_labels": [],
+      "description": "The holy name that Prahlāda canvassed his class fellows to chant; the core practice of the saṅkīrtana movement.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "720712_CONV_LONDON_S01_ST_sankirtana"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "720712_CONV_LONDON_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HareKrishnaMahamantra"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced within the Prahlāda narrative.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_WestBengal",
+      "label": "West Bengal",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Region in India where the saṅkīrtana movement was inaugurated by Lord Caitanya.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Place explicitly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_India",
+      "label": "India",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The country in which West Bengal is located; origin of the movement.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "720712_CONV_LONDON_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Place explicitly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "720712_CONV_LONDON_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This movement was started by Lord Caitanya five hundred years ago in India, West Bengal.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "claim_text": "The saṅkīrtana movement was started by Lord Caitanya five hundred years ago in West Bengal, India.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turn 1",
+      "basis_chunk_ids": [
+        "720712_CONV_LONDON_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720712_CONV_LONDON_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But this movement is not five hundred years old. It is coming since very, very long time... This is part of bhāgavata-dharma.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "claim_text": "The movement is far older than five hundred years; it is part of the long-standing bhāgavata-dharma.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 3",
+      "basis_chunk_ids": [
+        "720712_CONV_LONDON_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720712_CONV_LONDON_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Bhāgavata-dharma was explained by Prahlāda Mahārāja... some millions of years ago.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "claim_text": "Bhāgavata-dharma was explained by Prahlāda Mahārāja millions of years ago, demonstrating its antiquity.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turn 3",
+      "basis_chunk_ids": [
+        "720712_CONV_LONDON_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720712_CONV_LONDON_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "By the grace of Nārada Muni, his son, from the very womb of his mother, he was initiated in this Kṛṣṇa consciousness, and after his birth he became a great devotee.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "claim_text": "By the grace of a pure devotee (Nārada Muni), Kṛṣṇa consciousness can be awakened even from within the womb, as with Prahlāda Mahārāja.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 3",
+      "basis_chunk_ids": [
+        "720712_CONV_LONDON_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated directly but touches guru-tattva (grace/initiation) → senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720712_CONV_LONDON_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Dharma means the codes of God, the laws of God---real dharma, or religion... which is given by God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "claim_text": "Real dharma (religion) is the codes/laws given directly by God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 3,5",
+      "basis_chunk_ids": [
+        "720712_CONV_LONDON_S01_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated and backed by SB 6.3.19.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720712_CONV_LONDON_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "'Religion' ... is not sufficient translation of the word dharma... Dharma means which you cannot change. It is the constitutional part of your life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "claim_text": "The English word 'religion' (a changeable faith) is an insufficient translation of dharma, which is unchangeable and the constitutional part of one's life.",
+      "claim_type": "lexical",
+      "source_text_reference": "S01 turn 5",
+      "basis_chunk_ids": [
+        "720712_CONV_LONDON_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720712_CONV_LONDON_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So Bhāgavata says, dharmaḥ projjhita-kaitavo 'tra... Dharmaḥ projjhita. Projjhita means prakṛṣṭa-rūpeṇa ujjhita: thrown away, kicked away.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "claim_text": "Cheating religion (kaitava-dharma) is completely thrown out / rejected by the Śrīmad-Bhāgavatam; only the real codes given by God count as religion.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 5",
+      "basis_chunk_ids": [
+        "720712_CONV_LONDON_S01_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Dharma and Duty",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated with quoted SB 1.1.2.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720712_CONV_LONDON_S01_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Similarly, dharma is such a thing that you cannot disobey. You must obey, because it is the codes given by God. If you are so much respectful to the laws of the state, how much respectful you should be to obey the laws given by God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "claim_text": "As one cannot disobey the laws of the state, one must obey the laws given by God (dharma) — and even more so.",
+      "claim_type": "application",
+      "source_text_reference": "S01 turn 5",
+      "basis_chunk_ids": [
+        "720712_CONV_LONDON_S01_IC_007"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as conclusion of the state-law analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_720712_CONV_LONDON_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "720712_CONV_LONDON_S01_T003",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment from manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720712_CONV_LONDON_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the claim in this turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720712_CONV_LONDON_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_004",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720712_CONV_LONDON_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda defines dharma in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720712_CONV_LONDON_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the distinction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_006",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720712_CONV_LONDON_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the refutation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720712_CONV_LONDON_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the conclusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_008",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "720712_CONV_LONDON_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 3,5 (SB 6.3.19 quoted)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 6.3.19 quoted to support the definition of dharma.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A; quoting context is the P0C conversation.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_009",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "REFUTES",
+      "target_node_id": "720712_CONV_LONDON_S01_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turn 5 (SB 1.1.2 quoted)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.1.2 (dharmaḥ projjhita-kaitavaḥ) rejects cheating religion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_010",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "720712_CONV_LONDON_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5 (SB 1.1.2 quoted)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse supports the claim about rejection of cheating religion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "Concept_LordCaitanya",
+      "source_node_type": "Concept",
+      "relationship_type": "INITIATES",
+      "target_node_id": "Concept_SankirtanaMovement",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Lord Caitanya stated as the one who started the movement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "INITIATES used in the sense of inaugurated/started.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "Concept_SankirtanaMovement",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_BhagavataDharma",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "'This is part of bhāgavata-dharma.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Dharma",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_LawsOfGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Dharma defined as the codes/laws of God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "Concept_LawsOfGod",
+      "source_node_type": "Concept",
+      "relationship_type": "ORIGINATES_FROM",
+      "target_node_id": "Concept_SupremeLordGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Laws/codes stated to be given by God; theological sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "ORIGINATES_FROM used: the laws come from God.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "Concept_BhagavataDharma",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Dharma",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Bhāgavata-dharma presented as the real form of dharma; relation inferred from 'different types of dharma'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Bhāgavata-dharma is a (the real) type of dharma.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Dharma",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_Religion",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda contrasts unchangeable dharma with changeable 'religion'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "720712_CONV_LONDON_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "State-law analogy illustrates obligation to obey God's law.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_PrahladaMaharaja",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prahlāda is the central character.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Hiranyakasipu",
+      "source_node_type": "Concept",
+      "relationship_type": "FATHER_OF",
+      "target_node_id": "Concept_PrahladaMaharaja",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "'His father was Hiraṇyakaśipu.'",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "Concept_PrahladaMaharaja",
+      "source_node_type": "Concept",
+      "relationship_type": "DEVOTEE_OF",
+      "target_node_id": "Concept_LordNrsimhadeva",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "'a great devotee of Lord Nṛsiṁha-deva, Nārāyaṇa'; avatāra-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_NaradaMuni",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Nārada Muni figures as the one giving grace; guru-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_BhagavataDharma",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The Prahlāda narrative illustrates the antiquity and nature of bhāgavata-dharma.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "Concept_WestBengal",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_India",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "'India, West Bengal'.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "Concept_SankirtanaMovement",
+      "source_node_type": "Concept",
+      "relationship_type": "ORIGINATED_IN",
+      "target_node_id": "Concept_WestBengal",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Movement said to be started in West Bengal.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_HareKrishnaMantra",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prahlāda's canvass 'Chant Hare Kṛṣṇa' functions as a preaching instruction within the narrative.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_026",
+      "applies_to_verse_ids": [
+        "SB_10_22_35"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "720712_CONV_LONDON_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 3 (SB 10.22.35)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited in this turn to characterize bhāgavata-dharma.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_027",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "720712_CONV_LONDON_S01_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turns 3,5 (SB 6.3.19)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 6.3.19 quoted (in turns 3 and 5).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_028",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "720712_CONV_LONDON_S01_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 5 (SB 1.1.2)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 1.1.2 quoted in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720712_CONV_LONDON_S01_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "source_node_id": "720712_CONV_LONDON_S01_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_Dharma",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "720712_CONV_LONDON_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720712_CONV_LONDON_S01_EV_002",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turns 3,5",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 6.3.19 (quoted)",
+      "raw_text_pointer": "dharmaṁ tu sākṣād bhagavat-praṇītam",
+      "short_evidence_phrase": "dharmaṁ tu sākṣād bhagavat-praṇītam — religion is enacted by God",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited to support the definition of dharma.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720712_CONV_LONDON_S01_EV_003",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.1.2 (quoted)",
+      "raw_text_pointer": "dharmaḥ projjhita-kaitavo 'tra paramo nirmatsarāṇāṁ satām",
+      "short_evidence_phrase": "dharmaḥ projjhita-kaitavaḥ — cheating religion kicked out",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited to support rejection of cheating religion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720712_CONV_LONDON_S01_EV_004",
+      "applies_to_verse_ids": [
+        "SB_10_22_35"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 10.22.35 (quoted)",
+      "raw_text_pointer": "etāvaj janma-sāphalyaṁ dehinām iha dehiṣu / prāṇair arthair dhiyā vācā śreya-ācaraṇaṁ sadā",
+      "short_evidence_phrase": "etāvaj janma-sāphalyaṁ — perfection of life in service",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse recited to characterize bhāgavata-dharma.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720712_CONV_LONDON_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": "London Conversation/Lecture, July 12 1972, S01",
+      "raw_text_pointer": "Similarly, dharma is such a thing that you cannot disobey. You must obey, because it is the codes given by God.",
+      "short_evidence_phrase": "state-law analogy — dharma must be obeyed",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy and its applied conclusion directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "720712_CONV_LONDON_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_10_22_35"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 10.22.35",
+      "citation_text_or_pointer": "etāvaj janma-sāphalyaṁ dehinām iha dehiṣu / prāṇair arthair dhiyā vācā śreya-ācaraṇaṁ sadā",
+      "quoted_text_as_appears": "etāvaj janma-sāphalyaṁ\ndehinām iha dehiṣu\nprāṇair arthair dhiyā vācā\nśreya-ācaraṇaṁ sadā",
+      "quoted_text_iast": "etāvaj janma-sāphalyaṁ dehinām iha dehiṣu prāṇair arthair dhiyā vācā śreya-ācaraṇaṁ sadā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 10.22.35",
+      "appears_in_paragraph_id": "720712_CONV_LONDON_S01_T003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "720712_CONV_LONDON_S01_T003"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavataDharma"
+      ],
+      "normalized_reference_candidate": "SB_10_22_35",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "etāvaj janma-sāphalyaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_10_22_35",
+      "linked_prabhupada_translation_node_candidate_id": "SB_10_22_35_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_10_22_35_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_10_22_35"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse fully recited with explicit citation marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "720712_CONV_LONDON_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 6.3.19",
+      "citation_text_or_pointer": "dharmaṁ tu sākṣād bhagavat-praṇītam",
+      "quoted_text_as_appears": "Dharmaṁ tu sākṣād bhagavat-praṇītam",
+      "quoted_text_iast": "dharmaṁ tu sākṣād bhagavat-praṇītam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Religion / dharma is enacted directly by the Supreme Personality of Godhead (paraphrased by Prabhupāda as 'the codes given by God').",
+      "citation_marker_text": "SB 6.3.19",
+      "appears_in_paragraph_id": "720712_CONV_LONDON_S01_T003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "720712_CONV_LONDON_S01_T003",
+        "720712_CONV_LONDON_S01_T005"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Dharma",
+        "Concept_LawsOfGod"
+      ],
+      "normalized_reference_candidate": "SB_6_3_19",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "dharmaṁ tu sākṣād",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_6_3_19",
+      "linked_prabhupada_translation_node_candidate_id": "SB_6_3_19_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_6_3_19_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_6_3_19"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turns 3,5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Pada quoted twice with explicit citation marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "720712_CONV_LONDON_S01_CIT_003",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.1.2",
+      "citation_text_or_pointer": "dharmaḥ projjhita-kaitavo 'tra paramo nirmatsarāṇāṁ satām",
+      "quoted_text_as_appears": "dharmaḥ projjhita-kaitavo 'tra paramo nirmatsarāṇāṁ satām",
+      "quoted_text_iast": "dharmaḥ projjhita-kaitavo 'tra paramo nirmatsarāṇāṁ satām",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Completely rejecting all cheating religiosity, this Bhāgavata is for those saintly persons who are free from envy (partially quoted; Prabhupāda glosses kaitava=cheating, projjhita=thrown/kicked away).",
+      "citation_marker_text": "SB 1.1.2",
+      "appears_in_paragraph_id": "720712_CONV_LONDON_S01_T005",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "720712_CONV_LONDON_S01_T005"
+      ],
+      "citation_function": "refutes_view",
+      "supports_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Dharma"
+      ],
+      "normalized_reference_candidate": "SB_1_1_2",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "dharmaḥ projjhita-kaitavaḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_1_1_2",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_1_2_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_1_2_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_1_2"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Pada quoted with explicit citation marker and word glosses.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "720712_CONV_LONDON_S01_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "State law vs. by-laws (keep to the left / right)",
+      "source_domain": "civic / state law",
+      "target_domain": "dharma (the laws of God)",
+      "analogy_summary": "Just as a citizen cannot disregard the state's traffic law ('keep to the left' in England, 'keep to the right' in America) in favour of personal by-laws, one must obey the laws given by God (dharma) and cannot disobey them.",
+      "illustrates_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Dharma",
+        "Concept_LawsOfGod"
+      ],
+      "source_text_reference": "S01 turn 5",
+      "limitations": "The comparison concerns only the binding obligation to obey; state laws are man-made, locally variable and changeable, whereas dharma (God's law) is universal and unchangeable — so the analogy does not extend to the nature or source of the two laws.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly developed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "720712_CONV_LONDON_S01_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Religion is merely a changeable faith / so-called (cheating) religion",
+      "view_summary": "The view that dharma/religion is just a kind of faith one can adopt or change (e.g. from Hindu to Christian) — equated by Prabhupāda with kaitava (cheating) religiosity.",
+      "who_or_what_holds_view": "The general/English conception of 'religion' as a changeable faith; so-called religionists",
+      "refuted_by_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_006",
+        "720712_CONV_LONDON_S01_CL_007"
+      ],
+      "corrected_view_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_005"
+      ],
+      "source_text_reference": "S01 turns 5",
+      "refutation_reason": "Real dharma is the unchangeable code given by God; the Śrīmad-Bhāgavatam (SB 1.1.2) completely rejects cheating religiosity (dharmaḥ projjhita-kaitavaḥ).",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "View and its refutation explicitly stated and backed by SB 1.1.2.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "720712_CONV_LONDON_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Obey the laws given by God (dharma); as one cannot disobey the state's laws, one must all the more obey God's codes.",
+      "basis_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Dharma",
+        "Concept_LawsOfGod"
+      ],
+      "source_text_reference": "S01 turn 5",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "ethics_counseling"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as the applied conclusion of the analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "720712_CONV_LONDON_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Chant Hare Kṛṣṇa (as Prahlāda Mahārāja canvassed his class fellows to do).",
+      "basis_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_HareKrishnaMantra",
+        "Concept_SankirtanaMovement"
+      ],
+      "source_text_reference": "S01 turn 3",
+      "application_domains": [
+        "preaching_content",
+        "sadhana"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction appears as reported speech within the Prahlāda narrative rather than a direct imperative to this audience.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "720712_CONV_LONDON_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720712_CONV_LONDON_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Prahlāda Mahārāja initiated from the womb and preaching from boyhood",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prahlāda Mahārāja, a great devotee of Lord Nṛsiṁha-deva (Nārāyaṇa), was the son of the atheist Hiraṇyakaśipu. By the grace of Nārada Muni he was initiated into Kṛṣṇa consciousness from within his mother's womb and became a great devotee after birth. At only five years old, confined to the palace as the king's son, he preached Kṛṣṇa consciousness and canvassed his class fellows to chant Hare Kṛṣṇa — showing that bhāgavata-dharma is extremely ancient.",
+      "characters_or_persons": [
+        "Prahlāda Mahārāja",
+        "Hiraṇyakaśipu",
+        "Nārada Muni",
+        "Lord Nṛsiṁha-deva"
+      ],
+      "places": [],
+      "time_context": "some millions of years ago",
+      "source_text_reference": "S01 turn 3",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [
+        "720712_CONV_LONDON_S01_CL_003",
+        "720712_CONV_LONDON_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_PrahladaMaharaja",
+        "Concept_Hiranyakasipu",
+        "Concept_NaradaMuni",
+        "Concept_LordNrsimhadeva",
+        "Concept_BhagavataDharma",
+        "Concept_HareKrishnaMantra"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "720712_CONV_LONDON_S01_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Bhakti Science",
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Narrative directly told by Prabhupāda; touches avatāra- and guru-tattva.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Conversational (P0C) retelling; use the canonical SB 7th-canto source for doctrinal conclusions.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Dharma and Duty",
+    "Bhakti Science",
+    "Philology and Sanskrit Semantics",
+    "History / Sacred History",
+    "Comparative Philosophy",
+    "Preaching and Mission Layer",
+    "Ethics and Character",
+    "Epistemology"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "720712_CONV_LONDON_S01_SF_001",
+      "topic": "avatara-tattva",
+      "location": "Concept_LordNrsimhadeva / ST_001",
+      "reason": "Reference to Lord Nṛsiṁha-deva (Nārāyaṇa) as an incarnation; sensitive avatāra-tattva.",
+      "senior_review_required": true
+    },
+    {
+      "flag_id": "720712_CONV_LONDON_S01_SF_002",
+      "topic": "guru-tattva",
+      "location": "CL_004 / Concept_NaradaMuni / ST_001",
+      "reason": "Initiation / grace of Nārada Muni from the womb touches guru-tattva.",
+      "senior_review_required": true
+    },
+    {
+      "flag_id": "720712_CONV_LONDON_S01_SF_003",
+      "topic": "Krsna-tattva",
+      "location": "Concept_SupremeLordGod",
+      "reason": "Identification of God/Bhagavān/Kṛṣṇa as giver of dharma; Kṛṣṇa-tattva sensitivity.",
+      "senior_review_required": true
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "The target segment contains no audience questions; turns T002 (Haṁsadūta) and T004 (Devotee) are logistical remarks about background sound, not doctrinal questions. The Q&A of this lecture begins in later segments (S07+).",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered doctrinal/causal process sequence is taught in this segment; the Prahlāda biographical sequence (womb → birth → devotee → preaching) is narrative context, not a doctrinal process chain.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps available; transcript-first processing with segment ids used. timestamp_status = PENDING_ALIGNMENT.",
+      "impact": "low",
+      "action_required": "timestamp alignment in later pass"
+    },
+    {
+      "gap_type": "input_file_trace",
+      "layer_or_field": "input_file_trace",
+      "description": "No input file name/hash/offset metadata supplied in the manifest; char offsets not provided.",
+      "impact": "low",
+      "action_required": "populate during ingestion from source file"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Authority conflict: the lecture manifest/authority block assigns authority_code P0C (conversational, book_context_code CONV), while the per-turn input assigned P0B. Per the mandatory 'Authority is INHERITED, never chosen' rule for RC/MW/IV-style conversational units, all extractable nodes were emitted as P0C (can_define_siddhanta=false). Quoted SB verses retain their own quoted-source authority P0A.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "quoting_context_authority_code on scriptural_source_nodes set to null rather than P0B because the quoting context is a P0C conversational unit and the mandatory rule forbids emitting P0B on units this prompt covers. The field enum offers only P0B|null, so null was chosen.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches avatāra-tattva (Lord Nṛsiṁha-deva), guru-tattva (Nārada Muni's grace/initiation) and Kṛṣṇa-tattva (God as giver of dharma). Related nodes flagged senior_review_required.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verbs INITIATES (inaugurated), ORIGINATES_FROM, ORIGINATED_IN, DEVOTEE_OF, FATHER_OF used; reasonable and directionally valid but outside the strictly enumerated registry — flagged for vocabulary review.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Turns T002 and T004 contain [indistinct] markers; content treated as non-authoritative logistical context only.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The bhāgavata-dharma / Prahlāda Mahārāja theme and SB 10.22.35 continue into S02 (kaumāra ācaret prājño dharmān bhāgavatān); emitted as cross_segment_link_candidates.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 7,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 6,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority manifest/turn conflict (P0C vs P0B) resolved to P0C per mandatory inheritance rule"
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "WARNING",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority conflict between manifest (P0C) and per-turn input (P0B); resolved to P0C.",
+      "Non-standard relationship verbs used; pending vocabulary review.",
+      "lecture_category ambiguous: filed CONV but content is a public saṅkīrtana address."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "720712_CONV_LONDON_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "Concept_BhagavataDharma",
+      "to_segment_id": "720712_CONV_LONDON_S02",
+      "to_reference_hint": "Prahlāda Mahārāja preaching to class fellows; kaumāra ācaret prājño dharmān bhāgavatān iha (SB 7.6.1)",
+      "evidence_span_or_pointer": "S01 turn 3 introduces Prahlāda canvassing his class fellows; the narrative and bhāgavata-dharma theme continue in S02.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear thematic continuation visible in read-only context S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "720712_CONV_LONDON_S01_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "720712_CONV_LONDON_S01_ST_001",
+      "to_segment_id": "720712_CONV_LONDON_S02",
+      "to_reference_hint": "Prahlāda Mahārāja story continued: friends reply 'We shall see Hare Kṛṣṇa at the time of death.'",
+      "evidence_span_or_pointer": "S01 turn 3 Prahlāda narrative; expanded in S02/S03.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Same narrative continued in later segments.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No material in this segment is unrepresentable by the registered domains, node types, relationship types, or chunk/claim types; all content mapped to existing schema.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "720712_CONV_LONDON_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped nodes use the 720712_CONV_LONDON_S01_ prefix; concept nodes use global canonical Concept_ IDs per registry rule; quoted-source candidate IDs (SB_*) reference the external canonical registry only as candidates."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "Non-standard verbs (INITIATES, ORIGINATES_FROM, DEVOTEE_OF, FATHER_OF) validated as directionally correct; recommend vocabulary normalization review."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Reference to Lord Nṛsiṁha-deva as avatāra (avatāra-tattva)",
+      "Grace/womb-initiation by Nārada Muni (guru-tattva)"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "No doctrinally unsafe wording detected; sensitive-tattva references flagged for senior review but are faithful to the source."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: spliced at the re-emitted key. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-10-23T15:18:50"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve the manifest (P0C) vs per-turn (P0B) authority conflict with a human reviewer.",
+      "Normalize non-standard relationship verbs against the controlled registry."
+    ],
+    "minor_improvements": [
+      "Populate input_file_trace and timestamp alignment during ingestion.",
+      "Confirm lecture_category (CONV file vs public-address content)."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

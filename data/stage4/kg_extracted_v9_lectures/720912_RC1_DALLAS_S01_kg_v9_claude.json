@@ -1,0 +1,2388 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_720912_RC1_DALLAS_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 90,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "720912_RC1_DALLAS_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "720912_RC1_DALLAS.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "720912_RC1_DALLAS",
+    "lecture_id": "720912_RC1_DALLAS",
+    "title": "Teaching Children, Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "720912_RC1_DALLAS_S01",
+    "segment_index": 1,
+    "total_segments": 4,
+    "previous_segment_id": null,
+    "next_segment_id": "720912_RC1_DALLAS_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 720912_RC1_DALLAS_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 720912_RC1_DALLAS_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 90,
+    "lecture_basis_confidence_score_percent": 88,
+    "occasion_context_confidence_score_percent": 0,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit alphabet (a, ā, i, ī, ...) and the term karatālas.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "qa_segment",
+    "date": "1972-09-12",
+    "place": "Dallas",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "720912_RC1_DALLAS",
+    "canonical_source_reference": "Room Conversation, Teaching Children, Dallas, September 12, 1972 — Segment S01",
+    "raw_text_ref": "720912_RC1_DALLAS_S01",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "low",
+    "requires_context_check": false,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "720912_RC1_DALLAS",
+    "lecture_title": "Teaching Children, Conversation",
+    "date_iso": "1972-09-12",
+    "location": "Dallas",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "720912_RC1_DALLAS_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Room conversation on the method of teaching children: handwriting practice, mastery before progression, chanting multiplication tables, learning ABCD and the Sanskrit alphabet, and one teacher instructing ten students one at a time.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 0,
+    "speaker_turns": [
+      {
+        "turn_id": "720912_RC1_DALLAS_S01_T001",
+        "speaker": "Child",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "‘A’ that’s a long ‘a’.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720912_RC1_DALLAS_S01_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "‘O’ ‘a’",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720912_RC1_DALLAS_S01_T005",
+        "speaker": "Child",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yea I was learning it before with the Sanskrit teacher.",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720912_RC1_DALLAS_S01_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Just write here. ‘ta’. By moving his hand, when it is perfect the next. So you should practice for two or three hours daily ... Unless he’s perfect in writing the next letter should not be taught. ... show it to the teacher whether it is perfect or not ... at the end of the class they should chant. Just like two multiplied by two equal to four, chant it.",
+        "source_text_reference": "S01 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720912_RC1_DALLAS_S01_T017",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Like that, up to 10 ... chant for half an hour ... daily two, three pages every each student should write and the teacher should see whether it is right and sign ... learn ABCD, and the Sanskrit, this a, ā, i, ī, u, ū, ṛ, ṝ, ḷ, e, ai, o, au, ka, kha, ga, gha ... one teaches English one teaches Sanskrit and one teaches mathematics ... 10 students I can take a lesson.",
+        "source_text_reference": "S01 turn 17",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720912_RC1_DALLAS_S01_T024",
+        "speaker": "Devotee (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The other children, while one child is teaching the other children will, how will they be engaged?",
+        "source_text_reference": "S01 turn 24",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720912_RC1_DALLAS_S01_T026",
+        "speaker": "Devotee (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But how?",
+        "source_text_reference": "S01 turn 26",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720912_RC1_DALLAS_S01_T027",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Practice.",
+        "source_text_reference": "S01 turn 27",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "720912_RC1_DALLAS_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_720912_RC1_DALLAS_S01",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation Segment S01 — Teaching Children",
+      "work_id": "720912_RC1_DALLAS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "Segment S01",
+      "canonical_source_reference": "Room Conversation, Dallas, 1972-09-12, Segment S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly given in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720912_RC1_DALLAS_S01_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (handwriting mastery & chanting)",
+      "work_id": "720912_RC1_DALLAS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "parent_node_id": "LECTURE_720912_RC1_DALLAS_S01",
+      "source_text_reference": "S01 turn 10",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720912_RC1_DALLAS_S01_T017",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (Sanskrit alphabet & subject division)",
+      "work_id": "720912_RC1_DALLAS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 17,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "parent_node_id": "LECTURE_720912_RC1_DALLAS_S01",
+      "source_text_reference": "S01 turn 17",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720912_RC1_DALLAS_S01_T024",
+      "node_type": "Question",
+      "label": "Devotee (2) question — engaging other children",
+      "work_id": "720912_RC1_DALLAS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 24,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "parent_node_id": "LECTURE_720912_RC1_DALLAS_S01",
+      "source_text_reference": "S01 turn 24",
+      "canonical_source_reference": null,
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720912_RC1_DALLAS_S01_T027",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer — Practice",
+      "work_id": "720912_RC1_DALLAS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 27,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "parent_node_id": "LECTURE_720912_RC1_DALLAS_S01",
+      "source_text_reference": "S01 turn 27",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda reply to the question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_720912_RC1_DALLAS_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "when it is perfect the next ... Unless he’s perfect in writing the next letter should not be taught.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "parent_ref": "LECTURE_720912_RC1_DALLAS_S01_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "A student must become perfect in writing the current letter before the next letter is taught; practice two or three hours daily.",
+      "source_text_reference": "S01 turn 10",
+      "summary": "Mastery-before-progression method of handwriting instruction.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Education"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_001",
+        "LECTURE_720912_RC1_DALLAS_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_REL_002"
+      ],
+      "process_chain_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in Prabhupāda's turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720912_RC1_DALLAS_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "show it to the teacher whether it is perfect or not ... daily two, three pages every each student should write and the teacher should see whether it is right and sign",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "parent_ref": "LECTURE_720912_RC1_DALLAS_S01_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Students write two or three pages daily and show them to the teacher, who verifies correctness and signs them.",
+      "source_text_reference": "S01 turns 10, 17",
+      "summary": "Teacher verification and signing of daily written work.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Education"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_003"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720912_RC1_DALLAS_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "at the end of the class they should chant. Just like two multiplied by two equal to four, chant it ... chant for half an hour. Chanting, multiplications.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "parent_ref": "LECTURE_720912_RC1_DALLAS_S01_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "At the end of class students should chant multiplication tables (e.g. two by two is four) for half an hour so that the tables are learned by practice.",
+      "source_text_reference": "S01 turns 10, 17",
+      "summary": "Chanting of multiplication tables as memorization practice.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Education"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_004"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720912_RC1_DALLAS_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "they should learn ABCD, and the Sanskrit, this a, ā, i, ī, u, ū, ṛ, ṝ, ḷ, e, ai, o, au, ka, kha, ga, gha",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "parent_ref": "LECTURE_720912_RC1_DALLAS_S01_T017",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "After handwriting, students should learn the English ABCD and the Sanskrit alphabet (a, ā, i, ī, u, ū, ṛ, ṝ, ḷ, e, ai, o, au, ka, kha, ga, gha).",
+      "source_text_reference": "S01 turn 17",
+      "summary": "Learning English and Sanskrit alphabets as the next lesson.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Education",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_005"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with Sanskrit alphabet recited.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720912_RC1_DALLAS_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "one teaches English one teaches Sanskrit and one teaches mathematics ... 10 students I can take a lesson. Any another, one finishes he goes ... engage in exercise for two hours three hours",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "parent_ref": "LECTURE_720912_RC1_DALLAS_S01_T017",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Different teachers handle English, Sanskrit, and mathematics; one teacher can take ten students by teaching each one individually while the others practice and do exercises.",
+      "source_text_reference": "S01 turn 17",
+      "summary": "Individualized rotation: one teacher, ten students, one at a time.",
+      "answers_questions": [
+        "LECTURE_720912_RC1_DALLAS_S01_Q_001"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_006",
+        "LECTURE_720912_RC1_DALLAS_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_REL_005"
+      ],
+      "process_chain_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_PC_002"
+      ],
+      "instruction_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_INS_005"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated but partly fragmented by [indistinct] markers.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_720912_RC1_DALLAS_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "a, ā, i, ī, u, ū, ṛ, ṝ, ḷ, e, ai, o, au, ka, kha, ga, gha",
+      "legacy_transliteration": null,
+      "base_form": null,
+      "english_gloss": "The Sanskrit (Devanāgarī) alphabet — vowels followed by consonants — recited as the lesson content for children.",
+      "grammar_note": "Standard Sanskrit varṇamālā (alphabet) sequence of vowels and consonants.",
+      "source_text_reference": "S01 turn 17",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SanskritAlphabet"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Alphabet explicitly recited in transcript.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720912_RC1_DALLAS_S01_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "karatālas",
+      "legacy_transliteration": null,
+      "base_form": "karatāla",
+      "english_gloss": "Hand cymbals used in kīrtana.",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 23 (stage direction)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Appears only in an editorial stage direction, not in spoken content.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_VedicChildEducation",
+      "label": "Vedic child education method",
+      "type": "domain_concept",
+      "aliases": [
+        "gurukula teaching method"
+      ],
+      "sanskrit_labels": [],
+      "description": "The method of teaching children described by Śrīla Prabhupāda: structured daily classes combining handwriting, alphabets, mathematics, and chanting, with mastery-based progression and individualized attention.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 10, 17"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720912_RC1_DALLAS_S01_IC_001",
+        "LECTURE_720912_RC1_DALLAS_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_001",
+        "LECTURE_720912_RC1_DALLAS_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_PC_001",
+        "LECTURE_720912_RC1_DALLAS_S01_PC_002"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Gurukula",
+        "Concept_VedicEducation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Synthesized label for the method described; components explicit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SequentialMasteryLearning",
+      "label": "Mastery before progression",
+      "type": "practice",
+      "aliases": [
+        "mastery-based learning"
+      ],
+      "sanskrit_labels": [],
+      "description": "Principle that a student should not be taught the next letter or lesson until the current one is written perfectly.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720912_RC1_DALLAS_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HandwritingPractice",
+      "label": "Handwriting practice",
+      "type": "practice",
+      "aliases": [
+        "writing practice"
+      ],
+      "sanskrit_labels": [],
+      "description": "The practice of repeatedly writing letters by hand, with the teacher guiding the hand, two or three hours daily.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720912_RC1_DALLAS_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SanskritAlphabet",
+      "label": "Sanskrit alphabet",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "varṇamālā"
+      ],
+      "sanskrit_labels": [
+        "a, ā, i, ī, u, ū, ṛ, ṝ, ḷ, e, ai, o, au, ka, kha, ga, gha"
+      ],
+      "description": "The Sanskrit (Devanāgarī) alphabet of vowels and consonants, taught to children after the English ABCD.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 17"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720912_RC1_DALLAS_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720912_RC1_DALLAS_S01_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Alphabet explicitly recited.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MultiplicationTableChanting",
+      "label": "Chanting of multiplication tables",
+      "type": "practice",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Memorizing multiplication tables by collective chanting at the end of class for half an hour.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 10, 17"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720912_RC1_DALLAS_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_INS_004"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IndividualizedInstruction",
+      "label": "Individualized rotating instruction",
+      "type": "domain_concept",
+      "aliases": [
+        "one-at-a-time teaching"
+      ],
+      "sanskrit_labels": [],
+      "description": "A single teacher instructing ten students by giving each a lesson individually and having the others practice/do exercises during that time.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 17"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720912_RC1_DALLAS_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_006",
+        "LECTURE_720912_RC1_DALLAS_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_PC_002"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_INS_005"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated though partly fragmented.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DailyWrittenExercise",
+      "label": "Daily written exercise with teacher verification",
+      "type": "practice",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Each student writes two or three pages daily, which the teacher inspects and signs as correct.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 10, 17"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720912_RC1_DALLAS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_720912_RC1_DALLAS_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "when it is perfect the next ... Unless he’s perfect in writing the next letter should not be taught.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "claim_text": "A student should not be taught the next letter until he writes the current letter perfectly.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720912_RC1_DALLAS_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "you should practice for two or three hours daily ... the class will go on for three hours.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "claim_text": "Each student should practice writing two or three hours daily, and the class should run for three hours.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720912_RC1_DALLAS_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "daily two, three pages every each student should write and the teacher should see whether it is right and sign",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "claim_text": "Each student should write two or three pages daily, and the teacher should check the work and sign it as correct.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turns 10, 17",
+      "basis_chunk_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720912_RC1_DALLAS_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "at the end of the class they should chant ... two multiplied by two equal to four ... chant for half an hour.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "claim_text": "At the end of class, students should chant multiplication tables for half an hour so the tables are learned by practice.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turns 10, 17",
+      "basis_chunk_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit statement with demonstration.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720912_RC1_DALLAS_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "they should learn ABCD, and the Sanskrit, this a, ā, i, ī, u, ū, ṛ, ṝ, ḷ, e, ai, o, au, ka, kha, ga, gha",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "claim_text": "After handwriting, students should learn the English alphabet (ABCD) and the Sanskrit alphabet.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 17",
+      "basis_chunk_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720912_RC1_DALLAS_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "one teaches English one teaches Sanskrit and one teaches mathematics. Each student should be taught and practised.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "claim_text": "Different teachers should teach English, Sanskrit, and mathematics, and each student should be both taught and made to practice.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 17",
+      "basis_chunk_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720912_RC1_DALLAS_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "10 students I can take a lesson ... one finishes he goes ... engage in exercise for two hours three hours",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "claim_text": "One teacher can handle ten students by giving each a lesson in turn, while the others remain engaged in practice and exercises for two or three hours.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 17",
+      "basis_chunk_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit but partly fragmented by [indistinct].",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_720912_RC1_DALLAS_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "source_node_id": "LECTURE_720912_RC1_DALLAS_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_720912_RC1_DALLAS_S01_T010",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720912_RC1_DALLAS_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "source_node_id": "LECTURE_720912_RC1_DALLAS_S01_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720912_RC1_DALLAS_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's turn states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720912_RC1_DALLAS_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "source_node_id": "LECTURE_720912_RC1_DALLAS_S01_EV_001",
+      "source_node_type": "Evidence",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_720912_RC1_DALLAS_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Evidence span backs the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720912_RC1_DALLAS_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "source_node_id": "LECTURE_720912_RC1_DALLAS_S01_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_SequentialMasteryLearning",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 10",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction enjoins the mastery practice.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720912_RC1_DALLAS_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "source_node_id": "LECTURE_720912_RC1_DALLAS_S01_T017",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720912_RC1_DALLAS_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 17",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's turn states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720912_RC1_DALLAS_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "source_node_id": "LECTURE_720912_RC1_DALLAS_S01_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_720912_RC1_DALLAS_S01_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 24-27",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's 'Practice' partially answers in-segment; fuller answer continues in S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Fuller answer continues in next segment — see cross_segment_link_candidates.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720912_RC1_DALLAS_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "source_node_id": "Concept_SequentialMasteryLearning",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_VedicChildEducation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Mastery principle is a component of the described method.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720912_RC1_DALLAS_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "source_node_id": "Concept_HandwritingPractice",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_VedicChildEducation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Component of the method.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720912_RC1_DALLAS_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "source_node_id": "Concept_MultiplicationTableChanting",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_VedicChildEducation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 10, 17",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Component of the method.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720912_RC1_DALLAS_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "source_node_id": "Concept_SanskritAlphabet",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_VedicChildEducation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 17",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Alphabet learning is part of the curriculum described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720912_RC1_DALLAS_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "source_node_id": "Concept_IndividualizedInstruction",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_VedicChildEducation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 17",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Component of the method.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720912_RC1_DALLAS_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "source_node_id": "Concept_DailyWrittenExercise",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_VedicChildEducation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 10, 17",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Component of the method.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720912_RC1_DALLAS_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "source_node_id": "LECTURE_720912_RC1_DALLAS_S01_ST_001",
+      "source_node_type": "SanskritTerm",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_SanskritAlphabet",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 17",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The recited alphabet instantiates the Sanskrit-alphabet concept.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_720912_RC1_DALLAS_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 10",
+      "canonical_source_reference": "Room Conversation, Dallas, 1972-09-12, Segment S01, Prabhupāda turn 10",
+      "raw_text_pointer": "So you should practice for two or three hours daily ... Unless he’s perfect in writing the next letter should not be taught ... at the end of the class they should chant.",
+      "short_evidence_phrase": "Unless he’s perfect in writing the next letter should not be taught.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct verbatim span.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720912_RC1_DALLAS_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 17",
+      "canonical_source_reference": "Room Conversation, Dallas, 1972-09-12, Segment S01, Prabhupāda turn 17",
+      "raw_text_pointer": "one teaches English one teaches Sanskrit and one teaches mathematics ... 10 students I can take a lesson ... engage in exercise for two hours three hours",
+      "short_evidence_phrase": "10 students I can take a lesson.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct span, partly fragmented by [indistinct].",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_720912_RC1_DALLAS_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Single-student handwriting learning cycle",
+      "process_type": "instruction_sequence",
+      "source_text_reference": "S01 turns 10, 17",
+      "central_claim_id": "LECTURE_720912_RC1_DALLAS_S01_CL_001",
+      "related_concept_ids": [
+        "Concept_SequentialMasteryLearning",
+        "Concept_HandwritingPractice",
+        "Concept_DailyWrittenExercise"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_720912_RC1_DALLAS_S01_PC_001_STEP_001",
+          "step_label": "teacher gives letter",
+          "step_description": "The teacher writes/guides a letter, e.g. 'ta', by moving the student's hand.",
+          "source_text_reference": "S01 turn 10",
+          "related_concept_ids": [
+            "Concept_HandwritingPractice"
+          ],
+          "leads_to_step_id": "LECTURE_720912_RC1_DALLAS_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_720912_RC1_DALLAS_S01_PC_001_STEP_002",
+          "step_label": "student practices",
+          "step_description": "The student practices writing the letter for two or three hours daily.",
+          "source_text_reference": "S01 turn 10",
+          "related_concept_ids": [
+            "Concept_HandwritingPractice"
+          ],
+          "leads_to_step_id": "LECTURE_720912_RC1_DALLAS_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_720912_RC1_DALLAS_S01_PC_001_STEP_003",
+          "step_label": "show to teacher",
+          "step_description": "The student shows the written work to the teacher, who checks whether it is perfect and signs it.",
+          "source_text_reference": "S01 turns 10, 17",
+          "related_concept_ids": [
+            "Concept_DailyWrittenExercise"
+          ],
+          "leads_to_step_id": "LECTURE_720912_RC1_DALLAS_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_720912_RC1_DALLAS_S01_PC_001_STEP_004",
+          "step_label": "advance only when perfect",
+          "step_description": "Only when the current letter is perfect is the next letter taught.",
+          "source_text_reference": "S01 turn 10",
+          "related_concept_ids": [
+            "Concept_SequentialMasteryLearning"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence directly described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "process_chain_id": "LECTURE_720912_RC1_DALLAS_S01_PC_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "One teacher rotating among ten students",
+      "process_type": "instruction_sequence",
+      "source_text_reference": "S01 turn 17",
+      "central_claim_id": "LECTURE_720912_RC1_DALLAS_S01_CL_007",
+      "related_concept_ids": [
+        "Concept_IndividualizedInstruction"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_720912_RC1_DALLAS_S01_PC_002_STEP_001",
+          "step_label": "call one student",
+          "step_description": "The teacher calls one student and gives him a lesson.",
+          "source_text_reference": "S01 turn 17",
+          "related_concept_ids": [
+            "Concept_IndividualizedInstruction"
+          ],
+          "leads_to_step_id": "LECTURE_720912_RC1_DALLAS_S01_PC_002_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_720912_RC1_DALLAS_S01_PC_002_STEP_002",
+          "step_label": "student goes to practice",
+          "step_description": "When that student finishes, he goes and is engaged in exercise/practice for two or three hours.",
+          "source_text_reference": "S01 turn 17",
+          "related_concept_ids": [
+            "Concept_IndividualizedInstruction"
+          ],
+          "leads_to_step_id": "LECTURE_720912_RC1_DALLAS_S01_PC_002_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_720912_RC1_DALLAS_S01_PC_002_STEP_003",
+          "step_label": "call next student",
+          "step_description": "The teacher calls the next student, repeating the cycle for up to ten students.",
+          "source_text_reference": "S01 turn 17",
+          "related_concept_ids": [
+            "Concept_IndividualizedInstruction"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Rotation described, partly fragmented.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_720912_RC1_DALLAS_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Do not teach the next letter until the student writes the current one perfectly.",
+      "basis_claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_SequentialMasteryLearning"
+      ],
+      "source_text_reference": "S01 turn 10",
+      "application_domains": [
+        "devotee_training",
+        "gurukula_education"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720912_RC1_DALLAS_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Students should practice writing two or three hours daily within a three-hour class.",
+      "basis_claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_HandwritingPractice"
+      ],
+      "source_text_reference": "S01 turn 10",
+      "application_domains": [
+        "gurukula_education"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720912_RC1_DALLAS_S01_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Each student should write two or three pages daily; the teacher should check the work and sign it.",
+      "basis_claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_DailyWrittenExercise"
+      ],
+      "source_text_reference": "S01 turns 10, 17",
+      "application_domains": [
+        "gurukula_education"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720912_RC1_DALLAS_S01_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "At the end of class, students should chant multiplication tables for half an hour to learn them by practice.",
+      "basis_claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_MultiplicationTableChanting"
+      ],
+      "source_text_reference": "S01 turns 10, 17",
+      "application_domains": [
+        "gurukula_education"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720912_RC1_DALLAS_S01_INS_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Assign separate teachers for English, Sanskrit, and mathematics; one teacher takes ten students one at a time while the rest practice and remain engaged.",
+      "basis_claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_006",
+        "LECTURE_720912_RC1_DALLAS_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_IndividualizedInstruction"
+      ],
+      "source_text_reference": "S01 turn 17",
+      "application_domains": [
+        "gurukula_education"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit but partly fragmented.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Education",
+    "Sādhana and Practice",
+    "Philology and Sanskrit Semantics"
+  ],
+  "siddhanta_validation_flags": [],
+  "source_gap_report": [
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "No scripture, ācārya song, or verse is quoted or cited in this segment; the recited Sanskrit alphabet is pedagogical content, not a scriptural citation.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (comparison used to explain a concept) appears in this segment; the content is direct pedagogical instruction.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No view is refuted in this segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrative, incident, līlā, or anecdote is told; the dialogue is procedural Q&A about teaching method, not a story.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps supplied; timestamp_status PENDING_ALIGNMENT with segment/turn IDs preserved.",
+      "impact": "low",
+      "action_required": "later timestamp alignment pass"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Lecture metadata and target-segment speaker_turns assign Prabhupāda turns authority_code P0B, but this is a room conversation (RC1) whose manifest authority_code is P0C. Per the mandatory 'Authority is INHERITED, never chosen' rule (RC*/MW/IV = P0C, never P0B), all emitted nodes use P0C. The P0B labels in the input were not propagated.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "A human reviewer may wish to confirm the correct tier given the input's P0B turn labels; not acted on here — kept at P0C.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Several [indistinct] markers in Prabhupāda's turns 10 and 17 slightly fragment the stated method, reflected in reduced confidence on affected claims.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "Devotee (2)'s question (turn 24) about how the other children are engaged is only partially answered in-segment ('Practice', turn 27); the fuller answer continues in segment S02.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The Q&A about engaging the other children continues across the boundary into S02.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 2,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 0,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority conflict between input P0B turn labels and P0C conversation manifest — resolved to P0C per mandatory inheritance rule."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_720912_RC1_DALLAS_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "720912_RC1_DALLAS_S01_T024",
+      "question_text_or_pointer": "While one child is being taught, how will the other children be engaged?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_XLINK_001"
+      ],
+      "source_text_reference": "S01 turns 24, 26",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_720912_RC1_DALLAS_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720912_RC1_DALLAS_S01"
+      ],
+      "answered_by_turn_id": "720912_RC1_DALLAS_S01_T027",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_720912_RC1_DALLAS_S01_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 27",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "One-word in-segment answer ('Practice'); fuller answer in S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_720912_RC1_DALLAS_S01_XLINK_001",
+      "link_type": "question_answered_by",
+      "from_node_id": "LECTURE_720912_RC1_DALLAS_S01_Q_001",
+      "to_segment_id": "720912_RC1_DALLAS_S02",
+      "to_reference_hint": "S02 — Prabhupāda explains the others continue practising what they have already learned while one is taught.",
+      "evidence_span_or_pointer": "S01 turns 24-27 question continues into S02 opening ('How? All the other children.')",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Question's full resolution is in the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing unrepresentable emerged; all content (pedagogical method, instructions, process chains, Q&A) maps to existing domains (Education) and existing node/relationship/chunk types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_720912_RC1_DALLAS_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use the global canonical registry naming (Concept_*) per P0.5; all segment-specific IDs use the LECTURE_720912_RC1_DALLAS_S01_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "none",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": null,
+    "notes": "Segment concerns child-education methodology; no doctrinally sensitive (tattva/rasa/guru) content."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Reconcile the P0B vs P0C authority conflict between the input turn labels and the RC manifest during human review."
+    ],
+    "minor_improvements": [
+      "Align timestamps when available.",
+      "Populate input_file_trace offsets when the source file is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "excellent",
+    "recommended_action": "approve_for_staging"
+  }
+}

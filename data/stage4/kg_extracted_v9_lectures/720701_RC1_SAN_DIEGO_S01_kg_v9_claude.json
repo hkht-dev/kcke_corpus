@@ -1,0 +1,2942 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_720701_RC1_SAN_DIEGO_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "720701_RC1_SAN_DIEGO_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "720701_RC1_SAN_DIEGO.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_720701_RC1_SAN_DIEGO_S01",
+    "lecture_id": "720701_RC1_SAN_DIEGO",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "720701_RC1_SAN_DIEGO_S01",
+    "segment_index": 1,
+    "total_segments": 2,
+    "previous_segment_id": null,
+    "next_segment_id": "720701_RC1_SAN_DIEGO_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 720701_RC1_SAN_DIEGO_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 720701_RC1_SAN_DIEGO_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with a quoted Sanskrit Upaniṣad mantra (Īśopaniṣad mantra 1) and Sanskrit/Bengali instrument name (ektara).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1972-07-01",
+    "place": "San Diego",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "720701_RC1_SAN_DIEGO_S01",
+    "canonical_source_reference": "Room Conversation, San Diego, July 1, 1972 — Segment 1",
+    "raw_text_ref": "720701_RC1_SAN_DIEGO_S01 transcript (between target markers)",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "720701_RC1_SAN_DIEGO",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1972-07-01",
+    "location": "San Diego",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "720701_RC1_SAN_DIEGO_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda narrates the ektara example (dried squash cover, bamboo, wire combined by an expert into a sweet instrument), applies it to the dead material world being enlivened by Kṛṣṇa consciousness, and teaches that natural products are given by God, that God's hands can be perceived in everything, and that perceiving God's presence leads to happiness; quotes Īśopaniṣad mantra 1, followed by casual exchange about peaches.",
+    "verse_refs": [],
+    "segment_discussed_refs": [
+      "ISO_MANTRA_1"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "ISO_MANTRA_1"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "720701_RC1_SAN_DIEGO_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...so decomposes. So the outer skin has become dry. Nobody cares for it. It is lying down, the outer cover of the squash, and one dried bamboo. You have seen? You know bamboo? Part cut, it is also lying somewhere. And a piece of wear.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720701_RC1_SAN_DIEGO_S01_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Wire, that is also lying somewhere. Nobody cares. But one gentleman, he collected all these three things and prepared a string instrument... It is called ektara... so many things individually lying useless, but if somebody knows how to combine them, it becomes an instrument, very sweet... Similarly, in this world, so many things are lying dead and frustrated... although this world is dead body, when there is Kṛṣṇa consciousness, it becomes enlivened. That is our movement. We are trying to inject Kṛṣṇa consciousness in everything dead within this world.",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720701_RC1_SAN_DIEGO_S01_T003",
+        "speaker": "Ātreya Ṛṣi",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Orange juice.",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720701_RC1_SAN_DIEGO_S01_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Orange and honey...",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720701_RC1_SAN_DIEGO_S01_T005",
+        "speaker": "Devotee (1)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Peach.",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720701_RC1_SAN_DIEGO_S01_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...and peach, they are natural products from the jungle... None of them is manufactured by man... Given by God. So in every step you can perceive the hands of God... This nice taste you cannot create by any chemical combination... When you perceive the hands of God, presence of God, presence of the energy of God, then you become happy... Īśāvāsyam idaṁ sarvam. Everything there is... People are so foolish. They are not trained up to understand the presence of God in everything. So we are training that status of life, to perceive presence of God in everything.",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720701_RC1_SAN_DIEGO_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Hmm?",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720701_RC1_SAN_DIEGO_S01_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "question",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "This is also peach?",
+        "source_text_reference": "S01 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720701_RC1_SAN_DIEGO_S01_T009",
+        "speaker": "Ātreya Ṛṣi",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. No peaches in India?",
+        "source_text_reference": "S01 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720701_RC1_SAN_DIEGO_S01_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Not so big. It is very nice. These fruits are there in India. What is called?",
+        "source_text_reference": "S01 turn 10",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "720701_RC1_SAN_DIEGO_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation San Diego 1972-07-01 — Segment 1",
+      "work_id": "720701_RC1_SAN_DIEGO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "parent_node_id": "LECTURE_720701_RC1_SAN_DIEGO",
+      "source_text_reference": "Segment 1",
+      "canonical_source_reference": "Room Conversation, San Diego, July 1, 1972 — Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly given by input manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 2 (ektara example + enlivening the dead world)",
+      "work_id": "720701_RC1_SAN_DIEGO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "parent_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01",
+      "source_text_reference": "S01 turn 2",
+      "canonical_source_reference": "Room Conversation, San Diego, July 1, 1972 — Segment 1, turn 2",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 6 (hands of God / perceive presence of God / Īśāvāsyam)",
+      "work_id": "720701_RC1_SAN_DIEGO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "parent_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01",
+      "source_text_reference": "S01 turn 6",
+      "canonical_source_reference": "Room Conversation, San Diego, July 1, 1972 — Segment 1, turn 6",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "Īśopaniṣad mantra 1 — Īśāvāsyam idaṁ sarvam",
+      "work_id": "ISOPANISAD",
+      "chapter_id": null,
+      "verse_id": "ISO_MANTRA_1",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_1"
+      ],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "parent_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_T006",
+      "source_text_reference": "S01 turn 6",
+      "canonical_source_reference": "Śrī Īśopaniṣad, Mantra 1",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "utterance_authority_role": null,
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Verse opening explicitly recited with bracketed reference [Īśo mantra 1].",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "so many things individually lying useless, but if somebody knows how to combine them, it becomes an instrument, very sweet, very sweet to hear.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "parent_ref": "LECTURE_720701_RC1_SAN_DIEGO_S01_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "The ektara example: a dried squash cover, a piece of bamboo and a wire are each individually useless, but an expert combines them into a sweet string instrument (ektara).",
+      "source_text_reference": "S01 turn 2",
+      "summary": "Individually useless things become a sweet instrument when an expert combines them.",
+      "answers_questions": [
+        "How can useless things become useful?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated analogy; conversational contextual authority.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "although this world is dead body, when there is Kṛṣṇa consciousness, it becomes enlivened. That is our movement. We are trying to inject Kṛṣṇa consciousness in everything dead within this world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "parent_ref": "LECTURE_720701_RC1_SAN_DIEGO_S01_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "This material world is like a dead body, but when Kṛṣṇa consciousness is present it becomes enlivened; the mission injects Kṛṣṇa consciousness into everything dead in the world.",
+      "source_text_reference": "S01 turn 2",
+      "summary": "The dead material world becomes enlivened through Kṛṣṇa consciousness.",
+      "answers_questions": [
+        "What does the Kṛṣṇa consciousness movement do?"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Preaching and Mission Layer",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_002",
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_003",
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; conversational authority limits siddhānta weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "they are natural products from the jungle. Nobody goes to manufacture; automatically comes out... None of them is manufactured by man... Given by God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "parent_ref": "LECTURE_720701_RC1_SAN_DIEGO_S01_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Fruits, honey and other natural products are produced by God, not manufactured by man.",
+      "source_text_reference": "S01 turn 6",
+      "summary": "Natural products are given by God, not man-made.",
+      "answers_questions": [
+        "Who produces natural products?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This nice taste you cannot create by any chemical combination. It is not possible. Because God's hand is there... Man cannot make.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "parent_ref": "LECTURE_720701_RC1_SAN_DIEGO_S01_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "The natural taste of fruits cannot be reproduced by chemical combination; man cannot manufacture a flower or a fruit — it is God's hand.",
+      "source_text_reference": "S01 turn 6",
+      "summary": "Natural taste cannot be chemically manufactured by man; it is God's doing.",
+      "answers_questions": [
+        "Can man chemically manufacture natural tastes?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_006",
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated refutation of chemical manufacture.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "in every step you can perceive the hands of God. Every step. That is Kṛṣṇa consciousness... When you perceive the hands of God, presence of God, presence of the energy of God, then you become happy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "parent_ref": "LECTURE_720701_RC1_SAN_DIEGO_S01_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Perceiving the hands/presence of God and His energy at every step is Kṛṣṇa consciousness, and such perception produces happiness.",
+      "source_text_reference": "S01 turn 6",
+      "summary": "Kṛṣṇa consciousness is perceiving God's presence everywhere; this gives happiness.",
+      "answers_questions": [
+        "What is Kṛṣṇa consciousness?",
+        "What is the way to happiness?"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_006",
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_007",
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_008",
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_012",
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_013"
+      ],
+      "process_chain_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated definition; conversational authority.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_006",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Īśāvāsyam idaṁ sarvam [Īśo mantra 1]. Everything there is. Actually that is a fact. People are so foolish. They are not trained up to understand the presence of God in everything.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_1"
+      ],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "parent_ref": "LECTURE_720701_RC1_SAN_DIEGO_S01_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Prabhupāda quotes Īśāvāsyam idaṁ sarvam (Īśopaniṣad mantra 1) to establish that everything is pervaded by / belongs to God; foolish people are not trained to perceive this, so the movement trains that status of life.",
+      "source_text_reference": "S01 turn 6",
+      "summary": "Everything is pervaded by God (Īśāvāsyam idaṁ sarvam); people must be trained to perceive it.",
+      "answers_questions": [
+        "Does God pervade everything?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_008",
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_009",
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verse clearly present; tattva-sensitive so flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_007",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Casual identification of fruits (peaches/cherries) is social/logistical small talk yielding no doctrinal claim.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This is called peach? ... We saw some peach trees, small ones. ... This is also peach? ... No peaches in India? ... Not so big. It is very nice. These fruits are there in India. What is called?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "parent_ref": "LECTURE_720701_RC1_SAN_DIEGO_S01",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "Casual exchange identifying fruits (peaches) and comparing with fruit in India.",
+      "source_text_reference": "S01 turns 6-10",
+      "summary": "Small talk about peaches; no doctrinal content.",
+      "answers_questions": [],
+      "domain_tags": [],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly small talk; correctly carries no claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_TERM_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ektara",
+      "legacy_transliteration": "ektara",
+      "base_form": "ektara",
+      "english_gloss": "a one-stringed Indian musical instrument",
+      "grammar_note": "Instrument name (Bengali/Hindi: ek + tara, 'one string').",
+      "source_text_reference": "S01 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly named and described in the transcript.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "theological_entity",
+      "aliases": [
+        "Krishna consciousness",
+        "KC"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa-bhāvanāmṛta"
+      ],
+      "description": "Consciousness of God's presence and energy in everything; perceiving the hands of God at every step.",
+      "canonical_definition": "Perceiving the presence of God, the presence of the energy of God, in everything at every step.",
+      "definition_source_refs": [
+        "S01 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 2",
+        "S01 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_006"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept explicitly defined in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialWorld",
+      "label": "Material world",
+      "type": "ontological_entity",
+      "aliases": [
+        "this world"
+      ],
+      "sanskrit_labels": [],
+      "description": "The material world, compared to a dead body, which becomes enlivened when Kṛṣṇa consciousness is present.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialWorld"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly referenced as 'dead body' world.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_God",
+      "label": "God (Kṛṣṇa)",
+      "type": "theological_entity",
+      "aliases": [
+        "God",
+        "Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "Īśa",
+        "Bhagavān"
+      ],
+      "description": "The Supreme Lord whose hands, presence and energy pervade everything; the producer of all natural products.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_008"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeLord",
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa-tattva sensitive; flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PresenceOfGod",
+      "label": "Presence of God (hands of God)",
+      "type": "theological_entity",
+      "aliases": [
+        "hands of God",
+        "presence of God"
+      ],
+      "sanskrit_labels": [],
+      "description": "The perceptible presence and hand of God in everything, perception of which constitutes Kṛṣṇa consciousness and produces happiness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_006"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PresenceOfGod"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Repeatedly stated in the teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_EnergyOfGod",
+      "label": "Energy of God",
+      "type": "theological_entity",
+      "aliases": [
+        "energy of God"
+      ],
+      "sanskrit_labels": [
+        "śakti"
+      ],
+      "description": "The energy of God, whose presence is perceived together with the presence of God.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_EnergyOfGod",
+        "Concept_Sakti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "Mentioned alongside presence of God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Happiness",
+      "label": "Happiness",
+      "type": "state",
+      "aliases": [
+        "way of happiness"
+      ],
+      "sanskrit_labels": [
+        "ānanda"
+      ],
+      "description": "The happiness that arises from perceiving the presence of God and His energy in everything.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_007"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Happiness",
+        "Concept_Ananda"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated as result of perceiving God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousnessMovement",
+      "label": "Kṛṣṇa consciousness movement",
+      "type": "domain_concept",
+      "aliases": [
+        "our movement",
+        "KC movement"
+      ],
+      "sanskrit_labels": [],
+      "description": "The movement that trains people to perceive the presence of God in everything and injects Kṛṣṇa consciousness into the dead material world.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2",
+        "S01 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 2",
+        "S01 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_003",
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousnessMovement"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly described as 'our movement'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NaturalProducts",
+      "label": "Natural products",
+      "type": "domain_concept",
+      "aliases": [
+        "natural products from the jungle",
+        "fruits and honey"
+      ],
+      "sanskrit_labels": [],
+      "description": "Fruits, honey and similar things that grow automatically and are produced by God, not manufactured by man.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NaturalProducts"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced products given by God.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "so many things individually lying useless, but if somebody knows how to combine them, it becomes an instrument, very sweet.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "claim_text": "Individually useless things, when combined by an expert who knows how, become a useful and sweet instrument.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_001"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated analogy premise.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "although this world is dead body, when there is Kṛṣṇa consciousness, it becomes enlivened.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "claim_text": "This material world is like a dead body, but when Kṛṣṇa consciousness is present it becomes enlivened.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; conversational authority.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is our movement. We are trying to inject Kṛṣṇa consciousness in everything dead within this world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "claim_text": "The Kṛṣṇa consciousness movement aims to inject Kṛṣṇa consciousness into everything dead within this world.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated mission description.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "None of them is manufactured by man... Given by God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "claim_text": "Natural products such as fruits and honey are given by God and are not manufactured by man.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This nice taste you cannot create by any chemical combination. It is not possible... Man cannot make.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "claim_text": "The natural taste of fruits cannot be created by any chemical combination; man cannot manufacture a flower or fruit because it is produced by God's hand.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated refutation of chemical manufacture.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "in every step you can perceive the hands of God... That is Kṛṣṇa consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "claim_text": "Perceiving the hands/presence of God and the presence of His energy in everything, at every step, is Kṛṣṇa consciousness.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definition of Kṛṣṇa consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "When you perceive the hands of God, presence of God, presence of the energy of God, then you become happy... So there will be no disappointment.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "claim_text": "Perceiving the presence of God and His energy in everything produces happiness and leaves no disappointment.",
+      "claim_type": "psychological",
+      "source_text_reference": "S01 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated causal relation to happiness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_008",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Īśāvāsyam idaṁ sarvam. Everything there is. Actually that is a fact.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_1"
+      ],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "claim_text": "Everything that exists is pervaded by / belongs to God (Īśāvāsyam idaṁ sarvam) — this is an actual fact.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Scripturally grounded; tattva-sensitive, flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "People are so foolish. They are not trained up to understand the presence of God in everything. So we are training that status of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "claim_text": "People are foolish because they are not trained to understand the presence of God in everything; the movement trains that status of life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_009"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "source_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 2",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "'Similarly, in this world...' explicitly links the ektara example to the world-enlivening claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "source_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_T002",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "Segment 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "source_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "ENLIVENS",
+      "target_node_id": "Concept_MaterialWorld",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "'when there is Kṛṣṇa consciousness, it becomes enlivened'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "source_node_id": "Concept_NaturalProducts",
+      "source_node_type": "Concept",
+      "relationship_type": "PRODUCED_BY",
+      "target_node_id": "Concept_God",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "'None of them is manufactured by man... Given by God.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "source_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Claim directly refutes the view that man can chemically manufacture natural products/tastes.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "source_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly defines Kṛṣṇa consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "source_node_id": "Concept_PresenceOfGod",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Happiness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "'When you perceive... presence of God... then you become happy.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_009",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_1"
+      ],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "source_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Verse cited in direct support of the claim that everything is pervaded by God.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "source_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Turn recites the verse with bracketed reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousnessMovement",
+      "source_node_type": "Concept",
+      "relationship_type": "PROMOTES",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Movement trains perception of God's presence (Kṛṣṇa consciousness).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_PresenceOfGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "'perceive the hands of God... That is Kṛṣṇa consciousness.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "source_node_id": "Concept_EnergyOfGod",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_God",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "'presence of the energy of God' implies the energy belongs to God; relationship partly inferred.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Energy-of-God/God relation inferred from phrasing.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "source_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction to perceive God's presence is the practice of Kṛṣṇa consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "source_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Narrated incident exemplifies the premise that combining useless things yields usefulness.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 2",
+      "canonical_source_reference": "Room Conversation, San Diego, July 1, 1972 — Segment 1, turn 2",
+      "raw_text_pointer": "one gentleman, he collected all these three things and prepared a string instrument... so many things individually lying useless, but if somebody knows how to combine them, it becomes an instrument, very sweet.",
+      "short_evidence_phrase": "ektara from useless things",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim narrated example present.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 2",
+      "canonical_source_reference": "Room Conversation, San Diego, July 1, 1972 — Segment 1, turn 2",
+      "raw_text_pointer": "although this world is dead body, when there is Kṛṣṇa consciousness, it becomes enlivened.",
+      "short_evidence_phrase": "dead world enlivened by KC",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 2",
+      "canonical_source_reference": "Room Conversation, San Diego, July 1, 1972 — Segment 1, turn 2",
+      "raw_text_pointer": "That is our movement. We are trying to inject Kṛṣṇa consciousness in everything dead within this world.",
+      "short_evidence_phrase": "inject KC into everything dead",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 6",
+      "canonical_source_reference": "Room Conversation, San Diego, July 1, 1972 — Segment 1, turn 6",
+      "raw_text_pointer": "None of them is manufactured by man, either this honey or the strawberry or the pineapple. Given by God.",
+      "short_evidence_phrase": "given by God, not man-made",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 6",
+      "canonical_source_reference": "Room Conversation, San Diego, July 1, 1972 — Segment 1, turn 6",
+      "raw_text_pointer": "This nice taste you cannot create by any chemical combination. It is not possible... Man cannot make.",
+      "short_evidence_phrase": "taste not chemically makeable",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 6",
+      "canonical_source_reference": "Room Conversation, San Diego, July 1, 1972 — Segment 1, turn 6",
+      "raw_text_pointer": "in every step you can perceive the hands of God... That is Kṛṣṇa consciousness... presence of the energy of God.",
+      "short_evidence_phrase": "perceive hands of God = KC",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 6",
+      "canonical_source_reference": "Room Conversation, San Diego, July 1, 1972 — Segment 1, turn 6",
+      "raw_text_pointer": "When you perceive the hands of God... then you become happy. That is the way of happiness... So there will be no disappointment.",
+      "short_evidence_phrase": "perceiving God gives happiness",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_008",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_1"
+      ],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 6",
+      "canonical_source_reference": "Śrī Īśopaniṣad, Mantra 1 (quoted in Room Conversation)",
+      "raw_text_pointer": "Īśāvāsyam idaṁ sarvam [Īśo mantra 1]. Everything there is. Actually that is a fact.",
+      "short_evidence_phrase": "Īśāvāsyam idaṁ sarvam",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verse supports the pervasion-by-God claim; tattva-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_EV_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 6",
+      "canonical_source_reference": "Room Conversation, San Diego, July 1, 1972 — Segment 1, turn 6",
+      "raw_text_pointer": "People are so foolish. They are not trained up to understand the presence of God in everything. So we are training that status of life.",
+      "short_evidence_phrase": "training to perceive God",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_1"
+      ],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrī Īśopaniṣad",
+      "source_reference": "Īśopaniṣad, Mantra 1",
+      "citation_text_or_pointer": "Īśāvāsyam idaṁ sarvam [Īśo mantra 1]",
+      "quoted_text_as_appears": "Īśāvāsyam idaṁ sarvam",
+      "quoted_text_iast": "īśāvāsyam idaṁ sarvam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Everything within the universe is controlled and owned by the Lord.",
+      "citation_marker_text": "[Īśo mantra 1]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_T006"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_God",
+        "Concept_PresenceOfGod"
+      ],
+      "normalized_reference_candidate": "ISO_MANTRA_1",
+      "quoted_source_work_type": "upanisad",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "īśāvāsyam idaṁ sarvam",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Sri Isopanisad",
+      "canonical_passage_candidate_id": "ISO_MANTRA_1",
+      "linked_prabhupada_translation_node_candidate_id": "ISO_MANTRA_1_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "ISO_MANTRA_1_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "ISO_MANTRA_1"
+      ],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Verse opening explicitly recited with reference marker; it is only a partial quote of the full mantra.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Ektara from useless things → dead world enlivened by Kṛṣṇa consciousness",
+      "source_domain": "Dried squash cover, bamboo and wire combined by an expert into a sweet instrument",
+      "target_domain": "The dead material world enlivened and made useful by Kṛṣṇa consciousness applied by an expert",
+      "analogy_summary": "Just as individually useless objects become a sweet instrument when an expert combines them, so the dead material world becomes enlivened and useful when combined/injected with Kṛṣṇa consciousness by an expert.",
+      "illustrates_claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_002",
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_MaterialWorld"
+      ],
+      "source_text_reference": "S01 turn 2",
+      "limitations": "The comparison concerns usefulness through expert combination; it does not imply the material world is literally an instrument or that Kṛṣṇa consciousness is a mechanical joining of parts.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "'The example is that...' and 'Similarly, in this world...' explicitly frame the analogy.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_ANALOGY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "example_comparison",
+      "title_or_label": "Combined natural ingredients become nectarine → perceiving God's hand",
+      "source_domain": "Strawberry, orange, honey, peach, pineapple combined into a tasteful nectarine drink",
+      "target_domain": "Perceiving God's hand in the combination and taste that man cannot manufacture",
+      "analogy_summary": "The combination of natural ingredients into a nectarine drink whose taste man cannot create illustrates that God's hand is present in everything.",
+      "illustrates_claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_005",
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_NaturalProducts",
+        "Concept_PresenceOfGod"
+      ],
+      "source_text_reference": "S01 turn 6",
+      "limitations": "An illustrative food example; not a technical statement about chemistry or cooking.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "Example explicitly used to show 'the hands of God'.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Man can manufacture natural products and their taste by chemical combination",
+      "view_summary": "The view that the taste of natural products, flowers and fruits can be created by man through chemical combination.",
+      "who_or_what_holds_view": "Materialistic/chemical view (implied)",
+      "refuted_by_claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_004"
+      ],
+      "source_text_reference": "S01 turn 6",
+      "refutation_reason": "Prabhupāda states the taste cannot be created by any chemical combination because it is God's hand; man cannot make a flower or a fruit.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 83,
+      "confidence_band": "high",
+      "confidence_reason": "Refutation stated directly, though the opposing view is implied rather than quoted.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Perceiving God's presence leads to happiness and freedom from disappointment",
+      "process_type": "psychological_sequence",
+      "source_text_reference": "S01 turn 6",
+      "central_claim_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_007",
+      "related_concept_ids": [
+        "Concept_PresenceOfGod",
+        "Concept_Happiness",
+        "Concept_KrishnaConsciousness"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_PC_001_STEP_001",
+          "step_label": "perceive presence of God",
+          "step_description": "One perceives the hands/presence of God and His energy in everything at every step (Kṛṣṇa consciousness).",
+          "source_text_reference": "S01 turn 6",
+          "related_concept_ids": [
+            "Concept_PresenceOfGod",
+            "Concept_KrishnaConsciousness"
+          ],
+          "leads_to_step_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_PC_001_STEP_002",
+          "step_label": "become happy",
+          "step_description": "By such perception one becomes happy; this is the way of happiness.",
+          "source_text_reference": "S01 turn 6",
+          "related_concept_ids": [
+            "Concept_Happiness"
+          ],
+          "leads_to_step_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_PC_001_STEP_003",
+          "step_label": "no disappointment",
+          "step_description": "There is then no disappointment.",
+          "source_text_reference": "S01 turn 6",
+          "related_concept_ids": [],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 83,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Sequence explicitly stated (perceive → happy → no disappointment).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Perceive and realize the presence of God (His hands and His energy) in everything, at every step of life.",
+      "basis_claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_006",
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_PresenceOfGod",
+        "Concept_KrishnaConsciousness"
+      ],
+      "source_text_reference": "S01 turn 6",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "'we are training that status of life, to perceive presence of God in everything.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "A gentleman makes an ektara from discarded things",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recounts how one gentleman gathered three discarded, useless things — the dried outer cover of a squash, a piece of cut bamboo, and a wire — and combined them into a one-stringed instrument (ektara) that produced sweet sound.",
+      "characters_or_persons": [
+        "one gentleman"
+      ],
+      "places": [
+        "India"
+      ],
+      "time_context": null,
+      "source_text_reference": "S01 turn 2",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_001",
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_MaterialWorld"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_001"
+      ],
+      "related_analogy_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_ANALOGY_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "senior_review_required": false,
+      "confidence_reason": "Incident narrated verbatim in the transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A preaching illustration; not an independent doctrinal source.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Consciousness Studies",
+    "Bhakti Science",
+    "Preaching and Mission Layer",
+    "Psychology",
+    "Epistemology",
+    "Modern Commentary Layer",
+    "Ontology",
+    "Scriptural Citation Layer",
+    "Comparative Philosophy"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_SF_001",
+      "topic": "Kṛṣṇa-tattva / God pervading everything (Īśāvāsyam idaṁ sarvam)",
+      "related_node_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CL_008",
+        "Concept_God",
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_CIT_001"
+      ],
+      "reason": "Statements about God's nature and pervasion are tattva-sensitive and require senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps provided in the input manifest; timestamp_status NOT_AVAILABLE.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "No character offsets supplied; stable segment-prefixed IDs and turn references used instead.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "input_file_trace",
+      "layer_or_field": "input_file_trace",
+      "description": "No input file name/hash/offsets supplied in the manifest.",
+      "impact": "low",
+      "action_required": "Populate on reprocessing if source file metadata becomes available."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches Kṛṣṇa-tattva (God pervading everything, Īśāvāsyam idaṁ sarvam); related nodes flagged senior_review_required.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Transcript contains an uncertain word marker: 'frustrated[?]' in turn 2; preserved as transcribed.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns carried authority_code P0B, but per the mandatory authority-inheritance rule RC (room conversation) units are P0C; all Prabhupāda nodes normalized to P0C/SRILA_PRABHUPADA_PRIMARY, can_define_siddhanta false. Recorded in repair_log.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "Prabhupāda's trailing question 'What is called?' (turn 10) is answered in Segment 2 ('Cherry'); emitted as a cross_segment_link_candidate.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "Concept_EnergyOfGod SUBORDINATE_TO Concept_God is partly inferred from the phrase 'presence of the energy of God'.",
+      "severity": "low",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": true,
+    "warnings": [
+      "Authority normalized P0B→P0C per RC unit authority profile."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 4,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority normalized from input P0B to P0C per RC unit profile; senior review recommended for tattva-sensitive nodes."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "720701_RC1_SAN_DIEGO_S01_T009",
+      "question_text_or_pointer": "No peaches in India?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 9",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question; non-doctrinal.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720701_RC1_SAN_DIEGO_S01"
+      ],
+      "answered_by_turn_id": "720701_RC1_SAN_DIEGO_S01_T010",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_720701_RC1_SAN_DIEGO_S01_Q_001"
+      ],
+      "basis_claim_ids": [],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 10",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly answers that such fruits exist in India but not so big; non-doctrinal.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_XLINK_001",
+      "link_type": "question_answered_by",
+      "from_node_id": "720701_RC1_SAN_DIEGO_S01_T010",
+      "to_segment_id": "720701_RC1_SAN_DIEGO_S02",
+      "to_reference_hint": "Ātreya Ṛṣi: 'Cherries.' / Prabhupāda: 'Cherry.' at the opening of S02",
+      "evidence_span_or_pointer": "S01 turn 10 'What is called?' answered at the start of S02.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Trailing question resolved immediately in the next segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_XLINK_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_720701_RC1_SAN_DIEGO_S01_IC_003",
+      "to_segment_id": "720701_RC1_SAN_DIEGO_S02",
+      "to_reference_hint": "S02 continues the fruit theme and quotes patraṁ puṣpaṁ phalam (BG 9.26) on offering fruits to Kṛṣṇa.",
+      "evidence_span_or_pointer": "Fruits discussion begun in S01 continues in S02 with the teaching on offering to Kṛṣṇa.",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Topic continuity across segment boundary.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable domain, node type, relationship type, or chunk/claim type was found; the segment maps cleanly onto existing structures.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_720701_RC1_SAN_DIEGO_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Canonical concept IDs (Concept_*) intentionally use global-registry style per P0.5; all segment-local objects are prefixed with the segment id."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LECTURE_720701_RC1_SAN_DIEGO_S01_REL_013"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "Statements about God pervading everything are tattva-sensitive; kept as P0C conversational support, not siddhānta-defining."
+  },
+  "repair_log": [
+    {
+      "issue_type": "missing_required_field",
+      "original_value": "speaker_turns authority_code: P0B (from input manifest)",
+      "corrected_value": "P0C (SRILA_PRABHUPADA_PRIMARY)",
+      "reason": "Mandatory authority-inheritance rule: RC (room conversation) units are P0C, can_define_siddhanta false; input-level P0B was the documented historical error.",
+      "review_required": true
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Senior review of tattva-sensitive nodes (Concept_God, CL_008, Īśopaniṣad citation).",
+      "Confirm quoted-source authority tier for Īśopaniṣad (S1 vs P0A as a Prabhupāda-commented scripture)."
+    ],
+    "minor_improvements": [
+      "Populate input_file_trace and char offsets when source file metadata is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

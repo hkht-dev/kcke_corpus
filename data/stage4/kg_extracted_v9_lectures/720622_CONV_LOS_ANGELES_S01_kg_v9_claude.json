@@ -1,0 +1,4284 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_720622_CONV_LOS_ANGELES_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 90,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "720622_CONV_LOS_ANGELES_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "pronoun_resolution",
+        "cross_segment_continuity",
+        "scripture_reference_context"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "720622_CONV_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_720622_CONV_LOS_ANGELES_S01",
+    "lecture_id": "720622_CONV_LOS_ANGELES",
+    "title": "Letter Dictation by Śyāmasundara",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "720622_CONV_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "total_segments": 3,
+    "previous_segment_id": null,
+    "next_segment_id": "720622_CONV_LOS_ANGELES_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 720622_CONV_LOS_ANGELES_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 720622_CONV_LOS_ANGELES_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "no_specific_textual_basis",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "none",
+    "lecture_category_confidence_score_percent": 80,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English letter dictation; Hare Kṛṣṇa mahā-mantra (Sanskrit names) recited at the opening in Latin transliteration.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "A. C. Bhaktivedanta Swami Prabhupāda",
+    "author_attribution": "A. C. Bhaktivedanta Swami Prabhupāda (dictated; read/transcribed by Śyāmasundara)",
+    "section_type": "lecture_segment",
+    "date": "1972-06-22",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "720622_CONV_LOS_ANGELES_S01",
+    "canonical_source_reference": "Conversation / Letter Dictation, Los Angeles, June 22, 1972 (Letters to Madhupuri devi dasi and Mondakini devi dasi)",
+    "raw_text_ref": "720622_CONV_LOS_ANGELES_S01 target segment",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "720622_CONV_LOS_ANGELES",
+    "lecture_title": "Letter Dictation by Śyāmasundara",
+    "date_iso": "1972-06-22",
+    "location": "Los Angeles",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "720622_CONV_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Two dictated letters: (1) to Madhupuri devi dasi, (2) to Mondakini devi dasi, opening with the Hare Kṛṣṇa mahā-mantra recited by Śyāmasundara.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "720622_CONV_LOS_ANGELES_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Dictated letters to Madhupuri devi dasi and Mondakini devi dasi, read/transcribed by Śyāmasundara, opening with the Hare Kṛṣṇa mahā-mantra.",
+        "source_text_reference": "720622_CONV_LOS_ANGELES_S01 T001",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "720622_CONV_LOS_ANGELES_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "720622_CONV_LOS_ANGELES_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Opening mahā-mantra + Letter to Madhupuri (utopia / discomfort / misunderstandings / cooperation / chanting-reading / home deity worship).",
+        "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "720622_CONV_LOS_ANGELES_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Letter to Mondakini (Moscow setback is part of Krishna's plan; do not be discouraged; Paris meeting).",
+        "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 2",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01",
+      "node_type": "LectureSegment",
+      "label": "Letter dictation segment S01 (Madhupuri, Mondakini)",
+      "work_id": "720622_CONV_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "720622_CONV_LOS_ANGELES",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01",
+      "canonical_source_reference": "Letter Dictation, Los Angeles, June 22, 1972, Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicit in input markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda dictation turn T001",
+      "work_id": "720622_CONV_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 T001",
+      "canonical_source_reference": "Letter Dictation, Los Angeles, June 22, 1972, Segment 1, Turn 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Single Prabhupāda dictation turn; no explicit audience turns in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Generally, we may never expect to find any utopia so long we are in this material world, and sometimes unless we are very spiritually advanced we may also feel discomfort within the temple itself. That is to be expected in some cases. Therefore, you should not be very much worried.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720622_CONV_LOS_ANGELES_S01_P001",
+      "parent_paragraph_id": "720622_CONV_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "No utopia exists in the material world; even in the temple one may feel discomfort if not spiritually advanced, which is to be expected, so one should not be overly worried.",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "summary": "Material world offers no utopia; discomfort is expectable; do not be worried.",
+      "answers_questions": [
+        "Why do difficulties arise even in a temple / devotional community?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_001",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_002",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in the letter text.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_IC_002",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Misunderstandings and disagreements will come, even Krishna was sometimes quarreling with demons and even with the gopis like Radharani. So because quarreling is there in Krishna, so sometimes we are also quarreling, but we should not take this matter very seriously.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720622_CONV_LOS_ANGELES_S01_P001",
+      "parent_paragraph_id": "720622_CONV_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Misunderstandings and disagreements will inevitably come; even Krishna quarreled with demons and with the gopis like Radharani, so quarreling among devotees should not be taken very seriously.",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "summary": "Quarreling occurs even in Krishna's pastimes; devotees' disagreements should not be taken too seriously.",
+      "answers_questions": [
+        "How should devotees regard quarrels and disagreements among themselves?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Theology / Bhagavat-tattva",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_003",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_004",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_005",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; references to Krishna's quarreling with gopis/Radharani touch intimate līlā and require senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_IC_003",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "After all, despite all of their faults, the Vaisnava devotees must be given always all respects and assistance in serving the Lord. If we do not work cooperatively in this way, the whole thing will deteriorate.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720622_CONV_LOS_ANGELES_S01_P001",
+      "parent_paragraph_id": "720622_CONV_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Vaiṣṇava devotees must always be given all respect and assistance in serving the Lord despite their faults; without cooperative work the whole mission will deteriorate.",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "summary": "Respect and assist Vaiṣṇavas despite faults; cooperation prevents deterioration.",
+      "answers_questions": [
+        "How should devotees treat one another to keep the mission intact?"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_005",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_006",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_007",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_019",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_025"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_002",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated instruction in letter text.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_IC_004",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "As you increase numerically more and more your chanting of Hare Krishna mantra and increase also your daily reading of books, gradually you will come to the platform where there is no anxiety in spite of everything, and that is the potency of our devotional life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720622_CONV_LOS_ANGELES_S01_P001",
+      "parent_paragraph_id": "720622_CONV_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 4,
+      "chunk_type": "PROCESS_CHAIN",
+      "chunk_text_or_pointer": "Increasing chanting of the Hare Krishna mantra and daily reading of books gradually brings one to the platform of no anxiety in spite of everything, which is the potency of devotional life.",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "summary": "Chanting + daily book reading → gradual platform of no anxiety (potency of devotional life).",
+      "answers_questions": [
+        "How does one become free from anxiety in devotional life?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_008",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_014",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_015",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_016"
+      ],
+      "process_chain_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated progressive sequence in letter text.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_IC_005",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So you may live separately husband and wife, because you cannot cope with the temple life. But always remember to execute the rules and regulations and worship the Deities at your home very diligently. Try to read the books as often as you possibly can and try to discuss the subject matter from different angles of vision... The more you become familiar with our philosophy, the more you will become convinced and free from doubt. But if there is no possibility for learning the philosophy, then try to chant Hare Krishna constantly and you will realize the same effect of becoming actually happy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720622_CONV_LOS_ANGELES_S01_P001",
+      "parent_paragraph_id": "720622_CONV_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Personal, context-bound counsel to Madhupuri: she may live separately as husband and wife if she cannot cope with temple life, but must follow rules/regulations and worship Deities at home; read and discuss books to become convinced and free from doubt; if unable to learn philosophy, chant Hare Krishna constantly and realize the same happiness.",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "summary": "Home-based devotional program for a householder who cannot cope with temple life; study for conviction, or chant for the same effect.",
+      "answers_questions": [
+        "What should a devotee do who cannot cope with temple life?"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Dharma and Duty",
+        "Epistemology"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_008",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_009",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_010",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_017",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_018",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_021",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_022"
+      ],
+      "process_chain_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_002"
+      ],
+      "instruction_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_005",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_006",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_007"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated but a personal/contextual instruction to one devotee; must not be universalized without broader support.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_IC_006",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Never mind there has been some setback in our progress for establishing our Krishna consciousness movement in Moscow, now you have more information what is required to make the mission successful next time. It is all part of Krishna’s plan, so do not take it with discouragement.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720622_CONV_LOS_ANGELES_S01_P002",
+      "parent_paragraph_id": "720622_CONV_LOS_ANGELES_S01_P002",
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The setback in establishing the Krishna consciousness movement in Moscow is part of Krishna's plan and yields useful information; it should not cause discouragement.",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 2",
+      "summary": "Moscow setback is part of Krishna's plan; do not be discouraged.",
+      "answers_questions": [
+        "How should a devotee regard a setback in preaching?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Preaching and Mission Layer",
+        "Psychology"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_011",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_026",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_031",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_032"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_008"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in letter text.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_hare",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "mantra_term",
+      "sanskrit": null,
+      "iast": "Hare",
+      "legacy_transliteration": "Hare",
+      "base_form": "Harā / Hari (vocative)",
+      "english_gloss": "O energy of the Lord / O Hari (addressing the Lord's pleasure potency)",
+      "grammar_note": "Vocative; part of the Hare Kṛṣṇa mahā-mantra.",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 opening chant",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_ChantingHareKrishna"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_krishna",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_rama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Mantra term recited in segment; gloss is standard but contextual.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_krishna",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Kṛṣṇa",
+      "legacy_transliteration": "Krishna",
+      "base_form": "Kṛṣṇa",
+      "english_gloss": "Krishna, the Supreme Personality of Godhead",
+      "grammar_note": "Proper name; part of the mahā-mantra.",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 opening chant",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Krishna"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_hare"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Name recited in segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_rama",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Rāma",
+      "legacy_transliteration": "Rama",
+      "base_form": "Rāma",
+      "english_gloss": "Rama (name of the Lord in the mahā-mantra)",
+      "grammar_note": "Proper name; part of the mahā-mantra.",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 opening chant",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_ChantingHareKrishna"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_hare"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Name recited in segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_vaisnava",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "Vaiṣṇava",
+      "legacy_transliteration": "Vaisnava",
+      "base_form": "Vaiṣṇava",
+      "english_gloss": "a devotee of Viṣṇu/Kṛṣṇa",
+      "grammar_note": null,
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_VaisnavaDevotee"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term used in letter text.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_gopi",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "gopī",
+      "legacy_transliteration": "gopis",
+      "base_form": "gopī",
+      "english_gloss": "cowherd damsels of Vṛndāvana; most exalted devotees of Kṛṣṇa",
+      "grammar_note": "Plural referenced as 'gopis'.",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Gopis"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term used in letter text; rasa-sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_MaterialWorld",
+      "label": "Material world",
+      "type": "ontological_entity",
+      "aliases": [
+        "material existence"
+      ],
+      "sanskrit_labels": [],
+      "description": "The temporary, conditioned material existence in which no perfect situation (utopia) can be found.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialWorld",
+        "Concept_MaterialExistence"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced; canonical ID should be reconciled in registry.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Utopia",
+      "label": "Utopia (impossibility of in material world)",
+      "type": "modern_concept",
+      "aliases": [
+        "perfect material situation"
+      ],
+      "sanskrit_labels": [],
+      "description": "The notion of a perfect, trouble-free situation, which cannot be found so long as one is in the material world.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as an unattainable expectation in material world.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VaisnavaDevotee",
+      "label": "Vaiṣṇava devotee",
+      "type": "domain_concept",
+      "aliases": [
+        "devotee of the Lord"
+      ],
+      "sanskrit_labels": [
+        "Vaiṣṇava"
+      ],
+      "description": "A devotee of Viṣṇu/Kṛṣṇa, who must be given all respect and assistance in serving the Lord despite apparent faults.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_vaisnava"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced and defined by instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CooperativeService",
+      "label": "Cooperative service",
+      "type": "practice",
+      "aliases": [
+        "working cooperatively"
+      ],
+      "sanskrit_labels": [],
+      "description": "Devotees working together cooperatively in serving the Lord; its absence leads to deterioration of the mission.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Deterioration",
+      "label": "Deterioration of the mission",
+      "type": "state",
+      "aliases": [
+        "the whole thing deteriorating"
+      ],
+      "sanskrit_labels": [],
+      "description": "The decline/breakdown of collective devotional service that results from lack of cooperation.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as consequence of non-cooperation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ChantingHareKrishna",
+      "label": "Chanting the Hare Krishna mantra",
+      "type": "practice",
+      "aliases": [
+        "chanting Hare Krishna",
+        "japa/kirtana"
+      ],
+      "sanskrit_labels": [
+        "Hare Kṛṣṇa mahā-mantra"
+      ],
+      "description": "The devotional practice of chanting the Hare Krishna mantra; increasing it leads to the platform of no anxiety and to actual happiness.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_hare",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_krishna",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_rama"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_007",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_004",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_007"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central practice directly referenced.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ReadingBooks",
+      "label": "Daily reading of books",
+      "type": "practice",
+      "aliases": [
+        "studying the books",
+        "reading our philosophy"
+      ],
+      "sanskrit_labels": [],
+      "description": "Regular study of the movement's books, which together with chanting brings one to the platform of no anxiety and produces conviction.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_007",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_001",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_002"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_004",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sadhana and Practice",
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced practice.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PlatformOfNoAnxiety",
+      "label": "Platform of no anxiety",
+      "type": "state",
+      "aliases": [
+        "freedom from anxiety in spite of everything"
+      ],
+      "sanskrit_labels": [],
+      "description": "A state of being free from anxiety in spite of all circumstances, gradually reached through chanting and reading; it is the potency of devotional life.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Psychology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced as goal of the progression.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PotencyOfDevotionalLife",
+      "label": "Potency of devotional life",
+      "type": "domain_concept",
+      "aliases": [
+        "potency of our devotional life"
+      ],
+      "sanskrit_labels": [],
+      "description": "The intrinsic power of devotional life, manifesting as freedom from anxiety in spite of everything.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced phrase.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DeityWorshipAtHome",
+      "label": "Deity worship at home",
+      "type": "practice",
+      "aliases": [
+        "worship the Deities at home"
+      ],
+      "sanskrit_labels": [],
+      "description": "Diligent worship of the Deities in one's home, prescribed for a householder who lives outside the temple.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_005"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly prescribed in letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RulesAndRegulations",
+      "label": "Rules and regulations",
+      "type": "practice",
+      "aliases": [
+        "regulative principles"
+      ],
+      "sanskrit_labels": [],
+      "description": "The prescribed regulative principles of devotional practice to be executed even by a householder living at home.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_005"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KCPhilosophy",
+      "label": "Krishna consciousness philosophy",
+      "type": "domain_concept",
+      "aliases": [
+        "our philosophy"
+      ],
+      "sanskrit_labels": [],
+      "description": "The philosophy of the Krishna consciousness movement; greater familiarity produces conviction and freedom from doubt.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_002"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FreedomFromDoubt",
+      "label": "Conviction and freedom from doubt",
+      "type": "state",
+      "aliases": [
+        "convinced and free from doubt"
+      ],
+      "sanskrit_labels": [],
+      "description": "The state of being convinced and free from doubt, resulting from familiarity with the philosophy.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ActualHappiness",
+      "label": "Actual happiness",
+      "type": "state",
+      "aliases": [
+        "becoming actually happy"
+      ],
+      "sanskrit_labels": [],
+      "description": "Real happiness realized through constant chanting of Hare Krishna, said to be the same effect as that gained from studying the philosophy.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_007"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnasPlan",
+      "label": "Krishna's plan",
+      "type": "theological_entity",
+      "aliases": [
+        "part of Krishna's plan"
+      ],
+      "sanskrit_labels": [],
+      "description": "The arrangement of the Supreme Lord governing events, including apparent setbacks in preaching.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_008"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Krishna (Supreme Personality of Godhead)",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "the Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Lord, referenced as engaging in pastimes including quarreling with demons and with the gopis.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_krishna"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central theological entity; Kṛṣṇa-tattva is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Radharani",
+      "label": "Śrīmatī Rādhārāṇī",
+      "type": "person",
+      "aliases": [
+        "Radharani",
+        "Rādhā"
+      ],
+      "sanskrit_labels": [
+        "Rādhārāṇī"
+      ],
+      "description": "The foremost of the gopis; referenced as one with whom Krishna is said sometimes to quarrel in His pastimes.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named entity; intimate/rasa-sensitive, requires senior review.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Gopis",
+      "label": "Gopis",
+      "type": "person",
+      "aliases": [
+        "gopīs",
+        "cowherd damsels"
+      ],
+      "sanskrit_labels": [
+        "gopī"
+      ],
+      "description": "The cowherd damsels of Vṛndāvana, most exalted devotees; referenced within Krishna's pastimes.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_gopi"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Named group; rasa-sensitive, requires senior review.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Quarreling",
+      "label": "Quarreling / disagreements among devotees",
+      "type": "domain_concept",
+      "aliases": [
+        "misunderstandings and disagreements"
+      ],
+      "sanskrit_labels": [],
+      "description": "Disagreements and quarrels that inevitably arise, which should not be taken very seriously.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousnessMovement",
+      "label": "Krishna consciousness movement",
+      "type": "domain_concept",
+      "aliases": [
+        "our movement",
+        "the mission"
+      ],
+      "sanskrit_labels": [],
+      "description": "The mission for establishing Krishna consciousness, referenced in the context of a preaching setback in Moscow.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_Moscow",
+      "label": "Moscow",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "City where a setback occurred in establishing the Krishna consciousness movement.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Place explicitly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Madhupuri",
+      "label": "Madhupuri devi dasi",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Disciple and recipient of letter 1, a householder advised on temple-life difficulties and home-based practice.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named recipient.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Mondakini",
+      "label": "Mondakini devi dasi",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Disciple and recipient of letter 2, engaged in establishing the movement in Moscow.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "720622_CONV_LOS_ANGELES_S01 letter 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_008"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named recipient.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Generally, we may never expect to find any utopia so long we are in this material world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "One can never expect to find a utopia so long as one is in the material world.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "basis_chunk_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_IC_001"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "sometimes unless we are very spiritually advanced we may also feel discomfort within the temple itself. That is to be expected in some cases.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Unless one is very spiritually advanced, one may feel discomfort even within the temple, and that is to be expected.",
+      "claim_type": "psychological",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "basis_chunk_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_IC_001"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Misunderstandings and disagreements will come... but we should not take this matter very seriously.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Misunderstandings and disagreements will inevitably come, but should not be taken very seriously.",
+      "claim_type": "practical",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "basis_chunk_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "even Krishna was sometimes quarreling with demons and even with the gopis like Radharani. So because quarreling is there in Krishna, so sometimes we are also quarreling.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Even Krishna sometimes quarreled with demons and with the gopis like Radharani; since quarreling is present even in Krishna's pastimes, devotees' quarrels are not to be regarded as serious.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "basis_chunk_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated but references Krishna's intimate pastimes (rasa/līlā); must be handled with care and not universalized as doctrine without senior review.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "despite all of their faults, the Vaisnava devotees must be given always all respects and assistance in serving the Lord.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Despite their faults, Vaiṣṇava devotees must always be given all respect and assistance in serving the Lord.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "basis_chunk_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If we do not work cooperatively in this way, the whole thing will deteriorate.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "If devotees do not work cooperatively, the whole mission will deteriorate.",
+      "claim_type": "practical",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "basis_chunk_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "As you increase... your chanting of Hare Krishna mantra and increase also your daily reading of books, gradually you will come to the platform where there is no anxiety in spite of everything, and that is the potency of our devotional life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "By increasing one's chanting of the Hare Krishna mantra and daily reading of books, one gradually reaches the platform of no anxiety in spite of everything, which is the potency of devotional life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "basis_chunk_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated progression.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The more you become familiar with our philosophy, the more you will become convinced and free from doubt.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The more familiar one becomes with the philosophy, the more one becomes convinced and free from doubt.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "basis_chunk_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_009",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if there is no possibility for learning the philosophy, then try to chant Hare Krishna constantly and you will realize the same effect of becoming actually happy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "If one cannot learn the philosophy, constant chanting of Hare Krishna produces the same effect of becoming actually happy.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "basis_chunk_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_010",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "It is all part of Krishna’s plan, so do not take it with discouragement.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "A setback in preaching (such as in Moscow) is part of Krishna's plan and should not be taken with discouragement.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 2",
+      "basis_chunk_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_IC_006"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this; līlā/rasa-sensitive.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Intimate pastime reference; senior review required.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 2",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim directly denies the possibility of a material utopia.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The reference to Krishna's quarreling illustrates that disagreements are not to be taken seriously; līlā-sensitive.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_ChantingHareKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_PlatformOfNoAnxiety",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Source states increasing chanting leads gradually to the platform of no anxiety.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_ReadingBooks",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_PlatformOfNoAnxiety",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Source pairs daily reading with chanting leading to the platform of no anxiety.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_PotencyOfDevotionalLife",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_PlatformOfNoAnxiety",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Source identifies the platform of no anxiety as the potency of devotional life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_KCPhilosophy",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_FreedomFromDoubt",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Source: more familiarity with philosophy yields conviction and freedom from doubt.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_ChantingHareKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_ActualHappiness",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Source: constant chanting gives the same effect of becoming actually happy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_CooperativeService",
+      "source_node_type": "Concept",
+      "relationship_type": "PREVENTS",
+      "target_node_id": "Concept_Deterioration",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Source: without cooperative work the whole thing will deteriorate (so cooperation prevents it).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_003",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_CooperativeService",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes cooperative work.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_005",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_DeityWorshipAtHome",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes diligent home deity worship.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_005",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_RulesAndRegulations",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes executing the rules and regulations.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_004",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_ChantingHareKrishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes increasing chanting.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_004",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_ReadingBooks",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes increasing daily reading of books.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_VaisnavaDevotee",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "The claim concerns treatment of Vaiṣṇava devotees.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_010",
+      "source_node_type": "Claim",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_KrishnasPlan",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 2",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The claim invokes Krishna's plan.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Krishna is the chief figure of the referenced pastime.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Radharani",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Radharani named within the referenced pastime; rasa-sensitive.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Gopis",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Gopis named within the referenced pastime; rasa-sensitive.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_030",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "IS_USED_FOR_TEACHING",
+      "target_node_id": "Concept_Quarreling",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The pastime reference is used to normalize the concept of quarreling among devotees.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_010",
+      "source_node_type": "Claim",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_KrishnaConsciousnessMovement",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 2",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "The claim concerns a setback in the movement's establishment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_032",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_010",
+      "source_node_type": "Claim",
+      "relationship_type": "GIVES_HISTORICAL_CONTEXT",
+      "target_node_id": "Place_Moscow",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 2",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "The setback is located in Moscow.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_033",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_MaterialWorld",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "The claim concerns the material world.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_034",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_Utopia",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The claim concerns the impossibility of a material utopia.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_035",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "INSTRUCTS",
+      "target_node_id": "Person_Madhupuri",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Letter 1 is addressed and instructive to Madhupuri.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_REL_036",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "INSTRUCTS",
+      "target_node_id": "Person_Mondakini",
+      "target_node_type": "Concept",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 2",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Letter 2 is addressed and instructive to Mondakini.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "canonical_source_reference": "Letter to Madhupuri, Los Angeles, June 22, 1972",
+      "raw_text_pointer": "Generally, we may never expect to find any utopia so long we are in this material world...",
+      "short_evidence_phrase": "never expect to find any utopia... in this material world",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim phrase present in letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "canonical_source_reference": "Letter to Madhupuri, Los Angeles, June 22, 1972",
+      "raw_text_pointer": "despite all of their faults, the Vaisnava devotees must be given always all respects and assistance in serving the Lord.",
+      "short_evidence_phrase": "Vaisnava devotees must be given always all respects and assistance",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim phrase present in letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "canonical_source_reference": "Letter to Madhupuri, Los Angeles, June 22, 1972",
+      "raw_text_pointer": "As you increase... your chanting of Hare Krishna mantra and increase also your daily reading of books, gradually you will come to the platform where there is no anxiety in spite of everything, and that is the potency of our devotional life.",
+      "short_evidence_phrase": "gradually you will come to the platform where there is no anxiety",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim phrase present in letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 2",
+      "canonical_source_reference": "Letter to Mondakini, Los Angeles, June 22, 1972",
+      "raw_text_pointer": "It is all part of Krishna’s plan, so do not take it with discouragement.",
+      "short_evidence_phrase": "It is all part of Krishna's plan",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim phrase present in letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Hare Kṛṣṇa mahā-mantra",
+      "source_reference": "Hare Kṛṣṇa mahā-mantra (traditionally traced to Kali-santaraṇa Upaniṣad)",
+      "citation_text_or_pointer": "Opening chant of the segment",
+      "quoted_text_as_appears": "Hare Krishna, Hare Krishna, Krishna Krishna, Hare Hare, Hare Rama, Hare Rama, Rama Rama, Hare Hare. Hare Krishna.",
+      "quoted_text_iast": "Hare Kṛṣṇa Hare Kṛṣṇa Kṛṣṇa Kṛṣṇa Hare Hare / Hare Rāma Hare Rāma Rāma Rāma Hare Hare",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "720622_CONV_LOS_ANGELES_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_T001"
+      ],
+      "citation_function": "other",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_ChantingHareKrishna"
+      ],
+      "normalized_reference_candidate": "Hare Krsna maha-mantra",
+      "quoted_source_work_type": "other_sastra",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "Hare Kṛṣṇa Hare Kṛṣṇa",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 60,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 opening chant",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Mantra recited verbatim; its precise scriptural source attribution needs verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "A utopia (perfect, trouble-free situation) can be found within the material world",
+      "view_summary": "The expectation that one can find a perfect, trouble-free situation (including an ideal temple community) while remaining in the material world.",
+      "who_or_what_holds_view": "Those who expect a flawless situation in material existence (implicit; addressed to the devotee's disappointment).",
+      "refuted_by_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_001",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "refutation_reason": "So long as one is in the material world no utopia can be found; discomfort even in the temple is to be expected.",
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Implicit mistaken expectation corrected directly by the letter.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Chanting and reading leading to the platform of no anxiety",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "central_claim_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_007",
+      "related_concept_ids": [
+        "Concept_ChantingHareKrishna",
+        "Concept_ReadingBooks",
+        "Concept_PlatformOfNoAnxiety",
+        "Concept_PotencyOfDevotionalLife"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_001_STEP_001",
+          "step_label": "increase chanting and daily reading",
+          "step_description": "One increases numerically the chanting of the Hare Krishna mantra and daily reading of the books.",
+          "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+          "related_concept_ids": [
+            "Concept_ChantingHareKrishna",
+            "Concept_ReadingBooks"
+          ],
+          "leads_to_step_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_001_STEP_002",
+          "step_label": "gradual advancement",
+          "step_description": "Gradually one advances in devotional life.",
+          "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_001_STEP_003",
+          "step_label": "platform of no anxiety",
+          "step_description": "One comes to the platform where there is no anxiety in spite of everything — the potency of devotional life.",
+          "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+          "related_concept_ids": [
+            "Concept_PlatformOfNoAnxiety",
+            "Concept_PotencyOfDevotionalLife"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Progression explicitly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "process_chain_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Familiarity with philosophy leading to conviction and freedom from doubt",
+      "process_type": "epistemic_spiritual_qualification_sequence",
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "central_claim_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_008",
+      "related_concept_ids": [
+        "Concept_ReadingBooks",
+        "Concept_KCPhilosophy",
+        "Concept_FreedomFromDoubt"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Education"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_002_STEP_001",
+          "step_label": "read and discuss books",
+          "step_description": "One reads the books often and discusses the subject matter from different angles of vision with others.",
+          "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+          "related_concept_ids": [
+            "Concept_ReadingBooks"
+          ],
+          "leads_to_step_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_002_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_002_STEP_002",
+          "step_label": "become familiar with philosophy",
+          "step_description": "One becomes increasingly familiar with the Krishna consciousness philosophy.",
+          "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+          "related_concept_ids": [
+            "Concept_KCPhilosophy"
+          ],
+          "leads_to_step_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_002_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_PC_002_STEP_003",
+          "step_label": "convinced and free from doubt",
+          "step_description": "One becomes convinced and free from doubt.",
+          "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+          "related_concept_ids": [
+            "Concept_FreedomFromDoubt"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Progression explicitly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Do not be very much worried about discomfort or difficulties encountered in the temple/material world; such things are to be expected.",
+      "basis_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_001",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialWorld"
+      ],
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "application_domains": [
+        "spiritual_counseling",
+        "devotee_training"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated counsel.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Always give Vaiṣṇava devotees all respect and assistance in serving the Lord, despite their faults.",
+      "basis_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_VaisnavaDevotee"
+      ],
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "application_domains": [
+        "devotee_training",
+        "community_life",
+        "preaching_content"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated instruction; general in form though contextually given.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Work cooperatively in serving the Lord, otherwise the whole thing will deteriorate.",
+      "basis_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_CooperativeService"
+      ],
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "application_domains": [
+        "devotee_training",
+        "management",
+        "community_life"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Increase chanting of the Hare Krishna mantra and increase daily reading of the books.",
+      "basis_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_ChantingHareKrishna",
+        "Concept_ReadingBooks"
+      ],
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "application_domains": [
+        "devotee_training",
+        "sadhana",
+        "study_material"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "practice_instruction",
+      "instruction": "If unable to cope with temple life, you may live separately as husband and wife, but must diligently execute the rules and regulations and worship the Deities at home.",
+      "basis_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_DeityWorshipAtHome",
+        "Concept_RulesAndRegulations"
+      ],
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "application_domains": [
+        "spiritual_counseling",
+        "householder_life"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated but personal/contextual counsel to one devotee; must not be universalized.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Read the books as often as possible and discuss the subject matter from different angles of vision with your husband and other devotees, to become convinced and free from doubt.",
+      "basis_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_ReadingBooks",
+        "Concept_KCPhilosophy"
+      ],
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "application_domains": [
+        "devotee_training",
+        "study_material",
+        "class_material"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "If there is no possibility for learning the philosophy, chant Hare Krishna constantly, and you will realize the same effect of becoming actually happy.",
+      "basis_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_ChantingHareKrishna",
+        "Concept_ActualHappiness"
+      ],
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "application_domains": [
+        "spiritual_counseling",
+        "sadhana"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Do not be discouraged by the setback in Moscow; regard it as part of Krishna's plan and use the new information to make the mission successful next time.",
+      "basis_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnasPlan",
+        "Concept_KrishnaConsciousnessMovement"
+      ],
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 2",
+      "application_domains": [
+        "preaching_content",
+        "spiritual_counseling",
+        "management"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated counsel.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720622_CONV_LOS_ANGELES_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Krishna quarreling with demons and with the gopis like Radharani",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Śrīla Prabhupāda references that even Krishna was sometimes quarreling with demons and even with the gopis like Radharani, using this to show that quarreling among devotees is natural and should not be taken very seriously.",
+      "characters_or_persons": [
+        "Krishna",
+        "gopis",
+        "Radharani",
+        "demons"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "720622_CONV_LOS_ANGELES_S01 letter 1",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_003",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_Radharani",
+        "Concept_Gopis",
+        "Concept_Quarreling"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Brief pastime reference used illustratively; touches intimate/rasa līlā and must not be used to define doctrine.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A passing illustrative reference in a letter, not an authoritative exposition of Krishna's pastimes; rasa/intimate-līlā sensitive.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ontology",
+    "Psychology",
+    "Sociology",
+    "Ethics and Character",
+    "Bhakti Science",
+    "Sadhana and Practice",
+    "Consciousness Studies",
+    "Epistemology",
+    "Education",
+    "Theology / Bhagavat-tattva",
+    "Spiritual Psychology of Love",
+    "Preaching and Mission Layer",
+    "Comparative Philosophy",
+    "Dharma and Duty",
+    "History / Sacred History"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_SVF_001",
+      "topic": "Krishna's quarreling with the gopis/Radharani (intimate līlā / rasa)",
+      "related_node_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_004",
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_001",
+        "Concept_Radharani",
+        "Concept_Gopis"
+      ],
+      "reason": "References intimate conjugal pastimes; rasa-sensitive and must not be generalized or used to define siddhānta.",
+      "senior_review_required": true,
+      "review_priority": "P0_CRITICAL"
+    },
+    {
+      "flag_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_SVF_002",
+      "topic": "Personal/contextual instruction (live separately husband and wife)",
+      "related_node_ids": [
+        "LECTURE_720622_CONV_LOS_ANGELES_S01_INS_005"
+      ],
+      "reason": "A personal, context-bound instruction to one devotee; must not be universalized as doctrine.",
+      "senior_review_required": false,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (comparison of domains to explain a principle) appears in this target segment; the milk analogy occurs in context-only Segment 2 and was not extracted.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "This segment is a letter dictation with no audience Q&A; no question or answer nodes exist.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamp",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps supplied in the input; timestamp_status set to NOT_AVAILABLE. Char offsets also not supplied; segment-prefixed IDs preserve alignment.",
+      "impact": "low",
+      "action_required": "later timestamp/offset alignment if audio available"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turn T001 carried authority_code P0B, but the lecture manifest/authority_profile specifies P0C (conversational letter dictation, CONV). Per the authority-inheritance rule, all nodes were emitted as P0C (can_define_siddhanta false). The P0B on the input turn was not propagated.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment references Krishna's quarreling with the gopis and Radharani (intimate līlā / rasa). Nodes CL_004, ST_001, Concept_Radharani, Concept_Gopis flagged senior_review_required.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "A human reviewer may wish to confirm the correct tier for this letter-dictation unit (P0B vs P0C). Not acted upon here; default inherited P0C retained.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "analogies, question_nodes, and answer_nodes are empty; reasons recorded in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The themes of becoming 'convinced and free from doubt' and studying the philosophy continue into Segment 2 (letter to Hansadutta); recorded as a cross_segment_link_candidate.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 4,
+    "p1_high_review_count": 3,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "WARNING",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P0_CRITICAL",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Unit is a letter dictation (CONV); authority inherited as P0C, cannot define siddhānta.",
+      "Rasa/intimate-līlā reference present — senior review required before any doctrinal or public use."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_XLINK_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_008",
+      "to_segment_id": "720622_CONV_LOS_ANGELES_S02",
+      "to_reference_hint": "Letter to Hansadutta: 'become yourselves completely convinced and free from all doubt' / encourage students to read books.",
+      "evidence_span_or_pointer": "720622_CONV_LOS_ANGELES_S01 letter 1: 'The more you become familiar with our philosophy, the more you will become convinced and free from doubt.'",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Same theme (study → conviction → freedom from doubt) recurs in Segment 2; link proposed for later linking pass.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_XLINK_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_007",
+      "to_segment_id": "720622_CONV_LOS_ANGELES_S02",
+      "to_reference_hint": "Letter to Hansadutta: emphasis on training devotees thoroughly from books, tapes, and constant discussion/chanting.",
+      "evidence_span_or_pointer": "720622_CONV_LOS_ANGELES_S01 letter 1: increase chanting and daily reading of books.",
+      "confidence_score_percent": 72,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Shared emphasis on chanting + book study continues into Segment 2.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No material in this target segment requires a new domain, node type, relationship type, or chunk/claim type; all content maps cleanly to the existing schema.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_720622_CONV_LOS_ANGELES_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped node IDs use the LECTURE_720622_CONV_LOS_ANGELES_S01 prefix. Concept nodes use canonical global concept IDs (Concept_*, Person_*, Place_*) per the global concept registry rule rather than the segment prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "even Krishna was sometimes quarreling with demons and even with the gopis like Radharani. So because quarreling is there in Krishna, so sometimes we are also quarreling",
+        "why_risky": "References intimate conjugal pastimes (rasa) and draws a parallel between Krishna's transcendental activities and ordinary devotees' quarrels; could be misread as equating transcendental and mundane quarreling.",
+        "related_node_ids": [
+          "LECTURE_720622_CONV_LOS_ANGELES_S01_CL_004",
+          "LECTURE_720622_CONV_LOS_ANGELES_S01_ST_001"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present the reference strictly as Prabhupāda's contextual encouragement that disagreements need not be taken seriously, and keep the transcendental nature of Krishna's pastimes explicit and distinct from mundane quarreling; do not generalize it into doctrine.",
+    "notes": "Flagged for senior/rasika review; marked contextual_only and can_define_siddhanta false."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm correct authority tier (P0B vs P0C) for letter-dictation units.",
+      "Senior/rasika review of the Krishna–gopi quarreling reference before any public or doctrinal use."
+    ],
+    "minor_improvements": [
+      "Add char offsets / timestamps when the source audio alignment is available.",
+      "Reconcile concept IDs against the global registry in a later cross-corpus pass."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

@@ -1,0 +1,4337 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "720924_MW_LOS_ANGELES_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "720924_MW_LOS_ANGELES_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "720924_MW_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_720924_MW_LOS_ANGELES_S01",
+    "lecture_id": "720924_MW_LOS_ANGELES",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "720924_MW_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "total_segments": 10,
+    "previous_segment_id": null,
+    "next_segment_id": "720924_MW_LOS_ANGELES_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 720924_MW_LOS_ANGELES_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 720924_MW_LOS_ANGELES_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "inferred_from_context",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with Sanskrit and Bengali verses/songs quoted within.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (conversational)",
+    "section_type": "lecture_segment",
+    "date": "1972-09-24",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "720924_MW_LOS_ANGELES_S01",
+    "canonical_source_reference": "Morning Walk, Los Angeles, September 24, 1972, segment 1",
+    "raw_text_ref": "720924_MW_LOS_ANGELES_S01 target segment text",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "720924_MW_LOS_ANGELES",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1972-09-24",
+    "location": "Los Angeles",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "720924_MW_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda: That is our theory, we believe God exists... [through] ... It is illusion to forget Kṛṣṇa. [japa]",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "720924_MW_LOS_ANGELES_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is our theory, we believe God exists. But if you want to see, \"Show me that He exists,\" that is nonsense.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720924_MW_LOS_ANGELES_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Because you cannot see. But you have to admit that God exists... And He is a person, by reason... the Absolute Truth is the original source of everything... He is living entity, the supreme living entity, satyam param.",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720924_MW_LOS_ANGELES_S01_T004",
+        "speaker": "Devotee",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "How is it that science... the scientists, they will not accept the faith that is required in Kṛṣṇa consciousness?",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720924_MW_LOS_ANGELES_S01_T006",
+        "speaker": "Devotee",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Because they have faith, blind faith in their theories, but why they will not have faith in scripture?",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720924_MW_LOS_ANGELES_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, they have to accept.",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720924_MW_LOS_ANGELES_S01_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Māyayāpahṛta-jñānā Bg. 7.15.",
+        "source_text_reference": "S01 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720924_MW_LOS_ANGELES_S01_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "mixed",
+        "text_or_pointer": "Another bogus. prakṛteḥ kriyamāṇāni guṇaiḥ karmāṇi sarvaśaḥ ahaṅkāra-vimūḍhātmā kartāham iti manyate (Bg. 3.27)... Everything is being done by the laws of nature... Simply being puffed up by false egoism, they are thinking, 'We are doing.' Nature is so strong that what you can do against nature?",
+        "source_text_reference": "S01 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720924_MW_LOS_ANGELES_S01_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Every time they are being kicked out by the laws of nature. Still they are thinking, 'We are master.' That is foolishness. They are trying to become immortal, like Hiraṇyakaśipu, by scientific... They can manufacture motorcars, and as soon as the petroleum is finished, your motorcar driving [stops].",
+        "source_text_reference": "S01 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720924_MW_LOS_ANGELES_S01_T023",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "mixed",
+        "text_or_pointer": "So material science is an expansion of illusory energy, Bhaktivinode Ṭhākura says, jaḍa-vidyā sa māyāra vaibhavam, tomāra bhajane bādhā. They are all impediments in the advancement of Kṛṣṇa consciousness, anitya saṁsāre moha janamiyā, they become disillusioned in some temporary things and that becomes more and more entangled.",
+        "source_text_reference": "S01 turn 23",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720924_MW_LOS_ANGELES_S01_T025",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. These are the snares for the spreading of the network of māyā. It is illusion to forget Kṛṣṇa.",
+        "source_text_reference": "S01 turn 25",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "720924_MW_LOS_ANGELES_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk LA 1972-09-24 Segment 1",
+      "work_id": "720924_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_720924_MW_LOS_ANGELES",
+      "source_text_reference": "S01 segment",
+      "canonical_source_reference": "Morning Walk, LA, Sept 24 1972, seg 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries explicitly marked in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_T003",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 3",
+      "work_id": "720924_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn; touches Bhagavān-tattva.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_T012",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 12",
+      "work_id": "720924_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 12",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn quoting Bg 3.27.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_T023",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 23",
+      "work_id": "720924_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 23,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 23",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn quoting Bhaktivinoda song.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_T004",
+      "node_type": "Question",
+      "label": "Devotee question re: scientists' faith",
+      "work_id": "720924_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 4",
+      "canonical_source_reference": null,
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_720924_MW_LOS_ANGELES_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That is our theory, we believe God exists. But if you want to see, 'Show me that He exists,' that is nonsense. Because you cannot see. But you have to admit that God exists... And He is a person, by reason.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_720924_MW_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "God's existence is to be admitted by reason; demanding to visually see God ('Show me') is nonsense, for He cannot be perceived by material senses. He is a person.",
+      "source_text_reference": "S01 turns 1,3",
+      "summary": "God must be accepted by reason, not by empirical sight; He is a person.",
+      "answers_questions": [
+        "Can God's existence be demanded to be shown?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_001",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_002"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; P0C conversational and touches Kṛṣṇa-tattva so review needed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720924_MW_LOS_ANGELES_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "that is stated in the Vedānta-sūtra, what is the Absolute Truth? The Absolute Truth is the original source of everything... whether He is a dead matter or a living entity? That is explained in the Bhāgavata; He is living entity, the supreme living entity, satyam param.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_720924_MW_LOS_ANGELES_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "The Vedānta-sūtra states the Absolute Truth is the original source of everything; the Bhāgavata explains that original source is not dead matter but the supreme living entity (satyam param).",
+      "source_text_reference": "S01 turn 3",
+      "answers_questions": [
+        "What is the Absolute Truth and is it matter or living?"
+      ],
+      "summary": "Absolute Truth = original source of everything; it is the supreme living entity.",
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_003",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Scripturally grounded definition but P0C conversational and Bhagavān-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720924_MW_LOS_ANGELES_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "prakṛteḥ kriyamāṇāni guṇaiḥ karmāṇi sarvaśaḥ ahaṅkāra-vimūḍhātmā kartāham iti manyate... Everything is being done by the laws of nature... Simply being puffed up by false egoism, they are thinking, 'We are doing.' Nature is so strong that what you can do against nature?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_720924_MW_LOS_ANGELES_S01_T012",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Everything is done by the laws of material nature; the soul bewildered by false ego wrongly thinks himself the doer; one cannot act against nature.",
+      "source_text_reference": "S01 turn 12",
+      "answers_questions": [
+        "Who is really the doer of material actions?"
+      ],
+      "summary": "Nature's laws act; false ego produces the illusion of being the doer.",
+      "domain_tags": [
+        "Ontology",
+        "Psychology",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_005",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_006",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_007"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and backed by quoted Bg 3.27.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720924_MW_LOS_ANGELES_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Every time they are being kicked out by the laws of nature. Still they are thinking, 'We are master.' That is foolishness. They are trying to become immortal, like Hiraṇyakaśipu, by scientific.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_720924_MW_LOS_ANGELES_S01_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Materialists, repeatedly subdued by nature, still think themselves master; trying to become immortal by science is futile, like Hiraṇyakaśipu.",
+      "source_text_reference": "S01 turn 14",
+      "answers_questions": [
+        "Can materialists conquer nature or become immortal by science?"
+      ],
+      "summary": "Materialist claim to mastery and scientific immortality is foolish and futile.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy",
+        "Eschatology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_008",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_009"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_STORY_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated conversational critique with scriptural allusion to Hiraṇyakaśipu.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720924_MW_LOS_ANGELES_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Factual chit-chat about the dating and inventor of the motorcar (Daimler, 1908 etc.); no doctrinal content.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "For 50 years before I think there was no motorcar... Mr. Diemler [Daimler] he discovered motor car... the horseless carriage.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_720924_MW_LOS_ANGELES_S01_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "Small talk about when and by whom the motorcar was invented.",
+      "source_text_reference": "S01 turns 14-22",
+      "answers_questions": [],
+      "summary": "Logistical/historical small talk; no claim.",
+      "domain_tags": [],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Identified as small talk yielding no claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720924_MW_LOS_ANGELES_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "So material science is an expansion of illusory energy, Bhaktivinode Ṭhākura says, jaḍa-vidyā sa māyāra vaibhavam, tomāra bhajane bādhā... anitya saṁsāre moha janamiyā, they become disillusioned in some temporary things and that becomes more and more entangled. These are the snares for the spreading of the network of māyā. It is illusion to forget Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_720924_MW_LOS_ANGELES_S01_T023",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Material science is an expansion of māyā and an impediment to Kṛṣṇa consciousness; attachment to temporary things increases entanglement; forgetting Kṛṣṇa is illusion.",
+      "source_text_reference": "S01 turns 23,25",
+      "answers_questions": [
+        "What is the spiritual status of material science?"
+      ],
+      "summary": "Material science = expansion of illusory energy; it obstructs devotion and increases entanglement.",
+      "domain_tags": [
+        "Consciousness Studies",
+        "Comparative Philosophy",
+        "Bhakti Science",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_010",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_011",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_012",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_013"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated and supported by quoted Bhaktivinoda song; P0C conversational.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720924_MW_LOS_ANGELES_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Devotee: ...why they will not have faith in scripture? Prabhupāda: No, they have to accept... Yes. Māyayāpahṛta-jñānā Bg. 7.15.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_720924_MW_LOS_ANGELES_S01_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "ANSWER",
+      "chunk_text_or_pointer": "Scientists who refuse faith in scripture have their knowledge stolen by illusion / are bewildered by the three modes (Bg 7.15), yet they must ultimately accept.",
+      "source_text_reference": "S01 turns 7,9,10",
+      "answers_questions": [
+        "Why do scientists not have faith in scripture?"
+      ],
+      "summary": "Scientists' refusal is due to illusion stealing their knowledge (Bg 7.15).",
+      "domain_tags": [
+        "Epistemology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_014",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_015"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Answer supported by Bg 7.15; 'they have to accept' is terse and partly inferred.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_720924_MW_LOS_ANGELES_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "satyam param",
+      "legacy_transliteration": null,
+      "base_form": "satya param",
+      "english_gloss": "the Supreme (Absolute) Truth",
+      "grammar_note": "Phrase from SB 1.1.1 (satyaṁ paraṁ dhīmahi).",
+      "source_text_reference": "S01 turn 3",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_AbsoluteTruth",
+        "Concept_SupremeLivingEntity"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted phrase, reference identifiable as SB 1.1.1.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720924_MW_LOS_ANGELES_S01_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "ahaṅkāra-vimūḍhātmā",
+      "legacy_transliteration": null,
+      "base_form": "ahaṅkāra-vimūḍha-ātman",
+      "english_gloss": "the soul bewildered by false ego",
+      "grammar_note": "From Bg 3.27.",
+      "source_text_reference": "S01 turn 12",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "ahaṅkāra",
+        "vimūḍha",
+        "ātmā"
+      ],
+      "related_concepts": [
+        "Concept_FalseEgo",
+        "Concept_ConditionedSoul"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim within quoted Bg 3.27.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720924_MW_LOS_ANGELES_S01_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "jaḍa-vidyā",
+      "legacy_transliteration": null,
+      "base_form": "jaḍa-vidyā",
+      "english_gloss": "material (dull/inert) knowledge or science",
+      "grammar_note": "From Bhaktivinoda Ṭhākura's song.",
+      "source_text_reference": "S01 turn 23",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "jaḍa",
+        "vidyā"
+      ],
+      "related_concepts": [
+        "Concept_MaterialScience",
+        "Concept_IllusoryEnergyMaya"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted term within Bhaktivinoda song.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720924_MW_LOS_ANGELES_S01_ST_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "māyayāpahṛta-jñānā",
+      "legacy_transliteration": null,
+      "base_form": "māyayā apahṛta-jñāna",
+      "english_gloss": "those whose knowledge is stolen by illusion",
+      "grammar_note": "From Bg 7.15.",
+      "source_text_reference": "S01 turn 10",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "māyayā",
+        "apahṛta",
+        "jñāna"
+      ],
+      "related_concepts": [
+        "Concept_IllusoryEnergyMaya",
+        "Concept_ThreeModesOfMaterialNature"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted term with explicit Bg 7.15 marker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_SupremeLordKrishna",
+      "label": "Supreme Lord (God, Bhagavān/Kṛṣṇa)",
+      "type": "theological_entity",
+      "aliases": [
+        "God",
+        "Bhagavān",
+        "Supreme Personality of Godhead"
+      ],
+      "sanskrit_labels": [
+        "Bhagavān"
+      ],
+      "description": "The personal Supreme God whose existence is to be accepted by reason; He is a person, not impersonal.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 1,3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremePersonalityOfGodhead",
+        "Concept_God"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AbsoluteTruth",
+      "label": "Absolute Truth",
+      "type": "theological_entity",
+      "aliases": [
+        "Parama-satya"
+      ],
+      "sanskrit_labels": [
+        "satyam param"
+      ],
+      "description": "The Absolute Truth, defined in Vedānta-sūtra as the original source of everything.",
+      "canonical_definition": "The original source of everything.",
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AbsoluteTruth",
+        "Concept_ParamaSatya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Scripturally defined in turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremeLivingEntity",
+      "label": "Supreme Living Entity",
+      "type": "theological_entity",
+      "aliases": [
+        "supreme living being"
+      ],
+      "sanskrit_labels": [],
+      "description": "The original source of everything is not dead matter but the supreme living entity (satyam param), as explained in the Bhāgavata.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Bhāgavata-grounded; Bhagavān-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialNature",
+      "label": "Material Nature (prakṛti)",
+      "type": "ontological_entity",
+      "aliases": [
+        "prakṛti",
+        "nature"
+      ],
+      "sanskrit_labels": [
+        "prakṛti"
+      ],
+      "description": "Material nature whose laws carry out all material activity; it is inert/dead matter, contrasted with the living Supreme.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 3,12"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Prakriti",
+        "Concept_MaterialNature"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central to the segment's teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LawsOfMaterialNature",
+      "label": "Laws of Material Nature",
+      "type": "domain_concept",
+      "aliases": [
+        "nature's laws"
+      ],
+      "sanskrit_labels": [],
+      "description": "The modes/laws of prakṛti by which all material actions are actually carried out.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 12"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LawsOfNature",
+        "Concept_Prakriti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated and verse-supported.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FalseEgo",
+      "label": "False Ego (ahaṅkāra)",
+      "type": "ontological_entity",
+      "aliases": [
+        "false egoism",
+        "ahaṅkāra"
+      ],
+      "sanskrit_labels": [
+        "ahaṅkāra"
+      ],
+      "description": "The false egoism by which the bewildered soul thinks himself the doer of actions actually done by nature.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 12"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FalseEgo",
+        "Concept_Ahankara"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and verse-supported.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialScience",
+      "label": "Material Science",
+      "type": "modern_concept",
+      "aliases": [
+        "modern science",
+        "jaḍa-vidyā"
+      ],
+      "sanskrit_labels": [
+        "jaḍa-vidyā"
+      ],
+      "description": "Modern material science, described as an expansion of illusory energy and an impediment to Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 23"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialScience",
+        "Concept_ModernScience"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with song support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IllusoryEnergyMaya",
+      "label": "Illusory Energy (māyā)",
+      "type": "ontological_entity",
+      "aliases": [
+        "māyā",
+        "network of māyā"
+      ],
+      "sanskrit_labels": [
+        "māyā"
+      ],
+      "description": "The Lord's illusory energy; material science is its expansion, and its snares spread to entangle the forgetful soul.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 23,25"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_ST_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_013"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Maya",
+        "Concept_IllusoryEnergy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa Consciousness",
+      "type": "state",
+      "aliases": [
+        "Kṛṣṇa consciousness"
+      ],
+      "sanskrit_labels": [],
+      "description": "The spiritual advancement of remembering and serving Kṛṣṇa, which material science impedes.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 23"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly as what science impedes.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialEntanglement",
+      "label": "Material Entanglement",
+      "type": "state",
+      "aliases": [
+        "entanglement",
+        "bondage in saṁsāra"
+      ],
+      "sanskrit_labels": [
+        "saṁsāra"
+      ],
+      "description": "Increasing bondage in temporary material existence that results from attachment and illusion.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 23"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_012"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialBondage",
+        "Concept_Samsara"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as the result of attachment to temporary things.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ThreeModesOfMaterialNature",
+      "label": "Three Modes of Material Nature",
+      "type": "ontological_entity",
+      "aliases": [
+        "three guṇas",
+        "modes of nature"
+      ],
+      "sanskrit_labels": [
+        "guṇa"
+      ],
+      "description": "The three modes of material nature under whose influence living entities are bewildered and lose knowledge (Bg 7.15).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 9,10"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_ST_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_014"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ThreeModes",
+        "Concept_Gunas"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Raised by audience, confirmed by Prabhupāda with Bg 7.15.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Hiranyakasipu",
+      "label": "Hiraṇyakaśipu",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Hiraṇyakaśipu"
+      ],
+      "description": "The demon who tried to become immortal; cited as the archetype of attempting immortality by material means.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Hiranyakasipu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly as comparison.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhaktivinodaThakura",
+      "label": "Bhaktivinoda Ṭhākura",
+      "type": "person",
+      "aliases": [
+        "Bhaktivinode Ṭhākura"
+      ],
+      "sanskrit_labels": [],
+      "description": "Gauḍīya Vaiṣṇava ācārya whose song (jaḍa-vidyā yata...) is quoted to describe material science as an expansion of māyā.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 23"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhaktivinodaThakura"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named as author of the quoted song.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "we believe God exists. But if you want to see, 'Show me that He exists,' that is nonsense. Because you cannot see.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "God's existence is to be accepted by reason; demanding to materially see God ('Show me') is nonsense, because He cannot be perceived by material senses.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 1,3",
+      "basis_chunk_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; P0C conversational and Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "you have to admit that God exists... And He is a person, by reason.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "God must be admitted to exist, and by reason He is understood to be a person.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 3",
+      "basis_chunk_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; Bhagavān-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "that is stated in the Vedānta-sūtra... The Absolute Truth is the original source of everything.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The Vedānta-sūtra states that the Absolute Truth is the original source of everything.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 3",
+      "basis_chunk_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Scripturally grounded in Vedānta-sūtra (janmādy asya yataḥ).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "That is explained in the Bhāgavata; He is living entity, the supreme living entity, satyam param.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The Bhāgavata explains that the original source of everything is not dead matter but the supreme living entity (satyam param).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 3",
+      "basis_chunk_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in SB 1.1.1 reference; Bhagavān-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Everything is being done by the laws of nature.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "All material actions are actually carried out by the laws (modes) of material nature.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 12",
+      "basis_chunk_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated, supported by quoted Bg 3.27.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Simply being puffed up by false egoism, they are thinking, 'We are doing.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The soul bewildered by false egoism falsely considers himself the doer of actions actually performed by nature.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 12",
+      "basis_chunk_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated, supported by Bg 3.27 (ahaṅkāra-vimūḍhātmā).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Nature is so strong that what you can do against nature?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Material nature is so strong that no one can act against it.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 12",
+      "basis_chunk_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated rhetorically but clearly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Every time they are being kicked out by the laws of nature. Still they are thinking, 'We are master.' That is foolishness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Materialists, though repeatedly subdued by nature's laws, foolishly continue to think themselves masters.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 14",
+      "basis_chunk_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversational critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They are trying to become immortal, like Hiraṇyakaśipu, by scientific.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Attempting to become immortal through science is futile, resembling Hiraṇyakaśipu's demonic bid for immortality.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 14",
+      "basis_chunk_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "History / Sacred History",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with scriptural comparison.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So material science is an expansion of illusory energy, Bhaktivinode Ṭhākura says, jaḍa-vidyā sa māyāra vaibhavam.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Material science is an expansion of the illusory energy (māyā), as stated by Bhaktivinoda Ṭhākura.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 23",
+      "basis_chunk_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Consciousness Studies",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with ācārya-song support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_011",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They are all impediments in the advancement of Kṛṣṇa consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Material knowledge/science acts as an impediment to advancement in Kṛṣṇa consciousness.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 23",
+      "basis_chunk_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with song support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_012",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "they become disillusioned in some temporary things and that becomes more and more entangled.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Being captivated by temporary material things leads to progressively greater material entanglement.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 23",
+      "basis_chunk_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated, supported by anitya-saṁsāre line of the song.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_013",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "These are the snares for the spreading of the network of māyā. It is illusion to forget Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Material engagements are snares spreading the network of māyā; to forget Kṛṣṇa is itself illusion.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 25",
+      "basis_chunk_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_014",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Yes. Māyayāpahṛta-jñānā Bg. 7.15.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Living entities bewildered by the three modes of material nature have their knowledge stolen by illusion (māyayāpahṛta-jñāna, Bg 7.15), which is why they will not accept scripture.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 9,10",
+      "basis_chunk_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_007"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda confirms with explicit Bg 7.15 citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_015",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "No, they have to accept.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Though scientists resist, they ultimately have to accept (the authority of scripture / the superior power of nature).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 7",
+      "basis_chunk_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 68,
+      "confidence_band": "low",
+      "confidence_reason": "Terse reply; the object of 'accept' is partly inferred from context.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_T003",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3 (Vedānta-sūtra)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Vedānta-sūtra reference supports the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3 (Bhāgavata, satyam param)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.1.1 reference supports the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A (Prabhupāda-commented SB); quoting context is P0C conversation.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_T012",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 12 (Bg 3.27)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Full verse Bg 3.27 quoted supports the false-ego claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_T023",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement with song.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CIT_005",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 23 (Bhaktivinoda song)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Consciousness Studies"
+      ],
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Bhaktivinoda song quoted in support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_014",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 10 (Bg 7.15)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Bg 7.15 marker confirms the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_SupremeLordKrishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim characterizes God as a person.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_AbsoluteTruth",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Defines Absolute Truth as original source.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_SupremeLivingEntity",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Defines the supreme source as a living entity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_SupremeLivingEntity",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_MaterialNature",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Source explicitly contrasts dead matter vs living entity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_AbsoluteTruth",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_SupremeLordKrishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "The Absolute Truth is identified as personal (the Supreme Lord); direction inferred.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_LawsOfMaterialNature",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim establishes nature's laws as the actual agent.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_LawsOfMaterialNature",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_MaterialNature",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 12",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Laws are an aspect of prakṛti; relationship partly inferred.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_FalseEgo",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim characterizes false ego as source of false doership.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_FalseEgo",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_MaterialEntanglement",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 12,23",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Causal link between false ego and entanglement is inferred from the combined teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_IllusoryEnergyMaya",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_MaterialScience",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Material science is said to be an expansion of illusory energy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_MaterialScience",
+      "source_node_type": "Concept",
+      "relationship_type": "OBSTRUCTS",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Source: material science is an impediment to advancement in KC. Verb outside controlled set.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Relationship verb OBSTRUCTS proposed; flagged NON_STANDARD_RELATIONSHIP_VERB.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_012",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_MaterialEntanglement",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim describes increasing entanglement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_014",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_ThreeModesOfMaterialNature",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 9,10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim links three modes to bewilderment/loss of knowledge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_ThreeModesOfMaterialNature",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_MaterialNature",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 9,10",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Three modes are constituents of material nature; partly inferred.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Hiranyakasipu",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Hiraṇyakaśipu is the character of the referenced episode.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRAC`TED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CIT_005",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SPOKEN_BY",
+      "target_node_id": "Concept_BhaktivinodaThakura",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly attributes the song to Bhaktivinoda Ṭhākura.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 4,6,7,10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's answer directly follows the devotee's question in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Motorcar/petroleum example illustrates material dependence vs claimed mastery.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_008",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turns 12,14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda refutes the 'we are the doer/master' view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720924_MW_LOS_ANGELES_S01_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turns 1,3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda refutes the empiricist demand 'Show me God'.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_720924_MW_LOS_ANGELES_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Vedānta-sūtra 1.1.2 (janmādy asya yataḥ), referenced",
+      "raw_text_pointer": "that is stated in the Vedānta-sūtra... The Absolute Truth is the original source of everything.",
+      "short_evidence_phrase": "Vedānta-sūtra: Absolute Truth = original source of everything",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Reference explicit; exact sūtra inferred.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720924_MW_LOS_ANGELES_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.1.1 (satyaṁ paraṁ dhīmahi), referenced",
+      "raw_text_pointer": "That is explained in the Bhāgavata; He is living entity, the supreme living entity, satyam param.",
+      "short_evidence_phrase": "Bhāgavata: supreme source is the supreme living entity (satyam param)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Phrase matches SB 1.1.1; exact passage inferred.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720924_MW_LOS_ANGELES_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 12",
+      "canonical_source_reference": "Bhagavad-gītā 3.27",
+      "raw_text_pointer": "prakṛteḥ kriyamāṇāni guṇaiḥ karmāṇi sarvaśaḥ ahaṅkāra-vimūḍhātmā kartāham iti manyate",
+      "short_evidence_phrase": "Bg 3.27 — actions done by nature; false ego thinks itself doer",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Full verse quoted with explicit reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720924_MW_LOS_ANGELES_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 10",
+      "canonical_source_reference": "Bhagavad-gītā 7.15",
+      "raw_text_pointer": "Māyayāpahṛta-jñānā Bg. 7.15.",
+      "short_evidence_phrase": "Bg 7.15 — knowledge stolen by illusion",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial quote with explicit reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720924_MW_LOS_ANGELES_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 23",
+      "canonical_source_reference": "Bhaktivinoda Ṭhākura, song (jaḍa-vidyā yata māyāra vaibhava)",
+      "raw_text_pointer": "jaḍa-vidyā sa māyāra vaibhavam, tomāra bhajane bādhā... anitya saṁsāre moha janamiyā",
+      "short_evidence_phrase": "Bhaktivinoda: material knowledge is an expansion of māyā, an impediment to devotion",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Ācārya song quoted and attributed; exact song title inferred.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720924_MW_LOS_ANGELES_S01_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 turns 1,3,7,14,25",
+      "canonical_source_reference": "Morning Walk, LA, Sept 24 1972, seg 1",
+      "raw_text_pointer": "Prabhupāda's conversational statements across the segment.",
+      "short_evidence_phrase": "Prabhupāda's conversational teaching (morning walk)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational utterances.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Vedānta-sūtra",
+      "source_reference": "Vedānta-sūtra (Absolute Truth = original source of everything; cf. 1.1.2)",
+      "citation_text_or_pointer": "that is stated in the Vedānta-sūtra, what is the Absolute Truth? The Absolute Truth is the original source of everything.",
+      "quoted_text_as_appears": "The Absolute Truth is the original source of everything.",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": "The Absolute Truth is the original source of everything.",
+      "citation_marker_text": "Vedānta-sūtra",
+      "appears_in_paragraph_id": "LECTURE_720924_MW_LOS_ANGELES_S01_T003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "paraphrase",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_T003"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_AbsoluteTruth"
+      ],
+      "normalized_reference_candidate": "VS_1_1_2",
+      "quoted_source_work_type": "vedanta_sutra",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": "Vyāsadeva",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "janmādy asya yataḥ",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Vedanta-sutra",
+      "canonical_passage_candidate_id": "VS_1_1_2",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Paraphrased reference; exact sūtra inferred.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "Śrīmad-Bhāgavatam 1.1.1 (satyaṁ paraṁ dhīmahi)",
+      "citation_text_or_pointer": "That is explained in the Bhāgavata; He is living entity, the supreme living entity, satyam param.",
+      "quoted_text_as_appears": "satyam param",
+      "quoted_text_iast": "satyaṁ param",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "the Supreme (Absolute) Truth",
+      "citation_marker_text": "Bhāgavata / satyam param",
+      "appears_in_paragraph_id": "LECTURE_720924_MW_LOS_ANGELES_S01_T003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_T003"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_SupremeLivingEntity",
+        "Concept_AbsoluteTruth"
+      ],
+      "normalized_reference_candidate": "SB_1_1_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva / Śrīla Prabhupāda (translation)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "janmādy asya yato",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_1_1_1",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_1_1_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_1_1_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 75,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial quote 'satyam param' matches SB 1.1.1; passage inferred.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bhagavad-gītā 3.27",
+      "citation_text_or_pointer": "prakṛteḥ kriyamāṇāni guṇaiḥ karmāṇi sarvaśaḥ ahaṅkāra-vimūḍhātmā kartāham iti manyate (Bg. 3.27)",
+      "quoted_text_as_appears": "prakṛteḥ kriyamāṇāni guṇaiḥ karmāṇi sarvaśaḥ ahaṅkāra-vimūḍhātmā kartāham iti manyate",
+      "quoted_text_iast": "prakṛteḥ kriyamāṇāni guṇaiḥ karmāṇi sarvaśaḥ / ahaṅkāra-vimūḍhātmā kartāham iti manyate",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 3.27",
+      "appears_in_paragraph_id": "LECTURE_720924_MW_LOS_ANGELES_S01_T012",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_T012"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_005",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_LawsOfMaterialNature",
+        "Concept_FalseEgo"
+      ],
+      "normalized_reference_candidate": "BG_3_27",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrī Kṛṣṇa / Śrīla Prabhupāda (translation)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh",
+      "quoted_source_opening_words": "prakṛteḥ kriyamāṇāni",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gita As It Is",
+      "canonical_passage_candidate_id": "BG_3_27",
+      "linked_prabhupada_translation_node_candidate_id": "BG_3_27_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_3_27_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Full verse verbatim with explicit reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CIT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bhagavad-gītā 7.15",
+      "citation_text_or_pointer": "Māyayāpahṛta-jñānā Bg. 7.15.",
+      "quoted_text_as_appears": "Māyayāpahṛta-jñānā",
+      "quoted_text_iast": "māyayāpahṛta-jñānā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "those whose knowledge is stolen by illusion",
+      "citation_marker_text": "Bg. 7.15",
+      "appears_in_paragraph_id": "LECTURE_720924_MW_LOS_ANGELES_S01_T010",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_T010"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_014"
+      ],
+      "related_concept_ids": [
+        "Concept_ThreeModesOfMaterialNature",
+        "Concept_IllusoryEnergyMaya"
+      ],
+      "normalized_reference_candidate": "BG_7_15",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrī Kṛṣṇa / Śrīla Prabhupāda (translation)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh",
+      "quoted_source_opening_words": "na māṁ duṣkṛtino mūḍhāḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gita As It Is",
+      "canonical_passage_candidate_id": "BG_7_15",
+      "linked_prabhupada_translation_node_candidate_id": "BG_7_15_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_7_15_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial quote with explicit reference marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CIT_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhaktivinoda Ṭhākura song (jaḍa-vidyā yata māyāra vaibhava)",
+      "source_reference": "Bhaktivinoda Ṭhākura, Vaiṣṇava bhajan (Śaraṇāgati / Gītāvalī tradition)",
+      "citation_text_or_pointer": "Bhaktivinode Ṭhākura says, jaḍa-vidyā sa māyāra vaibhavam, tomāra bhajane bādhā... anitya saṁsāre moha janamiyā.",
+      "quoted_text_as_appears": "jaḍa-vidyā sa māyāra vaibhavam, tomāra bhajane bādhā ... anitya saṁsāre moha janamiyā",
+      "quoted_text_iast": "jaḍa-vidyā yata māyāra vaibhava, tomāra bhajane bādhā / anitya saṁsāre, moha janamiyā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Material knowledge is all an expansion of māyā, an impediment to Your devotional service; in this temporary world it creates illusion.",
+      "citation_marker_text": "Bhaktivinode Ṭhākura says",
+      "appears_in_paragraph_id": "LECTURE_720924_MW_LOS_ANGELES_S01_T023",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_T023"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_010",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_011",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialScience",
+        "Concept_IllusoryEnergyMaya",
+        "Concept_BhaktivinodaThakura"
+      ],
+      "normalized_reference_candidate": "BHAKTIVINODA_SONG_JADA_VIDYA",
+      "quoted_source_work_type": "acarya_song",
+      "quoted_source_category": "acarya_song",
+      "quoted_source_author_name": "Bhaktivinoda Ṭhākura",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "bn",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "Vaiṣṇava bhajan",
+      "quoted_source_opening_words": "jaḍa-vidyā yata māyāra vaibhava",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Ācārya song attributed to Bhaktivinoda; exact song/edition inferred.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_720924_MW_LOS_ANGELES_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Motorcar dependent on petroleum",
+      "source_domain": "material technology (motorcar / petroleum)",
+      "target_domain": "materialists' claimed mastery over nature",
+      "analogy_summary": "Materialists can manufacture motorcars, but as soon as the petroleum is finished the driving stops — showing their 'mastery' depends entirely on resources supplied by nature.",
+      "illustrates_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialScience",
+        "Concept_LawsOfMaterialNature"
+      ],
+      "source_text_reference": "S01 turn 14",
+      "limitations": "The comparison highlights resource-dependence only; it is an illustrative example, not an exhaustive account of material science.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly used as an illustrative example in the turn.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_720924_MW_LOS_ANGELES_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "We are the doer / master of nature",
+      "view_summary": "The materialistic/scientific view that human beings are themselves the doers of their actions and can master or conquer material nature (including by becoming immortal through science).",
+      "who_or_what_holds_view": "Materialistic scientists / conditioned souls in false ego",
+      "refuted_by_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_005",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_006",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_007",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_008"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "source_text_reference": "S01 turns 12,14",
+      "refutation_reason": "Everything is done by nature's laws; the soul bewildered by false ego only imagines himself the doer, and is repeatedly subdued by nature.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly refuted in the segment and backed by Bg 3.27.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_720924_MW_LOS_ANGELES_S01_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "God must be empirically shown to be accepted",
+      "view_summary": "The empiricist demand that God's existence must be demonstrated to the material senses ('Show me that He exists') before it can be accepted.",
+      "who_or_what_holds_view": "Empirical/materialistic challengers",
+      "refuted_by_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_001",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_002"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_002"
+      ],
+      "source_text_reference": "S01 turns 1,3",
+      "refutation_reason": "God cannot be perceived by material senses; His existence is to be admitted by reason, and demanding to see Him is nonsense.",
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly called 'nonsense' and corrected.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_720924_MW_LOS_ANGELES_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Attachment to temporary things leading to deeper entanglement",
+      "process_type": "psychological_sequence",
+      "source_text_reference": "S01 turn 23",
+      "central_claim_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_012",
+      "related_concept_ids": [
+        "Concept_MaterialScience",
+        "Concept_IllusoryEnergyMaya",
+        "Concept_MaterialEntanglement"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Eschatology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_720924_MW_LOS_ANGELES_S01_PC_001_STEP_001",
+          "step_label": "engagement in material science / temporary things",
+          "step_description": "One engages with material science and temporary material things.",
+          "source_text_reference": "S01 turn 23",
+          "related_concept_ids": [
+            "Concept_MaterialScience"
+          ],
+          "leads_to_step_id": "LECTURE_720924_MW_LOS_ANGELES_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_720924_MW_LOS_ANGELES_S01_PC_001_STEP_002",
+          "step_label": "illusion / bewilderment (moha)",
+          "step_description": "Being captivated by temporary things produces illusion (moha janamiyā).",
+          "source_text_reference": "S01 turn 23",
+          "related_concept_ids": [
+            "Concept_IllusoryEnergyMaya"
+          ],
+          "leads_to_step_id": "LECTURE_720924_MW_LOS_ANGELES_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_720924_MW_LOS_ANGELES_S01_PC_001_STEP_003",
+          "step_label": "increasing material entanglement",
+          "step_description": "The illusion makes one more and more entangled in material existence.",
+          "source_text_reference": "S01 turn 23",
+          "related_concept_ids": [
+            "Concept_MaterialEntanglement"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence stated in turn 23, supported by the Bhaktivinoda song.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_720924_MW_LOS_ANGELES_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Accept God's existence by reason and the authority of śāstra (Vedānta-sūtra, Bhāgavata) rather than demanding to see Him with material senses.",
+      "basis_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_001",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_SupremeLordKrishna",
+        "Concept_AbsoluteTruth"
+      ],
+      "source_text_reference": "S01 turns 1,3",
+      "application_domains": [
+        "preaching_content",
+        "spiritual_counseling",
+        "study_material"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction implicit in the teaching; P0C conversational, Bhagavān-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720924_MW_LOS_ANGELES_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Do not falsely identify as the doer or master; recognize that all action is carried out by the laws of material nature and that false ego produces the illusion of being the doer.",
+      "basis_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_005",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_FalseEgo",
+        "Concept_LawsOfMaterialNature"
+      ],
+      "source_text_reference": "S01 turn 12",
+      "application_domains": [
+        "study_material",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived directly from the Bg 3.27 teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_720924_MW_LOS_ANGELES_S01_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not become entangled by material science and temporary things, which impede Kṛṣṇa consciousness; do not forget Kṛṣṇa, for forgetting Him is illusion.",
+      "basis_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_011",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_013"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialScience",
+        "Concept_KrishnaConsciousness",
+        "Concept_IllusoryEnergyMaya"
+      ],
+      "source_text_reference": "S01 turns 23,25",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived directly from turns 23 and 25.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_720924_MW_LOS_ANGELES_S01_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Hiraṇyakaśipu's bid for immortality",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda references the demon Hiraṇyakaśipu, who tried to become immortal, as the archetype of materialists trying to conquer death through science.",
+      "characters_or_persons": [
+        "Hiraṇyakaśipu"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "S01 turn 14",
+      "teaching_purpose": "warns_against",
+      "related_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_Hiranyakasipu",
+        "Concept_MaterialScience"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Comparative Philosophy",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Brief reference (name only) used as cautionary comparison.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Only a name-reference, not a narrated episode; the full lila is not told in the segment.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Ontology",
+    "Epistemology",
+    "Psychology",
+    "Consciousness Studies",
+    "Comparative Philosophy",
+    "Modern Commentary Layer",
+    "Bhakti Science",
+    "History / Sacred History",
+    "Eschatology",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_720924_MW_LOS_ANGELES_S01_SVF_001",
+      "topic": "Kṛṣṇa-tattva / Bhagavān-tattva (God is a person; supreme living entity)",
+      "related_node_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_002",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_004",
+        "Concept_SupremeLordKrishna",
+        "Concept_SupremeLivingEntity"
+      ],
+      "reason": "Statements about the personhood of God and the nature of the Absolute Truth are siddhānta-sensitive; this is a P0C conversation which cannot define siddhānta.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "timestamp_start / timestamp_end",
+      "description": "No timestamps provided; timestamp_status is PENDING_ALIGNMENT. Char offsets also absent; segment ids used for alignment.",
+      "impact": "low",
+      "action_required": "Align timestamps/char offsets in a later pass; node IDs are stable."
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "normalized_reference / exact passage",
+      "description": "Vedānta-sūtra and Bhaktivinoda song exact passages inferred from standard identification; not explicitly numbered in the transcript.",
+      "impact": "medium",
+      "action_required": "Verify exact citations against the citation registry."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns carried authority_code P0B, but per the mandatory authority rule for morning-walk (MW) units this is a P0C source; all emitted nodes use P0C. The P0B/P0C discrepancy should be reconciled by a human (do not silently upgrade to P0B).",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship OBSTRUCTS (Concept_MaterialScience -> Concept_KrishnaConsciousness) is outside the controlled vocabulary; proposed to represent 'impediment to advancement'. See emergent_discoveries.proposed_relationship_types.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment discusses Bhagavān-tattva (God as person / supreme living entity); senior review advised on related nodes.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "REL_014 (AbsoluteTruth MANIFESTS_AS SupremeLord), REL_016/REL_023 (SUBORDINATE_TO) and REL_018 (FalseEgo CAUSES MaterialEntanglement) are partly inferred and carry lower confidence.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Transcript contains [break] and [japa] markers and an uncertain '1960[?]' within the segment; small-talk chunk IC_005 captured as no-claim.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 10,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority input (P0B on turns) conflicts with MW P0C policy; emitted P0C and flagged.",
+      "One non-standard relationship verb (OBSTRUCTS) proposed."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_720924_MW_LOS_ANGELES_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_720924_MW_LOS_ANGELES_S01_T004",
+      "question_text_or_pointer": "Why will scientists not accept the faith required in Kṛṣṇa consciousness / not have faith in scripture, though they have blind faith in their theories?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turns 4,6,8",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question spanning turns 4-8.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_720924_MW_LOS_ANGELES_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720924_MW_LOS_ANGELES_S01"
+      ],
+      "answered_by_turn_id": "LECTURE_720924_MW_LOS_ANGELES_S01_T010",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_014",
+        "LECTURE_720924_MW_LOS_ANGELES_S01_CL_015"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turns 7,10",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answers 'they have to accept' and confirms with Bg 7.15 (knowledge stolen by illusion). Note: emitted P0C per MW policy though input turn marked P0B.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_720924_MW_LOS_ANGELES_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_720924_MW_LOS_ANGELES_S01_CL_013",
+      "to_segment_id": "720924_MW_LOS_ANGELES_S02",
+      "to_reference_hint": "S02 opens on 'escaping' material bondage vs being 'entrapped' — continues the māyā/entanglement theme.",
+      "evidence_span_or_pointer": "S01 turn 25 'network of māyā... illusion to forget Kṛṣṇa' → S02 'we are escaping, and you are being entrapped'.",
+      "confidence_score_percent": 72,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Thematic continuation inferred from adjacent segment context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One proposed relationship verb (OBSTRUCTS / IMPEDES) for 'material knowledge is an impediment to devotional advancement'; no new domains, node types, or chunk/claim types were required.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "OBSTRUCTS",
+        "description": "Source entity hinders or impedes the development/advancement of the target state or practice.",
+        "direction_rule": "impeding_factor -> state_or_practice_being_impeded",
+        "closest_existing_relationship_type": "LEADS_TO (inverse/antithetical) / CAUSES",
+        "reason_for_addition": "The segment states material science is an 'impediment' to Kṛṣṇa consciousness; no existing concept-to-concept verb captures impediment/obstruction, and LEADS_TO/CAUSES would mis-state the direction of effect.",
+        "example_edges_in_this_target_segment": [
+          "Concept_MaterialScience OBSTRUCTS Concept_KrishnaConsciousness"
+        ],
+        "source_text_reference": "S01 turn 23",
+        "evidence_span_or_pointer": "They are all impediments in the advancement of Kṛṣṇa consciousness.",
+        "confidence_score_percent": 75,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_720924_MW_LOS_ANGELES_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use the shared global-registry canonical form (e.g. Concept_SupremeLordKrishna) rather than the segment prefix, per the global concept registry rule; all occurrence/claim/relationship/citation IDs use the segment prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LECTURE_720924_MW_LOS_ANGELES_S01_REL_020 (non-standard verb OBSTRUCTS)",
+      "LECTURE_720924_MW_LOS_ANGELES_S01_REL_014 (inferred MANIFESTS_AS direction)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "He is a person, by reason / He is living entity, the supreme living entity",
+        "risk_note": "Correct personalist siddhānta, but stated in a P0C conversation which cannot define siddhānta; preserve as supporting, not defining."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Retain wording; mark as P0C supporting statement consistent with the Bhāgavata/Vedānta-sūtra, not as an independent siddhānta definition.",
+    "notes": "No refuted view is presented as accepted doctrine; refuted views (RV_001, RV_002) are clearly marked."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Reconcile the P0B (input turns) vs P0C (MW policy) authority conflict with a human reviewer.",
+      "Verify inferred citations (Vedānta-sūtra 1.1.2, SB 1.1.1, Bhaktivinoda song) against the citation registry."
+    ],
+    "minor_improvements": [
+      "Confirm or replace the proposed OBSTRUCTS relationship verb during ontology governance."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

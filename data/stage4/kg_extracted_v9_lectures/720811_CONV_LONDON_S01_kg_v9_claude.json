@@ -1,0 +1,3322 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_720811_CONV_LONDON_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 100,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "720811_CONV_LONDON_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "720811_CONV_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_720811_CONV_LONDON_S01",
+    "lecture_id": "720811_CONV_LONDON",
+    "title": "Interview with Journalists",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "720811_CONV_LONDON_S01",
+    "segment_index": 1,
+    "total_segments": 9,
+    "previous_segment_id": null,
+    "next_segment_id": "720811_CONV_LONDON_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 720811_CONV_LONDON_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 720811_CONV_LONDON_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "university_or_public_address",
+    "lecture_occasion_name": "journalist_interview",
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 90,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": "Interview with Journalists",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "public"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English interview; no Sanskrit verse quoted in this target segment",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupāda",
+    "section_type": "qa_segment",
+    "date": "1972-08-11",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "720811_CONV_LONDON",
+    "canonical_source_reference": "Interview with Journalists, London, August 11, 1972, Segment 1",
+    "raw_text_ref": "720811_CONV_LONDON_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+    "siddhanta_weight": "contextual_only",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "720811_CONV_LONDON",
+    "lecture_title": "Interview with Journalists",
+    "date_iso": "1972-08-11",
+    "location": "London",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "720811_CONV_LONDON_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda: So far I am personally experienced, in our childhood there were not so many problems. Now India is faced with so many problems on account of imitating Western civilization. ... This is called spiritual, or transcendental communism.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "public_address_context",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "720811_CONV_LONDON_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So far I am personally experienced, in our childhood there were not so many problems. Now India is faced with so many problems on account of imitating Western civilization.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720811_CONV_LONDON_S01_T002",
+        "speaker": "Journalist (1)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Not simply because of the increased population?",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720811_CONV_LONDON_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "There is no question of increased population. This is, I say always, this is foolish.",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720811_CONV_LONDON_S01_T004",
+        "speaker": "Journalist (1)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That's foolish?",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720811_CONV_LONDON_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. When you say \"increase of population,\" it is a proposal of foolish persons.",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720811_CONV_LONDON_S01_T006",
+        "speaker": "Journalist (1)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oh, so someone..., someone who's foolish...",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720811_CONV_LONDON_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No. Even there is... Just like the birds and beast, they are also increasing their population. Yes. If you find one hole in the room, millions of ants will come out. So who is giving their food? There are millions of elephants in the forest. Who is giving their food? There are millions and trillions... There are 8,400,000 species of life. Out of that, 8,000,000 species are other than human being, and 400,000 species human being, out of that, civilized persons are very few. And all the problems are in the civilized..., so-called civilized population.",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720811_CONV_LONDON_S01_T008",
+        "speaker": "Journalist (1)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "And that's because, you would say, that we have the wrong [indistinct].",
+        "source_text_reference": "S01 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720811_CONV_LONDON_S01_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, I, I... We are believer in God. You see? So we know God is the original father. He is supplying maintenance for everyone. So there is no question of increasing population. If there is increase of population, God has enough resources to feed them. It is not the question of increasing population, but it is the question of demonic civilization.",
+        "source_text_reference": "S01 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720811_CONV_LONDON_S01_T010",
+        "speaker": "Journalist (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, I was going to ask you about that, civilization.",
+        "source_text_reference": "S01 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720811_CONV_LONDON_S01_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Yes. That demonic civilization is creating problems. Not the increase of population. This is not the fact. Now, so far I have studied, that in America, in Africa, in Australia, there are so much vacant places that the present population of this world, if it is increased ten times, still there is enough food...",
+        "source_text_reference": "S01 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720811_CONV_LONDON_S01_T012",
+        "speaker": "Journalist (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "And you think there's enough food...",
+        "source_text_reference": "S01 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720811_CONV_LONDON_S01_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "There is enough so far as [indistinct]. But we have made artificial division = \"This is America.\" The Americans, they went from Europe, and they illegally occupied that place. Now they won't allow anyone to come there. Similarly, the Australians, they won't allow to come there. New Zealand, Africa. Why? Our philosophy is everything belongs to God, and we are all sons of God. Everyone has got the right to live at the cost of God. This is our philosophy.",
+        "source_text_reference": "S01 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720811_CONV_LONDON_S01_T014",
+        "speaker": "Journalist (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But the values of Western civilization have made that...",
+        "source_text_reference": "S01 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720811_CONV_LONDON_S01_T015",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Western civilization created artificial = \"This is Africa,\" \"This is America,\" \"This is Europe...\"",
+        "source_text_reference": "S01 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720811_CONV_LONDON_S01_T016",
+        "speaker": "Journalist (1)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Therefore that's made living as children of God impossible.",
+        "source_text_reference": "S01 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720811_CONV_LONDON_S01_T017",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Because the one son of God is not allowing the other son to come in. And that he hasn't got the right to forbid. Just like your father has got ten sons. So all the tens sons have got the right to use the property of the father. That is law. Similarly, all the living entities---not only human beings; birds, animals, birds, beasts---everyone. This is called spiritual, or transcendental communism.",
+        "source_text_reference": "S01 turn 17",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "720811_CONV_LONDON_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_720811_CONV_LONDON_S01",
+      "node_type": "LectureSegment",
+      "label": "Interview with Journalists — Segment 1",
+      "work_id": "720811_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_node_id": "720811_CONV_LONDON",
+      "source_text_reference": "S01",
+      "canonical_source_reference": "Interview with Journalists, London, Aug 11, 1972, Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly given in input manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720811_CONV_LONDON_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn — childhood/Western imitation",
+      "work_id": "720811_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_720811_CONV_LONDON_S01",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720811_CONV_LONDON_S01_T007",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn — species of life / maintenance",
+      "work_id": "720811_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_720811_CONV_LONDON_S01",
+      "source_text_reference": "S01 turn 7",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720811_CONV_LONDON_S01_T009",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answer — God as original father/maintainer",
+      "work_id": "720811_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_720811_CONV_LONDON_S01",
+      "source_text_reference": "S01 turn 9",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720811_CONV_LONDON_S01_T013",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answer — everything belongs to God philosophy",
+      "work_id": "720811_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 13,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_720811_CONV_LONDON_S01",
+      "source_text_reference": "S01 turn 13",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720811_CONV_LONDON_S01_T017",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answer — transcendental communism",
+      "work_id": "720811_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 17,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_720811_CONV_LONDON_S01",
+      "source_text_reference": "S01 turn 17",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720811_CONV_LONDON_S01_Q_001_CTX",
+      "node_type": "AudienceContext",
+      "label": "Journalist (1) question — increased population",
+      "work_id": "720811_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_720811_CONV_LONDON_S01",
+      "source_text_reference": "S01 turn 2",
+      "canonical_source_reference": null,
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; audience context.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_720811_CONV_LONDON_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So far I am personally experienced, in our childhood there were not so many problems. Now India is faced with so many problems on account of imitating Western civilization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_720811_CONV_LONDON_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "So far I am personally experienced, in our childhood there were not so many problems. Now India is faced with so many problems on account of imitating Western civilization.",
+      "source_text_reference": "S01 turn 1",
+      "summary": "India's present problems arise from imitating Western civilization, unlike in Prabhupāda's childhood.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversational claim; some interpretation of causal attribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720811_CONV_LONDON_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "There is no question of increased population. ... When you say \"increase of population,\" it is a proposal of foolish persons.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_720811_CONV_LONDON_S01_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "There is no question of increased population. This is, I say always, this is foolish. ... When you say \"increase of population,\" it is a proposal of foolish persons.",
+      "source_text_reference": "S01 turns 3,5",
+      "summary": "The claim that overpopulation is the cause of problems is a foolish proposal.",
+      "answers_questions": [
+        "LECTURE_720811_CONV_LONDON_S01_Q_001"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Economics"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly and repeatedly stated in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720811_CONV_LONDON_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like the birds and beast, they are also increasing their population. ... If you find one hole in the room, millions of ants will come out. So who is giving their food? There are millions of elephants in the forest. Who is giving their food?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_720811_CONV_LONDON_S01_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Just like the birds and beast, they are also increasing their population. Yes. If you find one hole in the room, millions of ants will come out. So who is giving their food? There are millions of elephants in the forest. Who is giving their food?",
+      "source_text_reference": "S01 turn 7",
+      "summary": "Ants and elephants multiply yet are fed by someone; by analogy, population increase in humans does not outstrip the supply God provides.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Economics"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly stated; teaching point inferred from context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720811_CONV_LONDON_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "There are 8,400,000 species of life. Out of that, 8,000,000 species are other than human being, and 400,000 species human being, out of that, civilized persons are very few. And all the problems are in the civilized..., so-called civilized population.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_720811_CONV_LONDON_S01_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "There are 8,400,000 species of life. Out of that, 8,000,000 species are other than human being, and 400,000 species human being, out of that, civilized persons are very few. And all the problems are in the civilized..., so-called civilized population.",
+      "source_text_reference": "S01 turn 7",
+      "summary": "There are 8,400,000 species of life — 8,000,000 non-human and 400,000 human — of whom civilized persons are few, and all the problems are among the so-called civilized.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Cosmology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_004",
+        "LECTURE_720811_CONV_LONDON_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Species enumeration directly stated; a standard śāstric figure cited conversationally.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720811_CONV_LONDON_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We are believer in God. ... So we know God is the original father. He is supplying maintenance for everyone. So there is no question of increasing population. If there is increase of population, God has enough resources to feed them. It is not the question of increasing population, but it is the question of demonic civilization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_720811_CONV_LONDON_S01_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "We are believer in God. You see? So we know God is the original father. He is supplying maintenance for everyone. So there is no question of increasing population. If there is increase of population, God has enough resources to feed them. It is not the question of increasing population, but it is the question of demonic civilization.",
+      "source_text_reference": "S01 turn 9",
+      "summary": "God is the original father who maintains everyone; therefore population is no problem, and the real problem is demonic civilization.",
+      "answers_questions": [
+        "LECTURE_720811_CONV_LONDON_S01_Q_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_006",
+        "LECTURE_720811_CONV_LONDON_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_REL_005",
+        "LECTURE_720811_CONV_LONDON_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Core theological claim directly stated in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720811_CONV_LONDON_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That demonic civilization is creating problems. Not the increase of population. ... in America, in Africa, in Australia, there are so much vacant places that the present population of this world, if it is increased ten times, still there is enough food...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_720811_CONV_LONDON_S01_T011",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "That demonic civilization is creating problems. Not the increase of population. This is not the fact. Now, so far I have studied, that in America, in Africa, in Australia, there are so much vacant places that the present population of this world, if it is increased ten times, still there is enough food...",
+      "source_text_reference": "S01 turn 11",
+      "summary": "Demonic civilization, not population increase, creates the problems; vacant land in America, Africa and Australia could feed ten times the present population.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Economics"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_008",
+        "LECTURE_720811_CONV_LONDON_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; empirical land claim is conversational observation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720811_CONV_LONDON_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But we have made artificial division = \"This is America.\" The Americans, they went from Europe, and they illegally occupied that place. Now they won't allow anyone to come there. Similarly, the Australians... New Zealand, Africa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_720811_CONV_LONDON_S01_T013",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "But we have made artificial division = \"This is America.\" The Americans, they went from Europe, and they illegally occupied that place. Now they won't allow anyone to come there. Similarly, the Australians, they won't allow to come there. New Zealand, Africa.",
+      "source_text_reference": "S01 turn 13",
+      "summary": "National divisions are artificial; settlers illegally occupied lands and now forbid others from entering.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sociology",
+        "Leadership and Political Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated socio-political observation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720811_CONV_LONDON_S01_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Our philosophy is everything belongs to God, and we are all sons of God. Everyone has got the right to live at the cost of God. This is our philosophy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_720811_CONV_LONDON_S01_T013",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Our philosophy is everything belongs to God, and we are all sons of God. Everyone has got the right to live at the cost of God. This is our philosophy.",
+      "source_text_reference": "S01 turn 13",
+      "summary": "Everything belongs to God, all living beings are sons of God, and everyone has the right to live at God's cost.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_011",
+        "LECTURE_720811_CONV_LONDON_S01_CL_012"
+      ],
+      "relationship_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_REL_009",
+        "LECTURE_720811_CONV_LONDON_S01_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly framed as 'our philosophy' in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720811_CONV_LONDON_S01_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Western civilization created artificial = \"This is Africa,\" \"This is America,\" \"This is Europe...\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_720811_CONV_LONDON_S01_T015",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 9,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Western civilization created artificial = \"This is Africa,\" \"This is America,\" \"This is Europe...\"",
+      "source_text_reference": "S01 turn 15",
+      "summary": "Western civilization created the artificial territorial divisions of continents and nations.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_013"
+      ],
+      "relationship_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversational claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720811_CONV_LONDON_S01_IC_010",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like your father has got ten sons. So all the tens sons have got the right to use the property of the father. That is law.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_720811_CONV_LONDON_S01_T017",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 10,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Just like your father has got ten sons. So all the tens sons have got the right to use the property of the father. That is law.",
+      "source_text_reference": "S01 turn 17",
+      "summary": "As all ten sons of one father have the lawful right to the father's property, so all living beings as sons of God have the right to God's property.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ethics and Character"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_014"
+      ],
+      "relationship_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly stated with its application.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720811_CONV_LONDON_S01_IC_011",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Similarly, all the living entities---not only human beings; birds, animals, birds, beasts---everyone. This is called spiritual, or transcendental communism.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_720811_CONV_LONDON_S01_T017",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 11,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Similarly, all the living entities---not only human beings; birds, animals, birds, beasts---everyone. This is called spiritual, or transcendental communism.",
+      "source_text_reference": "S01 turn 17",
+      "summary": "All living entities — humans, birds, animals, beasts — have the right to God's property; this is spiritual or transcendental communism.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_015"
+      ],
+      "relationship_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_REL_013",
+        "LECTURE_720811_CONV_LONDON_S01_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Term 'transcendental communism' explicitly defined in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_WesternCivilization",
+      "label": "Western Civilization",
+      "type": "modern_concept",
+      "aliases": [
+        "Western culture"
+      ],
+      "sanskrit_labels": [],
+      "description": "The modern Western social and cultural order which, per the segment, India imitated and which created artificial national divisions.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1",
+        "S01 turn 15"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_001",
+        "LECTURE_720811_CONV_LONDON_S01_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_013"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_WesternCivilization",
+        "Concept_ModernCivilization"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept clearly named and discussed in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DemonicCivilization",
+      "label": "Demonic Civilization",
+      "type": "modern_concept",
+      "aliases": [
+        "demonic civilization"
+      ],
+      "sanskrit_labels": [],
+      "description": "A godless civilization, driven by exclusion and occupation, which the segment identifies as the real cause of the world's problems rather than population.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 9",
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_005",
+        "LECTURE_720811_CONV_LONDON_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_007",
+        "LECTURE_720811_CONV_LONDON_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DemonicCivilization",
+        "Concept_Asura"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named repeatedly as the cause of problems.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GodAsOriginalFather",
+      "label": "God as the Original Father",
+      "type": "theological_entity",
+      "aliases": [
+        "original father",
+        "supreme father"
+      ],
+      "sanskrit_labels": [],
+      "description": "God understood as the original father of all living beings who supplies maintenance to everyone.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GodAsFather",
+        "Concept_SupremeFather"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated theological concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GodAsMaintainer",
+      "label": "God as Maintainer of All",
+      "type": "theological_entity",
+      "aliases": [
+        "supplier of maintenance",
+        "maintainer"
+      ],
+      "sanskrit_labels": [],
+      "description": "God as the one who supplies the maintenance and food of all living entities, regardless of their number.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 7",
+        "S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_003",
+        "LECTURE_720811_CONV_LONDON_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GodAsMaintainer",
+        "Concept_DivineProvidence"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated across two turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LivingEntitiesAsSonsOfGod",
+      "label": "Living Entities as Sons of God",
+      "type": "theological_entity",
+      "aliases": [
+        "sons of God",
+        "children of God"
+      ],
+      "sanskrit_labels": [],
+      "description": "All living entities — not only humans but birds, animals and beasts — understood as sons of God, each with the right to live at God's cost.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 13",
+        "S01 turn 17"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_008",
+        "LECTURE_720811_CONV_LONDON_S01_IC_011"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_012",
+        "LECTURE_720811_CONV_LONDON_S01_CL_015"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_JivaAsSonOfGod",
+        "Concept_SonsOfGod"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva sensitive concept directly stated; flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_EverythingBelongsToGod",
+      "label": "Everything Belongs to God",
+      "type": "theological_entity",
+      "aliases": [
+        "God is proprietor",
+        "divine proprietorship"
+      ],
+      "sanskrit_labels": [],
+      "description": "The principle that everything belongs to God, so no national party has a right to exclusively occupy or forbid others from the land.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_011"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GodIsProprietor",
+        "Concept_IsavasyamIdamSarvam"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated as 'our philosophy'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TranscendentalCommunism",
+      "label": "Transcendental Communism",
+      "type": "domain_concept",
+      "aliases": [
+        "spiritual communism"
+      ],
+      "sanskrit_labels": [],
+      "description": "Prabhupāda's term for the principle that all living entities — human and non-human — are sons of God with equal right to God's property, contrasted with material communism.",
+      "canonical_definition": "The principle that all living entities, as sons of God, have the right to use the property of God; called spiritual or transcendental communism.",
+      "definition_source_refs": [
+        "S01 turn 17"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_011"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_015"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Economics",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_TranscendentalCommunism",
+        "Concept_SpiritualCommunism"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Term explicitly coined and defined in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpeciesOfLife",
+      "label": "8,400,000 Species of Life",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "8,400,000 species",
+        "species of life"
+      ],
+      "sanskrit_labels": [],
+      "description": "The śāstric enumeration of 8,400,000 species of life — 8,000,000 non-human and 400,000 human — cited conversationally in the segment.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 7"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_8400000Species",
+        "Concept_SpeciesOfLife"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumeration directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Overpopulation",
+      "label": "Overpopulation (as cause of problems)",
+      "type": "refuted_view",
+      "aliases": [
+        "increase of population",
+        "increased population"
+      ],
+      "sanskrit_labels": [],
+      "description": "The modern view that increase of population is the cause of the world's problems — presented in the segment as a foolish proposal and refuted.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3",
+        "S01 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Overpopulation",
+        "Concept_PopulationProblem"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The refuted view is explicitly named and rejected.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_720811_CONV_LONDON_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Now India is faced with so many problems on account of imitating Western civilization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "claim_text": "India faces so many problems because it imitated Western civilization.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; causal attribution is conversational.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720811_CONV_LONDON_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "When you say \"increase of population,\" it is a proposal of foolish persons.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "claim_text": "The proposal that increase of population causes problems is a foolish proposal.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turns 3,5",
+      "basis_chunk_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Repeatedly and clearly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720811_CONV_LONDON_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Just like the birds and beast, they are also increasing their population. ... So who is giving their food?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "claim_text": "Birds, beasts, ants and elephants multiply in vast numbers yet are all fed, showing that someone (God) supplies their food.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 7",
+      "basis_chunk_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_003"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated via analogy; conclusion partly implied.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720811_CONV_LONDON_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "There are 8,400,000 species of life. Out of that, 8,000,000 species are other than human being, and 400,000 species human being.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "claim_text": "There are 8,400,000 species of life — 8,000,000 non-human and 400,000 human.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 7",
+      "basis_chunk_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Species figures directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720811_CONV_LONDON_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "civilized persons are very few. And all the problems are in the civilized..., so-called civilized population.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "claim_text": "Civilized persons are very few, and all the problems arise among the so-called civilized population.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 7",
+      "basis_chunk_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720811_CONV_LONDON_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "God is the original father. He is supplying maintenance for everyone.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "claim_text": "God is the original father who supplies maintenance for everyone.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 9",
+      "basis_chunk_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Core theological claim directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720811_CONV_LONDON_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "It is not the question of increasing population, but it is the question of demonic civilization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "claim_text": "The real problem is not increasing population but demonic civilization.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 9",
+      "basis_chunk_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated and central to the argument.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720811_CONV_LONDON_S01_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That demonic civilization is creating problems. Not the increase of population.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "claim_text": "Demonic civilization is creating the problems, not the increase of population.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 11",
+      "basis_chunk_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated restatement of core thesis.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720811_CONV_LONDON_S01_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "in America, in Africa, in Australia, there are so much vacant places that the present population of this world, if it is increased ten times, still there is enough food",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "claim_text": "There is so much vacant land in America, Africa and Australia that even if the world's population increased ten times there would still be enough food.",
+      "claim_type": "economic",
+      "source_text_reference": "S01 turn 11",
+      "basis_chunk_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated empirical observation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720811_CONV_LONDON_S01_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The Americans, they went from Europe, and they illegally occupied that place. Now they won't allow anyone to come there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "claim_text": "Settlers (e.g. Americans, Australians) came from Europe and illegally occupied lands, and now forbid others from entering.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turn 13",
+      "basis_chunk_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated historical observation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720811_CONV_LONDON_S01_CL_011",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Our philosophy is everything belongs to God, and we are all sons of God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "claim_text": "Everything belongs to God, and all living beings are sons of God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 13",
+      "basis_chunk_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly framed as 'our philosophy'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720811_CONV_LONDON_S01_CL_012",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Everyone has got the right to live at the cost of God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "claim_text": "Everyone has the right to live at the cost of God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 13",
+      "basis_chunk_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720811_CONV_LONDON_S01_CL_013",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Western civilization created artificial = \"This is Africa,\" \"This is America,\" \"This is Europe...\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "claim_text": "Western civilization created the artificial territorial divisions of continents and nations.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 15",
+      "basis_chunk_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_009"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720811_CONV_LONDON_S01_CL_014",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Just like your father has got ten sons. So all the tens sons have got the right to use the property of the father. That is law.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "claim_text": "As all ten sons of a father have the lawful right to use the father's property, so all sons of God have the right to God's property.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 17",
+      "basis_chunk_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_010"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated via analogy with explicit application.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720811_CONV_LONDON_S01_CL_015",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "all the living entities---not only human beings; birds, animals, birds, beasts---everyone. This is called spiritual, or transcendental communism.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "claim_text": "All living entities — not only humans but birds, animals and beasts — have the right to God's property; this is called spiritual or transcendental communism.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 17",
+      "basis_chunk_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_IC_011"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva sensitive doctrinal claim directly stated; flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_720811_CONV_LONDON_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_720811_CONV_LONDON_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720811_CONV_LONDON_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly states this claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720811_CONV_LONDON_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_720811_CONV_LONDON_S01_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "Concept_Overpopulation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 3,5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim explicitly rejects the overpopulation view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720811_CONV_LONDON_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_720811_CONV_LONDON_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_GodAsMaintainer",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Ant/elephant analogy illustrates God's maintenance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720811_CONV_LONDON_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_720811_CONV_LONDON_S01_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_SpeciesOfLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim enumerates the species concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720811_CONV_LONDON_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_720811_CONV_LONDON_S01_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720811_CONV_LONDON_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720811_CONV_LONDON_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "source_node_id": "Concept_GodAsOriginalFather",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_GodAsMaintainer",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment links God's fatherhood with His supplying maintenance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720811_CONV_LONDON_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "source_node_id": "Concept_DemonicCivilization",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_WesternCivilization",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 9,11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "The segment associates demonic civilization with the world's problems; the specific demonic↔Western linkage is partly inferred.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": "Prabhupāda identifies demonic civilization as the cause of problems; its identification with Western civilization is contextual.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720811_CONV_LONDON_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_720811_CONV_LONDON_S01_T013",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720811_CONV_LONDON_S01_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn directly states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720811_CONV_LONDON_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_720811_CONV_LONDON_S01_CL_011",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_EverythingBelongsToGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim defines the proprietorship principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720811_CONV_LONDON_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "source_node_id": "Concept_LivingEntitiesAsSonsOfGod",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_GodAsOriginalFather",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 13,17",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Sons-of-God relationship to God the father stated; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720811_CONV_LONDON_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "source_node_id": "Concept_WesternCivilization",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_ArtificialNationalDivision",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment directly states Western civilization created the artificial divisions.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720811_CONV_LONDON_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_720811_CONV_LONDON_S01_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_EverythingBelongsToGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 17",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Ten-sons analogy illustrates the right to the father's/God's property.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720811_CONV_LONDON_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_720811_CONV_LONDON_S01_T017",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720811_CONV_LONDON_S01_CL_015",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 17",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn directly states the transcendental communism claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720811_CONV_LONDON_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_720811_CONV_LONDON_S01_CL_015",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_TranscendentalCommunism",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 17",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim defines transcendental communism.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720811_CONV_LONDON_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_720811_CONV_LONDON_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_720811_CONV_LONDON_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720811_CONV_LONDON_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_720811_CONV_LONDON_S01_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_720811_CONV_LONDON_S01_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 2-5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Question about population directly answered in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_720811_CONV_LONDON_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 turns 1,3,5,7",
+      "canonical_source_reference": "Interview with Journalists, London, Aug 11, 1972, Segment 1",
+      "raw_text_pointer": "S01 turns 1-7",
+      "short_evidence_phrase": "'increase of population...it is a proposal of foolish persons'; '8,400,000 species of life'",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Exact conversational statements present in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720811_CONV_LONDON_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 turns 9,11,13,15",
+      "canonical_source_reference": "Interview with Journalists, London, Aug 11, 1972, Segment 1",
+      "raw_text_pointer": "S01 turns 9-15",
+      "short_evidence_phrase": "'God is the original father. He is supplying maintenance for everyone'; 'it is the question of demonic civilization'",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Exact conversational statements present in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720811_CONV_LONDON_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 turns 13,17",
+      "canonical_source_reference": "Interview with Journalists, London, Aug 11, 1972, Segment 1",
+      "raw_text_pointer": "S01 turns 13,17",
+      "short_evidence_phrase": "'everything belongs to God, and we are all sons of God'; 'This is called spiritual, or transcendental communism'",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Exact conversational statements present in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_720811_CONV_LONDON_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Ants and elephants are all fed",
+      "source_domain": "Non-human species multiplying and being fed (ants, elephants, birds, beasts)",
+      "target_domain": "God's maintenance of all living beings regardless of population",
+      "analogy_summary": "Just as countless ants pour out of a single hole and millions of elephants live in the forest, yet all are fed, so God maintains all beings; increase of number is therefore not a problem.",
+      "illustrates_claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_GodAsMaintainer"
+      ],
+      "source_text_reference": "S01 turn 7",
+      "limitations": "A rhetorical comparison about provision; it does not address the mechanisms of modern food distribution or ecology.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly stated with clear teaching point.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_720811_CONV_LONDON_S01_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Ten sons sharing the father's property",
+      "source_domain": "A father with ten sons who all lawfully share his property",
+      "target_domain": "All living entities as sons of God sharing God's property",
+      "analogy_summary": "As all ten sons of one father have the lawful right to use the father's property, so all living entities as sons of God have the right to use God's property — the basis of transcendental communism.",
+      "illustrates_claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_014",
+        "LECTURE_720811_CONV_LONDON_S01_CL_015"
+      ],
+      "related_concept_ids": [
+        "Concept_EverythingBelongsToGod",
+        "Concept_LivingEntitiesAsSonsOfGod"
+      ],
+      "source_text_reference": "S01 turn 17",
+      "limitations": "An analogy of inheritance rights; it illustrates shared entitlement, not the full theological relationship between the jīva and God.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly stated with explicit application.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_720811_CONV_LONDON_S01_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Overpopulation causes the world's problems",
+      "view_summary": "The view that increase of population is the cause of society's problems and that there is not enough food/resources for a growing population.",
+      "who_or_what_holds_view": "Journalist (1) / modern/Malthusian opinion",
+      "refuted_by_claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_002",
+        "LECTURE_720811_CONV_LONDON_S01_CL_007",
+        "LECTURE_720811_CONV_LONDON_S01_CL_009"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_006",
+        "LECTURE_720811_CONV_LONDON_S01_CL_008"
+      ],
+      "source_text_reference": "S01 turns 2,3,5,9,11",
+      "refutation_reason": "God is the original father who maintains everyone and has enough resources; there is ample vacant land, so the real cause is demonic civilization, not population.",
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "The view is explicitly raised and explicitly rejected in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Jiva-tattva",
+    "Economics",
+    "Sociology",
+    "Modern Commentary Layer",
+    "Anthropology of Life Forms",
+    "Comparative Philosophy",
+    "Ethics and Character"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_720811_CONV_LONDON_S01_SF_001",
+      "topic": "jiva-tattva",
+      "description": "Living entities (including animals) described as sons of God with rights to God's property; the term 'transcendental communism' is coined. Requires senior review to ensure correct jīva-tattva framing.",
+      "related_node_ids": [
+        "Concept_LivingEntitiesAsSonsOfGod",
+        "Concept_TranscendentalCommunism",
+        "LECTURE_720811_CONV_LONDON_S01_CL_015"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "No scripture is quoted, paraphrased, or cited in this target segment; the species figure (8,400,000) is spoken conversationally without an explicit citation.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered sequence, causal chain, or stage-by-stage progression is present in this segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "instructions",
+      "layer_or_field": "instructions",
+      "description": "The segment is diagnostic/philosophical (population, civilization, proprietorship) and gives no explicit practical instruction or practice to perform.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrative incident, lila, or personal anecdote is told; the ten-sons and ant/elephant references are analogies, not stories.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "sanskrit_terms",
+      "layer_or_field": "sanskrit_terms",
+      "description": "No Sanskrit terms are spoken in this English segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamp",
+      "layer_or_field": "source_hierarchy.timestamp",
+      "description": "Timestamps not provided in input; char offsets also absent, segment id used as stable anchor.",
+      "impact": "low",
+      "action_required": "timestamp_alignment_later"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Jīva-tattva material (living entities as sons of God; animals' rights to God's property; 'transcendental communism') is present and flagged for senior review.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "REL_007 (Concept_DemonicCivilization CAUSES Concept_WesternCivilization) links two concepts the segment associates but does not explicitly equate; set to NEEDS_SOURCE_VERIFICATION.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Two [indistinct] markers appear in turns 8 and 13; affected wording partially uncertain.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "Journalist (2)'s civilization topic (turn 10) and the 'values of Western civilization' thread continue into later segments (S02+).",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "EMPTY_WITH_REASON",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 4,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 4,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": false,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority inherited as P0C per manifest authority_profile; all nodes carry P0C, can_define_siddhanta false."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_720811_CONV_LONDON_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_720811_CONV_LONDON_S01_T002",
+      "question_text_or_pointer": "Not simply because of the increased population?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 2",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_720811_CONV_LONDON_S01_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_720811_CONV_LONDON_S01_T008",
+      "question_text_or_pointer": "And that's because, you would say, that we have the wrong [indistinct].",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 8",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question though partly indistinct.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_720811_CONV_LONDON_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "answered_by_turn_id": "LECTURE_720811_CONV_LONDON_S01_T003",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "answers_question_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_002",
+        "LECTURE_720811_CONV_LONDON_S01_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turns 3,5,7,9",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda directly answers the population question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_720811_CONV_LONDON_S01_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720811_CONV_LONDON_S01"
+      ],
+      "answered_by_turn_id": "LECTURE_720811_CONV_LONDON_S01_T009",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "answers_question_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_720811_CONV_LONDON_S01_CL_006",
+        "LECTURE_720811_CONV_LONDON_S01_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 9",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answers by invoking God as father/maintainer and demonic civilization.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_720811_CONV_LONDON_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "Concept_DemonicCivilization",
+      "to_segment_id": "720811_CONV_LONDON_S02",
+      "to_reference_hint": "Journalist (2) raises 'civilization' (turn 10); the discussion of demonic/Western civilization and brotherhood continues in S02+.",
+      "evidence_span_or_pointer": "S01 turns 10-15; continued in S02",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The civilization thread explicitly carries into the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_720811_CONV_LONDON_S01_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "Concept_EverythingBelongsToGod",
+      "to_segment_id": "720811_CONV_LONDON_S09",
+      "to_reference_hint": "The 'everything belongs to God / God is proprietor-enjoyer-maintainer' theme is developed and scripturally supported (BG 5.29, Kaṭha Up. 2.2.13) in later segments.",
+      "evidence_span_or_pointer": "S01 turns 13,17; developed in S06-S09",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Proprietorship principle introduced here and expanded later; scripture appears only in later segments, not here.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One observation: 'transcendental/spiritual communism' is a preaching reframe of a political-economic term that existing domains capture only partially; no new types strictly required.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "LECTURE_720811_CONV_LONDON_S01_OBS_001",
+        "observation": "Prabhupāda recasts the political-economic term 'communism' as 'spiritual/transcendental communism' grounded in divine proprietorship and universal sonship extending to non-human species — a preaching/comparative-philosophy reframe that bridges Theology, Economics, and Comparative Philosophy domains.",
+        "why_not_captured": "Existing domains tag the pieces separately but do not model the deliberate re-appropriation of a secular ideological term as a preaching device.",
+        "suggested_handling": "new_relationship_type",
+        "source_text_reference": "S01 turn 17",
+        "evidence_span_or_pointer": "'This is called spiritual, or transcendental communism.'",
+        "confidence_score_percent": 70,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_720811_CONV_LONDON_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use canonical registry-style IDs (Concept_*) as required by the global concept registry rule; all source-scoped IDs use the segment prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LECTURE_720811_CONV_LONDON_S01_REL_007"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "all the living entities...birds, animals...everyone...transcendental communism",
+        "risk": "Jīva-tattva generalization including animals as equal sons with property rights; needs careful framing.",
+        "node_ids": [
+          "LECTURE_720811_CONV_LONDON_S01_CL_015"
+        ]
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Retain Prabhupāda's exact wording; in downstream use, frame 'sons of God' and 'transcendental communism' within established jīva-tattva (all living beings are parts of God, entitled to maintenance) rather than material egalitarianism.",
+    "notes": "Conversational (P0C) statement; may support but not define siddhānta."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Senior review of jīva-tattva framing for 'transcendental communism' and 'sons of God' including animals.",
+      "Verify REL_007 (demonic↔Western civilization) direction/equation against fuller context."
+    ],
+    "minor_improvements": [
+      "Timestamp alignment pending.",
+      "Resolve [indistinct] spans in turns 8 and 13 if better audio available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

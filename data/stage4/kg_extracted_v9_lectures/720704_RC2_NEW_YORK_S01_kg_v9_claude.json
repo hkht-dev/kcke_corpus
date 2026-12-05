@@ -1,0 +1,3832 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "720704_RC2_NEW_YORK_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "720704_RC2_NEW_YORK_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "720704_RC2_NEW_YORK.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "720704_RC2_NEW_YORK",
+    "lecture_id": "720704_RC2_NEW_YORK",
+    "title": "Room Conversation with Yadurāṇī",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "720704_RC2_NEW_YORK_S01",
+    "segment_index": 1,
+    "total_segments": 1,
+    "previous_segment_id": null,
+    "next_segment_id": null,
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 720704_RC2_NEW_YORK_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 720704_RC2_NEW_YORK_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with a quoted Sanskrit verse (Brahma-saṁhitā 5.29) and devotional Sanskrit terms.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (conversational)",
+    "section_type": "qa_segment",
+    "date": "1972-07-04",
+    "place": "New York",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "LECTURE_720704_RC2_NEW_YORK_S01",
+    "canonical_source_reference": "Room Conversation with Yadurāṇī, New York, July 4, 1972, segment S01",
+    "raw_text_ref": "720704_RC2_NEW_YORK_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "720704_RC2_NEW_YORK",
+    "lecture_title": "Room Conversation with Yadurāṇī",
+    "date_iso": "1972-07-04",
+    "location": "New York",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "720704_RC2_NEW_YORK_S01",
+    "segment_index": 1,
+    "boundary_type": "full_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Room Conversation with Yadurāṇī and devotees covering painting of Lord Brahmā and Kṛṣṇaloka, portrait conventions, painting sizes, initiation logistics, and presenting Back to Godhead philosophy as fact.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "720704_RC2_NEW_YORK_S01_T001",
+        "speaker": "Yadurāṇī",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...they just didn't know how to do it effectively... should we paint him on his planet?",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720704_RC2_NEW_YORK_S01_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "His planet is just like lotus flower.",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720704_RC2_NEW_YORK_S01_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Just like Kṛṣṇa planet is also like lotus.",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720704_RC2_NEW_YORK_S01_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Just like here in this material world the Brahmā's planet is the ultimate... in the spiritual world the ultimate planet is Kṛṣṇaloka.",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720704_RC2_NEW_YORK_S01_T007",
+        "speaker": "Yadurāṇī",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So we would have palaces and garden scenes, and Lord Brahmā perhaps on his throne?",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720704_RC2_NEW_YORK_S01_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Cintāmaṇi-prakara-sadmasu kalpa-vṛkṣa-lakṣāvṛteṣu [Bs. 5.29]. There are palaces, trees, everything. They are not voids. The voidist cannot understand what is there.",
+        "source_text_reference": "S01 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720704_RC2_NEW_YORK_S01_T016",
+        "speaker": "Yadurāṇī",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Should we stick to formal positions, or is it all right to do informal pose, of just your head and your chest?",
+        "source_text_reference": "S01 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720704_RC2_NEW_YORK_S01_T017",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, no. Formal.",
+        "source_text_reference": "S01 turn 17",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720704_RC2_NEW_YORK_S01_T019",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Full. Not like bust. No. Just like Guru Mahārāja. We won't put all that top, bust form.",
+        "source_text_reference": "S01 turn 19",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720704_RC2_NEW_YORK_S01_T020",
+        "speaker": "Yadurāṇī",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "When you say \"big, big,\" do you mean like five feet and..., or six feet?",
+        "source_text_reference": "S01 turn 20",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720704_RC2_NEW_YORK_S01_T021",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Five, six feet.",
+        "source_text_reference": "S01 turn 21",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720704_RC2_NEW_YORK_S01_T030",
+        "speaker": "Devotee (5)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You said you want to present more philosophy in Back to Godhead magazine. Does that mean more sophisticated, or the easiest way?",
+        "source_text_reference": "S01 turn 30",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720704_RC2_NEW_YORK_S01_T031",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You should insert articles. It is reality. It is not speculation... Everything is fact... Dakṣa is with a goat's head... It is fact.",
+        "source_text_reference": "S01 turn 31",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720704_RC2_NEW_YORK_S01_T033",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, people will understand it is reality, not sentiment or fictitious. Because they have been instructed by rascals that all these Vedic literatures, they are allegories.",
+        "source_text_reference": "S01 turn 33",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720704_RC2_NEW_YORK_S01_T035",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Mythology. So we are presenting facts, not mythology. That should be the spirit of all our artist and philosophy, writing.",
+        "source_text_reference": "S01 turn 35",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "720704_RC2_NEW_YORK_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_720704_RC2_NEW_YORK_S01",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation with Yadurāṇī, segment S01",
+      "work_id": "720704_RC2_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "S01",
+      "canonical_source_reference": "Room Conversation with Yadurāṇī, New York, July 4, 1972",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly given in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720704_RC2_NEW_YORK_S01_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: planet like lotus flower",
+      "work_id": "720704_RC2_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_720704_RC2_NEW_YORK_S01",
+      "source_text_reference": "S01 turn 2",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720704_RC2_NEW_YORK_S01_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: Kṛṣṇa planet also like lotus",
+      "work_id": "720704_RC2_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_720704_RC2_NEW_YORK_S01",
+      "source_text_reference": "S01 turn 4",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720704_RC2_NEW_YORK_S01_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: Brahmaloka and Kṛṣṇaloka topmost",
+      "work_id": "720704_RC2_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_720704_RC2_NEW_YORK_S01",
+      "source_text_reference": "S01 turn 6",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720704_RC2_NEW_YORK_S01_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: Bs 5.29, not void",
+      "work_id": "720704_RC2_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_720704_RC2_NEW_YORK_S01",
+      "source_text_reference": "S01 turn 8",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; quotes Brahma-saṁhitā.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720704_RC2_NEW_YORK_S01_T017",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: Formal",
+      "work_id": "720704_RC2_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 17,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_720704_RC2_NEW_YORK_S01",
+      "source_text_reference": "S01 turn 17",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720704_RC2_NEW_YORK_S01_T019",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: Full, not bust, like Guru Mahārāja",
+      "work_id": "720704_RC2_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 19,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_720704_RC2_NEW_YORK_S01",
+      "source_text_reference": "S01 turn 19",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720704_RC2_NEW_YORK_S01_T021",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: Five, six feet",
+      "work_id": "720704_RC2_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 21,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_720704_RC2_NEW_YORK_S01",
+      "source_text_reference": "S01 turn 21",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720704_RC2_NEW_YORK_S01_T031",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: It is reality, not speculation",
+      "work_id": "720704_RC2_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 31,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_720704_RC2_NEW_YORK_S01",
+      "source_text_reference": "S01 turn 31",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720704_RC2_NEW_YORK_S01_T033",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: not allegory",
+      "work_id": "720704_RC2_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 33,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_720704_RC2_NEW_YORK_S01",
+      "source_text_reference": "S01 turn 33",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720704_RC2_NEW_YORK_S01_T035",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: presenting facts, not mythology",
+      "work_id": "720704_RC2_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 35,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_720704_RC2_NEW_YORK_S01",
+      "source_text_reference": "S01 turn 35",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720704_RC2_NEW_YORK_S01_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "Brahma-saṁhitā 5.29 citation occurrence",
+      "work_id": "720704_RC2_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_node_id": "720704_RC2_NEW_YORK_S01_T008",
+      "source_text_reference": "S01 turn 8",
+      "canonical_source_reference": "Brahma-saṁhitā 5.29",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "utterance_authority_role": "other",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly quoted with citation marker [Bs. 5.29].",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "720704_RC2_NEW_YORK_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "His planet is just like lotus flower. ... Just like Kṛṣṇa planet is also like lotus. ... the Brahmā's planet is the ultimate ... in the spiritual world the ultimate planet is Kṛṣṇaloka.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_ref": "720704_RC2_NEW_YORK_S01_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Brahmā's planet (the topmost planet in the material world) and Kṛṣṇa's planet (the topmost planet in the spiritual world) are both shaped like a lotus flower.",
+      "source_text_reference": "S01 turns 2,4,6",
+      "summary": "Topmost planets of material and spiritual worlds are lotus-shaped.",
+      "answers_questions": [
+        "Should Brahmā be painted on his planet and how is the planet shaped?"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_001",
+        "720704_RC2_NEW_YORK_S01_CL_002",
+        "720704_RC2_NEW_YORK_S01_CL_003",
+        "720704_RC2_NEW_YORK_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "720704_RC2_NEW_YORK_S01_REL_001",
+        "720704_RC2_NEW_YORK_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear conversational statement; cosmology/Kṛṣṇa-tattva sensitivity lowers score pending review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720704_RC2_NEW_YORK_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Cintāmaṇi-prakara-sadmasu kalpa-vṛkṣa-lakṣāvṛteṣu [Bs. 5.29]. There are palaces, trees, everything. They are not voids. The voidist cannot understand what is there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_ref": "720704_RC2_NEW_YORK_S01_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Citing Brahma-saṁhitā 5.29, the spiritual abode has palaces, trees and everything; it is not void, and the voidist cannot understand what is there.",
+      "source_text_reference": "S01 turn 8",
+      "summary": "Spiritual abode is full of variegated features, not void; refutes voidism.",
+      "answers_questions": [
+        "Would there be palaces and garden scenes in the paintings?"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Comparative Philosophy",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_005",
+        "720704_RC2_NEW_YORK_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "720704_RC2_NEW_YORK_S01_REL_003",
+        "720704_RC2_NEW_YORK_S01_REL_004",
+        "720704_RC2_NEW_YORK_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit verse citation supporting the point; sensitivity and partial Sanskrit lower score.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720704_RC2_NEW_YORK_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No, no. Formal. ... Full. Not like bust. No. Just like Guru Mahārāja. We won't put all that top, bust form.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_ref": "720704_RC2_NEW_YORK_S01_T019",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Portraits should be formal and full-figure, not bust-only, following the standard of Guru Mahārāja.",
+      "source_text_reference": "S01 turns 17,19",
+      "summary": "Portrait convention: formal, full, not bust.",
+      "answers_questions": [
+        "Should portraits be formal or informal/bust?"
+      ],
+      "domain_tags": [
+        "Aesthetics and Divine Art",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "720704_RC2_NEW_YORK_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "720704_RC2_NEW_YORK_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clear directive given directly in answer.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720704_RC2_NEW_YORK_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You should insert articles. It is reality. It is not speculation... Everything is fact... Dakṣa is with a goat's head... It is fact.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_ref": "720704_RC2_NEW_YORK_S01_T031",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Back to Godhead content — pictures and philosophy — should be presented as reality and fact, not speculation or imagination; the picture of Dakṣa with a goat's head is a fact.",
+      "source_text_reference": "S01 turn 31",
+      "summary": "Present everything in our literature and art as fact, not speculation.",
+      "answers_questions": [
+        "Should Back to Godhead be more sophisticated or simplest?"
+      ],
+      "domain_tags": [
+        "Media and Communication",
+        "Preaching and Mission Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_008",
+        "720704_RC2_NEW_YORK_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "720704_RC2_NEW_YORK_S01_REL_007",
+        "720704_RC2_NEW_YORK_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "720704_RC2_NEW_YORK_S01_INS_004"
+      ],
+      "story_or_event_ids": [
+        "720704_RC2_NEW_YORK_S01_ST_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear directive and principle stated conversationally.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720704_RC2_NEW_YORK_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "they have been instructed by rascals that all these Vedic literatures, they are allegories... Mythology. So we are presenting facts, not mythology. That should be the spirit of all our artist and philosophy, writing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_ref": "720704_RC2_NEW_YORK_S01_T035",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Vedic literatures are not allegory or mythology as wrongly taught; we present them as facts, which should be the spirit of all artistic and philosophical work.",
+      "source_text_reference": "S01 turns 33,35",
+      "summary": "Refutes the view that Vedic literatures are mythology/allegory.",
+      "answers_questions": [
+        "How should the philosophy be presented so people accept it?"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_010",
+        "720704_RC2_NEW_YORK_S01_CL_011"
+      ],
+      "relationship_ids": [
+        "720704_RC2_NEW_YORK_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "720704_RC2_NEW_YORK_S01_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit refutation of the mythology interpretation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720704_RC2_NEW_YORK_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Logistical exchange about initiation count, gāyatrī, viewing movies, and number of beads; no doctrinal or teaching content.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "About fifty people will be initiated... Both gāyatrī... We want to view the movies in this room. Go ahead. How many beads? Twenty-seven.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "parent_ref": "LECTURE_720704_RC2_NEW_YORK_S01",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "Logistical/administrative small talk regarding initiations and movie viewing.",
+      "source_text_reference": "S01 turns 23-29",
+      "summary": "Administrative logistics; no claim.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly logistical; no claim to extract.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "720704_RC2_NEW_YORK_S01_ST_term_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Kṛṣṇaloka",
+      "legacy_transliteration": null,
+      "base_form": "Kṛṣṇaloka",
+      "english_gloss": "the planet/abode of Kṛṣṇa, topmost planet of the spiritual world",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Krishnaloka"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720704_RC2_NEW_YORK_S01_ST_term_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "cintāmaṇi-prakara-sadmasu",
+      "legacy_transliteration": null,
+      "base_form": "cintāmaṇi",
+      "english_gloss": "abodes made of touchstone (cintāmaṇi) gems",
+      "grammar_note": "from the quoted Brahma-saṁhitā 5.29",
+      "source_text_reference": "S01 turn 8",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SpiritualWorld"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Part of a quoted verse; partial line only.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720704_RC2_NEW_YORK_S01_ST_term_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ācāryas",
+      "legacy_transliteration": null,
+      "base_form": "ācārya",
+      "english_gloss": "spiritual teachers who teach by example",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 11",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": null,
+      "authority_family": null,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken in an audience question turn.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_LordBrahma",
+      "label": "Lord Brahmā",
+      "type": "person",
+      "aliases": [
+        "Brahmā"
+      ],
+      "sanskrit_labels": [
+        "Brahmā"
+      ],
+      "description": "The first created living being and secondary creator of the material universe; resides on the topmost material planet.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 1",
+        "S01 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "720704_RC2_NEW_YORK_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Brahma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahmaloka",
+      "label": "Brahmaloka (Brahmā's planet)",
+      "type": "place",
+      "aliases": [
+        "Brahmā's planet",
+        "Satyaloka"
+      ],
+      "sanskrit_labels": [
+        "Brahmaloka"
+      ],
+      "description": "The topmost planet in the material world, abode of Lord Brahmā, described as shaped like a lotus flower.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 2,6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_001",
+        "720704_RC2_NEW_YORK_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Described explicitly as topmost material planet, lotus-shaped.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Lord Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, whose abode is the topmost planet of the spiritual world.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishnaloka",
+      "label": "Kṛṣṇaloka (Kṛṣṇa's planet)",
+      "type": "place",
+      "aliases": [
+        "Goloka",
+        "Kṛṣṇa's planet"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇaloka"
+      ],
+      "description": "The topmost planet of the spiritual world, abode of Kṛṣṇa, described as shaped like a lotus flower and full of palaces and desire-trees.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 4,6"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 4,6,8"
+      ],
+      "related_sanskrit_terms": [
+        "Kṛṣṇaloka"
+      ],
+      "defined_by_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_002",
+        "720704_RC2_NEW_YORK_S01_CL_004",
+        "720704_RC2_NEW_YORK_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Goloka"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Described explicitly; Kṛṣṇa-tattva/dhāma sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LotusFlower",
+      "label": "Lotus flower (form of topmost planets)",
+      "type": "analogy_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The lotus-flower form used to describe the shape of the topmost planets of both the material and spiritual worlds.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 2,4,6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Aesthetics and Divine Art"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison stated explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialWorld",
+      "label": "Material world",
+      "type": "ontological_entity",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The temporary material creation whose topmost planet is Brahmaloka.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualWorld",
+      "label": "Spiritual world",
+      "type": "ontological_entity",
+      "aliases": [
+        "spiritual sky",
+        "Vaikuṇṭha"
+      ],
+      "sanskrit_labels": [],
+      "description": "The eternal spiritual realm whose topmost planet is Kṛṣṇaloka; full of palaces and desire-trees, not void.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 6,8"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Ontology",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Described explicitly with scriptural support.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Voidism",
+      "label": "Voidism / impersonalism",
+      "type": "refuted_view",
+      "aliases": [
+        "voidist philosophy",
+        "śūnyavāda"
+      ],
+      "sanskrit_labels": [],
+      "description": "The view that ultimate reality or the spiritual realm is void; held unable to understand the variegated spiritual abode.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 8"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as the refuted voidist view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Daksa",
+      "label": "Dakṣa",
+      "type": "person",
+      "aliases": [
+        "Dakṣa Prajāpati"
+      ],
+      "sanskrit_labels": [
+        "Dakṣa"
+      ],
+      "description": "A prajāpati who, after being decapitated, was given a goat's head — cited as a factual depiction, not imagination.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 31"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly as example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VedicLiterature",
+      "label": "Vedic literature",
+      "type": "domain_concept",
+      "aliases": [
+        "Vedic literatures",
+        "śāstra"
+      ],
+      "sanskrit_labels": [],
+      "description": "The body of Vedic scripture which, contrary to modern misinterpretation, presents factual reality rather than allegory or mythology.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 33,35"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Central subject of the refutation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MythologyInterpretation",
+      "label": "Allegory/mythology interpretation of scripture",
+      "type": "refuted_view",
+      "aliases": [
+        "mythology",
+        "allegory"
+      ],
+      "sanskrit_labels": [],
+      "description": "The misinterpretation that Vedic literatures are allegories or mythology rather than factual accounts.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 33,34,35"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 33,35"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named as the refuted position.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BackToGodhead",
+      "label": "Back to Godhead magazine",
+      "type": "modern_concept",
+      "aliases": [
+        "BTG"
+      ],
+      "sanskrit_labels": [],
+      "description": "ISKCON's magazine, to carry articles presenting Kṛṣṇa conscious philosophy and pictures as fact and reality.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 30,31"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "720704_RC2_NEW_YORK_S01_INS_004"
+      ],
+      "domain_tags": [
+        "Media and Communication",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PresentationAsFact",
+      "label": "Presentation as fact (not speculation)",
+      "type": "domain_concept",
+      "aliases": [
+        "reality not imagination"
+      ],
+      "sanskrit_labels": [],
+      "description": "The principle that Kṛṣṇa conscious art, philosophy and writing present reality and fact, never speculation, imagination or mythology.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 31,35"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 31,33,35"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "720704_RC2_NEW_YORK_S01_INS_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as the guiding spirit for all work.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "720704_RC2_NEW_YORK_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "His planet is just like lotus flower.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "claim_text": "Lord Brahmā's planet (Brahmaloka) is shaped like a lotus flower.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 2,6",
+      "basis_chunk_ids": [
+        "720704_RC2_NEW_YORK_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversationally.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720704_RC2_NEW_YORK_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Just like Kṛṣṇa planet is also like lotus.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "claim_text": "Kṛṣṇa's planet (Kṛṣṇaloka) is also shaped like a lotus flower.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 4",
+      "basis_chunk_ids": [
+        "720704_RC2_NEW_YORK_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; Kṛṣṇa-tattva/dhāma sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720704_RC2_NEW_YORK_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "here in this material world the Brahmā's planet is the ultimate.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "claim_text": "In the material world, Brahmā's planet is the topmost (ultimate) planet.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 6",
+      "basis_chunk_ids": [
+        "720704_RC2_NEW_YORK_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversationally.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720704_RC2_NEW_YORK_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "in the spiritual world the ultimate planet is Kṛṣṇaloka.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "claim_text": "In the spiritual world, the topmost (ultimate) planet is Kṛṣṇaloka.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 6",
+      "basis_chunk_ids": [
+        "720704_RC2_NEW_YORK_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; Kṛṣṇa-dhāma sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720704_RC2_NEW_YORK_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "There are palaces, trees, everything. They are not voids.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "claim_text": "The spiritual abode contains palaces, trees and everything variegated; it is not void.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 8",
+      "basis_chunk_ids": [
+        "720704_RC2_NEW_YORK_S01_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated and supported by Brahma-saṁhitā 5.29.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720704_RC2_NEW_YORK_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The voidist cannot understand what is there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "claim_text": "The voidist (impersonalist) cannot understand what exists in the spiritual abode.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 8",
+      "basis_chunk_ids": [
+        "720704_RC2_NEW_YORK_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; refutational, sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720704_RC2_NEW_YORK_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Full. Not like bust. No. Just like Guru Mahārāja.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "claim_text": "Portraits of Prabhupāda and the ācāryas should be formal and full-figure (not bust-only), following the standard set for Guru Mahārāja.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turns 17,19",
+      "basis_chunk_ids": [
+        "720704_RC2_NEW_YORK_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Aesthetics and Divine Art"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct instruction in answer.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720704_RC2_NEW_YORK_S01_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "It is reality. It is not speculation. Nothing our activity is speculation or imaginary. Everything is fact.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "claim_text": "Everything in Kṛṣṇa conscious activity is reality and fact, not speculation or imagination.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 31",
+      "basis_chunk_ids": [
+        "720704_RC2_NEW_YORK_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720704_RC2_NEW_YORK_S01_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Dakṣa is with a goat's head. But they may not take it as imagination. That is possible. It is fact.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "claim_text": "The depiction of Dakṣa with a goat's head is a fact, not imagination, even though people may doubt it.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turn 31",
+      "basis_chunk_ids": [
+        "720704_RC2_NEW_YORK_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Example stated directly to illustrate the fact principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720704_RC2_NEW_YORK_S01_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "we are presenting facts, not mythology.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "claim_text": "The Vedic literatures are facts, not mythology or allegory; we present them as facts.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 33,35",
+      "basis_chunk_ids": [
+        "720704_RC2_NEW_YORK_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated refutation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720704_RC2_NEW_YORK_S01_CL_011",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "they have been instructed by rascals that all these Vedic literatures, they are allegories.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "claim_text": "People have been wrongly instructed by rascals that the Vedic literatures are mere allegories or mythology.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 33",
+      "basis_chunk_ids": [
+        "720704_RC2_NEW_YORK_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "720704_RC2_NEW_YORK_S01_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720704_RC2_NEW_YORK_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_Brahmaloka",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_MaterialWorld",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Brahmaloka described as topmost material planet.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "720704_RC2_NEW_YORK_S01_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "720704_RC2_NEW_YORK_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly quoted with marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "720704_RC2_NEW_YORK_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "720704_RC2_NEW_YORK_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Cosmology"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Bs 5.29 directly supports the variegatedness of the spiritual abode.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "720704_RC2_NEW_YORK_S01_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "Concept_Voidism",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The 'not void' claim directly refutes voidism.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "720704_RC2_NEW_YORK_S01_T019",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720704_RC2_NEW_YORK_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 19",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Aesthetics and Divine Art"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the portrait convention.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "720704_RC2_NEW_YORK_S01_T031",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720704_RC2_NEW_YORK_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 31",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn directly asserts the fact principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "720704_RC2_NEW_YORK_S01_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "720704_RC2_NEW_YORK_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 31",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Dakṣa example used to illustrate the fact principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "720704_RC2_NEW_YORK_S01_CL_010",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "Concept_MythologyInterpretation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 33,35",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim directly refutes the mythology interpretation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "RESIDES_ON",
+      "target_node_id": "Concept_Krishnaloka",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 4,6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa's planet named; non-standard verb RESIDES_ON flagged for review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; flagged in validation_warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_LordBrahma",
+      "source_node_type": "Concept",
+      "relationship_type": "RESIDES_ON",
+      "target_node_id": "Concept_Brahmaloka",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 1,6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Brahmā's situation on his planet referenced; non-standard verb flagged.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; flagged in validation_warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "720704_RC2_NEW_YORK_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "720704_RC2_NEW_YORK_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 2,4,6",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Aesthetics and Divine Art"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Lotus comparison illustrates the planet's form.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "720704_RC2_NEW_YORK_S01_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Daksa",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 31",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Dakṣa is the character of the referenced event.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_Krishnaloka",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_SpiritualWorld",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇaloka named as topmost planet of the spiritual world.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "720704_RC2_NEW_YORK_S01_INS_004",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_PresentationAsFact",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 31,35",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Media and Communication",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes the fact-based presentation principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_720704_RC2_NEW_YORK_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "720704_RC2_NEW_YORK_S01_T008",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "720704_RC2_NEW_YORK_S01_INS_004",
+      "source_node_type": "Instruction",
+      "relationship_type": "LINKED_TO_CONCEPT",
+      "target_node_id": "Concept_BackToGodhead",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 31",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction concerns Back to Godhead content.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "720704_RC2_NEW_YORK_S01_CL_010",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_VedicLiterature",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 33,35",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim characterises Vedic literature as factual.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720704_RC2_NEW_YORK_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "source_node_id": "720704_RC2_NEW_YORK_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "LINKED_TO_CONCEPT",
+      "target_node_id": "Concept_LotusFlower",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 2,4,6",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "720704_RC2_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Aesthetics and Divine Art"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy draws on the lotus-flower concept.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "720704_RC2_NEW_YORK_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 turns 2,4,6",
+      "canonical_source_reference": "Room Conversation with Yadurāṇī, New York, July 4, 1972, turns 2-6",
+      "raw_text_pointer": "720704_RC2_NEW_YORK_S01_T002/T004/T006",
+      "short_evidence_phrase": "His planet is just like lotus flower... Kṛṣṇa planet is also like lotus... Brahmā's planet is the ultimate... ultimate planet is Kṛṣṇaloka.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct transcript wording.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720704_RC2_NEW_YORK_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 8",
+      "canonical_source_reference": "Brahma-saṁhitā 5.29 (quoted)",
+      "raw_text_pointer": "720704_RC2_NEW_YORK_S01_T008",
+      "short_evidence_phrase": "Cintāmaṇi-prakara-sadmasu kalpa-vṛkṣa-lakṣāvṛteṣu [Bs. 5.29]. There are palaces, trees, everything. They are not voids.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted with explicit citation marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720704_RC2_NEW_YORK_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 turns 17,19",
+      "canonical_source_reference": "Room Conversation with Yadurāṇī, turns 17-19",
+      "raw_text_pointer": "720704_RC2_NEW_YORK_S01_T017/T019",
+      "short_evidence_phrase": "No, no. Formal... Full. Not like bust... Just like Guru Mahārāja.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct transcript wording.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720704_RC2_NEW_YORK_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 turn 31",
+      "canonical_source_reference": "Room Conversation with Yadurāṇī, turn 31",
+      "raw_text_pointer": "720704_RC2_NEW_YORK_S01_T031",
+      "short_evidence_phrase": "It is reality. It is not speculation... Everything is fact... Dakṣa is with a goat's head... It is fact.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct transcript wording.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720704_RC2_NEW_YORK_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 turns 33,35",
+      "canonical_source_reference": "Room Conversation with Yadurāṇī, turns 33-35",
+      "raw_text_pointer": "720704_RC2_NEW_YORK_S01_T033/T035",
+      "short_evidence_phrase": "instructed by rascals that all these Vedic literatures, they are allegories... we are presenting facts, not mythology.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct transcript wording.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "720704_RC2_NEW_YORK_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Brahma-saṁhitā",
+      "source_reference": "Brahma-saṁhitā 5.29",
+      "citation_text_or_pointer": "S01 turn 8",
+      "quoted_text_as_appears": "Cintāmaṇi-prakara-sadmasu kalpa-vṛkṣa-lakṣāvṛteṣu",
+      "quoted_text_iast": "cintāmaṇi-prakara-sadmasu kalpa-vṛkṣa-lakṣāvṛteṣu",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[Bs. 5.29]",
+      "appears_in_paragraph_id": "720704_RC2_NEW_YORK_S01_T008",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "720704_RC2_NEW_YORK_S01_T008"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritualWorld",
+        "Concept_Krishnaloka"
+      ],
+      "normalized_reference_candidate": "BS_5_29",
+      "quoted_source_work_type": "samhita",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "Cintāmaṇi-prakara-sadmasu",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Brahma-saṁhitā",
+      "canonical_passage_candidate_id": "BS_5_29",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse explicitly quoted (partial line) with citation marker; only first line present.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "720704_RC2_NEW_YORK_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Topmost planets shaped like a lotus flower",
+      "source_domain": "lotus flower (its shape)",
+      "target_domain": "the topmost planets of the material (Brahmaloka) and spiritual (Kṛṣṇaloka) worlds",
+      "analogy_summary": "The topmost planet of each world is likened in form to a lotus flower.",
+      "illustrates_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_001",
+        "720704_RC2_NEW_YORK_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_LotusFlower",
+        "Concept_Brahmaloka",
+        "Concept_Krishnaloka"
+      ],
+      "source_text_reference": "S01 turns 2,4,6",
+      "limitations": "A comparison of outward form/shape only; does not describe the full transcendental nature of the abodes.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison stated explicitly and repeatedly.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "720704_RC2_NEW_YORK_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Vedic literatures are allegory/mythology",
+      "view_summary": "The view, taught by 'rascals', that the Vedic literatures are mere allegories or mythology rather than factual accounts.",
+      "who_or_what_holds_view": "Modern misinterpreters ('rascals')",
+      "refuted_by_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_010"
+      ],
+      "corrected_view_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_008",
+        "720704_RC2_NEW_YORK_S01_CL_009"
+      ],
+      "source_text_reference": "S01 turns 33,35",
+      "refutation_reason": "The Vedic literatures present facts, not mythology; everything described is reality.",
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named and refuted.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "720704_RC2_NEW_YORK_S01_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "The spiritual realm is void",
+      "view_summary": "The voidist view that the ultimate spiritual reality is empty/void, lacking variegated features.",
+      "who_or_what_holds_view": "Voidists / impersonalists",
+      "refuted_by_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_005",
+        "720704_RC2_NEW_YORK_S01_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_005"
+      ],
+      "source_text_reference": "S01 turn 8",
+      "refutation_reason": "Brahma-saṁhitā 5.29 confirms palaces, trees and everything exist there; it is not void, and the voidist cannot understand it.",
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Voidism explicitly refuted with scriptural support.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "720704_RC2_NEW_YORK_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Paint Lord Brahmā on his lotus-shaped planet, depicting palaces, gardens and a throne.",
+      "basis_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_001",
+        "720704_RC2_NEW_YORK_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_LordBrahma",
+        "Concept_Brahmaloka"
+      ],
+      "source_text_reference": "S01 turns 2,6,8",
+      "application_domains": [
+        "devotional_art",
+        "temple_decoration"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Guidance given in response to painting questions.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "720704_RC2_NEW_YORK_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Make portraits of Prabhupāda and the ācāryas formal and full-figure, not bust-only, following the standard of Guru Mahārāja.",
+      "basis_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_007"
+      ],
+      "related_concept_ids": [],
+      "source_text_reference": "S01 turns 17,19",
+      "application_domains": [
+        "devotional_art"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct instruction.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "720704_RC2_NEW_YORK_S01_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "The big paintings to be sent to Māyāpur and Vṛndāvana should be five to six feet in size.",
+      "basis_claim_ids": [],
+      "related_concept_ids": [],
+      "source_text_reference": "S01 turns 20,21",
+      "application_domains": [
+        "devotional_art",
+        "temple_decoration"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct dimension confirmation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "720704_RC2_NEW_YORK_S01_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "preaching_application",
+      "instruction": "In Back to Godhead, insert articles and present philosophy and pictures as reality and fact — not speculation or mythology; this should be the spirit of all artists and writers.",
+      "basis_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_008",
+        "720704_RC2_NEW_YORK_S01_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_BackToGodhead",
+        "Concept_PresentationAsFact"
+      ],
+      "source_text_reference": "S01 turns 31,35",
+      "application_domains": [
+        "media",
+        "preaching_content",
+        "devotional_art",
+        "writing"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear directive on presentation spirit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "720704_RC2_NEW_YORK_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Brahmā, angry at the four Kumāras, creates Lord Śiva from his eyebrows",
+      "narrator_or_speaker": "Yadurāṇī",
+      "speaker_status": "disciple",
+      "story_summary": "Referenced by Yadurāṇī (relaying Muralīdhara's question): when Lord Brahmā became angry at the four Kumāras, Lord Śiva was created from between his eyebrows. Raised as context for a painting question.",
+      "characters_or_persons": [
+        "Lord Brahmā",
+        "the four Kumāras",
+        "Lord Śiva"
+      ],
+      "places": [
+        "Brahmaloka"
+      ],
+      "time_context": null,
+      "source_text_reference": "S01 turn 1",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_LordBrahma",
+        "Concept_Brahmaloka"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "720704_RC2_NEW_YORK_S01_IC_001"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "Narrated by an audience member as context, not by Prabhupāda; used to frame a question.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Stated by an audience member (non-authoritative); not independently confirmed within the target segment.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "720704_RC2_NEW_YORK_S01_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Dakṣa with a goat's head",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda references the depiction of Dakṣa with a goat's head as a factual event, used to illustrate that such pictures are reality and not imagination, even if people doubt it.",
+      "characters_or_persons": [
+        "Dakṣa"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "S01 turn 31",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_008",
+        "720704_RC2_NEW_YORK_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_Daksa",
+        "Concept_PresentationAsFact"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "720704_RC2_NEW_YORK_S01_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced directly by Prabhupāda as an example.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Mentioned briefly as an illustration; conversational authority (P0C).",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Cosmology",
+    "Theology / Bhagavat-tattva",
+    "Comparative Philosophy",
+    "Hermeneutics and Interpretation",
+    "Aesthetics and Divine Art",
+    "Media and Communication",
+    "Preaching and Mission Layer",
+    "History / Sacred History",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "720704_RC2_NEW_YORK_S01_SVF_001",
+      "topic": "Kṛṣṇa-tattva / spiritual dhāma (Kṛṣṇaloka)",
+      "related_node_ids": [
+        "Concept_Krishnaloka",
+        "720704_RC2_NEW_YORK_S01_CL_002",
+        "720704_RC2_NEW_YORK_S01_CL_004",
+        "720704_RC2_NEW_YORK_S01_CL_005"
+      ],
+      "reason": "Statements about Kṛṣṇa's abode are tattva-sensitive and stated conversationally (P0C); require senior review before any doctrinal use.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "720704_RC2_NEW_YORK_S01_SVF_002",
+      "topic": "Refutation of voidism/impersonalism",
+      "related_node_ids": [
+        "720704_RC2_NEW_YORK_S01_RV_002",
+        "720704_RC2_NEW_YORK_S01_CL_006"
+      ],
+      "reason": "Comparative-philosophy refutation; confirm phrasing is faithful and context-appropriate.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered, causal, or stage-by-stage sequence is present in the target segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "quoted_translation",
+      "description": "Only the opening line of Brahma-saṁhitā 5.29 is quoted; no Devanagari or translation appears in the transcript.",
+      "impact": "low",
+      "action_required": "later citation-registry normalization may attach the full verse."
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "timestamp_start/timestamp_end",
+      "description": "No timestamps provided in input; segment identity preserved via segment_id and turn ids.",
+      "impact": "low",
+      "action_required": "later timestamp alignment."
+    },
+    {
+      "gap_type": "authority_profile",
+      "layer_or_field": "input speaker_turns authority_code",
+      "description": "Input speaker_turns marked Prabhupāda turns as P0B, but the RC (room conversation) manifest authority is P0C; extracted nodes follow P0C per the authority-inheritance rule.",
+      "impact": "medium",
+      "action_required": "human confirmation of authority tier."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns carried authority_code P0B for Prabhupāda turns, but this unit is a room conversation (RC2), whose manifest/metadata authority is P0C. All extracted nodes were emitted as P0C per the authority-inheritance rule (RC*/MW/IV = P0C, cannot define siddhānta).",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Kṛṣṇa-tattva and spiritual-dhāma statements (Kṛṣṇaloka) and a voidism refutation are present; senior review advised on related nodes.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verb RESIDES_ON (REL_010, REL_011) is outside the registered controlled vocabulary; proposed as a candidate for the registry.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "RISKY_SIDDHANTA_PHRASE",
+      "detail": "Statements about Kṛṣṇa's abode derive from a conversation (P0C); must not be used to define siddhānta without higher-authority (P0A/S1) confirmation. Bs 5.29 citation provided as supporting authority.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "process_chains, question_nodes-derived process, and cross_segment_link_candidates are empty; reasons recorded in source_gap_report / quality_report (single segment, no sequence, no other segments).",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 8,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Non-standard relationship verb RESIDES_ON used for two concept-to-concept edges; proposed for registry review.",
+      "Input turn authority (P0B) overridden to P0C per RC authority-inheritance rule."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "720704_RC2_NEW_YORK_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "720704_RC2_NEW_YORK_S01_T001",
+      "question_text_or_pointer": "Should we paint Lord Brahmā on his planet (given he is situated on his lotus)?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "720704_RC2_NEW_YORK_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 1",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "720704_RC2_NEW_YORK_S01_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "720704_RC2_NEW_YORK_S01_T007",
+      "question_text_or_pointer": "Would we depict palaces, garden scenes, and Lord Brahmā on his throne?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "720704_RC2_NEW_YORK_S01_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 7",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "720704_RC2_NEW_YORK_S01_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "720704_RC2_NEW_YORK_S01_T016",
+      "question_text_or_pointer": "Should portraits stick to formal positions or is an informal (head-and-chest) pose acceptable?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "720704_RC2_NEW_YORK_S01_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turns 11,16",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "720704_RC2_NEW_YORK_S01_Q_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "720704_RC2_NEW_YORK_S01_T020",
+      "question_text_or_pointer": "How big should the big paintings for Māyāpur and Vṛndāvana be — five or six feet?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "720704_RC2_NEW_YORK_S01_ANS_004"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 20",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience clarification question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "720704_RC2_NEW_YORK_S01_Q_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "720704_RC2_NEW_YORK_S01_T030",
+      "question_text_or_pointer": "To present more philosophy in Back to Godhead, should it be made more sophisticated or presented in the easiest way?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "720704_RC2_NEW_YORK_S01_ANS_005"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 30",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "720704_RC2_NEW_YORK_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "answered_by_turn_id": "720704_RC2_NEW_YORK_S01_T002",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "720704_RC2_NEW_YORK_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_001",
+        "720704_RC2_NEW_YORK_S01_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turns 2,6",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer; his planet is lotus-shaped (paint him there).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "720704_RC2_NEW_YORK_S01_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "answered_by_turn_id": "720704_RC2_NEW_YORK_S01_T008",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "720704_RC2_NEW_YORK_S01_Q_002"
+      ],
+      "basis_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_005"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 8",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Confirms palaces, trees, everything (Bs 5.29).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "720704_RC2_NEW_YORK_S01_ANS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "answered_by_turn_id": "720704_RC2_NEW_YORK_S01_T019",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "720704_RC2_NEW_YORK_S01_Q_003"
+      ],
+      "basis_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turns 17,19",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer: formal, full, not bust.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "720704_RC2_NEW_YORK_S01_ANS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "answered_by_turn_id": "720704_RC2_NEW_YORK_S01_T021",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "720704_RC2_NEW_YORK_S01_Q_004"
+      ],
+      "basis_claim_ids": [],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 21",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer: five, six feet.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "720704_RC2_NEW_YORK_S01_ANS_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720704_RC2_NEW_YORK_S01"
+      ],
+      "answered_by_turn_id": "720704_RC2_NEW_YORK_S01_T031",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "720704_RC2_NEW_YORK_S01_Q_005"
+      ],
+      "basis_claim_ids": [
+        "720704_RC2_NEW_YORK_S01_CL_008",
+        "720704_RC2_NEW_YORK_S01_CL_010"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turns 31,33,35",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Answer: present everything as reality/fact, not speculation or mythology.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [],
+  "emergent_discoveries": {
+    "discovery_summary": "No field of knowledge, node subtype, relationship type, or chunk/claim type genuinely unrepresentable by the current schema emerged; the only novelty was a RESIDES_ON concept-edge verb, handled as a relationship-vocabulary warning rather than a schema gap.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "RESIDES_ON",
+        "description": "A personality/deity has their abode on a particular planet or realm.",
+        "direction_rule": "person/deity -> place of residence",
+        "closest_existing_relationship_type": "PART_OF / MANIFESTS_AS",
+        "reason_for_addition": "Existing concept-to-concept verbs do not cleanly express a personality's residence on a planet; PART_OF is for membership, not dwelling.",
+        "example_edges_in_this_target_segment": [
+          "Concept_Krishna RESIDES_ON Concept_Krishnaloka",
+          "Concept_LordBrahma RESIDES_ON Concept_Brahmaloka"
+        ],
+        "source_text_reference": "S01 turns 1,4,6",
+        "evidence_span_or_pointer": "His planet is just like lotus flower... Just like Kṛṣṇa planet is also like lotus.",
+        "confidence_score_percent": 70,
+        "senior_review_required": true,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "720704_RC2_NEW_YORK_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped IDs use the 720704_RC2_NEW_YORK_S01 prefix. Canonical global concept IDs (Concept_*) intentionally use the global registry naming per P0.5."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_010 and REL_011 use the non-standard verb RESIDES_ON; direction (deity->abode) validated, verb pending registry review."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Kṛṣṇa's planet/abode statements spoken conversationally (P0C) — must not define siddhānta without higher-authority confirmation.",
+      "Refutation of voidism — confirm faithful phrasing."
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Attribute cosmological/dhāma statements to this room conversation (P0C) and corroborate with Brahma-saṁhitā 5.29 / Prabhupāda's books before any doctrinal use.",
+    "notes": "No critical siddhānta error detected; items are context-sensitivity flags, not doctrinal violations."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation; overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-10-31T16:44:41"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human confirmation of authority tier: input turns carried P0B while this RC unit is P0C; extraction follows P0C per inheritance rule.",
+      "Review the non-standard RESIDES_ON relationship verb for registry adoption or remapping."
+    ],
+    "minor_improvements": [
+      "Attach full Brahma-saṁhitā 5.29 text/translation during citation-registry normalization.",
+      "Add timestamps once audio alignment is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

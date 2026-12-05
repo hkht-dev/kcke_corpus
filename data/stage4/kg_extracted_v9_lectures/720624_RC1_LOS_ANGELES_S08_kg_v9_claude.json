@@ -1,0 +1,3445 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_720624_RC1_LOS_ANGELES_S08",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 97,
+    "extraction_version": "KCKE_Dialogue_Extraction_Prompt_v1_0",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "720624_RC1_LOS_ANGELES_S08",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "720624_RC1_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_720624_RC1_LOS_ANGELES_S08",
+    "lecture_id": "720624_RC1_LOS_ANGELES",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "720624_RC1_LOS_ANGELES_S08",
+    "segment_index": 8,
+    "total_segments": 8,
+    "previous_segment_id": "720624_RC1_LOS_ANGELES_S07",
+    "next_segment_id": null,
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 720624_RC1_LOS_ANGELES_S08>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 720624_RC1_LOS_ANGELES_S08>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": "conclusion",
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English room conversation with a quoted Sanskrit verse (BG 18.65) and scattered Sanskrit terms (prasāda, Rādhā-Kṛṣṇa).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); Guest (1), Devotee (audience)",
+    "section_type": "qa_segment",
+    "date": "1972-06-24",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "720624_RC1_LOS_ANGELES / segment S08",
+    "canonical_source_reference": "Room Conversation, Los Angeles, June 24, 1972 — segment 8",
+    "raw_text_ref": "720624_RC1_LOS_ANGELES_S08",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "contextual_only",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "720624_RC1_LOS_ANGELES",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1972-06-24",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "720624_RC1_LOS_ANGELES_S08",
+    "segment_index": 8,
+    "boundary_type": "conversation_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Guest (1) and Prabhupāda exchange: pastoral counsel to a confused Catholic guest from Fresno on how to develop love of God, come to/live near the temple, and awaken natural love of God through deity worship; concludes with BG 18.65.",
+    "verse_refs": [
+      "BG_18_65"
+    ],
+    "segment_discussed_refs": [
+      "BG_18_65"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "BG_18_65"
+    ],
+    "basis_ref_confidence_score_percent": 90,
+    "speaker_turns": [
+      {
+        "turn_id": "720624_RC1_LOS_ANGELES_S08_T001",
+        "speaker": "Guest (1)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Pardon?",
+        "source_text_reference": "S08 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720624_RC1_LOS_ANGELES_S08_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Why you are asking me? You can judge.",
+        "source_text_reference": "S08 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720624_RC1_LOS_ANGELES_S08_T003",
+        "speaker": "Guest (1)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oh. Well, because I have been very confused for the last eight months.",
+        "source_text_reference": "S08 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720624_RC1_LOS_ANGELES_S08_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Why should you be confused? ... test yourself whether I am loving God or loving dog ... You love God, that's all. ... We are teaching, 'Love God'.",
+        "source_text_reference": "S08 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720624_RC1_LOS_ANGELES_S08_T005",
+        "speaker": "Guest (1)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "To love God in Kṛṣṇa consciousness you have to chant and follow the four regulative principles and then have association, which practically means living in a temple. I'm from Fresno and there is no temple, so it's very difficult.",
+        "source_text_reference": "S08 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720624_RC1_LOS_ANGELES_S08_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So why don't you come to the temple? Live near the temple.",
+        "source_text_reference": "S08 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720624_RC1_LOS_ANGELES_S08_T007",
+        "speaker": "Guest (1)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "[laughs] I tried that.",
+        "source_text_reference": "S08 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720624_RC1_LOS_ANGELES_S08_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You live near the temple if you cannot live with us.",
+        "source_text_reference": "S08 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720624_RC1_LOS_ANGELES_S08_T009",
+        "speaker": "Guest (1)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Uh huh.",
+        "source_text_reference": "S08 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720624_RC1_LOS_ANGELES_S08_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Take an apartment near the temple, join temple service, and you will learn everything automatically. You live fortnight with us, you will love God. Fortnight, give a try, fortnight.",
+        "source_text_reference": "S08 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720624_RC1_LOS_ANGELES_S08_T011",
+        "speaker": "Guest (1)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Pardon?",
+        "source_text_reference": "S08 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720624_RC1_LOS_ANGELES_S08_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Fortnight one, fifteen days. You live with us, and you will learn how to love God.",
+        "source_text_reference": "S08 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720624_RC1_LOS_ANGELES_S08_T013",
+        "speaker": "Guest (1)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I did that, your Grace, for three weeks I did.",
+        "source_text_reference": "S08 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720624_RC1_LOS_ANGELES_S08_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "to love God is not difficult because that is natural ... mother and son ... the original love revives immediately. ... That is the purpose of temple. There is God, Radha-Kṛṣṇa ... the original love of God awakens. man-manā bhava mad-bhakto / mad-yājī māṁ namaskuru (Bg. 18.65) ... Very easy. It doesn't require much education, Ph.D. title, nothing.",
+        "source_text_reference": "S08 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720624_RC1_LOS_ANGELES_S08_T015",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Jaya, Prabhupāda.",
+        "source_text_reference": "S08 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720624_RC1_LOS_ANGELES_S08_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "So, Hare Kṛṣṇa. [end]",
+        "source_text_reference": "S08 turn 16",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "720624_RC1_LOS_ANGELES_S08",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_720624_RC1_LOS_ANGELES_S08",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation LA 1972-06-24 segment 8",
+      "work_id": "720624_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "parent_node_id": "720624_RC1_LOS_ANGELES",
+      "source_text_reference": "segment S08",
+      "canonical_source_reference": "Room Conversation, LA, 1972-06-24, seg 8",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity explicit in input manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720624_RC1_LOS_ANGELES_S08_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — you can judge",
+      "work_id": "720624_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "parent_node_id": "LECTURE_720624_RC1_LOS_ANGELES_S08",
+      "source_text_reference": "S08 turn 2",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720624_RC1_LOS_ANGELES_S08_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — love God not dog, any means",
+      "work_id": "720624_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "parent_node_id": "LECTURE_720624_RC1_LOS_ANGELES_S08",
+      "source_text_reference": "S08 turn 4",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720624_RC1_LOS_ANGELES_S08_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — join temple service, learn automatically",
+      "work_id": "720624_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "parent_node_id": "LECTURE_720624_RC1_LOS_ANGELES_S08",
+      "source_text_reference": "S08 turn 10",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720624_RC1_LOS_ANGELES_S08_T014",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — love of God is natural, deity worship, BG 18.65",
+      "work_id": "720624_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 14,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "parent_node_id": "LECTURE_720624_RC1_LOS_ANGELES_S08",
+      "source_text_reference": "S08 turn 14",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; central teaching turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720624_RC1_LOS_ANGELES_S08_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "BG 18.65 quoted",
+      "work_id": "BG",
+      "chapter_id": "BG_18",
+      "verse_id": "BG_18_65",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "parent_node_id": "720624_RC1_LOS_ANGELES_S08_T014",
+      "source_text_reference": "S08 turn 14",
+      "canonical_source_reference": "Bhagavad-gītā As It Is 18.65",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Verse and reference explicitly recited.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "720624_RC1_LOS_ANGELES_S08_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Why you are asking me? You can judge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "parent_ref": "720624_RC1_LOS_ANGELES_S08_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Why you are asking me? You can judge.",
+      "source_text_reference": "S08 turn 2",
+      "summary": "One can personally judge/test a spiritual path rather than depending on another's verdict.",
+      "answers_questions": [
+        "How do I know which is the best path / am I progressing?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_001"
+      ],
+      "relationship_ids": [
+        "720624_RC1_LOS_ANGELES_S08_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "720624_RC1_LOS_ANGELES_S08_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated conversational instruction.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720624_RC1_LOS_ANGELES_S08_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "test yourself whether I'm increasing my love of God or increasing love of dog. People are generally in love of dog, especially in your country. Everyone has got a pet dog. And we are preaching not dog, but God, that is the difference.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "parent_ref": "720624_RC1_LOS_ANGELES_S08_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "If you really want to love God, so you can test yourself whether I'm increasing my love of God or increasing love of dog. People are generally in love of dog, especially in your country. Everyone has got a pet dog. And we are preaching not dog, but God, that is the difference.",
+      "source_text_reference": "S08 turn 4",
+      "summary": "People are generally absorbed in material affection ('love of dog'), especially in America; the mission preaches love of God; one should test whether one is increasing love of God.",
+      "answers_questions": [
+        "What is the real criterion of a spiritual path?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Psychology",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_002"
+      ],
+      "relationship_ids": [
+        "720624_RC1_LOS_ANGELES_S08_REL_002",
+        "720624_RC1_LOS_ANGELES_S08_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "720624_RC1_LOS_ANGELES_S08_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; 'God/dog' is a rhetorical contrast.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720624_RC1_LOS_ANGELES_S08_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "our point of view is that you love God, never mind whatever the means, whether Christian means or Jewish means or any means, Hindu means, Muslim means, it doesn't matter. You love God, that's all. ... We are teaching, 'Love God'.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "parent_ref": "720624_RC1_LOS_ANGELES_S08_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "And our point of view is that you love God, never mind whatever the means, whether Christian means or Jewish means or any means, Hindu means, Muslim means, it doesn't matter. You love God, that's all. Somehow or other you come to that point. That is our missionary activities. We are teaching, 'Love God'.",
+      "source_text_reference": "S08 turn 4",
+      "summary": "The mission of Kṛṣṇa consciousness is to teach love of God; the particular religious means does not matter so long as one actually develops love of God.",
+      "answers_questions": [
+        "Does one have to abandon one's own religion to love God?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Bhakti Science",
+        "Preaching and Mission Layer",
+        "Soteriology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_003"
+      ],
+      "relationship_ids": [
+        "720624_RC1_LOS_ANGELES_S08_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated but doctrinally sensitive; must be read with the 'judge by result' qualification Prabhupāda gives in S07.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720624_RC1_LOS_ANGELES_S08_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Take an apartment near the temple, join temple service, and you will learn everything automatically. You live fortnight with us, you will love God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "parent_ref": "720624_RC1_LOS_ANGELES_S08_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "So why don't you come to the temple? Live near the temple. ... Take an apartment near the temple, join temple service, and you will learn everything automatically. You live fortnight with us, you will love God. Fortnight, give a try. ... You live with us, and you will learn how to love God.",
+      "source_text_reference": "S08 turns 6, 8, 10, 12",
+      "summary": "Practical counsel: come to / live near the temple, join temple service, and by even a fortnight of association one will learn Kṛṣṇa consciousness automatically and come to love God.",
+      "answers_questions": [
+        "How can I practice if there is no temple in my town?"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_004"
+      ],
+      "relationship_ids": [
+        "720624_RC1_LOS_ANGELES_S08_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "720624_RC1_LOS_ANGELES_S08_INS_002"
+      ],
+      "story_or_event_ids": [
+        "720624_RC1_LOS_ANGELES_S08_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated pastoral instruction across several turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720624_RC1_LOS_ANGELES_S08_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "to love God is not difficult because that is natural. Just like father and the son or mother and the son, the love is already there, fixed up. The son may forget, but the mother does not forget. But as soon as the mother and son comes together, the original love revives immediately.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "parent_ref": "720624_RC1_LOS_ANGELES_S08_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "So it is very easy. Just like to love God is not difficult because that is natural. Just like father and the son or mother and the son, the love is already there, fixed up. The son may forget, but the mother does not forget. But as soon as the mother and son comes together, the original love revives immediately.",
+      "source_text_reference": "S08 turn 14",
+      "summary": "Love of God is natural and already present (dormant), like mother-child love that revives on reunion even if the child forgot.",
+      "answers_questions": [
+        "Is loving God hard to attain?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Spiritual Psychology of Love",
+        "Psychology"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_005"
+      ],
+      "relationship_ids": [
+        "720624_RC1_LOS_ANGELES_S08_REL_005",
+        "720624_RC1_LOS_ANGELES_S08_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated analogy and claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720624_RC1_LOS_ANGELES_S08_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "love of Godhead is natural. So by somehow or other you come near God, then you again love God. That is the purpose of temple. There is God, Radha-Kṛṣṇa, living. We are giving Him everything, we are dressing Him, we are bathing Him, cleansing, we are praying, we are offering obeisances, in this way, the original love of God awakens.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "parent_ref": "720624_RC1_LOS_ANGELES_S08_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Similarly, love of Godhead is natural. So by somehow or other you come near God, then you again love God. That is the purpose of temple. There is God, Radha-Kṛṣṇa, living. We are giving Him everything, we are dressing Him, we are bathing Him, cleansing, we are praying, we are offering obeisances, in this way, the original love of God awakens. By this process.",
+      "source_text_reference": "S08 turn 14",
+      "summary": "Coming near God is the purpose of the temple; the Deity Rādhā-Kṛṣṇa is served (dressing, bathing, cleansing, praying, offering obeisances) and by this process the living being's original love of God awakens.",
+      "answers_questions": [
+        "What is the purpose of the temple and Deity worship?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_006"
+      ],
+      "relationship_ids": [
+        "720624_RC1_LOS_ANGELES_S08_REL_006",
+        "720624_RC1_LOS_ANGELES_S08_REL_010"
+      ],
+      "process_chain_ids": [
+        "720624_RC1_LOS_ANGELES_S08_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated teaching on Deity worship and purpose of temple.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720624_RC1_LOS_ANGELES_S08_IC_007",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Chunk is a quoted scripture occurrence (BG 18.65); its content is represented structurally as a scriptural_source_node, not as a conversational claim.",
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "man-manā bhava mad-bhakto / mad-yājī māṁ namaskuru",
+      "english_rendering_for_retrieval": "Always think of Me, become My devotee, worship Me, offer Me your obeisances, and you become God conscious.",
+      "english_rendering_authority_code": "P0A",
+      "english_rendering_is_evidence": true,
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "parent_ref": "720624_RC1_LOS_ANGELES_S08_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "man-manā bhava mad-bhakto / mad-yājī māṁ namaskuru [Bg. 18.65] — 'Always think of Me, become My devotee, worship Me, offer Me your obeisances, and you become God conscious.'",
+      "source_text_reference": "S08 turn 14",
+      "summary": "Prabhupāda recites BG 18.65 to show that thinking of, becoming devotee of, worshiping, and offering obeisances to Kṛṣṇa makes one God conscious.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "720624_RC1_LOS_ANGELES_S08_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "720624_RC1_LOS_ANGELES_S08_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited with explicit reference and translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720624_RC1_LOS_ANGELES_S08_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Very easy. It doesn't require much education, Ph.D. title, nothing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "parent_ref": "720624_RC1_LOS_ANGELES_S08_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Very easy. It doesn't require much education, Ph.D. title, nothing.",
+      "source_text_reference": "S08 turn 14",
+      "summary": "The process of awakening love of God is very easy and does not require high material education such as a Ph.D.",
+      "answers_questions": [
+        "Does one need advanced education to love God?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology",
+        "Education"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_007"
+      ],
+      "relationship_ids": [
+        "720624_RC1_LOS_ANGELES_S08_REL_007",
+        "720624_RC1_LOS_ANGELES_S08_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "720624_RC1_LOS_ANGELES_S08_CT_manmana_bhava",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "man-manā bhava mad-bhakto mad-yājī māṁ namaskuru",
+      "legacy_transliteration": null,
+      "base_form": null,
+      "english_gloss": "Always think of Me, become My devotee, worship Me, offer Me your obeisances",
+      "grammar_note": "Imperative instruction from BG 18.65 (first line/portion as recited).",
+      "source_text_reference": "S08 turn 14",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_DeityWorship",
+        "Concept_GodConsciousness"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Recited verse; no word-for-word synonym line present, so preserved as a compound/quoted term.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720624_RC1_LOS_ANGELES_S08_TT_radhakrishna",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Rādhā-Kṛṣṇa",
+      "legacy_transliteration": "Radha-Krishna",
+      "base_form": "Rādhā-Kṛṣṇa",
+      "english_gloss": "The Deity of Rādhā and Kṛṣṇa worshiped in the temple",
+      "grammar_note": null,
+      "source_text_reference": "S08 turn 14",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_RadhaKrishna",
+        "Concept_DeityWorship"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named Deity spoken in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720624_RC1_LOS_ANGELES_S08_TT_prasada",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "prasāda",
+      "legacy_transliteration": "prasada",
+      "base_form": "prasāda",
+      "english_gloss": "Sanctified food offered to the Lord; mercy",
+      "grammar_note": null,
+      "source_text_reference": "S08 turn 14",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken in the segment ('give them little prasāda').",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_LoveOfGodhead",
+      "label": "Love of Godhead (prema / love of God)",
+      "type": "state",
+      "aliases": [
+        "love of God",
+        "love of Godhead"
+      ],
+      "sanskrit_labels": [
+        "prema"
+      ],
+      "description": "The natural, dormant loving relationship of the living being with God, which is the goal of all religion and revives when one comes near God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "720624_RC1_LOS_ANGELES_S08_IC_003",
+        "720624_RC1_LOS_ANGELES_S08_IC_005",
+        "720624_RC1_LOS_ANGELES_S08_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_003",
+        "720624_RC1_LOS_ANGELES_S08_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "720624_RC1_LOS_ANGELES_S08_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LoveOfGodhead",
+        "Concept_Prema"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept repeatedly named.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialAffection",
+      "label": "Material affection ('love of dog')",
+      "type": "state",
+      "aliases": [
+        "love of dog",
+        "material attachment"
+      ],
+      "sanskrit_labels": [],
+      "description": "Affection directed toward material objects and bodies (exemplified by attachment to a pet dog) rather than toward God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "720624_RC1_LOS_ANGELES_S08_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialAttachment"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Expressed via the God/dog contrast.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DeityWorship",
+      "label": "Deity worship of Rādhā-Kṛṣṇa (arcana)",
+      "type": "practice",
+      "aliases": [
+        "Deity service",
+        "arcana"
+      ],
+      "sanskrit_labels": [
+        "arcana"
+      ],
+      "description": "Temple worship of the installed Deity — dressing, bathing, cleansing, praying, offering obeisances — by which the dormant love of God awakens.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "720624_RC1_LOS_ANGELES_S08_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "720624_RC1_LOS_ANGELES_S08_TT_radhakrishna"
+      ],
+      "defined_by_claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "720624_RC1_LOS_ANGELES_S08_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Arcana",
+        "Concept_DeityWorship"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Process of Deity service explicitly described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TempleService",
+      "label": "Temple service / association with devotees",
+      "type": "practice",
+      "aliases": [
+        "temple service",
+        "association",
+        "sādhu-saṅga"
+      ],
+      "sanskrit_labels": [
+        "sādhu-saṅga"
+      ],
+      "description": "Joining temple service and living near/with devotees, by which one learns Kṛṣṇa consciousness automatically.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "720624_RC1_LOS_ANGELES_S08_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "720624_RC1_LOS_ANGELES_S08_INS_002"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SadhuSanga",
+        "Concept_TempleService"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly recommended practice.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Temple",
+      "label": "Temple",
+      "type": "place",
+      "aliases": [
+        "mandira"
+      ],
+      "sanskrit_labels": [],
+      "description": "The temple where the Deity resides; its purpose is to bring one near God so that love of God revives.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "720624_RC1_LOS_ANGELES_S08_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "720624_RC1_LOS_ANGELES_S08_INS_002"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Temple"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Named with stated purpose.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RadhaKrishna",
+      "label": "Rādhā-Kṛṣṇa (the Deity / Supreme Lord)",
+      "type": "theological_entity",
+      "aliases": [
+        "Radha-Krishna",
+        "God"
+      ],
+      "sanskrit_labels": [
+        "Rādhā-Kṛṣṇa"
+      ],
+      "description": "The Supreme Lord worshiped in the temple as the Deity of Rādhā and Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "720624_RC1_LOS_ANGELES_S08_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "720624_RC1_LOS_ANGELES_S08_TT_radhakrishna"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_RadhaKrishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named Deity; Kṛṣṇa-tattva sensitivity flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GodConsciousness",
+      "label": "God consciousness / Kṛṣṇa consciousness",
+      "type": "state",
+      "aliases": [
+        "Kṛṣṇa consciousness",
+        "God conscious"
+      ],
+      "sanskrit_labels": [],
+      "description": "The awakened consciousness of always thinking of and serving God, which is the result of the devotional process.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "720624_RC1_LOS_ANGELES_S08_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "720624_RC1_LOS_ANGELES_S08_PC_001"
+      ],
+      "related_instruction_ids": [
+        "720624_RC1_LOS_ANGELES_S08_INS_003"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Referenced as the result (via BG 18.65 translation).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NaturalDormantLove",
+      "label": "Natural dormant love for God",
+      "type": "state",
+      "aliases": [
+        "original love",
+        "fixed-up love"
+      ],
+      "sanskrit_labels": [],
+      "description": "The eternal, already-present love between the living being and God that may be forgotten but revives upon reunion, as a child's love for its mother.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "720624_RC1_LOS_ANGELES_S08_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DormantLoveOfGod"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Stated via the natural-love teaching and analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Fresno",
+      "label": "Fresno (California)",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The town the guest is from, where there is no temple — context for her practical difficulty.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "720624_RC1_LOS_ANGELES_S08_ST_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Fresno"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Place named by the guest (non-authoritative context).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "720624_RC1_LOS_ANGELES_S08_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Why you are asking me? You can judge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "claim_text": "One can personally judge and test for oneself whether a given path is genuine, rather than depending on another's verdict.",
+      "claim_type": "practical",
+      "source_text_reference": "S08 turn 2",
+      "basis_chunk_ids": [
+        "720624_RC1_LOS_ANGELES_S08_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; conversational authority (P0C).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720624_RC1_LOS_ANGELES_S08_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "People are generally in love of dog, especially in your country ... we are preaching not dog, but God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "claim_text": "People are generally absorbed in material affection ('love of dog'), especially in America; the Kṛṣṇa consciousness mission preaches love of God, and one should test whether one is increasing love of God.",
+      "claim_type": "psychological",
+      "source_text_reference": "S08 turn 4",
+      "basis_chunk_ids": [
+        "720624_RC1_LOS_ANGELES_S08_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; rhetorical God/dog contrast.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720624_RC1_LOS_ANGELES_S08_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "you love God, never mind whatever the means, whether Christian means or Jewish means or any means, Hindu means, Muslim means, it doesn't matter. ... We are teaching, 'Love God'.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "claim_text": "The mission of Kṛṣṇa consciousness is to teach love of God; the particular religious means (Christian, Jewish, Hindu, Muslim) does not matter so long as one actually develops love of God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 4",
+      "basis_chunk_ids": [
+        "720624_RC1_LOS_ANGELES_S08_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Soteriology",
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated but doctrinally sensitive; the preceding segment (S07) qualifies that the means is validated by the result (actual love of God), which must be carried over in review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720624_RC1_LOS_ANGELES_S08_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Take an apartment near the temple, join temple service, and you will learn everything automatically. You live fortnight with us, you will love God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "claim_text": "By living near/with devotees and joining temple service — even for a fortnight — one learns Kṛṣṇa consciousness automatically and comes to love God.",
+      "claim_type": "practical",
+      "source_text_reference": "S08 turns 10, 12",
+      "basis_chunk_ids": [
+        "720624_RC1_LOS_ANGELES_S08_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated pastoral counsel.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720624_RC1_LOS_ANGELES_S08_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "to love God is not difficult because that is natural ... the original love revives immediately.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "claim_text": "Love of God is natural and already present (dormant); though forgotten, it revives immediately upon coming near God, just as mother-child love revives on reunion.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 14",
+      "basis_chunk_ids": [
+        "720624_RC1_LOS_ANGELES_S08_IC_005"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with supporting analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720624_RC1_LOS_ANGELES_S08_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "There is God, Radha-Kṛṣṇa, living. We are giving Him everything ... in this way, the original love of God awakens.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "claim_text": "The purpose of the temple is to bring one near God; by serving the Deity Rādhā-Kṛṣṇa (dressing, bathing, cleansing, praying, offering obeisances) the living being's original love of God awakens.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 14",
+      "basis_chunk_ids": [
+        "720624_RC1_LOS_ANGELES_S08_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_003",
+        "720624_RC1_LOS_ANGELES_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; supported by recited BG 18.65.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720624_RC1_LOS_ANGELES_S08_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Very easy. It doesn't require much education, Ph.D. title, nothing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "claim_text": "The process of awakening love of God (as given in BG 18.65) is very easy and does not require high material education such as a Ph.D.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 14",
+      "basis_chunk_ids": [
+        "720624_RC1_LOS_ANGELES_S08_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology",
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "720624_RC1_LOS_ANGELES_S08_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720624_RC1_LOS_ANGELES_S08_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "720624_RC1_LOS_ANGELES_S08_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720624_RC1_LOS_ANGELES_S08_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "720624_RC1_LOS_ANGELES_S08_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720624_RC1_LOS_ANGELES_S08_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the claim; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Read with S07 qualification (means validated by result).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "720624_RC1_LOS_ANGELES_S08_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720624_RC1_LOS_ANGELES_S08_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "720624_RC1_LOS_ANGELES_S08_T014",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720624_RC1_LOS_ANGELES_S08_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_006",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "720624_RC1_LOS_ANGELES_S08_T014",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720624_RC1_LOS_ANGELES_S08_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "720624_RC1_LOS_ANGELES_S08_T014",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720624_RC1_LOS_ANGELES_S08_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "LECTURE_720624_RC1_LOS_ANGELES_S08",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "720624_RC1_LOS_ANGELES_S08_T014",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S08 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_009",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "720624_RC1_LOS_ANGELES_S08_T014",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "720624_RC1_LOS_ANGELES_S08_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S08 turn 14",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_010",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "720624_RC1_LOS_ANGELES_S08_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "720624_RC1_LOS_ANGELES_S08_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 14",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse cited to support the Deity-worship/God-consciousness teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "720624_RC1_LOS_ANGELES_S08_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "720624_RC1_LOS_ANGELES_S08_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 14",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_002"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly used to illustrate natural, revivable love.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "720624_RC1_LOS_ANGELES_S08_ANALOGY_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "720624_RC1_LOS_ANGELES_S08_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 4",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "God/dog contrast used rhetorically to illustrate misdirected affection.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "720624_RC1_LOS_ANGELES_S08_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "720624_RC1_LOS_ANGELES_S08_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S08 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim counters the notion that high education is needed to love God.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_C1",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "Concept_LoveOfGodhead",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_MaterialAffection",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "God vs dog contrast stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_C2",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "Concept_DeityWorship",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_LoveOfGodhead",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Deity service stated to awaken love of God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_C3",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "Concept_TempleService",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_LoveOfGodhead",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Joining temple service stated to lead to loving God.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_C4",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "Concept_LoveOfGodhead",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_GodConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn 14",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied by BG 18.65 (worship → become God conscious).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_C5",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "Concept_TempleService",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_Temple",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turns 10, 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "high",
+      "confidence_reason": "Temple service occurs within the temple.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_C6",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "Concept_DeityWorship",
+      "source_node_type": "Concept",
+      "relationship_type": "DIRECTED_TOWARD",
+      "target_node_id": "Concept_RadhaKrishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Deity service is of Rādhā-Kṛṣṇa; Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb DIRECTED_TOWARD proposed; see emergent_discoveries.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_C7",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "Concept_NaturalDormantLove",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_LoveOfGodhead",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "720624_RC1_LOS_ANGELES_S08_EV_002"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Dormant love revives as active love of God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720624_RC1_LOS_ANGELES_S08_REL_C8",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "source_node_id": "720624_RC1_LOS_ANGELES_S08_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Concept_Fresno",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn 5",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": null,
+      "authority_family": null,
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Place named by guest within the dialogue context.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "720624_RC1_LOS_ANGELES_S08_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn 4",
+      "canonical_source_reference": "Room Conversation, LA, 1972-06-24, seg 8, Prabhupāda turn 4",
+      "raw_text_pointer": "test yourself whether I'm increasing my love of God or increasing love of dog ... We are teaching, 'Love God'.",
+      "short_evidence_phrase": "We are teaching, 'Love God'.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720624_RC1_LOS_ANGELES_S08_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn 14",
+      "canonical_source_reference": "Room Conversation, LA, 1972-06-24, seg 8, Prabhupāda turn 14",
+      "raw_text_pointer": "mother and the son, the love is already there ... as soon as the mother and son comes together, the original love revives immediately.",
+      "short_evidence_phrase": "the original love revives immediately",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720624_RC1_LOS_ANGELES_S08_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn 14",
+      "canonical_source_reference": "Room Conversation, LA, 1972-06-24, seg 8, Prabhupāda turn 14",
+      "raw_text_pointer": "There is God, Radha-Kṛṣṇa, living. We are giving Him everything, we are dressing Him, we are bathing Him, cleansing, we are praying, we are offering obeisances, in this way, the original love of God awakens.",
+      "short_evidence_phrase": "the original love of God awakens",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim description of Deity service.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720624_RC1_LOS_ANGELES_S08_EV_004",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S08 turn 14",
+      "canonical_source_reference": "Bhagavad-gītā As It Is 18.65",
+      "raw_text_pointer": "man-manā bhava mad-bhakto / mad-yājī māṁ namaskuru [Bg. 18.65]",
+      "short_evidence_phrase": "man-manā bhava mad-bhakto mad-yājī māṁ namaskuru",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited with explicit reference and translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "720624_RC1_LOS_ANGELES_S08_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "Bg. 18.65",
+      "citation_text_or_pointer": "man-manā bhava mad-bhakto / mad-yājī māṁ namaskuru [Bg. 18.65]",
+      "quoted_text_as_appears": "man-manā bhava mad-bhakto\nmad-yājī māṁ namaskuru",
+      "quoted_text_iast": "man-manā bhava mad-bhakto mad-yājī māṁ namaskuru",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Always think of Me, become My devotee, worship Me, offer Me your obeisances, and you become God conscious.",
+      "citation_marker_text": "Bg. 18.65",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "720624_RC1_LOS_ANGELES_S08_T014"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_DeityWorship",
+        "Concept_GodConsciousness",
+        "Concept_RadhaKrishna"
+      ],
+      "normalized_reference_candidate": "BG_18_65",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (spoken); translated/commented by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "man-manā bhava",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_65",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_65_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_65_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S08 turn 14",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted (first portion) with explicit reference and Prabhupāda's translation; note the translation's closing phrase is paraphrased within the conversation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "720624_RC1_LOS_ANGELES_S08_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Mother-child love revives on reunion",
+      "source_domain": "Family affection (mother and child)",
+      "target_domain": "Natural, dormant love of God that revives on coming near God",
+      "analogy_summary": "As the love between mother and child is already fixed — the child may forget but the mother does not, and the original love revives immediately when they reunite — so love of God is natural and revives when one comes near God.",
+      "illustrates_claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_NaturalDormantLove",
+        "Concept_LoveOfGodhead"
+      ],
+      "source_text_reference": "S08 turn 14",
+      "limitations": "The analogy stresses the natural/revivable quality of love; it is not meant to equate the conditioned soul's forgetfulness with maternal memory in every respect.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly stated.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "720624_RC1_LOS_ANGELES_S08_ANALOGY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Love of God vs. love of dog",
+      "source_domain": "Common affection for a pet dog",
+      "target_domain": "Misdirected material affection contrasted with love of God",
+      "analogy_summary": "People, especially in America, lavish affection on a pet dog ('love of dog'); the mission preaches instead 'love of God' — a wordplay contrasting misdirected material affection with love for the Supreme.",
+      "illustrates_claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialAffection",
+        "Concept_LoveOfGodhead"
+      ],
+      "source_text_reference": "S08 turn 4",
+      "limitations": "A rhetorical contrast/wordplay, not a formal structural analogy; affection for a dependent being is not condemned as such, only its being made the highest object of love.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Rhetorical God/dog contrast.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "720624_RC1_LOS_ANGELES_S08_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Loving God requires high material education",
+      "view_summary": "The implied notion that developing love of God / God consciousness requires advanced material education such as a Ph.D.",
+      "who_or_what_holds_view": "General/implied modern assumption",
+      "refuted_by_claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_007"
+      ],
+      "corrected_view_claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_005",
+        "720624_RC1_LOS_ANGELES_S08_CL_006"
+      ],
+      "source_text_reference": "S08 turn 14",
+      "refutation_reason": "Prabhupāda states the process is very easy and 'doesn't require much education, Ph.D. title, nothing.'",
+      "domain_tags": [
+        "Education",
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Refutation is explicit though the opposing view is implied rather than quoted.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "720624_RC1_LOS_ANGELES_S08_PC_001",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Deity worship awakening original love of God",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S08 turn 14",
+      "central_claim_id": "720624_RC1_LOS_ANGELES_S08_CL_006",
+      "related_concept_ids": [
+        "Concept_Temple",
+        "Concept_DeityWorship",
+        "Concept_LoveOfGodhead",
+        "Concept_GodConsciousness"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "720624_RC1_LOS_ANGELES_S08_PC_001_STEP_001",
+          "step_label": "come near God / to the temple",
+          "step_description": "One comes near God, which is the purpose of the temple.",
+          "source_text_reference": "S08 turn 14",
+          "related_concept_ids": [
+            "Concept_Temple"
+          ],
+          "leads_to_step_id": "720624_RC1_LOS_ANGELES_S08_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "720624_RC1_LOS_ANGELES_S08_PC_001_STEP_002",
+          "step_label": "engage in Deity service",
+          "step_description": "One serves the Deity Rādhā-Kṛṣṇa — dressing, bathing, cleansing, praying, offering obeisances.",
+          "source_text_reference": "S08 turn 14",
+          "related_concept_ids": [
+            "Concept_DeityWorship",
+            "Concept_RadhaKrishna"
+          ],
+          "leads_to_step_id": "720624_RC1_LOS_ANGELES_S08_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "720624_RC1_LOS_ANGELES_S08_PC_001_STEP_003",
+          "step_label": "original love of God awakens",
+          "step_description": "By this process the living being's dormant original love of God awakens.",
+          "source_text_reference": "S08 turn 14",
+          "related_concept_ids": [
+            "Concept_LoveOfGodhead",
+            "Concept_NaturalDormantLove"
+          ],
+          "leads_to_step_id": "720624_RC1_LOS_ANGELES_S08_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "720624_RC1_LOS_ANGELES_S08_PC_001_STEP_004",
+          "step_label": "becomes God conscious",
+          "step_description": "Thinking of, worshiping, and offering obeisances to the Lord (BG 18.65), one becomes God conscious.",
+          "source_text_reference": "S08 turn 14",
+          "related_concept_ids": [
+            "Concept_GodConsciousness"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence assembled from one teaching turn plus the recited verse; last step partly inferred from BG 18.65.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "720624_RC1_LOS_ANGELES_S08_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "instruction_scope": "audience_specific",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Test and judge for yourself whether a given path is increasing your love of God rather than material affection.",
+      "basis_claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_001",
+        "720624_RC1_LOS_ANGELES_S08_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_LoveOfGodhead",
+        "Concept_MaterialAffection"
+      ],
+      "source_text_reference": "S08 turns 2, 4",
+      "application_domains": [
+        "spiritual_counseling",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly instructed to the guest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "720624_RC1_LOS_ANGELES_S08_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "instruction_scope": "audience_specific",
+      "instruction_type": "practice_instruction",
+      "instruction": "Come to / live near the temple (take an apartment nearby), join temple service, and give it a try even for a fortnight, and you will learn to love God automatically.",
+      "basis_claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Temple",
+        "Concept_TempleService"
+      ],
+      "source_text_reference": "S08 turns 6, 8, 10, 12",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly instructed to the guest; context-bound pastoral counsel.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "720624_RC1_LOS_ANGELES_S08_INS_003",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "instruction_scope": "verse_specific",
+      "instruction_type": "practice_instruction",
+      "instruction": "Always think of the Lord, become His devotee, worship Him, and offer Him obeisances, and you will become God conscious (BG 18.65).",
+      "basis_claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_DeityWorship",
+        "Concept_GodConsciousness"
+      ],
+      "source_text_reference": "S08 turn 14",
+      "application_domains": [
+        "devotee_training",
+        "class_material",
+        "preaching_content"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction drawn from the recited BG 18.65 and its translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "720624_RC1_LOS_ANGELES_S08_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "Confused Catholic guest from Fresno counseled to live near the temple",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "A guest confused for the last eight months explains that practicing Kṛṣṇa consciousness seems to require living in a temple, but she is from Fresno where there is no temple and has already tried living with devotees (three weeks). Prabhupāda counsels her to come to / live near the temple, join temple service, and try even a fortnight, assuring her she will learn to love God.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "Guest (1)"
+      ],
+      "places": [
+        "Fresno",
+        "Los Angeles temple"
+      ],
+      "time_context": "1972-06-24, Los Angeles",
+      "source_text_reference": "S08 turns 3–14",
+      "teaching_purpose": "gives_pastoral_application",
+      "related_claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Temple",
+        "Concept_TempleService",
+        "Concept_Fresno"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "720624_RC1_LOS_ANGELES_S08_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "senior_review_required": false,
+      "confidence_reason": "Dialogue context explicit in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A pastoral exchange; the specific counsel is context-bound to this guest.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Bhakti Science",
+    "Soteriology",
+    "Sadhana and Practice",
+    "Comparative Philosophy",
+    "Theology / Bhagavat-tattva",
+    "Spiritual Psychology of Love",
+    "Psychology",
+    "Epistemology",
+    "Preaching and Mission Layer",
+    "Education",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "720624_RC1_LOS_ANGELES_S08_SF_001",
+      "related_node_id": "720624_RC1_LOS_ANGELES_S08_CL_003",
+      "topic": "Comparative religion / 'love God by any means'",
+      "issue": "The statement that the means (Christian/Jewish/Hindu/Muslim) 'doesn't matter' can be misread as religious equivalence; it must be understood with Prabhupāda's qualification that the means is validated by the actual result (development of love of God).",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "720624_RC1_LOS_ANGELES_S08_SF_002",
+      "related_node_id": "Concept_RadhaKrishna",
+      "topic": "Kṛṣṇa-tattva / Deity worship",
+      "issue": "Deity identity and worship are Kṛṣṇa-tattva-sensitive and flagged for senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps supplied in the input; timestamp_status is PENDING_ALIGNMENT. Char offsets also not supplied, but stable segment-prefixed IDs and turn references preserve alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_in_later_pass"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Input manifest provided no char offsets for the segment or turns.",
+      "impact": "low",
+      "action_required": "backfill_offsets_if_available"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "The input segment manifest tags Prabhupāda speaker_turns as P0B, but this unit is a Room Conversation (RC1) whose unit authority_profile is P0C (can_define_siddhanta false). Per the inherited-authority rule for RC/MW/IV units, P0C was applied to all Prabhupāda-derived nodes rather than P0B. Flagged for human adjudication; pipeline must not silently escalate.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches Kṛṣṇa-tattva (Rādhā-Kṛṣṇa Deity worship) and comparative-religion ('love God by any means'); senior review advised on CL_003 and Concept_RadhaKrishna.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verb DIRECTED_TOWARD (REL_C6) is outside the registered concept-to-concept vocabulary; mapped as closest to MANIFESTS_AS/IS_DEFINED_BY but proposed as new in emergent_discoveries.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Opening turns ('Why you are asking me? You can judge.') continue the 'judge yourself by the result' teaching from segment S07; recorded as cross_segment_link_candidates rather than importing S07 content.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "OTHER",
+      "detail": "BG 18.65 translation as recited ('...and you become God conscious') is a conversational paraphrase of the canonical BGAII wording ('...and you will come to Me without fail'); quote_occurrence_type set to partial_quote and do_not_auto_merge true pending citation-registry verification.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 2,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 3,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "PASS",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Unit authority P0C applied over per-turn P0B in manifest (see AUTHORITY_ESCALATION_SUGGESTED).",
+      "One non-standard relationship verb (DIRECTED_TOWARD) proposed for registry."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "720624_RC1_LOS_ANGELES_S08_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "720624_RC1_LOS_ANGELES_S08_T005",
+      "question_text_or_pointer": "To love God in KC you must chant, follow the four regulative principles, and have association (living in a temple) — but I'm from Fresno with no temple, so it's very difficult.",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "720624_RC1_LOS_ANGELES_S08_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S08 turn 5",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience objection/question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "720624_RC1_LOS_ANGELES_S08_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "720624_RC1_LOS_ANGELES_S08_T003",
+      "question_text_or_pointer": "I have been very confused for the last eight months (about reconciling paths / how to proceed).",
+      "question_type": "doubt",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "720624_RC1_LOS_ANGELES_S08_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S08 turn 3",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Stated confusion; underlying question continues the S07 Lord-Jesus reconciliation discussion.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "720624_RC1_LOS_ANGELES_S08_ANS_001",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "720624_RC1_LOS_ANGELES_S08"
+      ],
+      "answered_by_turn_id": "720624_RC1_LOS_ANGELES_S08_T010",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "720624_RC1_LOS_ANGELES_S08_Q_001",
+        "720624_RC1_LOS_ANGELES_S08_Q_002"
+      ],
+      "basis_claim_ids": [
+        "720624_RC1_LOS_ANGELES_S08_CL_004",
+        "720624_RC1_LOS_ANGELES_S08_CL_005",
+        "720624_RC1_LOS_ANGELES_S08_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S08 turns 6–14",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly answers the practical difficulty and the underlying confusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "720624_RC1_LOS_ANGELES_S08_XLINK_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "720624_RC1_LOS_ANGELES_S08_CL_001",
+      "to_segment_id": "720624_RC1_LOS_ANGELES_S07",
+      "to_reference_hint": "S07: 'you have to judge yourself... Why you are asking me?' — judging a path by its result (love of God vs love of dog).",
+      "evidence_span_or_pointer": "S08 turn 2: 'Why you are asking me? You can judge.'",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct continuation of the S07 'judge yourself' teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "720624_RC1_LOS_ANGELES_S08_XLINK_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "720624_RC1_LOS_ANGELES_S08_CL_003",
+      "to_segment_id": "720624_RC1_LOS_ANGELES_S07",
+      "to_reference_hint": "S07: 'End justifies the means... whether Christian religion or this Vedic religion is instructing people love of Godhead... judge by the result' and the Lord Jesus reconciliation question.",
+      "evidence_span_or_pointer": "S08 turn 4: 'never mind whatever the means... You love God, that's all.'",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "The 'any means' statement must be read with the S07 'judge by result' qualification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "720624_RC1_LOS_ANGELES_S08_XLINK_003",
+      "link_type": "question_answered_by",
+      "from_node_id": "720624_RC1_LOS_ANGELES_S08_Q_002",
+      "to_segment_id": "720624_RC1_LOS_ANGELES_S07",
+      "to_reference_hint": "The guest's 'eight months of confusion' originates in the S07 question of how Lord Jesus fits into Kṛṣṇa consciousness.",
+      "evidence_span_or_pointer": "S08 turn 3: 'I have been very confused for the last eight months.'",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Continuity of the same guest's inquiry from S07.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One non-standard concept-to-concept relationship verb (DIRECTED_TOWARD, for a practice aimed at a Deity) is proposed; all canonical content maps to existing types. No new domains, node subtypes, or chunk/claim types required.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "DIRECTED_TOWARD",
+        "description": "A practice/service is aimed at / rendered unto a divine person or object of worship.",
+        "direction_rule": "Practice -> object_of_worship (divine person)",
+        "closest_existing_relationship_type": "MANIFESTS_AS / IS_DEFINED_BY",
+        "reason_for_addition": "Existing concept-to-concept verbs (CONTRASTS_WITH, DISTINCT_FROM, SUBORDINATE_TO, LEADS_TO, CAUSES, MANIFESTS_AS, IS_DEFINED_BY) do not cleanly express that a devotional practice is rendered toward a specific Deity.",
+        "example_edges_in_this_target_segment": [
+          "Concept_DeityWorship DIRECTED_TOWARD Concept_RadhaKrishna"
+        ],
+        "source_text_reference": "S08 turn 14",
+        "evidence_span_or_pointer": "'There is God, Radha-Kṛṣṇa, living. We are giving Him everything, we are dressing Him...'",
+        "confidence_score_percent": 70,
+        "senior_review_required": true,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_720624_RC1_LOS_ANGELES_S08",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Turn/chunk/claim/relationship/evidence/citation/story/question/answer IDs use the 720624_RC1_LOS_ANGELES_S08_ prefix; concept IDs use stable canonical Concept_* names per the global registry convention; BG_18_65 is the canonical quoted-verse reference."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "never mind whatever the means, whether Christian means or Jewish means or any means, Hindu means, Muslim means, it doesn't matter. You love God, that's all.",
+        "node_id": "720624_RC1_LOS_ANGELES_S08_CL_003",
+        "why_risky": "Can be misread as religious equivalence / that all methods are equally effective, dropping the Vaiṣṇava conclusion. Prabhupāda qualifies in S07 that the means is validated by the result (actual development of love of God).",
+        "risk_level": "medium"
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "The aim of all genuine religion is love of God; whatever bona fide process actually develops one's love of God is accepted, the process being validated by that result (cf. S07).",
+    "notes": "Deity-worship / Kṛṣṇa-tattva content (CL_006, Concept_RadhaKrishna) is also senior-review flagged but is standard siddhānta, not a risky phrase."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation; overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-10-30T21:10:08"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human adjudication needed on unit authority: manifest tagged Prabhupāda turns P0B, but the RC1 unit profile is P0C; P0C was applied per the inherited-authority rule.",
+      "CL_003 ('love God by any means') requires senior review with the S07 'judge by result' qualification carried forward."
+    ],
+    "minor_improvements": [
+      "Proposed relationship verb DIRECTED_TOWARD pending registry decision.",
+      "Timestamps and char offsets absent (PENDING_ALIGNMENT); backfill in a later pass."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

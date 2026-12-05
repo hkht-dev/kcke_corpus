@@ -1,0 +1,2977 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 99,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "720527_SB_7_5_22_LOS_ANGELES_S07",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.284",
+    "source_manifest": "720527_SB_7_5_22_LOS_ANGELES.json",
+    "prompt_version": "05_LECTURE_AUDIO_COMPLETE_PROMPT_v9_4"
+  },
+  "source_record": {
+    "source_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07",
+    "lecture_id": "720527_SB_7_5_22_LOS_ANGELES",
+    "title": "Nṛsiṁha-caturdaśī, Śrīmad-Bhāgavatam 7.5.22–32",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "720527_SB_7_5_22_LOS_ANGELES_S07",
+    "segment_index": 7,
+    "total_segments": 11,
+    "previous_segment_id": "720527_SB_7_5_22_LOS_ANGELES_S06",
+    "next_segment_id": "720527_SB_7_5_22_LOS_ANGELES_S08",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 720527_SB_7_5_22_LOS_ANGELES_S07>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 720527_SB_7_5_22_LOS_ANGELES_S07>>>",
+    "lecture_topic_refs": [
+      "SB_7_5_22",
+      "SB_7_5_23",
+      "SB_7_5_24",
+      "SB_7_5_25",
+      "SB_7_5_26",
+      "SB_7_5_27",
+      "SB_7_5_28",
+      "SB_7_5_29",
+      "SB_7_5_30",
+      "SB_7_5_31",
+      "SB_7_5_32"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": "Nṛsiṁha-caturdaśī",
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "SB_7_5_31",
+      "SB_7_5_30"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 85,
+    "lecture_basis_confidence_score_percent": 95,
+    "occasion_context_confidence_score_percent": 80,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "festival",
+      "occasion_name": "Nṛsiṁha-caturdaśī (appearance day of Lord Nṛsiṁha-deva)",
+      "deity_or_person_honored": "Lord Nṛsiṁha-deva",
+      "ceremony_stage": "main_talk",
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit verses (SB 7.5.31, SB 7.5.30, BG 2.44) and a Sanskrit song allusion (keśava-dhṛta hari-rūpa) preserved in IAST.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "SB",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1972-05-27",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "720527_SB_7_5_22_LOS_ANGELES / segment S07",
+    "canonical_source_reference": "Śrīmad-Bhāgavatam 7.5.22 Lecture, Los Angeles, May 27 1972, segment 7 (on SB 7.5.31)",
+    "raw_text_ref": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07 target segment text",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": true,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": false,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE lecture batch",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "720527_SB_7_5_22_LOS_ANGELES",
+    "lecture_title": "Nṛsiṁha-caturdaśī, Śrīmad-Bhāgavatam 7.5.22–32",
+    "date_iso": "1972-05-27",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "720527_SB_7_5_22_LOS_ANGELES_S07",
+    "segment_index": 7,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S07 — Prabhupāda expounds SB 7.5.31 (na te viduḥ svārtha-gatiṁ hi viṣṇum...), citing SB 7.5.30 and BG 2.44, on why the materially attached do not know Viṣṇu is the goal of life.",
+    "verse_refs": [
+      "SB_7_5_31",
+      "SB_7_5_30"
+    ],
+    "segment_discussed_refs": [
+      "SB_7_5_31",
+      "SB_7_5_30"
+    ],
+    "target_segment_basis_type": "verse_expounding",
+    "target_segment_occasion_role": "festival_teaching",
+    "target_segment_basis_refs": [
+      "SB_7_5_31"
+    ],
+    "basis_ref_confidence_score_percent": 95,
+    "speaker_turns": [
+      {
+        "turn_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Full target-segment monologue turn expounding SB 7.5.31 with SB 7.5.30 and BG 2.44 quoted.",
+        "source_text_reference": "S07 turn T001",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07",
+    "paragraphs": [
+      {
+        "paragraph_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "That is answered by Prahlāda Mahārāja, na te viduḥ svārtha-gatiṁ hi viṣṇum ... They are hoping against hope to become happy within this material world.",
+        "source_text_reference": "S07 paragraph 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "That is the whole history ... Still, somebody is trying to create another empire.",
+        "source_text_reference": "S07 paragraph 2",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Just like your President Nixon ... this way we shall never be happy. It is not possible.",
+        "source_text_reference": "S07 paragraph 3",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "That is explained by Prahlāda Mahārāja ... bhogaiśvarya-prasaktānāṁ ... they cannot take to Kṛṣṇa consciousness.",
+        "source_text_reference": "S07 paragraph 4 (incl. BG 2.44)",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_P005",
+        "paragraph_number": 5,
+        "paragraph_text_or_pointer": "Therefore to become too much materially opulent is a disqualification ... punaḥ punaś carvita... Na te viduḥ svārtha-gatiṁ hi viṣṇuṁ.",
+        "source_text_reference": "S07 paragraph 5",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07",
+      "node_type": "LectureSegment",
+      "label": "SB 7.5.22 Lecture, Los Angeles, 1972-05-27, Segment 7",
+      "work_id": "720527_SB_7_5_22_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_7_5_31",
+        "SB_7_5_30"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "parent_node_id": "720527_SB_7_5_22_LOS_ANGELES",
+      "source_text_reference": "Segment S07",
+      "canonical_source_reference": "SB 7.5.22 Lecture LA 1972-05-27 S07",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundary and speaker explicitly provided in input metadata.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn — S07",
+      "work_id": "720527_SB_7_5_22_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_7_5_31",
+        "SB_7_5_30"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "parent_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07",
+      "source_text_reference": "S07 turn T001",
+      "canonical_source_reference": "SB 7.5.22 Lecture LA 1972-05-27 S07 T001",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Single Prabhupāda monologue turn; no explicit marker but unambiguous primary lecturer.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "These persons, those who are so much materially attached, they do not know the ultimate goal of life is Viṣṇu, the Supreme Personality of Godhead, Viṣṇu. That is actually the ultimate goal of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "parent_ref": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001",
+      "parent_paragraph_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Materially attached persons do not know that the ultimate goal of life is Viṣṇu; Viṣṇu is in fact the ultimate goal of life.",
+      "source_text_reference": "S07 P001 (SB 7.5.31 gloss)",
+      "summary": "The ultimate goal of life is Viṣṇu, which the materially attached fail to know.",
+      "answers_questions": [
+        "What is the ultimate goal of life?",
+        "Why do materially attached people miss it?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_001",
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda glossing the quoted verse.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_002",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Everyone is trying to become the lord, master of material... That is struggle. Nobody can become lord or master of this material world. But that struggle to become master, they are taking it happiness ... the nature of persons who are influenced by the modes of passion.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "parent_ref": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001",
+      "parent_paragraph_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Nobody can become master of the material world; the struggle to dominate matter is mistaken for happiness by those in the mode of passion.",
+      "source_text_reference": "S07 P001",
+      "summary": "The vain struggle to lord over material nature is mistaken for happiness by persons in the mode of passion.",
+      "answers_questions": [
+        "Why do people struggle to control matter?",
+        "What does the mode of passion produce?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_003",
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_004"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated teaching.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_003",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "There are so many empires = the Roman Empire, the Carthagian Empire, the Greek Empire, the British Empire recently, Hitler's Nazism ... So this demonic civilization will never be successful ... So many empires failed.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "parent_ref": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001",
+      "parent_paragraph_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "History shows all great empires (Roman, Carthaginian, Greek, British, Hitler's Nazism) failed; demonic civilization based on material domination will never succeed.",
+      "source_text_reference": "S07 P002",
+      "summary": "Historical evidence of failed empires demonstrates that demonic material civilization cannot ultimately succeed.",
+      "answers_questions": [
+        "Does material/demonic civilization succeed?",
+        "What does history show about empires?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_005"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_ST_002"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit historical illustration in support of a doctrinal conclusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_004",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But our aim is that this way of life, to increase materially happiness, it will never be successful. That is our conclusion ... Because we know that this... this way we shall never be happy. It is not possible.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "parent_ref": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001",
+      "parent_paragraph_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_P003",
+      "chunk_sequence_number": 4,
+      "chunk_type": "SIDDHANTA_CONCLUSION",
+      "chunk_text_or_pointer": "The attempt to increase material happiness will never succeed; one can never become happy through the materialistic way of life.",
+      "source_text_reference": "S07 P003",
+      "summary": "Increasing material happiness can never succeed — the settled conclusion of Kṛṣṇa consciousness.",
+      "answers_questions": [
+        "Can material advancement bring happiness?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Comparative Philosophy",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit conclusive statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_005",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "bhogaiśvarya-prasaktānāṁ tayāpahṛta-cetasāṁ vyavasāyātmikā buddhiḥ samādhau na nigacchati (Bg. 2.44)",
+      "english_rendering_for_retrieval": "Those too attached to material enjoyment and opulence, whose minds are bewildered by such things, cannot attain the resolute determination for absorption in the Supreme.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "parent_ref": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001",
+      "parent_paragraph_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_P004",
+      "chunk_sequence_number": 5,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Prabhupāda quotes BG 2.44 to show that those attached to enjoyment and opulence cannot take to Kṛṣṇa consciousness.",
+      "source_text_reference": "S07 P004 (BG 2.44)",
+      "summary": "BG 2.44 cited: excessive attachment to enjoyment/opulence bewilders the mind and blocks fixed devotional resolve.",
+      "answers_questions": [
+        "What scripture confirms that material attachment blocks Kṛṣṇa consciousness?"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Psychology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_REL_005",
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim in IAST with Prabhupāda's gloss.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_006",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Therefore to become too much materially opulent is a disqualification for attaining Kṛṣṇa consciousness. It is a disqualification.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "parent_ref": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001",
+      "parent_paragraph_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_P005",
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Excessive material opulence is a disqualification for attaining Kṛṣṇa consciousness.",
+      "source_text_reference": "S07 P005",
+      "summary": "Too much material opulence disqualifies one for Kṛṣṇa consciousness.",
+      "answers_questions": [
+        "Does wealth help or hinder Kṛṣṇa consciousness?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Psychology",
+        "Soteriology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated but a strong general claim warranting review of scope.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_007",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This is called punaḥ punaś carvita-carvanānām SB 7.5.30, chewing the chewed. One, the sugarcane, is chewed by somebody, it is thrown away, and if somebody else comes and chew it again, what juice he will have it?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_30"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "parent_ref": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001",
+      "parent_paragraph_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_P005",
+      "chunk_sequence_number": 7,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Material sense enjoyment is 'chewing the chewed' (punaḥ punaś carvita-carvaṇānām) — like re-chewing an already-chewed sugarcane that yields no juice.",
+      "source_text_reference": "S07 P005 (SB 7.5.30)",
+      "summary": "The sugarcane analogy: material enjoyment repeated yields no fresh satisfaction, just as re-chewing spent sugarcane yields no juice.",
+      "answers_questions": [
+        "Why is repeated material enjoyment futile?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science",
+        "Aesthetics and Divine Art"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit analogy tied to the quoted phrase from SB 7.5.30.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_SKT_001",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "svārtha-gati",
+      "legacy_transliteration": null,
+      "base_form": "svārtha-gati",
+      "english_gloss": "the true goal / self-interest (ultimate destination) of the self",
+      "grammar_note": "compound: sva-artha (self-interest) + gati (goal/destination), from SB 7.5.31",
+      "source_text_reference": "S07 P001 (na te viduḥ svārtha-gatiṁ hi viṣṇum)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "svārtha",
+        "gati"
+      ],
+      "related_concepts": [
+        "Concept_UltimateGoalOfLife",
+        "Concept_Vishnu"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_SKT_002"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term appears in quoted verse and is glossed; no formal word-for-word line present.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_SKT_002",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bahir-artha-mānin",
+      "legacy_transliteration": null,
+      "base_form": "bahir-artha-mānin",
+      "english_gloss": "one who considers external (material) things to be the goal/reality",
+      "grammar_note": "from SB 7.5.31: durāśayā ye bahir-artha-māninaḥ",
+      "source_text_reference": "S07 P001",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "bahiḥ",
+        "artha",
+        "mānin"
+      ],
+      "related_concepts": [
+        "Concept_MaterialAttachment",
+        "RefutedView_HappinessInMaterialWorld"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_SKT_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Compound from quoted verse, glossed contextually.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_SKT_003",
+      "applies_to_verse_ids": [
+        "SB_7_5_30"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "carvita-carvaṇa",
+      "legacy_transliteration": null,
+      "base_form": "carvita-carvaṇa",
+      "english_gloss": "chewing the chewed (repeating already-exhausted enjoyment)",
+      "grammar_note": "from SB 7.5.30: punaḥ punaś carvita-carvaṇānām",
+      "source_text_reference": "S07 P005",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "carvita",
+        "carvaṇa"
+      ],
+      "related_concepts": [
+        "Concept_ChewingTheChewed",
+        "Concept_MaterialAttachment"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term quoted and explicitly translated by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_SKT_004",
+      "applies_to_verse_ids": [
+        "SB_7_5_30"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "gṛha-vrata",
+      "legacy_transliteration": null,
+      "base_form": "gṛha-vrata",
+      "english_gloss": "one whose vow/fixed aim is household (material) comfort",
+      "grammar_note": "referenced by Prabhupāda from SB 7.5.30 (gṛha-vratānām)",
+      "source_text_reference": "S07 P005 (their aim is gṛha-vratānām)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "gṛha",
+        "vrata"
+      ],
+      "related_concepts": [
+        "Concept_MaterialAttachment"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term referenced from the discussed verse and glossed in prior segments; used here contextually.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Vishnu",
+      "label": "Viṣṇu (Supreme Personality of Godhead)",
+      "type": "theological_entity",
+      "aliases": [
+        "Viṣṇu",
+        "Supreme Personality of Godhead",
+        "Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "viṣṇu"
+      ],
+      "description": "The Supreme Personality of Godhead; identified here as the true ultimate goal (svārtha-gati) of every living being.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 P001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vishnu",
+        "Concept_SupremeLord",
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central theological entity explicitly named; Kṛṣṇa/Viṣṇu-tattva is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_UltimateGoalOfLife",
+      "label": "Ultimate goal of life (svārtha-gati)",
+      "type": "domain_concept",
+      "aliases": [
+        "real self-interest",
+        "goal of life",
+        "svārtha-gati"
+      ],
+      "sanskrit_labels": [
+        "svārtha-gati"
+      ],
+      "description": "The true self-interest and final destination of the living entity, namely Viṣṇu; the materially attached fail to recognize it.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 P001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_UltimateGoalOfLife",
+        "Concept_GoalOfHumanLife"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly taught concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ModeOfPassion",
+      "label": "Mode of passion (rajo-guṇa)",
+      "type": "ontological_entity",
+      "aliases": [
+        "rajas",
+        "mode of passion"
+      ],
+      "sanskrit_labels": [
+        "rajo-guṇa"
+      ],
+      "description": "The material mode under whose influence persons work hard to dominate matter and mistake that struggle for happiness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 P001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ModeOfPassion",
+        "Concept_Rajas"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by Prabhupāda ('influenced by the modes of passion').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialAttachment",
+      "label": "Material attachment / attachment to enjoyment and opulence",
+      "type": "domain_concept",
+      "aliases": [
+        "bhoga-aiśvarya attachment",
+        "materially attached"
+      ],
+      "sanskrit_labels": [
+        "bhogaiśvarya-prasakti"
+      ],
+      "description": "Excessive attachment to material enjoyment (bhoga) and opulence (aiśvarya) that bewilders the mind and disqualifies one for Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 P004",
+        "S07 P005"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_005",
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_SKT_002",
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_007",
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialAttachment",
+        "Concept_SenseGratification"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept explicitly developed via BG 2.44.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "state",
+      "aliases": [
+        "Kṛṣṇa consciousness",
+        "KC"
+      ],
+      "sanskrit_labels": [],
+      "description": "The awakened consciousness centered on Kṛṣṇa/Viṣṇu; unattainable for those overly attached to material enjoyment and opulence.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 P004"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_005",
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Recurrent explicit concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DemonicCivilization",
+      "label": "Demonic civilization",
+      "type": "modern_concept",
+      "aliases": [
+        "demoniac civilization",
+        "materialistic civilization"
+      ],
+      "sanskrit_labels": [],
+      "description": "A civilization organized around material domination and enjoyment, which — like all historical empires — is destined to fail.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 P002"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "History / Sacred History",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DemonicCivilization"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated concept with historical support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ChewingTheChewed",
+      "label": "Chewing the chewed (punaḥ punaś carvita-carvaṇa)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "chewing the chewed",
+        "carvita-carvaṇa"
+      ],
+      "sanskrit_labels": [
+        "punaḥ punaś carvita-carvaṇa"
+      ],
+      "description": "The principle that repeated material sense gratification yields no new satisfaction, like re-chewing already-chewed sugarcane.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 P005"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ChewingTheChewed",
+        "Concept_CarvitaCarvana"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named and explained.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Hiranyakasipu",
+      "label": "Hiraṇyakaśipu",
+      "type": "person",
+      "aliases": [
+        "Hiraṇyakaśipu",
+        "Hiranyakasipu"
+      ],
+      "sanskrit_labels": [
+        "hiraṇyakaśipu"
+      ],
+      "description": "The powerful demon king, father of Prahlāda; cited here as the archetype of a temporarily powerful demon who is about to be killed by the Lord.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 P002"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Hiranyakasipu"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named person referenced in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Nixon",
+      "label": "President Nixon",
+      "type": "person",
+      "aliases": [
+        "Nixon",
+        "President Nixon"
+      ],
+      "sanskrit_labels": [],
+      "description": "Contemporary US president cited by Prabhupāda as a current example of the attempt to dominate other nations — an instance of the futile material struggle.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 P003"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Nixon"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named contemporary figure used as illustration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_LosAngeles",
+      "label": "Los Angeles",
+      "type": "place",
+      "aliases": [
+        "Los Angeles",
+        "LA"
+      ],
+      "sanskrit_labels": [],
+      "description": "Location where the lecture was delivered (the temple referenced in 'in our temple').",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 P005"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_LosAngeles"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Location from lecture metadata and 'our temple' reference.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "These persons, those who are so much materially attached, they do not know the ultimate goal of life is Viṣṇu.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "claim_text": "Persons who are excessively materially attached do not know that the ultimate goal of life is Viṣṇu, the Supreme Personality of Godhead.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 P001 (SB 7.5.31)",
+      "basis_chunk_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct gloss of quoted verse SB 7.5.31.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is actually the ultimate goal of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "claim_text": "Viṣṇu (the Supreme Personality of Godhead) is the actual ultimate goal of life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 P001",
+      "basis_chunk_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct doctrinal statement; Kṛṣṇa/Viṣṇu-tattva sensitivity flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Nobody can become lord or master of this material world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "claim_text": "No living entity can actually become the lord or master of the material world; the attempt is a mere struggle.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 P001",
+      "basis_chunk_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But that struggle to become master, they are taking it happiness ... the nature of persons who are influenced by the modes of passion.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "claim_text": "Persons influenced by the mode of passion work hard to dominate matter and mistake that very struggle for happiness.",
+      "claim_type": "psychological",
+      "source_text_reference": "S07 P001",
+      "basis_chunk_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit but interpretive linkage to modes of nature.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So this demonic civilization will never be successful. That's a fact ... So many empires failed.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "claim_text": "Demonic (materialistic) civilization can never ultimately be successful, as shown by the failure of every great historical empire.",
+      "claim_type": "historical",
+      "source_text_reference": "S07 P002",
+      "basis_chunk_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit conclusion supported by historical examples.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "this way of life, to increase materially happiness, it will never be successful ... this way we shall never be happy. It is not possible.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "claim_text": "The way of life aimed at increasing material happiness can never succeed; one can never become happy through it.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 P003",
+      "basis_chunk_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit conclusive teaching.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_007",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Persons whose heart has been misled by this kind of civilization, they cannot take to Kṛṣṇa consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "claim_text": "Those too attached to material enjoyment and opulence, whose hearts are thereby bewildered, cannot take to Kṛṣṇa consciousness (per BG 2.44).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 P004 (BG 2.44)",
+      "basis_chunk_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Psychology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Backed by verbatim BG 2.44 quotation and gloss.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Therefore to become too much materially opulent is a disqualification for attaining Kṛṣṇa consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "claim_text": "Excessive material opulence is a disqualification for attaining Kṛṣṇa consciousness.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 P005",
+      "basis_chunk_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit conclusion drawn from BG 2.44; scope of 'disqualification' merits review.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_009",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This is called punaḥ punaś carvita-carvanānām, chewing the chewed ... if somebody else comes and chew it again, what juice he will have it?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_30"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "claim_text": "Repeated material sense gratification yields no fresh satisfaction; it is 'chewing the chewed' (punaḥ punaś carvita-carvaṇa), like re-chewing spent sugarcane.",
+      "claim_type": "psychological",
+      "source_text_reference": "S07 P005 (SB 7.5.30)",
+      "basis_chunk_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_007"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit teaching with an analogy tied to the quoted phrase.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_REL_001",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "source_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S07",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 98,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_REL_002",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "source_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 P001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's turn directly asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_REL_003",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "source_node_id": "Concept_Vishnu",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_UltimateGoalOfLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 P001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Viṣṇu is identified as the ultimate goal (svārtha-gati); theological sensitivity noted.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Viṣṇu is stated to be the ultimate goal of life.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_REL_004",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "source_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S07 P001 (SB 7.5.31)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse SB 7.5.31 explicitly quoted in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_REL_005",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "source_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 P004 (BG 2.44)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "BG 2.44 explicitly cited to support the claim about material attachment blocking KC.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_REL_006",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "source_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S07 P003",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's conclusion directly refutes the view that material advancement brings happiness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_REL_007",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "source_node_id": "Concept_MaterialAttachment",
+      "source_node_type": "Concept",
+      "relationship_type": "PREVENTS",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 P004-P005",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Attachment to enjoyment/opulence is stated to block attaining Kṛṣṇa consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_REL_008",
+      "applies_to_verse_ids": [
+        "SB_7_5_30"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "source_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 P005",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Sugarcane analogy explicitly illustrates chewing-the-chewed.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_REL_009",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "source_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S07 P004 (BG 2.44)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "BG 2.44 quoted verbatim in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_REL_010",
+      "applies_to_verse_ids": [
+        "SB_7_5_30"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "source_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S07 P005 (SB 7.5.30 partial: matir na kṛṣṇe...; punaḥ punaś carvita-carvaṇānām)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Partial phrases of SB 7.5.30 quoted in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_REL_011",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "source_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "ATTRIBUTED_TO",
+      "target_node_id": "Concept_ModeOfPassion",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 P001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The mistaking of struggle for happiness is attributed to the mode of passion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_001",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S07 P001",
+      "canonical_source_reference": "SB 7.5.22 Lecture LA 1972-05-27 S07 (on SB 7.5.31)",
+      "raw_text_pointer": "na te viduḥ svārtha-gatiṁ hi viṣṇum ... they do not know the ultimate goal of life is Viṣṇu",
+      "short_evidence_phrase": "ultimate goal of life is Viṣṇu",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct transcript quotation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_002",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S07 P002-P003",
+      "canonical_source_reference": "SB 7.5.22 Lecture LA 1972-05-27 S07",
+      "raw_text_pointer": "So many empires failed ... this way of life, to increase materially happiness, it will never be successful.",
+      "short_evidence_phrase": "empires failed; material happiness never successful",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct transcript quotation of the conclusion and its historical support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_003",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S07 P004 (BG 2.44)",
+      "canonical_source_reference": "Bhagavad-gītā As It Is 2.44",
+      "raw_text_pointer": "bhogaiśvarya-prasaktānāṁ tayāpahṛta-cetasāṁ vyavasāyātmikā buddhiḥ samādhau na nigacchati",
+      "short_evidence_phrase": "bhogaiśvarya-prasaktānāṁ ... samādhau na nigacchati",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim BG 2.44 quotation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_EV_004",
+      "applies_to_verse_ids": [
+        "SB_7_5_30"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S07 P005",
+      "canonical_source_reference": "SB 7.5.22 Lecture LA 1972-05-27 S07 (on SB 7.5.30)",
+      "raw_text_pointer": "punaḥ punaś carvita-carvanānām ... chewing the chewed ... sugarcane ... what juice he will have it?",
+      "short_evidence_phrase": "chewing the chewed / sugarcane",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct transcript analogy tied to quoted phrase.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 7.5.31",
+      "citation_text_or_pointer": "na te viduḥ svārtha-gatiṁ hi viṣṇuṁ durāśayā ye bahir-artha-māninaḥ (andhā yathāndhair upanīyamānās te 'pīśa-tantryām uru-dāmni baddhāḥ)",
+      "quoted_text_as_appears": "na te viduḥ svārtha-gatiṁ hi viṣṇuṁ durāśayā ye bahir-artha-māninaḥ",
+      "quoted_text_iast": "na te viduḥ svārtha-gatiṁ hi viṣṇuṁ durāśayā ye bahir-artha-māninaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "These persons, those who are so much materially attached, they do not know the ultimate goal of life is Viṣṇu (paraphrase by speaker).",
+      "citation_marker_text": "SB 7.5.31",
+      "appears_in_paragraph_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_001",
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Vishnu",
+        "Concept_UltimateGoalOfLife",
+        "Concept_MaterialAttachment"
+      ],
+      "normalized_reference_candidate": "SB_7_5_31",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa-dvaipāyana Vyāsa (with Śrīla Prabhupāda's translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "na te viduḥ svārtha-gatiṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam Canto 7",
+      "canonical_passage_candidate_id": "SB_7_5_31",
+      "linked_prabhupada_translation_node_candidate_id": "SB_7_5_31_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_7_5_31_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_7_5_31"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S07 P001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Verse text and marker explicit; this is the verse being expounded.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_7_5_30"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 7.5.30",
+      "citation_text_or_pointer": "matir na kṛṣṇe parataḥ svato vā ...; punaḥ punaś carvita-carvaṇānām",
+      "quoted_text_as_appears": "matir na kṛṣṇe parataḥ svato vā ... punaḥ punaś carvita-carvaṇānām",
+      "quoted_text_iast": "matir na kṛṣṇe parataḥ svato vā; punaḥ punaś carvita-carvaṇānām",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 7.5.30",
+      "appears_in_paragraph_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_P005",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_ChewingTheChewed",
+        "Concept_MaterialAttachment"
+      ],
+      "normalized_reference_candidate": "SB_7_5_30",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa-dvaipāyana Vyāsa (with Śrīla Prabhupāda's translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "matir na kṛṣṇe",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam Canto 7",
+      "canonical_passage_candidate_id": "SB_7_5_30",
+      "linked_prabhupada_translation_node_candidate_id": "SB_7_5_30_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_7_5_30_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_7_5_30"
+      ],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S07 P005",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Two partial phrases of SB 7.5.30 quoted with marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CIT_003",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 2.44",
+      "citation_text_or_pointer": "bhogaiśvarya-prasaktānāṁ tayāpahṛta-cetasāṁ vyavasāyātmikā buddhiḥ samādhau na nigacchati",
+      "quoted_text_as_appears": "bhogaiśvarya-prasaktānāṁ tayāpahṛta-cetasāṁ vyavasāyātmikā buddhiḥ samādhau na nigacchati",
+      "quoted_text_iast": "bhogaiśvarya-prasaktānāṁ tayāpahṛta-cetasāṁ vyavasāyātmikā buddhiḥ samādhau na nigacchati",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Those too attached to enjoyment and opulence, whose minds are bewildered thereby, cannot attain the resolute determination for absorption (samādhi).",
+      "citation_marker_text": "Bg. 2.44",
+      "appears_in_paragraph_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_P004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_007",
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialAttachment",
+        "Concept_KrishnaConsciousness"
+      ],
+      "normalized_reference_candidate": "BG_2_44",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Spoken by Kṛṣṇa; translated/commented by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh",
+      "quoted_source_opening_words": "bhogaiśvarya-prasaktānāṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_2_44",
+      "linked_prabhupada_translation_node_candidate_id": "BG_2_44_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_2_44_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_2_44"
+      ],
+      "normalization_confidence_score_percent": 96,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S07 P004",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Full verse quoted verbatim with marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CIT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Daśāvatāra-stotra (Gīta-govinda, Jayadeva Gosvāmī)",
+      "source_reference": "Daśāvatāra-stotra (keśava dhṛta ... hari-rūpa)",
+      "citation_text_or_pointer": "keśava-dhṛta hari rūpa (allusion to the Nṛsiṁha incarnation line of the Daśāvatāra-stotra)",
+      "quoted_text_as_appears": "keśava-dhṛta hari rūpa",
+      "quoted_text_iast": "keśava dhṛta ... hari-rūpa",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "allusion",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_T001"
+      ],
+      "citation_function": "illustrates_point",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Person_Hiranyakasipu"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "acarya_prayer",
+      "quoted_source_category": "acarya_prayer",
+      "quoted_source_author_name": "Jayadeva Gosvāmī",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "stotra / prayer",
+      "quoted_source_opening_words": "keśava dhṛta",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Daśāvatāra-stotra (Gīta-govinda)",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 60,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S07 P002",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 62,
+      "confidence_band": "low",
+      "confidence_reason": "Brief garbled allusion ('keśava-dhṛta hari rūpa'); attribution to Daśāvatāra-stotra is inferred and needs source verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_ANALOGY_001",
+      "applies_to_verse_ids": [
+        "SB_7_5_30"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Chewing already-chewed sugarcane",
+      "source_domain": "eating / chewing sugarcane",
+      "target_domain": "repeated material sense gratification",
+      "analogy_summary": "Just as re-chewing an already-chewed and discarded sugarcane yields no juice, repeating material sense enjoyment yields no fresh happiness — this is 'chewing the chewed' (punaḥ punaś carvita-carvaṇa).",
+      "illustrates_claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_ChewingTheChewed",
+        "Concept_MaterialAttachment"
+      ],
+      "source_text_reference": "S07 P005",
+      "limitations": "The analogy illustrates the futility of repeated sense enjoyment; it is not meant to deny that material objects have any function, only that repeating exhausted enjoyment brings no new satisfaction.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit analogy given by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_RV_001",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "One can become happy / masterful by advancing material happiness",
+      "view_summary": "The view that increasing material happiness and lording over material nature — building empires, expanding influence — can bring lasting happiness and mastery within the material world.",
+      "who_or_what_holds_view": "Materially attached persons (bahir-artha-māninaḥ); builders of empires; those hoping against hope within this material world.",
+      "refuted_by_claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_003",
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_005",
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_001",
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_002"
+      ],
+      "source_text_reference": "S07 P001-P003",
+      "refutation_reason": "Nobody can become master of the material world; every historical empire failed; the way of increasing material happiness can never succeed. The real goal is Viṣṇu.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Soteriology",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly framed and refuted by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "process_chains_empty_reason": "The target segment presents doctrinal conclusions, historical illustrations, and an analogy, but no ordered/causal/transformational step-by-step sequence suitable for a process chain.",
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_INS_001",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand and conclude that the materialistic way of life aimed at increasing material happiness can never succeed, and that the real goal of life is Viṣṇu; therefore do not pursue material advancement as the path to happiness.",
+      "basis_claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_006",
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_UltimateGoalOfLife",
+        "Concept_KrishnaConsciousness"
+      ],
+      "source_text_reference": "S07 P003",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "study_material",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical conclusion implied and stated as 'our conclusion'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_ST_001",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Hiraṇyakaśipu powerful now, about to be killed",
+      "narrator_or_speaker": "Śrīla Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda points to Hiraṇyakaśipu as the archetype of a temporarily very powerful demon who thinks 'nobody can [conquer me]', yet 'today he will be killed' as keśava-dhṛta hari-rūpa (the Lord in His Nṛsiṁha form) is coming.",
+      "characters_or_persons": [
+        "Hiraṇyakaśipu",
+        "Lord Nṛsiṁha-deva / Viṣṇu"
+      ],
+      "places": [],
+      "time_context": "Referenced within the Prahlāda / Nṛsiṁha narrative being expounded on Nṛsiṁha-caturdaśī",
+      "source_text_reference": "S07 P002",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_005"
+      ],
+      "related_concept_ids": [
+        "Person_Hiranyakasipu",
+        "Concept_DemonicCivilization"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Brief scriptural-episode reference used to illustrate the futility of demonic power.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "Brief allusion within the target segment; the full episode is narrated in other (context) segments.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_ST_002",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "720527_SB_7_5_22_LOS_ANGELES_S07"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "historical_event",
+      "title_or_short_label": "The failure of great empires",
+      "narrator_or_speaker": "Śrīla Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda cites the rise and fall of the Roman, Carthaginian, Greek, and British empires, and Hitler's Nazism, as historical evidence that materially powerful, demonic civilizations never ultimately succeed; and points to President Nixon's attempt to influence other nations as a current instance.",
+      "characters_or_persons": [
+        "President Nixon"
+      ],
+      "places": [
+        "Rome",
+        "Carthage",
+        "Greece",
+        "Britain"
+      ],
+      "time_context": "Modern and ancient history, up to 1972",
+      "source_text_reference": "S07 P002-P003",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_DemonicCivilization",
+        "Person_Nixon"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Modern Commentary Layer",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit historical illustration supporting the doctrinal conclusion.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "Illustrative/contextual; the political commentary (Nixon) is time-bound and should not be universalized as doctrine.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Soteriology",
+    "Ontology",
+    "Theology / Bhagavat-tattva",
+    "Psychology",
+    "Bhakti Science",
+    "Comparative Philosophy",
+    "History / Sacred History",
+    "Modern Commentary Layer",
+    "Epistemology",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_SVF_001",
+      "item_ref": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_002",
+      "topic": "Kṛṣṇa/Viṣṇu-tattva (Viṣṇu as ultimate goal of life)",
+      "reason": "Statements identifying Viṣṇu as the supreme goal touch Bhagavat-tattva; flagged for senior review as sensitive theology.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamp_missing",
+      "detail": "No timestamps available; timestamp_status PENDING_ALIGNMENT. Char offsets not supplied in input; segment-prefixed stable IDs used instead.",
+      "impact": "No confidence penalty applied (transcript-first).",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "gap_type": "garbled_citation",
+      "detail": "'keśava-dhṛta hari rūpa' appears as a fragmentary allusion; full source line and canonical reference not determinable from the segment alone.",
+      "impact": "CIT_004 flagged NEEDS_SOURCE_VERIFICATION.",
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "warning_type": "EMPTY_ARRAY_EXPLAINED",
+      "array": "process_chains",
+      "issue": "No ordered/causal/transformational sequence present in the target segment.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "warning_type": "EMPTY_ARRAY_EXPLAINED",
+      "array": "question_nodes / answer_nodes",
+      "issue": "has_audience_qa=false; this segment is a Prabhupāda monologue with no audience Q&A.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "warning_type": "STRONG_GENERAL_CLAIM_SCOPE",
+      "relationship_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_008",
+      "issue": "'Material opulence is a disqualification for Kṛṣṇa consciousness' is a strong general statement; scope should be reviewed (opulence used in devotional service is not disqualifying).",
+      "review_priority": "P2_MEDIUM"
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 3,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 3,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "WARNING",
+    "blocking_issues": [],
+    "warnings": [
+      "CIT_004 (keśava-dhṛta hari rūpa) is a fragmentary allusion needing source verification.",
+      "CL_008 general-scope claim about opulence flagged for review."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_XL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_001",
+      "to_segment_id": "720527_SB_7_5_22_LOS_ANGELES_S06",
+      "to_reference_hint": "S06 ends with the question 'why they are sticking to this materialistic way of life?' — S07 opens 'That is answered by Prahlāda Mahārāja' (SB 7.5.31).",
+      "evidence_span_or_pointer": "S07 P001: 'That is answered by Prahlāda Mahārāja, na te viduḥ svārtha-gatiṁ hi viṣṇum'",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit anaphoric 'That is answered' referring to the question raised at the close of S06.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_CL_001",
+      "to_segment_id": "720527_SB_7_5_22_LOS_ANGELES_S08",
+      "to_reference_hint": "S08 continues the exposition of SB 7.5.31 (na te viduḥ svārtha-gatiṁ...) with the Sanskrit commentary reading and the blind-leaders theme.",
+      "evidence_span_or_pointer": "S07 closes on 'Na te viduḥ svārtha-gatiṁ hi viṣṇuṁ SB 7.5.31'; S08 opens reading commentary on the same verse.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Same verse (SB 7.5.31) carried forward into S08.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_XL_003",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07_ST_001",
+      "to_segment_id": "720527_SB_7_5_22_LOS_ANGELES_S01",
+      "to_reference_hint": "The Hiraṇyakaśipu / Nṛsiṁha appearance narrative introduced in S01 and resolved in S11.",
+      "evidence_span_or_pointer": "S07 P002: 'Just like Hiraṇyakaśipu ... Now today he will be killed ... keśava-dhṛta hari rūpa is coming.'",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The demon-killing episode is framed across segments; here referenced only in passing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable domains, node types, relationship types, or chunk/claim types emerged; the segment's material (doctrinal claims, scriptural citations, an analogy, historical illustrations, a lila reference) maps cleanly onto the existing schema.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_720527_SB_7_5_22_LOS_ANGELES_S07",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept and Person/Place nodes use canonical registry IDs (Concept_*, Person_*, Place_*) per P0.5 rather than segment prefixes; all segment-scoped structural/claim/relationship/citation IDs use the required segment prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "to become too much materially opulent is a disqualification for attaining Kṛṣṇa consciousness",
+        "why_risky": "Could be over-generalized; opulence engaged in Kṛṣṇa's service is not disqualifying. Prabhupāda's point is about attachment (bhogaiśvarya-prasakti), per BG 2.44.",
+        "handling": "Retained as stated; flagged P2 for scope review."
+      }
+    ],
+    "risk_level": "low",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": "Excessive attachment to material opulence (not opulence used in devotional service) is a disqualification for Kṛṣṇa consciousness.",
+    "notes": "Viṣṇu-as-goal statements flagged for senior theological review via siddhanta_validation_flags."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify the 'keśava-dhṛta hari rūpa' allusion against the Daśāvatāra-stotra / Gīta-govinda.",
+      "Review the scope of the 'material opulence is a disqualification' claim (CL_008)."
+    ],
+    "minor_improvements": [
+      "Add char offsets / input-file trace when the source file is available to upgrade input_file_traceability from PARTIAL to PASS."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

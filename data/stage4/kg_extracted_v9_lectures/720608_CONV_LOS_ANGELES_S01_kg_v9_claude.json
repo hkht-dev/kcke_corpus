@@ -1,0 +1,4544 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "720608_CONV_LOS_ANGELES_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "720608_CONV_LOS_ANGELES_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "720608_CONV_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_720608_CONV_LOS_ANGELES_S01",
+    "lecture_id": "720608_CONV_LOS_ANGELES",
+    "title": "Lecture [partially recorded]",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "720608_CONV_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "total_segments": 1,
+    "previous_segment_id": null,
+    "next_segment_id": null,
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 720608_CONV_LOS_ANGELES_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 720608_CONV_LOS_ANGELES_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_4_9",
+      "BG_2_13",
+      "BG_18_63",
+      "BG_4_11"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 80,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": "conclusion",
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with Sanskrit Bhagavad-gītā verses quoted within.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1972-06-08",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "720608_CONV_LOS_ANGELES",
+    "canonical_source_reference": "Lecture, Los Angeles, June 8, 1972 (720608_CONV_LOS_ANGELES), segment S01",
+    "raw_text_ref": "720608_CONV_LOS_ANGELES_S01",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "720608_CONV_LOS_ANGELES",
+    "lecture_title": "Lecture [partially recorded]",
+    "date_iso": "1972-06-08",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "720608_CONV_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "boundary_type": "full_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "See target segment transcript (Prabhupāda teaching turn T001 plus devotee obeisance T002).",
+    "verse_refs": [
+      "BG_4_9",
+      "BG_2_13",
+      "BG_18_63",
+      "BG_4_11"
+    ],
+    "segment_discussed_refs": [
+      "BG_4_9",
+      "BG_2_13",
+      "BG_18_63",
+      "BG_4_11"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "BG_4_9",
+      "BG_2_13",
+      "BG_18_63",
+      "BG_4_11"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "720608_CONV_LOS_ANGELES_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Full teaching turn: from 'The person in knowledge...' to '...This is Kṛṣṇa consciousness movement. Thank you.' (target segment transcript).",
+        "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720608_CONV_LOS_ANGELES_S01_T002",
+        "speaker": "Devotees",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "All glories to Śrīla Prabhupāda. [devotees offer obeisances] [end]",
+        "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T002",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "720608_CONV_LOS_ANGELES_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "720608_CONV_LOS_ANGELES_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Lecture segment S01 (Los Angeles, June 8, 1972)",
+      "work_id": "720608_CONV_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_4_9",
+        "BG_2_13",
+        "BG_18_63",
+        "BG_4_11"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01",
+      "canonical_source_reference": "Lecture, Los Angeles, June 8, 1972, segment S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries clearly provided in input manifest and markers.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720608_CONV_LOS_ANGELES_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn T001",
+      "work_id": "720608_CONV_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_4_9",
+        "BG_2_13",
+        "BG_18_63",
+        "BG_4_11"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "720608_CONV_LOS_ANGELES_S01_SEG",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001",
+      "canonical_source_reference": "Lecture, Los Angeles, June 8, 1972, segment S01, Prabhupāda turn",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker for Prabhupāda; full turn text provided.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "720608_CONV_LOS_ANGELES_S01_T002",
+      "node_type": "AudienceContext",
+      "label": "Devotees' obeisances (audience)",
+      "work_id": "720608_CONV_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "720608_CONV_LOS_ANGELES_S01_SEG",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T002",
+      "canonical_source_reference": "Lecture, Los Angeles, June 8, 1972, segment S01, devotee turn",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker 'Devotees'; non-authoritative obeisance.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "720608_CONV_LOS_ANGELES_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The person in knowledge, he must see that 'I cannot avoid death, I cannot avoid birth, I cannot avoid old age, I cannot avoid disease so long I have got this material body.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_4_9",
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720608_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "A person in knowledge must recognize that birth, death, old age, and disease are unavoidable as long as one possesses a material body.",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "summary": "The knowledgeable person sees the fourfold miseries as inescapable while embodied.",
+      "answers_questions": [
+        "Why is material embodiment problematic?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Psychology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "720608_CONV_LOS_ANGELES_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "720608_CONV_LOS_ANGELES_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and explicitly stated in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720608_CONV_LOS_ANGELES_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But Kṛṣṇa says, janma karma me divyaṁ yo jānāti tattvataḥ = 'Anyone who understands Me in reality, what I am, then he immediately becomes immune from these four things.' Tyaktvā dehaṁ punar janma naiti.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720608_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Quoting BG 4.9: one who understands Kṛṣṇa in truth becomes immune from birth, death, old age and disease, and after giving up the body does not take birth again.",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "summary": "BG 4.9 cited to show knowledge of Kṛṣṇa yields liberation from rebirth.",
+      "answers_questions": [
+        "How does one become immune from birth and death?"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_002",
+        "720608_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "720608_CONV_LOS_ANGELES_S01_REL_005",
+        "720608_CONV_LOS_ANGELES_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse explicitly quoted and glossed; soteriological sensitivity warrants review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720608_CONV_LOS_ANGELES_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "And then next body, tathā dehāntara-prāptir... So a devotee at least is not going to be cats and dogs or trees. The nondevotees, they are.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720608_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "At death the soul passes to another body (BG 2.13); a devotee is not degraded to lower species like cats, dogs, or trees, whereas nondevotees are.",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "summary": "Transmigration cited; devotee spared lower births, nondevotee not.",
+      "answers_questions": [
+        "What happens to the soul at death?",
+        "Does a devotee take a lower birth?"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology",
+        "Ontology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_004",
+        "720608_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "720608_CONV_LOS_ANGELES_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement; BG 2.13 only partially quoted; eschatological sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720608_CONV_LOS_ANGELES_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You know Yamalārjuna... They were dancing, and they were taking bath naked, and they were not ashamed when Nārada Muni was passing. So he cursed them that 'You are so fool, you have lost your sense. All right, next life you become a tree, immediately.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720608_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Narration of the Yamalārjuna episode: the two, bathing naked and unashamed before Nārada Muni, were cursed to become trees.",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 2",
+      "summary": "Yamalārjuna episode illustrating that shamelessness leads to tree bodies.",
+      "answers_questions": [
+        "What illustrates the consequence of shamelessness?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Ethics and Character",
+        "Eschatology"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "720608_CONV_LOS_ANGELES_S01_REL_011",
+        "720608_CONV_LOS_ANGELES_S01_REL_012",
+        "720608_CONV_LOS_ANGELES_S01_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "720608_CONV_LOS_ANGELES_S01_STORY_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly narrated episode; attribution to Nārada and Yamalārjuna explicit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720608_CONV_LOS_ANGELES_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So these senseless, shameless persons who are advancing in their knowledge by becoming naked, they are going to be tree next life... So if human being becomes so shameless, then next life is to become animal and trees.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720608_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Those who promote shamelessness (nakedness) as advancement degrade to tree or animal bodies in the next life.",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 3",
+      "summary": "Shamelessness as 'advancement' leads to animal/tree births.",
+      "answers_questions": [
+        "What is the destiny of the shameless?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Ethics and Character",
+        "Eschatology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "720608_CONV_LOS_ANGELES_S01_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit claim; applies a principle to a modern cultural trend.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720608_CONV_LOS_ANGELES_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But in the universities, they say that 'What is the wrong if I become an animal?' I asked them, 'Do you like to be animal?' 'Yes.' 'Then all right, next time you become animal...'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720608_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "University people hold that there is nothing wrong in becoming an animal; Prabhupāda recounts his exchange exposing and granting this misdirected choice.",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 3-4",
+      "summary": "Refutation of the view that becoming an animal is unobjectionable, via a recounted exchange.",
+      "answers_questions": [
+        "Is there anything wrong with wishing to be an animal?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer",
+        "Ethics and Character"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "720608_CONV_LOS_ANGELES_S01_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "720608_CONV_LOS_ANGELES_S01_STORY_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Refuted view and recounted anecdote explicit in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720608_CONV_LOS_ANGELES_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We are actually, we are all eternal, but because we don't want Kṛṣṇa consciousness, we want animal consciousness, tree consciousness... So Kṛṣṇa is very kind = 'All right, you become tree. What can I do?' Kṛṣṇa is always ready to give you all facilities.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720608_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "The living entity is eternal but, by rejecting Kṛṣṇa consciousness and desiring animal/tree consciousness, receives a corresponding lower body by Kṛṣṇa's accommodating arrangement.",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 5",
+      "summary": "Rejecting KC and desiring lower consciousness leads Kṛṣṇa to grant a lower body.",
+      "answers_questions": [
+        "Why does an eternal being get a lower body?"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Consciousness Studies",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "720608_CONV_LOS_ANGELES_S01_REL_015",
+        "720608_CONV_LOS_ANGELES_S01_REL_023"
+      ],
+      "process_chain_ids": [
+        "720608_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit causal teaching; touches jīva-tattva and free will, warrants review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720608_CONV_LOS_ANGELES_S01_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "A living entity has got this independence. Just like Kṛṣṇa asking Arjuna, yathecchasi tathā kuru = 'I have spoken to you about things as they are. Now it is up to you to make your choice. Whatever you like, you can do.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_63"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720608_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "DOCTRINE",
+      "chunk_text_or_pointer": "The living entity has independence/free will; Kṛṣṇa confirms this to Arjuna (BG 18.63): deliberate and act as you wish.",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 6",
+      "summary": "Free will of the living entity, supported by BG 18.63.",
+      "answers_questions": [
+        "Does the living entity have free will?"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "720608_CONV_LOS_ANGELES_S01_REL_008",
+        "720608_CONV_LOS_ANGELES_S01_REL_016",
+        "720608_CONV_LOS_ANGELES_S01_REL_020"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Free will doctrine stated and backed by BG 18.63 quotation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720608_CONV_LOS_ANGELES_S01_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So Kṛṣṇa is so merciful, ye yathā māṁ prapadyante... If you want from Kṛṣṇa that you want to become a tree, so it is not very difficult for Kṛṣṇa to make you a tree. He's all-powerful... But if you want, 'Kṛṣṇa, I want to be with You personally,' that also Kṛṣṇa can give you.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_4_11"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720608_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 9,
+      "chunk_type": "DOCTRINE",
+      "chunk_text_or_pointer": "Kṛṣṇa reciprocates according to one's desire (BG 4.11): He can grant a tree body or personal association, being all-powerful.",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 7",
+      "summary": "Kṛṣṇa's reciprocation per desire, supported by BG 4.11.",
+      "answers_questions": [
+        "How does Kṛṣṇa respond to one's desire?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer",
+        "Soteriology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_009",
+        "720608_CONV_LOS_ANGELES_S01_CL_011"
+      ],
+      "relationship_ids": [
+        "720608_CONV_LOS_ANGELES_S01_REL_009",
+        "720608_CONV_LOS_ANGELES_S01_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Reciprocation doctrine with BG 4.11 citation; theologically sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "720608_CONV_LOS_ANGELES_S01_IC_010",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So now make your choice. This is the human form of life. The animal cannot. The śāstras, the messages are not for the animals; it is for the human being. Therefore don't spoil your life. This is Kṛṣṇa consciousness movement.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "720608_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 10,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "The human form of life, unlike animal life, is meant for making the spiritual choice; śāstras address human beings; therefore one should not spoil this life.",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 8",
+      "summary": "Human life and śāstra are for making the Kṛṣṇa-conscious choice; do not waste it.",
+      "answers_questions": [
+        "What is the human form of life meant for?"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Preaching and Mission Layer",
+        "Epistemology"
+      ],
+      "evidence_type": "APPLICATION",
+      "claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_010"
+      ],
+      "relationship_ids": [
+        "720608_CONV_LOS_ANGELES_S01_REL_018",
+        "720608_CONV_LOS_ANGELES_S01_REL_019",
+        "720608_CONV_LOS_ANGELES_S01_REL_021"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "720608_CONV_LOS_ANGELES_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear concluding practical instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "720608_CONV_LOS_ANGELES_S01_TERM_001",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "dehāntara-prāpti",
+      "legacy_transliteration": null,
+      "base_form": "dehāntara-prāpti",
+      "english_gloss": "attainment/transference to another body",
+      "grammar_note": "Compound quoted from BG 2.13 (tathā dehāntara-prāptiḥ).",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "dehāntara",
+        "prāpti"
+      ],
+      "related_concepts": [
+        "Concept_Transmigration"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken as part of a quoted BG verse; no word-for-word synonym line present.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "720608_CONV_LOS_ANGELES_S01_TERM_002",
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "tattvataḥ",
+      "legacy_transliteration": null,
+      "base_form": "tattvatas",
+      "english_gloss": "in truth, in reality",
+      "grammar_note": "Adverbial; quoted from BG 4.9, glossed by Prabhupāda as 'in reality, what I am'.",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_UnderstandingKrishnaInTruth"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken and glossed in context; part of quoted verse.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_PersonInKnowledge",
+      "label": "Person in knowledge",
+      "type": "state",
+      "aliases": [
+        "knowledgeable person",
+        "person in real knowledge"
+      ],
+      "sanskrit_labels": [],
+      "description": "One who understands the reality of the embodied condition and the self.",
+      "canonical_definition": "A person situated in knowledge who recognizes the unavoidability of birth, death, old age, and disease while embodied.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 1"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RealKnowledge",
+        "Concept_Jnani"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept directly characterized in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialBody",
+      "label": "Material body",
+      "type": "ontological_entity",
+      "aliases": [
+        "body",
+        "material embodiment"
+      ],
+      "sanskrit_labels": [
+        "deha"
+      ],
+      "description": "The temporary material covering of the eternal soul.",
+      "canonical_definition": "The perishable material body that the soul must give up and change.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 1"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "720608_CONV_LOS_ANGELES_S01_TERM_001"
+      ],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Deha",
+        "Concept_PhysicalBody"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FourfoldMiseries",
+      "label": "Fourfold miseries (birth, death, old age, disease)",
+      "type": "domain_concept",
+      "aliases": [
+        "birth death old age disease",
+        "four miseries"
+      ],
+      "sanskrit_labels": [
+        "janma-mṛtyu-jarā-vyādhi"
+      ],
+      "description": "The four unavoidable sufferings of material embodied existence.",
+      "canonical_definition": "Birth, death, old age, and disease — the four miseries inescapable while one holds a material body.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 1"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_001",
+        "720608_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_JanmaMrtyuJaraVyadhi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly enumerated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Krishna",
+        "the Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, all-powerful and all-merciful.",
+      "canonical_definition": "Kṛṣṇa, the Supreme Lord, who reciprocates with living entities according to their desire and can grant any destination.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_002",
+        "720608_CONV_LOS_ANGELES_S01_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_009",
+        "720608_CONV_LOS_ANGELES_S01_CL_011"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_009"
+      ],
+      "related_process_chain_ids": [
+        "720608_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central theological entity named repeatedly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_UnderstandingKrishnaInTruth",
+      "label": "Understanding Kṛṣṇa in truth (tattvataḥ)",
+      "type": "state",
+      "aliases": [
+        "knowing Kṛṣṇa in reality",
+        "tattva knowledge of Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "tattvataḥ"
+      ],
+      "description": "Realized understanding of Kṛṣṇa's divine appearance and activities.",
+      "canonical_definition": "Knowing Kṛṣṇa in reality, which per BG 4.9 frees one from the fourfold miseries and rebirth.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 1"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "720608_CONV_LOS_ANGELES_S01_TERM_002"
+      ],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KnowledgeOfKrishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived from quoted and glossed BG 4.9.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LiberationFromRebirth",
+      "label": "Liberation from rebirth",
+      "type": "state",
+      "aliases": [
+        "freedom from birth and death",
+        "punar janma naiti"
+      ],
+      "sanskrit_labels": [],
+      "description": "The state of not taking another material birth after giving up the body.",
+      "canonical_definition": "Immunity from birth, death, old age and disease, and non-return to a material body, attained by knowing Kṛṣṇa in truth.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 1"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Moksha",
+        "Concept_Liberation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Liberation is a sensitive doctrinal topic; grounded in BG 4.9 quotation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Transmigration",
+      "label": "Transmigration of the soul",
+      "type": "process",
+      "aliases": [
+        "change of body",
+        "dehāntara-prāpti"
+      ],
+      "sanskrit_labels": [
+        "dehāntara-prāpti"
+      ],
+      "description": "The soul's passage to another body after death.",
+      "canonical_definition": "The soul's attainment of another body at death, per BG 2.13.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 1"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "720608_CONV_LOS_ANGELES_S01_TERM_001"
+      ],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_002"
+      ],
+      "related_process_chain_ids": [
+        "720608_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Reincarnation",
+        "Concept_DehantaraPrapti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in BG 2.13 reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Devotee",
+      "label": "Devotee",
+      "type": "person",
+      "aliases": [
+        "bhakta"
+      ],
+      "sanskrit_labels": [
+        "bhakta"
+      ],
+      "description": "One devoted to Kṛṣṇa, protected from degradation to lower species.",
+      "canonical_definition": "A devotee of Kṛṣṇa who is not subject to degraded births such as cats, dogs, or trees.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 1"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhakta"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly contrasted with nondevotees.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Nondevotee",
+      "label": "Nondevotee",
+      "type": "person",
+      "aliases": [
+        "nondevotees"
+      ],
+      "sanskrit_labels": [],
+      "description": "One not devoted to Kṛṣṇa, liable to degraded births.",
+      "canonical_definition": "A nondevotee who, lacking Kṛṣṇa consciousness, may take lower species births.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 1-2"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly contrasted with devotees.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LowerSpecies",
+      "label": "Lower species (trees, animals)",
+      "type": "ontological_entity",
+      "aliases": [
+        "trees",
+        "animals",
+        "cats and dogs"
+      ],
+      "sanskrit_labels": [],
+      "description": "Degraded bodily forms such as trees and animals.",
+      "canonical_definition": "Non-human bodily forms (animals, trees) attained through degradation, lacking the facility for the spiritual choice.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 2-3"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "related_process_chain_ids": [
+        "720608_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Repeatedly referenced as degraded destinations.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Shamelessness",
+      "label": "Shamelessness",
+      "type": "domain_concept",
+      "aliases": [
+        "nakedness",
+        "loss of shame"
+      ],
+      "sanskrit_labels": [],
+      "description": "The condition of having lost the sense of shame, exemplified by public nakedness.",
+      "canonical_definition": "Loss of the sense of shame; a degrading quality that, when cultivated, leads to tree and animal births.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 2-3"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_004",
+        "720608_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Central quality in the segment's argument.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NaradaMuni",
+      "label": "Nārada Muni",
+      "type": "person",
+      "aliases": [
+        "Nārada"
+      ],
+      "sanskrit_labels": [
+        "Nārada Muni"
+      ],
+      "description": "The great sage who cursed the Yamalārjuna brothers to become trees.",
+      "canonical_definition": "Nārada Muni, the sage whose curse of the shameless Yamalārjuna illustrates the fate of shamelessness.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 2"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Narada"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly in the narrated episode.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Yamalarjuna",
+      "label": "Yamalārjuna (the twin arjuna trees)",
+      "type": "person",
+      "aliases": [
+        "Yamalārjuna",
+        "Nalakūvara and Maṇigrīva"
+      ],
+      "sanskrit_labels": [
+        "Yamalārjuna"
+      ],
+      "description": "The two shameless beings cursed by Nārada Muni to become twin arjuna trees.",
+      "canonical_definition": "Yamalārjuna — the two, bathing naked and unashamed before Nārada Muni, cursed to take tree bodies.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 2"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly; identity of the two beings inferred from standard account.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_EternalLivingEntity",
+      "label": "Eternal living entity",
+      "type": "ontological_entity",
+      "aliases": [
+        "living entity",
+        "soul",
+        "jīva"
+      ],
+      "sanskrit_labels": [
+        "jīva"
+      ],
+      "description": "The eternal spirit soul with independence/free will.",
+      "canonical_definition": "The eternal living entity, possessing independence, who is covered by temporary bodies.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 5-6"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_007",
+        "720608_CONV_LOS_ANGELES_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_007",
+        "720608_CONV_LOS_ANGELES_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_007"
+      ],
+      "related_process_chain_ids": [
+        "720608_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva concept, sensitive; clearly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "state",
+      "aliases": [
+        "KC",
+        "Kṛṣṇa consciousness movement"
+      ],
+      "sanskrit_labels": [],
+      "description": "Consciousness directed to Kṛṣṇa, the proper goal of human life.",
+      "canonical_definition": "Kṛṣṇa consciousness — the choice of personal association with Kṛṣṇa, opposed to animal/tree consciousness.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 5-8"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_007",
+        "720608_CONV_LOS_ANGELES_S01_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_010"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "720608_CONV_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central theme named repeatedly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AnimalConsciousness",
+      "label": "Animal/tree consciousness",
+      "type": "state",
+      "aliases": [
+        "animal consciousness",
+        "tree consciousness"
+      ],
+      "sanskrit_labels": [],
+      "description": "Consciousness directed to lower, bodily existence instead of Kṛṣṇa.",
+      "canonical_definition": "Desire for animal or tree existence — the degraded alternative to Kṛṣṇa consciousness.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 5"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_007"
+      ],
+      "related_process_chain_ids": [
+        "720608_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly contrasted with Kṛṣṇa consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FreeWillOfLivingEntity",
+      "label": "Independence (free will) of the living entity",
+      "type": "domain_concept",
+      "aliases": [
+        "independence",
+        "free will",
+        "choice"
+      ],
+      "sanskrit_labels": [],
+      "description": "The living entity's minute independence to choose its direction.",
+      "canonical_definition": "The independence by which the living entity may choose Kṛṣṇa consciousness or degradation, as Kṛṣṇa left the choice to Arjuna (BG 18.63).",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 6"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "720608_CONV_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Independence"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in BG 18.63; sensitive jīva-tattva point.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaReciprocation",
+      "label": "Kṛṣṇa's reciprocation according to desire",
+      "type": "theological_entity",
+      "aliases": [
+        "ye yathā māṁ prapadyante",
+        "reciprocation"
+      ],
+      "sanskrit_labels": [],
+      "description": "Kṛṣṇa rewards each according to how one surrenders/desires.",
+      "canonical_definition": "The principle (BG 4.11) that Kṛṣṇa reciprocates with the living entity according to its desire — granting a lower body or personal association alike.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 7"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in BG 4.11 citation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HumanFormOfLife",
+      "label": "Human form of life",
+      "type": "domain_concept",
+      "aliases": [
+        "human life",
+        "human birth"
+      ],
+      "sanskrit_labels": [],
+      "description": "The human body, uniquely able to make the spiritual choice.",
+      "canonical_definition": "The human form of life, meant for making the Kṛṣṇa-conscious choice, which animals cannot make.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 8"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_010"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "720608_CONV_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated as the opportunity for choice.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Sastra",
+      "label": "Śāstra (revealed scripture)",
+      "type": "domain_concept",
+      "aliases": [
+        "śāstras",
+        "scripture"
+      ],
+      "sanskrit_labels": [
+        "śāstra"
+      ],
+      "description": "Revealed scripture whose message is addressed to human beings.",
+      "canonical_definition": "Śāstra — the scriptural message meant for human beings, not for animals.",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 8"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_010"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly mentioned as addressed to humans.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Arjuna",
+      "label": "Arjuna",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Arjuna"
+      ],
+      "description": "The recipient of Kṛṣṇa's instruction in the Bhagavad-gītā.",
+      "canonical_definition": "Arjuna, to whom Kṛṣṇa left the choice to act as he wished (BG 18.63).",
+      "definition_source_refs": [
+        "720608_CONV_LOS_ANGELES_S01 turn T001 para 6"
+      ],
+      "source_occurrence_refs": [
+        "720608_CONV_LOS_ANGELES_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly in the BG 18.63 reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "720608_CONV_LOS_ANGELES_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The person in knowledge, he must see that 'I cannot avoid death... so long I have got this material body.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "A person in knowledge recognizes that birth, death, old age, and disease cannot be avoided as long as one has a material body.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "basis_chunk_ids": [
+        "720608_CONV_LOS_ANGELES_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720608_CONV_LOS_ANGELES_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "janma karma me divyaṁ yo jānāti tattvataḥ = 'Anyone who understands Me in reality... becomes immune from these four things.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "One who understands Kṛṣṇa in truth becomes immune from birth, death, old age, and disease.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1 (BG 4.9)",
+      "basis_chunk_ids": [
+        "720608_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in quoted BG 4.9; soteriological sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720608_CONV_LOS_ANGELES_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Tyaktvā dehaṁ punar janma naiti.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "After giving up the material body, one who knows Kṛṣṇa does not take another material birth.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1 (BG 4.9)",
+      "basis_chunk_ids": [
+        "720608_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in quoted BG 4.9; liberation is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720608_CONV_LOS_ANGELES_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "And then next body, tathā dehāntara-prāptir...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "After death the soul attains another body (transmigration).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1 (BG 2.13)",
+      "basis_chunk_ids": [
+        "720608_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_002"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in partial BG 2.13 quotation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720608_CONV_LOS_ANGELES_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So a devotee at least is not going to be cats and dogs or trees. The nondevotees, they are.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "A devotee is not degraded to lower species such as cats, dogs, or trees, whereas nondevotees are liable to such births.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1-2",
+      "basis_chunk_ids": [
+        "720608_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated contrast; eschatological sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720608_CONV_LOS_ANGELES_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So if human being becomes so shameless, then next life is to become animal and trees.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Persons who cultivate shamelessness (e.g. public nakedness) degrade to tree or animal bodies in the next life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 2-3",
+      "basis_chunk_ids": [
+        "720608_CONV_LOS_ANGELES_S01_IC_004",
+        "720608_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Eschatology",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit teaching illustrated by the Yamalārjuna episode; eschatological sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720608_CONV_LOS_ANGELES_S01_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "because we don't want Kṛṣṇa consciousness, we want animal consciousness... So Kṛṣṇa is very kind = 'All right, you become tree.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The living entity is eternal, but by rejecting Kṛṣṇa consciousness and desiring animal/tree consciousness it receives a corresponding lower body, which Kṛṣṇa kindly grants.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 5",
+      "basis_chunk_ids": [
+        "720608_CONV_LOS_ANGELES_S01_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Consciousness Studies",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit causal teaching touching jīva-tattva and divine reciprocation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720608_CONV_LOS_ANGELES_S01_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "A living entity has got this independence. Just like Kṛṣṇa asking Arjuna, yathecchasi tathā kuru.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_63"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The living entity has independence (free will) to choose its direction, as Kṛṣṇa left the choice to Arjuna in BG 18.63.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 6 (BG 18.63)",
+      "basis_chunk_ids": [
+        "720608_CONV_LOS_ANGELES_S01_IC_008"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Free will doctrine backed by BG 18.63 quotation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720608_CONV_LOS_ANGELES_S01_CL_009",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So Kṛṣṇa is so merciful, ye yathā māṁ prapadyante... If you want... become a tree... But if you want... to be with You personally, that also Kṛṣṇa can give you.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_4_11"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Kṛṣṇa reciprocates according to one's desire (BG 4.11), granting either a lower body or personal association with Him.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 7 (BG 4.11)",
+      "basis_chunk_ids": [
+        "720608_CONV_LOS_ANGELES_S01_IC_009"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Reciprocation doctrine grounded in BG 4.11.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720608_CONV_LOS_ANGELES_S01_CL_010",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This is the human form of life. The animal cannot. The śāstras... are not for the animals; it is for the human being.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The human form of life, unlike animal life, is meant for making the spiritual choice; the śāstras are addressed to human beings, not animals.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 8",
+      "basis_chunk_ids": [
+        "720608_CONV_LOS_ANGELES_S01_IC_010"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_010"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Epistemology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "720608_CONV_LOS_ANGELES_S01_CL_011",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He's all-powerful. He can do that.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Kṛṣṇa is all-powerful and can grant whatever destination one desires.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 7",
+      "basis_chunk_ids": [
+        "720608_CONV_LOS_ANGELES_S01_IC_009"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_009"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated attribute of Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "720608_CONV_LOS_ANGELES_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment given in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "720608_CONV_LOS_ANGELES_S01_T002",
+      "target_node_type": "AudienceContext",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment given in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "720608_CONV_LOS_ANGELES_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states this claim directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_004",
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "720608_CONV_LOS_ANGELES_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "BG 4.9 explicitly quoted in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_005",
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "720608_CONV_LOS_ANGELES_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_001"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 4.9 directly supports the immunity claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_006",
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "720608_CONV_LOS_ANGELES_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_001"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 4.9 (tyaktvā dehaṁ) supports non-rebirth claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_007",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "720608_CONV_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_002"
+      ],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 2.13 reference supports transmigration claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_008",
+      "applies_to_verse_ids": [
+        "BG_18_63"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "720608_CONV_LOS_ANGELES_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 18.63 supports the free-will claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_009",
+      "applies_to_verse_ids": [
+        "BG_4_11"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "720608_CONV_LOS_ANGELES_S01_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 7",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 4.11 supports reciprocation claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_Shamelessness",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_LowerSpecies",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as consequence of shamelessness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "720608_CONV_LOS_ANGELES_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Episode explicitly used to illustrate the consequence of shamelessness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_NaradaMuni",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Nārada Muni named as the curser.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Yamalarjuna",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Yamalārjuna named as those cursed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "720608_CONV_LOS_ANGELES_S01_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 3-4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's teaching refutes the complacent view about animal birth.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_AnimalConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_LowerSpecies",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Desire for animal/tree consciousness leads to such a body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_016",
+      "applies_to_verse_ids": [
+        "BG_18_63"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "INSTRUCTS",
+      "target_node_id": "Concept_Arjuna",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa's instruction to Arjuna referenced via BG 18.63.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_017",
+      "applies_to_verse_ids": [
+        "BG_4_11"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_CL_009",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_KrishnaReciprocation",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 7",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim characterizes Kṛṣṇa's reciprocation concept.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_HumanFormOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_MEANT_FOR",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 8",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_010"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Human life presented as the opportunity for the KC choice.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Relationship verb IS_MEANT_FOR flagged as non-standard; see validation_warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_CL_010",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_Sastra",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 8",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_010"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim specifies that śāstra is for humans, not animals.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_020",
+      "applies_to_verse_ids": [
+        "BG_18_63"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_CL_008",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_FreeWillOfLivingEntity",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim characterizes the living entity's independence.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 8",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_010"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes the KC choice.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_EternalLivingEntity",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_MaterialBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1, 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Eternal living entity contrasted with the perishable body.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_AnimalConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 5-6",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Two consciousnesses explicitly set as opposing choices.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_Devotee",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Nondevotee",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1-2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Devotee and nondevotee destinies explicitly contrasted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_MaterialBody",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_FourfoldMiseries",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Material body stated as the basis of the four miseries.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_026",
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_UnderstandingKrishnaInTruth",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_LiberationFromRebirth",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Knowing Kṛṣṇa in truth leads to freedom from rebirth per BG 4.9.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_LiberationFromRebirth",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Transmigration",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Liberation (no rebirth) contrasted with continued transmigration.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_PersonInKnowledge",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim characterizes what a person in knowledge sees.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_CL_010",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_HumanFormOfLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 8",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_010"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim characterizes the purpose of human life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_030",
+      "applies_to_verse_ids": [
+        "BG_4_11"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_KrishnaReciprocation",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 7",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CIT_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Reciprocation is a feature of Kṛṣṇa Himself.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_STORY_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "720608_CONV_LOS_ANGELES_S01_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 3-4",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The recounted exchange exemplifies the refuted complacent view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "720608_CONV_LOS_ANGELES_S01_REL_032",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "720608_CONV_LOS_ANGELES_S01_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "720608_CONV_LOS_ANGELES_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 3",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "720608_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The naked-tree comparison illustrates the fate of shamelessness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "720608_CONV_LOS_ANGELES_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "canonical_source_reference": "Lecture, Los Angeles, June 8, 1972, segment S01",
+      "raw_text_pointer": "The person in knowledge, he must see that 'I cannot avoid death... so long I have got this material body.'",
+      "short_evidence_phrase": "cannot avoid death... so long I have this material body",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation of the teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720608_CONV_LOS_ANGELES_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1-2",
+      "canonical_source_reference": "Lecture, Los Angeles, June 8, 1972, segment S01",
+      "raw_text_pointer": "So a devotee at least is not going to be cats and dogs or trees. The nondevotees, they are.",
+      "short_evidence_phrase": "a devotee is not going to be cats and dogs or trees",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation; eschatological content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720608_CONV_LOS_ANGELES_S01_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 2-4",
+      "canonical_source_reference": "Lecture, Los Angeles, June 8, 1972, segment S01",
+      "raw_text_pointer": "You know Yamalārjuna... So he cursed them... next life you become a tree... if human being becomes so shameless, then next life is to become animal and trees.",
+      "short_evidence_phrase": "shameless... next life is to become animal and trees",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct narration and teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720608_CONV_LOS_ANGELES_S01_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 5",
+      "canonical_source_reference": "Lecture, Los Angeles, June 8, 1972, segment S01",
+      "raw_text_pointer": "We are all eternal, but because we don't want Kṛṣṇa consciousness, we want animal consciousness, tree consciousness... So Kṛṣṇa is very kind = 'All right, you become tree.'",
+      "short_evidence_phrase": "we are all eternal, but... we want animal consciousness",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation; jīva-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720608_CONV_LOS_ANGELES_S01_EV_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 7",
+      "canonical_source_reference": "Lecture, Los Angeles, June 8, 1972, segment S01",
+      "raw_text_pointer": "He's all-powerful. He can do that. But if you want, 'Kṛṣṇa, I want to be with You personally,' that also Kṛṣṇa can give you.",
+      "short_evidence_phrase": "He's all-powerful... that also Kṛṣṇa can give you",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation; theological content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "720608_CONV_LOS_ANGELES_S01_EV_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 8",
+      "canonical_source_reference": "Lecture, Los Angeles, June 8, 1972, segment S01",
+      "raw_text_pointer": "This is the human form of life. The animal cannot. The śāstras... are not for the animals; it is for the human being. Therefore don't spoil your life.",
+      "short_evidence_phrase": "human form of life... śāstras... for the human being",
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct concluding instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "720608_CONV_LOS_ANGELES_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 4.9",
+      "citation_text_or_pointer": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "quoted_text_as_appears": "janma karma me divyaṁ yo jānāti tattvataḥ ... tyaktvā dehaṁ punar janma naiti",
+      "quoted_text_iast": "janma karma ca me divyam evaṁ yo vetti tattvataḥ / tyaktvā dehaṁ punar janma naiti",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Anyone who understands Me in reality, what I am, immediately becomes immune from these four things; after giving up the body he does not take birth again.",
+      "citation_marker_text": "Bg. 4.9",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "720608_CONV_LOS_ANGELES_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_002",
+        "720608_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_UnderstandingKrishnaInTruth",
+        "Concept_LiberationFromRebirth"
+      ],
+      "normalized_reference_candidate": "BG_4_9",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "janma karma me divyaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_4_9",
+      "linked_prabhupada_translation_node_candidate_id": "BG_4_9_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_4_9_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 4.9 explicitly quoted (partly) and glossed.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "720608_CONV_LOS_ANGELES_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 2.13",
+      "citation_text_or_pointer": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "quoted_text_as_appears": "tathā dehāntara-prāptir...",
+      "quoted_text_iast": "tathā dehāntara-prāptir",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 2.13",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "720608_CONV_LOS_ANGELES_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Transmigration"
+      ],
+      "normalized_reference_candidate": "BG_2_13",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tathā dehāntara-prāptir",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_2_13",
+      "linked_prabhupada_translation_node_candidate_id": "BG_2_13_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_2_13_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 2.13 referenced by opening words only.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "720608_CONV_LOS_ANGELES_S01_CIT_003",
+      "applies_to_verse_ids": [
+        "BG_18_63"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 18.63",
+      "citation_text_or_pointer": "720608_CONV_LOS_ANGELES_S01 turn T001 para 6",
+      "quoted_text_as_appears": "yathecchasi tathā kuru",
+      "quoted_text_iast": "yathecchasi tathā kuru",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "I have spoken to you about things as they are. Now it is up to you to make your choice. Whatever you like, you can do.",
+      "citation_marker_text": "Bg. 18.63",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "720608_CONV_LOS_ANGELES_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_FreeWillOfLivingEntity",
+        "Concept_Arjuna",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_18_63",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yathecchasi tathā kuru",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_63",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_63_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_63_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 18.63 phrase quoted and glossed.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "720608_CONV_LOS_ANGELES_S01_CIT_004",
+      "applies_to_verse_ids": [
+        "BG_4_11"
+      ],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 4.11",
+      "citation_text_or_pointer": "720608_CONV_LOS_ANGELES_S01 turn T001 para 7",
+      "quoted_text_as_appears": "ye yathā māṁ prapadyante...",
+      "quoted_text_iast": "ye yathā māṁ prapadyante tāṁs tathaiva bhajāmy aham",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 4.11",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "720608_CONV_LOS_ANGELES_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaReciprocation",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_4_11",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "ye yathā māṁ prapadyante",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_4_11",
+      "linked_prabhupada_translation_node_candidate_id": "BG_4_11_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_4_11_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 7",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 4.11 referenced by opening words and paraphrased.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "720608_CONV_LOS_ANGELES_S01_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Naked shameless human ~ naked tree",
+      "source_domain": "A tree standing naked for many thousands of years",
+      "target_domain": "Shameless persons who promote nakedness",
+      "analogy_summary": "The naked tree, standing exposed for thousands of years, parallels the fate of shameless humans who cultivate nakedness and are degraded to tree bodies.",
+      "illustrates_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Shamelessness",
+        "Concept_LowerSpecies"
+      ],
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 3",
+      "limitations": "The comparison is a vivid teaching device about consequence; it is not a biological claim and should not be literalized beyond the point about shamelessness and degradation.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison is implicit; functions as an illustrative device.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "720608_CONV_LOS_ANGELES_S01_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "There is nothing wrong in becoming an animal",
+      "view_summary": "The view, attributed to university people, that it is unobjectionable to become an animal in the next life.",
+      "who_or_what_holds_view": "University people / modern academics (as recounted by Prabhupāda)",
+      "refuted_by_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_006",
+        "720608_CONV_LOS_ANGELES_S01_CL_010"
+      ],
+      "corrected_view_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_010"
+      ],
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 3-4",
+      "refutation_reason": "Degradation to animal life forfeits the human opportunity for Kṛṣṇa consciousness, which the śāstras address only to human beings; thus it is a loss, not a neutral choice.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "View and its refutation both explicit in the turn.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "720608_CONV_LOS_ANGELES_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Desire for lower consciousness conditioning the next body",
+      "process_type": "karmic_causal_sequence",
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 5",
+      "central_claim_id": "720608_CONV_LOS_ANGELES_S01_CL_007",
+      "related_concept_ids": [
+        "Concept_AnimalConsciousness",
+        "Concept_Krishna",
+        "Concept_LowerSpecies",
+        "Concept_EternalLivingEntity"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology",
+        "Consciousness Studies"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "720608_CONV_LOS_ANGELES_S01_PC_001_STEP_001",
+          "step_label": "rejection of Kṛṣṇa consciousness",
+          "step_description": "The eternal living entity does not want Kṛṣṇa consciousness.",
+          "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 5",
+          "related_concept_ids": [
+            "Concept_EternalLivingEntity",
+            "Concept_KrishnaConsciousness"
+          ],
+          "leads_to_step_id": "720608_CONV_LOS_ANGELES_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "720608_CONV_LOS_ANGELES_S01_PC_001_STEP_002",
+          "step_label": "desire for animal/tree consciousness",
+          "step_description": "It instead desires animal or tree consciousness.",
+          "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 5",
+          "related_concept_ids": [
+            "Concept_AnimalConsciousness"
+          ],
+          "leads_to_step_id": "720608_CONV_LOS_ANGELES_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "720608_CONV_LOS_ANGELES_S01_PC_001_STEP_003",
+          "step_label": "Kṛṣṇa grants the desire",
+          "step_description": "Kṛṣṇa, being kind and all-powerful, grants the facility for that desire.",
+          "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 5, 7",
+          "related_concept_ids": [
+            "Concept_Krishna",
+            "Concept_KrishnaReciprocation"
+          ],
+          "leads_to_step_id": "720608_CONV_LOS_ANGELES_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "720608_CONV_LOS_ANGELES_S01_PC_001_STEP_004",
+          "step_label": "attainment of a lower body",
+          "step_description": "The living entity takes an animal or tree body in the next life.",
+          "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 5",
+          "related_concept_ids": [
+            "Concept_LowerSpecies",
+            "Concept_Transmigration"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence reconstructed from an explicit causal teaching; jīva-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "720608_CONV_LOS_ANGELES_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Use the human form of life to make the choice for Kṛṣṇa consciousness and do not spoil it by degrading to animal or tree consciousness.",
+      "basis_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_010",
+        "720608_CONV_LOS_ANGELES_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_HumanFormOfLife"
+      ],
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 6, 8",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Concluding exhortation stated clearly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "720608_CONV_LOS_ANGELES_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that birth, death, old age, and disease are unavoidable as long as one holds a material body.",
+      "basis_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_FourfoldMiseries",
+        "Concept_MaterialBody"
+      ],
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 1",
+      "application_domains": [
+        "study_material",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived from the opening teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "720608_CONV_LOS_ANGELES_S01_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Nārada Muni curses Yamalārjuna to become trees",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "The Yamalārjuna, bathing and dancing naked and unashamed as Nārada Muni passed, were cursed by him — 'you have lost your sense' — to become trees in their next life.",
+      "characters_or_persons": [
+        "Nārada Muni",
+        "Yamalārjuna"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 2",
+      "teaching_purpose": "illustrates_claim",
+      "related_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_NaradaMuni",
+        "Concept_Yamalarjuna",
+        "Concept_Shamelessness",
+        "Concept_LowerSpecies"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "720608_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_analogy_ids": [
+        "720608_CONV_LOS_ANGELES_S01_ANALOGY_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Episode narrated explicitly with named characters.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Recounted briefly within a conversational talk; for doctrinal use link to the śāstric source (SB 10.10) and a P0A/S1 evidence node.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "720608_CONV_LOS_ANGELES_S01_STORY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720608_CONV_LOS_ANGELES_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "Prabhupāda's exchange with university people on becoming an animal",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recounts asking university people whether they would like to be an animal; when they said 'Yes,' he 'blessed' them to become one, exposing the folly of their complacency.",
+      "characters_or_persons": [
+        "Prabhupāda",
+        "university people"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "720608_CONV_LOS_ANGELES_S01 turn T001 para 3-4",
+      "teaching_purpose": "warns_against",
+      "related_claim_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_LowerSpecies",
+        "Concept_HumanFormOfLife"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "720608_CONV_LOS_ANGELES_S01_IC_006"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "First-person recounted preaching exchange.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A conversational/preaching anecdote; illustrative, not an independent doctrinal basis.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Jiva-tattva",
+    "Ontology",
+    "Eschatology",
+    "Soteriology",
+    "Consciousness Studies",
+    "Ethics and Character",
+    "Bhakti Science",
+    "Epistemology",
+    "Modern Commentary Layer",
+    "Comparative Philosophy",
+    "History / Sacred History",
+    "Anthropology of Life Forms",
+    "Preaching and Mission Layer",
+    "Dharma and Duty",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "720608_CONV_LOS_ANGELES_S01_SVF_001",
+      "topic": "liberation / non-rebirth (BG 4.9)",
+      "related_node_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_002",
+        "720608_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "reason": "Soteriological claims on immunity from birth/death and non-return require senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "720608_CONV_LOS_ANGELES_S01_SVF_002",
+      "topic": "jīva-tattva / free will and degradation",
+      "related_node_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_007",
+        "720608_CONV_LOS_ANGELES_S01_CL_008"
+      ],
+      "reason": "Claims about the eternal living entity's independence and degradation to lower species are jīva-tattva sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "720608_CONV_LOS_ANGELES_S01_SVF_003",
+      "topic": "Kṛṣṇa-tattva / reciprocation and omnipotence (BG 4.11)",
+      "related_node_ids": [
+        "720608_CONV_LOS_ANGELES_S01_CL_009",
+        "720608_CONV_LOS_ANGELES_S01_CL_011"
+      ],
+      "reason": "Theological claims about Kṛṣṇa's reciprocation and all-power require senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "The segment contains no in-segment audience question; the 'Do you like to be animal?' exchange is a past dialogue narrated by Prabhupāda and is modeled as a story/event, not as a question/answer pair.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "cross_segment_link_candidates",
+      "layer_or_field": "cross_segment_link_candidates",
+      "description": "This is the only segment of the lecture (total_segments = 1); the read-only context is identical to the target, so there are no other segments to link to.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps supplied; transcript-first processing used with stable segment-prefixed IDs.",
+      "impact": "low",
+      "action_required": "timestamp alignment in a later pass"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Authority discrepancy in input: the LECTURE METADATA manifest carries authority_code P0C (book_context_code CONV), while the input speaker_turn T001 carries P0B. Per the 'Authority is INHERITED' rule for CONV-type units, all extracted KG nodes are emitted as P0C (SRILA_PRABHUPADA_PRIMARY); quoting_context_authority on scriptural_source_nodes retains P0B as the enum option for Prabhupāda's spoken quoting context. A human should confirm the intended tier.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship REL_018 uses verb IS_MEANT_FOR (Concept_HumanFormOfLife -> Concept_KrishnaConsciousness), which is outside the registered concept-to-concept vocabulary. Proposed for registry review; closest existing is a purpose/orientation edge.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches liberation, jīva-tattva, and Kṛṣṇa-tattva; affected claims, concepts and relationships carry senior_review_required true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "question_nodes and answer_nodes are empty; see source_gap_report (narrated past dialogue modeled as story, no in-segment Q&A). cross_segment_link_candidates empty because total_segments = 1.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 15,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 20,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Relationship vocabulary includes one non-standard verb (IS_MEANT_FOR) flagged for registry review.",
+      "Authority discrepancy between manifest (P0C) and input turn (P0B) resolved to P0C; human confirmation requested."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [],
+  "emergent_discoveries": {
+    "discovery_summary": "No material unrepresentable by the registered domains, node types, relationship types, or chunk/claim types; all content mapped to existing schema. One non-standard relationship verb surfaced and is handled via validation_warnings rather than as a new type proposal.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "720608_CONV_LOS_ANGELES_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Structural, chunk, claim, relationship, evidence and citation IDs use the segment prefix. Concept node IDs use canonical global registry style (Concept_*) per P0.5; these are intentionally non-prefixed for cross-source reuse."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "720608_CONV_LOS_ANGELES_S01_REL_018"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "you become naked for ten thousand years and stand up / you become tree",
+        "context": "Kṛṣṇa granting degradation to tree/animal body on desire",
+        "handling": "Retained as faithful transcription of Prabhupāda's teaching on free will and reciprocation; flagged jīva/Kṛṣṇa-tattva sensitive, senior review."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "Statements are doctrinally standard (free will + divine reciprocation per BG 4.11, 18.63) but touch sensitive jīva/Kṛṣṇa-tattva; kept verbatim and flagged for senior review rather than reworded."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm intended authority tier (manifest P0C vs input turn P0B) for all nodes.",
+      "Review the non-standard relationship verb IS_MEANT_FOR (REL_018)."
+    ],
+    "minor_improvements": [
+      "Add timestamps on alignment pass.",
+      "Populate input_file_trace fields when the source file is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

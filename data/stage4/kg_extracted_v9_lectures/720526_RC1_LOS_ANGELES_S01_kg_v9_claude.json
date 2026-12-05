@@ -1,0 +1,2869 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_720526_RC1_LOS_ANGELES_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "720526_RC1_LOS_ANGELES_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "720526_RC1_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_720526_RC1_LOS_ANGELES_S01",
+    "lecture_id": "720526_RC1_LOS_ANGELES",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "720526_RC1_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "total_segments": 2,
+    "previous_segment_id": null,
+    "next_segment_id": "720526_RC1_LOS_ANGELES_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 720526_RC1_LOS_ANGELES_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 720526_RC1_LOS_ANGELES_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "no_specific_textual_basis",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "none",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English room conversation with quoted Sanskrit phrases from Kālidāsa's Kumāra-sambhava and Sanskrit lexical terms (hima, ālaya, toya-nidhi, guru-vaiṣṇava).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); Śyāmasundara (audience participant)",
+    "section_type": "lecture_segment",
+    "date": "1972-05-26",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "720526_RC1_LOS_ANGELES",
+    "canonical_source_reference": "Room Conversation, Los Angeles, May 26, 1972, Segment S01",
+    "raw_text_ref": "720526_RC1_LOS_ANGELES_S01 transcript (target markers)",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE pipeline target-segment manifest",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "720526_RC1_LOS_ANGELES",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1972-05-26",
+    "location": "Los Angeles",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "720526_RC1_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda narrates the story of a crow imitating a peacock (imitation) and teaches that by the blessing of a guru-vaiṣṇava even a crow can become a peacock; then, at Śyāmasundara's prompting, narrates the story of a foolish man who was kicked out by his learned wife, prayed to Mother Sarasvatī, received the blessing that whatever he spoke would be learned, returned and became the great Sanskrit poet Kālidāsa, reciting the opening of Kumāra-sambhava ('Asty uttarasyaṁ diśi himālayo nāma nagādhirājaḥ...') and interpreting it as a description of the Arctic/North Pole region.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "general_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "720526_RC1_LOS_ANGELES_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...the crow and a peacock dance. Kāka-moya. There is a story... The crow imitated a peacock. He got some tail feathers and put... So that is imitation. But if guru-vaiṣṇava blesses, even a crow can become a peacock... There is vast ocean of difference between peacock and crow. Still, by guru-vaiṣṇava, a crow can become a peacock.",
+        "source_text_reference": "S01 turn 1 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720526_RC1_LOS_ANGELES_S01_T002",
+        "speaker": "Śyāmasundara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The other day I was hearing a tape... about a man who sawed himself off a limb... After Sarasvatī, Goddess Sarasvatī, gave him knowledge, then what happened? I can't remember... Then how does the story go?",
+        "source_text_reference": "S01 Śyāmasundara turns (audience prompting)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720526_RC1_LOS_ANGELES_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Then he returned to his wife. So he was knocking door... he began to write... Asti kaścid vāda viśeṣa. The wife was very great Sanskrit scholar... Asty uttarasyaṁ diśi himālayo nāma nagādhirājaḥ... On the northern side of the earth there is a big hill, Himalaya. Toya-nidhi avagāhya. He's touching both side, great oceans...",
+        "source_text_reference": "S01 turn 5 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720526_RC1_LOS_ANGELES_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Scale, yes. Standing like a scale, keeping the two oceans as balance. So I think the Arctic region... where there is big mountain, this is mentioned here. Not that Himalaya. Himalaya means 'the resort of the snow.' Hima means 'snow'; alaya. So, uttarasyaṁ diśi, North Pole.",
+        "source_text_reference": "S01 turn 7 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "720526_RC1_LOS_ANGELES_S01_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Asty uttarasyaṁ diśi himālayo nāma nagādhirājaḥ, toya-nidhi... that is Pacific Ocean and Atlantic Ocean. Avagāhya—touching... These are the description of the North Pole. That means he had full knowledge of the whole world situation... With asti he began Kumāra-sambhava... He wrote Raghu-vaṁśa... Śakuntalā. These four works are very famous of Kālidāsa. So... Mother Sarasvatī appeared... 'I give you blessing, whatever you will speak, that will be learned.'",
+        "source_text_reference": "S01 turn 8 (Prabhupāda)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "720526_RC1_LOS_ANGELES_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation, Los Angeles, 1972-05-26, Segment S01",
+      "work_id": "720526_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "720526_RC1_LOS_ANGELES",
+      "source_text_reference": "Target segment S01",
+      "canonical_source_reference": "Room Conversation, Los Angeles, May 26, 1972, Segment S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly marked in the input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (crow/peacock, guru-vaiṣṇava blessing)",
+      "work_id": "720526_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "canonical_source_reference": "Room Conversation, LA, 1972-05-26, S01 turn 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker; touches guru-vaiṣṇava (guru-tattva), hence senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (Kālidāsa works, Sarasvatī blessing, verse recitation)",
+      "work_id": "720526_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 8 (Prabhupāda)",
+      "canonical_source_reference": "Room Conversation, LA, 1972-05-26, S01 turn 8",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker with quoted Sanskrit verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "Opening of Kālidāsa's Kumāra-sambhava (Asty uttarasyāṁ diśi...)",
+      "work_id": "KUMARA_SAMBHAVA",
+      "chapter_id": "1",
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_T008",
+      "source_text_reference": "S01 turns 5 and 8 (quoted verse)",
+      "canonical_source_reference": "Kālidāsa, Kumāra-sambhava 1.1 (opening)",
+      "authority_code": "CULT3",
+      "authority_family": "CULTURAL_PREACHING_SUPPORT",
+      "utterance_authority_role": "other",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly a quoted literary verse but transcribed with uncertainty markers ([?], [indistinct]).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The crow imitated a peacock. He got some tail feathers and put, holding his head up, and began to... So that is imitation.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_720526_RC1_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "The crow imitated a peacock. He got some tail feathers and put, holding his head up... So that is imitation.",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "summary": "A crow once imitated a peacock by sticking on tail feathers and holding its head up; this is an example of imitation.",
+      "answers_questions": [
+        "What is an example of imitation?"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_001",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated by Prabhupāda; conversational narrative so contextual.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "But if guru-vaiṣṇava blesses, even a crow can become a peacock... There is vast ocean of difference between peacock and crow. Still, by guru-vaiṣṇava, a crow can become a peacock.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_720526_RC1_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "But if guru-vaiṣṇava blesses, even a crow can become a peacock... There is vast ocean of difference between peacock and crow. Still, by guru-vaiṣṇava, a crow can become a peacock.",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "summary": "Despite the vast difference between a crow and a peacock, by the blessing of a guru-vaiṣṇava even a crow can become a peacock — an illustration of elevation by the guru's mercy.",
+      "answers_questions": [
+        "Can the lowly be elevated?",
+        "What can the blessing of a guru-vaiṣṇava accomplish?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_003",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_004",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; touches guru-tattva (sensitive) so senior review required and score moderated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Then he returned to his wife... he was going to die, and Mother Sarasvatī appeared... 'I want to be learned scholar.' ... 'I give you blessing, whatever you will speak, that will be learned.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_720526_RC1_LOS_ANGELES_S01_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "The foolish man, kicked out by his learned wife, prayed to Mother Sarasvatī; she blessed him that whatever he spoke would be learned, and he returned a scholar.",
+      "source_text_reference": "S01 turns 5 and 8 (Prabhupāda)",
+      "summary": "A foolish man was rebuked and kicked out by his very learned wife; on the verge of dying he fervently prayed to Mother Sarasvatī, who blessed him that whatever he spoke would become learned, and he returned as a great scholar (Kālidāsa).",
+      "answers_questions": [
+        "How did the fool become a learned scholar?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology",
+        "Aesthetics and Divine Art"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_006",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_007"
+      ],
+      "process_chain_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_ST_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Narrated clearly by Prabhupāda though with some [indistinct] markers.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Himalaya means 'the resort of the snow.' Hima means 'snow'; alaya. So, uttarasyaṁ diśi, North Pole... So I think the Arctic region... this is mentioned here. Not that Himalaya... That means he had full knowledge of the whole world situation.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_720526_RC1_LOS_ANGELES_S01_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Himalaya means 'the resort of the snow' (hima = snow, alaya = abode); Prabhupāda interprets the verse's 'uttarasyaṁ diśi' northern mountain touching two oceans as the Arctic / North Pole region, not the ordinary Himalaya.",
+      "source_text_reference": "S01 turns 7 and 8 (Prabhupāda)",
+      "summary": "Prabhupāda gives the etymology of 'Himalaya' (hima = snow, ālaya = abode) and interprets Kālidāsa's description of a huge northern mountain touching two oceans like a balance-scale as referring to the Arctic / North Pole region, indicating the poet's full knowledge of the world's geography.",
+      "answers_questions": [
+        "What does 'Himalaya' mean?",
+        "What region does the verse describe?"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Cosmology",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_003",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_008",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_009",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Lexical definition is clear; the Arctic/North Pole identification is Prabhupāda's interpretive reading ('So I think'), hence moderated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "With asti, he began Kumāra-sambhava... he wrote Raghu-vaṁśa... and śakuntalā. These four works are very famous of Kālidāsa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_720526_RC1_LOS_ANGELES_S01_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "With asti he began Kumāra-sambhava; he wrote Raghu-vaṁśa, and Śakuntalā. These four works are very famous of Kālidāsa.",
+      "source_text_reference": "S01 turn 8 (Prabhupāda)",
+      "summary": "Prabhupāda states that the famous Sanskrit poet Kālidāsa composed four well-known works — Kumāra-sambhava, Raghu-vaṁśa, Śakuntalā (and Megha-dūta) — beginning Kumāra-sambhava with the word 'asti'.",
+      "answers_questions": [
+        "What are Kālidāsa's famous works?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Aesthetics and Divine Art",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Literary/historical statement; some titles partly marked [indistinct].",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "hima",
+      "legacy_transliteration": null,
+      "base_form": "hima",
+      "english_gloss": "snow",
+      "grammar_note": "First component of the compound 'himālaya'.",
+      "source_text_reference": "S01 turn 7 (Prabhupāda)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Himalaya"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_SKT_002",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_SKT_003"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly glosses hima as snow.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ālaya",
+      "legacy_transliteration": "alaya",
+      "base_form": "ālaya",
+      "english_gloss": "abode, resort, dwelling",
+      "grammar_note": "Second component of 'himālaya'; Prabhupāda renders himālaya as 'the resort of the snow'.",
+      "source_text_reference": "S01 turn 7 (Prabhupāda)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Himalaya"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_SKT_001",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_SKT_003"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied gloss from Prabhupāda's 'resort of the snow' rendering.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_SKT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "himālaya",
+      "legacy_transliteration": "himalaya",
+      "base_form": "himālaya",
+      "english_gloss": "the abode/resort of snow",
+      "grammar_note": "Compound of hima (snow) + ālaya (abode).",
+      "source_text_reference": "S01 turn 7 (Prabhupāda)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_SKT_001",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_SKT_002"
+      ],
+      "related_concepts": [
+        "Concept_Himalaya"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_SKT_001",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_SKT_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Compound etymology explicitly given by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_SKT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "guru-vaiṣṇava",
+      "legacy_transliteration": "guru-vaisnava",
+      "base_form": "guru-vaiṣṇava",
+      "english_gloss": "the spiritual master, a Vaiṣṇava (devotee of the Lord)",
+      "grammar_note": "Compound referring to the bona fide Vaiṣṇava spiritual master whose blessing elevates the fallen.",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_GuruVaisnava",
+        "Concept_GuruVaisnavaBlessing"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken by Prabhupāda; guru-tattva sensitivity.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_SKT_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "toya-nidhi",
+      "legacy_transliteration": "toya-nidhi",
+      "base_form": "toya-nidhi",
+      "english_gloss": "ocean (lit. reservoir of water)",
+      "grammar_note": "From the quoted Kumāra-sambhava verse; Prabhupāda identifies the two toya-nidhi as the Pacific and Atlantic oceans.",
+      "source_text_reference": "S01 turns 5 and 8 (Prabhupāda, quoting verse)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_NorthPoleRegion"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Term from a quoted verse, glossed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Imitation",
+      "label": "Imitation",
+      "type": "domain_concept",
+      "aliases": [
+        "imitating a superior"
+      ],
+      "sanskrit_labels": [],
+      "description": "The act of outwardly copying the appearance or behavior of a superior without possessing the corresponding substance, as the crow imitating the peacock.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1 (Prabhupāda)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Imitation",
+        "Concept_Anukarana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept directly named by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Crow",
+      "label": "Crow",
+      "type": "domain_concept",
+      "aliases": [
+        "kāka"
+      ],
+      "sanskrit_labels": [
+        "kāka"
+      ],
+      "description": "A crow, used in the comparison as the lowly bird vastly different from the peacock, which by blessing can nonetheless be elevated.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1 (Prabhupāda)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_001",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Crow",
+        "Concept_Kaka"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Peacock",
+      "label": "Peacock",
+      "type": "domain_concept",
+      "aliases": [
+        "mayūra"
+      ],
+      "sanskrit_labels": [],
+      "description": "A peacock, the beautiful bird the crow imitates; used as the elevated state a crow can attain by the guru-vaiṣṇava's blessing.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1 (Prabhupāda)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_001",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Peacock",
+        "Concept_Mayura"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GuruVaisnava",
+      "label": "Guru-vaiṣṇava (spiritual master / Vaiṣṇava)",
+      "type": "theological_entity",
+      "aliases": [
+        "guru",
+        "spiritual master",
+        "Vaiṣṇava"
+      ],
+      "sanskrit_labels": [
+        "guru-vaiṣṇava"
+      ],
+      "description": "The bona fide Vaiṣṇava spiritual master whose mercy and blessing can elevate even the most fallen living entity.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1 (Prabhupāda)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_SKT_004"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualMaster",
+        "Concept_Guru",
+        "Concept_Vaisnava"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Guru-tattva sensitive; directly referenced.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GuruVaisnavaBlessing",
+      "label": "Blessing of the guru-vaiṣṇava",
+      "type": "process",
+      "aliases": [
+        "guru's mercy",
+        "guru-kṛpā"
+      ],
+      "sanskrit_labels": [],
+      "description": "The elevating mercy of the Vaiṣṇava spiritual master, by which even a crow can become a peacock — i.e. the most fallen can be transformed.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1 (Prabhupāda)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GuruKripa",
+        "Concept_GuruMercy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Core teaching of the chunk; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualElevationByBlessing",
+      "label": "Elevation of the fallen by blessing",
+      "type": "state",
+      "aliases": [
+        "transformation by mercy"
+      ],
+      "sanskrit_labels": [],
+      "description": "The elevated condition attained when one who is naturally lowly is transformed by the blessing of a superior (guru-vaiṣṇava or, in the parallel story, Mother Sarasvatī).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1 (Prabhupāda)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_002",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Elevation",
+        "Concept_Upliftment"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Conceptual synthesis of the stated teaching; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Kalidasa",
+      "label": "Kālidāsa",
+      "type": "person",
+      "aliases": [
+        "the former fool turned poet"
+      ],
+      "sanskrit_labels": [
+        "Kālidāsa"
+      ],
+      "description": "The celebrated classical Sanskrit poet, who (per the traditional story) began as a fool, was blessed by Mother Sarasvatī, and composed famous works such as Kumāra-sambhava, Raghu-vaṁśa, Megha-dūta and Śakuntalā.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 8 (Prabhupāda)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_003",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_005",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_005",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_006"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Aesthetics and Divine Art"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kalidasa"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Named person; central to the narrative.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MotherSarasvati",
+      "label": "Mother Sarasvatī (goddess of learning)",
+      "type": "theological_entity",
+      "aliases": [
+        "Goddess Sarasvatī",
+        "goddess of learning"
+      ],
+      "sanskrit_labels": [
+        "Sarasvatī"
+      ],
+      "description": "The demigoddess of learning and speech, who appears to the fervently praying fool and bestows the blessing that whatever he speaks will be learned.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 8 (Prabhupāda)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_006"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sarasvati"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Named demigoddess; central agent of the blessing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Himalaya",
+      "label": "Himalaya (himālaya)",
+      "type": "place",
+      "aliases": [
+        "Himalaya mountains"
+      ],
+      "sanskrit_labels": [
+        "himālaya"
+      ],
+      "description": "Literally 'the abode of snow' (hima + ālaya); the great northern mountain named in the quoted verse, which Prabhupāda interprets as pointing to the Arctic/North Pole region.",
+      "canonical_definition": "The abode/resort of snow; a great northern mountain.",
+      "definition_source_refs": [
+        "S01 turn 7 (Prabhupāda)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_003b"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Himalaya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Etymology directly given by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NorthPoleRegion",
+      "label": "Arctic / North Pole region",
+      "type": "place",
+      "aliases": [
+        "Arctic region",
+        "North Pole"
+      ],
+      "sanskrit_labels": [
+        "uttarasyāṁ diśi"
+      ],
+      "description": "The northern polar region which, per Prabhupāda's interpretation, is the great northern mountain touching two oceans described in Kālidāsa's verse.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 7 and 8 (Prabhupāda)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_SKT_005"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NorthPole",
+        "Concept_ArcticRegion"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Interpretive identification ('So I think'); not a settled doctrinal point.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KumaraSambhava",
+      "label": "Kumāra-sambhava",
+      "type": "other",
+      "aliases": [
+        "birth of Kārtikeya"
+      ],
+      "sanskrit_labels": [
+        "Kumāra-sambhava"
+      ],
+      "description": "A famous Sanskrit poem by Kālidāsa (the birth of Kārtikeya/Kumara), which Prabhupāda says begins with the word 'asti' and opens with the description of the great northern mountain.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 8 (Prabhupāda)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Aesthetics and Divine Art",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KumaraSambhava"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named literary work attributed to Kālidāsa.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The crow imitated a peacock. He got some tail feathers and put... So that is imitation.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "claim_text": "A crow that dons a peacock's tail feathers and holds its head up is merely imitating the peacock; such copying of a superior's appearance is 'imitation'.",
+      "claim_type": "other",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_001"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversational narrative.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "But if guru-vaiṣṇava blesses, even a crow can become a peacock... There is vast ocean of difference between peacock and crow. Still, by guru-vaiṣṇava, a crow can become a peacock.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Although there is a vast difference between a crow and a peacock, by the blessing of a guru-vaiṣṇava even a crow can become a peacock.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated but guru-tattva sensitive; conversational authority cannot define siddhānta.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Himalaya means 'the resort of the snow.' Hima means 'snow'; alaya.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The word 'Himalaya' (himālaya) means 'the abode/resort of snow', being a compound of hima ('snow') and ālaya ('abode').",
+      "claim_type": "lexical",
+      "source_text_reference": "S01 turn 7 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_003b"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear etymological statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "So I think the Arctic region... where there is big mountain, this is mentioned here. Not that Himalaya... That means he had full knowledge of the whole world situation.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The great northern mountain of the quoted verse, standing like a balance-scale between two oceans (Pacific and Atlantic), refers (in Prabhupāda's reading) to the Arctic/North Pole region, not the ordinary Himalaya, showing the poet had full knowledge of the world's geography.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turns 7 and 8 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Explicitly interpretive ('So I think'); conversational and speculative.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "With asti he began Kumāra-sambhava... he wrote Raghu-vaṁśa... and śakuntalā. These four works are very famous of Kālidāsa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Kālidāsa composed four famous Sanskrit works — Kumāra-sambhava (begun with 'asti'), Raghu-vaṁśa, Śakuntalā, and Megha-dūta.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turn 8 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Aesthetics and Divine Art"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Literary/historical statement; titles partly marked [indistinct].",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Mother Sarasvatī appeared... 'I give you blessing, whatever you will speak, that will be learned.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "claim_text": "When the fool, kicked out by his learned wife and about to die, prayed fervently, Mother Sarasvatī appeared and blessed him that whatever he spoke would be learned, by which he became a great scholar.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turn 8 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Narrated clearly though with some [indistinct] markers.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's turn directly asserts the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The crow-imitation story illustrates the concept of imitation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the guru-blessing teaching; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_Crow",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Peacock",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1 (Prabhupāda): 'There is vast ocean of difference between peacock and crow.'",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit contrast stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_GuruVaisnavaBlessing",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_SpiritualElevationByBlessing",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1 (Prabhupāda): 'by guru-vaiṣṇava, a crow can become a peacock.'",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "The blessing leads to elevation; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 8 (Prabhupāda)",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda narrates the Sarasvatī blessing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_MotherSarasvati",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_SpiritualElevationByBlessing",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 8 (Prabhupāda): 'I give you blessing, whatever you will speak, that will be learned.'",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Within this narrative, Sarasvatī's blessing causes the fool's elevation to scholar.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped to the narrative context of this story, not a universal doctrinal edge.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_T007",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 7 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_003b"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the Himalaya etymology.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_Himalaya",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 7 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_003b"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The etymology claim defines the Himalaya concept.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 5, 7, 8 (quoted Kumāra-sambhava verse)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "The cited verse is the textual basis for Prabhupāda's interpretive Arctic identification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_Kalidasa",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 8 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Aesthetics and Divine Art",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim identifies Kālidāsa's famous works.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 8 (Prabhupāda recites the Kumāra-sambhava opening)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Aesthetics and Divine Art",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda recites the verse within his turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "Target segment S01",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment of turn within segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The crow-becoming-peacock comparison illustrates elevation by guru's blessing.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "canonical_source_reference": "Room Conversation, LA, 1972-05-26, S01",
+      "raw_text_pointer": "The crow imitated a peacock. He got some tail feathers and put... So that is imitation.",
+      "short_evidence_phrase": "So that is imitation.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational narration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "canonical_source_reference": "Room Conversation, LA, 1972-05-26, S01",
+      "raw_text_pointer": "There is vast ocean of difference between peacock and crow.",
+      "short_evidence_phrase": "vast ocean of difference between peacock and crow",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement of contrast.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "canonical_source_reference": "Room Conversation, LA, 1972-05-26, S01",
+      "raw_text_pointer": "if guru-vaiṣṇava blesses, even a crow can become a peacock... Still, by guru-vaiṣṇava, a crow can become a peacock.",
+      "short_evidence_phrase": "by guru-vaiṣṇava, a crow can become a peacock",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_003b",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 7 (Prabhupāda)",
+      "canonical_source_reference": "Room Conversation, LA, 1972-05-26, S01",
+      "raw_text_pointer": "Himalaya means 'the resort of the snow.' Hima means 'snow'; alaya.",
+      "short_evidence_phrase": "Himalaya means 'the resort of the snow'",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit etymology.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turns 5, 7, 8 (Prabhupāda, quoting verse)",
+      "canonical_source_reference": "Kālidāsa, Kumāra-sambhava 1.1; Room Conversation LA 1972-05-26 S01",
+      "raw_text_pointer": "Asty uttarasyaṁ diśi himālayo nāma nagādhirājaḥ... toya-nidhi avagāhya... These are the description of the North Pole.",
+      "short_evidence_phrase": "these are the description of the North Pole",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Interpretive identification based on the quoted verse.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 8 (Prabhupāda)",
+      "canonical_source_reference": "Room Conversation, LA, 1972-05-26, S01",
+      "raw_text_pointer": "With asti he began Kumāra-sambhava... Raghu-vaṁśa... śakuntalā. These four works are very famous of Kālidāsa.",
+      "short_evidence_phrase": "These four works are very famous of Kālidāsa",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Literary attribution stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 8 (Prabhupāda)",
+      "canonical_source_reference": "Room Conversation, LA, 1972-05-26, S01",
+      "raw_text_pointer": "Mother Sarasvatī appeared... 'I give you blessing, whatever you will speak, that will be learned.'",
+      "short_evidence_phrase": "whatever you will speak, that will be learned",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct narration of the blessing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Kumāra-sambhava (Kālidāsa)",
+      "source_reference": "Kumāra-sambhava 1.1 (opening verse)",
+      "citation_text_or_pointer": "S01 turns 5 and 8 (recited by Prabhupāda)",
+      "quoted_text_as_appears": "Asty uttarasyaṁ diśi himālayo nāma nagādhirājaḥ ... toya-nidhi avagāhya ... sthita pratijñāna ...",
+      "quoted_text_iast": "asty uttarasyāṁ diśi devatātmā himālayo nāma nagādhirājaḥ | pūrvāparau toyanidhī vagāhya sthitaḥ pṛthivyā iva mānadaṇḍaḥ ||",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "On the northern side of the earth there is a great hill, Himalaya, touching both great oceans, standing like a measuring-rod (balance) of the earth.",
+      "citation_marker_text": "Asty uttarasyaṁ diśi himālayo nāma nagādhirājaḥ",
+      "appears_in_paragraph_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_T008",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_T005",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_T008"
+      ],
+      "citation_function": "illustrates_point",
+      "supports_claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Himalaya",
+        "Concept_NorthPoleRegion",
+        "Concept_KumaraSambhava"
+      ],
+      "normalized_reference_candidate": "Kumara-sambhava 1.1",
+      "quoted_source_work_type": "other",
+      "quoted_source_category": "other",
+      "quoted_source_author_name": "Kālidāsa",
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "classical Sanskrit kāvya (upajāti)",
+      "quoted_source_opening_words": "Asty uttarasyāṁ diśi",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 75,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turns 5 and 8 (Prabhupāda recites)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "CULT3",
+      "authority_family": "CULTURAL_PREACHING_SUPPORT",
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly a quoted literary verse; transcription has uncertainty markers and it is a mundane (grāmya-kavi) Sanskrit poem, not scripture or an ācārya work.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "CULT3",
+      "quoted_source_authority_family": "CULTURAL_PREACHING_SUPPORT",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Crow becoming a peacock by the guru-vaiṣṇava's blessing",
+      "source_domain": "A crow being transformed into a peacock",
+      "target_domain": "A fallen living entity being elevated by the blessing of the spiritual master",
+      "analogy_summary": "Just as there is a vast difference between a crow and a peacock, yet by the guru-vaiṣṇava's blessing a crow can become a peacock, so a lowly/fallen person can be spiritually elevated by the mercy of the bona fide Vaiṣṇava spiritual master.",
+      "illustrates_claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Crow",
+        "Concept_Peacock",
+        "Concept_GuruVaisnavaBlessing",
+        "Concept_SpiritualElevationByBlessing"
+      ],
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "limitations": "A natural crow cannot literally become a peacock; the comparison conveys spiritual transformation by grace, not a biological fact, and should not be pressed into a literal zoological or ontological claim.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison explicitly drawn by Prabhupāda.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Fool becomes a learned scholar by Mother Sarasvatī's blessing",
+      "process_type": "other",
+      "source_text_reference": "S01 turns 5 and 8 (Prabhupāda)",
+      "central_claim_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_006",
+      "related_concept_ids": [
+        "Concept_Kalidasa",
+        "Concept_MotherSarasvati",
+        "Concept_SpiritualElevationByBlessing"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_PC_001_STEP_001",
+          "step_label": "kicked out by learned wife",
+          "step_description": "The foolish man is rebuked and kicked out by his very learned Sanskrit-scholar wife.",
+          "source_text_reference": "S01 turn 8 (Prabhupāda)",
+          "related_concept_ids": [
+            "Concept_Kalidasa"
+          ],
+          "leads_to_step_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_PC_001_STEP_002",
+          "step_label": "fervent prayer to Sarasvatī",
+          "step_description": "About to die, he prays very feelingly to Mother Sarasvatī.",
+          "source_text_reference": "S01 turn 8 (Prabhupāda)",
+          "related_concept_ids": [
+            "Concept_MotherSarasvati"
+          ],
+          "leads_to_step_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_PC_001_STEP_003",
+          "step_label": "blessing of learning",
+          "step_description": "Mother Sarasvatī grants the blessing that whatever he speaks will be learned.",
+          "source_text_reference": "S01 turn 8 (Prabhupāda)",
+          "related_concept_ids": [
+            "Concept_MotherSarasvati",
+            "Concept_SpiritualElevationByBlessing"
+          ],
+          "leads_to_step_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_PC_001_STEP_004",
+          "step_label": "returns and becomes great poet",
+          "step_description": "He returns to his wife and becomes the great scholar Kālidāsa, composing famous works beginning with the words he first uttered.",
+          "source_text_reference": "S01 turn 8 (Prabhupāda)",
+          "related_concept_ids": [
+            "Concept_Kalidasa",
+            "Concept_KumaraSambhava"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence clearly narrated; conversational/legendary account.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that even the most fallen or lowly person can be elevated by the blessing of the guru-vaiṣṇava; therefore one should value and seek the mercy of the bona fide Vaiṣṇava spiritual master rather than merely imitate a superior.",
+      "basis_claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_GuruVaisnava",
+        "Concept_GuruVaisnavaBlessing",
+        "Concept_SpiritualElevationByBlessing"
+      ],
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 70,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Instruction is implied/inferred from the guru-blessing teaching; guru-tattva sensitive and conversational, so cannot be universalized without review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "The crow that imitated a peacock",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "A crow got some peacock tail feathers, stuck them on, and held its head up, imitating the peacock — an example of mere imitation.",
+      "characters_or_persons": [],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_Imitation",
+        "Concept_Crow",
+        "Concept_Peacock"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_001"
+      ],
+      "related_analogy_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_ANALOGY_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Short folk story narrated directly by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Illustrative folk example of imitation; not a doctrinal source.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "historical_event",
+      "title_or_short_label": "The fool kicked out by his learned wife who became Kālidāsa",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "A foolish man (who had cut the very limb he was sitting on) was married off to a very learned wife, who, discovering his foolishness, rebuked and kicked him out. On the verge of dying he prayed fervently to Mother Sarasvatī, who appeared and blessed him that whatever he spoke would be learned. He returned to his wife, uttered 'asti kaścid vāda viśeṣa', and became the great Sanskrit poet Kālidāsa, composing Kumāra-sambhava (begun with 'asti'), Raghu-vaṁśa, Śakuntalā and Megha-dūta.",
+      "characters_or_persons": [
+        "Kālidāsa",
+        "the learned wife",
+        "Mother Sarasvatī"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "S01 turns 5 and 8 (Prabhupāda)",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_005",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Kalidasa",
+        "Concept_MotherSarasvati",
+        "Concept_SpiritualElevationByBlessing",
+        "Concept_KumaraSambhava"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_003",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Aesthetics and Divine Art",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Traditional legend narrated by Prabhupāda; several details marked [indistinct].",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A traditional/legendary account of Kālidāsa's life; historicity not established. Continues into segment S02 (meaning of the four words and the four books).",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ethics and Character",
+    "Bhakti Science",
+    "Epistemology",
+    "Philology and Sanskrit Semantics",
+    "Cosmology",
+    "Hermeneutics and Interpretation",
+    "History / Sacred History",
+    "Aesthetics and Divine Art",
+    "Anthropology of Life Forms",
+    "Theology / Bhagavat-tattva",
+    "Preaching and Mission Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_SVF_001",
+      "topic": "guru-tattva",
+      "description": "Teaching that by the guru-vaiṣṇava's blessing even a crow can become a peacock touches guru-tattva; requires senior review and must not be treated as siddhānta-defining (conversational P0C source).",
+      "related_node_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_002",
+        "Concept_GuruVaisnava",
+        "Concept_GuruVaisnavaBlessing",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_ANALOGY_001"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "The target segment contains no refuted view; the Māyāvāda refutation appears only in read-only context segment S02 and was not extracted.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps supplied; timestamp_status is PENDING_ALIGNMENT. Stable segment-prefixed IDs used so later alignment needs no re-extraction.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes.quoted_text_iast",
+      "description": "The quoted Kumāra-sambhava verse was transcribed with uncertainty markers ([?], [indistinct]); the IAST provided is a reconstruction of the standard opening and is flagged NEEDS_SOURCE_VERIFICATION.",
+      "impact": "medium",
+      "action_required": "verify_quoted_verse_against_source"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns were marked authority_code P0B, but the lecture manifest (room conversation RC1) and the mandatory authority-inheritance rule classify this unit as P0C (can_define_siddhanta false). Per the override, all extracted nodes were emitted as P0C, not P0B.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Guru-tattva (guru-vaiṣṇava blessing) is present; related nodes carry senior_review_required true.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Multiple [indistinct] and [?] markers in the quoted Sanskrit and the Kālidāsa narrative reduce transcription certainty.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The Kālidāsa story and the meaning of the four words continue into segment S02; a cross-segment link candidate was emitted.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "OTHER",
+      "detail": "The quoted source (Kālidāsa's Kumāra-sambhava) is a mundane Sanskrit literary work (grāmya-kavi) that fits none of the devotional quoted-source authority tiers precisely; CULT3/CULTURAL_PREACHING_SUPPORT was assigned as the closest and flagged. See emergent_observations.",
+      "severity": "low",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 7,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "WARNING",
+    "blocking_issues": [],
+    "warnings": [
+      "Quoted source is a mundane Sanskrit literary work with no exact quoted-source authority tier; flagged for review.",
+      "Input turn authority (P0B) overridden to P0C per room-conversation authority rule."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_T002",
+      "question_text_or_pointer": "After Sarasvatī gave him knowledge, then what happened? ... Then how does the story go?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 Śyāmasundara turns (audience prompting)",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear audience request to continue the story.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "720526_RC1_LOS_ANGELES_S01"
+      ],
+      "answered_by_turn_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_T008",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_006",
+        "LECTURE_720526_RC1_LOS_ANGELES_S01_CL_005"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turns 5 and 8 (Prabhupāda)",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda narrates the continuation of the story in response to Śyāmasundara's prompting.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_XS_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_ST_002",
+      "to_segment_id": "720526_RC1_LOS_ANGELES_S02",
+      "to_reference_hint": "S02 continues with the meaning of the four words (asti kaścid vāda viśeṣa = 'personified language') and the four books (Kumāra-sambhava, Megha-dūta, Śakuntalā, Raghu-vaṁśa).",
+      "evidence_span_or_pointer": "S01 ends mid-story on Sarasvatī's blessing; S02 opens 'So those four words, what do they mean?'",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit narrative continuation across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One emergent observation: the quoted-source authority enum has no tier for a mundane (non-devotional) Sanskrit literary work quoted by Prabhupāda; otherwise the segment maps onto existing schema.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "LECTURE_720526_RC1_LOS_ANGELES_S01_OBS_001",
+        "observation": "Prabhupāda quotes a mundane classical Sanskrit kāvya (Kālidāsa's Kumāra-sambhava, a grāmya-kavi work) and uses it illustratively. The quoted_source_authority_code enum (S1–S5, P0A, CULT1–CULT3) has no tier purpose-built for secular/literary non-devotional Sanskrit works; CULT3 was used as the nearest fit.",
+        "why_not_captured": "The authority registry for quoted sources assumes scripture, ācārya works, or devotional/cultural songs; a secular literary citation falls outside these categories.",
+        "suggested_handling": "new_node_type",
+        "source_text_reference": "S01 turn 8 (Prabhupāda recites Kumāra-sambhava)",
+        "evidence_span_or_pointer": "Asty uttarasyaṁ diśi himālayo nāma nagādhirājaḥ ... These four works are very famous of Kālidāsa.",
+        "confidence_score_percent": 72,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_720526_RC1_LOS_ANGELES_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use the shared global canonical-concept namespace (Concept_*) by design; all segment-specific node IDs use the LECTURE_720526_RC1_LOS_ANGELES_S01 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_007 and REL_005 are context-scoped causal/leads_to edges within the narratives; verify they are not over-generalized into universal doctrine."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "by guru-vaiṣṇava, a crow can become a peacock",
+        "why_risky": "Touches guru-tattva; if generalized as doctrine from a conversational source it could overstate siddhānta.",
+        "handling": "Marked P0C, can_define_siddhanta false, senior_review_required true."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "By the mercy of the bona fide spiritual master, even the most fallen can be spiritually elevated (illustrative, pending siddhānta review).",
+    "notes": "Guru-tattva content present; recorded faithfully but flagged for senior review and not treated as siddhānta-defining."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify the quoted Kumāra-sambhava verse text against the source (transcribed with uncertainty markers).",
+      "Senior review of guru-tattva teaching and the inferred instruction."
+    ],
+    "minor_improvements": [
+      "Resolve the authority-tier gap for secular Sanskrit literary citations (see emergent_observations)."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}
