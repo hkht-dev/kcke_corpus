@@ -25,6 +25,14 @@ const readSelected = (sp: URLSearchParams): Selected =>
     return [f, f === "kind" ? [...new Set(values.map(asKind).filter((k): k is Kind => !!k))] : values];
   })) as Selected;
 const plainText = (html: string) => html.replace(/<[^>]+>/g, "");
+/** letters and digits only, diacritics folded: "Jaya Rādhā-Mādhava" → "jaya radha madhava" */
+const titleKey = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+/** Best-match order, except that records titled exactly what was typed lead the first page ("Jaya Radha Madhava" → that song). */
+function exactTitleFirst(docs: PagefindDoc[], typed: string): PagefindDoc[] {
+  const k = titleKey(typed);
+  const exact = k ? docs.filter((d) => titleKey(d.meta.title ?? "") === k) : [];
+  return exact.length && exact.length < docs.length ? [...exact, ...docs.filter((d) => !exact.includes(d))] : docs;
+}
 
 /** Search state for one (query, filters, sort) combination, with incremental loading of result fragments. */
 function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
@@ -53,6 +61,7 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
         for (const f of FACETS) if (selected[f].length) filters[f] = { any: selected[f] };
         const filtered = Object.keys(filters).length > 0;
         const sortOpt: PagefindSearchOptions = sort !== "relevance" ? { sort: { date: sort === "oldest" ? "asc" : "desc" } } : {};
+        const order = (docs: PagefindDoc[], typed: string) => (sort === "relevance" ? exactTitleFirst(docs, typed) : docs);
         if (!active) {
           // nothing typed yet: only fetch the global facet counts so the page can show what is searchable
           const all = await (await loadPagefind("facets")).filters();
@@ -73,7 +82,7 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
           // filtered searches need the filter index: results and counts come back together
           const pf = await loadPagefind("facets");
           const { res, used } = await firstWithHits((text) => pf.search(text || null, { filters, ...sortOpt }));
-          const first = await Promise.all(res.results.slice(0, PAGE_SIZE).map((h) => h.data()));
+          const first = order(await Promise.all(res.results.slice(0, PAGE_SIZE).map((h) => h.data())), used);
           if (stale()) return;
           setState({ status: "ready", hits: res.results, docs: first, filters: res.filters ?? {}, totals: res.totalFilters ?? {}, searched: used, total: res.results.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: false });
           return;
@@ -81,7 +90,7 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
         // 1) the result list, from the instance that never counts facets (fast even for "krsna")
         const fast = await loadPagefind("fast");
         const { res, used } = await firstWithHits((text) => fast.search(text, sortOpt));
-        const first = await Promise.all(res.results.slice(0, PAGE_SIZE).map((h) => h.data()));
+        const first = order(await Promise.all(res.results.slice(0, PAGE_SIZE).map((h) => h.data())), used);
         if (stale()) return;
         setState((s) => ({ ...s, status: "ready", hits: res.results, docs: first, searched: used, total: res.results.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: res.results.length > 0, ...(res.results.length > 0 ? {} : { filters: {}, totals: {} }) }));
         if (!res.results.length) return;
@@ -100,23 +109,27 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 
-  const loadMore = useCallback(async () => {
-    const id = run.current;
-    let from = -1;
-    setState((s) => { if (s.loadingMore || s.docs.length >= s.hits.length) return s; from = s.docs.length; return { ...s, loadingMore: true }; });
-    await Promise.resolve();
-    if (from < 0) return;
-    try {
-      const snapshot = stateRef.current.hits.slice(from, from + PAGE_SIZE);
-      const more = await Promise.all(snapshot.map((h) => h.data()));
-      if (id !== run.current) return;
-      setState((s) => ({ ...s, docs: s.docs.length === from ? [...s.docs, ...more] : s.docs, loadingMore: false }));
-    } catch {
-      if (id === run.current) setState((s) => ({ ...s, loadingMore: false }));
-    }
-  }, []);
   const stateRef = useRef(state);
   stateRef.current = state;
+  /** the search run for which a further page of results is being fetched (0 = none) */
+  const pageRun = useRef(0);
+  const loadMore = useCallback(async () => {
+    const id = run.current;
+    const { hits, docs } = stateRef.current;
+    if (pageRun.current === id || docs.length >= hits.length) return;
+    const from = docs.length;
+    pageRun.current = id;
+    setState((s) => ({ ...s, loadingMore: true }));
+    try {
+      const more = await Promise.all(hits.slice(from, from + PAGE_SIZE).map((h) => h.data()));
+      // append only if this is still the same result list and nothing else has extended it meanwhile
+      if (id === run.current) setState((s) => ({ ...s, docs: s.hits === hits && s.docs.length === from ? [...s.docs, ...more] : s.docs, loadingMore: false }));
+    } catch {
+      if (id === run.current) setState((s) => ({ ...s, loadingMore: false }));
+    } finally {
+      if (pageRun.current === id) pageRun.current = 0;
+    }
+  }, []);
   return { ...state, active, loadMore };
 }
 

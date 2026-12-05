@@ -19,9 +19,9 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     id: "read", label: "Read", short: "Read", blurb: "The books, verse by verse and chapter by chapter — with Sanskrit, synonyms, translation and purport.",
     items: [
-      { to: "/read", label: "Scriptures", desc: "Bhagavad-gītā, Bhāgavatam, Caitanya-caritāmṛta and more, verse by verse", icon: BookOpen, tone: "verses" },
+      { to: "/read", label: "Scriptures", desc: "Bhagavad-gītā, Bhāgavatam, Caitanya-caritāmṛta and more", icon: BookOpen, tone: "verses" },
       { to: "/books", label: "Books", desc: "The prose books, chapter by chapter", icon: Library, tone: "books" },
-      { to: "/songs", label: "Songs", desc: "Vaiṣṇava songs: lyrics, translations, songbooks and sing-along", icon: Music, tone: "letters" },
+      { to: "/songs", label: "Songs", desc: "Vaiṣṇava songs: lyrics, translations, sing-along", icon: Music, tone: "letters" },
       { to: "/slokas", label: "Śloka index", desc: "Find any verse by its first line", icon: ScrollText, tone: "verses" },
       { to: "/dictionary", label: "Sanskrit dictionary", desc: "Every word-for-word meaning, across the corpus", icon: Languages, tone: "convo" },
     ],
@@ -63,7 +63,7 @@ export const NAV_GROUPS: NavGroup[] = [
         ],
       },
       { to: "/knowledge/review", label: "Review status", desc: "Pipeline health: what a person has checked, what is pending", icon: ClipboardCheck, tone: "lectures" },
-      { to: "/pipeline", label: "Stage 3 → Stage 4", desc: "Which source files have a knowledge extraction, with coverage", icon: Workflow, tone: "letters" },
+      { to: "/pipeline", label: "Stage 3 → Stage 4", desc: "Extraction coverage, source file by source file", icon: Workflow, tone: "letters" },
     ],
   },
   {
@@ -86,7 +86,6 @@ const ALIASES: [RegExp, string][] = [
   [/^\/day(\/|$)/, "/today"],
   [/^\/login(\/|$)/, "/me"],
   [/^\/knowledge\/(concept|domain)(\/|$)/, "/knowledge/atlas"],
-  [/^\/knowledge\/unit(\/|$)/, "/knowledge/browse"],
 ];
 const ALL_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
 const under = (pathname: string, to: string) => pathname === to || pathname.startsWith(`${to}/`);

@@ -135,26 +135,38 @@ _QUOTED_Q = re.compile(r"\b(?:say|says|said|saying|ask|asks|asked|asking|think|t
                        r"[\"“'‘][^\"”]*\?[\"”'’]?$")
 
 
-def real_question(q):
-    """True when a turn that contains "?" really asks something: not an echo ("The building? It's stone."), not a
-    statement that happens to quote a question, not a long statement after an early question."""
-    t = _TAIL_NOISE.sub("", q).rstrip(" \"'”’)")
+_ASKS = set("""what what's why how who who's whom whose which when where is isn't are aren't am was wasn't were weren't do don't
+does doesn't did didn't can can't cannot could couldn't should shouldn't shall would wouldn't will won't may might must have
+haven't has hasn't had so and but then or if suppose swamiji prabhupada srila""".split())
+
+
+def question_text(q):
+    """The question in a turn that contains "?", or None when the turn does not really ask something: an echo
+    ("The building? It's stone."), a statement that quotes a question, an editorial "[?]", or a long statement after a
+    two-word question. A long remark after a real question is cut off, so that the text ends with the question."""
+    t = _TAIL_NOISE.sub("", q).rstrip()
     last = t.rfind("?")
     if last < 0:
-        return False
-    head, tail = t[:last + 1], t[last + 1:].strip(" \"'”’).")
+        return None
+    head, after = t[:last + 1], t[last + 1:]
+    tail = after.strip(" \"'”’).")
     start = max(head.rfind(". ", 0, last), head.rfind("? ", 0, last), head.rfind("! ", 0, last), head.rfind("] ", 0, last))
     sent = head[start + 2 if start >= 0 else 0:]
-    if not re.search(r"[A-Za-z]{2}", sent):
-        return False
+    words = re.findall(r"[a-z']+", fold(sent))
+    if len(words) < 1 or not re.search(r"[A-Za-z]{2}", sent):
+        return None
     if tail:
+        if after[:1] in "\"”’'" or head.endswith("[?"):
+            return None                       # … "What was before that?" that's not a sensible question. / brahma[?].
+        if len(words) <= 3 and head.count("?") == 1:
+            return None                       # an echo, then the speaker's own statement
         if len(tail) > Q_TAIL_MAX:
-            return False
-        if len(sent.split()) <= 3 and head.count("?") == 1:
-            return False
+            if len(words) >= 4 and words[0] in _ASKS:
+                return head                   # a real question followed by a long remark: keep the question
+            return None
     elif head.count("?") == 1 and _QUOTED_Q.search(head) and len(head) - len(sent) > 20:
-        return False
-    return True
+        return None
+    return t
 
 
 def sketch(texts):
@@ -377,7 +389,9 @@ def split_turns(text, known):
     """A few upstream turns hold several speakers' lines ("…assembled devotees. Devotees: All glories! Prabhupāda: Yes.").
     Returns (text before the first inner speaker label, [(label, text), …]); labels count only when the recording
     has a speaker of that name."""
-    cuts = [m for m in _INNER.finditer(text) if _PAREN_N.sub("", m.group(1)).strip() in known]
+    cuts = [m for m in _INNER.finditer(text)
+            if _PAREN_N.sub("", m.group(1)).strip() in known or _PAREN_N.search(m.group(1))
+            or all(w in GENERIC_WORDS for w in re.findall(r"[a-z']+", fold(m.group(1))))]
     if not cuts:
         return text, []
     parts = []
@@ -496,7 +510,8 @@ def parse_lecture(d, parts):
             a = split_turns(clean_turn(flat[i + 1][1].get("text")), known)[0]
         if not a or "?" not in q or len(q) < Q_MIN:
             continue
-        if not real_question(q):
+        q = question_text(q)
+        if not q:
             qa_stat[2] += 1
             continue
         qa.append([t.get("turn_id") or "%s_S%02d_T%03d" % (stem, idx, i + 1), idx, name or "Unknown", trim_question(q, Q_MAX), trim(a, A_MAX)])
@@ -941,6 +956,12 @@ def main():
     if not os.path.isdir(MIRROR):
         sys.exit("mirror not found: %s" % MIRROR)
     files = list_mirror()
+    prev_own = None
+    try:
+        with open(os.path.join(OUT, "build_report.json"), encoding="utf-8") as f:
+            prev_own = json.load(f).get("ownFiles")
+    except (OSError, ValueError):
+        prev_own = None
     procs = int(os.environ.get("INDEX_JOBS") or 0) or min(8, os.cpu_count() or 2)
     with Pool(procs) as pool:
         results = pool.map(parse_file, files, chunksize=96)
@@ -996,7 +1017,7 @@ def main():
     # ------------------------------------------------------------------ dates / places
     places = {}
 
-    def place_of(raw, kind, d):
+    def place_of(raw, kind, d, year=None):
         p = norm_place(raw)
         if not p:
             return None, None
@@ -1012,7 +1033,8 @@ def main():
                 pl["first"] = d
             if not pl["last"] or d > pl["last"]:
                 pl["last"] = d
-            by = pl["byYear"].setdefault(d[:4], [0, 0])
+        if d or year:
+            by = pl["byYear"].setdefault(d[:4] if d else year, [0, 0])
             by[0 if kind == "L" else 1] += 1
         return slug, name
 
@@ -1106,7 +1128,53 @@ def main():
                 p["last"] = d
         return key
 
+    # The same recording is sometimes there twice: transcribed from two sources (660302_BG_2_7_NEW_YORK from Vanisource,
+    # 660302_BG_2_7_UNKNOWN from the Vedabase repository) or filed under two codes (750305_CONV_… / 750305_IV_…).
+    # Talks of one day whose texts overlap are grouped; the best-described file of a group is the canonical one and the
+    # others point to it with dupOf. Nothing is dropped.
+    dup_of, dup_pairs = {}, []
+    by_day = defaultdict(list)
+    for r in lectures:
+        by_day[(r["d"] if isinstance(r["d"], str) else None) or r["id"][:6]].append(r)
+    for group in by_day.values():
+        if len(group) < 2:
+            continue
+        parent = {r["id"]: r["id"] for r in group}
+
+        def find(x):
+            while parent[x] != x:
+                x = parent[x]
+            return x
+        for i, a_ in enumerate(group):
+            for b_ in group[i + 1:]:
+                sim = sketch_sim(a_["sk"], b_["sk"])
+                if sim >= DUP_SIM or (a_["iid"] == b_["iid"] and min(a_["wc"], b_["wc"]) >= 0.8 * max(a_["wc"], b_["wc"])):
+                    parent[find(a_["id"])] = find(b_["id"])
+                    dup_pairs.append([a_["id"], b_["id"], round(sim, 2)])
+        sets = defaultdict(list)
+        for r in group:
+            sets[find(r["id"])].append(r)
+        for members in sets.values():
+            if len(members) < 2:
+                continue
+            members.sort(key=lambda r: (not norm_place(r["loc"]), not valid_date(r["d"]), -r["wc"], r["id"]))
+            for r in members[1:]:
+                dup_of[r["id"]] = members[0]["id"]
+    lec_by_id = {r["id"]: r for r in lectures}
+    cat_inferred = {}
+    for r in lectures:
+        if r["cat"] != "unknown":
+            continue
+        twins = [lec_by_id[i] for i, c in dup_of.items() if c == r["id"]] + ([lec_by_id[dup_of[r["id"]]]] if r["id"] in dup_of else [])
+        cat = next((t["cat"] for t in twins if t["cat"] != "unknown"), None) or infer_category(r["t"], r["col"])
+        if cat:
+            cat_inferred[r["id"]] = cat
+    for i, cat in cat_inferred.items():
+        lec_by_id[i]["cat"] = cat
+
     qa_all = []
+    qa_stat = [0, 0, 0]
+    partial_dates = {"lectures": [], "letters": []}
     bad_dates = {"lectures": 0, "letters": 0}
     seg_no_ts = 0
     unknown_loc = 0
@@ -1131,9 +1199,13 @@ def main():
 
     for r in lectures:
         d = valid_date(r["d"])
+        dp = None if d else partial_date(r["d"])
         if r["d"] and not d:
             bad_dates["lectures"] += 1
-        slug, name = place_of(r["loc"], "L", d)
+        if dp:
+            partial_dates["lectures"].append([r["id"], dp])
+        year = d[:4] if d else (dp[:4] if dp else None)
+        slug, name = place_of(r["loc"], "L", d, year)
         if not slug:
             unknown_loc += 1
         cat = r["cat"]
@@ -1142,8 +1214,8 @@ def main():
         words_col["lectures"] += r["wc"]
         authority_c[r["au"]] += 1
         verification_c[r["ve"]] += 1
-        if d:
-            yr = year_row(d[:4])
+        if year:
+            yr = year_row(year)
             yr["lectures"] += 1
             yr["words"] += r["wc"]
             yr["byCat"][cat] = yr["byCat"].get(cat, 0) + 1
@@ -1188,6 +1260,13 @@ def main():
                 if vid not in refs:
                     refs.append(vid)
         refs.sort(key=order_key)
+        tv = []
+        for ref in r["tl"]:
+            pr = parse_ref(ref)
+            if pr and pr != "other":
+                for vid in resolve(*pr) or []:
+                    if vid not in tv:
+                        tv.append(vid)
         sp_keys = []
         sp_slug_by_name = {}
         kinds = {}
@@ -1201,13 +1280,24 @@ def main():
             sp_slug_by_name[nm] = key
             if key not in sp_keys:
                 sp_keys.append(key)
+        n_qa = 0
         for q in r["qa_items"]:
             if kinds.get(q[2], "generic") in ("junk", "weak"):
                 continue
-            qa_all.append({"id": q[0], "lec": r["id"], "seg": q[1], "d": d, "loc": name, "cat": cat, "who": q[2],
+            n_qa += 1
+            qa_all.append({"id": q[0], "lec": r["id"], "seg": q[1], "d": d, "_y": year, "loc": name, "cat": cat, "who": q[2],
                            "_k": sp_slug_by_name.get(q[2]), "q": q[3], "a": q[4]})
-        lecture_rows.append({"id": r["id"], "col": r["col"], "t": r["t"], "d": d, "loc": name, "place": slug, "cat": cat,
-                             "wc": r["wc"], "ns": r["ns"], "refs": refs, "qa": bool(r["qa"]), "sp": sp_keys})
+        for i in range(3):
+            qa_stat[i] += r["qa_stat"][i]
+        row = {"id": r["id"], "col": r["col"], "t": r["t"], "d": d, "loc": name, "place": slug, "cat": cat,
+               "wc": r["wc"], "ns": r["ns"], "refs": refs, "qa": n_qa > 0, "sp": sp_keys}
+        if dp:
+            row["dp"] = dp
+        if tv:
+            row["tv"] = tv
+        if r["id"] in dup_of:
+            row["dupOf"] = dup_of[r["id"]]
+        lecture_rows.append(row)
 
     # letters --------------------------------------------------------------
     letter_rows = []
@@ -1215,20 +1305,24 @@ def main():
     unresolved_replies = 0
     for r in letters:
         d = valid_date(r["d"])
+        dp = None if d else partial_date(r["d"])
         if r["d"] and not d:
             bad_dates["letters"] += 1
+        if dp:
+            partial_dates["letters"].append([r["id"], dp])
+        year = d[:4] if d else (dp[:4] if dp else None)
         if not d:
             undated_letters += 1
         if r["unres"]:
             unresolved_replies += 1
-        slug, name = place_of(r["loc"], "T", d)
+        slug, name = place_of(r["loc"], "T", d, year)
         if not slug:
             unknown_loc += 1
         words_col["letters"] += r["wc"]
         authority_c[r["au"]] += 1
         verification_c[r["ve"]] += 1
-        if d:
-            yr = year_row(d[:4])
+        if year:
+            yr = year_row(year)
             yr["letters"] += 1
             yr["words"] += r["wc"]
         day_add(d, "T", r["id"], slug)
@@ -1248,8 +1342,11 @@ def main():
         parts = person_parts(raw_to)
         keys = [person_add(nm, "T", r["id"], d) for nm in parts]
         to_disp = squash(re.split(r"\s+[—–]\s+", raw_to)[0]) or "Unknown"
-        letter_rows.append({"id": r["id"], "d": d, "loc": name, "place": slug, "to": to_disp, "_k": keys[0], "wc": r["wc"],
-                            "sn": r["sn"], "refs": refs})
+        row = {"id": r["id"], "d": d, "loc": name, "place": slug, "to": to_disp, "_k": keys[0], "wc": r["wc"],
+               "sn": r["sn"], "refs": refs}
+        if dp:
+            row["dp"] = dp
+        letter_rows.append(row)
 
     # prose books ----------------------------------------------------------
     books = {}
@@ -1460,8 +1557,8 @@ def main():
     # ------------------------------------------------------------------ lists
     iid_count = Counter(r["iid"] for r in lectures)
     dup_lecture_files = sum(c for c in iid_count.values() if c > 1)
-    lecture_rows.sort(key=lambda r: (r["d"] or "9999", r["id"]))
-    letter_rows.sort(key=lambda r: (r["d"] or "9999", r["id"]))
+    lecture_rows.sort(key=lambda r: (r["d"] or r.get("dp") or "9999", r["id"]))
+    letter_rows.sort(key=lambda r: (r["d"] or r.get("dp") or "9999", r["id"]))
     write_json("lectures.json", lecture_rows)
     write_json("letters.json", letter_rows)
     write_json("books.json", book_rows)
@@ -1496,13 +1593,22 @@ def main():
             seq.append((d, pick, e["_p"][pick]))
     write_json("days.json", days_out)
 
+    # A stay = consecutive days with records at one place. It ends when the next record is somewhere else — or when
+    # nothing at all is recorded for more than STAY_GAP_DAYS (sparse early years would otherwise look like one long stay).
+    def day_gap(a, b):
+        return (datetime.date.fromisoformat(b) - datetime.date.fromisoformat(a)).days
+
     stays = []
+    gap_splits = 0
     for d, slug, n in seq:
-        if stays and stays[-1]["place"] == slug:
+        if stays and stays[-1]["place"] == slug and day_gap(stays[-1]["to"], d) <= STAY_GAP_DAYS:
             stays[-1]["to"] = d
             stays[-1]["n"] += n
+            stays[-1]["days"] += 1
         else:
-            stays.append({"from": d, "to": d, "place": slug, "n": n})
+            if stays and stays[-1]["place"] == slug:
+                gap_splits += 1
+            stays.append({"from": d, "to": d, "place": slug, "n": n, "days": 1})
     # absorb single-item outliers: A, X(1 item), A within 4 days where X is > 1000 km from A (a mis-dated item)
     smoothed = 0
     changed = True
@@ -1516,6 +1622,7 @@ def main():
             if gap <= 4 and haversine(geo[a["place"]], geo[x["place"]]) > 1000:
                 a["to"] = b["to"]
                 a["n"] += b["n"]
+                a["days"] += b["days"]
                 del stays[i:i + 2]
                 smoothed += 1
                 changed = True
@@ -1525,14 +1632,26 @@ def main():
     # ------------------------------------------------------------------ Q&A
     # The same recording sometimes exists under two file names (e.g. 750305_CONV_NEW_YORK and 750305_IV_NEW_YORK): the turn
     # ids and texts are identical. Keep one Q&A item per (turn id, question), preferring the file the turn id is named after.
+    # … and when a recording was transcribed twice, the same question appears in both files with slightly different
+    # wording: of the items of a group of duplicate recordings only one per question (same first words) is kept, the
+    # canonical file's first.
     uniq = {}
     for q in qa_all:
         k = (q["id"], q["q"])
         cur = uniq.get(k)
         if cur is None or (not cur["id"].startswith(cur["lec"] + "_S") and q["id"].startswith(q["lec"] + "_S")):
             uniq[k] = q
-    qa_dupes = len(qa_all) - len(uniq)
-    qa_all = sorted(uniq.values(), key=lambda q: (q["d"] or "9999", q["lec"], q["seg"], q["id"]))
+    seen_q = set()
+    kept = []
+    for q in sorted(uniq.values(), key=lambda q: (q["lec"] in dup_of, q["d"] or "9999", q["lec"], q["seg"], q["id"])):
+        canon = dup_of.get(q["lec"], q["lec"])
+        k = (canon, re.sub(r"[^a-z0-9]+", "", fold(q["q"].lstrip("…")))[:48])
+        if k in seen_q and q["lec"] in dup_of:
+            continue
+        seen_q.add(k)
+        kept.append(q)
+    qa_dupes = len(qa_all) - len(kept)
+    qa_all = sorted(kept, key=lambda q: (q["d"] or q["_y"] or "9999", q["lec"], q["seg"], q["id"]))
     seen_ids = Counter()
     for q in qa_all:  # a turn id reused for a different text (not seen so far) still gets a unique id
         seen_ids[q["id"]] += 1
@@ -1540,7 +1659,7 @@ def main():
             q["id"] = "%s@%s" % (q["id"], q["lec"])
     qa_by_year = defaultdict(list)
     for q in qa_all:
-        qa_by_year[q["d"][:4] if q["d"] else "unknown"].append(
+        qa_by_year[q["d"][:4] if q["d"] else (q["_y"] or "unknown")].append(
             {"id": q["id"], "lec": q["lec"], "seg": q["seg"], "d": q["d"], "loc": q["loc"], "cat": q["cat"], "who": q["who"],
              "whoSlug": q["whoSlug"], "q": q["q"], "a": q["a"]})
     for y, rows in qa_by_year.items():
@@ -1599,7 +1718,7 @@ def main():
             continue
         yrs = defaultdict(lambda: [0, 0])
         for r in rows:
-            y = r["d"][:4] if r["d"] else "Undated"
+            y = (r["d"] or r.get("dp") or "Undated")[:4] if (r["d"] or r.get("dp")) else "Undated"
             yrs[y][0] += r["wc"]
             yrs[y][1] += 1
         kids = [node(y, "lectures/%s/%s" % (col, y), "/lectures?col=%s&year=%s" % (col, y), yrs[y][0], yrs[y][1]) for y in sorted(yrs)]
@@ -1607,7 +1726,7 @@ def main():
                                  sum(k["words"] for k in kids), sum(k["items"] for k in kids), kids))
     yrs = defaultdict(lambda: [0, 0])
     for r in letter_rows:
-        y = r["d"][:4] if r["d"] else "Undated"
+        y = (r["d"] or r.get("dp"))[:4] if (r["d"] or r.get("dp")) else "Undated"
         yrs[y][0] += r["wc"]
         yrs[y][1] += 1
     let_children = [node(y, "letters/" + y, "/letters?year=" + y, yrs[y][0], yrs[y][1]) for y in sorted(yrs)]
@@ -1633,7 +1752,9 @@ def main():
         "verification": dict(verification_c.most_common()),
         "categories": dict(categories.most_common()),
         "quality": {"undatedLetters": undated_letters, "unresolvedReplies": unresolved_replies,
-                    "segmentsWithoutTimestamps": seg_no_ts, "unknownLocations": unknown_loc, "ungeocodedPlaces": len(ungeocoded)},
+                    "segmentsWithoutTimestamps": seg_no_ts, "unknownLocations": unknown_loc, "ungeocodedPlaces": len(ungeocoded),
+                    "partialDates": len(partial_dates["lectures"]) + len(partial_dates["letters"]),
+                    "duplicateRecordings": len(dup_of)},
         "atlas": atlas,
     }
     write_json("stats.json", stats)
@@ -1674,18 +1795,25 @@ def main():
         "xref": {"versesCited": len(cites), "entries": sum(cites.values()),
                  "byKind": dict(Counter(e[0] for es in xref.values() for e in es))},
         "dates": {"invalidLectureDatesSetToNull": bad_dates["lectures"], "invalidLetterDatesSetToNull": bad_dates["letters"],
-                  "undatedLetters": undated_letters},
+                  "undatedLetters": undated_letters, "partial": partial_dates},
         "places": {"total": len(place_rows), "geocoded": len(place_rows) - len(ungeocoded), "itemsWithPlace": all_items,
                    "itemsGeocoded": geo_items, "placesWith2PlusItems": len(multi),
                    "placesWith2PlusItemsGeocoded": sum(1 for r in multi if r["lat"] is not None),
                    "ungeocoded": [[r["name"], r["lectures"] + r["letters"]] for r in ungeocoded],
                    "itemsWithoutPlace": unknown_loc,
                    "rawVariants": {pl["name"]: sorted(pl["_raw"]) for pl in places.values() if len(pl["_raw"]) > 1}},
-        "journey": {"stays": len(stays), "smoothedOutliers": smoothed},
+        "journey": {"stays": len(stays), "smoothedOutliers": smoothed, "splitOnGaps": gap_splits, "gapDays": STAY_GAP_DAYS,
+                    "longest": sorted(([day_gap(st["from"], st["to"]) + 1, st["place"], st["from"], st["to"], st["n"], st["days"]] for st in stays),
+                                      reverse=True)[:8]},
         "people": {"total": len(people_rows), "recipients": sum(1 for r in people_rows if r["letters"]),
                    "speakers": sum(1 for r in people_rows if r["talks"]), "both": sum(1 for r in people_rows if r["letters"] and r["talks"])},
-        "qa": {"total": len(qa_all), "withPersonPage": sum(1 for q in qa_all if q["whoSlug"]), "duplicatesDropped": qa_dupes},
-        "lectures": {"files": len(lecture_rows), "filesSharingAnInternalIdWithAnotherFile": dup_lecture_files},
+        "qa": {"total": len(qa_all), "withPersonPage": sum(1 for q in qa_all if q["whoSlug"]), "duplicatesDropped": qa_dupes,
+               "talksWithQa": sum(1 for r in lecture_rows if r["qa"]),
+               "endingWithQuestionMark": sum(1 for q in qa_all if q["q"].rstrip(" \"'”’)").endswith("?")),
+               "turnsHoldingSeveralSpeakers": qa_stat[0], "ofWhichUsableAfterSplitting": qa_stat[1], "statementsDropped": qa_stat[2]},
+        "lectures": {"files": len(lecture_rows), "filesSharingAnInternalIdWithAnotherFile": dup_lecture_files,
+                     "duplicateRecordings": len(dup_of), "duplicatePairs": sorted(dup_pairs)[:400],
+                     "categoryInferred": cat_inferred, "withTopicVerses": sum(1 for r in lecture_rows if r.get("tv"))},
         "speakers": {"distinctLabels": len(sp_class), "generic": sum(1 for c in sp_class.values() if c == "generic"),
                      "droppedAsParserArtefacts": {"distinct": len(junk_speakers), "turns": sum(junk_speakers.values()),
                                                   "top": junk_speakers.most_common(25)}},
@@ -1693,15 +1821,33 @@ def main():
     })
 
     # ------------------------------------------------------------------ prune stale files in owned directories
+    # Delete only files a previous run of THIS script wrote and this run did not write again (build_report.json keeps the
+    # list). An index built before that list existed is cleaned once the old way: by folder, inside OWNED_DIRS only.
     removed = 0
-    for d in OWNED_DIRS:
-        base = os.path.join(OUT, d)
-        for b, _, names in os.walk(base):
-            for n in names:
-                rel = os.path.relpath(os.path.join(b, n), OUT).replace(os.sep, "/")
-                if rel not in WRITTEN:
-                    os.remove(os.path.join(b, n))
-                    removed += 1
+    if isinstance(prev_own, list):
+        stale = [rel for rel in prev_own if isinstance(rel, str) and rel not in WRITTEN and rel != "build_report.json"]
+    else:
+        stale = []
+        for d in OWNED_DIRS:
+            for b, _, names in os.walk(os.path.join(OUT, d)):
+                for n in names:
+                    rel = os.path.relpath(os.path.join(b, n), OUT).replace(os.sep, "/")
+                    if rel not in WRITTEN:
+                        stale.append(rel)
+    out_root = os.path.abspath(OUT)
+    for rel in stale:
+        path = os.path.abspath(os.path.join(out_root, *rel.split("/")))
+        if not path.startswith(out_root + os.sep) or not os.path.isfile(path):
+            continue
+        os.remove(path)
+        removed += 1
+        parent_dir = os.path.dirname(path)
+        while parent_dir != out_root:  # folders emptied by these deletions, nothing else
+            try:
+                os.rmdir(parent_dir)
+            except OSError:
+                break
+            parent_dir = os.path.dirname(parent_dir)
     sizes_out = {}
     total_out, biggest = 0, []
     for b, _, names in os.walk(OUT):
@@ -1718,6 +1864,7 @@ def main():
     notes["output"] = {"files": len(WRITTEN) + 1, "bytes": total_out, "byTopLevel": dict(sorted(sizes_out.items(), key=lambda kv: -kv[1])),
                        "largest": [[rel, s] for s, rel in biggest[:15]], "staleFilesRemoved": removed,
                        "seconds": round(time.time() - t0, 1)}
+    notes["ownFiles"] = sorted(WRITTEN | {"build_report.json"})
     write_json("build_report.json", notes)
 
     print("verses %d · lectures %d · letters %d · book chapters %d · files %d · words %d" % (
@@ -1725,6 +1872,9 @@ def main():
     print("xref: %d verses cited, %d entries · qa %d · dict %d · slokas %d · places %d (%d geocoded) · people %d · stays %d" % (
         len(cites), sum(cites.values()), len(qa_all), len(dic), sloka_total, len(place_rows), len(place_rows) - len(ungeocoded),
         len(people_rows), len(stays)))
+    print("talks with Q&A %d · duplicate recordings flagged %d · partial dates %d · categories inferred %d · stale files removed %d" % (
+        sum(1 for r in lecture_rows if r["qa"]), len(dup_of), len(partial_dates["lectures"]) + len(partial_dates["letters"]),
+        len(cat_inferred), removed))
     print("unresolved refs: " + ", ".join("%s %d" % (k, sum(c.values())) for k, c in unresolved.items()) +
           " · other-scripture lecture refs %d · malformed %d" % (sum(other_scripture.values()), sum(malformed.values())))
     if errors:

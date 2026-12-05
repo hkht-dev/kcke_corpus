@@ -43,8 +43,9 @@ export function Footer({ onSearch }: { onSearch: () => void }) {
                   ))}
                 </ul>
                 {g.note && (
-                  <p role="note" className="mt-3.5 flex items-start gap-1.5 text-[0.6875rem] leading-4 text-faint">
-                    <Sparkles aria-hidden className="mt-0.5 size-3 shrink-0 text-accent" />{noteText(g.note)}
+                  <p role="note" aria-label={noteText(g.note)} className="mt-4 flex items-start gap-1.5 text-[0.6875rem] leading-4 text-faint">
+                    <Sparkles aria-hidden className="mt-0.5 size-3 shrink-0 text-accent" />
+                    <span><span className="block font-medium text-muted">{g.note.title}</span><span className="block first-letter:uppercase">{g.note.detail}</span></span>
                   </p>
                 )}
               </div>

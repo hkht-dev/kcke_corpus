@@ -631,7 +631,10 @@ def reduce_file(kind, uid, seg, d, out):
         dom = strs(x.get("application_domains"), 32, 4)
         instr.append((t, ity, dom, cf))
         sit = clean(g(x, "applies_to_situation", "conditionality"), 110) if isinstance(g(x, "applies_to_situation", "conditionality"), str) else ""
-        out["cat"].append(("instructions", first_tag, t, sit if sit != t else "", dom[:3], seg, rel_cids(x.get("related_concept_ids"), 3), cf * 10 + kb))
+        # general teachings first; applications next; person-specific directives of the letters (organisational, financial,
+        # "other" ...) last
+        gen = 0 if ity in GENERAL_INSTR else (-30 if ity.endswith("application") else -120)
+        out["cat"].append(("instructions", first_tag, t, sit if sit != t else "", dom[:3], seg, rel_cids(x.get("related_concept_ids"), 3), cf * 10 + kb + gen))
     instr.sort(key=lambda x: -x[3])
 
     # ---- process chains
@@ -1056,7 +1059,12 @@ def discover(src, index_dir, corpus_dir, limit, rep):
 KIDX = {"v": 0, "l": 1, "t": 2, "b": 3}
 PAIR = 1 << 22
 RT = 1 << 16
-CAT_ADJ = {"v": -7, "b": -3, "l": 0, "t": 1}     # evens out the systematically higher confidence of verse chunks
+KINDS = ("v", "b", "l", "t")
+# Catalogues are stratified by source kind: a kind's quota is its weight x the number of items extracted from it, and
+# items compete only within their kind (confidence is not comparable between verses, books, talks and letters).
+KIND_WEIGHT = {"v": 1.0, "b": 2.0, "l": 1.0, "t": 0.7}
+KIND_POOL = {"l": 0.75, "v": 0.45, "t": 0.35, "b": 0.25}      # in-memory candidate pool per kind, as a share of CAT_KEEP
+GENERAL_INSTR = {"practice_instruction", "understanding_instruction", "avoidance_instruction", "authority_instruction"}
 
 
 class CRec(object):
@@ -1093,10 +1101,11 @@ class Agg(object):
         self.relk = Counter()     # pair key * RT + relationship type index -> count
         self.rtype = {"RELATED_TO": 0}
         self.rtypes = ["RELATED_TO"]
-        self.cat = {k: [] for k in CAT_SHARE if k != "questions"}
-        self.q = {}               # dedupe key -> best item
+        self.cat = {k: {kd: [] for kd in KINDS} for k in CAT_SHARE if k != "questions"}     # name -> kind -> candidates
+        self.q = {kd: {} for kd in KINDS}                                                  # kind -> dedupe key -> best item
         self.qseen = set()
         self.cat_seen = Counter()
+        self.cat_kind = {k: Counter() for k in CAT_SHARE}                                  # name -> kind -> items extracted
         self.keep = {k: max(2000, int(v * scale)) for k, v in CAT_KEEP.items()}
         self.dom_n = Counter()
         self.dom_kind = defaultdict(Counter)
@@ -1230,26 +1239,27 @@ def absorb(A, r, meta):
                 ti = 0
         key = (ia * PAIR + ib) if ia < ib else (ib * PAIR + ia)
         A.relk[key * RT + ti] += 1
-    adj = CAT_ADJ[kind]
-    for (name, tag, title, text, extra, seg, cids, score) in r["cat"]:
+    for (name, tag, title, text, extra, seg, cids, sc) in r["cat"]:
         A.cat_seen[name] += 1
-        sc = score + adj * 10
+        A.cat_kind[name][kind] += 1
         tb = zlib.crc32((uid + "|" + title).encode("utf-8"))
         item = (sc, tb, tag, title, text, extra, kind, uid, seg, cids, d)
+        cap = max(400, int(A.keep[name] * KIND_POOL[kind]))
         if name == "questions":
             k = _NONALNUM.sub("", fold(title))
             A.qseen.add(hash(k))
-            old = A.q.get(k)
+            Q = A.q[kind]
+            old = Q.get(k)
             if old is None or (old[0], -old[1]) < (sc, -tb):
-                A.q[k] = item
-            if len(A.q) > A.keep[name] * 1.5:
-                A.q = dict(sorted(A.q.items(), key=lambda kv: (-kv[1][0], kv[1][1]))[:A.keep[name]])
+                Q[k] = item
+            if len(Q) > cap * 1.4:
+                A.q[kind] = dict(sorted(Q.items(), key=lambda kv: (-kv[1][0], kv[1][1]))[:cap])
         else:
-            L = A.cat[name]
+            L = A.cat[name][kind]
             L.append(item)
-            if len(L) > A.keep[name] * 1.5:
+            if len(L) > cap * 1.4:
                 L.sort(key=lambda x: (-x[0], x[1]))
-                del L[A.keep[name]:]
+                del L[cap:]
     for (ptags, seg, ncl, avg) in r["dom"]:
         for pos, t in enumerate(ptags):
             A.dom_n[t] += 1
@@ -1422,7 +1432,8 @@ def uniq_names(counter, label, k=8):
 
 
 def write_catalog(out_dir, name, items, tag_of, extracted):
-    """items: dicts (already final), best first. Shards by domain slug, split above 4 MB. -> (n items, bytes, disk, n shards)"""
+    """items: (shard slug, item already serialised as compact JSON), best first. Shards by domain slug, split above 4 MB.
+    -> (n items, bytes, disk, n shards)"""
     by = defaultdict(list)
     for sk, it in items:
         by[sk].append(it)
@@ -1432,7 +1443,7 @@ def write_catalog(out_dir, name, items, tag_of, extracted):
     shards_out, total_bytes, total_disk = [], 0, 0
     for sk, lst in sorted(by.items(), key=lambda kv: (-len(kv[1]), kv[0])):
         lab = tag_of.get(sk, "General")
-        enc = [dumps(x) for x in lst]
+        enc = lst
         total = sum(len(e.encode("utf-8")) + 1 for e in enc) + 2
         nparts = max(1, int(math.ceil(total / float(CAT_SPLIT))))
         per_part = int(math.ceil(len(lst) / float(nparts)))
@@ -1566,16 +1577,23 @@ def finish(A, meta, out_dir, rep, t0, budget, mode):
         return res
 
     def claims_of(R, k=12):
-        res, seen = [], set()
+        """best authority and confidence first; one claim per source unit before a second one from the same unit"""
+        res, rest, seen, units = [], [], set(), set()
         for (_, t, kind, uid, seg, cf) in sorted(R.claims or (), key=lambda x: (-x[0], x[1])):
             kk = fold(t)[:80]
             if kk in seen:
                 continue
             seen.add(kk)
-            res.append({"t": t, "src": [kind, uid, seg], "conf": cf})
+            c = {"t": t, "src": [kind, uid, seg], "conf": cf}
+            if uid in units:
+                if len(rest) < k:
+                    rest.append(c)
+                continue
+            units.add(uid)
+            res.append(c)
             if len(res) >= k:
                 break
-        return res
+        return (res + rest)[:k]
 
     base = {}
     for i in range(N):
@@ -1698,59 +1716,93 @@ def finish(A, meta, out_dir, rep, t0, budget, mode):
     warnings += [["PIPELINE:" + k, st[k]] for k in sorted(st) if k.startswith(("skip:", "shape:")) and st[k]]
     warnings += [["PIPELINE:cites_unresolved_corpus_book", st["cites_unresolved_corpus_book"]], ["PIPELINE:cites_other_scripture", st["cites_other_scripture"]]]
     status = dict(sorted(A.status_units.items(), key=lambda kv: (-kv[1], kv[0])))
+    fl = defaultdict(Counter)                      # review topics: spelling variants (case, diacritics, Krishna/Kṛṣṇa) are one topic
+    for key, v in st.items():
+        if key.startswith("flag:"):
+            fl[tagkey(key[5:]).replace("krishna", "krsna")][key[5:]] += v
+    flags_by_topic = sorted(([max(c.items(), key=lambda kv: (kv[1], kv[0]))[0], sum(c.values())] for c in fl.values()), key=lambda x: (-x[1], x[0]))[:80]
     write(os.path.join(out_dir, "review.json"), {
         "status": status,
         "confidence": [[b, st["conf:" + b]] for b in buckets],
-        "flagsByTopic": [[k, v] for k, v in pick("flag:", 80).items()],
+        "flagsByTopic": flags_by_topic,
         "byCollection": {k: {"units": v[0], "claims": v[1], "flagged": v[2], "avgConf": round(v[3] / v[1], 1) if v[1] else 0} for k, v in sorted(A.coll.items())},
         "warnings": warnings,
     })
     write(os.path.join(out_dir, "SOURCE.json"), dict(SOURCE, generatedAt=gen))
 
-    # ---- catalogues: share out exactly what is left of the budget (water-filling over the catalogue shares)
-    A.cat["questions"] = list(A.q.values())
-    A.q = None
+    # ---- catalogues: share out exactly what is left of the budget (water-filling over the catalogue shares); inside a
+    #      catalogue every source kind gets a quota (weight x items extracted from it) and items compete within their kind
     tb, td, _ = du_tree(out_dir)
     cat_left = budget - (td if mode == "disk" else tb) - int(1.2 * 1048576)
+
+    def water(total, want, weight):
+        """split `total` over the keys of `want` in proportion to `weight`, never giving a key more than it wants"""
+        got, pool_, live = {}, max(0, total), {k: weight[k] for k in want if weight.get(k, 0) > 0}
+        for k in want:
+            got[k] = 0
+        while live:
+            tot = float(sum(live.values()))
+            done = [k for k in live if want[k] <= pool_ * live[k] / tot]
+            if not done:
+                for k in live:
+                    got[k] = int(pool_ * live[k] / tot)
+                break
+            for k in done:
+                got[k] = want[k]
+                pool_ -= want[k]
+                del live[k]
+        return got
+
     prepared, demand = {}, {}
-    for name, items in A.cat.items():
-        items.sort(key=lambda x: (-x[0], x[1]))
-        items = items[:CAT_HARD_MAX[name]]
-        lst = []
-        for (sc, tb_, tag, title, text, extra, kind, uid, seg, cids, d) in items:
-            it = {"title": cut(title, CAT_TITLE[name]), "text": cut(text or "", CAT_TEXT[name]) if CAT_TEXT[name] else (text or "")}
-            if extra is not None:
-                it["extra"] = extra
-            it["src"] = [kind, uid, seg]
-            it["d"] = d
-            it["concepts"] = [c for c in cids if c in A.cidx and keep[A.cidx[c]] and nn[A.cidx[c]] >= 3][:CAT_NCON[name]]   # resolvable in search.json
-            lst.append((slug_of.get(tag) or "general", it, len(dumps(it).encode("utf-8")) + 1))
-        prepared[name] = lst
-        demand[name] = sum(x[2] for x in lst) + 40 * 3000           # + index and block rounding of ~40 shard files
-        A.cat[name] = None
-    alloc, pool, share = {}, max(0, cat_left), dict(CAT_SHARE)
-    while share:
-        tot = sum(share.values())
-        done = [k for k in share if demand[k] <= pool * share[k] / tot]
-        if not done:
-            for k in share:
-                alloc[k] = int(pool * share[k] / tot)
-            break
-        for k in done:
-            alloc[k] = demand[k]
-            pool -= demand[k]
-            del share[k]
+    for name in CAT_SHARE:
+        pools = A.q if name == "questions" else A.cat[name]
+        by_kind, seen_q = {}, set()
+        for kind in KINDS:
+            items = list(pools[kind].items()) if name == "questions" else [(None, x) for x in pools[kind]]
+            items.sort(key=lambda kx: (-kx[1][0], kx[1][1]))
+            lst = []
+            for qk, (sc, tb_, tag, title, text, extra, kind_, uid, seg, cids, d) in items[:CAT_HARD_MAX[name]]:
+                if qk is not None:
+                    if qk in seen_q:                      # the same question already taken from a more primary kind
+                        continue
+                    seen_q.add(qk)
+                it = {"title": cut(title, CAT_TITLE[name]), "text": cut(text or "", CAT_TEXT[name]) if CAT_TEXT[name] else (text or "")}
+                if extra is not None:
+                    it["extra"] = extra
+                it["src"] = [kind_, uid, seg]
+                it["d"] = d
+                it["concepts"] = [c for c in cids if c in A.cidx and keep[A.cidx[c]] and nn[A.cidx[c]] >= 3][:CAT_NCON[name]]   # resolvable in search.json
+                enc = dumps(it)
+                lst.append((slug_of.get(tag) or "general", enc, len(enc.encode("utf-8")) + 1))
+            by_kind[kind] = lst
+            pools[kind] = None
+        prepared[name] = by_kind
+        demand[name] = sum(x[2] for l_ in by_kind.values() for x in l_) + 40 * 3000           # + index and block rounding of ~40 shard files
+    A.q = A.cat = None
+    alloc = water(cat_left, demand, CAT_SHARE)
     cat_rep = {}
     for name in CAT_SHARE:
-        lim, acc, sel = alloc[name] - 40 * 3000, 0, []
-        for (sk, it, sz) in prepared[name]:
-            if acc + sz > lim:
-                break
-            acc += sz
-            sel.append((sk, it))
+        by_kind = prepared[name]
+        want = {k: sum(x[2] for x in by_kind[k]) for k in KINDS}
+        quota = water(max(0, alloc[name] - 40 * 3000), want, {k: KIND_WEIGHT[k] * A.cat_kind[name][k] for k in KINDS})
+        merged, n_kind = [], {}
+        for k in KINDS:
+            acc, sel_k = 0, []
+            for (sk, it, sz) in by_kind[k]:
+                if acc + sz > quota[k]:
+                    break
+                acc += sz
+                sel_k.append((sk, it))
+            n_kind[k] = len(sel_k)
+            m = float(len(sel_k)) or 1.0
+            merged.extend(((j + 0.5) / m, KINDS.index(k), sk, it) for j, (sk, it) in enumerate(sel_k))    # interleave the kinds, best first
+        merged.sort(key=lambda x: (x[0], x[1]))
+        sel = [(sk, it) for _, _, sk, it in merged]
         n, b, dsk, nsh = write_catalog(out_dir, name, sel, tag_of, A.cat_seen[name] if name != "questions" else len(A.qseen))
-        cat_rep[name] = {"items": n, "extracted": A.cat_seen[name], "unique": len(A.qseen) if name == "questions" else A.cat_seen[name], "candidates_in_memory": len(prepared[name]), "shards": nsh, "bytes": b}
-        print("  catalog %-12s %7d items (of %d extracted)  %3d shards  %.1f MB" % (name, n, A.cat_seen[name], nsh, b / 1e6), flush=True)
+        cat_rep[name] = {"items": n, "extracted": A.cat_seen[name], "unique": len(A.qseen) if name == "questions" else A.cat_seen[name],
+                         "candidates_in_memory": sum(len(l_) for l_ in by_kind.values()), "shards": nsh, "bytes": b,
+                         "items_by_kind": n_kind, "extracted_by_kind": {k: A.cat_kind[name][k] for k in KINDS}}
+        print("  catalog %-12s %7d items (of %d extracted)  %3d shards  %.1f MB   by kind %s" % (name, n, A.cat_seen[name], nsh, b / 1e6, n_kind), flush=True)
         prepared[name] = None
     rep["catalogs"] = cat_rep
 
@@ -1851,6 +1903,7 @@ def main():
         for name in rep["catalogs"]:
             idx = load_json(os.path.join(OUT, "catalog", name, "index.json"), {})
             rep["catalogs"][name]["items"] = idx.get("total", 0)
+            rep["catalogs"][name].pop("items_by_kind", None)          # no longer exact after the trim
             rep["catalogs"][name]["bytes"] = sum(os.path.getsize(os.path.join(OUT, "catalog", name, f)) for f in os.listdir(os.path.join(OUT, "catalog", name)))
         man = load_json(os.path.join(OUT, "manifest.json"))
         man["catalogued"] = {k: v["items"] for k, v in rep["catalogs"].items()}

@@ -12,7 +12,7 @@
   index      scripts/build_index.py      stage-3 mirror, SOURCE.json                  public/index/** (its own files)
   songs      scripts/build_songs.py      stage-3 mirror: songs/                       public/index/songs/
   graph      scripts/build_graph.py      public/index (xref, lectures, letters, …)    public/index/related/, network/
-  coverage   scripts/build_coverage.py   public/index + stage-4 mirror                public/index/stage4/
+  coverage   scripts/build_coverage.py   stage-3 mirror + stage-4 mirror              public/index/stage4/
   kg         scripts/build_kg.py         stage-4 mirror (+ public/index for labels)   public/kg/
   search     scripts/build_search.mjs    stage-3 mirror                               public/pagefind/
 
@@ -23,8 +23,8 @@ run is kept in public/index/build_state.json, which is committed with the genera
 knows what is up to date. A builder also runs when the folder it writes is missing.
 
 Locations follow the same environment variables as the sync: OUT_ROOT, MIRROR_DIR, SOURCE_JSON, INDEX_DIR, STAGE4_DIR,
-STAGE4_SUMS, KG_DIR, PAGEFIND_DIR. They are exported to every builder; builders with command-line options get them
-as options too (build_graph --index, build_kg --src/--out/--index/--corpus).
+STAGE4_SOURCE_JSON, STAGE4_SUMS, KG_DIR, PAGEFIND_DIR. They are exported to every builder; builders with command-line options get them
+as options too (build_graph --index, build_coverage --stage3/--stage4/--out/--commit, build_kg --src/--out/--index/--corpus).
 """
 import argparse
 import datetime
@@ -44,6 +44,7 @@ INDEX = os.environ.get("INDEX_DIR") or os.path.join(OUT_ROOT, "public", "index")
 STAGE4 = os.environ.get("STAGE4_DIR") or os.path.join(OUT_ROOT, "data", "stage4")
 SUMS3 = os.path.join(INDEX, "SHA256SUMS.txt")
 SUMS4 = os.environ.get("STAGE4_SUMS") or os.path.join(os.path.dirname(STAGE4), "stage4.SHA256SUMS.txt")
+SOURCE4_JSON = os.environ.get("STAGE4_SOURCE_JSON") or os.path.join(os.path.dirname(STAGE4), "SOURCE_stage4.json")
 KG = os.environ.get("KG_DIR") or os.path.join(OUT_ROOT, "public", "kg")
 PAGEFIND = os.environ.get("PAGEFIND_DIR") or os.path.join(OUT_ROOT, "public", "pagefind")
 STATE = os.path.join(INDEX, "build_state.json")
@@ -110,6 +111,14 @@ def source_commit():
         return "none"
 
 
+def stage4_commit():
+    try:
+        with open(SOURCE4_JSON, encoding="utf-8") as f:
+            return str(json.load(f).get("commit") or "")
+    except (OSError, ValueError):
+        return ""
+
+
 def script(name):
     return os.path.join(ROOT, "scripts", name)
 
@@ -122,8 +131,10 @@ BUILDERS = [
          inputs=lambda: [stage3_id("songs/")], after=[], out=lambda: os.path.join(INDEX, "songs")),
     dict(name="graph", script="build_graph.py", cmd=lambda: [sys.executable, script("build_graph.py"), "--index", INDEX],
          inputs=lambda: [stage3_id()], after=["index"], out=lambda: os.path.join(INDEX, "related")),
-    dict(name="coverage", script="build_coverage.py", cmd=lambda: [sys.executable, script("build_coverage.py")],
-         inputs=lambda: [stage3_id(), stage4_id()], after=["index"], out=lambda: os.path.join(INDEX, "stage4")),
+    dict(name="coverage", script="build_coverage.py",
+         cmd=lambda: [sys.executable, script("build_coverage.py"), "--stage3", MIRROR, "--stage4", STAGE4,
+                      "--out", os.path.join(INDEX, "stage4")] + (["--commit", stage4_commit()] if stage4_commit() else []),
+         inputs=lambda: [stage3_id(), stage4_id(), stage4_commit()], after=[], out=lambda: os.path.join(INDEX, "stage4")),
     dict(name="kg", script="build_kg.py",
          cmd=lambda: [sys.executable, script("build_kg.py"), "--src", STAGE4, "--out", KG, "--index", INDEX, "--corpus", MIRROR],
          inputs=lambda: [stage4_id()], after=[], out=lambda: KG),

@@ -96,7 +96,7 @@ def main():
     w("")
     w("Contract: `src/lib/kg.ts` (paths, field names, `conceptShard`). All JSON is compact UTF-8.")
     w("")
-    w("| family | files | bytes | on disk (4 KB blocks) | content |")
+    w("| family | files | size | on disk (4 KB blocks) | content |")
     w("|---|---:|---:|---:|---|")
     rows = [("unit/v", "one per verse file, 1 part, `seg: null`"), ("unit/l", "one per lecture, parts = segments in order, `seg` = segment number"),
             ("unit/t", "one per letter, 1 part, `seg: null`"), ("unit/b", "one per prose chapter stem, parts = chunks in order, `seg` = chunk number"),
@@ -118,9 +118,11 @@ def main():
         if rel.startswith("catalog/"):
             k = rel.split("/")[1]
             desc = "%s items in %s domain shards (+ `index.json`); %s extracted in the corpus" % (nf(cat[k]["items"]), cat[k]["shards"], nf(cat[k]["unique"] if k == "questions" else cat[k]["extracted"]))
-        w("| `%s/` | %s | %s | %s | %s |" % (rel, nf(n), mb(t), mib(d), desc))
+        w("| `%s/` | %s | %s | %s | %s |" % (rel, nf(n), mib(t), mib(d), desc))
     w("| `manifest.json`, `review.json`, `SOURCE.json`, `build_report.json` | 4 | small | small | totals, domains, review/pipeline health, provenance, this report's data |")
-    w("| **total** | **%s** | **%s** | **%s** | |" % (nf(out["files"]), mb(out["bytes"]), mib(out["disk_bytes"])))
+    w("| **total** | **%s** | **%s** (= %s) | **%s** | |" % (nf(out["files"]), mib(out["bytes"]), mb(out["bytes"]), mib(out["disk_bytes"])))
+    w("")
+    w("(1 MiB = 1,048,576 bytes — the unit of `du -sh` and `ls -lh`; “on disk” is what `du -sh public/kg` reports.)")
     w("")
     w("Largest files: " + ", ".join("`%s` %s" % (f, mb(s)) for f, s in out["largest"][:6]) + ". Files over 5 MB: **%d**." % len(out["over_5MB"]))
     w("")
@@ -155,7 +157,12 @@ def main():
     w("4. After everything is written the folder is measured; if the plan overshot, the catalogue tails are trimmed (they are stored")
     w("   best-first) until the budget holds.")
     w("")
-    w("Trimming level actually used per part (`kind:level` → parts): " + ", ".join("`%s` %s" % (k, nf(v)) for k, v in R["fit_levels"].items()) + ".")
+    w("Trimming level actually used (level: parts) —")
+    w("")
+    for kd, nm in (("v", "verses"), ("t", "letters"), ("l", "lecture segments"), ("b", "prose chunks")):
+        lv = [(int(k[2:]), v) for k, v in R["fit_levels"].items() if k.startswith(kd + ":")]
+        tot_ = sum(v for _, v in lv) or 1
+        w("- %s: %s. At level 0 (nothing trimmed): %.0f %%." % (nm, ", ".join("%d: %s" % (l, nf(v)) for l, v in sorted(lv)), 100.0 * dict(lv).get(0, 0) / tot_))
     w("")
     w("Concept caps in this build (minimum mentions → claims, sources, related, description chars, aliases) and how many concepts fall in each tier:")
     w("")
@@ -207,9 +214,13 @@ def main():
     w("  and grid-based repulsion; scaled into [-0.98, 0.98]. Deterministic. **links.json**: each top concept keeps its 3 strongest links")
     w("  by `w / sqrt(n_s · n_t)`, then the list is filled by global strength up to 12,000.")
     w("- **Catalogues**: shard = slug of the item's first domain tag, else the part's first tag, else `general`; shards above 4 MB are")
-    w("  split into `slug-2`, `slug-3` … (labels `\"Bhakti Science (2)\"`). Score = confidence, with a per-kind offset (verse −7, book −3,")
-    w("  lecture 0, letter +1) so that the systematically higher confidence of verse chunks does not crowd out talks and letters; ties are")
-    w("  broken by a stable hash, so the cut is spread over the corpus. `questions`: one question per semantic chunk (its first")
+    w("  split into `slug-2`, `slug-3` … (labels `\"Bhakti Science (2)\"`). Selection is **stratified by source kind**, because")
+    w("  confidence is not comparable between verses, books, talks and letters (in a first build ranked by confidence alone 92 % of the")
+    w("  instructions catalogue was person-specific directives from letters): each kind gets a quota of the catalogue's bytes in")
+    w("  proportion to weight × items extracted from it (weights: verse 1, book 2, lecture 1, letter 0.7; a kind never gets more than it")
+    w("  has), items compete only within their kind by confidence (ties broken by a stable hash, so the cut is spread over the corpus),")
+    w("  and the kinds are interleaved best-first inside every shard. `instructions` rank general teachings (practice / understanding /")
+    w("  avoidance / authority instructions) before applications and person-specific directives. `questions`: one question per semantic chunk (its first")
     w("  `answers_questions` entry, answered by that chunk's summary), de-duplicated case/diacritic/punctuation-insensitively; questions")
     w("  that only make sense inside their source (“this verse/lecture/letter …”) and recitation/story chunks are down-ranked.")
     w("  `d` = date of the talk / letter, else null. `concepts` = the item's concept ids that have a row in `concepts/search.json`")
@@ -224,6 +235,17 @@ def main():
     w("  | stories | story title | summary | the characters |")
     w("  | questions | the question | the answering chunk's summary | — (omitted) |")
     w("")
+    if all("items_by_kind" in v for v in cat.values()):
+        w("  Catalogued / extracted items by source kind in this build:")
+        w("")
+        w("  | catalogue | verses | book chapters | lectures | letters |")
+        w("  |---|---:|---:|---:|---:|")
+        for k in ("questions", "analogies", "refuted", "stories", "instructions", "chains"):
+            ik, ek = cat[k]["items_by_kind"], cat[k]["extracted_by_kind"]
+            w("  | %s | %s |" % (k, " | ".join("%s / %s" % (nf(ik.get(x, 0)), nf(ek.get(x, 0))) for x in ("v", "b", "l", "t"))))
+        w("")
+        w("  (For questions “extracted” counts the one-per-chunk candidates before de-duplication.)")
+        w("")
     w("- **review.json**: `status` = units by their most common part status; `confidence` = claims per confidence bucket;")
     w("  `flagsByTopic` = siddhānta-review topics (text before the first bracket/colon); `byCollection` = units, claims, claims flagged")
     w("  `senior_review_required`, mean claim confidence; `warnings` = validation warning codes plus `PIPELINE:*` rows of this build.")
@@ -255,6 +277,20 @@ def main():
     w("- **Concept ids are fragmented**: %s distinct ids for %s mentions; only %s occur at least twice and %s at least three times." % (nf(c["concepts"]), nf(c["conceptMentions"]), nf(R["concepts"]["with_record(n>=2)"]), nf(R["concepts"]["searchable(n>=3)"])))
     w("  Each extraction minted its own ids, so one idea often lives under several ids; `merge_candidates` in the raw files could drive a")
     w("  reviewed merge later.")
+    try:
+        rows_ = json.load(open(os.path.join(a.out, "concepts", "search.json"), encoding="utf-8"))
+        low, rest = {}, {}
+        for cid, _lab, _typ, n in rows_:
+            low.setdefault(cid.lower(), []).append((n, cid))
+            rest.setdefault(cid.partition("_")[2].lower(), []).append((n, cid))
+        case_tw = sorted((sorted(v, reverse=True) for v in low.values() if len(v) > 1), key=lambda v: -v[1][0])
+        pfx_tw = sorted((sorted(v, reverse=True) for v in rest.values() if len({c.split("_")[0] for _, c in v}) > 1), key=lambda v: -v[1][0])
+        show = lambda tw: "; ".join(" / ".join("`%s` %s" % (c, nf(n)) for n, c in v[:3]) for v in tw[:6])
+        w("  Among the %s searchable ids, **%s groups differ only by letter case** (%s) and **%s names exist under more than one prefix**" % (nf(len(rows_)), nf(len(case_tw)), show(case_tw), nf(len(pfx_tw))))
+        w("  (%s). Besides these there are the transliteration variants (`Concept_Krishna` / `Concept_Krsna`, `Concept_CaitanyaMahaprabhu` /" % show(pfx_tw))
+        w("  `Concept_SriCaitanyaMahaprabhu` / `Concept_LordCaitanya`). All of them are separate records here; nothing is merged by guesswork.")
+    except Exception:
+        pass
     w("- **Review load**: " + ", ".join("%s %s" % (k, nf(v)) for k, v in RV["confidence"]) + " claims per confidence bucket.")
     w("")
     w("### Domain-tag normalisation")
@@ -285,7 +321,16 @@ def main():
     w("  each catalogue, and the file `build_report.json`.")
     w("- Concepts mentioned only once have **no record** (by design: full records need ≥ 2 mentions). A unit part can therefore list a")
     w("  concept id for which `useConcept(id).data` is `undefined`; the part itself carries the label and type.")
-    w("- Catalogues hold the best-scored subset that fits the budget, not every extracted item (see the table above).")
+    w("- Catalogues hold the best-scored subset that fits the budget, not every extracted item (see the tables above).")
+    w("- The contract maxima of a concept record (`related` ≤ 24, `claims` ≤ 12, `sources` ≤ 60) are reached only by the most mentioned")
+    w("  concepts; the rest carry the caps of their tier (table above). All arrays are always present, possibly empty.")
+    w("- The size budget is counted the way `du -sh public/kg` counts (4 KB blocks). If the 230 MB limit is meant for the payload (sum of")
+    w("  file sizes), `--budget-mode bytes` frees about %s for richer lecture parts, concept records and catalogues." % mib(out["disk_bytes"] - out["bytes"]))
+    w("- `rel` in `links.json` and `Concept.related` is the extraction's own relationship vocabulary, upper-cased, with a few synonyms")
+    w("  folded; it is free-form (%s distinct names in the raw data) — treat it as a label, not as an enum. `CO` = co-occurrence only." % nf(R["concepts"]["relationship_types"]))
+    w("- `KgSrc[2]` / `KgPart.seg`: lecture segment number as in stage 3 (`segment_index`, 1-based → `to.lecture(id, seg)`), prose chunk")
+    w("  number (`…_IC_003` → 3); `null` for verses and letters.")
+    w("- `Concept.byYear` and `DomainDetail.byYear` count dated units only (lectures and letters).")
     w("- `CatalogItem.extra` is omitted for questions (it is optional in the contract) and present, possibly empty, elsewhere.")
     w("- `Concept.byBook` mixes verse books and lecture collections under the same codes (`BG`, `SB`, `CC`), as specified; `CONV` and the")
     w("  prose book codes are separate keys. Letters contribute to `byKind` / `byYear` only.")

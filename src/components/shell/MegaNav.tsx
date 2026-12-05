@@ -115,11 +115,11 @@ export function MegaNav({ pathname, className }: { pathname: string; className?:
                                 </span>
                               </Link>
                               {it.children && (
-                                <ul aria-label={it.label} className="flex flex-wrap gap-1.5 pb-1.5 pl-[3.625rem] pr-2.5 pt-1">
+                                <ul aria-label={it.label} className="grid grid-cols-3 gap-1.5 pb-1.5 pl-[3.625rem] pr-2.5 pt-1">
                                   {it.children.map((c) => (
                                     <li key={c.to}>
                                       <Link to={c.to} viewTransition aria-current={kid === c.to ? "page" : undefined} onClick={() => setOpen(null)}
-                                        className={cn("inline-flex h-7 items-center rounded-full border px-2.5 text-xs font-medium transition-colors",
+                                        className={cn("flex h-7 items-center justify-center whitespace-nowrap rounded-full border px-2.5 text-xs font-medium transition-colors",
                                           kid === c.to ? "border-accent/60 bg-accent-soft text-ink" : "border-line bg-bg/60 text-muted hover:border-accent/50 hover:text-ink")}>
                                         {c.label}
                                       </Link>
