@@ -6,7 +6,9 @@
  * (a new feature's routes are added to the list below).
  *
  * These routes are matched below the gate's catch-all route (useRoutes), where the router's `errorElement` does not
- * apply; `<RouteBoundary>` puts up the same error screen in its place.
+ * apply; `<RouteBoundary>` puts up the same error screen in its place. Below that catch-all, `useParams()["*"]` holds
+ * the whole path on every page: a page that needs the rest of its own path reads it from the address (useLocation),
+ * as the source browser (/source/…) does.
  */
 import { Outlet, useRoutes, type RouteObject } from "react-router-dom";
 // the few IAST letters the bundled serif faces lack: comes with the site, not the sign-in page (see the file)
@@ -31,6 +33,7 @@ import { routes as embed, bareRoutes as embedBare } from "@/features/embed/route
 import { routes as kg } from "@/features/kg/routes";
 import { routes as songs } from "@/features/songs/routes";
 import { routes as pipeline } from "@/features/pipeline/routes";
+import { routes as sem } from "@/features/sem/routes";
 
 /** A page that fails is replaced by the error screen inside the layout: the header and footer stay on screen. */
 function PageBoundary() {
@@ -42,7 +45,7 @@ const pages: RouteObject[] = [
   ...embedBare.map((r) => ({ ...r, element: <RouteBoundary standalone>{r.element}</RouteBoundary> })),
   {
     element: <RouteBoundary standalone><Layout /></RouteBoundary>,
-    children: [{ element: <PageBoundary />, children: [...home, ...reader, ...lectures, ...letters, ...timeplace, ...explore, ...language, ...search, ...provenance, ...me, ...journeys, ...network, ...highlights, ...embed, ...kg, ...songs, ...pipeline, { path: "*", element: <NotFound /> }] }],
+    children: [{ element: <PageBoundary />, children: [...home, ...reader, ...lectures, ...letters, ...timeplace, ...explore, ...language, ...search, ...provenance, ...me, ...journeys, ...network, ...highlights, ...embed, ...kg, ...songs, ...pipeline, ...sem, { path: "*", element: <NotFound /> }] }],
   },
 ];
 

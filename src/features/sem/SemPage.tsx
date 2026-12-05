@@ -1,0 +1,412 @@
+/**
+ * /meaning — search by meaning. A thought in the reader's own words; passages from the verses and purports, the talks,
+ * the letters and the books ranked by closeness of meaning, computed in this browser from the files of /index/sem
+ * (src/features/sem/engine.ts; method and measurements in docs/SEM_NOTES.md). The address carries the thought (?q=) and
+ * the collections (?kind=verse,talk): every search is a step of the browser's history.
+ */
+import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type RefObject } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { Loader2, Search, X } from "lucide-react";
+import { ErrorState, Page, PageHeader, Skeleton, Spinner, nf } from "@/components/ui";
+import { cn } from "@/lib/cn";
+import { corpusUrl, getJSON } from "@/lib/data";
+import { usePageTitle } from "@/features/shell/title";
+import { closestSentences, KINDS, unitsOf, type Excerpt, type Manifest, type SemKind } from "./core";
+import { describe, loadManifest, loadSearch, loadUnits, search, textOf, type SearchCore, type SearchResult, type UnitInfo } from "./engine";
+import CloseInMeaning from "./CloseInMeaning";
+import { Emph, KIND_META, KindBadge, NeighbourList, NeighbourSkeleton, subLine, useInView, useNeighbours } from "./ui";
+
+/** Thoughts that show what the page is for (each checked against the shipped files: its first passages are on it). */
+const EXAMPLES = [
+  "pleasure and pain come and go like summer and winter",
+  "why do I keep failing to control my mind",
+  "two drunken brothers who attacked a holy man and were forgiven",
+  "is it wrong to kill animals for food",
+  "should people move out of the big towns and grow their own food",
+  "how tiny is the spark of life inside us",
+];
+const STEP = 10;
+const MAX = 50;
+
+const readKinds = (sp: URLSearchParams): SemKind[] => {
+  const v = (sp.get("kind") ?? "").toLowerCase().split(",").map((s) => s.trim().replace(/s$/, ""));
+  return KINDS.filter((k) => v.includes(k));
+};
+/** ?like=verse:BG_2_13 · talk:<id> · talk:<id>#3 · letter:<id> · book:<chapter stem> — the passages close to one text. */
+function readLike(v: string | null): { kind: SemKind; id: string; seg: number | null } | null {
+  const m = /^(verse|talk|letter|book):([^#]+)(?:#(\d+))?$/.exec((v ?? "").trim());
+  return m ? { kind: m[1] as SemKind, id: m[2], seg: m[3] ? Number(m[3]) : null } : null;
+}
+const mb = (bytes: number) => (bytes / 1e6).toFixed(1);
+const pct = (x: unknown) => (typeof x === "number" ? `${Math.round(x * 100)}%` : "—");
+const wordSearch = (q: string) => `/search${q ? `?q=${encodeURIComponent(q)}` : ""}`;
+
+type Run =
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "ready"; res: SearchResult; core: SearchCore }
+  | { status: "error"; error: unknown };
+
+/** The search for the thought in the address; the last finished one stays on screen while the next one runs. */
+function useMeaning(q: string, kinds: SemKind[]) {
+  const [run, setRun] = useState<Run>({ status: "idle" });
+  const [core, setCore] = useState<SearchCore | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const kindKey = kinds.join(",");
+  // the files are fetched when the page opens, so they are usually here by the time a thought has been typed
+  useEffect(() => {
+    let live = true;
+    loadSearch().then((c) => { if (live) setCore(c); }, () => undefined);
+    return () => { live = false; };
+  }, [attempt]);
+  useEffect(() => {
+    if (!q) { setRun({ status: "idle" }); return; }
+    let live = true;
+    setRun((r) => (r.status === "ready" ? r : { status: "loading" }));
+    Promise.all([search(q, { kinds: kindKey ? (kindKey.split(",") as SemKind[]) : undefined, k: MAX }), loadSearch()]).then(
+      ([res, c]) => { if (live) { setCore(c); setRun({ status: "ready", res, core: c }); } },
+      (error: unknown) => { if (live) setRun({ status: "error", error }); },
+    );
+    return () => { live = false; };
+  }, [q, kindKey, attempt]);
+  const busy = !!q && !(run.status === "ready" && run.res.query === q && run.res.kinds === kindKey) && run.status !== "error";
+  return { run, core, busy, retry: () => setAttempt((a) => a + 1) };
+}
+
+export default function SemPage() {
+  const [sp, setSp] = useSearchParams();
+  const urlQ = (sp.get("q") ?? "").trim();
+  const kinds = useMemo(() => readKinds(sp), [sp]);
+  const like = useMemo(() => readLike(sp.get("like")), [sp]);
+  const [text, setText] = useState(urlQ);
+  const [shown, setShown] = useState(STEP);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLOListElement>(null);
+  const { run, core, busy, retry } = useMeaning(urlQ, kinds);
+  const man = useQuery({ queryKey: ["sem", "manifest"], queryFn: loadManifest, staleTime: Infinity, retry: 1 });
+
+  usePageTitle(urlQ && `“${urlQ}”`, "Search by meaning");
+
+  // address → box (back / forward); a new thought or another choice of collections starts at the top of the list
+  const kindKey = kinds.join(",");
+  useEffect(() => { setText(urlQ); }, [urlQ]);
+  useEffect(() => { setShown(STEP); }, [urlQ, kindKey]);
+  useEffect(() => { inputRef.current?.focus({ preventScroll: true }); }, []);
+  // "/" focuses the box from anywhere on the page
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (e.key === "/" && !e.metaKey && !e.ctrlKey && !(el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable))) { e.preventDefault(); inputRef.current?.focus(); inputRef.current?.select(); }
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, []);
+
+  /** A new thought is a new step in the browser's history (back returns to the previous thought). */
+  const submit = (q: string) => {
+    const next = q.trim().replace(/\s+/g, " ");
+    setText(next);
+    if (next === urlQ) return;
+    setSp((prev) => { const n = new URLSearchParams(prev); n.delete("like"); if (next) n.set("q", next); else n.delete("q"); return n; });
+  };
+  const setKinds = (ks: SemKind[]) => setSp((prev) => {
+    const n = new URLSearchParams(prev);
+    if (ks.length && ks.length < KINDS.length) n.set("kind", ks.join(",")); else n.delete("kind");
+    return n;
+  }, { replace: true });
+  const toggleKind = (k: SemKind) => setKinds(kinds.includes(k) ? kinds.filter((x) => x !== k) : KINDS.filter((x) => x === k || kinds.includes(x)));
+
+  // keyboard: ↓ from the box to the first passage, ↑/↓ between passages, Esc back to the box, Enter opens (a link)
+  const focusItem = (i: number) => {
+    const items = listRef.current?.querySelectorAll<HTMLAnchorElement>("a[data-hit]");
+    if (!items?.length) return;
+    if (i < 0) { inputRef.current?.focus(); return; }
+    items[Math.min(i, items.length - 1)].focus();
+  };
+  const onBoxKey = (e: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); focusItem(0); }
+    else if (e.key === "Escape" && text) { e.preventDefault(); setText(""); }
+  };
+  const onListKey = (e: ReactKeyboardEvent<HTMLOListElement>) => {
+    const items = Array.from(listRef.current?.querySelectorAll<HTMLAnchorElement>("a[data-hit]") ?? []);
+    const i = items.indexOf(document.activeElement as HTMLAnchorElement);
+    if (i < 0) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); if (i === items.length - 1 && run.status === "ready" && shown < run.res.hits.length) setShown((s) => s + STEP); focusItem(i + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); focusItem(i - 1); }
+    else if (e.key === "Escape") { e.preventDefault(); inputRef.current?.focus(); }
+  };
+
+  const ready = run.status === "ready" ? run : null;
+  const firstBytes = man.data?.first_query.gzip;
+
+  return (
+    <Page>
+      <PageHeader eyebrow="Discover" title="Search by meaning"
+        lede="Type a thought in your own words. Passages from the verses and purports, the talks, the letters and the books come back ranked by closeness of meaning — also when they say it in other words." />
+
+      <form role="search" aria-label="Search by meaning" onSubmit={(e) => { e.preventDefault(); submit(text); }}>
+        <div className="flex items-center gap-2 rounded-2xl border border-line bg-surface pl-4 pr-2 shadow-e1 transition-colors focus-within:border-accent">
+          {busy ? <Loader2 aria-hidden className="size-5 shrink-0 animate-spin text-accent" /> : <Search aria-hidden className="size-5 shrink-0 text-faint" />}
+          <input ref={inputRef} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onBoxKey}
+            type="search" inputMode="search" enterKeyHint="search" autoComplete="off" autoFocus
+            aria-label="A thought, in your own words" placeholder="A thought, in your own words"
+            className="h-14 w-full min-w-0 bg-transparent text-lg text-ink outline-none placeholder:text-faint [&::-webkit-search-cancel-button]:hidden" />
+          {text && (
+            <button type="button" aria-label="Clear" onClick={() => { setText(""); inputRef.current?.focus(); }}
+              className="grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink sm:size-9">
+              <X aria-hidden className="size-4" />
+            </button>
+          )}
+          <button type="submit" className="btn btn-primary h-11 shrink-0 px-4">Search</button>
+        </div>
+      </form>
+
+      <p className="mt-2 text-sm text-muted" data-sem-note>
+        Ranked by closeness of meaning, computed on this device from the texts themselves — a statistical ranking, not an
+        interpretation. It complements <Link to={wordSearch(urlQ)} className="text-accent underline-offset-4 hover:underline">word search</Link>,
+        which is better for exact words, names and phrases.
+      </p>
+
+      <div role="group" aria-label="Collections" className="scrollbar-thin -mx-1 mt-3 flex gap-1.5 overflow-x-auto px-1 pb-0.5">
+        <button type="button" aria-pressed={!kinds.length} onClick={() => setKinds([])} className={chip(!kinds.length)} data-kind-chip="all">All</button>
+        {KINDS.map((k) => (
+          <button key={k} type="button" aria-pressed={kinds.includes(k)} onClick={() => toggleKind(k)} className={chip(kinds.includes(k))} data-kind-chip={k}>
+            <span aria-hidden className={cn("size-2 rounded-full", KIND_META[k].dot)} />{KIND_META[k].plural}
+          </button>
+        ))}
+      </div>
+
+      <section aria-label="Passages" className="mt-6 min-h-[50dvh]">
+        {!urlQ && like && <Like like={like} />}
+        {!urlQ && !like && <Welcome onPick={(q) => submit(q)} man={man.data} />}
+
+        {urlQ && run.status === "loading" && (
+          core
+            ? <Loading label="Searching…" />
+            : (
+              <div role="status" className="card flex items-start gap-3 p-5 text-sm text-muted" data-sem-loading>
+                <Spinner className="mt-0.5" />
+                <span>Loading the meaning index{firstBytes ? <> — about {mb(firstBytes)} MB, once per visit</> : null}. The ranking is then computed on this device.</span>
+              </div>
+            )
+        )}
+
+        {urlQ && run.status === "error" && <ErrorState error={run.error} title="Search by meaning could not run." onRetry={retry} />}
+
+        {urlQ && ready && <Results key={`${ready.res.query}|${ready.res.kinds}`} res={ready.res} core={ready.core} shown={shown} more={() => setShown((s) => s + STEP)} listRef={listRef} onListKey={onListKey} stale={busy} />}
+      </section>
+    </Page>
+  );
+}
+
+const chip = (on: boolean) => cn(
+  "flex h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent sm:h-9",
+  on ? "border-accent bg-accent-soft text-ink" : "border-line bg-surface text-muted hover:text-ink",
+);
+
+function Loading({ label }: { label: string }) {
+  return <div role="status" className="flex items-center gap-2.5 py-10 text-sm text-muted"><Spinner />{label}</div>;
+}
+
+/* ------------------------------------------------------------------------------------------------ ?like= */
+function Like({ like }: { like: { kind: SemKind; id: string; seg: number | null } }) {
+  const units = useQuery({ queryKey: ["sem", "units"], queryFn: loadUnits, staleTime: Infinity, retry: 1 });
+  const src = useMemo(() => {
+    if (!units.data) return null;
+    const us = unitsOf(units.data.table, like.kind, like.id, like.seg);
+    return us.length ? describe(units.data.table, us[0]) : null;
+  }, [units.data, like]);
+  if (units.isError) return <ErrorState error={units.error} title="Search by meaning could not run." onRetry={() => void units.refetch()} />;
+  if (units.isSuccess && !src) return <p className="card p-5 text-sm text-muted">This text is not in the meaning index.</p>;
+  return (
+    <div className="space-y-3" data-sem-like>
+      <p className="text-sm text-muted">
+        Passages close in meaning to{" "}
+        {src
+          ? <Link to={src.href} className="font-medium text-accent underline-offset-4 hover:underline">{src.title}{like.kind === "talk" && like.seg ? ` (part ${like.seg})` : ""}</Link>
+          : <span className="skeleton inline-block h-3.5 w-40 align-middle" />}
+      </p>
+      <CloseInMeaning kind={like.kind} id={like.id} seg={like.seg} limit={8} />
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------------------------------------ before a search */
+function Welcome({ onPick, man }: { onPick: (q: string) => void; man?: Manifest }) {
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="label mb-2">Try a thought</h2>
+        <div className="flex flex-wrap gap-2">
+          {EXAMPLES.map((q) => <button key={q} type="button" className="btn btn-sm h-auto min-h-11 py-1.5 text-left sm:min-h-8" onClick={() => onPick(q)} data-example>{q}</button>)}
+        </div>
+      </div>
+      <HowItWorks man={man} open />
+    </div>
+  );
+}
+
+type Eval = {
+  question?: { n?: number; by_ranker?: Record<string, { all?: { r10?: number } }> };
+  paraphrase?: { n?: number; by_ranker?: Record<string, { p10?: number }>; meaning_vs_words_p10?: { won?: number; lost?: number } };
+};
+
+function HowItWorks({ man, open }: { man?: Manifest; open?: boolean }) {
+  const ev = man?.eval as Eval | undefined;
+  const p = ev?.paraphrase, qn = ev?.question;
+  return (
+    <details className="card p-4 text-sm text-muted sm:p-5" open={open} data-sem-how>
+      <summary className="cursor-pointer font-medium text-ink">How this works</summary>
+      <div className="measure mt-3 space-y-2.5">
+        <p>
+          Each passage gets two scores. The first counts the words of your thought that it uses, or words of the same
+          root, weighted by how rare they are. The second compares its vocabulary with yours through word associations
+          learnt from these texts alone — no outside model or service is involved. The ranking takes 80 % of the first and
+          20 % of the second: passages that use your words still come first, and passages that say the same thing in
+          related words move up.
+        </p>
+        {p?.by_ranker && qn?.by_ranker && (
+          <p>
+            Measured on {p.n} thoughts written in everyday words that avoid the texts’ own terms: {pct(p.by_ranker.meaning?.p10)} of
+            the ten closest passages were on the thought, against {pct(p.by_ranker.words?.p10)} for a word search over the same
+            passages (better for {p.meaning_vs_words_p10?.won} thoughts, worse for {p.meaning_vs_words_p10?.lost}). On {nf(qn.n)} questions
+            taken from the texts, which share their words, it is about level with word search: {pct(qn.by_ranker.meaning?.all?.r10)} against {pct(qn.by_ranker.words?.all?.r10)} find
+            their passage among the first ten. Letters with names and particulars are found better by word search.
+          </p>
+        )}
+        <p>
+          The ranking is computed on this device from files of this site{man ? <> (the first search downloads about {mb(man.first_query.gzip)} MB, once)</> : null};
+          your words are not sent to any service. The verses are searched in translation and purport; songs are not included.
+        </p>
+      </div>
+    </details>
+  );
+}
+
+/* ------------------------------------------------------------------------------------------------ results */
+function Results({ res, core, shown, more, listRef, onListKey, stale }: {
+  res: SearchResult; core: SearchCore; shown: number; more: () => void;
+  listRef: RefObject<HTMLOListElement | null>; onListKey: (e: ReactKeyboardEvent<HTMLOListElement>) => void; stale: boolean;
+}) {
+  const { parsed, hits } = res;
+  const units = useMemo(() => hits.map((h) => describe(core.table, h.i)), [hits, core]);
+  const unknown = parsed.unknown.length > 0 && (
+    <p className="mt-1 text-sm text-muted" data-unknown>
+      Not in the texts, so not used: {parsed.unknown.map((w, k) => <Fragment key={w}>{k > 0 && ", "}<b className="font-semibold text-ink">{w}</b></Fragment>)}
+    </p>
+  );
+
+  if (!parsed.known.length) {
+    return (
+      <div className="card p-6 text-center sm:p-8" data-sem-empty="unknown">
+        <p className="font-display text-xl text-ink">None of these words occur in the texts</p>
+        {unknown}
+        <p className="mx-auto mt-2 max-w-md text-sm text-muted">Try other words, or another spelling (diacritics are optional: krsna finds Kṛṣṇa).</p>
+      </div>
+    );
+  }
+  if (!parsed.stems.some((s) => res.weight(s) > 0)) {
+    return (
+      <div className="card p-6 text-center sm:p-8" data-sem-empty="common">
+        <p className="font-display text-xl text-ink">These words are too common to tell passages apart</p>
+        {unknown}
+        <p className="mx-auto mt-2 max-w-md text-sm text-muted">Say a little more: a whole thought works best.</p>
+      </div>
+    );
+  }
+  if (!hits.length) {
+    return (
+      <div className="card p-6 text-center sm:p-8" data-sem-empty="none">
+        <p className="font-display text-xl text-ink">No passage found in the chosen collections</p>
+        <p className="mx-auto mt-2 max-w-md text-sm text-muted">Choose “All”, or try other words.</p>
+      </div>
+    );
+  }
+  return (
+    <div className={cn("transition-opacity", stale && "opacity-60")}>
+      <p className="text-sm text-muted" aria-live="polite" data-sem-status>
+        <b className="font-semibold tabular-nums text-ink">{nf(hits.length)}</b> passages, closest first <span className="tabular-nums text-faint">· {Math.max(1, Math.round(res.ms))} ms</span>
+      </p>
+      {unknown}
+      <ol ref={listRef} onKeyDown={onListKey} className="mt-3 space-y-3">
+        {units.slice(0, shown).map((u, k) => <li key={u.i}><ResultCard u={u} res={res} core={core} first={k === 0} /></li>)}
+      </ol>
+      {shown < hits.length
+        ? <div className="flex justify-center py-6"><button type="button" className="btn h-11" onClick={more}>Show {Math.min(STEP, hits.length - shown)} more</button></div>
+        : (
+          <p className="py-6 text-center text-sm text-faint">
+            These are the {nf(hits.length)} closest passages. For every passage with particular words, use <Link to={wordSearch(res.query)} className="text-accent underline-offset-4 hover:underline">word search</Link>.
+          </p>
+        )}
+      <HowItWorks man={core.man} />
+    </div>
+  );
+}
+
+function ResultCard({ u, res, core, first }: { u: UnitInfo; res: SearchResult; core: SearchCore; first: boolean }) {
+  const ref = useRef<HTMLElement>(null);
+  const seen = useInView(ref, "300px");
+  const raw = useQuery({ queryKey: ["raw", u.file], queryFn: () => getJSON<unknown>(corpusUrl(u.file)), enabled: seen || first, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1 });
+  const ex = useMemo(
+    () => (raw.data ? closestSentences(textOf(u, raw.data), res.parsed, core.words, core.wv, res.qv, res.weight, core.man.model.fusion.lexical) : null),
+    [raw.data, u, res, core],
+  );
+  const [more, setMore] = useState(false);
+  const sub = subLine(u);
+  return (
+    <article ref={ref} className="card p-4 sm:p-5" data-unit={u.i} data-kind={u.kind}>
+      <Link to={u.href} data-hit className="group block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-surface">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <KindBadge kind={u.kind} />
+          <h2 className="h-card min-w-0 flex-1 basis-40 leading-snug group-hover:text-accent">{u.title}</h2>
+        </div>
+        {sub && <p className="mt-1 text-xs text-muted">{sub}</p>}
+        <Passage ex={ex} loading={raw.isPending} failed={raw.isError} />
+      </Link>
+      <div className="mt-1 flex">
+        <button type="button" className="btn btn-ghost btn-sm -ml-2 min-h-11 sm:min-h-8" aria-expanded={more} onClick={() => setMore((m) => !m)} data-more>
+          {more ? "Hide passages like this" : "More like this"}
+        </button>
+      </div>
+      {more && <MoreLikeThis i={u.i} />}
+    </article>
+  );
+}
+
+/** The 2–3 sentences closest to the thought, exactly as written, in their order; the closest one marked. */
+function Passage({ ex, loading, failed }: { ex: Excerpt | null; loading: boolean; failed: boolean }) {
+  if (failed) return <p className="mt-3 text-sm text-faint">This passage could not be loaded.</p>;
+  if (loading || !ex) return <Skeleton lines={3} className="mt-3.5" />;
+  if (!ex.parts.length) return null;
+  return (
+    <blockquote className="mt-3 font-serif text-[1.02rem] leading-relaxed text-muted" data-excerpt>
+      {ex.parts.map((p, k) => (
+        <Fragment key={k}>
+          {ex.gapBefore[k] && <span aria-hidden className="text-faint">… </span>}
+          {p.best
+            ? <mark className="rounded bg-accent-soft px-0.5 text-ink" data-best><Emph text={p.text} /></mark>
+            : <Emph text={p.text} />}
+          {" "}
+        </Fragment>
+      ))}
+      {ex.gapAfter && <span aria-hidden className="text-faint">…</span>}
+    </blockquote>
+  );
+}
+
+function MoreLikeThis({ i }: { i: number }) {
+  const nb = useNeighbours({ units: [i] }, 6, true);
+  return (
+    <div className="mt-1 border-t border-line pt-3" data-more-list>
+      <h3 className="label">Close in meaning to this passage</h3>
+      {nb.isPending
+        ? <NeighbourSkeleton rows={4} />
+        : nb.isError
+          ? <p className="py-2 text-sm text-faint">Passages close in meaning could not be loaded.</p>
+          : nb.data.length
+            ? <NeighbourList items={nb.data} />
+            : <p className="py-2 text-sm text-faint">No other passage is close enough.</p>}
+    </div>
+  );
+}

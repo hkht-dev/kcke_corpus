@@ -184,6 +184,20 @@ export function RailCard({ title, aside, children, className }: { title: ReactNo
   );
 }
 /** A rail that scrolls inside the window fades out at its lower edge instead of being cut off. */
+/** Whether a page whose first screen needs two files (the talk or letter itself, and the index that names, dates and
+ *  places it) can be drawn: once both are in, or `grace` ms after the item when the index is slow. Drawing the final
+ *  layout at once keeps the heading, the chips and the text where they are when the second file arrives (a layout
+ *  shift of 0.7 on a phone before: the chips grew to three rows and pushed the letter down 144 px). */
+export function useBothIn(key: string, item: boolean, index: boolean, grace = 1500): boolean {
+  const [late, setLate] = useState<string | null>(null);
+  useEffect(() => {
+    if (!item || index) return;
+    const t = window.setTimeout(() => setLate(key), grace);
+    return () => window.clearTimeout(t);
+  }, [key, item, index, grace]);
+  return item && (index || late === key);
+}
+
 export const RAIL = "scrollbar-thin space-y-4 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:pb-8 lg:pr-1 lg:[mask-image:linear-gradient(to_bottom,#000_calc(100%-2.5rem),transparent)]";
 
 /** A verse cited by a talk or a letter, as a chip in the verses colour (pass as className of <VerseRef>). */

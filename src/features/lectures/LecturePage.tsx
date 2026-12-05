@@ -13,7 +13,7 @@ import { VerseRef } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
 import { continuesChord, isWidgetTarget } from "@/features/shell/dom";
-import { CHIP_ON, CITED_VERSE, RAIL, RailCard } from "@/features/letters/parts";
+import { CHIP_ON, CITED_VERSE, RAIL, RailCard, useBothIn } from "@/features/letters/parts";
 import { NameChip, RefContext, SegmentView, voiceName } from "./Transcript";
 import {
   COL_LABEL, VERSE_CHIP, byDate, talkKindColor, isVerseId, makeResolver, nameKey, pad2, parseTalk, partialNote, readTime, refKey, resolveRefs, segAnchor, speakerKeys,
@@ -173,7 +173,11 @@ export default function LecturePage() {
   const people = usePeople();
   const { readingScale, setReadingScale } = usePrefs();
 
-  const raw: RawLecture | undefined = lec.data;
+  // The heading, chips and topic verses come from the index once it is in: the transcript is held back until the index
+  // is there too (or 1.5 s after the transcript when the index is slow), so the page is drawn in its final layout at once
+  // and nothing above the text moves when the index arrives. Every effect below sees the transcript only from then on.
+  const ready = useBothIn(id, !!lec.data, !!map.data || lectures.isError);
+  const raw: RawLecture | undefined = ready ? lec.data : undefined;
   const segments = raw?.segments ?? EMPTY;
   const parsed = useMemo(() => parseTalk(segments), [segments]);
   const voices = useMemo(() => voicesOf(parsed), [parsed]);
@@ -403,7 +407,8 @@ export default function LecturePage() {
 
   const railSegs = useMemo(() => segments.map((s, i) => ({ n: s.segment_index, wc: s.word_count, qa: !!s.has_audience_qa, refs: segRefs[i]?.length ?? 0 })), [segments, segRefs]);
 
-  if (lec.isError && !stub && !map.data && !lectures.isError) return <Page><Loading label="Finding this talk…" /></Page>;
+  // placeholders as tall as the screen: the footer is never on screen before the transcript, so it is not pushed away
+  if (lec.isError && !stub && !map.data && !lectures.isError) return <Page><div className="min-h-dvh"><Loading label="Finding this talk…" /></div></Page>;
   if (lec.isError) {
     return (
       <Page>
@@ -413,7 +418,7 @@ export default function LecturePage() {
       </Page>
     );
   }
-  if (!raw) return <Page><Loading label="Loading transcript…" /></Page>;
+  if (!raw) return <Page><div className="min-h-dvh"><Loading label="Loading transcript…" /></div></Page>;
 
   const occasion = raw.lecture_occasion_name && raw.lecture_occasion_name !== meta.title ? raw.lecture_occasion_name : null;
   const dialogue = others.length > 0;

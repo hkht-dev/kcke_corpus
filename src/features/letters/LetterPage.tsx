@@ -13,7 +13,7 @@ import { AuthorityBadge } from "@/components/AuthorityBadge";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
 import { isWidgetTarget } from "@/features/shell/dom";
-import { CITED_VERSE, RAIL, RailCard } from "./parts";
+import { CITED_VERSE, RAIL, RailCard, useBothIn } from "./parts";
 import { addressParts, byDate, dateParts, isFullDate, niceDate, parseLetter, plural, reflow, snippet, titleCase, withDates, yearOf, MONTHS } from "./lib";
 import { useRecipients, type Recipients } from "./recipients";
 
@@ -55,7 +55,10 @@ export default function LetterPage() {
   // The knowledge panel is asked for only when the stage 4 index says the letter has one (a few letters do not yet).
   const s4 = useStage4For("t", id);
   const kgId = s4.isError || s4.data === null ? id : s4.data?.kgId ?? null;
-  const parsed = useMemo(() => (letter.data ? parseLetter(letter.data) : null), [letter.data]);
+  // The heading and its chips need the letter and the index (place, recipient's page, reply): the page is drawn once both
+  // are in (or 1.5 s after the letter when the index is slow), in its final layout, so nothing above the letter moves.
+  const ready = useBothIn(id, !!letter.data, !!index.data || index.isError);
+  const parsed = useMemo(() => (ready && letter.data ? parseLetter(letter.data) : null), [ready, letter.data]);
 
   // ← / → move through the archive chronologically
   useEffect(() => {
@@ -71,7 +74,7 @@ export default function LetterPage() {
     return () => window.removeEventListener("keydown", h);
   }, [prev, next, navigate]);
 
-  const raw: RawLetter | undefined = letter.data;
+  const raw: RawLetter | undefined = ready ? letter.data : undefined;
   const meta = (raw?.metadata ?? {}) as Partial<RawLetter["metadata"]> & { recipient_role?: string | null };
   const date = meta.date_written ?? stub?.d ?? null;
   const place = meta.place_written ?? stub?.loc ?? null;
@@ -86,6 +89,10 @@ export default function LetterPage() {
   const sameDayTalks = today?.L ?? [];
   const title = `Letter to ${recipient}, ${niceDate(date)}`;
 
+  // placeholders as tall as the screen: the footer is never on screen before the letter, so it is not pushed away
+  const holding = <Page wide><div className="min-h-dvh"><Loading label="Unfolding the letter…" /></div></Page>;
+  if (letter.error && !stub && !index.data && !index.isError) return holding;      // is it in the index at all?
+  if (!raw && !letter.error) return holding;
   if (letter.error && !stub) {
     return (
       <Page>

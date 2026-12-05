@@ -97,6 +97,8 @@ export interface SearchOptions {
 
 export interface SearchResult {
   query: string;
+  /** the collections searched, comma-separated in the KINDS order ("" = all) */
+  kinds: string;
   parsed: C.ParsedQuery;
   hits: C.Hit[];
   /** milliseconds of scoring (after the files are there) */
@@ -125,7 +127,8 @@ export async function search(query: string, opts: SearchOptions = {}): Promise<S
   const hits = parsed.stems.length || qv
     ? C.rank({ n, lex, qv, uv: core.uv, flags: core.flags, fuseLex: core.man.model.fusion.lexical, keep, k: opts.k ?? 50 })
     : [];
-  return { query, parsed, hits, ms: performance.now() - t0, qv, weight: (s) => weights.get(s) ?? 0 };
+  const kindKey = kinds ? C.KINDS.filter((_, k) => kinds.has(k)).join(",") : "";
+  return { query, kinds: kindKey, parsed, hits, ms: performance.now() - t0, qv, weight: (s) => weights.get(s) ?? 0 };
 }
 
 /** The meaning vector of any text, as the search computes it for a query (null when no word of it has a vector). */

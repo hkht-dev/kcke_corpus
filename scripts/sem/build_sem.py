@@ -4,6 +4,7 @@
     python3 scripts/sem/build_sem.py                       full build → public/index/sem
     python3 scripts/sem/build_sem.py --out /scratch/sem    write somewhere else (iterate there, copy the validated set once)
     python3 scripts/sem/build_sem.py --work /scratch/work  keep the intermediate files (units, tokens, model) between runs
+                                                           (SEM_WORK=/scratch/work does the same, e.g. under build_all.py)
     python3 scripts/sem/build_sem.py --threads 3           threads for training and the matrix products (default 3)
     python3 scripts/sem/build_sem.py --no-eval             skip the evaluation (the manifest then carries no numbers)
 
@@ -1043,7 +1044,8 @@ def _version(mod):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=os.path.join(INDEX, "sem"))
-    ap.add_argument("--work", default=None, help="keep intermediate files here (default: a temporary folder)")
+    ap.add_argument("--work", default=os.environ.get("SEM_WORK") or None,
+                    help="keep intermediate files here (default: $SEM_WORK, else a temporary folder)")
     ap.add_argument("--threads", type=int, default=3)
     ap.add_argument("--limit", type=int, default=None, help="sample build: at most this many items per list/chapter")
     ap.add_argument("--no-eval", action="store_true")

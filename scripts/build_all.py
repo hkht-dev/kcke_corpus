@@ -15,6 +15,7 @@
   coverage   scripts/build_coverage.py   stage-3 mirror + stage-4 mirror              public/index/stage4/
   kg         scripts/build_kg.py         stage-4 mirror, stage-3 talks, public/index   public/kg/
   search     scripts/build_search.mjs    stage-3 mirror                               public/pagefind/
+  sem        scripts/sem/build_sem.py    stage-3 mirror, public/index, public/kg      public/index/sem/
 
 A builder whose script does not exist is skipped. "Inputs changed" is decided from a key per builder — the SHA-256 of
 its script and of the checksum list(s) of the mirror(s) it reads (public/index/SHA256SUMS.txt for stage 3,
@@ -153,6 +154,10 @@ BUILDERS = [
          inputs=lambda: [stage4_id(), stage3_id()], after=["index"], out=lambda: KG),
     dict(name="search", script="build_search.mjs", cmd=lambda: ["node", script("build_search.mjs")],
          inputs=lambda: [stage3_id()], after=[], out=lambda: PAGEFIND),
+    # search by meaning (docs/SEM_NOTES.md): needs numpy scipy gensim scikit-learn umap-learn snowballstemmer; without
+    # them it changes nothing and exits 0. SEM_WORK=<folder> keeps its trained model between runs.
+    dict(name="sem", script="sem/build_sem.py", cmd=lambda: [sys.executable, script("sem/build_sem.py"), "--out", os.path.join(INDEX, "sem")],
+         inputs=lambda: [stage3_id()], after=["index"], out=lambda: os.path.join(INDEX, "sem")),
 ]
 BY_NAME = {b["name"]: b for b in BUILDERS}
 

@@ -5,7 +5,9 @@ import { Loading, Page } from "@/components/ui";
 const LecturesPage = lazy(() => import("./LecturesPage"));
 const LecturePage = lazy(() => import("./LecturePage"));
 const QaPage = lazy(() => import("./QaPage"));
-const wrap = (el: ReactNode) => <Suspense fallback={<Page><Loading /></Page>}>{el}</Suspense>;
+// While a page's code loads, the placeholder is as tall as the screen: the footer stays below it instead of showing
+// and then being pushed down (a layout shift on every first visit).
+const wrap = (el: ReactNode) => <Suspense fallback={<Page><div className="min-h-dvh"><Loading /></div></Page>}>{el}</Suspense>;
 
 export const routes: RouteObject[] = [
   { path: "/lectures", element: wrap(<LecturesPage />) },

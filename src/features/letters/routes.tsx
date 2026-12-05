@@ -8,7 +8,9 @@ const LetterPage = lazy(() => import("./LetterPage"));
 const PeoplePage = lazy(() => import("./PeoplePage"));
 const PersonPage = lazy(() => import("./PersonPage"));
 
-const page = (el: ReactNode) => <Suspense fallback={<Page><Loading /></Page>}>{el}</Suspense>;
+// While a page's code loads, the placeholder is as tall as the screen: the footer stays below it instead of showing
+// and then being pushed down (a layout shift on every first visit).
+const page = (el: ReactNode) => <Suspense fallback={<Page><div className="min-h-dvh"><Loading /></div></Page>}>{el}</Suspense>;
 
 export const routes: RouteObject[] = [
   { path: "/letters", element: page(<LettersExplorer />) },
