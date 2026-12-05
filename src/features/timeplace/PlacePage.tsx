@@ -47,7 +47,7 @@ function YearChart({ rows, slug, name, lens }: { rows: YearRow[]; slug: string; 
             <text x={M.l - 6} y={ys(t) + 3.5} textAnchor="end" fontSize={11} fill="var(--faint)" className="tabular-nums">{nf(t)}</text></g>
         ))}
         {rows.map((d, i) => {
-          const x = M.l + i * bw, bx = x + pad, bwid = Math.max(1, bw - pad * 2), r = Math.min(4, bwid / 3);
+          const x = M.l + i * bw, bwid = Math.max(1, Math.min(bw - pad * 2, 64)), bx = x + (bw - bwid) / 2, r = Math.min(4, bwid / 3);
           const yT = d.T ? Math.min(ys(d.T), base - 2) : base;                                  // top of the talks segment (at least 2 px when there is one)
           const top = d.L ? Math.min(ys(d.T + d.L), yT - (d.T ? GAP : 0) - 2) : yT;           // top of the stack
           const lH = d.L ? yT - (d.T ? GAP : 0) - top : 0;
@@ -233,9 +233,9 @@ export default function PlacePage() {
             <Stat label="Years with a record" value={nf(profile.withRecord)} sub={profile.years.length ? (profile.years.length === 1 ? String(profile.years[0].y) : `${profile.years[0].y}–${profile.years[profile.years.length - 1].y}`) : undefined} />
           </div>
 
-          <div className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
+          <div className="mb-8 grid grid-cols-1 items-start gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
             <div className="card overflow-hidden">
-              {hasGeo ? <MiniMap height={300} places={others} activeSlug={place.slug} center={{ lat: place.lat!, lng: place.lng! }} className="rounded-none" unit={TALKS_LETTERS} ariaLabel={`Globe view centred on ${place.name}`} />
+              {hasGeo ? <MiniMap height={typeof window !== "undefined" && window.innerWidth < 640 ? 280 : 364} places={others} activeSlug={place.slug} center={{ lat: place.lat!, lng: place.lng! }} className="rounded-none" unit={TALKS_LETTERS} ariaLabel={`Globe view centred on ${place.name}`} />
                 : <div className="grid h-40 place-items-center px-6 text-center text-sm text-faint">This place has not been located on the map yet.</div>}
               <div className="flex items-center justify-between border-t border-line px-4 py-2.5 text-xs text-muted">
                 <span className="tabular-nums">{hasGeo ? `${Math.abs(place.lat!).toFixed(2)}°${place.lat! >= 0 ? "N" : "S"}, ${Math.abs(place.lng!).toFixed(2)}°${place.lng! >= 0 ? "E" : "W"}` : "No coordinates"}</span>

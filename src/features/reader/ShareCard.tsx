@@ -104,7 +104,7 @@ export function ShareCard({ verse, id, onClose }: { verse: RawVerse; id: string;
                   <div className="font-sans text-[10px] font-semibold uppercase tracking-[0.34em] text-accent">{reference}</div>
                   <svg aria-hidden viewBox="0 0 24 12" className="mt-3 h-2.5 w-5 text-accent/80" fill="currentColor"><path d="M12 0l4 6-4 6-4-6z" /><circle cx="2.5" cy="6" r="1.3" /><circle cx="21.5" cy="6" r="1.3" /></svg>
                   {showScript && (
-                    <div className="deva mt-5 text-ink" style={{ fontSize: 17 * k, lineHeight: 1.75, ...(isBengali(dev) ? { fontFamily: '"Noto Serif Bengali", "Noto Sans Bengali", var(--font-deva)' } : null) }}>
+                    <div className={cn(isBengali(dev) ? "beng" : "deva", "mt-5 text-ink")} style={{ fontSize: 17 * k, lineHeight: 1.75 }}>
                       {dev.split("\n").map((l, i) => <div key={i}>{l}</div>)}
                     </div>
                   )}

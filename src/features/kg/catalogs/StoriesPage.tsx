@@ -16,7 +16,7 @@ export function StoryCard({ row, who, onWho }: { row: Row; who?: string; onWho?:
   return (
     <CardShell>
       <Eyebrow><BookOpenText className="size-3.5 text-accent" />Story<span className="font-normal normal-case tracking-normal text-faint">· {domain(row.shard)}</span></Eyebrow>
-      <h3 className="mt-2 text-balance font-display text-xl font-semibold leading-snug text-ink [overflow-wrap:anywhere] sm:text-[1.4rem]">{soft(it.title)}</h3>
+      <h3 className="h-card text-balance [overflow-wrap:anywhere] mt-2">{soft(it.title)}</h3>
       {cast.length > 0 && (
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <Users className="size-3.5 text-faint" aria-label="Who appears" />

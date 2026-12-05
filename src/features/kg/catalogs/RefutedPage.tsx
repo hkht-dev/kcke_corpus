@@ -17,7 +17,7 @@ export function DebateCard({ row }: { row: Row }) {
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,5fr)_auto_minmax(0,6fr)]">
         <section className="bg-raised/60 p-4 sm:p-6" aria-label="The view">
           <Eyebrow>The view<span className="font-normal normal-case tracking-normal text-faint">· {domain(row.shard)}</span></Eyebrow>
-          <h3 className="mt-2 text-balance font-display text-xl font-semibold leading-snug text-ink [overflow-wrap:anywhere] sm:text-[1.4rem]">{soft(it.title)}</h3>
+          <h3 className="h-card text-balance [overflow-wrap:anywhere] mt-2">{soft(it.title)}</h3>
           {holders.length > 0 && <p className="mt-3 text-sm text-muted [overflow-wrap:anywhere]"><span className="label">Held by </span>{holders.join(" · ")}</p>}
           {notes.map((n, i) => <p key={i} className="mt-2 font-serif text-base leading-relaxed text-muted"><Inline text={n} /></p>)}
         </section>

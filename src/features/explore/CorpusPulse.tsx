@@ -39,7 +39,7 @@ export function CorpusPulse({ className, height = 160 }: { className?: string; h
   const peakCol = cols.find((c) => c.r.talks + c.r.letters === peak && peak > 0);
   const r66 = years.find((r) => r.year === 1966); const x66 = ax.x(1966) + ax.bw / 2;
   const noteLeft = x66 - 8 > 124;      // room for the 1966 note on its left; otherwise it goes to the right of the line
-  const ticks = [1970, 1975].concat(ax.slot >= 30 ? [AXIS_FROM] : [], ax.slot >= 15 ? [1977] : []);
+  const ticks = ax.slot >= 22 ? [1970, 1975, 1977].concat(ax.slot >= 30 ? [AXIS_FROM] : []) : [1970, 1977];
   const undated = data ? data.undatedLetters + data.undatedTalks : 0;
   const label = data
     ? `Talks and letters per year. ${nf(data.talks)} talks and ${nf(data.letters)} letters with a date${peakCol && !peakCol.early ? `, most of them in ${peakCol.r.year}` : ""}. The first column gathers the years 1947 to ${AXIS_FROM - 1}.${undated ? ` ${nf(undated)} without a date are not shown.` : ""}`

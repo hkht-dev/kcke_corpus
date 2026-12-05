@@ -13,6 +13,8 @@ import { heatRamp, heatT } from "./HeatPage";
 import { EXPLORE, collectionOf, useBox, usePalette, type Palette } from "./viz";
 
 const PH = 150; // preview height
+/** Colour of a collection in the previews: one per collection, every kind of talk in the talks colour. */
+const tint = (name: string | undefined | null, pal: Palette): string | null => { const c = collectionOf(name); return c ? pal[c === "convo" ? "lectures" : c] : null; };
 
 /* ------------------------------------------------------------------ live previews (non-interactive: the whole card is the link) */
 function AtlasPreview({ stats, pal }: { stats?: Stats; pal: Palette }) {
@@ -25,9 +27,9 @@ function AtlasPreview({ stats, pal }: { stats?: Stats; pal: Palette }) {
   return (
     <div ref={ref} className="relative w-full" style={{ height: PH }}>
       {tiles.map((n, i) => {
-        const top = n.ancestors().find((a) => a.depth === 1) ?? n, c = collectionOf(top.data.key) ?? collectionOf(top.data.name), w = n.x1 - n.x0, h = n.y1 - n.y0;
+        const top = n.ancestors().find((a) => a.depth === 1) ?? n, c = tint(top.data.key, pal) ?? tint(top.data.name, pal), w = n.x1 - n.x0, h = n.y1 - n.y0;
         return (
-          <div key={i} className="absolute overflow-hidden rounded-[3px]" style={{ left: n.x0, top: n.y0, width: w, height: h, background: `color-mix(in oklab, ${c ? pal[c] : pal.accent} 34%, ${pal.surface})` }}>
+          <div key={i} className="absolute overflow-hidden rounded-[3px]" style={{ left: n.x0, top: n.y0, width: w, height: h, background: `color-mix(in oklab, ${c ?? pal.faint} 34%, ${pal.surface})` }}>
             {w > 60 && h > 22 && <span className="block truncate px-1.5 pt-1 text-[10px] leading-none text-ink/80">{n.data.name}</span>}
           </div>
         );
@@ -84,7 +86,7 @@ function FlowsPreview({ stats, pal }: { stats?: Stats; pal: Palette }) {
     for (const [k, e] of agg) {
       const [from, book] = k.split("|"), value = e.d && e.s ? Math.max(e.d, e.s) : e.d + e.s;
       if (!value) continue;
-      nodes.set(`s:${from}`, { id: `s:${from}`, color: from === "letter" ? pal.letters : from === "book" ? pal.books : collectionOf(from) === "convo" ? pal.convo : pal.lectures });
+      nodes.set(`s:${from}`, { id: `s:${from}`, color: from === "letter" ? pal.letters : from === "book" ? pal.books : from === "purport" ? pal.verses : pal.lectures });
       nodes.set(`b:${book}`, { id: `b:${book}`, color: pal.verses });
       links.push({ source: `s:${from}`, target: `b:${book}`, value });
     }
@@ -117,7 +119,7 @@ function ConstellationPreview({ stats, pal }: { stats?: Stats; pal: Palette }) {
       {width > 0 && pts.length > 0 && (
         <svg width={width} height={PH} aria-hidden>
           {pts.slice(1).map((p) => <line key={p.id} x1={cx} y1={cy} x2={p.x} y2={p.y} stroke={pal.faint} strokeOpacity={0.3} />)}
-          {pts.map((p, i) => <circle key={p.id} cx={p.x} cy={p.y} r={p.r} fill={i % 5 === 3 ? pal.lectures : i % 7 === 5 ? pal.letters : pal.verses} fillOpacity={i === 0 ? 1 : 0.85} stroke={pal.surface} strokeWidth={1.5} />)}
+          {pts.map((p, i) => <circle key={p.id} cx={p.x} cy={p.y} r={p.r} fill={pal.verses} fillOpacity={i === 0 ? 1 : 0.85} stroke={pal.surface} strokeWidth={1.5} />)}
           <text x={cx} y={cy + pts[0].r + 13} textAnchor="middle" fontSize={11} fontWeight={600} fill={pal.ink} stroke={pal.surface} strokeWidth={3} paintOrder="stroke">{verseLabel(pts[0].id)}</text>
         </svg>
       )}
@@ -141,6 +143,7 @@ export default function ExploreHub() {
   const manifest = useManifest();
   const pal = usePalette();
   const c = manifest.data?.counts;
+  const dup = stats.data?.quality?.duplicateRecordings ?? 0;      // second files of a recording: the talk is counted once
   const previews: Record<string, ReactNode> = {
     "/explore/atlas": <AtlasPreview stats={stats.data} pal={pal} />,
     "/explore/heat": <HeatPreview pal={pal} />,
@@ -161,19 +164,19 @@ export default function ExploreHub() {
     <Page wide>
       <PageHeader eyebrow="Explore" title="The corpus in pictures"
         lede="Six ways of seeing the teachings whole: their size, their heat, their rhythm in time, and the threads of citation that bind every talk and letter back to the verses. Every mark opens the text behind it." />
-      {c && (
+      {c && (stats.data || stats.error) && (
         <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          <Stat label="Verses" value={nf(c.verses)} sub="in five scriptures" />
-          <Stat label="Talks" value={nf(c.lectures)} sub="lectures and conversations" />
-          <Stat label="Letters" value={nf(c.letters)} />
-          <Stat label="Book chapters" value={nf(c.bookChapters)} />
+          <Stat label="Verses" tone="verses" value={nf(c.verses)} sub="in five scriptures" />
+          <Stat label="Talks" tone="lectures" value={nf(c.lectures - dup)} sub={dup ? `recordings · ${nf(dup)} of them held in two files` : "lectures and conversations"} />
+          <Stat label="Letters" tone="letters" value={nf(c.letters)} />
+          <Stat label="Book chapters" tone="books" value={nf(c.bookChapters)} />
           <Stat label="Words" value={compact(c.words)} sub="in the whole corpus" className="col-span-2 sm:col-span-1" />
         </div>
       )}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {EXPLORE.map((e, i) => (
           <motion.div key={e.path} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.05, ease: "easeOut" }} whileHover={{ y: -3 }}>
-            <Link to={e.path === "/explore/constellation" ? e.path : e.path} className="card group block h-full overflow-hidden transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">
+            <Link to={e.path} className="card group block h-full overflow-hidden transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">
               <div className="pointer-events-none border-b border-line bg-bg/40 p-4">{previews[e.path]}</div>
               <div className="p-5">
                 <div className="flex items-center gap-2">

@@ -372,7 +372,6 @@ export function useMedia(query: string) {
   return on;
 }
 
-/* .card / .chip in index.css are unlayered and therefore beat Tailwind utilities (hover colours, padding…);
-   the interactive variants are spelled out with utilities instead. */
-export const tile = "rounded-2xl border border-line bg-surface outline-none transition-colors hover:border-accent/60 focus-visible:border-accent";
+/* A card that is a link: the shared .card with its hover lift (R5). `pill` is the small inline link in the same family. */
+export const tile = "card card-hover outline-none focus-visible:border-accent";
 export const pill = "inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-sm text-ink outline-none transition-colors hover:border-accent hover:text-accent focus-visible:border-accent";

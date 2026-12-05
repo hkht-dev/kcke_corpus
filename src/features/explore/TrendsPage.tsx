@@ -119,13 +119,18 @@ function YearMini({ title, sub, series, pts, mode, kind, lens, unit }: {
   const peakI = pts.findIndex((p) => total(p) === maxV && maxV > 0);
   const lastPt = pts[pts.length - 1];
   const x66 = ax.x(1966) + ax.bw / 2;
-  const ticks = [1970, 1975].concat(ax.slot >= 30 ? [AXIS_FROM] : [], ax.slot >= 15 ? [1977] : []);
+  const ticks = ax.slot >= 22 ? [1970, 1975, 1977].concat(ax.slot >= 30 ? [AXIS_FROM] : []) : [1970, 1977];
   const name = (p: MiniPt) => (p.year == null ? `1947–${AXIS_FROM - 1}` : String(p.year));
   // stacked areas for the running total: one band per series, the first at the base
   const bands = series.map((_, k) => d3.area<MiniPt>().x(mid).y0((p) => y(d3.sum(p.v.slice(0, k)))).y1((p) => y(d3.sum(p.v.slice(0, k + 1)))).curve(d3.curveMonotoneX)(pts) ?? "");
   return (
     <VizCard title={title} sub={sub}>
-      {series.length > 1 && <Legend className="mb-2" items={series.map((s) => ({ key: s.label, label: s.label, color: s.color }))} />}
+      {(series.length > 1 || mode === "area") && (
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <Legend items={series.map((s) => ({ key: s.label, label: s.label, color: s.color }))} />
+          {mode === "area" && lastPt && <span className="text-xs tabular-nums text-muted"><span className="font-semibold text-ink">{compact(total(lastPt))}</span> by the end of 1977</span>}
+        </div>
+      )}
       <div ref={ref} className="w-full">
         {width > 0 && pts.length > 0 && (
           <svg width={W} height={H} role="img" className="block"
@@ -157,7 +162,6 @@ function YearMini({ title, sub, series, pts, mode, kind, lens, unit }: {
               </g>
             )}
             {mode === "columns" && peakI >= 0 && <text className="pointer-events-none" x={mid(pts[peakI])} y={y(maxV) - 5} textAnchor={(pts[peakI].year ?? 0) >= 1976 ? "end" : "middle"} fontSize={11} fontWeight={600} fill="var(--ink)" style={tnum}>{compact(maxV)}</text>}
-            {mode === "area" && lastPt && <text className="pointer-events-none" x={mid(lastPt) - 6} y={y(total(lastPt)) - 7} textAnchor="end" fontSize={11} fontWeight={600} fill="var(--ink)" style={tnum}>{compact(total(lastPt))} by the end of 1977</text>}
             <line x1={m.l} x2={ax.breakX - ax.slot * 0.14} y1={base + 0.5} y2={base + 0.5} stroke="var(--faint)" strokeOpacity={0.6} />
             <line x1={ax.breakX + ax.slot * 0.14} x2={W - m.r} y1={base + 0.5} y2={base + 0.5} stroke="var(--faint)" strokeOpacity={0.6} />
             <text x={m.l} y={H - 7} fontSize={11} fill="var(--faint)" style={tnum}>{EARLY_LABEL}</text>

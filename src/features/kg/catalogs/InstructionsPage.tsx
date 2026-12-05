@@ -132,7 +132,7 @@ export default function InstructionsPage() {
           render={(l) => l.t === "head" ? (
             <div className="pt-6">
               <div className="flex items-baseline justify-between gap-3 rounded-t-2xl border border-line bg-raised/60 px-4 py-3 sm:px-5">
-                <h2 className="font-display text-lg font-semibold text-ink">{l.label}</h2>
+                <h2 className="h-card">{l.label}</h2>
                 <span className="shrink-0 text-xs tabular-nums text-muted">{nf(l.n)} {l.n === 1 ? "instruction" : "instructions"}</span>
               </div>
             </div>

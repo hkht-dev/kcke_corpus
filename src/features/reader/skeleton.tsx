@@ -12,32 +12,37 @@ import { cn } from "@/lib/cn";
 const FACES = {
   serif: ['1em "Source Serif 4 Variable"', "aā"],              // running text (basic Latin + the diacritics of IAST)
   italic: ['italic 1em "Source Serif 4 Variable"', "aā"],      // verse lines in transliteration, word-for-word terms
-  deva: ['1em "Noto Serif Devanagari"', "क"],                  // Devanāgarī (Bengali has no web face: the reader's own font draws it)
+  deva: ['1em "Noto Serif Devanagari"', "क"],                  // Devanāgarī (Bhagavad-gītā, Śrīmad-Bhāgavatam, Īśopaniṣad, Nectar of Instruction)
+  beng: ['1em "Noto Serif Bengali"', "ক"],                     // Bengali (Caitanya-caritāmṛta)
 } as const;
 type Face = keyof typeof FACES;
-const facesFor = (deva: boolean): Face[] => (deva ? ["serif", "italic", "deva"] : ["serif", "italic"]);
+/** The script a page will show besides Latin: Devanāgarī, Bengali, or none. */
+export type ReadingScript = "deva" | "beng" | false;
+/** The script of a verse book's original text. */
+export const scriptOfBook = (book: string): ReadingScript => (book === "CC" ? "beng" : "deva");
+const facesFor = (script: ReadingScript): Face[] => (script ? ["serif", "italic", script] : ["serif", "italic"]);
 const fontsApi = () => (typeof document !== "undefined" && document.fonts && typeof document.fonts.load === "function" ? document.fonts : null);
 const loaded = (f: Face) => { try { return fontsApi()?.check(FACES[f][0], FACES[f][1]) ?? true; } catch { return true; } };
 
 /** Start fetching the reading faces now (nothing happens for a face that is already in). Never rejects. */
-export function warmReadingFonts(deva = false): Promise<unknown> {
+export function warmReadingFonts(script: ReadingScript = false): Promise<unknown> {
   const fonts = fontsApi();
   if (!fonts) return Promise.resolve();
-  return Promise.all(facesFor(deva).map((f) => fonts.load(FACES[f][0], FACES[f][1]).catch(() => null)));
+  return Promise.all(facesFor(script).map((f) => fonts.load(FACES[f][0], FACES[f][1]).catch(() => null)));
 }
 /** True once the reading faces are in — or after `maxWait` ms, because text in a fallback face is better than no text.
  *  A page keeps its placeholder until then, so the text is drawn once, in its final shape. After the first reading
  *  page of a visit the faces are already there and this is true from the first render. */
-export function useReadingFonts(deva = false, maxWait = 900): boolean {
-  const [ready, setReady] = useState(() => facesFor(deva).every(loaded));
+export function useReadingFonts(script: ReadingScript = false, maxWait = 900): boolean {
+  const [ready, setReady] = useState(() => facesFor(script).every(loaded));
   useEffect(() => {
-    if (facesFor(deva).every(loaded)) { setReady(true); return; }
+    if (facesFor(script).every(loaded)) { setReady(true); return; }
     let live = true;
     const done = () => { if (live) setReady(true); };
     const t = window.setTimeout(done, maxWait);
-    void warmReadingFonts(deva).then(done);
+    void warmReadingFonts(script).then(done);
     return () => { live = false; window.clearTimeout(t); };
-  }, [deva, maxWait]);
+  }, [script, maxWait]);
   return ready;
 }
 

@@ -13,7 +13,7 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
 import { AuthorityBadge, BodySkeleton, btn, CopyButton, iconBtn, MenuButton, menuItem, NavArrow, Ornament, PrevNext, Segmented, SizeControl, SourceLink, TextSkeleton } from "./bits";
 import { authorityOf, canonicalId, editionOf, fullLabel, isBengali, isTyping, longLabel, shortLabel, stemKnown, translatorOf, useDocTitle, useReaderMode, useResolvedVerse, verseQuery, type ReadMode } from "./lib";
-import { useReadingFonts } from "./skeleton";
+import { scriptOfBook, useReadingFonts } from "./skeleton";
 import { VerseLayers, type Layers } from "./VerseLayers";
 import { VerseHub } from "./VerseHub";
 import { ShareCard } from "./ShareCard";
@@ -51,7 +51,7 @@ function Verse({ id }: { id: string }) {
   const layers = usePrefs((s) => s.layers);
   const { mode, setMode } = useReaderMode();
   const [share, setShare] = useState(false);
-  const fontsReady = useReadingFonts(book !== "CC");            // the text is drawn once, in its own faces (Devanāgarī has a web face; Bengali does not)
+  const fontsReady = useReadingFonts(scriptOfBook(book));      // the text is drawn once, in its own faces (Devanāgarī, or Bengali for the Caitanya-caritāmṛta)
 
   /* ---- which file? The chapter index lists every file of the chapter, so a verse that is not a file of its own
      (one of a grouped range, or a mistaken number) is never asked for — nothing is fetched that can fail. ---- */

@@ -123,7 +123,7 @@ export default function HubPage() {
                     <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><c.icon className="size-5" /></span>
                     <span className="min-w-0">
                       <span className="flex flex-wrap items-baseline gap-x-2">
-                        <span className="font-display text-xl font-semibold text-ink group-hover:text-accent">{c.title}</span>
+                        <span className="h-card group-hover:text-accent">{c.title}</span>
                         {m && (m.catalogued?.[c.name] != null
                           ? <span className="text-sm tabular-nums text-muted">{nf(m.catalogued[c.name])} <span className="text-xs text-faint">of {nf(m.counts[c.count])} extracted</span></span>
                           : <span className="text-sm tabular-nums text-muted">{nf(m.counts[c.count])}</span>)}
@@ -150,7 +150,7 @@ export default function HubPage() {
             <span className="flex min-w-0 items-center gap-4">
               <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-raised text-muted"><Activity className="size-5" /></span>
               <span className="min-w-0">
-                <span className="block font-display text-xl font-semibold text-ink group-hover:text-accent">Review status</span>
+                <span className="h-card block group-hover:text-accent">Review status</span>
                 <span className="block text-sm text-muted">How much has been extracted, how confident the extraction is and what still awaits review.</span>
               </span>
             </span>

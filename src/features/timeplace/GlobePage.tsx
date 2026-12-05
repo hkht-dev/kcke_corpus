@@ -217,7 +217,7 @@ export default function GlobePage() {
     let keep = all;
     if (sliderW < 520) keep = all.length > 2 ? [all[0], all[Math.floor(all.length / 2)]] : all.slice(0, 1);      // a phone: two dates and the last stop
     else { const room = Math.max(2, Math.floor(wide / (every === 3 ? 62 : 46))); const n = Math.max(1, Math.ceil(all.length / room)); keep = all.filter((_, k) => k % n === 0); }
-    return keep.filter((i) => px(i) < wide - (every === 3 ? 92 : 62)).map((i) => ({ i, label: name(i) }));      // nothing under the last stop's own label
+    return keep.filter((i) => px(i) < wide - (every === 3 ? 112 : 84)).map((i) => ({ i, label: name(i) }));      // nothing under the last stop's own label
   }, [lo, hi, stops, sliderW]);
   const at = (i: number) => `calc(8px + (100% - 16px) * ${(i - lo) / stops})`;
   const wholeName = lens.active ? "Whole period" : "All years";
@@ -230,13 +230,13 @@ export default function GlobePage() {
         lede="Where the dated talks and letters place Śrīla Prabhupāda, month by month. Press play to follow the journey, or select a place to see what was spoken and written there."
         actions={webgl && !failed ? (
           <div className="flex rounded-full border border-line bg-surface p-0.5 text-sm" role="group" aria-label="Map style">
-            <button type="button" aria-pressed={mode === "3d"} onClick={() => setMode("3d")} className={cn("flex items-center gap-1.5 rounded-full px-3 py-1 focus-visible:outline-2 focus-visible:outline-accent", mode === "3d" ? "bg-accent text-accent-ink" : "text-muted hover:text-ink")}><Globe2 className="size-3.5" aria-hidden />Globe</button>
-            <button type="button" aria-pressed={mode === "2d"} onClick={() => setMode("2d")} className={cn("flex items-center gap-1.5 rounded-full px-3 py-1 focus-visible:outline-2 focus-visible:outline-accent", mode === "2d" ? "bg-accent text-accent-ink" : "text-muted hover:text-ink")}><MapIcon className="size-3.5" aria-hidden />Flat map</button>
+            <button type="button" aria-pressed={mode === "3d"} onClick={() => setMode("3d")} className={cn("flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-accent", mode === "3d" ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}><Globe2 className="size-3.5" aria-hidden />Globe</button>
+            <button type="button" aria-pressed={mode === "2d"} onClick={() => setMode("2d")} className={cn("flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-accent", mode === "2d" ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}><MapIcon className="size-3.5" aria-hidden />Flat map</button>
           </div>
         ) : undefined} />
       <LensBanner className="mb-4" />
       {error ? <ErrorState error={error} /> : (
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="card relative overflow-hidden">
             <div ref={setStage} className="relative h-[58vh] min-h-[340px] w-full lg:h-[calc(100vh-330px)] lg:min-h-[460px]" style={{ background: "radial-gradient(ellipse at 50% 40%, var(--raised), var(--surface) 70%)" }}>
               {places.isLoading ? <div className="absolute inset-0 grid place-items-center"><Loading label="Finding the places…" /></div>

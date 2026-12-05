@@ -11,7 +11,7 @@ import { ErrorState, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
 import { btn, NavArrow, PrevNext } from "./bits";
-import { PageSkeleton, warmReadingFonts } from "./skeleton";
+import { PageSkeleton, scriptOfBook, warmReadingFonts } from "./skeleton";
 import { clearPosition, heatBg, heatScale, isTyping, lastNum, loadPositions, savePosition, stubEnd, useDocTitle, verseQuery, type HeatScale } from "./lib";
 import { VerseLayers, type Layers } from "./VerseLayers";
 
@@ -41,7 +41,7 @@ export default function Chapter() {
   const scale = useMemo(() => heatScale(Math.max(0, ...verses.map((v) => v.cites))), [verses]);
   /* a file ("text") can hold several verses translated together — "Texts 16–18" — so the two counts differ */
   const verseCount = useMemo(() => verses.reduce((n, s) => n + Math.max(1, stubEnd(s) - lastNum(s.id) + 1), 0), [verses]);
-  useEffect(() => { void warmReadingFonts(book !== "CC"); }, [book]);
+  useEffect(() => { void warmReadingFonts(scriptOfBook(book)); }, [book]);
   const totalCites = useMemo(() => verses.reduce((s, v) => s + v.cites, 0), [verses]);
   const byId = useMemo(() => new Map(verses.map((v) => [v.id, v])), [verses]);
 
@@ -139,7 +139,7 @@ export default function Chapter() {
         title={title}
         lede={<>
           <span className="tabular-nums">{nf(verseCount)}</span> {verseCount === 1 ? "verse" : "verses"}
-          {verseCount !== verses.length && <> in <span className="tabular-nums">{nf(verses.length)}</span> texts</>}
+          {verseCount !== verses.length && <>, some translated together</>}
           {totalCites > 0 && <> · cited <span className="tabular-nums">{nf(totalCites)}</span> times elsewhere in the corpus</>}
         </>}
         actions={<>
@@ -182,7 +182,7 @@ export default function Chapter() {
         </div>
         <aside aria-label="Verse minimap" className="hidden lg:block">
           <div className="sticky top-32">
-            <div className="label mb-2">Texts of this chapter</div>
+            <div className="label mb-2">Verses of this chapter</div>
             <Minimap verses={verses} active={active} scale={scale} onJump={jump} />
             {scale.legend.length > 0 && (
               <div className="mt-3 border-t border-line pt-2 text-[11px] leading-4 text-faint">

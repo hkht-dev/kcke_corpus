@@ -249,7 +249,7 @@ function ConceptDrawer({ id, stub, fallbackRelated, onClose, onGo, domName }: { 
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="eyebrow">{human(c?.type ?? stub?.type)}</div>
-          <h2 className="mt-0.5 font-display text-2xl font-semibold leading-tight text-ink">{label}</h2>
+          <h2 className="h-section mt-0.5 leading-tight">{label}</h2>
         </div>
         <button type="button" onClick={onClose} aria-label="Close details" className="grid size-8 shrink-0 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink"><X className="size-4" /></button>
       </div>

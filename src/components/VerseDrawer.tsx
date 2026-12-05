@@ -120,7 +120,7 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
           <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
             {r && r.via === "range" && <p className="mb-5 rounded-xl bg-accent-soft/60 px-3 py-2 text-center text-xs text-muted">{verseLabel(id)} is translated together with its neighbours as <span className="text-ink">{label}</span>.</p>}
             {showScript && script && (
-              <div lang={isBengali(script) ? "bn" : "sa"} className="deva mb-5 text-center text-[1.2rem] text-ink" style={isBengali(script) ? { fontFamily: '"Noto Serif Bengali", "Noto Sans Bengali", var(--font-deva)' } : undefined}>
+              <div lang={isBengali(script) ? "bn" : "sa"} className={cn(isBengali(script) ? "beng" : "deva", "mb-5 text-center text-[1.2rem] text-ink")}>
                 {script.split("\n").map((l, i) => <div key={i}>{l}</div>)}
               </div>
             )}

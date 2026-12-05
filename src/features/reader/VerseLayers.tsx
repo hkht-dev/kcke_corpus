@@ -74,8 +74,8 @@ export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, 
   return (
     <div className={cn("mx-auto w-full", recite ? "max-w-5xl" : "max-w-3xl", className)}>
       {show.deva && script && (
-        <div lang={bengali ? "bn" : "sa"} className={cn("deva text-center text-ink", compact ? "mb-5" : "mb-7")}
-          style={{ fontSize: recite ? `calc(clamp(1.45rem, 4.6vw, 3.4rem) * var(--reading-scale, 1))` : scaled(compact ? 1.3 : 1.5), ...(bengali ? { fontFamily: '"Noto Serif Bengali", "Noto Sans Bengali", var(--font-deva)' } : null) }}>
+        <div lang={bengali ? "bn" : "sa"} className={cn(bengali ? "beng" : "deva", "text-center text-ink", compact ? "mb-5" : "mb-7")}
+          style={{ fontSize: recite ? `calc(clamp(1.45rem, 4.6vw, 3.4rem) * var(--reading-scale, 1))` : scaled(compact ? 1.3 : 1.5) }}>
           {script.split("\n").map((l, i) => <div key={i} className="text-balance">{l}</div>)}
         </div>
       )}

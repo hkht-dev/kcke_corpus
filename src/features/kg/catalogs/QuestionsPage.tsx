@@ -39,7 +39,7 @@ export function QuestionCard({ row, tokens = [], className }: { row: Row; tokens
           width of the card below them, on wider screens they stay in the question's column */}
       <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 sm:gap-x-4">
         <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-accent-soft font-display text-lg font-semibold text-accent" aria-hidden>?</span>
-        <h3 className="min-w-0 self-center text-pretty font-display text-[1.2rem] font-medium leading-snug text-ink [overflow-wrap:anywhere] sm:text-[1.35rem]">{highlight(it.title, tokens)}</h3>
+        <h3 className="h-card min-w-0 self-center text-pretty [overflow-wrap:anywhere]">{highlight(it.title, tokens)}</h3>
         <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2">
           {it.text && (
             <p className="mt-2.5 flex gap-2 font-serif text-base leading-relaxed text-muted">
@@ -76,7 +76,7 @@ function AskBox({ ex }: { ex: Explorer }) {
   const domain = ex.shard ? ex.index?.shards.find((s) => s.key === ex.shard)?.label : null;
   return (
     <section className="card mb-5 bg-gradient-to-b from-accent-soft/35 to-surface p-4 sm:p-6" aria-label="Ask a question">
-      <label htmlFor="kg-ask" className="block font-display text-xl font-semibold text-ink sm:text-2xl">What would you like to understand?</label>
+      <label htmlFor="kg-ask" className="h-section block">What would you like to understand?</label>
       <p className="mt-1 text-sm text-muted">Type a few words{domain ? <> — searching within <span className="text-ink">{domain}</span></> : null}. Spelling without diacritics is fine.</p>
       <div className="relative mt-4">
         <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-accent" aria-hidden />
@@ -140,7 +140,7 @@ function Grouped({ ex, tokens }: { ex: Explorer; tokens: string[] }) {
         return (
           <section key={key} aria-label={domain(key)}>
             <div className="mb-3 flex items-baseline justify-between gap-3 border-b border-line pb-2">
-              <h2 className="font-display text-xl font-semibold text-ink">{domain(key)}</h2>
+              <h2 className="h-section">{domain(key)}</h2>
               <Link to={`${kgTo.catalog("questions", key)}${ex.text ? `?q=${encodeURIComponent(ex.text)}` : ""}`} className="inline-flex shrink-0 items-center gap-1 text-xs text-muted hover:text-accent">
                 {searching ? `${nf(rows.length)} here` : `Browse ${nf(rows.length)}`}<ArrowRight className="size-3.5" />
               </Link>

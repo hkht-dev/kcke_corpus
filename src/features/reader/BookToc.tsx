@@ -43,7 +43,7 @@ export default function BookToc() {
 
       <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Stat label={tabbed ? (book === "SB" ? "Cantos" : "Līlās") : "Chapters"} value={nf(tabbed ? groups.length : all.length)} sub={tabbed ? `${nf(all.length)} chapters` : undefined} />
-        <Stat label="Verses" value={nf(totals.v)} />
+        <Stat label="Verses" value={nf(totals.v)} sub="verses translated together are counted once" />
         <Stat label="Words" value={compact(totals.w)} sub={`≈ ${nf(Math.round(readMinutes(totals.w) / 60))} hours of reading`} />
         <Stat label="Citations" value={nf(totals.c)} sub="in talks, letters, books and purports" />
       </div>
