@@ -1,0 +1,4018 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "681007_CONV_SEATTLE_S10",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "681007_CONV_SEATTLE_S10",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "681007_CONV_SEATTLE.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_681007_CONV_SEATTLE_S10",
+    "lecture_id": "681007_CONV_SEATTLE",
+    "title": "Lecture",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "681007_CONV_SEATTLE_S10",
+    "segment_index": 10,
+    "total_segments": 10,
+    "previous_segment_id": "681007_CONV_SEATTLE_S09",
+    "next_segment_id": null,
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 681007_CONV_SEATTLE_S10>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 681007_CONV_SEATTLE_S10>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "SB_1_2_11"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 70,
+    "lecture_basis_confidence_score_percent": 65,
+    "occasion_context_confidence_score_percent": 60,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": "conclusion",
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit terms and a Sanskrit scriptural reference (SB 1.2.11) whose translation appears in this segment.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "qa_segment",
+    "date": "1968-10-07",
+    "place": "Seattle",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "681007_CONV_SEATTLE_S10",
+    "canonical_source_reference": "Seattle conversation/lecture, 7 October 1968, segment 10",
+    "raw_text_ref": "TARGET SEGMENT 681007_CONV_SEATTLE_S10",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "very_high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "681007_CONV_SEATTLE",
+    "lecture_title": "Lecture",
+    "date_iso": "1968-10-07",
+    "location": "Seattle",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "681007_CONV_SEATTLE_S10",
+    "segment_index": 10,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "**[Learned transcendentalists who know the Absolute Truth call this nondual substance Brahman, Paramātmā or Bhagavān.]** The Absolute Truth is one... (through) ... Chant Hare Kṛṣṇa. [kīrtana][prema-dhvani] Distribute prasādam. [end]",
+    "verse_refs": [],
+    "segment_discussed_refs": [
+      "SB_1_2_11",
+      "BG_15_6"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "SB_1_2_11"
+    ],
+    "basis_ref_confidence_score_percent": 70,
+    "speaker_turns": [
+      {
+        "turn_id": "681007_CONV_SEATTLE_S10_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "SB 1.2.11 translation + teaching: Absolute Truth is one; sun/sunshine/deity one unit yet diverse; śuddhādvaitavāda pure monism; Śaṅkara monism, Rāmānuja unity in diversity; understanding Paramātmā, individual soul, impersonal and personal Brahman. 'Is that clear? So any other question? Yes?'",
+        "source_text_reference": "S10 opening Prabhupāda teaching turn",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "681007_CONV_SEATTLE_S10_T002",
+        "speaker": "Upendra",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Prabhupāda, can you explain mahāmāyā and yogamāyā? Was Arjuna under yogamāyā or mahāmāyā?",
+        "source_text_reference": "S10 Upendra question turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "681007_CONV_SEATTLE_S10_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Arjuna, when thinking of personal sense gratification, was under mahāmāyā; when he agreed to execute the order of the Supreme Personality of Godhead, under yogamāyā.",
+        "source_text_reference": "S10 Prabhupāda answer turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "681007_CONV_SEATTLE_S10_T004",
+        "speaker": "Upendra",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "How is it Arjuna, if he was eternally liberated...",
+        "source_text_reference": "S10 Upendra question turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "681007_CONV_SEATTLE_S10_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Because he is a living entity, he is marginal. Like the land between ocean and land, sometimes merged in water, sometimes land—marginal energy. He may be under yogamāyā or mahāmāyā; under mahāmāyā it is conditional life, under yogamāyā he is free. Chant Hare Kṛṣṇa.",
+        "source_text_reference": "S10 Prabhupāda answer turn 2",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "681007_CONV_SEATTLE_S10",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "681007_CONV_SEATTLE_S10_SEG",
+      "node_type": "LectureSegment",
+      "label": "Seattle 1968-10-07 Segment 10 (Absolute Truth, mahāmāyā/yogamāyā Q&A)",
+      "work_id": "681007_CONV_SEATTLE",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "parent_node_id": "681007_CONV_SEATTLE",
+      "source_text_reference": "Target segment S10",
+      "canonical_source_reference": "Seattle, 7 Oct 1968, segment 10",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly from manifest and markers.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "681007_CONV_SEATTLE_S10_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (Absolute Truth is one)",
+      "work_id": "681007_CONV_SEATTLE",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "parent_node_id": "681007_CONV_SEATTLE_S10_SEG",
+      "source_text_reference": "S10 turn 1",
+      "canonical_source_reference": "Seattle, 7 Oct 1968, segment 10, turn 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Clear Prabhupāda teaching turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "681007_CONV_SEATTLE_S10_T002",
+      "node_type": "Question",
+      "label": "Upendra question: mahāmāyā/yogamāyā; Arjuna",
+      "work_id": "681007_CONV_SEATTLE",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "parent_node_id": "681007_CONV_SEATTLE_S10_SEG",
+      "source_text_reference": "S10 turn 2",
+      "canonical_source_reference": "Seattle, 7 Oct 1968, segment 10, turn 2",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience speaker label.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "681007_CONV_SEATTLE_S10_T003",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer: Arjuna mahāmāyā/yogamāyā",
+      "work_id": "681007_CONV_SEATTLE",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "parent_node_id": "681007_CONV_SEATTLE_S10_SEG",
+      "source_text_reference": "S10 turn 3",
+      "canonical_source_reference": "Seattle, 7 Oct 1968, segment 10, turn 3",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Clear Prabhupāda answer turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "681007_CONV_SEATTLE_S10_T004",
+      "node_type": "Question",
+      "label": "Upendra question: Arjuna eternally liberated",
+      "work_id": "681007_CONV_SEATTLE",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "parent_node_id": "681007_CONV_SEATTLE_S10_SEG",
+      "source_text_reference": "S10 turn 4",
+      "canonical_source_reference": "Seattle, 7 Oct 1968, segment 10, turn 4",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience speaker label.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "681007_CONV_SEATTLE_S10_T005",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer: marginal living entity (land/ocean)",
+      "work_id": "681007_CONV_SEATTLE",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "parent_node_id": "681007_CONV_SEATTLE_S10_SEG",
+      "source_text_reference": "S10 turn 5",
+      "canonical_source_reference": "Seattle, 7 Oct 1968, segment 10, turn 5",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Clear Prabhupāda answer turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "681007_CONV_SEATTLE_S10_IC_001",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "[Learned transcendentalists who know the Absolute Truth call this nondual substance Brahman, Paramātmā or Bhagavān.]",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "parent_ref": "681007_CONV_SEATTLE_S10_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "[Learned transcendentalists who know the Absolute Truth call this nondual substance Brahman, Paramātmā or Bhagavān.]",
+      "source_text_reference": "S10 opening (SB 1.2.11 translation)",
+      "summary": "Translation of SB 1.2.11: the one nondual Absolute Truth is called Brahman, Paramātmā, or Bhagavān.",
+      "answers_questions": [
+        "What is the Absolute Truth and how is it designated?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_001"
+      ],
+      "relationship_ids": [
+        "681007_CONV_SEATTLE_S10_REL_013",
+        "681007_CONV_SEATTLE_S10_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Translation of SB 1.2.11 present in target; Sanskrit verse itself recited in S09 (context).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "681007_CONV_SEATTLE_S10_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The Absolute Truth is one... This is the śuddhādvaitavāda, pure monism. The Śaṅkarācārya's philosophy is monism, one, and Śrī Rāmānujācārya explains, 'Yes, one—unity in diversity.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "parent_ref": "681007_CONV_SEATTLE_S10_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "The Absolute Truth is one. Just like the sun, the sunshine and the deity within the sun, that is one unit... This is the śuddhādvaitavāda, pure monism. The Śaṅkarācārya's philosophy is monism, one, and Śrī Rāmānujācārya explains, 'Yes, one—unity in diversity.'",
+      "summary": "The Absolute Truth / Supreme Brahman is one (person, localized position, energy are one): śuddhādvaitavāda / pure monism; Śaṅkara's monism vs Rāmānuja's unity in diversity.",
+      "answers_questions": [
+        "How is the Absolute one, and how do monism and unity-in-diversity relate?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy",
+        "Ontology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_002",
+        "681007_CONV_SEATTLE_S10_CL_003"
+      ],
+      "relationship_ids": [
+        "681007_CONV_SEATTLE_S10_REL_007",
+        "681007_CONV_SEATTLE_S10_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; Māyāvāda-sensitive comparative philosophy requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "681007_CONV_SEATTLE_S10_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So this is unity. The sun deity, the sun planet and the sunshine is one unit, but still, there is diversity... then you will understand what is Paramātmā, the Supersoul; the individual soul; the impersonal Brahman; the personal Brahman—everything.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "parent_ref": "681007_CONV_SEATTLE_S10_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The sun deity, the sun planet and the sunshine is one unit, but still, there is diversity. The division of the sunshine is different from the sun planet; the sun planet is different from the predominating deity. If you try to understand this way, then you will understand what is Paramātmā, the Supersoul; the individual soul; the impersonal Brahman; the personal Brahman.",
+      "summary": "Oneness includes real diversity; the sun/sunshine/deity model lets one understand Paramātmā, individual soul, impersonal and personal Brahman.",
+      "answers_questions": [
+        "Is the oneness of the Absolute exclusive of diversity?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_004"
+      ],
+      "relationship_ids": [
+        "681007_CONV_SEATTLE_S10_REL_009",
+        "681007_CONV_SEATTLE_S10_REL_017",
+        "681007_CONV_SEATTLE_S10_REL_019"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "681007_CONV_SEATTLE_S10_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated unity-in-diversity; sensitive tattva, needs review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "681007_CONV_SEATTLE_S10_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Arjuna, when he was thinking in terms of his personal sense gratification, he was under mahāmāyā. And when he agreed to execute the order of the Supreme Personality of Godhead, then he's under yogamāyā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "parent_ref": "681007_CONV_SEATTLE_S10_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Arjuna, when he was thinking in terms of his personal sense gratification, he was under mahāmāyā. And when he agreed to execute the order of the Supreme Personality of Godhead, then he's under yogamāyā.",
+      "summary": "Arjuna was under mahāmāyā while seeking personal sense gratification, and under yogamāyā when he agreed to execute Kṛṣṇa's order.",
+      "answers_questions": [
+        "Was Arjuna under yogamāyā or mahāmāyā?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_005"
+      ],
+      "relationship_ids": [
+        "681007_CONV_SEATTLE_S10_REL_010",
+        "681007_CONV_SEATTLE_S10_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "681007_CONV_SEATTLE_S10_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated answer to audience question; Kṛṣṇa-tattva/līlā sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "681007_CONV_SEATTLE_S10_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Because he is living entity, he is marginal... just like the land. Between the ocean and the land, there is a portion of land which is sometime merged within water, sometimes it is land... When he is under the influence of mahāmāyā, that is his conditional life. And when he is under the influence of yogamāyā, he's free.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "parent_ref": "681007_CONV_SEATTLE_S10_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Because he is living entity, he is marginal... just like the land between the ocean and the land, sometimes merged within water, sometimes land—marginal energy. He may be under the influence of yogamāyā or mahāmāyā. Under mahāmāyā, that is his conditional life; under yogamāyā, he's free.",
+      "summary": "The living entity is marginal energy and may come under yogamāyā or mahāmāyā; under mahāmāyā it is conditional life, under yogamāyā it is free.",
+      "answers_questions": [
+        "How can an eternally liberated soul come under illusion?"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Soteriology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_006",
+        "681007_CONV_SEATTLE_S10_CL_007"
+      ],
+      "relationship_ids": [
+        "681007_CONV_SEATTLE_S10_REL_011",
+        "681007_CONV_SEATTLE_S10_REL_012",
+        "681007_CONV_SEATTLE_S10_REL_016",
+        "681007_CONV_SEATTLE_S10_REL_018"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated jīva-tattva teaching; sensitive, needs senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "681007_CONV_SEATTLE_S10_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Hmm. Chant Hare Kṛṣṇa. ... Distribute prasādam. [end]",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "parent_ref": "681007_CONV_SEATTLE_S10_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Chant Hare Kṛṣṇa. [kīrtana][prema-dhvani] Distribute prasādam.",
+      "summary": "Closing practical instruction to chant Hare Kṛṣṇa and distribute prasādam.",
+      "answers_questions": [
+        "What should one do practically?"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "681007_CONV_SEATTLE_S10_REL_033"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "681007_CONV_SEATTLE_S10_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit practice instruction plus closing logistics.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "681007_CONV_SEATTLE_S10_ST_suddhadvaitavada",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "śuddhādvaitavāda",
+      "legacy_transliteration": "suddhadvaitavada",
+      "base_form": "śuddha-advaita-vāda",
+      "english_gloss": "pure monism / pure non-dualism",
+      "grammar_note": "compound: śuddha (pure) + advaita (non-dual) + vāda (doctrine)",
+      "source_text_reference": "S10 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "śuddha",
+        "advaita",
+        "vāda"
+      ],
+      "related_concepts": [
+        "Concept_Suddhadvaitavada",
+        "Concept_UnityInDiversity"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken; gloss from context.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "681007_CONV_SEATTLE_S10_ST_mahamaya",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "mahāmāyā",
+      "legacy_transliteration": "mahamaya",
+      "base_form": "mahā-māyā",
+      "english_gloss": "the external, illusory energy (under which is conditional life)",
+      "grammar_note": "compound: mahā (great) + māyā (illusory energy)",
+      "source_text_reference": "S10 turns 1-5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "mahā",
+        "māyā"
+      ],
+      "related_concepts": [
+        "Concept_Mahamaya",
+        "Concept_ConditionedLife"
+      ],
+      "related_sanskrit_terms": [
+        "681007_CONV_SEATTLE_S10_ST_yogamaya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Term repeatedly used; gloss from usage.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "681007_CONV_SEATTLE_S10_ST_yogamaya",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "yogamāyā",
+      "legacy_transliteration": "yogamaya",
+      "base_form": "yoga-māyā",
+      "english_gloss": "the internal, spiritual energy (under which the soul is free)",
+      "grammar_note": "compound: yoga + māyā (spiritual/internal energy)",
+      "source_text_reference": "S10 turns 1-5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "yoga",
+        "māyā"
+      ],
+      "related_concepts": [
+        "Concept_Yogamaya",
+        "Concept_Liberation"
+      ],
+      "related_sanskrit_terms": [
+        "681007_CONV_SEATTLE_S10_ST_mahamaya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Term repeatedly used; gloss from usage.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "681007_CONV_SEATTLE_S10_ST_paramatma",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "paramātmā",
+      "legacy_transliteration": "paramatma",
+      "base_form": "parama-ātmā",
+      "english_gloss": "the Supersoul",
+      "grammar_note": "compound: parama (supreme) + ātmā (soul)",
+      "source_text_reference": "S10 turn 1 (translation + teaching)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "parama",
+        "ātmā"
+      ],
+      "related_concepts": [
+        "Concept_Paramatma"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Standard term, clear usage.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_AbsoluteTruth",
+      "label": "Absolute Truth",
+      "type": "theological_entity",
+      "aliases": [
+        "nondual substance",
+        "Supreme Brahman"
+      ],
+      "sanskrit_labels": [
+        "advaya-jñāna-tattva"
+      ],
+      "description": "The one nondual Supreme Truth, realized in three features: Brahman, Paramātmā, and Bhagavān.",
+      "canonical_definition": "The one Absolute Truth realized as Brahman, Paramātmā, or Bhagavān (SB 1.2.11).",
+      "definition_source_refs": [
+        "S10 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "681007_CONV_SEATTLE_S10_IC_001",
+        "681007_CONV_SEATTLE_S10_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_001",
+        "681007_CONV_SEATTLE_S10_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AbsoluteTruth",
+        "Concept_SupremeBrahman",
+        "Concept_Advaya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear theological concept, per-segment registry merge pending.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahman",
+      "label": "Brahman (impersonal feature)",
+      "type": "theological_entity",
+      "aliases": [
+        "impersonal Brahman",
+        "brahma-jyotir",
+        "effulgence"
+      ],
+      "sanskrit_labels": [
+        "brahman"
+      ],
+      "description": "The impersonal, all-pervading feature of the Absolute, compared to sunshine; not the complete personal feature.",
+      "canonical_definition": "The impersonal effulgent feature of the one Absolute Truth.",
+      "definition_source_refs": [
+        "S10 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "681007_CONV_SEATTLE_S10_IC_001",
+        "681007_CONV_SEATTLE_S10_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_001",
+        "681007_CONV_SEATTLE_S10_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Brahman",
+        "Concept_ImpersonalBrahman"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear, but tattva-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Paramatma",
+      "label": "Paramātmā (Supersoul)",
+      "type": "theological_entity",
+      "aliases": [
+        "Supersoul",
+        "predominating deity"
+      ],
+      "sanskrit_labels": [
+        "paramātmā"
+      ],
+      "description": "The localized Supersoul feature of the Absolute, compared to the sun planet/deity; distinct from the individual soul.",
+      "canonical_definition": "The localized Supersoul feature of the one Absolute Truth, distinct from the jīva.",
+      "definition_source_refs": [
+        "S10 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "681007_CONV_SEATTLE_S10_IC_001",
+        "681007_CONV_SEATTLE_S10_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "681007_CONV_SEATTLE_S10_ST_paramatma"
+      ],
+      "defined_by_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_001",
+        "681007_CONV_SEATTLE_S10_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Paramatma",
+        "Concept_Supersoul"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear; tattva-sensitive distinction from jīva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Bhagavan",
+      "label": "Bhagavān (Supreme Personality)",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "Govinda",
+        "Supreme Personality of Godhead",
+        "personal Brahman"
+      ],
+      "sanskrit_labels": [
+        "bhagavān"
+      ],
+      "description": "The complete personal feature of the Absolute Truth, the Supreme Person.",
+      "canonical_definition": "The full personal feature of the one Absolute Truth, the Supreme Personality of Godhead.",
+      "definition_source_refs": [
+        "S10 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "681007_CONV_SEATTLE_S10_IC_001",
+        "681007_CONV_SEATTLE_S10_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhagavan",
+        "Concept_Krishna",
+        "Concept_SupremePersonalityOfGodhead"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IndividualSoul",
+      "label": "Individual soul (jīva)",
+      "type": "ontological_entity",
+      "aliases": [
+        "living entity",
+        "jīva",
+        "ātmā"
+      ],
+      "sanskrit_labels": [
+        "jīva",
+        "ātmā"
+      ],
+      "description": "The individual living entity, marginal energy, distinct from the Supersoul.",
+      "canonical_definition": "The individual conscious living entity, constitutionally marginal energy.",
+      "definition_source_refs": [
+        "S10 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "681007_CONV_SEATTLE_S10_IC_003",
+        "681007_CONV_SEATTLE_S10_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear jīva-tattva concept.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MarginalEnergy",
+      "label": "Marginal energy (taṭastha-śakti)",
+      "type": "ontological_entity",
+      "aliases": [
+        "marginal position",
+        "taṭastha"
+      ],
+      "sanskrit_labels": [
+        "taṭastha-śakti"
+      ],
+      "description": "The intermediate ontological status of the living entity, able to come under either the internal (yogamāyā) or external (mahāmāyā) energy.",
+      "canonical_definition": "The marginal constitutional position of the jīva, between the material and spiritual energies.",
+      "definition_source_refs": [
+        "S10 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "681007_CONV_SEATTLE_S10_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MarginalEnergy",
+        "Concept_TatasthaSakti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly taught with land/ocean analogy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Mahamaya",
+      "label": "Mahāmāyā (external illusory energy)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "external energy",
+        "illusory energy"
+      ],
+      "sanskrit_labels": [
+        "mahāmāyā"
+      ],
+      "description": "The Lord's external, illusory energy; being under it constitutes conditional life.",
+      "canonical_definition": "The external, material illusory energy under which the living entity is conditioned.",
+      "definition_source_refs": [
+        "S10 turns 3,5"
+      ],
+      "source_occurrence_refs": [
+        "681007_CONV_SEATTLE_S10_IC_004",
+        "681007_CONV_SEATTLE_S10_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "681007_CONV_SEATTLE_S10_ST_mahamaya"
+      ],
+      "defined_by_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Mahamaya",
+        "Concept_ExternalEnergy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly used and contrasted with yogamāyā.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Yogamaya",
+      "label": "Yogamāyā (internal spiritual energy)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "internal energy",
+        "spiritual energy"
+      ],
+      "sanskrit_labels": [
+        "yogamāyā"
+      ],
+      "description": "The Lord's internal, spiritual energy; being under it the living entity is free.",
+      "canonical_definition": "The internal, spiritual energy under which the living entity is liberated/free.",
+      "definition_source_refs": [
+        "S10 turns 3,5"
+      ],
+      "source_occurrence_refs": [
+        "681007_CONV_SEATTLE_S10_IC_004",
+        "681007_CONV_SEATTLE_S10_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "681007_CONV_SEATTLE_S10_ST_yogamaya"
+      ],
+      "defined_by_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Yogamaya",
+        "Concept_InternalEnergy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly used and contrasted with mahāmāyā.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ConditionedLife",
+      "label": "Conditional (conditioned) life",
+      "type": "state",
+      "aliases": [
+        "conditional life",
+        "bondage"
+      ],
+      "sanskrit_labels": [
+        "baddha"
+      ],
+      "description": "The conditioned state of the living entity when under the influence of mahāmāyā.",
+      "canonical_definition": "The bound state of the jīva under the external energy.",
+      "definition_source_refs": [
+        "S10 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "681007_CONV_SEATTLE_S10_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ConditionedLife",
+        "Concept_ConditionedState"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated outcome of mahāmāyā.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Liberation",
+      "label": "Freedom / liberation",
+      "type": "state",
+      "aliases": [
+        "free",
+        "liberated"
+      ],
+      "sanskrit_labels": [
+        "mukta"
+      ],
+      "description": "The free/liberated state of the living entity when under the influence of yogamāyā.",
+      "canonical_definition": "The liberated/free state of the jīva under the internal spiritual energy.",
+      "definition_source_refs": [
+        "S10 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "681007_CONV_SEATTLE_S10_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Liberation",
+        "Concept_Mukti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated outcome of yogamāyā.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Suddhadvaitavada",
+      "label": "Śuddhādvaitavāda (pure monism)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "pure monism",
+        "monism"
+      ],
+      "sanskrit_labels": [
+        "śuddhādvaitavāda"
+      ],
+      "description": "Pure monism / non-dualism as named in the teaching; the oneness of the Absolute Truth.",
+      "canonical_definition": "Pure non-dualism asserting the oneness of the Absolute.",
+      "definition_source_refs": [
+        "S10 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "681007_CONV_SEATTLE_S10_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "681007_CONV_SEATTLE_S10_ST_suddhadvaitavada"
+      ],
+      "defined_by_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_002",
+        "681007_CONV_SEATTLE_S10_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Suddhadvaitavada",
+        "Concept_Monism"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Term used; Māyāvāda-adjacent, requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_UnityInDiversity",
+      "label": "Unity in diversity",
+      "type": "domain_concept",
+      "aliases": [
+        "oneness with difference",
+        "acintya-bhedābheda (contextual)"
+      ],
+      "sanskrit_labels": [],
+      "description": "The doctrine, attributed to Rāmānujācārya, that the Absolute is one yet contains real diversity.",
+      "canonical_definition": "Oneness that includes real, simultaneous diversity.",
+      "definition_source_refs": [
+        "S10 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "681007_CONV_SEATTLE_S10_IC_002",
+        "681007_CONV_SEATTLE_S10_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_003",
+        "681007_CONV_SEATTLE_S10_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_002",
+        "681007_CONV_SEATTLE_S10_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_UnityInDiversity",
+        "Concept_AcintyaBhedabheda"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly attributed to Rāmānuja; doctrinally sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Sankaracarya",
+      "label": "Śaṅkarācārya",
+      "type": "person",
+      "aliases": [
+        "Śaṅkara"
+      ],
+      "sanskrit_labels": [
+        "śaṅkarācārya"
+      ],
+      "description": "The ācārya whose philosophy is described here as monism (oneness).",
+      "canonical_definition": "The founder of advaita monism, referenced for his monist philosophy.",
+      "definition_source_refs": [
+        "S10 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "681007_CONV_SEATTLE_S10_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sankaracarya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Ramanujacarya",
+      "label": "Śrī Rāmānujācārya",
+      "type": "person",
+      "aliases": [
+        "Rāmānuja"
+      ],
+      "sanskrit_labels": [
+        "rāmānujācārya"
+      ],
+      "description": "The ācārya who explains oneness as unity in diversity.",
+      "canonical_definition": "The Vaiṣṇava ācārya referenced for his 'unity in diversity' explanation.",
+      "definition_source_refs": [
+        "S10 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "681007_CONV_SEATTLE_S10_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Ramanujacarya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Arjuna",
+      "label": "Arjuna",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "arjuna"
+      ],
+      "description": "The hearer of Bhagavad-gītā, used here to illustrate the marginal living entity's position under mahāmāyā or yogamāyā.",
+      "canonical_definition": "Arjuna, the Pāṇḍava, Kṛṣṇa's friend and disciple in the Bhagavad-gītā.",
+      "definition_source_refs": [
+        "S10 turns 3,5"
+      ],
+      "source_occurrence_refs": [
+        "681007_CONV_SEATTLE_S10_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Arjuna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly in Q&A.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ChantingHareKrishna",
+      "label": "Chanting Hare Kṛṣṇa",
+      "type": "practice",
+      "aliases": [
+        "kīrtana",
+        "japa"
+      ],
+      "sanskrit_labels": [
+        "kīrtana"
+      ],
+      "description": "The devotional practice of chanting the Hare Kṛṣṇa mantra, prescribed at the close of the talk.",
+      "canonical_definition": "Chanting of the Hare Kṛṣṇa mahā-mantra.",
+      "definition_source_refs": [
+        "S10 turn 5 close"
+      ],
+      "source_occurrence_refs": [
+        "681007_CONV_SEATTLE_S10_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "681007_CONV_SEATTLE_S10_INS_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ChantingHareKrishna",
+        "Concept_Kirtana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit instruction to chant.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "681007_CONV_SEATTLE_S10_CL_001",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "[Learned transcendentalists who know the Absolute Truth call this nondual substance Brahman, Paramātmā or Bhagavān.]",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "claim_text": "The one nondual Absolute Truth is designated by knowers of the truth as Brahman, Paramātmā, or Bhagavān.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 opening (SB 1.2.11 translation)",
+      "basis_chunk_ids": [
+        "681007_CONV_SEATTLE_S10_IC_001"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Backed by SB 1.2.11 translation quoted in target.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "681007_CONV_SEATTLE_S10_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The Absolute Truth is one... His person, His localized position and His influence and energy, they are one. This is the śuddhādvaitavāda, pure monism.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "claim_text": "The Supreme Brahman (Absolute Truth) is one — His person, His localized position, and His energy are one; this is śuddhādvaitavāda, pure monism.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 turn 1",
+      "basis_chunk_ids": [
+        "681007_CONV_SEATTLE_S10_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; monism terminology is Māyāvāda-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "681007_CONV_SEATTLE_S10_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The Śaṅkarācārya's philosophy is monism, one, and Śrī Rāmānujācārya explains, 'Yes, one—unity in diversity.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "claim_text": "Śaṅkarācārya's philosophy is monism (oneness); Rāmānujācārya explains that oneness as unity in diversity.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 turn 1",
+      "basis_chunk_ids": [
+        "681007_CONV_SEATTLE_S10_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly attributed; comparative-philosophy sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "681007_CONV_SEATTLE_S10_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The sun deity, the sun planet and the sunshine is one unit, but still, there is diversity... then you will understand what is Paramātmā, the Supersoul; the individual soul; the impersonal Brahman; the personal Brahman.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "claim_text": "The oneness of the Absolute includes real diversity — as the sun deity, sun planet, and sunshine are one unit yet different — through which one understands Paramātmā, the individual soul, impersonal Brahman, and personal Brahman.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 turn 1",
+      "basis_chunk_ids": [
+        "681007_CONV_SEATTLE_S10_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated unity-in-diversity; tattva-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "681007_CONV_SEATTLE_S10_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Arjuna, when he was thinking in terms of his personal sense gratification, he was under mahāmāyā. And when he agreed to execute the order of the Supreme Personality of Godhead, then he's under yogamāyā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "claim_text": "Arjuna was under mahāmāyā when thinking in terms of personal sense gratification, and under yogamāyā when he agreed to execute the order of the Supreme Personality of Godhead.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 turn 3",
+      "basis_chunk_ids": [
+        "681007_CONV_SEATTLE_S10_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated answer; Kṛṣṇa-/jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "681007_CONV_SEATTLE_S10_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Because he is living entity, he is marginal... So a living entity's position is like that, marginal energy. He may be under the influence of yogamāyā or he may be under the influence of mahāmāyā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "claim_text": "The living entity is marginal energy and therefore may come under the influence of either yogamāyā or mahāmāyā.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 turn 5",
+      "basis_chunk_ids": [
+        "681007_CONV_SEATTLE_S10_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_005"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated jīva-tattva teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "681007_CONV_SEATTLE_S10_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "When he is under the influence of mahāmāyā, that is his conditional life. And when he is under the influence of yogamāyā, he's free.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "claim_text": "Under the influence of mahāmāyā the living entity is in conditional life; under the influence of yogamāyā he is free.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 turn 5",
+      "basis_chunk_ids": [
+        "681007_CONV_SEATTLE_S10_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Consciousness Studies",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conditional/free distinction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "681007_CONV_SEATTLE_S10_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S10 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "681007_CONV_SEATTLE_S10_T002",
+      "target_node_type": "Question",
+      "source_text_reference": "S10 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "681007_CONV_SEATTLE_S10_T003",
+      "target_node_type": "Answer",
+      "source_text_reference": "S10 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "681007_CONV_SEATTLE_S10_T004",
+      "target_node_type": "Question",
+      "source_text_reference": "S10 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "681007_CONV_SEATTLE_S10_T005",
+      "target_node_type": "Answer",
+      "source_text_reference": "S10 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_006",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "681007_CONV_SEATTLE_S10_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_007",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "681007_CONV_SEATTLE_S10_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "681007_CONV_SEATTLE_S10_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_009",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "681007_CONV_SEATTLE_S10_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "681007_CONV_SEATTLE_S10_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answer turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "681007_CONV_SEATTLE_S10_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_005"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answer turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "681007_CONV_SEATTLE_S10_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answer turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_013",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "681007_CONV_SEATTLE_S10_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S10 opening (SB 1.2.11 translation)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Translation of SB 1.2.11 quoted in target turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Sanskrit verse recited in S09 (context); translation appears in target.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_014",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "681007_CONV_SEATTLE_S10_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 opening (SB 1.2.11 translation)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.2.11 supports the three-feature claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A (Prabhupāda-commented SB); quoting context is the P0C conversation.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "681007_CONV_SEATTLE_S10_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S10 turns 2-3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct in-segment Q&A pairing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "681007_CONV_SEATTLE_S10_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S10 turns 4-5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct in-segment Q&A pairing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "681007_CONV_SEATTLE_S10_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 turn 1",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Sun analogy illustrates unity-in-diversity claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "681007_CONV_SEATTLE_S10_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 turn 5",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_005"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Land/ocean analogy illustrates marginal-energy claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "681007_CONV_SEATTLE_S10_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S10 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Refutation of pure-impersonalism inferred from the unity-in-diversity correction; needs senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_020",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "Concept_AbsoluteTruth",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_Brahman",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.2.11 feature of the one Absolute.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_021",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "Concept_AbsoluteTruth",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_Paramatma",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.2.11 feature of the one Absolute.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_022",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "Concept_AbsoluteTruth",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_Bhagavan",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.2.11 feature of the one Absolute.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "Concept_Brahman",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Bhagavan",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turn 1 (impersonal vs personal Brahman)",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Impersonal Brahman as subordinate feature inferred from sunshine/deity analogy; doctrinally standard but inferred here.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "Concept_Paramatma",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_IndividualSoul",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turn 1 (Paramātmā, Supersoul; the individual soul)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda lists Paramātmā and the individual soul as distinct items to be understood.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_MarginalEnergy",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_005"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Living entity's position defined as marginal energy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "Concept_Mahamaya",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Yogamaya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turns 3,5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_005"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "External vs internal energy explicitly contrasted.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "Concept_Mahamaya",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_ConditionedLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Under mahāmāyā = conditional life, directly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "Concept_Yogamaya",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Liberation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Under yogamāyā = free, directly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "Concept_Suddhadvaitavada",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_UnityInDiversity",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C"
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "Concept_Suddhadvaitavada",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_UnityInDiversity",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "Pure monism (Śaṅkara) contrasted with Rāmānuja's unity-in-diversity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_030",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "Concept_Sankaracarya",
+      "source_node_type": "Concept",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_Suddhadvaitavada",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Śaṅkarācārya's philosophy described as monism.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "Concept_Ramanujacarya",
+      "source_node_type": "Concept",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_UnityInDiversity",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Rāmānujācārya explains oneness as unity in diversity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_032",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Arjuna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turns 3-5",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "681007_CONV_SEATTLE_S10_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Arjuna is the central character of the referenced līlā/dialogue context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "681007_CONV_SEATTLE_S10_REL_033",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "source_node_id": "681007_CONV_SEATTLE_S10_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_ChantingHareKrishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turn 5 close",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit instruction to chant Hare Kṛṣṇa.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "681007_CONV_SEATTLE_S10_EV_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S10 opening (SB 1.2.11 translation)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.2.11",
+      "raw_text_pointer": "[Learned transcendentalists who know the Absolute Truth call this nondual substance Brahman, Paramātmā or Bhagavān.]",
+      "short_evidence_phrase": "nondual substance called Brahman, Paramātmā, Bhagavān",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.2.11 translation present in target segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "681007_CONV_SEATTLE_S10_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S10 turn 1",
+      "canonical_source_reference": "Seattle, 7 Oct 1968, segment 10, turn 1",
+      "raw_text_pointer": "This is the śuddhādvaitavāda, pure monism. The Śaṅkarācārya's philosophy is monism, one, and Śrī Rāmānujācārya explains, 'Yes, one—unity in diversity.'",
+      "short_evidence_phrase": "monism vs unity in diversity",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 83,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly spoken comparative statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "681007_CONV_SEATTLE_S10_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S10 turn 1",
+      "canonical_source_reference": "Seattle, 7 Oct 1968, segment 10, turn 1",
+      "raw_text_pointer": "The sun deity, the sun planet and the sunshine is one unit, but still, there is diversity... then you will understand what is Paramātmā, the Supersoul; the individual soul; the impersonal Brahman; the personal Brahman.",
+      "short_evidence_phrase": "one unit, but still diversity",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly spoken unity-in-diversity statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "681007_CONV_SEATTLE_S10_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S10 turn 3",
+      "canonical_source_reference": "Seattle, 7 Oct 1968, segment 10, turn 3",
+      "raw_text_pointer": "Arjuna, when he was thinking in terms of his personal sense gratification, he was under mahāmāyā. And when he agreed to execute the order of the Supreme Personality of Godhead, then he's under yogamāyā.",
+      "short_evidence_phrase": "Arjuna under mahāmāyā vs yogamāyā",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's direct answer to the audience question.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "681007_CONV_SEATTLE_S10_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S10 turn 5",
+      "canonical_source_reference": "Seattle, 7 Oct 1968, segment 10, turn 5",
+      "raw_text_pointer": "Because he is living entity, he is marginal... just like the land between the ocean and the land, sometimes merged within water, sometimes land—marginal energy... Under mahāmāyā, that is his conditional life; under yogamāyā, he's free.",
+      "short_evidence_phrase": "living entity is marginal energy; conditional vs free",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's direct answer with land/ocean analogy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "681007_CONV_SEATTLE_S10_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.11",
+      "citation_text_or_pointer": "[Learned transcendentalists who know the Absolute Truth call this nondual substance Brahman, Paramātmā or Bhagavān.]",
+      "quoted_text_as_appears": "[Learned transcendentalists who know the Absolute Truth call this nondual substance Brahman, Paramātmā or Bhagavān.]",
+      "quoted_text_iast": "brahmeti paramātmeti bhagavān iti śabdyate",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Learned transcendentalists who know the Absolute Truth call this nondual substance Brahman, Paramātmā or Bhagavān.",
+      "citation_marker_text": "The Bhagavata confirms it, brahmeti paramātmeti bhagavān iti śabdyate (SB 1.2.11)",
+      "appears_in_paragraph_id": "681007_CONV_SEATTLE_S10_T001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "681007_CONV_SEATTLE_S10_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_AbsoluteTruth",
+        "Concept_Brahman",
+        "Concept_Paramatma",
+        "Concept_Bhagavan"
+      ],
+      "normalized_reference_candidate": "SB_1_2_11",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (translation/purport by Śrīla Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "brahmeti paramātmeti",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam (As It Is)",
+      "canonical_passage_candidate_id": "SB_1_2_11",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_11_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_11_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_2_11"
+      ],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S10 opening (SB 1.2.11 translation)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Translation of SB 1.2.11 present in target; Sanskrit verse recited in S09.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "681007_CONV_SEATTLE_S10_AN_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Sun deity, sun planet, and sunshine as one unit with diversity",
+      "source_domain": "Sun (deity within sun, sun planet, sunshine)",
+      "target_domain": "Absolute Truth (Bhagavān, Paramātmā, Brahman) — one yet diverse",
+      "analogy_summary": "The sun deity, the sun planet, and the sunshine form one unit yet remain distinct; similarly the one Absolute Truth is realized as personal Brahman/Bhagavān, localized Paramātmā, and impersonal Brahman — oneness with real diversity.",
+      "illustrates_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_004",
+        "681007_CONV_SEATTLE_S10_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_AbsoluteTruth",
+        "Concept_Brahman",
+        "Concept_Paramatma",
+        "Concept_Bhagavan"
+      ],
+      "source_text_reference": "S10 turn 1",
+      "limitations": "The sun is a material object; the Absolute Truth is fully transcendental/spiritual. The analogy conveys unity-in-diversity, not material composition.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly drawn in the segment.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "681007_CONV_SEATTLE_S10_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Land between ocean and land (marginal position)",
+      "source_domain": "The strip of land between ocean and land, sometimes merged in water, sometimes land",
+      "target_domain": "The living entity's marginal position (taṭastha) between material and spiritual energy",
+      "analogy_summary": "As a strip of land between ocean and shore is sometimes submerged and sometimes dry, the living entity is marginal — sometimes under the external energy (mahāmāyā) and sometimes under the internal energy (yogamāyā).",
+      "illustrates_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_IndividualSoul",
+        "Concept_MarginalEnergy",
+        "Concept_Mahamaya",
+        "Concept_Yogamaya"
+      ],
+      "source_text_reference": "S10 turn 5",
+      "limitations": "Land is inert matter and literally located; the soul is conscious and the 'position' is about the energy that influences it, not a physical place.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly drawn in the segment.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "681007_CONV_SEATTLE_S10_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Pure impersonal monism without diversity",
+      "view_summary": "The view that the Absolute Truth is one in a way that excludes all diversity — pure monism (as in Śaṅkarācārya's philosophy taken as denying personal diversity).",
+      "who_or_what_holds_view": "Impersonalist / Māyāvāda monism (Śaṅkarācārya's philosophy as monism)",
+      "refuted_by_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_004"
+      ],
+      "corrected_view_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_003",
+        "681007_CONV_SEATTLE_S10_CL_004"
+      ],
+      "source_text_reference": "S10 turn 1",
+      "refutation_reason": "Prabhupāda affirms oneness but immediately adds 'still, there is diversity' and endorses Rāmānuja's 'unity in diversity,' correcting a monism that would deny real distinction among the sun deity/planet/sunshine and among Bhagavān/Paramātmā/Brahman and the individual soul.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Refuted view inferred from the unity-in-diversity correction; pure-monism refutation not stated as an explicit rebuttal, so senior review required.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "681007_CONV_SEATTLE_S10_INS_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand the Absolute Truth through the sun/sunshine/deity model as one unit with real diversity, and thereby understand Paramātmā (the Supersoul), the individual soul, the impersonal Brahman, and the personal Brahman.",
+      "basis_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_AbsoluteTruth",
+        "Concept_Paramatma",
+        "Concept_IndividualSoul",
+        "Concept_Brahman",
+        "Concept_Bhagavan"
+      ],
+      "source_text_reference": "S10 turn 1 ('If you try to understand this way, then you will understand...')",
+      "application_domains": [
+        "devotee_training",
+        "study_material",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit understanding instruction ('try to understand this way').",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "681007_CONV_SEATTLE_S10_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Chant Hare Kṛṣṇa (and distribute/accept prasādam).",
+      "basis_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_ChantingHareKrishna"
+      ],
+      "source_text_reference": "S10 turn 5 close ('Chant Hare Kṛṣṇa. ... Distribute prasādam.')",
+      "application_domains": [
+        "sadhana",
+        "devotee_training"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit direct instruction.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "681007_CONV_SEATTLE_S10_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Arjuna's shift from mahāmāyā to yogamāyā",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda references Arjuna's Bhagavad-gītā situation: while thinking in terms of personal sense gratification he was under mahāmāyā, and when he agreed to execute the order of the Supreme Personality of Godhead he came under yogamāyā — illustrating the marginal living entity's position.",
+      "characters_or_persons": [
+        "Arjuna",
+        "Kṛṣṇa (Supreme Personality of Godhead)"
+      ],
+      "places": [],
+      "time_context": "Bhagavad-gītā (Kurukṣetra) context, referenced in 1968 talk",
+      "source_text_reference": "S10 turns 3-5",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_005",
+        "681007_CONV_SEATTLE_S10_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Arjuna",
+        "Concept_Mahamaya",
+        "Concept_Yogamaya",
+        "Concept_MarginalEnergy"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "681007_CONV_SEATTLE_S10_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Referenced as an illustrative example, not a narrated incident; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Conversational (P0C) reference; doctrinal use requires confirmation against P0A/P0B/S1/S2 source.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Jiva-tattva",
+    "Ontology",
+    "Comparative Philosophy",
+    "Soteriology",
+    "Consciousness Studies",
+    "Scriptural Citation Layer",
+    "Sādhana and Practice"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "681007_CONV_SEATTLE_S10_SF_001",
+      "topic": "Māyāvāda / monism (śuddhādvaitavāda, Śaṅkara vs Rāmānuja)",
+      "related_node_ids": [
+        "681007_CONV_SEATTLE_S10_CL_002",
+        "681007_CONV_SEATTLE_S10_CL_003",
+        "681007_CONV_SEATTLE_S10_RV_001",
+        "Concept_Suddhadvaitavada"
+      ],
+      "reason": "Comparative-philosophy statements touching impersonalism/Māyāvāda require senior review.",
+      "senior_review_required": true
+    },
+    {
+      "flag_id": "681007_CONV_SEATTLE_S10_SF_002",
+      "topic": "Jīva-tattva / marginal energy / liberation (eternally liberated soul under illusion)",
+      "related_node_ids": [
+        "681007_CONV_SEATTLE_S10_CL_006",
+        "681007_CONV_SEATTLE_S10_CL_007",
+        "681007_CONV_SEATTLE_S10_CL_005"
+      ],
+      "reason": "Jīva-tattva and liberation are sensitive topics requiring senior review.",
+      "senior_review_required": true
+    },
+    {
+      "flag_id": "681007_CONV_SEATTLE_S10_SF_003",
+      "topic": "Kṛṣṇa-tattva / Bhagavān-tattva (Brahman subordinate to Bhagavān; Paramātmā distinct from jīva)",
+      "related_node_ids": [
+        "681007_CONV_SEATTLE_S10_CL_001",
+        "681007_CONV_SEATTLE_S10_CL_004",
+        "681007_CONV_SEATTLE_S10_REL_023",
+        "681007_CONV_SEATTLE_S10_REL_024"
+      ],
+      "reason": "Bhagavat-tattva and jīva/Paramātmā distinctions are sensitive; preserve doctrinal order.",
+      "senior_review_required": true
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal multi-step sequence is present; the mahāmāyā/yogamāyā material is a state distinction (conditional vs free), not a stepwise chain.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps not aligned (only an internal [63:20] marker appears); timestamp_status PENDING_ALIGNMENT with segment ids preserved.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets not supplied in the input; stable segment-prefixed IDs used instead.",
+      "impact": "low",
+      "action_required": "backfill_offsets_if_available"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment covers Māyāvāda/monism, jīva-tattva/marginal energy, Kṛṣṇa/Bhagavat-tattva, and liberation; senior_review_required set true on affected nodes.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "REL_023 (Brahman SUBORDINATE_TO Bhagavān) and RV_001 (pure-monism refutation) are inferred from the unity-in-diversity correction rather than stated as explicit rebuttals.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "RISKY_SIDDHANTA_PHRASE",
+      "detail": "'śuddhādvaitavāda, pure monism' spoken by Prabhupāda — must be read with the immediate 'still, there is diversity' qualification; do not isolate as endorsement of impersonal monism.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Quoted source SB 1.2.11 is P0A (Prabhupāda-commented); quoting context is a P0C conversation, not P0B. The scriptural_source_node field quoting_context_authority_code enum permits only 'P0B | null'; set to null to avoid asserting incorrect P0B. True quoting authority is P0C (recorded in source_record).",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "SB 1.2.11 Sanskrit verse was recited at the end of S09 (context); only its translation and elaboration appear in the target S10. Emitted as partial_quote with cross-segment link candidate.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 20,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 18,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "WARNING",
+    "occasion_context_status": "WARNING",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "SB 1.2.11 Sanskrit verse recited in S09 (context); only translation appears in target S10.",
+      "Refuted view (pure monism) and Brahman-subordinate-to-Bhagavān relationship are inferred; flagged for senior review.",
+      "Unit authority inherited as P0C per manifest; lecture default P0B NOT applied."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "681007_CONV_SEATTLE_S10_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "681007_CONV_SEATTLE_S10_T002",
+      "question_text_or_pointer": "Can you explain mahāmāyā and yogamāyā? Was Arjuna under yogamāyā or mahāmāyā?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "681007_CONV_SEATTLE_S10_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S10 turn 2 (Upendra)",
+      "confidence_score_percent": 95,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question with named speaker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "681007_CONV_SEATTLE_S10_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "681007_CONV_SEATTLE_S10_T004",
+      "question_text_or_pointer": "How is it Arjuna, if he was eternally liberated... (how can an eternally liberated soul come under illusion)?",
+      "question_type": "doubt",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "681007_CONV_SEATTLE_S10_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S10 turn 4 (Upendra)",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Audience follow-up question (truncated in transcript but clear intent).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "681007_CONV_SEATTLE_S10_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "answered_by_turn_id": "681007_CONV_SEATTLE_S10_T003",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "681007_CONV_SEATTLE_S10_Q_001"
+      ],
+      "basis_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_005"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S10 turn 3",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct Prabhupāda answer to the mahāmāyā/yogamāyā question.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "681007_CONV_SEATTLE_S10_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681007_CONV_SEATTLE_S10"
+      ],
+      "answered_by_turn_id": "681007_CONV_SEATTLE_S10_T005",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "681007_CONV_SEATTLE_S10_Q_002"
+      ],
+      "basis_claim_ids": [
+        "681007_CONV_SEATTLE_S10_CL_006",
+        "681007_CONV_SEATTLE_S10_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S10 turn 5",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct Prabhupāda answer (marginal energy, land/ocean analogy).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "681007_CONV_SEATTLE_S10_XL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "681007_CONV_SEATTLE_S10_CIT_001",
+      "to_segment_id": "681007_CONV_SEATTLE_S09",
+      "to_reference_hint": "SB 1.2.11 Sanskrit 'brahmeti paramātmeti bhagavān iti śabdyate' recited at end of S09",
+      "evidence_span_or_pointer": "S10 opening translation [Learned transcendentalists...] follows the S09 recitation of SB 1.2.11.",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Translation in target directly renders the verse recited in S09.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "681007_CONV_SEATTLE_S10_XL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "681007_CONV_SEATTLE_S10_CL_004",
+      "to_segment_id": "681007_CONV_SEATTLE_S09",
+      "to_reference_hint": "Sun/sunshine/deity impersonalism discussion in S08-S09 (brahmeti paramātmeti bhagavān)",
+      "evidence_span_or_pointer": "The sun/sunshine/deity model and Brahman/Paramātmā/Bhagavān discussion continues from S08-S09.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Continuation of the preceding impersonalism/sun-analogy thread.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "681007_CONV_SEATTLE_S10_XL_003",
+      "link_type": "refers_back_to",
+      "from_node_id": "681007_CONV_SEATTLE_S10_CL_006",
+      "to_segment_id": "681007_CONV_SEATTLE_S09",
+      "to_reference_hint": "Prabhupāda says 'I have explained several times' the marginal nature of the living entity",
+      "evidence_span_or_pointer": "S10 turn 5: 'Marginal means... I have explained several times' — references earlier explanation within the lecture.",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit back-reference to a prior explanation in the lecture.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable material found; all content maps to existing domains, node types, relationship verbs, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "681007_CONV_SEATTLE_S10",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-local nodes use the 681007_CONV_SEATTLE_S10_ prefix; canonical concept nodes use registry-style Concept_* IDs per the global concept registry rule."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "681007_CONV_SEATTLE_S10_REL_019",
+      "681007_CONV_SEATTLE_S10_REL_023",
+      "681007_CONV_SEATTLE_S10_REL_029"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "śuddhādvaitavāda, pure monism (must be read with 'still, there is diversity' qualification)",
+      "eternally liberated soul coming under illusion (marginal nature — must preserve correct jīva-tattva)"
+    ],
+    "risk_level": "high",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present the oneness of the Absolute strictly together with its real diversity (acintya-bhedābheda / unity-in-diversity), and frame the jīva's marginal nature as the capacity to be under either yogamāyā or mahāmāyā, not as the Supreme Lord ever falling under illusion.",
+    "notes": "Māyāvāda/monism and jīva/liberation topics present; routed to senior review."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: relationship_records_continued -> relationship_records (+5); evidence_records taken from continuation; scriptural_source_nodes taken from continuation; analogies taken from continuation; refuted_views taken from continuation; process_chains taken from continuation; instructions taken from continuation; stories_or_events taken from continuation; domain_tags taken from continuation; siddhanta_validation_flags taken from continuation; source_gap_report taken from continuation; validation_warnings taken from continuation …. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-10-24T23:12:46"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human senior review required for Māyāvāda/monism, jīva-tattva, and Kṛṣṇa-tattva content.",
+      "Confirm quoting-context authority handling for SB 1.2.11 citation given P0C (conversational) unit."
+    ],
+    "minor_improvements": [
+      "Backfill timestamps and char offsets when alignment is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

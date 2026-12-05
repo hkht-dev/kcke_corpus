@@ -1,0 +1,2275 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_690309_SB_7_9_8_LOS_ANGELES_S12",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 99,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "690309_SB_7_9_8_LOS_ANGELES_S12",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "690309_SB_7_9_8_LOS_ANGELES.json",
+    "prompt_version": "05_LECTURE_AUDIO_COMPLETE_PROMPT_v9_4"
+  },
+  "source_record": {
+    "source_id": "LECTURE_690309_SB_7_9_8_LOS_ANGELES_S12",
+    "lecture_id": "690309_SB_7_9_8_LOS_ANGELES",
+    "title": "Śrīmad-Bhāgavatam 7.9.8 — Los Angeles, March 9, 1969 (Segment 12)",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "690309_SB_7_9_8_LOS_ANGELES_S12",
+    "segment_index": 12,
+    "total_segments": 14,
+    "previous_segment_id": "690309_SB_7_9_8_LOS_ANGELES_S11",
+    "next_segment_id": "690309_SB_7_9_8_LOS_ANGELES_S13",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 690309_SB_7_9_8_LOS_ANGELES_S12>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 690309_SB_7_9_8_LOS_ANGELES_S12>>>",
+    "lecture_topic_refs": [
+      "SB_7_9_8"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "SB_7_9_8"
+    ],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 90,
+    "occasion_context_confidence_score_percent": 80,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with a quoted Sanskrit verse (BG 9.26) whose Sanskrit line appears in the prior segment; only the English translation of the verse appears in this target segment.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "SB",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary lecturer)",
+    "section_type": "qa_segment",
+    "date": "1969-03-09",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "690309_SB_7_9_8_LOS_ANGELES / Segment S12",
+    "canonical_source_reference": "Śrīmad-Bhāgavatam 7.9.8 Lecture, Los Angeles, 1969-03-09, Segment 12",
+    "raw_text_ref": "TARGET SEGMENT S12 delimited text",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": true,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "user_prompt",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "690309_SB_7_9_8_LOS_ANGELES",
+    "lecture_title": "Śrīmad-Bhāgavatam 7.9.8",
+    "date_iso": "1969-03-09",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "690309_SB_7_9_8_LOS_ANGELES_S12",
+    "segment_index": 12,
+    "boundary_type": "provided_segment_markers",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S12: continuation of BG 9.26 translation; teaching that offering 'anything and everything' to Kṛṣṇa must be within His permission and not against His will (Arjuna fighting example); Q&A on why God accepts some things and rejects others (God's choice; stool/urine, hair, nails analogy); instruction to preach with conviction.",
+    "verse_refs": [
+      "SB_7_9_8"
+    ],
+    "segment_discussed_refs": [
+      "BG_9_26",
+      "SB_7_9_8"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "BG_9_26"
+    ],
+    "basis_ref_confidence_score_percent": 88,
+    "speaker_turns": [
+      {
+        "turn_id": "690309_SB_7_9_8_LOS_ANGELES_S12_T001",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "BG 9.26 translation + teaching that 'anything and everything' offered to Kṛṣṇa must be with His permission and not against His will; Arjuna fighting example; 'how you can offer anything which He does not like?'",
+        "source_text_reference": "S12 opening teaching turn (through '...That you cannot do.')",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "690309_SB_7_9_8_LOS_ANGELES_S12_T002",
+        "speaker": "Girl devotee",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Swāmījī, then the rascals could say, 'If God is everything, why does He reject some things?' ... 'If God is everything, why does He accept some things and reject other things?'",
+        "source_text_reference": "S12 Girl devotee question turns",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "690309_SB_7_9_8_LOS_ANGELES_S12_T003",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is God's choice. The stool/urine, hair, nails analogy; 'even Kṛṣṇa is the cause of everything, you should accept what Kṛṣṇa wants.'",
+        "source_text_reference": "S12 Prabhupāda answer turn",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "690309_SB_7_9_8_LOS_ANGELES_S12_T004",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Instruction to preach: 'Be convinced on your own argument and philosophy. Then you can preach.' + 'the demons, they want to become God. Let them explain what the demon means by the word God.'",
+        "source_text_reference": "S12 closing teaching turns",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "690309_SB_7_9_8_LOS_ANGELES_S12_T005",
+        "speaker": "Girl devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "'I didn't bring something with me...'; 'She likes the Bhagavad-gītā.'; 'Yes.' (incidental replies about a baby)",
+        "source_text_reference": "S12 girl devotee incidental turns",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "TARGET SEGMENT S12",
+    "paragraphs": [
+      {
+        "paragraph_id": "690309_SB_7_9_8_LOS_ANGELES_S12_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "BG 9.26 translation + '\"Everything, anything\" does not mean that you will go against the will of Kṛṣṇa.' + Arjuna fighting example.",
+        "source_text_reference": "S12 P001",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "690309_SB_7_9_8_LOS_ANGELES_S12_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "'That is everything: with permission of Kṛṣṇa... how you can offer anything which He does not like?'",
+        "source_text_reference": "S12 P002",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "690309_SB_7_9_8_LOS_ANGELES_S12_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Q&A: 'why does He accept some things and reject other things?' → 'That is God's choice.' + stool/urine, hair, nails analogy.",
+        "source_text_reference": "S12 P003",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "690309_SB_7_9_8_LOS_ANGELES_S12_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "Instruction to preach with conviction; 'the demons... want to become God. Let them explain what the demon means by the word God.'",
+        "source_text_reference": "S12 P004",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_SEG",
+      "node_type": "LectureSegment",
+      "label": "SB 7.9.8 Lecture — Segment 12 (Q&A on offering to Kṛṣṇa)",
+      "work_id": "690309_SB_7_9_8_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": "SB_7_9_8",
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_7_9_8",
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "parent_node_id": "690309_SB_7_9_8_LOS_ANGELES",
+      "source_text_reference": "TARGET SEGMENT S12",
+      "canonical_source_reference": "SB 7.9.8 Lecture, Los Angeles, 1969-03-09, Segment 12",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and markers explicitly provided.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (permission of Kṛṣṇa)",
+      "work_id": "690309_SB_7_9_8_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "parent_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_SEG",
+      "source_text_reference": "S12 opening teaching turn",
+      "canonical_source_reference": "SB 7.9.8 Lecture S12 turn T001",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker attribution.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Girl devotee question turn",
+      "work_id": "690309_SB_7_9_8_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "parent_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_SEG",
+      "source_text_reference": "S12 girl devotee question",
+      "canonical_source_reference": "SB 7.9.8 Lecture S12 turn T002",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit 'Girl devotee' speaker marker; audience, non-authoritative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_T003",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answer turn (God's choice / analogy)",
+      "work_id": "690309_SB_7_9_8_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "parent_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_SEG",
+      "source_text_reference": "S12 Prabhupāda answer turn",
+      "canonical_source_reference": "SB 7.9.8 Lecture S12 turn T003",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker attribution.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "BG 9.26 (patraṁ puṣpaṁ...) translation quoted",
+      "work_id": "690309_SB_7_9_8_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": "BG_9_26",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "parent_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_T001",
+      "source_text_reference": "S12 opening BG 9.26 translation quote",
+      "canonical_source_reference": "Bhagavad-gītā 9.26",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 9.26 translation clearly quoted in the target segment (Sanskrit line in prior segment).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "690309_SB_7_9_8_LOS_ANGELES_S12_IC_001",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "If one offers Me with love and devotion a leaf, a flower, fruit or water, I will accept it.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "parent_ref": "690309_SB_7_9_8_LOS_ANGELES_S12_T001",
+      "parent_paragraph_id": "690309_SB_7_9_8_LOS_ANGELES_S12_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "If one offers Me with love and devotion a leaf, a flower, fruit or water, I will accept it. [He says that 'Fruits, flower, vegetables—anyone give Me with devotion, I eat.' Therefore you have to do that.]",
+      "source_text_reference": "S12 opening BG 9.26 translation",
+      "summary": "BG 9.26 translation: Kṛṣṇa accepts a leaf, flower, fruit or water offered with love and devotion.",
+      "answers_questions": [
+        "What does Kṛṣṇa accept as an offering?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_001"
+      ],
+      "relationship_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse translation explicitly quoted; Sanskrit line supplied in prior segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "690309_SB_7_9_8_LOS_ANGELES_S12_IC_002",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "\"Everything, anything\" does not mean that you will go against the will of Kṛṣṇa... You can offer everything to Kṛṣṇa under His permission or His representative's permission, not whimsically.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "parent_ref": "690309_SB_7_9_8_LOS_ANGELES_S12_T001",
+      "parent_paragraph_id": "690309_SB_7_9_8_LOS_ANGELES_S12_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "That is everything: with permission of Kṛṣṇa. Not that you can manufacture anything, 'Oh, it is for Kṛṣṇa's service.' You can offer everything to Kṛṣṇa under His permission or His representative's permission, not whimsically... 'Anything and everything' does not mean beyond the jurisdiction of His permission.",
+      "source_text_reference": "S12 permission-of-Kṛṣṇa teaching",
+      "summary": "Offering 'anything and everything' to Kṛṣṇa means only within His permission (or His representative's), never whimsically or against His will.",
+      "answers_questions": [
+        "Does 'use everything for Kṛṣṇa' mean we may offer whatever we like?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Ethics and Character",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_002",
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_003"
+      ],
+      "relationship_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and repeatedly stated by Prabhupāda in the target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "690309_SB_7_9_8_LOS_ANGELES_S12_IC_003",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like Kṛṣṇa said that 'You fight.' ... against his will he fought. That is anything and everything.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "parent_ref": "690309_SB_7_9_8_LOS_ANGELES_S12_T001",
+      "parent_paragraph_id": "690309_SB_7_9_8_LOS_ANGELES_S12_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Just like Kṛṣṇa said that 'You fight.' Is fighting good? He was good man. He didn't want to fight. But Kṛṣṇa said, 'You fight,' so against his will he fought... From gentleman's point of view, from nonviolence point of view, Arjuna was very nice. He was not willing to fight. But Kṛṣṇa said, 'You must fight,' and therefore everything was engaged.",
+      "source_text_reference": "S12 Arjuna fighting example",
+      "summary": "Arjuna did not want to fight, but because Kṛṣṇa instructed him to fight he did so against his own will — exemplifying doing what Kṛṣṇa wants rather than one's own preference.",
+      "answers_questions": [
+        "What does it mean to act 'for Kṛṣṇa' even against one's own inclination?"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Bhakti Science",
+        "History / Sacred History"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_004"
+      ],
+      "relationship_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_ST_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Narrative example clearly stated by Prabhupāda in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "690309_SB_7_9_8_LOS_ANGELES_S12_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That is God's choice. ... even Kṛṣṇa is the cause of everything, you should accept what Kṛṣṇa wants. Not that because He is the cause of everything, everything should be accepted.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "parent_ref": "690309_SB_7_9_8_LOS_ANGELES_S12_T003",
+      "parent_paragraph_id": "690309_SB_7_9_8_LOS_ANGELES_S12_P003",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "That is God's choice. The same example: The stool and urine, the cause is your body... So even Kṛṣṇa is the cause of everything, you should accept what Kṛṣṇa wants. Not that because He is the cause of everything, everything should be accepted.",
+      "source_text_reference": "S12 answer: God's choice + analogy",
+      "summary": "Although Kṛṣṇa is the cause of everything, acceptance/rejection is Kṛṣṇa's own choice; one should offer only what Kṛṣṇa wants, not everything merely because He is its source.",
+      "answers_questions": [
+        "If God is everything, why does He accept some things and reject others?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_005",
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_006"
+      ],
+      "relationship_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_REL_004",
+        "690309_SB_7_9_8_LOS_ANGELES_S12_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer by Prabhupāda in Q&A dialogue.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "690309_SB_7_9_8_LOS_ANGELES_S12_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "you are going to preach; you must understand. Discuss everything very nicely. Be convinced on your own argument and philosophy. Then you can preach. You don't be in doubts and hazardous way.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "parent_ref": "690309_SB_7_9_8_LOS_ANGELES_S12_T004",
+      "parent_paragraph_id": "690309_SB_7_9_8_LOS_ANGELES_S12_P004",
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Of course, you are going to preach; you must understand. Discuss everything very nicely. Be convinced on your own argument and philosophy. Then you can preach. You don't be in doubts and hazardous way. Whatever question you are putting, just try to understand them very nicely, without any doubt.",
+      "source_text_reference": "S12 preaching instruction",
+      "summary": "A preacher must first fully understand and be convinced of the philosophy, free of doubt, before preaching.",
+      "answers_questions": [
+        "What qualification must a preacher have before preaching?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education",
+        "Epistemology"
+      ],
+      "evidence_type": "APPLICATION",
+      "claim_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_007"
+      ],
+      "relationship_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Practical instruction explicitly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "690309_SB_7_9_8_LOS_ANGELES_S12_ST_bhagavadgita",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Bhagavad-gītā",
+      "legacy_transliteration": null,
+      "base_form": "Bhagavad-gītā",
+      "english_gloss": "The Bhagavad-gītā scripture",
+      "grammar_note": null,
+      "source_text_reference": "S12 'She likes the Bhagavad-gītā.'",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_BhagavadGita"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named work referenced incidentally in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (Supreme Personality of Godhead)",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "God",
+        "the Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Lord, cause of everything, whose permission and will govern devotional offering; He accepts only what He chooses.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_002",
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central entity in the segment; Kṛṣṇa-tattva is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DevotionalOfferingWithPermission",
+      "label": "Devotional offering within Kṛṣṇa's permission",
+      "type": "practice",
+      "aliases": [
+        "offering with permission",
+        "yukta-vairāgya of offering"
+      ],
+      "sanskrit_labels": [],
+      "description": "The principle that everything may be offered/engaged in Kṛṣṇa's service only within His permission (or His bona fide representative's), not whimsically or against His will.",
+      "canonical_definition": "Offering 'anything and everything' to Kṛṣṇa is limited to what Kṛṣṇa sanctions; one cannot offer what He dislikes.",
+      "definition_source_refs": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_002"
+      ],
+      "source_occurrence_refs": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_002",
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DevotionalService",
+        "Concept_ServiceUnderAuthority"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly taught but concept label is a synthesis for the registry.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_WillOfKrishna",
+      "label": "The will / choice of Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "God's choice",
+        "Kṛṣṇa's will",
+        "Kṛṣṇa's permission"
+      ],
+      "sanskrit_labels": [],
+      "description": "Kṛṣṇa's sovereign choice governs what He accepts and rejects; being the cause of everything does not oblige Him to accept everything.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DivineWill",
+        "Concept_KrishnaSupremeIndependence"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated ('That is God's choice'); Bhagavat-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Arjuna",
+      "label": "Arjuna",
+      "type": "person",
+      "aliases": [
+        "Arjuna"
+      ],
+      "sanskrit_labels": [
+        "Arjuna"
+      ],
+      "description": "The Pāṇḍava warrior who, though a good man reluctant to fight on nonviolent grounds, fought at Kṛṣṇa's instruction against his own will.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Arjuna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named person clearly referenced.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaCauseOfEverything",
+      "label": "Kṛṣṇa as the cause of everything",
+      "type": "theological_entity",
+      "aliases": [
+        "source of everything",
+        "cause of all causes"
+      ],
+      "sanskrit_labels": [],
+      "description": "Kṛṣṇa is the cause/source of everything; yet, as with the body being the cause of stool, urine, hair and nails, being the cause does not entail that everything is to be accepted or used.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaCauseOfEverything",
+        "Concept_AbsoluteTruthSource"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit theological statement; Bhagavat-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PreacherConviction",
+      "label": "Conviction of a preacher",
+      "type": "instruction_concept",
+      "aliases": [
+        "preaching qualification",
+        "freedom from doubt"
+      ],
+      "sanskrit_labels": [],
+      "description": "The requirement that one understand the philosophy fully and be convinced by one's own argument, free from doubt, before preaching.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_005"
+      ],
+      "source_occurrence_refs": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_INS_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PreachingQualification"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Instructional concept clearly present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhagavadGita",
+      "label": "Bhagavad-gītā",
+      "type": "domain_concept",
+      "aliases": [
+        "Bhagavad-gītā",
+        "Gītā"
+      ],
+      "sanskrit_labels": [
+        "Bhagavad-gītā"
+      ],
+      "description": "The scripture referenced in the segment (and source of the quoted verse BG 9.26).",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_ST_bhagavadgita"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavadGita"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Work explicitly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "690309_SB_7_9_8_LOS_ANGELES_S12_CL_001",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If one offers Me with love and devotion a leaf, a flower, fruit or water, I will accept it.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "claim_text": "Kṛṣṇa accepts a leaf, flower, fruit or water offered to Him with love and devotion.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S12 BG 9.26 translation",
+      "basis_chunk_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_001"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse translation quoted; carries scriptural authority (BG 9.26).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "690309_SB_7_9_8_LOS_ANGELES_S12_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "\"Everything, anything\" does not mean that you will go against the will of Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "claim_text": "Using 'anything and everything' in Kṛṣṇa's service does not mean acting against Kṛṣṇa's will; it stays within the jurisdiction of His permission.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S12 permission-of-Kṛṣṇa teaching",
+      "basis_chunk_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit statement by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "690309_SB_7_9_8_LOS_ANGELES_S12_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You can offer everything to Kṛṣṇa under His permission or His representative's permission, not whimsically.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "claim_text": "Offering to Kṛṣṇa must be done under His permission or His bona fide representative's permission, and never whimsically; a servant cannot offer what the Lord dislikes.",
+      "claim_type": "practical",
+      "source_text_reference": "S12 'with permission of Kṛṣṇa... how you can offer anything which He does not like?'",
+      "basis_chunk_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated with reasoning.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "690309_SB_7_9_8_LOS_ANGELES_S12_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But Kṛṣṇa said, 'You fight,' so against his will he fought. That is anything and everything.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "claim_text": "Arjuna, though unwilling to fight on nonviolent/gentlemanly grounds, fought because Kṛṣṇa ordered it — exemplifying acting according to Kṛṣṇa's will rather than one's own preference.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S12 Arjuna fighting example",
+      "basis_chunk_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_003"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated narrative used to support the teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "690309_SB_7_9_8_LOS_ANGELES_S12_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is God's choice.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "claim_text": "What God accepts or rejects is God's own choice.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S12 'That is God's choice.'",
+      "basis_chunk_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct Q&A answer; Bhagavat-tattva sensitivity flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "690309_SB_7_9_8_LOS_ANGELES_S12_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "even Kṛṣṇa is the cause of everything, you should accept what Kṛṣṇa wants. Not that because He is the cause of everything, everything should be accepted.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "claim_text": "Although Kṛṣṇa is the cause of everything, one should accept/offer only what Kṛṣṇa wants; being the cause of everything does not mean everything is to be accepted.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S12 answer following the analogy",
+      "basis_chunk_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit doctrinal answer; sensitivity flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "690309_SB_7_9_8_LOS_ANGELES_S12_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Be convinced on your own argument and philosophy. Then you can preach. You don't be in doubts and hazardous way.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "claim_text": "A preacher must understand the philosophy and be convinced of his own argument, free from doubt, before preaching.",
+      "claim_type": "practical",
+      "source_text_reference": "S12 preaching instruction",
+      "basis_chunk_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_005"
+      ],
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit practical instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "690309_SB_7_9_8_LOS_ANGELES_S12_REL_001",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "source_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S12 BG 9.26 translation",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verse directly supports the claim about what Kṛṣṇa accepts.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690309_SB_7_9_8_LOS_ANGELES_S12_REL_002",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "source_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S12 permission-of-Kṛṣṇa teaching",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda teaching turn asserts the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690309_SB_7_9_8_LOS_ANGELES_S12_REL_003",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "source_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S12 Arjuna fighting example",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Arjuna example illustrates acting per Kṛṣṇa's will.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690309_SB_7_9_8_LOS_ANGELES_S12_REL_004",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "source_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S12 stool/urine, hair, nails analogy",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy directly illustrates that being cause does not require accepting all.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690309_SB_7_9_8_LOS_ANGELES_S12_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "source_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S12 girl devotee question and Prabhupāda answer",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Question and its answer both occur in the target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690309_SB_7_9_8_LOS_ANGELES_S12_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "source_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_PreacherConviction",
+      "target_node_type": "Concept",
+      "source_text_reference": "S12 preaching instruction",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes the conviction-before-preaching principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690309_SB_7_9_8_LOS_ANGELES_S12_REL_007",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "source_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S12 BG 9.26 translation quote",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's turn quotes BG 9.26.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "690309_SB_7_9_8_LOS_ANGELES_S12_EV_001",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S12 'You can offer everything to Kṛṣṇa under His permission... not whimsically.' + BG 9.26 translation",
+      "canonical_source_reference": "SB 7.9.8 Lecture S12; Bhagavad-gītā 9.26",
+      "raw_text_pointer": "690309_SB_7_9_8_LOS_ANGELES_S12_P001-P002",
+      "short_evidence_phrase": "with permission of Kṛṣṇa, not whimsically",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 91,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim teaching present in the target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "690309_SB_7_9_8_LOS_ANGELES_S12_EV_002",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S12 'That is God's choice. ... you should accept what Kṛṣṇa wants.'",
+      "canonical_source_reference": "SB 7.9.8 Lecture S12 answer turn",
+      "raw_text_pointer": "690309_SB_7_9_8_LOS_ANGELES_S12_P003",
+      "short_evidence_phrase": "That is God's choice",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct Q&A answer; Bhagavat-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "690309_SB_7_9_8_LOS_ANGELES_S12_EV_003",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S12 'Kṛṣṇa said, You fight, so against his will he fought.'",
+      "canonical_source_reference": "SB 7.9.8 Lecture S12 Arjuna example",
+      "raw_text_pointer": "690309_SB_7_9_8_LOS_ANGELES_S12_P001",
+      "short_evidence_phrase": "against his will he fought",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Narrative example present verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "690309_SB_7_9_8_LOS_ANGELES_S12_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S12 'Be convinced on your own argument and philosophy. Then you can preach.'",
+      "canonical_source_reference": "SB 7.9.8 Lecture S12 preaching instruction",
+      "raw_text_pointer": "690309_SB_7_9_8_LOS_ANGELES_S12_P004",
+      "short_evidence_phrase": "be convinced... then you can preach",
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction present verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 9.26",
+      "citation_text_or_pointer": "If one offers Me with love and devotion a leaf, a flower, fruit or water, I will accept it. [paraphrase: 'Fruits, flower, vegetables—anyone give Me with devotion, I eat.']",
+      "quoted_text_as_appears": "If one offers Me with love and devotion a leaf, a flower, fruit or water, I will accept it.",
+      "quoted_text_iast": "patraṁ puṣpaṁ phalaṁ toyaṁ yo me bhaktyā prayacchati",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "If one offers Me with love and devotion a leaf, a flower, fruit or water, I will accept it.",
+      "citation_marker_text": "Bg. 9.26",
+      "appears_in_paragraph_id": "690309_SB_7_9_8_LOS_ANGELES_S12_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_001",
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_DevotionalOfferingWithPermission",
+        "Concept_WillOfKrishna"
+      ],
+      "normalized_reference_candidate": "BG_9_26",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (spoken by Kṛṣṇa); translated with purport by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "patraṁ puṣpaṁ phalaṁ toyaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_9_26",
+      "linked_prabhupada_translation_node_candidate_id": "BG_9_26_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_9_26_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_9_26"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S12 opening BG 9.26 translation (Sanskrit line recited in prior segment S11)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 9.26 translation clearly quoted; Sanskrit opening supplied in prior context segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "690309_SB_7_9_8_LOS_ANGELES_S12_ANALOGY_001",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Body as cause of stool, urine, hair and nails",
+      "source_domain": "the body producing stool, urine, hair, and nails",
+      "target_domain": "Kṛṣṇa being the cause of everything yet not requiring acceptance of everything",
+      "analogy_summary": "Just as the body is the cause of stool, urine, hair, and nails — yet one does not eat stool/urine and cuts away hair/nails — so, although Kṛṣṇa is the cause of everything, one should accept only what Kṛṣṇa wants; being the source of a thing does not oblige its acceptance.",
+      "illustrates_claim_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_006",
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaCauseOfEverything",
+        "Concept_WillOfKrishna"
+      ],
+      "source_text_reference": "S12 'The stool and urine, the cause is your body... Why do you cut and throw it away?'",
+      "limitations": "Material by-products (stool, urine, hair, nails) are contrasted illustratively; the analogy addresses only the logic of acceptance/rejection, not any material comparison of Kṛṣṇa or His creation.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly given in the answer turn.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "690309_SB_7_9_8_LOS_ANGELES_S12_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Everything may be offered to Kṛṣṇa whimsically since 'everything is for His service'",
+      "view_summary": "The mistaken position that because everything can be used in Kṛṣṇa's service, one may offer anything whimsically, even things Kṛṣṇa dislikes or that are against His will.",
+      "who_or_what_holds_view": "hypothetical objector / 'rascals' referenced by the devotees",
+      "refuted_by_claim_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_002",
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_003",
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_006"
+      ],
+      "source_text_reference": "S12 '\"Anything and everything\" does not mean beyond the jurisdiction of His permission.'",
+      "refutation_reason": "Offering is bound by Kṛṣṇa's permission and will; a servant cannot offer what the master dislikes.",
+      "domain_tags": [
+        "Bhakti Science",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The mistaken view is raised and corrected within the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "process_chains_empty_reason": "The target segment contains argument and analogy but no ordered/causal/transformation sequence of stages to model as a process chain.",
+  "instructions": [
+    {
+      "instruction_id": "690309_SB_7_9_8_LOS_ANGELES_S12_INS_001",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Offer to Kṛṣṇa only within His permission (or His bona fide representative's permission), never whimsically or against His will; do not offer what He does not like.",
+      "basis_claim_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_002",
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_DevotionalOfferingWithPermission",
+        "Concept_WillOfKrishna"
+      ],
+      "source_text_reference": "S12 permission-of-Kṛṣṇa teaching",
+      "application_domains": [
+        "devotee_training",
+        "deity_worship",
+        "sādhana"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Clear practical instruction stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "690309_SB_7_9_8_LOS_ANGELES_S12_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Before preaching, understand the philosophy thoroughly and be convinced by your own argument, remaining free of doubt.",
+      "basis_claim_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_PreacherConviction"
+      ],
+      "source_text_reference": "S12 preaching instruction",
+      "application_domains": [
+        "preaching",
+        "devotee_training",
+        "education"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Clear practical instruction stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "690309_SB_7_9_8_LOS_ANGELES_S12_ST_001",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Arjuna fights at Kṛṣṇa's instruction against his own will",
+      "narrator_or_speaker": "Śrīla Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Arjuna, a good man reluctant to fight on gentlemanly/nonviolent grounds, did not want to fight; but because Kṛṣṇa told him 'You must fight,' he fought against his own will — thus everything was engaged in Kṛṣṇa's service according to Kṛṣṇa's will.",
+      "characters_or_persons": [
+        "Arjuna",
+        "Kṛṣṇa"
+      ],
+      "places": [],
+      "time_context": "Battlefield of Kurukṣetra (as narrated)",
+      "source_text_reference": "S12 'Just like Kṛṣṇa said that You fight... against his will he fought.'",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_004",
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Arjuna",
+        "Concept_WillOfKrishna",
+        "Concept_DevotionalOfferingWithPermission"
+      ],
+      "related_verse_ids": [
+        "BG_9_26"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Scriptural episode narrated by Prabhupāda to illustrate the teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "Used illustratively to teach acting per Kṛṣṇa's will; not the segment's independent doctrinal source.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Bhakti Science",
+    "Theology / Bhagavat-tattva",
+    "Sādhana and Practice",
+    "Dharma and Duty",
+    "Preaching and Mission Layer",
+    "Hermeneutics and Interpretation",
+    "Scriptural Citation Layer",
+    "Ontology",
+    "Education"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "690309_SB_7_9_8_LOS_ANGELES_S12_SVF_001",
+      "topic": "Kṛṣṇa-tattva / Bhagavat-tattva (Kṛṣṇa as cause of everything; God's sovereign choice)",
+      "related_node_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_005",
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_006",
+        "Concept_Krishna",
+        "Concept_WillOfKrishna",
+        "Concept_KrishnaCauseOfEverything"
+      ],
+      "reason": "Statements about God's nature, causation, and sovereign choice are Bhagavat-tattva sensitive and require senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "SANSKRIT_LINE_IN_PRIOR_SEGMENT",
+      "description": "The Sanskrit line of BG 9.26 (patraṁ puṣpaṁ phalaṁ toyaṁ yo me bhaktyā prayacchati) was recited in prior segment S11 (read-only context); only the English translation appears in the target segment. The Sanskrit opening words were recorded on the scriptural_source_node from context for identification only, not as extractable segment content.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "gap_type": "TIMESTAMP_UNAVAILABLE",
+      "description": "timestamp_start/timestamp_end are null; timestamp_status is PENDING_ALIGNMENT. Segment-prefixed IDs preserved for later alignment without re-extraction.",
+      "review_priority": "P3_LOW"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "warning_type": "SANSKRIT_LINE_FROM_CONTEXT_FOR_IDENTIFICATION",
+      "issue": "quoted_text_iast/quoted_source_opening_words on CIT_001 carry BG 9.26 Sanskrit sourced from prior segment S11 context; used solely to normalize the citation, not emitted as target-segment claim/text.",
+      "review_priority": "P3_LOW"
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 4,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 3,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "BG 9.26 Sanskrit line originates in prior segment S11; recorded for identification only."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "690309_SB_7_9_8_LOS_ANGELES_S12_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "690309_SB_7_9_8_LOS_ANGELES_S12_T002",
+      "question_text_or_pointer": "If God is everything, why does He accept some things and reject other things?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S12 Girl devotee question",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "690309_SB_7_9_8_LOS_ANGELES_S12_ANS_001",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12"
+      ],
+      "answered_by_turn_id": "690309_SB_7_9_8_LOS_ANGELES_S12_T003",
+      "speaker": "Śrīla Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_Q_001"
+      ],
+      "basis_claim_ids": [
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_005",
+        "690309_SB_7_9_8_LOS_ANGELES_S12_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S12 'That is God's choice... you should accept what Kṛṣṇa wants.'",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's direct answer to the audience question; Bhagavat-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "690309_SB_7_9_8_LOS_ANGELES_S12_XSL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_CIT_001",
+      "to_segment_id": "690309_SB_7_9_8_LOS_ANGELES_S11",
+      "to_reference_hint": "BG 9.26 Sanskrit 'patraṁ puṣpaṁ phalaṁ toyaṁ yo me bhaktyā prayacchati' recited at end of S11",
+      "evidence_span_or_pointer": "S12 opens with the English translation continuing the BG 9.26 verse begun in S11.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "The verse translation in S12 continues the Sanskrit recitation from S11.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "690309_SB_7_9_8_LOS_ANGELES_S12_XSL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_IC_002",
+      "to_segment_id": "690309_SB_7_9_8_LOS_ANGELES_S11",
+      "to_reference_hint": "Govinda dāsī's question about using 'anything and everything' in Kṛṣṇa's service and the four excluded things (raised in S11)",
+      "evidence_span_or_pointer": "S12's 'Everything, anything' teaching answers the question posed at the end of S11.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "S12 continues answering the S11 devotee question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "690309_SB_7_9_8_LOS_ANGELES_S12_XSL_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "690309_SB_7_9_8_LOS_ANGELES_S12_T004",
+      "to_segment_id": "690309_SB_7_9_8_LOS_ANGELES_S13",
+      "to_reference_hint": "'the demons... want to become God. Let them explain what the demon means by the word God' — the defining-God discussion continues in S13",
+      "evidence_span_or_pointer": "S12 closes by returning to the 'define God' theme carried into S13.",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit continuation of the define-God discussion across segments.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No material in this target segment falls outside the registered domains, node types, relationship types, or chunk/claim types; all content maps cleanly to existing schema.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_690309_SB_7_9_8_LOS_ANGELES_S12",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped node IDs use the 690309_SB_7_9_8_LOS_ANGELES_S12 prefix; canonical concept IDs (Concept_*) and canonical verse refs (BG_9_26) use registry-style shared IDs by design."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "God is the cause of everything / God's choice (Bhagavat-tattva statements)"
+    ],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Retain Prabhupāda's exact wording; present as Bhagavat-tattva under senior review rather than paraphrasing.",
+    "notes": "Statements are Prabhupāda's own and doctrinally sound; flagged for standard senior review due to Kṛṣṇa-tattva sensitivity, not because of any detected error."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human/senior review of Bhagavat-tattva claims (God's choice; Kṛṣṇa as cause of everything) before canonical import.",
+      "Attach exact char offsets when timestamp/offset alignment becomes available."
+    ],
+    "minor_improvements": [
+      "Confirm BG 9.26 canonical passage linkage during citation-registry normalization."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

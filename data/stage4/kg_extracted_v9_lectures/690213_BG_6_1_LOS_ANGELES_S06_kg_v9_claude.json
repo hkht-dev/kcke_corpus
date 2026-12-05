@@ -1,0 +1,2961 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 99,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "690213_BG_6_1_LOS_ANGELES_S06",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_model_claimed": "claude-opus-4-8_KCKE_extractor",
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.271",
+    "source_manifest": "690213_BG_6_1_LOS_ANGELES.json",
+    "prompt_version": "05_LECTURE_AUDIO_COMPLETE_PROMPT_v9_4"
+  },
+  "source_record": {
+    "source_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06",
+    "lecture_id": "690213_BG_6_1_LOS_ANGELES",
+    "title": "Bhagavad-gītā 6.1 [Sāṅkhya Yoga System]",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "690213_BG_6_1_LOS_ANGELES_S06",
+    "segment_index": 6,
+    "total_segments": 9,
+    "previous_segment_id": "690213_BG_6_1_LOS_ANGELES_S05",
+    "next_segment_id": "690213_BG_6_1_LOS_ANGELES_S07",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 690213_BG_6_1_LOS_ANGELES_S06>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 690213_BG_6_1_LOS_ANGELES_S06>>>",
+    "lecture_topic_refs": [
+      "BG_6_1"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "BG_6_1"
+    ],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 95,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": null,
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit verse (BG 6.34) and Sanskrit words (anārya-juṣṭam, vāyor iva suduṣkaram) preserved in IAST.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "BG",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (A.C. Bhaktivedanta Swami)",
+    "section_type": "lecture_segment",
+    "date": "1969-02-13",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "690213_BG_6_1_LOS_ANGELES / segment S06",
+    "canonical_source_reference": "Bhagavad-gītā 6.1 Lecture, Los Angeles, 13 February 1969, segment 6",
+    "raw_text_ref": "TARGET SEGMENT S06 delimited block",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": true,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE_lane_input",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "690213_BG_6_1_LOS_ANGELES",
+    "lecture_title": "Bhagavad-gītā 6.1 [Sāṅkhya Yoga System]",
+    "date_iso": "1969-02-13",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "690213_BG_6_1_LOS_ANGELES_S06",
+    "segment_index": 6,
+    "boundary_type": "provided_segment_markers",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Anārya-juṣṭam ... through ... our these students simply beg something, because we have to maintain.",
+    "verse_refs": [
+      "BG_6_1"
+    ],
+    "segment_discussed_refs": [
+      "BG_6_34",
+      "BG_2_2"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "BG_6_34"
+    ],
+    "basis_ref_confidence_score_percent": 90,
+    "speaker_turns": [
+      {
+        "turn_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T001",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Anārya-juṣṭam ... You can control the mind when you fix up the mind in Kṛṣṇa's lotus feet. That's all. ... That is perfection of meditation.",
+        "source_text_reference": "S06 Prabhupāda monologue turn (opening through 'perfection of meditation')",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T002",
+        "speaker": "Devotee",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "What is recreation for a Kṛṣṇa conscious person?",
+        "source_text_reference": "S06 Devotee question turn",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T003",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Recreation? Dancing. Come on, dance with us. Is it not recreation? And when you get tired, take prasādam. Do you want more recreation than this?",
+        "source_text_reference": "S06 Prabhupāda answer turn (recreation)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T004",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. I think it is difficult for someone who comes from...",
+        "source_text_reference": "S06 Devotee follow-up turn",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T005",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Why difficult? Dancing is difficult? Chant and dance?",
+        "source_text_reference": "S06 Prabhupāda answer turn (why difficult)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T006",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "It's easier for a devotee who lives in the temple.",
+        "source_text_reference": "S06 Devotee objection turn",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T007",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oh, but as you can come, anyone can come. Everyone is welcome. We don't charge anything for this dancing. You go to ball dance and so many other dances, you pay for it. But we don't charge. We simply..., our these students simply beg something, because we have to maintain.",
+        "source_text_reference": "S06 Prabhupāda answer turn (anyone welcome, no charge)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "S06",
+    "paragraphs": [
+      {
+        "paragraph_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Anārya-juṣṭam ... spirit soul. How you can stop yourself silent? That is not possible.",
+        "source_text_reference": "S06 para 1-2",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Arjuna refused ... He said that it is impossible.",
+        "source_text_reference": "S06 para 3-4",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Vāyor iva suduṣkaram ... simply Kṛṣṇa. That is perfection of meditation.",
+        "source_text_reference": "S06 para 5-6 (incl. BG 6.34 quote)",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "Q&A on recreation: dancing, prasādam, anyone welcome, no charge.",
+        "source_text_reference": "S06 Q&A block",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06",
+      "node_type": "LectureSegment",
+      "label": "BG 6.1 Lecture, Los Angeles, segment 6",
+      "work_id": "690213_BG_6_1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": "BG_6_1",
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_6_34",
+        "BG_2_2"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "parent_node_id": "690213_BG_6_1_LOS_ANGELES",
+      "source_text_reference": "S06 full segment",
+      "canonical_source_reference": "Bhagavad-gītā 6.1 Lecture, Los Angeles, 13 Feb 1969, segment 6",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicit from provided markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (activities / mind control)",
+      "work_id": "690213_BG_6_1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": "BG_6_34",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_6_34",
+        "BG_2_2"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "parent_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06",
+      "source_text_reference": "S06 T001",
+      "canonical_source_reference": "BG 6.1 Lecture, LA, 1969-02-13, S06, turn 1",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda monologue in target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Devotee question turn (recreation)",
+      "work_id": "690213_BG_6_1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "parent_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06",
+      "source_text_reference": "S06 T002",
+      "canonical_source_reference": "BG 6.1 Lecture, LA, 1969-02-13, S06, turn 2",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T003",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answer turn (dancing / prasādam)",
+      "work_id": "690213_BG_6_1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "parent_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06",
+      "source_text_reference": "S06 T003",
+      "canonical_source_reference": "BG 6.1 Lecture, LA, 1969-02-13, S06, turn 3",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda answer turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T007",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answer turn (anyone welcome, no charge)",
+      "work_id": "690213_BG_6_1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "parent_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06",
+      "source_text_reference": "S06 T007",
+      "canonical_source_reference": "BG 6.1 Lecture, LA, 1969-02-13, S06, turn 7",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda answer turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "BG 6.34 (cañcalaṁ hi manaḥ...) quoted",
+      "work_id": "BG",
+      "chapter_id": "BG_6",
+      "verse_id": "BG_6_34",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "parent_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T001",
+      "source_text_reference": "S06 quoted verse BG 6.34",
+      "canonical_source_reference": "Bhagavad-gītā 6.34",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited with citation marker [Bg. 6.34] and translation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So Kṛṣṇa consciousness does not mean sitting idly. No. We have the whole pastimes of Kṛṣṇa is full of activities.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "parent_ref": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T001",
+      "parent_paragraph_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "So Kṛṣṇa consciousness does not mean sitting idly. No. We have the whole pastimes of Kṛṣṇa is full of activities. When you go to spiritual world, Kṛṣṇa is always dancing.",
+      "source_text_reference": "S06 P001",
+      "summary": "Kṛṣṇa consciousness is not idle sitting; it is full of activity, as Kṛṣṇa's own pastimes and the spiritual world are full of activity/dancing.",
+      "answers_questions": [
+        "Does Kṛṣṇa consciousness / spiritual perfection mean sitting idle?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REL_001",
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda in target segment with clear meaning.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_002",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You are spirit soul. How you can stop yourself silent? That is not possible.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "parent_ref": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T001",
+      "parent_paragraph_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Have you heard anything about gopīs meditating? ... You are spirit soul. How you can stop yourself silent? That is not possible.",
+      "source_text_reference": "S06 P001",
+      "summary": "Because the living entity is by nature spirit soul (active), it cannot remain silent/inactive; genuine spiritual life is active devotional engagement, not silent cessation.",
+      "answers_questions": [
+        "Why can the spirit soul not simply sit silent in meditation?"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; touches jīva-tattva and references gopīs (rasa-adjacent), so senior review flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_003",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Arjuna refused ... he immediately refused: 'My dear Kṛṣṇa, it is not possible for me.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "parent_ref": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T001",
+      "parent_paragraph_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Arjuna refused. And you'll find in this chapter when Arjuna was recommended, 'My dear Arjuna, you meditate,' he immediately refused: 'My dear Kṛṣṇa, it is not possible for me.' ... He was a householder man; he wanted kingdom ... Where is the time for his meditation?",
+      "source_text_reference": "S06 P002",
+      "summary": "Arjuna, though personally with Kṛṣṇa, refused the meditational aṣṭāṅga-yoga as impossible for him because he was a householder engaged in worldly duty — showing this yoga is impractical for people in general.",
+      "answers_questions": [
+        "Why did Arjuna refuse the meditation process?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Sadhana and Practice",
+        "History / Sacred History"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_ST_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; interprets Arjuna's refusal (BG 6.33-34 context) within the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_004",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You can control the mind when you fix up the mind in Kṛṣṇa's lotus feet. That's all. ... That is perfection of meditation.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "parent_ref": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T001",
+      "parent_paragraph_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_P003",
+      "chunk_sequence_number": 4,
+      "chunk_type": "SIDDHANTA_CONCLUSION",
+      "chunk_text_or_pointer": "controlling the mind, vāyor iva suduṣkaram: 'It is as difficult as to control the air.' ... You have to engage the mind in Kṛṣṇa. Then it is controlled. Otherwise, artificially you cannot control. ... You can control the mind when you fix up the mind in Kṛṣṇa's lotus feet. ... That is perfection of meditation.",
+      "source_text_reference": "S06 P003",
+      "summary": "The mind is as hard to control as the wind and cannot be subdued artificially; it is controlled only by fixing it on Kṛṣṇa's lotus feet, which is the perfection of meditation.",
+      "answers_questions": [
+        "How can the restless mind actually be controlled?",
+        "What is the perfection of meditation?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REL_004",
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REL_005"
+      ],
+      "process_chain_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated, supported by quoted BG 6.34; central teaching of the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Recreation? Dancing. ... And when you get tired, take prasādam.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "parent_ref": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T003",
+      "parent_paragraph_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_P004",
+      "chunk_sequence_number": 5,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Recreation? Dancing. Come on, dance with us. Is it not recreation? And when you get tired, take prasādam. Do you want more recreation than this?",
+      "source_text_reference": "S06 T003",
+      "summary": "Recreation for a Kṛṣṇa conscious person is chanting/dancing (saṅkīrtana) and honoring prasādam.",
+      "answers_questions": [
+        "What is recreation for a Kṛṣṇa conscious person?"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_005"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer to audience question within the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Everyone is welcome. We don't charge anything for this dancing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "parent_ref": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T007",
+      "parent_paragraph_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_P004",
+      "chunk_sequence_number": 6,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "as you can come, anyone can come. Everyone is welcome. We don't charge anything for this dancing. ... But we don't charge.",
+      "source_text_reference": "S06 T007",
+      "summary": "The Kṛṣṇa consciousness dancing/chanting is open to everyone free of charge, unlike paid material dances.",
+      "answers_questions": [
+        "Is joining the chanting/dancing restricted or costly?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_006"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; practical/organizational point.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_ST_TERM_001",
+      "applies_to_verse_ids": [
+        "BG_2_2"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "anārya-juṣṭam",
+      "legacy_transliteration": null,
+      "base_form": "anārya",
+      "english_gloss": "practiced by / spoken by non-Āryans; not befitting an Āryan",
+      "grammar_note": "Word from BG 2.2 referenced in the segment; anārya = non-Āryan.",
+      "source_text_reference": "S06 P001 (Anārya-juṣṭam ... Anārya)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_AryanQuality"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term quoted and glossed by Prabhupāda in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_ST_TERM_002",
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vāyor iva suduṣkaram",
+      "legacy_transliteration": null,
+      "base_form": "suduṣkaram",
+      "english_gloss": "as difficult (to subdue) as the wind",
+      "grammar_note": "Phrase from BG 6.34 quoted by Prabhupāda; vāyoḥ = of the wind, suduṣkaram = very difficult.",
+      "source_text_reference": "S06 P003 (vāyor iva suduṣkaram)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_MindControl"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Phrase quoted and translated by Prabhupāda in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "practice",
+      "aliases": [
+        "KC",
+        "Kṛṣṇa consciousness movement"
+      ],
+      "sanskrit_labels": [],
+      "description": "The state and process of acting for the satisfaction of Kṛṣṇa; here characterized as active devotional engagement, not idle silence.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 P001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness",
+        "Concept_Bhakti"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept explicitly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MindControl",
+      "label": "Control of the mind",
+      "type": "process",
+      "aliases": [
+        "mind control",
+        "subduing the mind"
+      ],
+      "sanskrit_labels": [
+        "manaḥ-nigraha"
+      ],
+      "description": "The subduing of the restless mind; per this segment achievable only by fixing the mind on Kṛṣṇa's lotus feet, not by artificial means.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 P003"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_ST_TERM_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_004",
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_INS_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MindControl",
+        "Concept_Meditation"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined via BG 6.34 explanation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Meditation",
+      "label": "Meditation (dhyāna-yoga)",
+      "type": "practice",
+      "aliases": [
+        "meditation",
+        "aṣṭāṅga-yoga meditation"
+      ],
+      "sanskrit_labels": [
+        "dhyāna"
+      ],
+      "description": "The meditational yoga process; its perfection defined here as fixing the mind on Kṛṣṇa's lotus feet so no other thought can enter.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 P003"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_INS_001"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Meditation",
+        "Concept_DhyanaYoga"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Perfection of meditation explicitly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritSoul",
+      "label": "Spirit soul (jīva/ātmā)",
+      "type": "ontological_entity",
+      "aliases": [
+        "spirit soul",
+        "living entity"
+      ],
+      "sanskrit_labels": [
+        "ātmā",
+        "jīva"
+      ],
+      "description": "The living entity, by nature active and conscious, distinct from dead matter, who cannot remain silent/inactive.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 P001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_SpiritSoul",
+        "Concept_Jiva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva sensitive; explicitly referenced.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualWorld",
+      "label": "Spiritual world",
+      "type": "theological_entity",
+      "aliases": [
+        "spiritual sky",
+        "Vaikuṇṭha/Goloka realm"
+      ],
+      "sanskrit_labels": [],
+      "description": "The transcendental realm, described here as full of activity where Kṛṣṇa is always dancing.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 P001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualWorld"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Touches transcendental līlā (Kṛṣṇa dancing, gopīs); flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Prasadam",
+      "label": "Prasādam",
+      "type": "domain_concept",
+      "aliases": [
+        "prasadam",
+        "sanctified food"
+      ],
+      "sanskrit_labels": [
+        "prasāda"
+      ],
+      "description": "Sanctified food offered to Kṛṣṇa; here presented as part of the recreation of a Kṛṣṇa conscious person.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 T003"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_005B"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Prasadam"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly mentioned.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ChantingAndDancing",
+      "label": "Chanting and dancing (saṅkīrtana)",
+      "type": "practice",
+      "aliases": [
+        "kīrtana",
+        "Hare Kṛṣṇa dancing",
+        "recreation of KC"
+      ],
+      "sanskrit_labels": [
+        "saṅkīrtana"
+      ],
+      "description": "Congregational chanting of Hare Kṛṣṇa accompanied by dancing; presented as the recreation and natural activity of the spirit soul.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 P001",
+        "S06 T003"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_005",
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sankirtana",
+        "Concept_Kirtana"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly referenced as recreation/activity.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Arjuna",
+      "label": "Arjuna",
+      "type": "person",
+      "aliases": [
+        "Arjuna",
+        "Pārtha"
+      ],
+      "sanskrit_labels": [],
+      "description": "The kṣatriya householder disciple who heard the Bhagavad-gītā directly from Kṛṣṇa; here cited as refusing the meditational yoga as impossible.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 P002"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Arjuna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named person explicitly discussed.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "Bhagavān",
+        "Supreme Lord"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Supreme Personality of Godhead; here described as ever-active and always dancing in the spiritual world, and as the object on whom the mind must be fixed.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 P001",
+        "S06 P003"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_001",
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_INS_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa-tattva; central deity concept, senior review flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Gopis",
+      "label": "Gopīs",
+      "type": "theological_entity",
+      "aliases": [
+        "gopīs",
+        "cowherd girls of Vṛndāvana"
+      ],
+      "sanskrit_labels": [
+        "gopī"
+      ],
+      "description": "The cowherd damsels of Vṛndāvana; cited here as an example of ever-active loving service (never sitting in silent meditation).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 P001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Aesthetics and Divine Art"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Gopis"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Rasa-sensitive (gopīs); mentioned only as example of activity, so limited scope but senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LordCaitanya",
+      "label": "Lord Caitanya Mahāprabhu",
+      "type": "theological_entity",
+      "aliases": [
+        "Caitanya Mahāprabhu",
+        "Śrī Caitanya"
+      ],
+      "sanskrit_labels": [],
+      "description": "Kṛṣṇa in the mood of His own devotee; cited here as exemplifying chanting and dancing 'Hare Kṛṣṇa' rather than silent meditation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 P001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LordCaitanya"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Avatāra-tattva sensitive; cited as example.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So Kṛṣṇa consciousness does not mean sitting idly. ... the whole pastimes of Kṛṣṇa is full of activities.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "claim_text": "Kṛṣṇa consciousness does not mean sitting idle; it is full of activity, since Kṛṣṇa's pastimes and the spiritual world itself are full of activity (Kṛṣṇa is always dancing).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 P001",
+      "basis_chunk_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda in target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You are spirit soul. How you can stop yourself silent? That is not possible.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "claim_text": "Because the living entity is by nature spirit soul (inherently active/conscious), it is impossible for it to remain silent and inactive; therefore genuine spiritual practice is active engagement, not enforced silence.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 P001",
+      "basis_chunk_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva sensitive; clearly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Arjuna refused ... 'My dear Kṛṣṇa, it is not possible for me.' ... He was a householder man ... Where is the time for his meditation?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "claim_text": "Arjuna, though personally hearing from Kṛṣṇa, refused the recommended meditational yoga as impossible for him because he was a householder engaged in worldly duty — showing this yoga process is impractical for people in general.",
+      "claim_type": "historical",
+      "source_text_reference": "S06 P002",
+      "basis_chunk_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in segment; consistent with BG 6.33-34.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You can control the mind when you fix up the mind in Kṛṣṇa's lotus feet. ... That is perfection of meditation.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "claim_text": "The mind, as difficult to control as the wind (BG 6.34), cannot be subdued by artificial means; it is controlled only by fixing it on Kṛṣṇa's lotus feet, which is the perfection of meditation.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 P003",
+      "basis_chunk_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_004",
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_005"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Central teaching, directly stated and supported by quoted BG 6.34.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Recreation? Dancing. ... And when you get tired, take prasādam.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "claim_text": "The recreation of a Kṛṣṇa conscious person is chanting and dancing, and taking prasādam when tired.",
+      "claim_type": "practical",
+      "source_text_reference": "S06 T003",
+      "basis_chunk_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_005B"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer to audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Everyone is welcome. We don't charge anything for this dancing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "claim_text": "The Kṛṣṇa conscious chanting and dancing is open to everyone and offered free of charge, unlike paid material dances.",
+      "claim_type": "practical",
+      "source_text_reference": "S06 T007",
+      "basis_chunk_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_006"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement in Q&A.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REL_001",
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "source_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 P001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's teaching turn directly states this claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REL_002",
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "source_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S06 P001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim about active nature of soul refutes the idea that spiritual perfection is silent idleness.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REL_003",
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "source_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 P002",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Teaching turn states the claim about Arjuna's refusal.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REL_004",
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "source_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 P003 (BG 6.34 quote)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "BG 6.34 (Arjuna's statement) supports the claim that the mind is hard to control like the wind.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REL_005",
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "source_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_MindControl",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 P003",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Fixing the mind on Kṛṣṇa (instruction) leads to control of the mind.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REL_006",
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "source_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S06",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment of turn within segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REL_007",
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "source_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S06 P003 (Cañcalaṁ hi manaḥ ... [Bg. 6.34])",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly recites BG 6.34 within the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "source_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S06 Q&A (recreation)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_005B"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Devotee's recreation question is directly answered by Prabhupāda in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REL_009",
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "source_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 P003 (vāyor iva suduṣkaram / control the air)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Wind-control analogy illustrates the difficulty of mind control.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_001",
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S06 P001",
+      "canonical_source_reference": "BG 6.1 Lecture, LA, 1969-02-13, S06",
+      "raw_text_pointer": "So Kṛṣṇa consciousness does not mean sitting idly. No. We have the whole pastimes of Kṛṣṇa is full of activities.",
+      "short_evidence_phrase": "Kṛṣṇa consciousness does not mean sitting idly",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_002",
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S06 P001",
+      "canonical_source_reference": "BG 6.1 Lecture, LA, 1969-02-13, S06",
+      "raw_text_pointer": "You are spirit soul. How you can stop yourself silent? That is not possible.",
+      "short_evidence_phrase": "spirit soul cannot stop silent",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_003",
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S06 P002",
+      "canonical_source_reference": "BG 6.1 Lecture, LA, 1969-02-13, S06",
+      "raw_text_pointer": "Arjuna refused ... 'My dear Kṛṣṇa, it is not possible for me.' ... He was a householder man ... Where is the time for his meditation?",
+      "short_evidence_phrase": "Arjuna refused meditation as impossible",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_004",
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S06 P003",
+      "canonical_source_reference": "Bhagavad-gītā 6.34",
+      "raw_text_pointer": "Cañcalaṁ hi manaḥ kṛṣṇa pramāthi balavad dṛḍham [Bg. 6.34] — For the mind is restless, turbulent, obstinate and very strong ... more difficult than controlling the wind.",
+      "short_evidence_phrase": "mind more difficult to control than the wind (BG 6.34)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 94,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited with explicit citation marker and translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_005",
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S06 P003",
+      "canonical_source_reference": "BG 6.1 Lecture, LA, 1969-02-13, S06",
+      "raw_text_pointer": "You can control the mind when you fix up the mind in Kṛṣṇa's lotus feet. That's all. ... That is perfection of meditation.",
+      "short_evidence_phrase": "fix the mind on Kṛṣṇa's lotus feet = perfection of meditation",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_005B",
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S06 T003",
+      "canonical_source_reference": "BG 6.1 Lecture, LA, 1969-02-13, S06, turn 3",
+      "raw_text_pointer": "Recreation? Dancing. ... And when you get tired, take prasādam.",
+      "short_evidence_phrase": "recreation is dancing and prasādam",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim answer to audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_EV_006",
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S06 T007",
+      "canonical_source_reference": "BG 6.1 Lecture, LA, 1969-02-13, S06, turn 7",
+      "raw_text_pointer": "Everyone is welcome. We don't charge anything for this dancing. ... But we don't charge.",
+      "short_evidence_phrase": "chanting/dancing open to all, free of charge",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim from target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 6.34",
+      "citation_text_or_pointer": "Cañcalaṁ hi manaḥ kṛṣṇa pramāthi balavad dṛḍham [Bg. 6.34]; also vāyor iva suduṣkaram",
+      "quoted_text_as_appears": "Cañcalaṁ hi manaḥ kṛṣṇa pramāthi balavad dṛḍham",
+      "quoted_text_iast": "cañcalaṁ hi manaḥ kṛṣṇa pramāthi balavad dṛḍham",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "For the mind is restless, turbulent, obstinate and very strong, O Kṛṣṇa, and to subdue it is, it seems to me, more difficult than controlling the wind.",
+      "citation_marker_text": "[Bg. 6.34]",
+      "appears_in_paragraph_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_MindControl",
+        "Concept_Meditation"
+      ],
+      "normalized_reference_candidate": "BG_6_34",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (spoken by Arjuna to Kṛṣṇa); translated by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh śloka",
+      "quoted_source_opening_words": "cañcalaṁ hi manaḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_6_34",
+      "linked_prabhupada_translation_node_candidate_id": "BG_6_34_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_6_34_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_6_34"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S06 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited with citation marker and full translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_2_2"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 2.2",
+      "citation_text_or_pointer": "Anārya-juṣṭam — 'This kind of words are spoken by the non-Āryans.'",
+      "quoted_text_as_appears": "Anārya-juṣṭam",
+      "quoted_text_iast": "anārya-juṣṭam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "practiced by / spoken by the non-Āryans (paraphrased by Prabhupāda)",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T001"
+      ],
+      "citation_function": "illustrates_point",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_Arjuna"
+      ],
+      "normalized_reference_candidate": "BG_2_2",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (spoken by Kṛṣṇa); translated by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh śloka",
+      "quoted_source_opening_words": "śrī-bhagavān uvāca kutas tvā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_2_2",
+      "linked_prabhupada_translation_node_candidate_id": "BG_2_2_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_2_2_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_2_2"
+      ],
+      "normalization_confidence_score_percent": 82,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S06 P001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Single word (anārya-juṣṭam) from BG 2.2 referenced/glossed in segment; continuation of the S05 discussion of BG 2.2, but the word itself is quoted here.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_ANALOGY_001",
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "scope": "quoted_scripture",
+      "analogy_type": "scriptural_analogy",
+      "title_or_label": "Controlling the mind is like controlling the wind",
+      "source_domain": "controlling the wind/air (high wind cannot be stopped)",
+      "target_domain": "controlling the restless mind",
+      "analogy_summary": "Just as one cannot control a high wind, the restless mind is extremely difficult to subdue (Arjuna's simile in BG 6.34); it can only be controlled by fixing it on Kṛṣṇa.",
+      "illustrates_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_MindControl"
+      ],
+      "source_text_reference": "S06 P003",
+      "limitations": "The analogy conveys difficulty, not impossibility; unlike the wind, the mind CAN be controlled by devotional means (fixing on Kṛṣṇa), which is the point Prabhupāda adds beyond the simile.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicit in quoted verse and Prabhupāda's explanation.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Spiritual perfection means sitting idle in silent meditation",
+      "view_summary": "The notion that Kṛṣṇa consciousness / spiritual perfection consists in ceasing all activity and sitting silently in meditation.",
+      "who_or_what_holds_view": "Impersonalist / silent-meditation conception (implied)",
+      "refuted_by_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_001",
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_002"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_001",
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_004"
+      ],
+      "source_text_reference": "S06 P001",
+      "refutation_reason": "The spirit soul is by nature active and cannot remain silent; Kṛṣṇa's pastimes and the spiritual world are full of activity, and real perfection of meditation is fixing the active mind on Kṛṣṇa, not cessation of activity.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Bhakti Science",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Refuted view is implied and corrected within the segment; the target is silent-idleness conception rather than a named school.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_PC_001",
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Fixing the mind on Kṛṣṇa leads to control and perfection of meditation",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S06 P003",
+      "central_claim_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_004",
+      "related_concept_ids": [
+        "Concept_MindControl",
+        "Concept_Meditation",
+        "Concept_Krishna"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_PC_001_STEP_001",
+          "step_label": "engage/fix mind on Kṛṣṇa",
+          "step_description": "One engages the mind by fixing it on Kṛṣṇa's lotus feet.",
+          "source_text_reference": "S06 P003",
+          "related_concept_ids": [
+            "Concept_Krishna"
+          ],
+          "leads_to_step_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_PC_001_STEP_002",
+          "step_label": "mind becomes controlled",
+          "step_description": "The otherwise uncontrollable, wind-like mind becomes controlled.",
+          "source_text_reference": "S06 P003",
+          "related_concept_ids": [
+            "Concept_MindControl"
+          ],
+          "leads_to_step_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_PC_001_STEP_003",
+          "step_label": "no other thought enters",
+          "step_description": "No nonsense/other thought can enter the mind; there is simply Kṛṣṇa.",
+          "source_text_reference": "S06 P003",
+          "related_concept_ids": [
+            "Concept_MindControl"
+          ],
+          "leads_to_step_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_PC_001_STEP_004",
+          "step_label": "perfection of meditation",
+          "step_description": "This state is the perfection of meditation.",
+          "source_text_reference": "S06 P003",
+          "related_concept_ids": [
+            "Concept_Meditation"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence explicitly stated by Prabhupāda in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_INS_001",
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Engage and fix the mind on Kṛṣṇa (Kṛṣṇa's lotus feet); this is the way to actually control the restless mind, since it cannot be controlled artificially.",
+      "basis_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_MindControl",
+        "Concept_Meditation",
+        "Concept_Krishna"
+      ],
+      "source_text_reference": "S06 P003",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "class_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct practical conclusion from the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_INS_002",
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Do not think Kṛṣṇa consciousness means sitting idle; engage actively in devotional activities (working, chanting, dancing) for Kṛṣṇa.",
+      "basis_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_001",
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_ChantingAndDancing"
+      ],
+      "source_text_reference": "S06 P001",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical/understanding conclusion drawn in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_ST_001",
+      "applies_to_verse_ids": [
+        "BG_6_34"
+      ],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "Arjuna refuses meditation as impossible",
+      "narrator_or_speaker": "Śrīla Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recounts that when Kṛṣṇa recommended the meditational yoga, Arjuna — a householder wanting to rule his kingdom — flatly refused, saying 'It is not possible for me,' and compared controlling the mind to controlling the wind (BG 6.34). Prabhupāda uses this dialogue to show the impracticality of aṣṭāṅga-yoga for people in general.",
+      "characters_or_persons": [
+        "Arjuna",
+        "Kṛṣṇa"
+      ],
+      "places": [],
+      "time_context": "During the Bhagavad-gītā dialogue on the battlefield of Kurukṣetra",
+      "source_text_reference": "S06 P002-P003",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_003",
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Arjuna",
+        "Concept_Krishna",
+        "Concept_MindControl",
+        "Concept_Meditation"
+      ],
+      "related_verse_ids": [
+        "BG_6_34"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_003",
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_IC_004"
+      ],
+      "related_analogy_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_ANALOGY_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Dialogue context narrated by Prabhupāda in the segment, tied to BG 6.34.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "Contextual/illustrative; doctrinal weight rests on the linked claim (CL_004) and quoted BG 6.34.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Bhakti Science",
+    "Psychology",
+    "Jiva-tattva",
+    "Sadhana and Practice",
+    "Comparative Philosophy",
+    "Consciousness Studies",
+    "Preaching and Mission Layer",
+    "Theology / Bhagavat-tattva",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_SF_001",
+      "topic": "jiva-tattva / active nature of the soul",
+      "related_node_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_002",
+        "Concept_SpiritSoul"
+      ],
+      "reason": "Statement on the soul's inherent activity is jīva-tattva sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "topic": "Kṛṣṇa-tattva / spiritual world līlā (Kṛṣṇa dancing, gopīs)",
+      "flag_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_SF_002",
+      "related_node_ids": [
+        "Concept_Krishna",
+        "Concept_Gopis",
+        "Concept_SpiritualWorld",
+        "Concept_LordCaitanya"
+      ],
+      "reason": "References to transcendental līlā and gopīs are rasa/avatāra sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "TIMESTAMP_MISSING",
+      "description": "No timestamps supplied for the segment; timestamp_status = PENDING_ALIGNMENT. Char offsets also not supplied by input; segment/turn IDs preserve alignment.",
+      "impact": "low",
+      "action": "Retain stable IDs for later timestamp alignment."
+    },
+    {
+      "gap_type": "INPUT_FILE_TRACE_INCOMPLETE",
+      "description": "No input file name/hash/offsets provided in the segment input; input_file_trace fields left mostly null.",
+      "impact": "low",
+      "action": "Populate on reprocessing if source file metadata becomes available."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "warning_type": "REFUTED_VIEW_IMPLIED_HOLDER",
+      "refuted_view_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_REFUTEDVIEW_001",
+      "issue": "The refuted 'silent idleness' view is implied rather than attributed to a named school in this segment; who_or_what_holds_view inferred and marked for review.",
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "warning_type": "SENSITIVE_TOPIC_PRESENT",
+      "issue": "Segment references gopīs, Kṛṣṇa's spiritual-world dancing, Lord Caitanya (rasa/Kṛṣṇa/avatāra-tattva). Relevant nodes carry senior_review_required=true.",
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 6,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Sensitive topics (gopīs, Kṛṣṇa-tattva, Lord Caitanya, jīva-tattva) present; senior review required before canonical import.",
+      "Refuted-view holder is implied, not named."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T002",
+      "question_text_or_pointer": "What is recreation for a Kṛṣṇa conscious person?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S06 T002",
+      "confidence_score_percent": 95,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T006",
+      "question_text_or_pointer": "It's easier for a devotee who lives in the temple (implicit objection that the recreation is harder for outsiders).",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S06 T006",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience statement functions as an implicit objection answered by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "answered_by_turn_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T003",
+      "speaker": "Śrīla Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_005"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S06 T003",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct Prabhupāda answer.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690213_BG_6_1_LOS_ANGELES_S06"
+      ],
+      "answered_by_turn_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_T007",
+      "speaker": "Śrīla Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S06 T007",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answers that anyone can come, free of charge.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_XL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CIT_002",
+      "to_segment_id": "690213_BG_6_1_LOS_ANGELES_S05",
+      "to_reference_hint": "BG 2.2 (Kutas te kaśmalam idam / anārya-juṣṭam) discussed at end of S05",
+      "evidence_span_or_pointer": "S06: 'Anārya-juṣṭam. ... He was accused of being non-Āryan. Anārya.' — continues the BG 2.2 point begun in S05.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The anārya word directly continues the BG 2.2 discussion from the prior segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06_CL_005",
+      "to_segment_id": "690213_BG_6_1_LOS_ANGELES_S07",
+      "to_reference_hint": "S07 continues the recreation/su-sukham (BG 9.2) theme: 'this is a system of recreation only.'",
+      "evidence_span_or_pointer": "S06 recreation Q&A leads into S07's elaboration that Kṛṣṇa consciousness is simply recreation (su-sukham).",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Recreation topic is explicitly carried forward into the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable domains, node types, relationship types, or chunk/claim types emerged; all content maps to existing schema (teaching, Q&A, quoted scripture, analogy, refuted view, process chain, instruction, dialogue-context story).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_690213_BG_6_1_LOS_ANGELES_S06",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use the shared global concept registry naming (Concept_*) by design; all segment-scoped object IDs use the LECTURE_690213_BG_6_1_LOS_ANGELES_S06_ prefix. Quoted-verse canonical candidates (BG_6_34, BG_2_2) are external canonical references, not segment nodes."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "gopīs / Kṛṣṇa always dancing in the spiritual world",
+        "why_risky": "Rasa / intimate-līlā sensitivity if generalized.",
+        "handling": "Flagged senior_review_required on related concept/chunk nodes; used only as example of activity vs idleness."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Keep the gopī/spiritual-world references as illustrations of ever-active devotional life; avoid elaborating confidential rasa details.",
+    "notes": "No doctrinally unsafe conclusions asserted; refuted 'silent idleness' view correctly marked as RefutedView, not accepted doctrine."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human/senior review needed for sensitive-topic nodes (gopīs, Kṛṣṇa-tattva, jīva-tattva, Lord Caitanya).",
+      "Confirm the implied holder of the refuted 'silent idleness' view (likely impersonalist/aṣṭāṅga-only conception)."
+    ],
+    "minor_improvements": [
+      "Populate input_file_trace and char offsets when source file metadata is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

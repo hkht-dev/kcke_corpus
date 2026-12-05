@@ -1,0 +1,4085 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 99,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "681023_SB_2_1_2_MONTREAL_S16",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_model_claimed": "claude-opus-4-8_KCKE_extraction_agent",
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "681023_SB_2_1_2_MONTREAL.json",
+    "prompt_version": "05_LECTURE_AUDIO_COMPLETE_PROMPT_v9_4"
+  },
+  "source_record": {
+    "source_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16",
+    "lecture_id": "681023_SB_2_1_2_MONTREAL",
+    "title": "Śrīmad-Bhāgavatam 2.1.2-5 — Montreal, October 23, 1968 (Segment 16)",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "681023_SB_2_1_2_MONTREAL_S16",
+    "segment_index": 16,
+    "total_segments": 18,
+    "previous_segment_id": "681023_SB_2_1_2_MONTREAL_S15",
+    "next_segment_id": "681023_SB_2_1_2_MONTREAL_S17",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 681023_SB_2_1_2_MONTREAL_S16>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 681023_SB_2_1_2_MONTREAL_S16>>>",
+    "lecture_topic_refs": [
+      "SB_2_1_2",
+      "SB_2_1_3",
+      "SB_2_1_4",
+      "SB_2_1_5"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_range_based",
+    "lecture_basis_refs": [
+      "SB_2_1_2",
+      "SB_2_1_3",
+      "SB_2_1_4",
+      "SB_2_1_5"
+    ],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 90,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": null,
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English lecture with quoted Sanskrit terms (śūdra, brāhmaṇa, kṣatriya, vaiśya, brahmacāriṇī, māyā) transliterated in IAST; no full verse quoted within this target segment.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "SB",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary lecturer); audience devotees (questioners)",
+    "section_type": "qa_segment",
+    "date": "1968-10-23",
+    "place": "Montreal",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "681023_SB_2_1_2_MONTREAL / segment 16",
+    "canonical_source_reference": "Śrīmad-Bhāgavatam 2.1.2-5 lecture, Montreal, 1968-10-23, segment 16 (varṇāśrama applicability + government + material love vs. real love Q&A)",
+    "raw_text_ref": "TARGET SEGMENT S16 delimited text",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": true,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "KCKE_lecture_pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "681023_SB_2_1_2_MONTREAL",
+    "lecture_title": "Śrīmad-Bhāgavatam 2.1.2-5",
+    "date_iso": "1968-10-23",
+    "location": "Montreal",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "681023_SB_2_1_2_MONTREAL_S16",
+    "segment_index": 16,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "So those rules and regulation are not now applicable ... That is not love. That is sense attraction.",
+    "verse_refs": [
+      "SB_2_1_2"
+    ],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 70,
+    "speaker_turns": [
+      {
+        "turn_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T001",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So those rules and regulation are not now applicable... Or get yourself married... That will not enhance your spiritual interests. Yes?",
+        "source_text_reference": "S16 Prabhupāda opening teaching (varṇāśrama applicability, brahmacāriṇī, marriage)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T002",
+        "speaker": "Devotee (4)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Swāmījī, so the government, the present government in the world...",
+        "source_text_reference": "S16 turn Devotee (4)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T003",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "We are not concerned with government... Śūdra government is no government... 'Might is right.'",
+        "source_text_reference": "S16 Prabhupāda answer on government",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T004",
+        "speaker": "Devotee (5)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Indian literature and movies... romantic love... Do you find a place for romantic love within...? What is it?",
+        "source_text_reference": "S16 turn Devotee (5)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T005",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is in spiritual world, not in this material... In the material world there is no love. It is lust... That is not love. That is sense attraction.",
+        "source_text_reference": "S16 Prabhupāda answer on real love vs. lust",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "S16",
+    "paragraphs": [
+      {
+        "paragraph_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "So those rules and regulation are not now applicable... Chant Hare Kṛṣṇa and gradually realize.",
+        "source_text_reference": "S16 para 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "So at the present moment we cannot strictly follow... Actually, in the Vedic system there is no brahmacāriṇī system. Or get yourself married... will not enhance your spiritual interests.",
+        "source_text_reference": "S16 para 2-4",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "We are not concerned with government... Śūdra government is no government... 'Might is right.'",
+        "source_text_reference": "S16 government answer",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "That is in spiritual world... In the material world there is no love. It is lust... That is not love. That is sense attraction.",
+        "source_text_reference": "S16 love answer",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16",
+      "node_type": "LectureSegment",
+      "label": "SB 2.1.2-5 Montreal lecture — Segment 16",
+      "work_id": "681023_SB_2_1_2_MONTREAL",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 16,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "parent_node_id": "681023_SB_2_1_2_MONTREAL",
+      "source_text_reference": "S16 full segment",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, Montreal, segment 16",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity explicit from delimiters and metadata.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (varṇāśrama/marriage)",
+      "work_id": "681023_SB_2_1_2_MONTREAL",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "parent_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16",
+      "source_text_reference": "S16 T001",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, segment 16, Prabhupāda teaching",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda authoritative teaching turn clearly attributed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T002",
+      "node_type": "Question",
+      "label": "Devotee (4) question on government",
+      "work_id": "681023_SB_2_1_2_MONTREAL",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "parent_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16",
+      "source_text_reference": "S16 T002",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, segment 16, audience question",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Audience question turn; incomplete but clearly non-authoritative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T003",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer on government/Kali-yuga",
+      "work_id": "681023_SB_2_1_2_MONTREAL",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "parent_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16",
+      "source_text_reference": "S16 T003",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, segment 16, Prabhupāda answer",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda authoritative answer turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T004",
+      "node_type": "Question",
+      "label": "Devotee (5) question on romantic love",
+      "work_id": "681023_SB_2_1_2_MONTREAL",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "parent_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16",
+      "source_text_reference": "S16 T004",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, segment 16, audience question",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Audience question turn; non-authoritative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T005",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer on real love vs. lust",
+      "work_id": "681023_SB_2_1_2_MONTREAL",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "parent_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16",
+      "source_text_reference": "S16 T005",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, segment 16, Prabhupāda answer",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda authoritative answer touching rasa/Rādhā-Kṛṣṇa (sensitive).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So those rules and regulation are not now applicable... It is meant for the brāhmaṇas, kṣatriyas, and those are gone. They are finished.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "parent_ref": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T001",
+      "parent_paragraph_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The varṇāśrama rules and regulations are not now applicable, because among śūdras there are no such rules; they were meant for brāhmaṇas and kṣatriyas, who are now finished.",
+      "source_text_reference": "S16 para 1",
+      "summary": "Varṇāśrama regulations no longer applicable because the higher orders are gone in Kali-yuga.",
+      "answers_questions": [
+        "Why can the varṇāśrama rules not be strictly followed today?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_002",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "even though the people are in the status of śūdra, they should be given opportunity for spiritual advancement, and that is Caitanya Mahāprabhu's special gift... 'Whatever you may be... Chant Hare Kṛṣṇa and gradually realize.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "parent_ref": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T001",
+      "parent_paragraph_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Even those in śūdra status should be given opportunity for spiritual advancement; Caitanya Mahāprabhu's special gift is that anyone, whatever his position, can chant Hare Kṛṣṇa and gradually realize.",
+      "source_text_reference": "S16 para 1",
+      "summary": "Caitanya Mahāprabhu's gift: chanting Hare Kṛṣṇa is open to all regardless of varṇa.",
+      "answers_questions": [
+        "How can people advance spiritually when the varṇa system is gone?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_002",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with paraphrased Caitanya teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_003",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Actually, in the Vedic system there is no brahmacāriṇī system... Especially in India, there is no brahmacāriṇī... to restrict such free mixing, we think that the unmarried girls should remain separately.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "parent_ref": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T001",
+      "parent_paragraph_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "In the Vedic system there is no brahmacāriṇī system; because in the West boys and girls mix freely, the practice of keeping unmarried girls separate is adopted in the Kṛṣṇa society to restrict free mixing.",
+      "source_text_reference": "S16 para 2-3",
+      "summary": "No brahmacāriṇī order in Vedic system; separation of unmarried girls is a contextual adaptation.",
+      "answers_questions": [
+        "Is there a brahmacāriṇī order in the Vedic system?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Sādhana and Practice",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_004",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_004",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; the separation practice is contextual and needs review before universalizing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_004",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Or get yourself married. That is our proposal, that we do not allow illicit sex life. That is impediment. That will not enhance your spiritual interests.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "parent_ref": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T001",
+      "parent_paragraph_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_P002",
+      "chunk_sequence_number": 4,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "One should get married; illicit sex life is not allowed because it is an impediment that will not enhance one's spiritual interests.",
+      "source_text_reference": "S16 para 4",
+      "summary": "Practical instruction: marry or avoid illicit sex, which impedes spiritual progress.",
+      "answers_questions": [
+        "What is the standard regarding sex life for spiritual advancement?"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "APPLICATION",
+      "claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit practical instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We are not concerned with government. We say there is no kṣatriya, there is no government... anyone who has got some artificial power, he is government... You get some way or other a little vote, and you become government.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "parent_ref": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T003",
+      "parent_paragraph_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_P003",
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Because there is no genuine kṣatriya in the age of Kali, there is no genuine government; anyone who obtains some artificial power (e.g. a little vote) becomes 'government'.",
+      "source_text_reference": "S16 government answer",
+      "summary": "Absence of kṣatriya order means no real government; power-holders are merely artificial.",
+      "answers_questions": [
+        "What is the status of present-day government?"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated in Q&A answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Government means they should be always thinking how the citizens should be peaceful and happy and spiritually advanced. That is government. And who is caring for the citizens? They are simply exacting tax.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "parent_ref": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T003",
+      "parent_paragraph_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_P003",
+      "chunk_sequence_number": 6,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Real government means always thinking how the citizens can be peaceful, happy and spiritually advanced; present rulers merely exact tax.",
+      "source_text_reference": "S16 government answer",
+      "summary": "Definition of genuine government as caring for citizens' peace, happiness and spiritual advancement.",
+      "answers_questions": [
+        "What should government actually do?"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definitional statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So actually, in the Kali-yuga, because there is no kṣatriya, where is the government? Śūdra government is no government. Śūdra has no right to govern, but by force they are governing. That's all. 'Might is right.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "parent_ref": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T003",
+      "parent_paragraph_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_P003",
+      "chunk_sequence_number": 7,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "In Kali-yuga, with no kṣatriya, śūdra government is no government; śūdras have no right to govern yet govern by force under the principle 'might is right'.",
+      "source_text_reference": "S16 government answer",
+      "summary": "Critique of Kali-yuga governance as illegitimate rule by force.",
+      "answers_questions": [
+        "Why is present governance illegitimate?"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Comparative Philosophy",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_009",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That is in spiritual world, not in this material... In the material world there is no love. It is lust. We are making business under the name of love.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "parent_ref": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T005",
+      "parent_paragraph_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_P004",
+      "chunk_sequence_number": 8,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Real (romantic) love exists in the spiritual world (Rādhā-Kṛṣṇa); in the material world there is no love, only lust conducted as business under the name of love.",
+      "source_text_reference": "S16 love answer",
+      "summary": "Material 'love' is actually lust; real love belongs to the spiritual world.",
+      "answers_questions": [
+        "Is there a place for romantic love in Indian religion?"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Bhakti Science",
+        "Aesthetics and Divine Art"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_010",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_011"
+      ],
+      "relationship_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_011",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; rasa/Rādhā-Kṛṣṇa reference is sensitive and requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Suppose a girl loves a boy or a boy loves a girl. Both of them are actuated by sense gratification. So that is not love... When there is question of sense gratification, that is not love.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "parent_ref": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T005",
+      "parent_paragraph_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_P004",
+      "chunk_sequence_number": 9,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Male-female material attraction is actuated by sense gratification, and wherever there is sense gratification there is no love.",
+      "source_text_reference": "S16 love answer",
+      "summary": "Sense-gratification-based attraction is not love.",
+      "answers_questions": [
+        "Why is material attraction not love?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Spiritual Psychology of Love",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_012"
+      ],
+      "relationship_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_010",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "love means if I love you, I don't want any return; Still, I love you. You may ill treat me... Still, I love you. There is no question of return from you. That is real love.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "parent_ref": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T005",
+      "parent_paragraph_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_P004",
+      "chunk_sequence_number": 10,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Real love expects no return: even if one is ill-treated, badly treated or neglected, one still loves — as a mother loves her child without sense gratification.",
+      "source_text_reference": "S16 love answer",
+      "summary": "Definition of real love as selfless, return-free love, exemplified by mother's love.",
+      "answers_questions": [
+        "What is real love?"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_013"
+      ],
+      "relationship_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated definition with example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_011",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Because it is based on sense gratification, therefore there is love between a boy and girl, and as soon as there is little discrepancy, there is divorce. They are separated. Because the whole principle was on the basis of lust.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "parent_ref": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T005",
+      "parent_paragraph_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_P004",
+      "chunk_sequence_number": 11,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "Because material relationships are founded on lust/sense gratification, a small discrepancy leads to divorce and separation.",
+      "source_text_reference": "S16 love answer",
+      "summary": "Lust-based relationships break down (divorce/separation) at the first discrepancy.",
+      "answers_questions": [
+        "Why do material relationships break down?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Psychology",
+        "Spiritual Psychology of Love"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_014"
+      ],
+      "relationship_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_016"
+      ],
+      "process_chain_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated causal relationship.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "śūdra",
+      "legacy_transliteration": "sudra",
+      "base_form": "śūdra",
+      "english_gloss": "laborer / servant class; in this segment, the general population of Kali-yuga",
+      "grammar_note": null,
+      "source_text_reference": "S16 para 1 and government answer",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Sudra",
+        "Concept_KaliYuga"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_002",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_003"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly used and glossed in context.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kṣatriya",
+      "legacy_transliteration": "ksatriya",
+      "base_form": "kṣatriya",
+      "english_gloss": "administrator / warrior-ruler class; genuine ruler responsible for citizens' welfare",
+      "grammar_note": null,
+      "source_text_reference": "S16 government answer",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Ksatriya",
+        "Concept_Government"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly used and glossed in context.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brāhmaṇa",
+      "legacy_transliteration": "brahmana",
+      "base_form": "brāhmaṇa",
+      "english_gloss": "priestly / intellectual class",
+      "grammar_note": null,
+      "source_text_reference": "S16 para 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Brahmana"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_002"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly used in context.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brahmacāriṇī",
+      "legacy_transliteration": "brahmacarini",
+      "base_form": "brahmacāriṇī",
+      "english_gloss": "female celibate student; Prabhupāda notes this order does not exist in the Vedic system",
+      "grammar_note": null,
+      "source_text_reference": "S16 para 2-3",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Brahmacarini",
+        "Concept_VedicSystem"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly used and explained.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "Kali-yuga",
+      "legacy_transliteration": "kali-yuga",
+      "base_form": "kali-yuga",
+      "english_gloss": "the present degraded age of quarrel and hypocrisy",
+      "grammar_note": null,
+      "source_text_reference": "S16 government answer",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KaliYuga"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly used in context.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "māyā",
+      "legacy_transliteration": "maya",
+      "base_form": "māyā",
+      "english_gloss": "illusion / the illusory energy (referenced implicitly via lust and material illusion of love)",
+      "grammar_note": null,
+      "source_text_reference": "S16 love answer (contextual)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Lust",
+        "Concept_SenseGratification"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Term not explicitly spoken in S16; concept implied. Included cautiously; may be dropped in review.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Varnasrama",
+      "label": "Varṇāśrama-dharma",
+      "type": "domain_concept",
+      "aliases": [
+        "varṇāśrama",
+        "four social orders"
+      ],
+      "sanskrit_labels": [
+        "varṇāśrama-dharma"
+      ],
+      "description": "The Vedic system of four social classes and four spiritual orders governing duties and regulations.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_001",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_002",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Varnasrama",
+        "Concept_VarnasramaDharma",
+        "Concept_FourSocialOrders"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept clearly present; canonical ID pending registry resolution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KaliYuga",
+      "label": "Kali-yuga",
+      "type": "domain_concept",
+      "aliases": [
+        "age of Kali",
+        "present age"
+      ],
+      "sanskrit_labels": [
+        "kali-yuga"
+      ],
+      "description": "The present degraded cosmic age in which nearly everyone is of śūdra character and the higher social orders are effectively absent.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_005"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_009"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KaliYuga"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Concept clearly present.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Sudra",
+      "label": "Śūdra",
+      "type": "domain_concept",
+      "aliases": [
+        "laborer class",
+        "servant class"
+      ],
+      "sanskrit_labels": [
+        "śūdra"
+      ],
+      "description": "The laborer/servant social class; in Kali-yuga taken as the general condition of humanity.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_001",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_009"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sudra"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Concept clearly present.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Ksatriya",
+      "label": "Kṣatriya",
+      "type": "domain_concept",
+      "aliases": [
+        "administrator class",
+        "warrior-ruler"
+      ],
+      "sanskrit_labels": [
+        "kṣatriya"
+      ],
+      "description": "The administrative/ruling class responsible for genuine governance; absent in Kali-yuga per this teaching.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_005",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_007"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Ksatriya"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Concept clearly present.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ChantingHareKrishna",
+      "label": "Chanting Hare Kṛṣṇa",
+      "type": "practice",
+      "aliases": [
+        "Hare Kṛṣṇa mahā-mantra chanting",
+        "saṅkīrtana"
+      ],
+      "sanskrit_labels": [
+        "hare kṛṣṇa"
+      ],
+      "description": "The devotional practice of chanting the Hare Kṛṣṇa mahā-mantra, offered by Caitanya Mahāprabhu as a universal means of spiritual advancement open to all regardless of social status.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ChantingHareKrishna",
+        "Concept_HareKrishnaMahamantra",
+        "Concept_Sankirtana"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Practice clearly present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CaitanyaMahaprabhu",
+      "label": "Caitanya Mahāprabhu",
+      "type": "person",
+      "aliases": [
+        "Lord Caitanya",
+        "Śrī Kṛṣṇa Caitanya"
+      ],
+      "sanskrit_labels": [
+        "Caitanya Mahāprabhu"
+      ],
+      "description": "The founder-ācārya of the saṅkīrtana movement whose special gift is offering chanting of Hare Kṛṣṇa universally, elevating anyone to the highest spiritual platform.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named person clearly present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahmacarini",
+      "label": "Brahmacāriṇī (female celibate student)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "female brahmacārī"
+      ],
+      "sanskrit_labels": [
+        "brahmacāriṇī"
+      ],
+      "description": "A female celibate student order; Prabhupāda states this order does not exist in the Vedic system, where every girl is meant to be married.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_INS_002"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Brahmacarini"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept present; contextual claim regarding its absence.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Government",
+      "label": "Government (genuine vs. artificial)",
+      "type": "domain_concept",
+      "aliases": [
+        "rulership",
+        "state"
+      ],
+      "sanskrit_labels": [],
+      "description": "Genuine government cares for citizens' peace, happiness and spiritual advancement; requires the kṣatriya order. In Kali-yuga, absent genuine kṣatriyas, governance is merely artificial power exercised by force.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_005",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_008"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Government",
+        "Concept_KsatriyaGovernance"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept clearly present and defined.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RealLove",
+      "label": "Real Love (selfless, return-free)",
+      "type": "domain_concept",
+      "aliases": [
+        "prema (context)",
+        "selfless love"
+      ],
+      "sanskrit_labels": [],
+      "description": "Love that expects no return and continues even under ill-treatment or neglect; belongs properly to the spiritual world and is exemplified imperfectly by a mother's love for her child.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_013"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_013"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RealLove",
+        "Concept_Prema",
+        "Concept_SelflessLove"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept clearly defined in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Lust",
+      "label": "Lust (material 'love')",
+      "type": "domain_concept",
+      "aliases": [
+        "kāma (context)",
+        "material desire"
+      ],
+      "sanskrit_labels": [],
+      "description": "Sense-gratification-based attraction masquerading as love in the material world; the basis of male-female material relationships that break down at any discrepancy.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_008",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_011",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_012"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_011"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Spiritual Psychology of Love",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Lust",
+        "Concept_Kama"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept clearly present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SenseGratification",
+      "label": "Sense Gratification",
+      "type": "domain_concept",
+      "aliases": [
+        "indriya-tarpaṇa (context)"
+      ],
+      "sanskrit_labels": [],
+      "description": "The self-centered pursuit of pleasing one's own senses, identified as the actuating principle behind material relationships and the negation of real love.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_012"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_012"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SenseGratification"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept clearly present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RadhaKrishna",
+      "label": "Rādhā-Kṛṣṇa (spiritual love)",
+      "type": "theological_entity",
+      "aliases": [
+        "Rādhā and Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "Rādhā-Kṛṣṇa"
+      ],
+      "description": "The Divine Couple whose exchange in the spiritual world is the origin and perfection of real (romantic) love; a confidential, rasa-sensitive tattva.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_010"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love",
+        "Aesthetics and Divine Art"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RadhaKrishna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Rasa/intimate-līlā-sensitive; requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualWorld",
+      "label": "Spiritual World",
+      "type": "ontological_entity",
+      "aliases": [
+        "transcendental realm",
+        "Vaikuṇṭha/Goloka (context)"
+      ],
+      "sanskrit_labels": [],
+      "description": "The transcendental realm where real love exists without separation, cheating, divorce or sense attraction.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_010"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Soteriology",
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualWorld"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept clearly present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IllicitSexLife",
+      "label": "Illicit Sex Life",
+      "type": "domain_concept",
+      "aliases": [
+        "illicit sex"
+      ],
+      "sanskrit_labels": [],
+      "description": "Sexual activity outside marriage/regulation, identified as an impediment that does not enhance spiritual interests.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_INS_003"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IllicitSexLife"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept clearly present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So those rules and regulation are not now applicable... It is meant for the brāhmaṇas, kṣatriyas, and those are gone. They are finished.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "claim_text": "The varṇāśrama rules and regulations are no longer applicable, because among śūdras there are no such rules; they were meant for the brāhmaṇas and kṣatriyas, who are now finished/gone.",
+      "claim_type": "sociological",
+      "source_text_reference": "S16 para 1",
+      "basis_chunk_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "even though the people are in the status of śūdra, they should be given opportunity for spiritual advancement, and that is Caitanya Mahāprabhu's special gift... 'Chant Hare Kṛṣṇa and gradually realize.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "claim_text": "Even those in śūdra status should be given opportunity for spiritual advancement; Caitanya Mahāprabhu's special gift is that anyone, whatever his social position, can chant Hare Kṛṣṇa and gradually become self-realized.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S16 para 1",
+      "basis_chunk_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with paraphrase of Caitanya Mahāprabhu's teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "at the present moment we cannot strictly follow; neither we are strictly following; neither it is possible to strictly follow. As far as possible, that's all.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "claim_text": "At present the varṇāśrama system cannot be strictly followed and is not being strictly followed; it is applied only as far as possible.",
+      "claim_type": "practical",
+      "source_text_reference": "S16 para 2",
+      "basis_chunk_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Actually, in the Vedic system there is no brahmacāriṇī system... Especially in India, there is no brahmacāriṇī.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "claim_text": "In the Vedic system there is no brahmacāriṇī (female celibate student) order; in India there is no brahmacāriṇī.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S16 para 2-3",
+      "basis_chunk_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "here, in your country, the boys and girls mix very freely, but just to restrict such free mixing, we think that the unmarried girls should remain separately. That is the contemplation.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "claim_text": "Because in the West boys and girls mix very freely, in the Kṛṣṇa society unmarried girls are kept separately as a contextual measure to restrict free mixing.",
+      "claim_type": "practical",
+      "source_text_reference": "S16 para 3",
+      "basis_chunk_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as a contextual measure ('contemplation'); should not be universalized.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Or get yourself married... we do not allow illicit sex life. That is impediment. That will not enhance your spiritual interests.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "claim_text": "Illicit sex life is an impediment that does not enhance one's spiritual interests; therefore one should get married.",
+      "claim_type": "practical",
+      "source_text_reference": "S16 para 4",
+      "basis_chunk_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_004"
+      ],
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_006"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "We say there is no kṣatriya, there is no government. At the present moment, anyone who has got some artificial power, he is government... You get some way or other a little vote, and you become government.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "claim_text": "Because there is no genuine kṣatriya, there is no genuine government; presently anyone with some artificial power (e.g. gained by a little vote) becomes 'government'.",
+      "claim_type": "sociological",
+      "source_text_reference": "S16 government answer",
+      "basis_chunk_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_007"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated in Q&A.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Government means they should be always thinking how the citizens should be peaceful and happy and spiritually advanced. That is government.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "claim_text": "Real government means always thinking about how the citizens can be peaceful, happy and spiritually advanced; present rulers merely exact tax and do not care for the citizens.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S16 government answer",
+      "basis_chunk_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_008"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "in the Kali-yuga, because there is no kṣatriya, where is the government? Śūdra government is no government. Śūdra has no right to govern, but by force they are governing... 'Might is right.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "claim_text": "In Kali-yuga, with no kṣatriya order, śūdra government is no real government; śūdras have no right to govern yet govern by force, on the principle 'might is right'.",
+      "claim_type": "sociological",
+      "source_text_reference": "S16 government answer",
+      "basis_chunk_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_009"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Comparative Philosophy",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is in spiritual world, not in this material... Romantic love is in the spiritual world, Rādhā-Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "claim_text": "Real (romantic) love exists in the spiritual world, as the love between Rādhā and Kṛṣṇa, and not in the material world.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S16 love answer",
+      "basis_chunk_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_010"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love",
+        "Aesthetics and Divine Art"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; touches Rādhā-Kṛṣṇa / rasa (sensitive).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_011",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "In the material world there is no love. It is lust. We are making business under the name of love.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "claim_text": "In the material world there is no real love; what is called love is actually lust, a kind of business conducted under the name of love.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S16 love answer",
+      "basis_chunk_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_011"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_012",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Both of them are actuated by sense gratification. So that is not love... When there is question of sense gratification, that is not love.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "claim_text": "Male-female material attraction is actuated by sense gratification; wherever there is a question of sense gratification, there is no love.",
+      "claim_type": "psychological",
+      "source_text_reference": "S16 love answer",
+      "basis_chunk_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_009"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_012"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Spiritual Psychology of Love",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_013",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "love means if I love you, I don't want any return; Still, I love you... There is no question of return from you. That is real love.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "claim_text": "Real love expects no return: even if one is ill-treated, badly treated or neglected, one still loves, without any question of return — as a mother loves her child without sense gratification.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S16 love answer",
+      "basis_chunk_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_010"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_013"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated definition with the mother-child example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_014",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Because it is based on sense gratification, therefore there is love between a boy and girl, and as soon as there is little discrepancy, there is divorce. They are separated. Because the whole principle was on the basis of lust.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "claim_text": "Because material man-woman relationships are founded on lust/sense gratification, as soon as there is a little discrepancy there is divorce and separation.",
+      "claim_type": "sociological",
+      "source_text_reference": "S16 love answer",
+      "basis_chunk_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_011"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_014"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Psychology",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated causal claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S16 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S16 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S16 para 2-3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S16 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the contextual claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Contextual measure ('contemplation'); flagged not to universalize.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_INS_003",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_IllicitSexLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S16 para 4",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_006"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes avoidance of illicit sex (marry instead).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Instruction is an avoidance instruction toward the concept it warns against.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S16 government answer",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_007"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answer states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S16 government answer",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_008"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda answer defines genuine government.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S16 government answer",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_009"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answer states the critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "Concept_CaitanyaMahaprabhu",
+      "source_node_type": "Concept",
+      "relationship_type": "OFFERS_PRACTICE",
+      "target_node_id": "Concept_ChantingHareKrishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S16 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Caitanya's special gift is the chanting offered to all.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "OFFERS_PRACTICE is a proposed relationship verb; see emergent_discoveries.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S16 love answer",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_010"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answer states the claim; rasa-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_011",
+      "target_node_type": "Claim",
+      "source_text_reference": "S16 love answer",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_011"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda answer states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_012",
+      "target_node_type": "Claim",
+      "source_text_reference": "S16 love answer",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_012"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda answer states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_009",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S16 government answer",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_009"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim refutes the view that current power-based rule is genuine government.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_013",
+      "target_node_type": "Claim",
+      "source_text_reference": "S16 love answer (mother-child)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_013"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Mother-child example illustrates return-free real love.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_011",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S16 love answer",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_011"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim refutes the view that material male-female attraction is love.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S16 Devotee (5) question and Prabhupāda answer",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_010"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "In-segment Q&A: romantic love question answered by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S16 Devotee (4) question and Prabhupāda answer",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_007"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "In-segment Q&A: government question answered by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "source_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S16 full segment",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S16 para 1",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, Montreal, segment 16",
+      "raw_text_pointer": "So those rules and regulation are not now applicable... They are finished.",
+      "short_evidence_phrase": "rules meant for brāhmaṇas, kṣatriyas — those are gone",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct transcript span.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S16 para 1",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, Montreal, segment 16",
+      "raw_text_pointer": "that is Caitanya Mahāprabhu's special gift... 'Chant Hare Kṛṣṇa and gradually realize.'",
+      "short_evidence_phrase": "Caitanya's gift: chant Hare Kṛṣṇa, whatever you are",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct transcript span.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S16 para 2",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, Montreal, segment 16",
+      "raw_text_pointer": "at the present moment we cannot strictly follow... As far as possible, that's all.",
+      "short_evidence_phrase": "cannot strictly follow varṇāśrama now",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct transcript span.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S16 para 2-3",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, Montreal, segment 16",
+      "raw_text_pointer": "in the Vedic system there is no brahmacāriṇī system... the unmarried girls should remain separately.",
+      "short_evidence_phrase": "no brahmacāriṇī in Vedic system; separation contextual",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct transcript span.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S16 para 4",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, Montreal, segment 16",
+      "raw_text_pointer": "Or get yourself married... we do not allow illicit sex life. That is impediment. That will not enhance your spiritual interests.",
+      "short_evidence_phrase": "illicit sex is impediment; get married",
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct transcript span.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S16 government answer",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, Montreal, segment 16",
+      "raw_text_pointer": "there is no kṣatriya, there is no government... anyone who has got some artificial power, he is government.",
+      "short_evidence_phrase": "no kṣatriya, no genuine government",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct transcript span.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S16 government answer",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, Montreal, segment 16",
+      "raw_text_pointer": "Government means they should be always thinking how the citizens should be peaceful and happy and spiritually advanced.",
+      "short_evidence_phrase": "government must care for citizens' welfare",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct transcript span.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S16 government answer",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, Montreal, segment 16",
+      "raw_text_pointer": "Śūdra government is no government. Śūdra has no right to govern, but by force they are governing... 'Might is right.'",
+      "short_evidence_phrase": "śūdra government by force — 'might is right'",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct transcript span.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S16 love answer",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, Montreal, segment 16",
+      "raw_text_pointer": "That is in spiritual world, not in this material... Rādhā-Kṛṣṇa. That is real love.",
+      "short_evidence_phrase": "real love is spiritual — Rādhā-Kṛṣṇa",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct transcript span; rasa-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S16 love answer",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, Montreal, segment 16",
+      "raw_text_pointer": "In the material world there is no love. It is lust. We are making business under the name of love.",
+      "short_evidence_phrase": "material 'love' is lust / business",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct transcript span.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S16 love answer",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, Montreal, segment 16",
+      "raw_text_pointer": "Both of them are actuated by sense gratification. So that is not love... When there is question of sense gratification, that is not love.",
+      "short_evidence_phrase": "sense gratification is not love",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct transcript span.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S16 love answer",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, Montreal, segment 16",
+      "raw_text_pointer": "just like mother loves the child. There is no question of sense gratification... love means if I love you, I don't want any return... That is real love.",
+      "short_evidence_phrase": "real love expects no return (mother-child)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct transcript span.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_EV_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S16 love answer",
+      "canonical_source_reference": "SB 2.1.2-5 lecture, Montreal, segment 16",
+      "raw_text_pointer": "as soon as there is little discrepancy, there is divorce. They are separated. Because the whole principle was on the basis of lust.",
+      "short_evidence_phrase": "discrepancy → divorce → separation (lust-based)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct transcript span.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "scriptural_source_nodes_empty_reason": "No scripture verse was recited, quoted, or paraphrased in this target segment. The input scriptural_citation_candidate 'SB_2_1_2' is the lecture-topic verse (discussed across the lecture) and is NOT quoted within S16; it is therefore not emitted as a scriptural_source_node here. 'Chant Hare Kṛṣṇa' is a reference to the mahā-mantra practice, not a formal scriptural citation.",
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Mother's love for her child",
+      "source_domain": "A mother loving her child without expecting sense gratification or return",
+      "target_domain": "Real love as selfless, return-free love",
+      "analogy_summary": "As a mother loves her child simply for the sake of love, without any question of sense gratification or return, so real love expects nothing in return even under ill-treatment or neglect.",
+      "illustrates_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_013"
+      ],
+      "related_concept_ids": [
+        "Concept_RealLove"
+      ],
+      "source_text_reference": "S16 love answer (mother-child example)",
+      "limitations": "Prabhupāda himself qualifies it as 'a little example' and 'also temporary'; material maternal love still occurs within the material world and is not the perfect (spiritual) love of Rādhā-Kṛṣṇa.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit example used to illustrate return-free love; limitation stated by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Material man-woman attraction is love",
+      "view_summary": "The view that the attraction between a boy and a girl in the material world is genuine love.",
+      "who_or_what_holds_view": "General/material conception of romantic love",
+      "refuted_by_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_011",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_012"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_013",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_010"
+      ],
+      "source_text_reference": "S16 love answer",
+      "refutation_reason": "Material male-female attraction is actuated by sense gratification; where there is sense gratification there is no love — it is lust, not love.",
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly refuted in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Present power-based rule is genuine government",
+      "view_summary": "The view that whoever obtains power (e.g. by winning a little vote or by force) constitutes real government.",
+      "who_or_what_holds_view": "Modern/materialist conception of government",
+      "refuted_by_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_009",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_007"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_008"
+      ],
+      "source_text_reference": "S16 government answer",
+      "refutation_reason": "Genuine government requires the kṣatriya order and cares for citizens' peace, happiness and spiritual advancement; śūdra rule by force ('might is right') is no real government.",
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Comparative Philosophy",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly refuted in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Breakdown of lust-based material relationship",
+      "process_type": "causal_sequence",
+      "source_text_reference": "S16 love answer",
+      "central_claim_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_014",
+      "related_concept_ids": [
+        "Concept_Lust",
+        "Concept_SenseGratification"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Psychology",
+        "Spiritual Psychology of Love"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_PC_001_STEP_001",
+          "step_label": "attraction on basis of lust",
+          "step_description": "A boy and girl are attracted to each other on the basis of lust / sense gratification.",
+          "source_text_reference": "S16 love answer",
+          "related_concept_ids": [
+            "Concept_Lust",
+            "Concept_SenseGratification"
+          ],
+          "leads_to_step_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_PC_001_STEP_002",
+          "step_label": "little discrepancy arises",
+          "step_description": "A small discrepancy or disagreement arises in the relationship.",
+          "source_text_reference": "S16 love answer",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_PC_001_STEP_003",
+          "step_label": "divorce / separation",
+          "step_description": "There is divorce and the couple is separated, because the whole basis was lust rather than love.",
+          "source_text_reference": "S16 love answer",
+          "related_concept_ids": [
+            "Concept_Lust"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit causal sequence stated in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Whatever one's social position, one should chant Hare Kṛṣṇa and gradually become self-realized — the opportunity for spiritual advancement is open to all through Caitanya Mahāprabhu's gift.",
+      "basis_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_ChantingHareKrishna",
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "source_text_reference": "S16 para 1",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "sadhana"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit practice instruction (Caitanya's method).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "In the Western context, to restrict free mixing of boys and girls, unmarried girls should remain separately in the Kṛṣṇa society.",
+      "basis_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Brahmacarini"
+      ],
+      "source_text_reference": "S16 para 3",
+      "application_domains": [
+        "temple_management",
+        "devotee_training"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit but contextual ('that is the contemplation'); must not be universalized without review.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not engage in illicit sex life, which is an impediment to spiritual advancement; get married instead.",
+      "basis_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_IllicitSexLife"
+      ],
+      "source_text_reference": "S16 para 4",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "sadhana"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit avoidance instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "stories_or_events_empty_reason": "No narrative, incident, dialogue-context episode, personal anecdote, historical event, or līlā reference is narrated within this target segment. The teachings here are philosophical/argumentative and the sole comparison used (mother loving her child) is an analogy, captured under analogies rather than as a story/event.",
+  "domain_tags": [
+    "Sociology",
+    "Dharma and Duty",
+    "Leadership and Political Science",
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Spiritual Psychology of Love",
+    "Ethics and Character",
+    "Psychology",
+    "Theology / Bhagavat-tattva",
+    "Comparative Philosophy",
+    "Aesthetics and Divine Art",
+    "Preaching and Mission Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_FLAG_001",
+      "topic": "Rādhā-Kṛṣṇa / rasa-tattva referenced as origin of real romantic love",
+      "related_node_ids": [
+        "Concept_RadhaKrishna",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_010",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_IC_008"
+      ],
+      "sensitivity": "very_high",
+      "senior_review_required": true,
+      "reason": "Intimate līlā / rasa is a confidential topic (Prabhupāda himself notes elsewhere in the lecture that Rādhā-Kṛṣṇa is very confidential); all nodes touching it must carry senior_review_required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW"
+    },
+    {
+      "flag_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_FLAG_002",
+      "topic": "Contextual social instructions (separation of unmarried girls; śūdra society)",
+      "related_node_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_005",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_INS_002"
+      ],
+      "sensitivity": "medium",
+      "senior_review_required": false,
+      "reason": "Contextual/time-and-place instruction; must not be universalized as absolute doctrine.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_GAP_001",
+      "gap_type": "input_citation_candidate_not_present_in_segment",
+      "description": "Input provided scriptural_citation_candidate 'SB_2_1_2' (detected_from_segment_text), but SB 2.1.2 is the lecture-topic verse and is NOT actually recited, quoted, or paraphrased within target segment S16. No scriptural_source_node emitted for it. Reconciliation: input candidate treated as mis-detected for this segment.",
+      "severity": "low",
+      "action_taken": "flagged; not emitted as scriptural_source_node"
+    },
+    {
+      "gap_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_GAP_002",
+      "gap_type": "timestamps_unavailable",
+      "description": "timestamp_start/timestamp_end are null; timestamp_status PENDING_ALIGNMENT. Stable segment-prefixed IDs used so later alignment needs no re-extraction; confidence not penalized.",
+      "severity": "low",
+      "action_taken": "recorded; no penalty applied"
+    },
+    {
+      "gap_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_GAP_003",
+      "gap_type": "char_offsets_unavailable",
+      "description": "char_start/char_end not supplied by input; segment identity preserved via segment_id/segment_index and delimiters.",
+      "severity": "low",
+      "action_taken": "recorded"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "warning_type": "SEGMENT_METADATA_MISMATCH",
+      "issue": "Input metadata field has_audience_qa is false, but the target segment contains two audience question turns (Devotee 4 on government; Devotee 5 on romantic love) each answered in-segment by Prabhupāda. Modeled as question_nodes/answer_nodes accordingly.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "warning_type": "PROPOSED_RELATIONSHIP_VERB_USED",
+      "relationship_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_010",
+      "issue": "Relationship type OFFERS_PRACTICE is not in the controlled vocabulary; used provisionally and logged under emergent_discoveries.proposed_relationship_types. Closest existing: PRESCRIBES.",
+      "review_priority": "P2_MEDIUM"
+    },
+    {
+      "warning_type": "SENSITIVE_TOPIC_PRESENT",
+      "issue": "Rādhā-Kṛṣṇa / rasa referenced; associated nodes carry senior_review_required=true and NEEDS_SENIOR_REVIEW.",
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": [
+      "OFFERS_PRACTICE relationship verb is provisional (proposed); resolve against controlled vocabulary or map to PRESCRIBES during review.",
+      "Concept IDs are merge_candidates pending global registry resolution."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 4,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 3,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Relationship verb OFFERS_PRACTICE is provisional (see emergent_discoveries).",
+      "Rādhā-Kṛṣṇa/rasa nodes require senior review.",
+      "Input has_audience_qa=false contradicts presence of Q&A in segment."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T002",
+      "question_text_or_pointer": "Devotee (4): about the present government in the world (question left incomplete before Prabhupāda answered).",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S16 T002",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Incomplete audience question; intent (present-day government) resolvable from Prabhupāda's answer.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T004",
+      "question_text_or_pointer": "Devotee (5): Indian literature/movies deal with romantic love, but Indian religious literature seems to have no place for it — is there a place for romantic love? What is it?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S16 T004",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Clear audience question answered in-segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "answered_by_turn_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T003",
+      "speaker": "Śrīla Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_007",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_008",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_009"
+      ],
+      "answer_scope": "general_teaching",
+      "source_text_reference": "S16 government answer",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answer clearly attributed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "681023_SB_2_1_2_MONTREAL_S16"
+      ],
+      "answered_by_turn_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_T005",
+      "speaker": "Śrīla Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_010",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_011",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_012",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_013",
+        "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_014"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S16 love answer",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda answer clearly attributed; rasa-sensitive (Rādhā-Kṛṣṇa).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_010",
+      "to_segment_id": "681023_SB_2_1_2_MONTREAL_S17",
+      "to_reference_hint": "S17 continues the romantic-love answer: 'in the material world there is no love... real love is in the spiritual. That is Rādhā-Kṛṣṇa.'",
+      "evidence_span_or_pointer": "S16: 'Romantic love is in the spiritual world, Rādhā-Kṛṣṇa' → continued in S17.",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Answer clearly continues into the next segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_XL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_CL_001",
+      "to_segment_id": "681023_SB_2_1_2_MONTREAL_S15",
+      "to_reference_hint": "S15 discusses that varṇāśrama rules apply to brāhmaṇas/kṣatriyas who are now gone/finished; S16 opens 'So those rules and regulation are not now applicable'.",
+      "evidence_span_or_pointer": "S16 opening 'So those rules...' refers back to the varṇāśrama discussion in S15.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Anaphoric 'those rules' points back to S15.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One provisional relationship verb (OFFERS_PRACTICE, ācārya offering a universally-available practice) is proposed; no new domains, node subtypes, or chunk/claim types were needed for this segment.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "OFFERS_PRACTICE",
+        "description": "An ācārya/authoritative person makes a spiritual practice universally available to all classes of people as a gift.",
+        "direction_rule": "acarya_or_authority -> practice_offered_to_all",
+        "closest_existing_relationship_type": "PRESCRIBES",
+        "reason_for_addition": "PRESCRIBES implies obligation to a specific recipient; here Caitanya Mahāprabhu freely OFFERS the chanting to everyone regardless of qualification. The universal-gift nuance is not captured by PRESCRIBES. Reviewer may still choose to map it to PRESCRIBES.",
+        "example_edges_in_this_target_segment": [
+          "Concept_CaitanyaMahaprabhu OFFERS_PRACTICE Concept_ChantingHareKrishna"
+        ],
+        "source_text_reference": "S16 para 1",
+        "evidence_span_or_pointer": "'that is Caitanya Mahāprabhu's special gift... Chant Hare Kṛṣṇa and gradually realize.'",
+        "confidence_score_percent": 60,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16_OBS_001",
+        "observation": "The segment links a political-science teaching (no kṣatriya → no genuine government) with an eschatological/cosmological premise (Kali-yuga makes everyone śūdra), i.e. a cross-domain causal bridge from cosmic age to governance quality.",
+        "why_not_captured": "Registered domains treat Cosmology and Leadership/Political Science separately; the causal dependency (yuga determines governance legitimacy) is a cross-domain edge not modeled as a first-class link.",
+        "suggested_handling": "cross_verse_link",
+        "source_text_reference": "S16 government answer",
+        "evidence_span_or_pointer": "'in the Kali-yuga, because there is no kṣatriya, where is the government?'",
+        "confidence_score_percent": 55,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_681023_SB_2_1_2_MONTREAL_S16",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Structural node IDs, chunk/claim/relationship/evidence/analogy/refuted-view/process-chain/instruction/question/answer/link IDs use the LECTURE_681023_SB_2_1_2_MONTREAL_S16 prefix. Concept node IDs use canonical global registry style (Concept_*) as required for the shared registry and are marked merge_candidate."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LECTURE_681023_SB_2_1_2_MONTREAL_S16_REL_010 (proposed verb OFFERS_PRACTICE)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Romantic love located in Rādhā-Kṛṣṇa (rasa/intimate-līlā confidential topic)"
+    ],
+    "risk_level": "high",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present the Rādhā-Kṛṣṇa reference as Prabhupāda's own statement that perfect, selfless love has its origin in the transcendental realm, flagged as a confidential topic requiring qualified presentation; avoid detailed rasa exposition in general/public retrieval.",
+    "notes": "The material-love-is-lust and śūdra-government critiques are source-grounded and not doctrinally risky; the sole high-risk item is the Rādhā-Kṛṣṇa/rasa reference, already carrying senior_review_required."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve provisional relationship verb OFFERS_PRACTICE against controlled vocabulary or map to PRESCRIBES.",
+      "Senior review of all Rādhā-Kṛṣṇa/rasa-touching nodes before any canonical or public use."
+    ],
+    "minor_improvements": [
+      "Reconcile input metadata has_audience_qa=false with the actual in-segment Q&A.",
+      "Add char offsets/timestamps at later alignment stage."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

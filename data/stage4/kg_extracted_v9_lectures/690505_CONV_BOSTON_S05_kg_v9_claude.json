@@ -1,0 +1,4090 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_690505_CONV_BOSTON_S05",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 90,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "690505_CONV_BOSTON_S05",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "690505_CONV_BOSTON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "690505_CONV_BOSTON",
+    "lecture_id": "690505_CONV_BOSTON",
+    "title": "Lecture [partially recorded]",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "690505_CONV_BOSTON_S05",
+    "segment_index": 5,
+    "total_segments": 10,
+    "previous_segment_id": "690505_CONV_BOSTON_S04",
+    "next_segment_id": "690505_CONV_BOSTON_S06",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 690505_CONV_BOSTON_S05>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 690505_CONV_BOSTON_S05>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "general_address",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "inferred_from_context",
+    "lecture_category_confidence_score_percent": 60,
+    "lecture_basis_confidence_score_percent": 65,
+    "occasion_context_confidence_score_percent": 0,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": null,
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk; Sanskrit term sac-cid-ānanda-vigraha and a darśana term quoted within.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Multiple (disciples Brahmānanda, Devānanda; Śrīla Prabhupāda prompt)",
+    "author_attribution": "Target segment teaching is spoken by disciples (Brahmānanda continuing, then Devānanda); only one short logistical prompt is spoken by Śrīla Prabhupāda.",
+    "section_type": "lecture_segment",
+    "date": "1969-05-05",
+    "place": "Boston",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "690505_CONV_BOSTON_S05",
+    "canonical_source_reference": "Conversation, Boston, May 5 1969, Segment 5",
+    "raw_text_ref": "690505_CONV_BOSTON_S05 target segment",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "690505_CONV_BOSTON",
+    "lecture_title": "Lecture [partially recorded]",
+    "date_iso": "1969-05-05",
+    "location": "Boston",
+    "primary_speaker": "Disciples (Brahmānanda, Devānanda); Prabhupāda prompt",
+    "segment_id": "690505_CONV_BOSTON_S05",
+    "segment_index": 5,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "So Kṛṣṇa is presenting to us a darśana of humility ... able to come to the final conclusion of how to bring about that eternal blissful feeling which he so much desires and neither is he able to advise anybody else as to what the cause of all causes is and as to how he can attain himself that realm of unalloyed happiness.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 60,
+    "speaker_turns": [
+      {
+        "turn_id": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+        "speaker": "Brahmānanda",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "teaching",
+        "authority_code": "D2",
+        "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+        "utterance_authority_role": "other",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So Kṛṣṇa is presenting to us a darśana of humility ... That we are parts and parcels eternal servitors of the Personality of Godhead.",
+        "source_text_reference": "690505_CONV_BOSTON_S05 (continuation of Brahmānanda's talk begun in S04)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "LECTURE_690505_CONV_BOSTON_S05_ST_002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Devananda you can speak something.",
+        "source_text_reference": "690505_CONV_BOSTON_S05 Prabhupāda prompt",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "LECTURE_690505_CONV_BOSTON_S05_ST_003",
+        "speaker": "Devānanda",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": "D2",
+        "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "This platform of God consciousness for being re-united with the absolute truth. Being fixed on the eternal natural position of the soul as sac-cid-ānanda-vigraha ... as to how he can attain himself that realm of unalloyed happiness.",
+        "source_text_reference": "690505_CONV_BOSTON_S05 Devānanda turn",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "690505_CONV_BOSTON_S05",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "node_type": "LectureSegment",
+      "label": "Boston Conversation 1969-05-05, Segment 5",
+      "work_id": "690505_CONV_BOSTON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "parent_node_id": "690505_CONV_BOSTON",
+      "source_text_reference": "690505_CONV_BOSTON_S05",
+      "canonical_source_reference": "Conversation, Boston, May 5 1969, Segment 5",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "other",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity is explicitly delimited by markers.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "node_type": "SpeakerTurn",
+      "label": "Brahmānanda teaching turn (continuation)",
+      "work_id": "690505_CONV_BOSTON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "parent_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_text_reference": "690505_CONV_BOSTON_S05 opening paragraphs",
+      "canonical_source_reference": "Conversation, Boston, May 5 1969, Segment 5",
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "utterance_authority_role": "other",
+      "senior_review_required": true,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Speaker inferred as Brahmānanda from S04 continuity; the input turn metadata mislabeled this block as Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda prompt",
+      "work_id": "690505_CONV_BOSTON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "parent_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_text_reference": "690505_CONV_BOSTON_S05 'Devananda you can speak something.'",
+      "canonical_source_reference": "Conversation, Boston, May 5 1969, Segment 5",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker; logistical prompt only, no claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_003",
+      "node_type": "SpeakerTurn",
+      "label": "Devānanda reading/teaching turn",
+      "work_id": "690505_CONV_BOSTON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "parent_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_text_reference": "690505_CONV_BOSTON_S05 Devānanda turn",
+      "canonical_source_reference": "Conversation, Boston, May 5 1969, Segment 5",
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "utterance_authority_role": "reader_context",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit Devānanda speaker marker; disciple recitation, not Prabhupāda's words.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_690505_CONV_BOSTON_S05_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So Kṛṣṇa is presenting to us a darśana of humility, that you have to give up your vain pursuits and give up your pride and you must surrender to Him.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "parent_ref": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "So Kṛṣṇa is presenting to us a darśana of humility, that you have to give up your vain pursuits and give up your pride and you must surrender to Him.",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "summary": "Kṛṣṇa presents a teaching of humility: give up pride and vain pursuits and surrender to Him.",
+      "answers_questions": [
+        "What attitude does Kṛṣṇa require of us?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Clear text but spoken by a disciple (not Prabhupāda); authority tier uncertain.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690505_CONV_BOSTON_S05_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "He is not begging for your attention in the way that somebody wants some money, some false teacher is begging. He is complete in Himself and what He wants only is your love.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "parent_ref": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "He is not begging for your attention in the way that somebody wants some money, some false teacher is begging. He is complete in Himself and what He wants only is your love.",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "summary": "Kṛṣṇa is complete in Himself and desires only love, unlike a false teacher who begs for money/attention.",
+      "answers_questions": [
+        "Does God need anything from us?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_REL_002",
+        "LECTURE_690505_CONV_BOSTON_S05_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple speech; theological statement about Kṛṣṇa's completeness needs senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690505_CONV_BOSTON_S05_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "If you can find out the secret and find out somebody who can teach you that secret, the art of love of God then your life will become perfect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "parent_ref": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "If you can find out the secret and find out somebody who can teach you that secret, the art of love of God then your life will become perfect.",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "summary": "Learning the art of love of God from one who knows the secret perfects one's life.",
+      "answers_questions": [
+        "How does life become perfect?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple speech; clear statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690505_CONV_BOSTON_S05_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So Kṛṣṇa kindly sends a spiritual master and if we can turn our ear to Him and listen with a submissive attitude and not really challenging state of mind then we can appreciate the presentation of the absolute truth.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "parent_ref": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "So Kṛṣṇa kindly sends a spiritual master and if we can turn our ear to Him and listen with a submissive attitude and not really challenging state of mind then we can appreciate the presentation of the absolute truth.",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 2",
+      "summary": "Kṛṣṇa sends a spiritual master; submissive, non-challenging hearing enables appreciation of the absolute truth.",
+      "answers_questions": [
+        "How should one hear the absolute truth?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_REL_005",
+        "LECTURE_690505_CONV_BOSTON_S05_REL_021"
+      ],
+      "process_chain_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple speech touching guru-tattva; needs senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690505_CONV_BOSTON_S05_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Because the realised soul takes dictation from the Personality of Godhead directly without any distortion he makes no addition or subtraction according to his own imagination but presents the absolute truth just as it is.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "parent_ref": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Because the realised soul takes dictation from the Personality of Godhead directly without any distortion he makes no addition or subtraction according to his own imagination but presents the absolute truth just as it is an eternally being presented by the Personality of Godhead Kṛṣṇa Himself.",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 2",
+      "summary": "The realized soul transmits the absolute truth exactly as received from Kṛṣṇa, without addition or subtraction.",
+      "answers_questions": [
+        "Why is the realized soul's presentation reliable?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_REL_006"
+      ],
+      "process_chain_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple speech on paramparā transmission; needs senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690505_CONV_BOSTON_S05_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "And so we can accept it from him and make no error, just as a child can accept from his mother, 'What is this?' 'This is a watch.' So we can also accept what is the absolute truth? -Kṛṣṇa from the realised soul.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "parent_ref": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "And so we can accept it from him and make no error, just as a child can accept from his mother, 'What is this?' 'This is a watch.' So we can also accept what is the absolute truth? -Kṛṣṇa from the realised soul and the realised soul has no other business in this world except to deliver the fallen souls back home to Kṛṣṇa which is tantamount to delivering Kṛṣṇa to them.",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 3",
+      "summary": "We can accept the absolute truth (Kṛṣṇa) from the realized soul without error, as a child accepts knowledge from its mother; the realized soul's only business is to deliver fallen souls to Kṛṣṇa.",
+      "answers_questions": [
+        "How can we know the absolute truth without error?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_006",
+        "LECTURE_690505_CONV_BOSTON_S05_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_REL_007",
+        "LECTURE_690505_CONV_BOSTON_S05_REL_008",
+        "LECTURE_690505_CONV_BOSTON_S05_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple speech containing an analogy and guru-tattva content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690505_CONV_BOSTON_S05_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So you have to be willing to accept Kṛṣṇa and Kṛṣṇa is already willing to accept you.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "parent_ref": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "So you have to be willing to accept Kṛṣṇa and Kṛṣṇa is already willing to accept you.",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 3",
+      "summary": "Kṛṣṇa is already willing to accept the living entity; one need only be willing to accept Him.",
+      "answers_questions": [
+        "What is required from our side to come to Kṛṣṇa?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 73,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple speech; clear statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690505_CONV_BOSTON_S05_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The Lord can satisfy all our desires it is described in the Vedas as satisfying fully all the desires of all beings from time immemorial. So whatever you want you can get it from the Personality of Godhead He is supplying everything to everyone.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "parent_ref": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "The Lord can satisfy all our desires it is described in the Vedas as satisfying fully all the desires of all beings from time immemorial. So whatever you want you can get it from the Personality of Godhead He is supplying everything to everyone.",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 4",
+      "summary": "As described in the Vedas, the Lord satisfies all the desires of all beings from time immemorial; everything can be obtained from Him.",
+      "answers_questions": [
+        "Can the Lord fulfill our desires?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_REL_011",
+        "LECTURE_690505_CONV_BOSTON_S05_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple paraphrase of an unnamed Vedic statement; reference not explicit.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690505_CONV_BOSTON_S05_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "And in such consciousness we can live this life peacefully, happily, in ecstatic joyous consciousness without making any error in our life ... That we are parts and parcels eternal servitors of the Personality of Godhead.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "parent_ref": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 9,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "And in such consciousness we can live this life peacefully, happily, in ecstatic joyous consciousness without making any error in our life. Without wasting our time, losing all doubt as to the mission of our life and come to the steady conclusion of intelligence. That we are parts and parcels eternal servitors of the Personality of Godhead.",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 5",
+      "summary": "In Kṛṣṇa consciousness one lives peacefully and joyfully, reaching the firm conclusion that we are eternal parts and parcels / servitors of the Personality of Godhead.",
+      "answers_questions": [
+        "What is the result of accepting Kṛṣṇa's love?",
+        "What is our constitutional position?"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Consciousness Studies",
+        "Soteriology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple speech on jīva-tattva (constitutional position); needs senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690505_CONV_BOSTON_S05_IC_010",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This platform of God consciousness ... Being fixed on the eternal natural position of the soul as sac-cid-ānanda-vigraha ... cannot be realised ... cannot be understood or approached by force of mind or intelligence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "parent_ref": "LECTURE_690505_CONV_BOSTON_S05_ST_003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 10,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "This platform of God consciousness for being re-united with the absolute truth. Being fixed on the eternal natural position of the soul as sac-cid-ānanda-vigraha, in full blissful knowledge. In perfect form as a servitor of the Supreme Personality of Godhead cannot be realised by the attempt of exploration of the central role and cannot be understood or approached by force of mind or intelligence.",
+      "source_text_reference": "690505_CONV_BOSTON_S05 Devānanda turn para 1",
+      "summary": "God consciousness — the soul's eternal position as sac-cid-ānanda-vigraha and servitor of the Supreme — cannot be realized by the force of mind or intelligence.",
+      "answers_questions": [
+        "Can God consciousness be reached by mental effort?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy",
+        "Jīva-tattva"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_011"
+      ],
+      "relationship_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_REL_014",
+        "LECTURE_690505_CONV_BOSTON_S05_REL_016",
+        "LECTURE_690505_CONV_BOSTON_S05_REL_020"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple recitation touching jīva-tattva and sac-cid-ānanda-vigraha; needs senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690505_CONV_BOSTON_S05_IC_011",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So nobody who is willing to spend his lifetime in a false and illusory fading pursuits of this world is able to come to the final conclusion of how to bring about that eternal blissful feeling ... nor advise anybody else as to what the cause of all causes is.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "parent_ref": "LECTURE_690505_CONV_BOSTON_S05_ST_003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 11,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "So nobody who is willing to spend his lifetime in a false and illusory fading pursuits of this world is able to come to the final conclusion of how to bring about that eternal blissful feeling which he so much desires and neither is he able to advise anybody else as to what the cause of all causes is and as to how he can attain himself that realm of unalloyed happiness.",
+      "source_text_reference": "690505_CONV_BOSTON_S05 Devānanda turn para 2",
+      "summary": "One absorbed in illusory worldly pursuits can neither reach the final conclusion about eternal happiness nor advise others about the cause of all causes.",
+      "answers_questions": [
+        "Can a materially absorbed person find or teach the ultimate truth?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology",
+        "Psychology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_012"
+      ],
+      "relationship_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple recitation; clear statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_690505_CONV_BOSTON_S05_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "darśana",
+      "legacy_transliteration": "darshana",
+      "base_form": "darśana",
+      "english_gloss": "vision, teaching, philosophical presentation (here: 'a darśana of humility')",
+      "grammar_note": null,
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Humility"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly spoken Sanskrit term.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_690505_CONV_BOSTON_S05_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "sac-cid-ānanda-vigraha",
+      "legacy_transliteration": "sac-cid-ananda-vigraha",
+      "base_form": "sac-cid-ānanda-vigraha",
+      "english_gloss": "form of eternity, knowledge and bliss (the eternal spiritual form)",
+      "grammar_note": "Compound: sat (eternity) + cit (knowledge) + ānanda (bliss) + vigraha (form).",
+      "source_text_reference": "690505_CONV_BOSTON_S05 Devānanda turn",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "sat",
+        "cit",
+        "ānanda",
+        "vigraha"
+      ],
+      "related_concepts": [
+        "Concept_SaccidanandaVigraha",
+        "Concept_JivaEternalServitor"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly spoken compound term; alludes to Brahma-saṁhitā 5.1.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KrishnaPersonalityOfGodhead",
+      "label": "Kṛṣṇa, the Personality of Godhead",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "Personality of Godhead",
+        "the Lord",
+        "Supreme Personality of Godhead"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Supreme Lord, complete in Himself, who desires only the living entity's love and willingly accepts the surrendered soul.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_PersonalityOfGodhead",
+        "Concept_SupremeLord"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Humility",
+      "label": "Humility",
+      "type": "state",
+      "aliases": [
+        "darśana of humility",
+        "giving up pride"
+      ],
+      "sanskrit_labels": [
+        "darśana"
+      ],
+      "description": "The humble disposition of giving up pride and vain pursuits, which Kṛṣṇa presents as a prerequisite for surrender.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_690505_CONV_BOSTON_S05_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_INS_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Humility"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear concept in text.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SurrenderToKrishna",
+      "label": "Surrender to Kṛṣṇa",
+      "type": "practice",
+      "aliases": [
+        "surrender",
+        "self-surrender"
+      ],
+      "sanskrit_labels": [],
+      "description": "Giving up pride and vain pursuits and surrendering to Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Surrender",
+        "Concept_Saranagati"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear concept in text.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LoveOfGod",
+      "label": "Love of God (the art of love of God)",
+      "type": "state",
+      "aliases": [
+        "art of love of God",
+        "love of Kṛṣṇa",
+        "prema"
+      ],
+      "sanskrit_labels": [],
+      "description": "The secret art of loving God, the learning of which perfects one's life and which is the sole thing Kṛṣṇa desires.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LoveOfGod",
+        "Concept_Prema"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 74,
+      "confidence_band": "low",
+      "confidence_reason": "Prema is a sensitive topic; disciple speech.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BonaFideSpiritualMaster",
+      "label": "Bona fide spiritual master",
+      "type": "person",
+      "aliases": [
+        "spiritual master",
+        "guru"
+      ],
+      "sanskrit_labels": [],
+      "description": "The spiritual master whom Kṛṣṇa kindly sends and through whom the absolute truth is presented.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_INS_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualMaster",
+        "Concept_Guru"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 74,
+      "confidence_band": "low",
+      "confidence_reason": "Guru-tattva sensitive; disciple speech.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RealizedSoul",
+      "label": "Realized soul",
+      "type": "person",
+      "aliases": [
+        "realised soul"
+      ],
+      "sanskrit_labels": [],
+      "description": "The self-realized teacher who transmits the absolute truth exactly as received from Kṛṣṇa and whose only business is to deliver fallen souls back to Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_005",
+        "LECTURE_690505_CONV_BOSTON_S05_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RealizedSoul",
+        "Concept_SelfRealizedSoul"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 74,
+      "confidence_band": "low",
+      "confidence_reason": "Guru-tattva adjacent; disciple speech.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AbsoluteTruth",
+      "label": "Absolute Truth",
+      "type": "theological_entity",
+      "aliases": [
+        "the absolute truth",
+        "cause of all causes"
+      ],
+      "sanskrit_labels": [],
+      "description": "The ultimate truth, identified here as Kṛṣṇa, presented as it is by the Personality of Godhead and His realized representative.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AbsoluteTruth"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear concept; theological.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SubmissiveHearing",
+      "label": "Submissive hearing",
+      "type": "practice",
+      "aliases": [
+        "turning the ear",
+        "non-challenging hearing"
+      ],
+      "sanskrit_labels": [],
+      "description": "Hearing the absolute truth with a submissive, non-challenging attitude, which enables genuine appreciation of it.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_INS_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SubmissiveHearing",
+        "Concept_Sravanam"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear concept in text.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_JivaEternalServitor",
+      "label": "Living entity as eternal part and parcel / servitor of God",
+      "type": "theological_entity",
+      "aliases": [
+        "parts and parcels",
+        "eternal servitor",
+        "constitutional position"
+      ],
+      "sanskrit_labels": [],
+      "description": "The soul's eternal constitutional position as a part and parcel and eternal servitor of the Personality of Godhead.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_690505_CONV_BOSTON_S05_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_010"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_JivaEternalServant",
+        "Concept_PartAndParcel"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 74,
+      "confidence_band": "low",
+      "confidence_reason": "Jīva-tattva sensitive; disciple speech.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SaccidanandaVigraha",
+      "label": "Sac-cid-ānanda-vigraha",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "eternal form of knowledge and bliss"
+      ],
+      "sanskrit_labels": [
+        "sac-cid-ānanda-vigraha"
+      ],
+      "description": "The eternal spiritual form of eternity, knowledge and bliss; used here for the soul's eternal natural position as servitor of the Supreme.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_690505_CONV_BOSTON_S05_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_011"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Jīva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SaccidanandaVigraha"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Sanskrit term from Brahma-saṁhitā applied by a disciple to the soul's position; needs review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MentalSpeculation",
+      "label": "Mental speculation / force of mind and intelligence",
+      "type": "refuted_view",
+      "aliases": [
+        "force of mind or intelligence",
+        "speculation"
+      ],
+      "sanskrit_labels": [],
+      "description": "The attempt to realize the absolute truth by the force of mind and intelligence, held here to be incapable of attaining God consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_011"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MentalSpeculation"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 74,
+      "confidence_band": "low",
+      "confidence_reason": "Clear concept presented as an inadequate method.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FalseTeacher",
+      "label": "False teacher who begs for money/attention",
+      "type": "refuted_view",
+      "aliases": [
+        "false teacher"
+      ],
+      "sanskrit_labels": [],
+      "description": "A false/cheating teacher who begs for attention or money, contrasted with Kṛṣṇa who is complete and desires only love.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FalseTeacher"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Contrast concept used rhetorically by disciple.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_690505_CONV_BOSTON_S05_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So Kṛṣṇa is presenting to us a darśana of humility, that you have to give up your vain pursuits and give up your pride and you must surrender to Him.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "claim_text": "Kṛṣṇa presents a teaching of humility whereby one must give up pride and vain pursuits and surrender to Him.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "basis_chunk_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Spoken by a disciple (Brahmānanda), not Prabhupāda; authority tier uncertain.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690505_CONV_BOSTON_S05_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He is not begging for your attention in the way that somebody wants some money, some false teacher is begging. He is complete in Himself and what He wants only is your love.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "claim_text": "Kṛṣṇa is complete in Himself and desires only the living entity's love; He does not beg like a false teacher who wants money or attention.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "basis_chunk_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple speech; Kṛṣṇa-tattva statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690505_CONV_BOSTON_S05_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If you can find out the secret and find out somebody who can teach you that secret, the art of love of God then your life will become perfect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "claim_text": "Finding one who can teach the secret art of love of God, and learning it, makes one's life perfect.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "basis_chunk_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple speech.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690505_CONV_BOSTON_S05_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So Kṛṣṇa kindly sends a spiritual master and if we can turn our ear to Him and listen with a submissive attitude and not really challenging state of mind then we can appreciate the presentation of the absolute truth.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "claim_text": "Kṛṣṇa kindly sends a spiritual master, and by hearing with a submissive, non-challenging attitude one can appreciate the presentation of the absolute truth.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 2",
+      "basis_chunk_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple speech touching guru-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690505_CONV_BOSTON_S05_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Because the realised soul takes dictation from the Personality of Godhead directly without any distortion he makes no addition or subtraction according to his own imagination but presents the absolute truth just as it is.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "claim_text": "The realized soul takes dictation directly from the Personality of Godhead and presents the absolute truth as it is, without addition, subtraction or distortion.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 2",
+      "basis_chunk_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple speech on paramparā transmission.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690505_CONV_BOSTON_S05_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "And so we can accept it from him and make no error, just as a child can accept from his mother ... So we can also accept what is the absolute truth? -Kṛṣṇa from the realised soul.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "claim_text": "One can accept the absolute truth (Kṛṣṇa) from the realized soul without error, just as a child accepts knowledge from its mother.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 3",
+      "basis_chunk_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_IC_006"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple speech supported by an analogy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690505_CONV_BOSTON_S05_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the realised soul has no other business in this world except to deliver the fallen souls back home to Kṛṣṇa which is tantamount to delivering Kṛṣṇa to them.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "claim_text": "The realized soul's only business is to deliver fallen souls back home to Kṛṣṇa, which is tantamount to delivering Kṛṣṇa to them.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 3",
+      "basis_chunk_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Epistemology"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple speech on the mission of the realized soul.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690505_CONV_BOSTON_S05_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So you have to be willing to accept Kṛṣṇa and Kṛṣṇa is already willing to accept you.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "claim_text": "Kṛṣṇa is already willing to accept the living entity; one need only become willing to accept Him.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 3",
+      "basis_chunk_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_007"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 73,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple speech; clear statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690505_CONV_BOSTON_S05_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The Lord can satisfy all our desires it is described in the Vedas as satisfying fully all the desires of all beings from time immemorial. So whatever you want you can get it from the Personality of Godhead.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "claim_text": "As described in the Vedas, the Lord fully satisfies the desires of all beings from time immemorial; whatever one wants can be obtained from the Personality of Godhead.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 4",
+      "basis_chunk_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_IC_008"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_008"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple paraphrase of an unnamed Vedic statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690505_CONV_BOSTON_S05_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "come to the steady conclusion of intelligence. That we are parts and parcels eternal servitors of the Personality of Godhead.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "claim_text": "In Kṛṣṇa consciousness one lives peacefully and joyfully and reaches the firm conclusion that we are eternal parts and parcels and servitors of the Personality of Godhead.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 5",
+      "basis_chunk_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_IC_009"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_009"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Soteriology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple speech on jīva-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690505_CONV_BOSTON_S05_CL_011",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Being fixed on the eternal natural position of the soul as sac-cid-ānanda-vigraha ... cannot be realised ... cannot be understood or approached by force of mind or intelligence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "claim_text": "God consciousness — being fixed in the soul's eternal position as sac-cid-ānanda-vigraha and servitor of the Supreme — cannot be realized or approached by the force of mind or intelligence.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690505_CONV_BOSTON_S05 Devānanda turn para 1",
+      "basis_chunk_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_IC_010"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_010"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy",
+        "Jīva-tattva"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple recitation touching jīva-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690505_CONV_BOSTON_S05_CL_012",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So nobody who is willing to spend his lifetime in a false and illusory fading pursuits of this world is able to come to the final conclusion ... nor advise anybody else as to what the cause of all causes is.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "claim_text": "A person absorbed in the false, illusory and fading pursuits of this world can neither reach the final conclusion about eternal happiness nor advise others about the cause of all causes.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690505_CONV_BOSTON_S05 Devānanda turn para 2",
+      "basis_chunk_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_IC_011"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_011"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Psychology",
+        "Epistemology"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple recitation; clear statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 74,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ethics and Character"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 68,
+      "confidence_band": "low",
+      "confidence_reason": "Claim contrasts Kṛṣṇa with the begging false-teacher model.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 73,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 73,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 73,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 3",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 73,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 3",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "The child-and-mother analogy illustrates accepting truth from the realized soul.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 73,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_007"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 74,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_008"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05_SSN_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_008"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 66,
+      "confidence_band": "low",
+      "confidence_reason": "An unnamed Vedic statement is paraphrased to support the claim; exact reference unverified.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": "Likely alludes to Kaṭha Upaniṣad 2.2.13 (eko bahūnāṁ yo vidadhāti kāmān) — unconfirmed.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_009"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 73,
+      "confidence_band": "low",
+      "confidence_reason": "Disciple turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_CL_011",
+      "target_node_type": "Claim",
+      "source_text_reference": "690505_CONV_BOSTON_S05 Devānanda turn para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_010"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 73,
+      "confidence_band": "low",
+      "confidence_reason": "Devānanda turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_CL_012",
+      "target_node_type": "Claim",
+      "source_text_reference": "690505_CONV_BOSTON_S05 Devānanda turn para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_011"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Psychology"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 73,
+      "confidence_band": "low",
+      "confidence_reason": "Devānanda turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05_SSN_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_CL_011",
+      "target_node_type": "Claim",
+      "source_text_reference": "690505_CONV_BOSTON_S05 Devānanda turn para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_010"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 66,
+      "confidence_band": "low",
+      "confidence_reason": "The term sac-cid-ānanda-vigraha (Brahma-saṁhitā 5.1) is used in the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "690505_CONV_BOSTON_S05",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_002",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "690505_CONV_BOSTON_S05",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_003",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "690505_CONV_BOSTON_S05",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05_CL_011",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_690505_CONV_BOSTON_S05_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "690505_CONV_BOSTON_S05 Devānanda turn para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_010"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Claim refutes the view that mental speculation can realize the absolute truth.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "Concept_SubmissiveHearing",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_AbsoluteTruth",
+      "target_node_type": "Concept",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 68,
+      "confidence_band": "low",
+      "confidence_reason": "Submissive hearing enables appreciation of the absolute truth (scoped to CL_004).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped to claim CL_004, not asserted as a universal abstract law.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_KrishnaPersonalityOfGodhead",
+      "target_node_type": "Concept",
+      "source_text_reference": "690505_CONV_BOSTON_S05",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment discusses Kṛṣṇa throughout.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_Humility",
+      "target_node_type": "Concept",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment discusses humility.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_SurrenderToKrishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment discusses surrender.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_LoveOfGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment discusses the art of love of God.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_BonaFideSpiritualMaster",
+      "target_node_type": "Concept",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment discusses the spiritual master.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_RealizedSoul",
+      "target_node_type": "Concept",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 2-3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment discusses the realized soul.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_JivaEternalServitor",
+      "target_node_type": "Concept",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Jīva-tattva"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment discusses the soul's constitutional position.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_SaccidanandaVigraha",
+      "target_node_type": "Concept",
+      "source_text_reference": "690505_CONV_BOSTON_S05 Devānanda turn",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment uses the term sac-cid-ānanda-vigraha.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_030",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_AbsoluteTruth",
+      "target_node_type": "Concept",
+      "source_text_reference": "690505_CONV_BOSTON_S05",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment discusses the absolute truth.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_SubmissiveHearing",
+      "target_node_type": "Concept",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment discusses submissive hearing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_032",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_MentalSpeculation",
+      "target_node_type": "Concept",
+      "source_text_reference": "690505_CONV_BOSTON_S05 Devānanda turn para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment discusses the inadequacy of mental speculation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690505_CONV_BOSTON_S05_REL_033",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "source_node_id": "LECTURE_690505_CONV_BOSTON_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_FalseTeacher",
+      "target_node_type": "Concept",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Segment mentions the false-teacher contrast.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_690505_CONV_BOSTON_S05_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "canonical_source_reference": "Conversation, Boston, May 5 1969, Segment 5",
+      "raw_text_pointer": "So Kṛṣṇa is presenting to us a darśana of humility ... you must surrender to Him.",
+      "short_evidence_phrase": "darśana of humility ... surrender to Him",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "confidence_score_percent": 74,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Direct quote from disciple turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690505_CONV_BOSTON_S05_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "canonical_source_reference": "Conversation, Boston, May 5 1969, Segment 5",
+      "raw_text_pointer": "He is complete in Himself and what He wants only is your love.",
+      "short_evidence_phrase": "complete in Himself ... wants only your love",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "confidence_score_percent": 72,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Direct quote from disciple turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690505_CONV_BOSTON_S05_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "canonical_source_reference": "Conversation, Boston, May 5 1969, Segment 5",
+      "raw_text_pointer": "the art of love of God then your life will become perfect.",
+      "short_evidence_phrase": "art of love of God ... life will become perfect",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "confidence_score_percent": 73,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Direct quote from disciple turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690505_CONV_BOSTON_S05_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 2",
+      "canonical_source_reference": "Conversation, Boston, May 5 1969, Segment 5",
+      "raw_text_pointer": "Kṛṣṇa kindly sends a spiritual master and if we can turn our ear to Him and listen with a submissive attitude.",
+      "short_evidence_phrase": "sends a spiritual master ... submissive attitude",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "confidence_score_percent": 73,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Direct quote from disciple turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690505_CONV_BOSTON_S05_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 2",
+      "canonical_source_reference": "Conversation, Boston, May 5 1969, Segment 5",
+      "raw_text_pointer": "the realised soul takes dictation from the Personality of Godhead directly without any distortion he makes no addition or subtraction.",
+      "short_evidence_phrase": "takes dictation ... no addition or subtraction",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "confidence_score_percent": 73,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Direct quote from disciple turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690505_CONV_BOSTON_S05_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 3",
+      "canonical_source_reference": "Conversation, Boston, May 5 1969, Segment 5",
+      "raw_text_pointer": "just as a child can accept from his mother ... deliver the fallen souls back home to Kṛṣṇa.",
+      "short_evidence_phrase": "child accepts from mother ... deliver fallen souls to Kṛṣṇa",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "confidence_score_percent": 73,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Direct quote with analogy from disciple turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690505_CONV_BOSTON_S05_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 3",
+      "canonical_source_reference": "Conversation, Boston, May 5 1969, Segment 5",
+      "raw_text_pointer": "So you have to be willing to accept Kṛṣṇa and Kṛṣṇa is already willing to accept you.",
+      "short_evidence_phrase": "willing to accept Kṛṣṇa ... He is already willing",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "confidence_score_percent": 74,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Direct quote from disciple turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690505_CONV_BOSTON_S05_EV_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 4",
+      "canonical_source_reference": "Conversation, Boston, May 5 1969, Segment 5",
+      "raw_text_pointer": "it is described in the Vedas as satisfying fully all the desires of all beings from time immemorial.",
+      "short_evidence_phrase": "Vedas: Lord satisfies all desires of all beings",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 66,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Paraphrase of an unnamed Vedic statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690505_CONV_BOSTON_S05_EV_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 5",
+      "canonical_source_reference": "Conversation, Boston, May 5 1969, Segment 5",
+      "raw_text_pointer": "That we are parts and parcels eternal servitors of the Personality of Godhead.",
+      "short_evidence_phrase": "parts and parcels, eternal servitors of Godhead",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "confidence_score_percent": 73,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Direct quote from disciple turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690505_CONV_BOSTON_S05_EV_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "690505_CONV_BOSTON_S05 Devānanda turn para 1",
+      "canonical_source_reference": "Conversation, Boston, May 5 1969, Segment 5",
+      "raw_text_pointer": "as sac-cid-ānanda-vigraha ... cannot be understood or approached by force of mind or intelligence.",
+      "short_evidence_phrase": "cannot be approached by force of mind or intelligence",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "confidence_score_percent": 73,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Direct quote from disciple recitation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690505_CONV_BOSTON_S05_EV_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "690505_CONV_BOSTON_S05 Devānanda turn para 2",
+      "canonical_source_reference": "Conversation, Boston, May 5 1969, Segment 5",
+      "raw_text_pointer": "nobody who is willing to spend his lifetime in a false and illusory fading pursuits of this world is able to come to the final conclusion.",
+      "short_evidence_phrase": "illusory pursuits cannot reach the final conclusion",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "confidence_score_percent": 73,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Direct quote from disciple recitation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_690505_CONV_BOSTON_S05_SSN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Brahma-saṁhitā",
+      "source_reference": "5.1",
+      "citation_text_or_pointer": "sac-cid-ānanda-vigraha",
+      "quoted_text_as_appears": "sac-cid-ānanda-vigraha",
+      "quoted_text_iast": "sac-cid-ānanda-vigraha",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "allusion",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_ST_003"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_SaccidanandaVigraha",
+        "Concept_JivaEternalServitor"
+      ],
+      "normalized_reference_candidate": "Brahma-saṁhitā 5.1 (īśvaraḥ paramaḥ kṛṣṇaḥ sac-cid-ānanda-vigrahaḥ)",
+      "quoted_source_work_type": "other_sastra",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "īśvaraḥ paramaḥ kṛṣṇaḥ",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Brahma-saṁhitā",
+      "canonical_passage_candidate_id": "BS_5_1",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "690505_CONV_BOSTON_S05 Devānanda turn",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 60,
+      "confidence_band": "low",
+      "confidence_reason": "Only the compound term is used (an allusion), not a full verse; term is applied to the soul's position by a disciple.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_690505_CONV_BOSTON_S05_SSN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Vedas (unspecified)",
+      "source_reference": "unspecified",
+      "citation_text_or_pointer": "it is described in the Vedas as satisfying fully all the desires of all beings from time immemorial",
+      "quoted_text_as_appears": "it is described in the Vedas as satisfying fully all the desires of all beings from time immemorial",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "it is described in the Vedas",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "paraphrase",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_ST_001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaPersonalityOfGodhead"
+      ],
+      "normalized_reference_candidate": "Possibly Kaṭha Upaniṣad 2.2.13 (eko bahūnāṁ yo vidadhāti kāmān) — unconfirmed",
+      "quoted_source_work_type": "uncertain",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 40,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 50,
+      "confidence_band": "very_low",
+      "confidence_reason": "Generic 'the Vedas' reference with no explicit citation; paraphrase only.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_690505_CONV_BOSTON_S05_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Child accepting knowledge from its mother",
+      "source_domain": "A child accepting a simple fact from its mother ('What is this?' 'This is a watch.')",
+      "target_domain": "Accepting the absolute truth (Kṛṣṇa) from the realized soul without error",
+      "analogy_summary": "As a child accepts without error what its mother tells it, one can accept the absolute truth from the realized soul without error.",
+      "illustrates_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_RealizedSoul",
+        "Concept_AbsoluteTruth"
+      ],
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 3",
+      "limitations": "The analogy concerns reliable reception of knowledge from a trustworthy authority; it does not address the full qualification of the realized soul or the content of the truth itself.",
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear analogy in the text, spoken by a disciple.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_690505_CONV_BOSTON_S05_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "God/a teacher begs for attention or money",
+      "view_summary": "The notion that God seeks our attention the way a false teacher begs for money or attention.",
+      "who_or_what_holds_view": "False/cheating teachers (implied contrast)",
+      "refuted_by_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_002"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_002"
+      ],
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "refutation_reason": "Kṛṣṇa is complete in Himself and desires only the living entity's love, not attention or money.",
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ethics and Character"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "confidence_score_percent": 68,
+      "confidence_band": "low",
+      "confidence_reason": "Implied contrast rather than a formally named opposing doctrine.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_690505_CONV_BOSTON_S05_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "The absolute truth can be realized by force of mind and intelligence",
+      "view_summary": "The idea that God consciousness / the soul's eternal position can be understood or approached by the force of one's own mind and intelligence (mental speculation).",
+      "who_or_what_holds_view": "Mental speculators / those relying on mind and intelligence",
+      "refuted_by_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_011"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_005"
+      ],
+      "source_text_reference": "690505_CONV_BOSTON_S05 Devānanda turn para 1",
+      "refutation_reason": "God consciousness cannot be realized by force of mind or intelligence; it must be accepted as presented by the Personality of Godhead through the realized soul.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Clearly stated as an inadequate approach by the disciple.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_690505_CONV_BOSTON_S05_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Reliable reception of the absolute truth",
+      "process_type": "epistemic_spiritual_qualification_sequence",
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 2-3",
+      "central_claim_id": "LECTURE_690505_CONV_BOSTON_S05_CL_005",
+      "related_concept_ids": [
+        "Concept_BonaFideSpiritualMaster",
+        "Concept_RealizedSoul",
+        "Concept_SubmissiveHearing",
+        "Concept_AbsoluteTruth"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_690505_CONV_BOSTON_S05_PC_001_STEP_001",
+          "step_label": "Kṛṣṇa sends a spiritual master",
+          "step_description": "Kṛṣṇa kindly sends a spiritual master to the enquiring soul.",
+          "source_text_reference": "690505_CONV_BOSTON_S05 para 2",
+          "related_concept_ids": [
+            "Concept_BonaFideSpiritualMaster"
+          ],
+          "leads_to_step_id": "LECTURE_690505_CONV_BOSTON_S05_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_690505_CONV_BOSTON_S05_PC_001_STEP_002",
+          "step_label": "Submissive, non-challenging hearing",
+          "step_description": "One turns the ear and listens with a submissive, non-challenging attitude.",
+          "source_text_reference": "690505_CONV_BOSTON_S05 para 2",
+          "related_concept_ids": [
+            "Concept_SubmissiveHearing"
+          ],
+          "leads_to_step_id": "LECTURE_690505_CONV_BOSTON_S05_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_690505_CONV_BOSTON_S05_PC_001_STEP_003",
+          "step_label": "Realized soul transmits without distortion",
+          "step_description": "The realized soul presents the absolute truth exactly as received from Kṛṣṇa, without addition or subtraction.",
+          "source_text_reference": "690505_CONV_BOSTON_S05 para 2",
+          "related_concept_ids": [
+            "Concept_RealizedSoul"
+          ],
+          "leads_to_step_id": "LECTURE_690505_CONV_BOSTON_S05_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_690505_CONV_BOSTON_S05_PC_001_STEP_004",
+          "step_label": "One accepts the truth without error",
+          "step_description": "One accepts the absolute truth (Kṛṣṇa) from the realized soul and makes no error.",
+          "source_text_reference": "690505_CONV_BOSTON_S05 para 3",
+          "related_concept_ids": [
+            "Concept_AbsoluteTruth"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "confidence_score_percent": 70,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Sequence is clearly implied across the disciple's two paragraphs; authority tier uncertain.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_690505_CONV_BOSTON_S05_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Give up pride and vain pursuits and surrender to Kṛṣṇa.",
+      "basis_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_SurrenderToKrishna",
+        "Concept_Humility"
+      ],
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 1",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "confidence_score_percent": 70,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Clear instruction in the text; spoken by a disciple.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_690505_CONV_BOSTON_S05_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Hear the absolute truth from the spiritual master with a submissive, non-challenging attitude.",
+      "basis_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_SubmissiveHearing",
+        "Concept_BonaFideSpiritualMaster"
+      ],
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 2",
+      "application_domains": [
+        "devotee_training",
+        "class_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "confidence_score_percent": 70,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Clear instruction; spoken by a disciple.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_690505_CONV_BOSTON_S05_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690505_CONV_BOSTON_S05"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Become willing to accept Kṛṣṇa, knowing He is already willing to accept you; turn your attention to Him.",
+      "basis_claim_ids": [
+        "LECTURE_690505_CONV_BOSTON_S05_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaPersonalityOfGodhead"
+      ],
+      "source_text_reference": "690505_CONV_BOSTON_S05 para 3-4",
+      "application_domains": [
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "D2",
+      "authority_family": "SECONDARY_DEVOTEE_EXPLANATION",
+      "siddhanta_weight": "secondary_explanatory",
+      "confidence_score_percent": 70,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Clear instruction; spoken by a disciple.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Jīva-tattva",
+    "Epistemology",
+    "Bhakti Science",
+    "Ethics and Character",
+    "Comparative Philosophy",
+    "Soteriology",
+    "Preaching and Mission Layer",
+    "Scriptural Citation Layer",
+    "Philology and Sanskrit Semantics"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_690505_CONV_BOSTON_S05_SF_001",
+      "topic": "guru-tattva / realized soul transmission",
+      "detail": "Statements on the spiritual master and the realized soul's transmission of the absolute truth require senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_690505_CONV_BOSTON_S05_SF_002",
+      "topic": "jīva-tattva / Kṛṣṇa-tattva",
+      "detail": "Statements on the soul as eternal part and parcel/servitor and on Kṛṣṇa's completeness require senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrative, incident, līlā or personal anecdote occurs in this target segment; the child-and-mother item is an analogy, not a story. (Dhruva and Alexander stories appear only in other, context-only segments.)",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "has_audience_qa is false and no audience question/answer occurs in this target segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps supplied; timestamp_status is PENDING_ALIGNMENT. Stable segment-prefixed IDs used so later alignment needs no re-extraction.",
+      "impact": "low",
+      "action_required": "align timestamps in later pass"
+    },
+    {
+      "gap_type": "scriptural_reference",
+      "layer_or_field": "scriptural_source_nodes[SSN_002].source_reference",
+      "description": "The 'Vedas' statement about satisfying all desires is paraphrased with no explicit reference; normalized candidate (Kaṭha Upaniṣad 2.2.13) is unconfirmed.",
+      "impact": "medium",
+      "action_required": "verify exact scriptural reference"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "The input speaker_turn metadata labeled the S05 block as 'Prabhupāda' / P0B / is_authoritative_teaching=true, but the actual teaching text is spoken by disciples (Brahmānanda continuing from S04, then Devānanda). Disciple teaching was assigned D2 / SECONDARY_DEVOTEE_EXPLANATION (not Prabhupāda authority) to avoid misattribution. This deviates from the blanket 'all P0C' directive because the speakers are not Prabhupāda. Human authority review required.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "stories_or_events, question_nodes, answer_nodes are empty; reasons recorded in source_gap_report (no narrative/qa in this segment).",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches guru-tattva, jīva-tattva, Kṛṣṇa-tattva and love of God (prema); senior review flagged on relevant nodes.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SCRIPTURAL_CITATION",
+      "detail": "Two quoted/alluded sources detected and emitted as scriptural_source_nodes: sac-cid-ānanda-vigraha (Brahma-saṁhitā 5.1 allusion) and an unnamed 'Vedas' paraphrase; neither in the empty input scriptural_citation_candidates array, so added by self-scan.",
+      "severity": "low",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 30,
+    "p0_critical_review_count": 1,
+    "p1_high_review_count": 29,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "WARNING",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Input turn metadata mislabeled disciple speech as Prabhupāda/P0B; authority corrected to D2 and flagged for human review."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "WARNING",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "WARNING",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Speaker attribution corrected from input (disciples, not Prabhupāda); authority tier set to D2 pending senior review."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_690505_CONV_BOSTON_S05_XL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "to_segment_id": "690505_CONV_BOSTON_S04",
+      "to_reference_hint": "Brahmānanda's talk begins in S04 ('This platform of God consciousness...') and continues into S05.",
+      "evidence_span_or_pointer": "690505_CONV_BOSTON_S05 opening 'So Kṛṣṇa is presenting to us a darśana of humility' directly continues the Brahmānanda talk from S04.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear textual continuation of the same speaker's talk across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_690505_CONV_BOSTON_S05_XL_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_001",
+      "to_segment_id": "690505_CONV_BOSTON_S02",
+      "to_reference_hint": "'Summarised by Puruṣottama so nicely' refers back to Puruṣottama's presentation in an earlier segment (S02).",
+      "evidence_span_or_pointer": "690505_CONV_BOSTON_S05 para 4: 'Summarised by Puruṣottama so nicely who has advised us to turn our attention...'",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Explicit back-reference to Puruṣottama, who speaks in an earlier segment; exact segment inferred from context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_690505_CONV_BOSTON_S05_XL_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_690505_CONV_BOSTON_S05_ST_003",
+      "to_segment_id": "690505_CONV_BOSTON_S06",
+      "to_reference_hint": "Devānanda's recitation continues into S06 ('So the process for finding out the absolute truth...').",
+      "evidence_span_or_pointer": "690505_CONV_BOSTON_S05 Devānanda turn ends mid-recitation; S06 opens continuing the same text.",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Devānanda's scripted recitation clearly continues into the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One observation: the segment is a disciple-delivered prepared presentation within a Prabhupāda conversation (a 'disciple presentation turn' role) that the P0C-only conversation authority model and the primary_lecturer/audience_questioner speaker roles do not cleanly represent. No new domains, node types, relationship types, or chunk/claim types were otherwise required.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "LECTURE_690505_CONV_BOSTON_S05_OBS_001",
+        "observation": "The teaching content of this conversation segment is a prepared doctrinal presentation delivered by disciples (Brahmānanda, Devānanda) at Prabhupāda's prompting, not spoken by Prabhupāda. This 'disciple-delivered presentation within a Prabhupāda event' is a distinct utterance role that neither the blanket P0C conversation authority model nor the primary_lecturer/audience_questioner speaker_role vocabulary captures well.",
+        "why_not_captured": "speaker_role lacks a value for an authorized disciple delivering a prepared presentation; the authority model assumes conversation content is Prabhupāda's own words.",
+        "suggested_handling": "new_node_type",
+        "source_text_reference": "690505_CONV_BOSTON_S05 (Brahmānanda continuation and Devānanda turn)",
+        "evidence_span_or_pointer": "'Prabhupāda: Devananda you can speak something.' followed by Devānanda's prepared recitation.",
+        "confidence_score_percent": 68,
+        "senior_review_required": true,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_690505_CONV_BOSTON_S05",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Node IDs use the segment prefix LECTURE_690505_CONV_BOSTON_S05_*; canonical concept IDs (Concept_*) are shared-registry IDs by design and carry merge_candidate actions."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "what He wants only is your love / the art of love of God",
+        "risk": "Love-of-God (prema) topic generalized; confidential/sensitive.",
+        "handling": "Marked senior_review_required; authority D2 (disciple), not Siddhanta-defining."
+      },
+      {
+        "phrase": "the realised soul takes dictation from the Personality of Godhead directly",
+        "risk": "Guru-tattva statement that could be over-generalized.",
+        "handling": "Marked senior_review_required; authority D2 pending review."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "All sensitive content is disciple speech (D2), explicitly not permitted to define siddhānta; retained verbatim and flagged for senior review."
+  },
+  "repair_log": [
+    {
+      "issue_type": "wrong_id_prefix",
+      "original_value": "input speaker_turn T001 labeled speaker 'Prabhupāda' with authority_code 'P0B' and is_authoritative_teaching true for the S05 teaching block",
+      "corrected_value": "Split into disciple turns (ST_001 Brahmānanda, ST_003 Devānanda) at authority D2/SECONDARY_DEVOTEE_EXPLANATION and a separate Prabhupāda prompt turn (ST_002) at P0C",
+      "reason": "The S05 teaching text is spoken by disciples, not Prabhupāda; the input turn was mislabeled. Corrected to prevent misattribution to Prabhupāda and false authoritative-teaching status.",
+      "review_required": true
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human authority review required: disciple-delivered content assigned D2 instead of the manifest's blanket P0C, because the speakers are not Prabhupāda.",
+      "Verify the unnamed 'Vedas' scriptural reference (possible Kaṭha Upaniṣad 2.2.13)."
+    ],
+    "minor_improvements": [
+      "Align timestamps in a later pass.",
+      "Confirm exact earlier segment for the Puruṣottama back-reference (assumed S02)."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "human_review_required"
+  }
+}

@@ -1,0 +1,2217 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_690119_CONV_LOS_ANGELES_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "690119_CONV_LOS_ANGELES_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "690119_CONV_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "690119_CONV_LOS_ANGELES",
+    "lecture_id": "690119_CONV_LOS_ANGELES",
+    "title": "Sunday Feast Lecture",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "690119_CONV_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "total_segments": 6,
+    "previous_segment_id": null,
+    "next_segment_id": "690119_CONV_LOS_ANGELES_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 690119_CONV_LOS_ANGELES_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 690119_CONV_LOS_ANGELES_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "general_address",
+    "lecture_occasion_name": "Sunday Love Feast",
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 80,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": "Sunday Love Feast",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with Sanskrit word-analysis (bhaga, vān, bhagavān, asamordhva) quoted inline.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1969-01-19",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "690119_CONV_LOS_ANGELES / Segment S01",
+    "canonical_source_reference": "Sunday Feast Lecture, Los Angeles, 1969-01-19, Segment 1",
+    "raw_text_ref": "LECTURE_690119_CONV_LOS_ANGELES_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "690119_CONV_LOS_ANGELES",
+    "lecture_title": "Sunday Feast Lecture",
+    "date_iso": "1969-01-19",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "690119_CONV_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda monologue defining God as Bhagavān via Sanskrit word-meaning (bhaga = opulence, vān = possessor), the asamordhva criterion (none equal or greater), refutation of the 'I am God / everyone is God' claim, and the six opulences (richness, reputation, strength, influence, beauty, wisdom) per Vedic literature.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "public_address_context",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 70,
+    "speaker_turns": [
+      {
+        "turn_id": "690119_CONV_LOS_ANGELES_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Full target-segment monologue by Prabhupāda from '...the real meaning of Sanskrit means reform' through 'These are the definition given in Vedic literature.'",
+        "source_text_reference": "S01 Prabhupāda monologue (entire target segment)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "LECTURE_690119_CONV_LOS_ANGELES_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "690119_CONV_LOS_ANGELES_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "...the real meaning of Sanskrit means 'reform.' ... Bhaga means opulence, and vān means one who possesses. There are many words like that: guṇavān... Guṇa means quality, and vān means one who possesses.",
+        "source_text_reference": "S01 para 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "690119_CONV_LOS_ANGELES_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Similarly, the Sanskrit word... of 'God' is Bhagavān. ... Nobody can be equal to God, and nobody can be greater than God. ... asamordhva. Asama. Sama means equal; a means not. Nobody is equal. Asama, urdhva.",
+        "source_text_reference": "S01 para 2",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "690119_CONV_LOS_ANGELES_S01_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "There are three positions. ... But in case of God, there can be only lower; nobody greater or equal. That is God, simple definition of God.",
+        "source_text_reference": "S01 para 3",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "690119_CONV_LOS_ANGELES_S01_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "Nowadays there is a disease, to declare oneself as God... how everyone can be God? ... Don't be crazy and think that 'I am God.' God is not like that. Here is the definition, bhagavān, asamordhva.",
+        "source_text_reference": "S01 para 4",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "690119_CONV_LOS_ANGELES_S01_P005",
+        "paragraph_number": 5,
+        "paragraph_text_or_pointer": "So bhaga means opulence... there are six kinds of opulences: richness, reputation, strength, influence, beauty and wisdom. ... These are the definition given in Vedic literature.",
+        "source_text_reference": "S01 para 5",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_690119_CONV_LOS_ANGELES_S01",
+      "node_type": "LectureSegment",
+      "label": "Sunday Feast Lecture — Segment 1",
+      "work_id": "690119_CONV_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "690119_CONV_LOS_ANGELES",
+      "source_text_reference": "Segment S01",
+      "canonical_source_reference": "Sunday Feast Lecture, Los Angeles, 1969-01-19, Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly given by markers and manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "690119_CONV_LOS_ANGELES_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (S01)",
+      "work_id": "690119_CONV_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_690119_CONV_LOS_ANGELES_S01",
+      "source_text_reference": "S01 Prabhupāda monologue",
+      "canonical_source_reference": "Sunday Feast Lecture, Los Angeles, 1969-01-19, Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Transcript marks the entire target segment as spoken by Prabhupāda; manifest speaker_turns mislabeled fragments as audience (parsing artifact).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "690119_CONV_LOS_ANGELES_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "...the real meaning of Sanskrit means 'reform.' It is not whimsical, just like in English language, 'beauty but, peauty put.' It is not like that. Every word, every syllable has got a symbolic meaning. Bhaga means opulence, and vān means one who possesses. There are many words like that: guṇavān... Guṇa means quality, and vān means one who possesses.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "690119_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": "690119_CONV_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Sanskrit is a systematic (reformed), non-whimsical language in which every word and syllable carries symbolic meaning; bhaga = opulence, vān = one who possesses, as in guṇavān (guṇa = quality + vān = possessor).",
+      "source_text_reference": "S01 para 1",
+      "summary": "Sanskrit words are systematically meaningful; bhaga and vān defined via word-component analysis.",
+      "answers_questions": [
+        "What does Sanskrit word-formation signify?",
+        "What do bhaga and vān mean?"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "690119_CONV_LOS_ANGELES_S01_CL_001",
+        "690119_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "690119_CONV_LOS_ANGELES_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; minor interpretation of 'reform' as 'systematic'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "690119_CONV_LOS_ANGELES_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Similarly, the Sanskrit word, equivalent word of the English word 'God,' is Bhagavān. ... Generally described, 'God is great.' ... Actually God is great. Nobody can be equal to God, and nobody can be greater than God. ... The Sanskrit word used, asamordhva. Asama. Sama means equal; a means not. Nobody is equal. Asama, urdhva.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "690119_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": "690119_CONV_LOS_ANGELES_S01_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Bhagavān is the Sanskrit equivalent of 'God'. God is great such that nobody can be equal to or greater than Him — expressed by the term asamordhva (a = not, sama = equal, urdhva = higher).",
+      "source_text_reference": "S01 para 2",
+      "summary": "Bhagavān = God; defined as asamordhva — none equal, none greater.",
+      "answers_questions": [
+        "What is the Sanskrit word for God?",
+        "What does asamordhva mean?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "690119_CONV_LOS_ANGELES_S01_CL_003",
+        "690119_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "690119_CONV_LOS_ANGELES_S01_REL_002",
+        "690119_CONV_LOS_ANGELES_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated God-tattva definition; sensitive theological content flagged for review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "690119_CONV_LOS_ANGELES_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "There are three positions. Just like we are sitting here: somebody is equal to me, somebody is greater than me and somebody is lower than me. ... Anywhere you go. But in case of God, there can be only lower; nobody greater or equal. That is God, simple definition of God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "690119_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": "690119_CONV_LOS_ANGELES_S01_P003",
+      "chunk_sequence_number": 3,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Every living being occupies one of three relative positions (equal, greater, lower) in relation to others; but for God only the 'lower' position exists for everyone else — none is greater than or equal to God. This is the simple definition of God.",
+      "source_text_reference": "S01 para 3",
+      "summary": "Three-position principle contrasted with God, for whom none is equal or greater.",
+      "answers_questions": [
+        "How is God's uniqueness defined relative to all beings?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "690119_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "690119_CONV_LOS_ANGELES_S01_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "690119_CONV_LOS_ANGELES_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; God-tattva sensitivity flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "690119_CONV_LOS_ANGELES_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Nowadays there is a disease, to declare oneself as God, 'I am God.' And there is regular propaganda that everyone is God. Now, how everyone can be God? ... Don't be crazy and think that 'I am God.' God is not like that. Here is the definition, bhagavān, asamordhva.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "690119_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": "690119_CONV_LOS_ANGELES_S01_P004",
+      "chunk_sequence_number": 4,
+      "chunk_type": "REFUTED_VIEW",
+      "chunk_text_or_pointer": "The modern claim that 'I am God' or 'everyone is God' is refuted: anyone claiming to be God must first verify that none is equal to or greater than him; since all find many equals and superiors, the claim fails against the asamordhva definition.",
+      "source_text_reference": "S01 para 4",
+      "summary": "Refutation of the 'I am God / everyone is God' claim by the asamordhva test.",
+      "answers_questions": [
+        "Can everyone be God?",
+        "How to test a claim of being God?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "690119_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "690119_CONV_LOS_ANGELES_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "690119_CONV_LOS_ANGELES_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly a refutation; touches Māyāvāda-adjacent 'everyone is God' claim, senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "690119_CONV_LOS_ANGELES_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So bhaga... Bhaga means opulence. And what are the opulences? ... So there are six kinds of opulences: richness, reputation, strength, influence, beauty and wisdom. So asamordhva... if you find somebody full in six opulences... These are the definition given in Vedic literature.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "690119_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": "690119_CONV_LOS_ANGELES_S01_P005",
+      "chunk_sequence_number": 5,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Bhaga (opulence) comprises six kinds: richness, reputation (fame), strength, influence, beauty, and wisdom. God is one who is full in all six opulences and in whom no one exceeds any of them; these definitions are given in Vedic literature.",
+      "source_text_reference": "S01 para 5",
+      "summary": "Six opulences enumerated as the content of bhaga and the criterion of Godhood per Vedic literature.",
+      "answers_questions": [
+        "What are the six opulences?",
+        "What makes one qualify as God?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "690119_CONV_LOS_ANGELES_S01_CL_006",
+        "690119_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "690119_CONV_LOS_ANGELES_S01_REL_006",
+        "690119_CONV_LOS_ANGELES_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Six opulences clearly enumerated; attributed to Vedic literature (verse itself quoted only in S02, not here).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "690119_CONV_LOS_ANGELES_S01_ST_bhaga",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhaga",
+      "legacy_transliteration": null,
+      "base_form": "bhaga",
+      "english_gloss": "opulence",
+      "grammar_note": "Component of the compound bhagavān.",
+      "source_text_reference": "S01 para 1 & 5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SixOpulences",
+        "Concept_Bhagavan"
+      ],
+      "related_sanskrit_terms": [
+        "690119_CONV_LOS_ANGELES_S01_ST_van",
+        "690119_CONV_LOS_ANGELES_S01_ST_bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Gloss explicitly given by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "690119_CONV_LOS_ANGELES_S01_ST_van",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vān",
+      "legacy_transliteration": null,
+      "base_form": "vat/vān",
+      "english_gloss": "one who possesses",
+      "grammar_note": "Possessive suffix; as in guṇavān, bhagavān.",
+      "source_text_reference": "S01 para 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Bhagavan"
+      ],
+      "related_sanskrit_terms": [
+        "690119_CONV_LOS_ANGELES_S01_ST_bhaga",
+        "690119_CONV_LOS_ANGELES_S01_ST_guna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Gloss explicitly given by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "690119_CONV_LOS_ANGELES_S01_ST_guna",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "guṇa",
+      "legacy_transliteration": null,
+      "base_form": "guṇa",
+      "english_gloss": "quality",
+      "grammar_note": "As in guṇavān (one who possesses quality).",
+      "source_text_reference": "S01 para 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [
+        "690119_CONV_LOS_ANGELES_S01_ST_van"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Gloss explicitly given by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "690119_CONV_LOS_ANGELES_S01_ST_bhagavan",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Bhagavān",
+      "legacy_transliteration": null,
+      "base_form": "bhagavān",
+      "english_gloss": "the Supreme possessor of all opulence; Sanskrit equivalent of 'God'",
+      "grammar_note": "bhaga (opulence) + vān (possessor).",
+      "source_text_reference": "S01 para 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "690119_CONV_LOS_ANGELES_S01_ST_bhaga",
+        "690119_CONV_LOS_ANGELES_S01_ST_van"
+      ],
+      "related_concepts": [
+        "Concept_Bhagavan",
+        "Concept_SixOpulences"
+      ],
+      "related_sanskrit_terms": [
+        "690119_CONV_LOS_ANGELES_S01_ST_bhaga",
+        "690119_CONV_LOS_ANGELES_S01_ST_van"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term and its component analysis explicitly given.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "690119_CONV_LOS_ANGELES_S01_ST_asamordhva",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "asamordhva",
+      "legacy_transliteration": null,
+      "base_form": "asama-ūrdhva",
+      "english_gloss": "one to whom none is equal (asama) and none is higher (ūrdhva)",
+      "grammar_note": "a (not) + sama (equal) + ūrdhva (higher).",
+      "source_text_reference": "S01 para 2 & 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "690119_CONV_LOS_ANGELES_S01_ST_asama",
+        "690119_CONV_LOS_ANGELES_S01_ST_urdhva"
+      ],
+      "related_concepts": [
+        "Concept_Asamaurdhva",
+        "Concept_Bhagavan"
+      ],
+      "related_sanskrit_terms": [
+        "690119_CONV_LOS_ANGELES_S01_ST_asama",
+        "690119_CONV_LOS_ANGELES_S01_ST_urdhva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Component analysis given (asama, sama, a, urdhva); compound reconstructed.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "690119_CONV_LOS_ANGELES_S01_ST_asama",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "asama",
+      "legacy_transliteration": null,
+      "base_form": "asama",
+      "english_gloss": "not equal (a = not; sama = equal)",
+      "grammar_note": "a (negation) + sama (equal).",
+      "source_text_reference": "S01 para 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Asamaurdhva"
+      ],
+      "related_sanskrit_terms": [
+        "690119_CONV_LOS_ANGELES_S01_ST_urdhva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly parsed by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "690119_CONV_LOS_ANGELES_S01_ST_urdhva",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ūrdhva",
+      "legacy_transliteration": "urdhva",
+      "base_form": "ūrdhva",
+      "english_gloss": "higher / superior",
+      "grammar_note": "Second component of asamordhva.",
+      "source_text_reference": "S01 para 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Asamaurdhva"
+      ],
+      "related_sanskrit_terms": [
+        "690119_CONV_LOS_ANGELES_S01_ST_asama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Spoken as 'urdhva'; standard gloss applied.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Bhagavan",
+      "label": "Bhagavān (God, Supreme Personality of Godhead)",
+      "type": "theological_entity",
+      "aliases": [
+        "God",
+        "Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "Bhagavān"
+      ],
+      "description": "The Sanskrit term for God, meaning the possessor (vān) of full opulence (bhaga); He to whom none is equal or greater (asamordhva) and who is full in six opulences.",
+      "canonical_definition": "God defined as the possessor of complete opulence, to whom none is equal and none superior.",
+      "definition_source_refs": [
+        "S01 para 2",
+        "S01 para 5"
+      ],
+      "source_occurrence_refs": [
+        "690119_CONV_LOS_ANGELES_S01_IC_002",
+        "690119_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "690119_CONV_LOS_ANGELES_S01_ST_bhagavan",
+        "690119_CONV_LOS_ANGELES_S01_ST_bhaga"
+      ],
+      "defined_by_claim_ids": [
+        "690119_CONV_LOS_ANGELES_S01_CL_003",
+        "690119_CONV_LOS_ANGELES_S01_CL_004",
+        "690119_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhagavan",
+        "Concept_SupremeLord",
+        "Concept_God"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept clearly defined in segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SixOpulences",
+      "label": "Six Opulences (ṣaḍ-aiśvarya)",
+      "type": "theological_entity",
+      "aliases": [
+        "six opulences",
+        "bhaga"
+      ],
+      "sanskrit_labels": [
+        "bhaga"
+      ],
+      "description": "The six opulences possessed in full by God: richness (wealth), reputation (fame), strength, influence, beauty, and wisdom (knowledge).",
+      "canonical_definition": "The six categories of opulence whose complete possession defines Godhood.",
+      "definition_source_refs": [
+        "S01 para 5"
+      ],
+      "source_occurrence_refs": [
+        "690119_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "690119_CONV_LOS_ANGELES_S01_ST_bhaga"
+      ],
+      "defined_by_claim_ids": [
+        "690119_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SixOpulences",
+        "Concept_SadAisvarya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Six opulences explicitly enumerated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Asamaurdhva",
+      "label": "Asamordhva (none equal, none superior)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "asama-urdhva",
+        "no equal or greater"
+      ],
+      "sanskrit_labels": [
+        "asamordhva"
+      ],
+      "description": "The defining attribute of God: there is nobody equal to Him (asama) and nobody greater than Him (ūrdhva).",
+      "canonical_definition": "The uniqueness criterion of God — none equal, none higher.",
+      "definition_source_refs": [
+        "S01 para 2",
+        "S01 para 4"
+      ],
+      "source_occurrence_refs": [
+        "690119_CONV_LOS_ANGELES_S01_IC_002",
+        "690119_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "690119_CONV_LOS_ANGELES_S01_ST_asamordhva"
+      ],
+      "defined_by_claim_ids": [
+        "690119_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Asamaurdhva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly defined with component analysis.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FalseClaimOfGodhood",
+      "label": "False claim of being God ('I am God' / 'everyone is God')",
+      "type": "refuted_view",
+      "aliases": [
+        "I am God",
+        "everyone is God"
+      ],
+      "sanskrit_labels": [],
+      "description": "The modern claim that oneself or everyone is God, refuted by the asamordhva test since all beings have equals and superiors.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 para 4"
+      ],
+      "source_occurrence_refs": [
+        "690119_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "690119_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "690119_CONV_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FalseClaimOfGodhood",
+        "Concept_Ahangrahopasana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly presented as a view being refuted.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SanskritLanguageSystematic",
+      "label": "Sanskrit as a systematic, meaning-bearing language",
+      "type": "domain_concept",
+      "aliases": [
+        "Sanskrit word-formation"
+      ],
+      "sanskrit_labels": [],
+      "description": "Sanskrit is not whimsical; every word and syllable carries symbolic, reformed meaning, unlike irregular English spelling.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 para 1"
+      ],
+      "source_occurrence_refs": [
+        "690119_CONV_LOS_ANGELES_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "690119_CONV_LOS_ANGELES_S01_ST_bhaga",
+        "690119_CONV_LOS_ANGELES_S01_ST_van"
+      ],
+      "defined_by_claim_ids": [
+        "690119_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SanskritLanguageSystematic"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated clearly; some paraphrase of 'reform'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VedicLiterature",
+      "label": "Vedic literature",
+      "type": "domain_concept",
+      "aliases": [
+        "Vedic literature",
+        "Vedic scriptures"
+      ],
+      "sanskrit_labels": [],
+      "description": "The body of Vedic scripture cited as the source of the definition of God and His six opulences.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 para 5"
+      ],
+      "source_occurrence_refs": [
+        "690119_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VedicLiterature"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as source authority for the definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "690119_CONV_LOS_ANGELES_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Every word, every syllable has got a symbolic meaning.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Sanskrit is a systematic, non-whimsical language in which every word and syllable carries a symbolic meaning.",
+      "claim_type": "lexical",
+      "source_text_reference": "S01 para 1",
+      "basis_chunk_ids": [
+        "690119_CONV_LOS_ANGELES_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "690119_CONV_LOS_ANGELES_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Bhaga means opulence, and vān means one who possesses.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The Sanskrit component 'bhaga' means opulence and 'vān' means one who possesses.",
+      "claim_type": "lexical",
+      "source_text_reference": "S01 para 1",
+      "basis_chunk_ids": [
+        "690119_CONV_LOS_ANGELES_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Glosses explicitly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "690119_CONV_LOS_ANGELES_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the Sanskrit word, equivalent word of the English word 'God,' is Bhagavān.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Bhagavān is the Sanskrit equivalent of the English word 'God'.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 para 2",
+      "basis_chunk_ids": [
+        "690119_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; theological sensitivity flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "690119_CONV_LOS_ANGELES_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Nobody can be equal to God, and nobody can be greater than God. ... asamordhva.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "God is defined by asamordhva: nobody is equal to Him and nobody is greater than Him; for all other beings there exist equals and superiors, but for God only lower positions exist.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 para 2-3",
+      "basis_chunk_ids": [
+        "690119_CONV_LOS_ANGELES_S01_IC_002",
+        "690119_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Core definition stated repeatedly; God-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "690119_CONV_LOS_ANGELES_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Now, how everyone can be God? ... Don't be crazy and think that 'I am God.' God is not like that.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The modern claim that one is God or that everyone is God is false, because anyone claiming Godhood would find many equals and superiors, failing the asamordhva criterion.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 para 4",
+      "basis_chunk_ids": [
+        "690119_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit refutation; sensitive Māyāvāda-adjacent topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "690119_CONV_LOS_ANGELES_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So there are six kinds of opulences: richness, reputation, strength, influence, beauty and wisdom.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "There are six kinds of opulence (bhaga): richness, reputation (fame), strength, influence, beauty, and wisdom.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 para 5",
+      "basis_chunk_ids": [
+        "690119_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Six opulences explicitly enumerated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "690119_CONV_LOS_ANGELES_S01_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if you find somebody full in six opulences... These are the definition given in Vedic literature.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "God is the person who is full in all six opulences such that none exceeds Him in any of them; this definition is given in Vedic literature.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 para 5",
+      "basis_chunk_ids": [
+        "690119_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated; the supporting Vedic verse is quoted only in S02, not here.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "690119_CONV_LOS_ANGELES_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "690119_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "690119_CONV_LOS_ANGELES_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly states the gloss.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690119_CONV_LOS_ANGELES_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "690119_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "690119_CONV_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 para 2-3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement of the asamordhva definition.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690119_CONV_LOS_ANGELES_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_Bhagavan",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Asamaurdhva",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 para 2 & 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "God (Bhagavān) is characterized by asamordhva in the text.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690119_CONV_LOS_ANGELES_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "690119_CONV_LOS_ANGELES_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "690119_CONV_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 para 3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The three-positions example is used to illustrate God's uniqueness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690119_CONV_LOS_ANGELES_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "690119_CONV_LOS_ANGELES_S01_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "690119_CONV_LOS_ANGELES_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "The claim explicitly refutes the 'I am God / everyone is God' view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690119_CONV_LOS_ANGELES_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "690119_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "690119_CONV_LOS_ANGELES_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 para 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Six opulences explicitly enumerated by speaker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690119_CONV_LOS_ANGELES_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_Bhagavan",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_SixOpulences",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 para 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Bhagavān is defined as possessor of the six opulences.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690119_CONV_LOS_ANGELES_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_690119_CONV_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "690119_CONV_LOS_ANGELES_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "Segment S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690119_CONV_LOS_ANGELES_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_SanskritLanguageSystematic",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "690119_CONV_LOS_ANGELES_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept defined by the stated claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690119_CONV_LOS_ANGELES_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "690119_CONV_LOS_ANGELES_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "690119_CONV_LOS_ANGELES_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 para 1",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "English irregular-spelling comparison illustrates Sanskrit systematicity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690119_CONV_LOS_ANGELES_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_FalseClaimOfGodhood",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Bhagavan",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "690119_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "False Godhood claim contrasted against true asamordhva Bhagavān.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "690119_CONV_LOS_ANGELES_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 para 1",
+      "canonical_source_reference": "Sunday Feast Lecture, Los Angeles, 1969-01-19, Segment 1",
+      "raw_text_pointer": "Bhaga means opulence, and vān means one who possesses.",
+      "short_evidence_phrase": "Bhaga means opulence, vān means possessor",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "690119_CONV_LOS_ANGELES_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 para 2-3",
+      "canonical_source_reference": "Sunday Feast Lecture, Los Angeles, 1969-01-19, Segment 1",
+      "raw_text_pointer": "Nobody can be equal to God, and nobody can be greater than God. ... asamordhva. ... But in case of God, there can be only lower; nobody greater or equal.",
+      "short_evidence_phrase": "God: none equal, none greater (asamordhva)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "690119_CONV_LOS_ANGELES_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 para 5",
+      "canonical_source_reference": "Sunday Feast Lecture, Los Angeles, 1969-01-19, Segment 1",
+      "raw_text_pointer": "So there are six kinds of opulences: richness, reputation, strength, influence, beauty and wisdom. ... These are the definition given in Vedic literature.",
+      "short_evidence_phrase": "Six opulences per Vedic literature",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "690119_CONV_LOS_ANGELES_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 para 4",
+      "canonical_source_reference": "Sunday Feast Lecture, Los Angeles, 1969-01-19, Segment 1",
+      "raw_text_pointer": "Now, how everyone can be God? ... Don't be crazy and think that 'I am God.' God is not like that.",
+      "short_evidence_phrase": "Refutation of 'everyone is God'",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote; refutation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [
+    {
+      "analogy_id": "690119_CONV_LOS_ANGELES_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "English irregular spelling vs. systematic Sanskrit",
+      "source_domain": "English spelling/pronunciation ('beauty but, peauty put')",
+      "target_domain": "Sanskrit word-formation",
+      "analogy_summary": "Unlike English, where spelling is whimsical and inconsistent (e.g. 'beauty' vs. an invented 'peauty put'), Sanskrit is systematic and every word/syllable carries a reformed, symbolic meaning.",
+      "illustrates_claim_ids": [
+        "690119_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_SanskritLanguageSystematic"
+      ],
+      "source_text_reference": "S01 para 1",
+      "limitations": "Contrast is rhetorical; the point is the regularity of Sanskrit, not a formal linguistic analysis of English.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison is explicit in the text.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "690119_CONV_LOS_ANGELES_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "'I am God' / 'everyone is God'",
+      "view_summary": "The modern view that one can declare oneself as God, or that everyone is God.",
+      "who_or_what_holds_view": "Modern self-declared 'Gods' and the propaganda that everyone is God",
+      "refuted_by_claim_ids": [
+        "690119_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "690119_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "source_text_reference": "S01 para 4",
+      "refutation_reason": "God is defined as asamordhva — none equal, none greater; since every person finds equals and superiors, no person meets the criterion to be God.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly presented and refuted.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "690119_CONV_LOS_ANGELES_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Do not whimsically declare oneself or everyone to be God; test any claim of Godhood against the asamordhva criterion (none equal, none greater) and the six opulences before accepting it.",
+      "basis_claim_ids": [
+        "690119_CONV_LOS_ANGELES_S01_CL_005",
+        "690119_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Bhagavan",
+        "Concept_Asamaurdhva",
+        "Concept_FalseClaimOfGodhood"
+      ],
+      "source_text_reference": "S01 para 4",
+      "application_domains": [
+        "preaching_content",
+        "comparative_philosophy",
+        "devotee_training"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical conclusion ('Don't be crazy...') derived from the definition.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "690119_CONV_LOS_ANGELES_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690119_CONV_LOS_ANGELES_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "practical_case",
+      "title_or_short_label": "Three relative positions among people sitting here",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Pointing to the people present, Prabhupāda observes that among any group someone is equal, someone greater, and someone lower; this everyday situation is used to establish that God alone has no equal or superior.",
+      "characters_or_persons": [],
+      "places": [
+        "Los Angeles (the meeting place)"
+      ],
+      "time_context": "During the talk",
+      "source_text_reference": "S01 para 3",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "690119_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Bhagavan",
+        "Concept_Asamaurdhva"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "690119_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "A real situational example used to teach; borderline with analogy but is a concrete pointing-to-present-company case.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Illustrative everyday observation, not independent doctrinal proof.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Philology and Sanskrit Semantics",
+    "Comparative Philosophy",
+    "Ontology",
+    "Epistemology",
+    "Modern Commentary Layer",
+    "Hermeneutics and Interpretation"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "690119_CONV_LOS_ANGELES_S01_SV_001",
+      "topic": "God-tattva / definition of Bhagavān and refutation of 'everyone is God'",
+      "reason": "Core Bhagavat-tattva definition and refutation of impersonalist/ahaṅgrahopāsana claim require senior review; source authority is conversational (P0C) and cannot define siddhānta.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "The target segment attributes the six-opulences definition to 'Vedic literature' but does not itself quote any verse. The supporting Viṣṇu Purāṇa 6.5.47 verse (aiśvaryasya samagrasya...) is recited only in Segment S02 (read-only context), so no scriptural_source_node is emitted for S01.",
+      "impact": "low",
+      "action_required": "See cross_segment_link_candidate to S02 for the supporting verse."
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal/transformational sequence is present in this definitional segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "No genuine audience Q&A occurs in this segment; the manifest speaker_turns mislabeled Prabhupāda monologue fragments as 'audience'. The whole segment is Prabhupāda's teaching (marked **Prabhupāda:**).",
+      "impact": "low",
+      "action_required": "Correct manifest speaker labeling in postprocessing."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input manifest speaker_turns labeled two Prabhupāda monologue fragments as speaker_role 'audience' with sentence-fragment speaker names ('There are many words like that', 'Just like we are sitting here'). The target transcript marks the entire segment as spoken by Prabhupāda. Modeled as a single Prabhupāda teaching turn; manifest labeling treated as a parsing artifact.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment defines God-tattva (Bhagavān, six opulences, asamordhva) and refutes the 'I am God / everyone is God' claim; senior review advised on all theological nodes.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_VERSE_LINK_NOTED",
+      "detail": "The 'definition given in Vedic literature' points forward to the Viṣṇu Purāṇa 6.5.47 verse recited in S02; emitted as a cross_segment_link_candidate rather than a scriptural_source_node in S01.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Manifest authority is P0C (conversational). A human may wish to confirm whether this unit should be P0B (lecture) given the **Prabhupāda:** lecture-style delivery. Authority code NOT changed here; inherited value P0C preserved per rule.",
+      "severity": "low",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 10,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 9,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "WARNING",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Manifest speaker labeling corrected to single Prabhupāda teaching turn; senior review required for God-tattva content."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "690119_CONV_LOS_ANGELES_S01_XL_001",
+      "link_type": "refers_forward_to",
+      "from_node_id": "690119_CONV_LOS_ANGELES_S01_CL_007",
+      "to_segment_id": "690119_CONV_LOS_ANGELES_S02",
+      "to_reference_hint": "Viṣṇu Purāṇa 6.5.47 (aiśvaryasya samagrasya vīryasya yaśasaḥ śriyaḥ / jñāna-vairāgyayoś caiva ṣaṇṇāṁ...) — the Vedic verse defining the six opulences, recited in S02.",
+      "evidence_span_or_pointer": "S01: 'These are the definition given in Vedic literature.' → S02 recites the verse.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The 'Vedic literature' reference in S01 is textually fulfilled by the verse quoted in S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "690119_CONV_LOS_ANGELES_S01_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "690119_CONV_LOS_ANGELES_S01_CL_004",
+      "to_segment_id": "690119_CONV_LOS_ANGELES_S02",
+      "to_reference_hint": "S02 continues the 'test of God' theme ('do not accept any cheap God... put him to the test') and attributes the definition to Parāśara Muni.",
+      "evidence_span_or_pointer": "S01 asamordhva definition → S02 'This simple test. Don't accept any bogus, so-called God.'",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear thematic continuation of the God-definition/test argument.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing beyond the registered schema/domains emerged; the segment is a standard definitional/refutational teaching fully representable by existing node, chunk, and relationship types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "690119_CONV_LOS_ANGELES_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped IDs use the 690119_CONV_LOS_ANGELES_S01 / LECTURE_690119_CONV_LOS_ANGELES_S01 prefix; canonical concept IDs (Concept_*) intentionally use global registry naming per P0.5."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "everyone is God",
+      "I am God"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present 'everyone is God / I am God' strictly as a refuted view corrected by the asamordhva definition, never as accepted doctrine.",
+    "notes": "The risky phrases appear only as the view being refuted; handled correctly as a RefutedView node."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm intended authority tier (inherited P0C vs lecture P0B) for this CONV unit.",
+      "Correct upstream manifest speaker_turn labeling (fragments mislabeled as audience)."
+    ],
+    "minor_improvements": [
+      "Populate input_file_trace offsets when raw file is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

@@ -1,0 +1,3935 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_690401_RC1_SAN_FRANCISCO_S02",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "690401_RC1_SAN_FRANCISCO_S02",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "690401_RC1_SAN_FRANCISCO.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_690401_RC1_SAN_FRANCISCO_S02",
+    "lecture_id": "690401_RC1_SAN_FRANCISCO",
+    "title": "Conversation Including Śrīmad-Bhāgavatam 1.2.2–34 Recitation & Purport",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "690401_RC1_SAN_FRANCISCO_S02",
+    "segment_index": 2,
+    "total_segments": 13,
+    "previous_segment_id": "690401_RC1_SAN_FRANCISCO_S01",
+    "next_segment_id": "690401_RC1_SAN_FRANCISCO_S03",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 690401_RC1_SAN_FRANCISCO_S02>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 690401_RC1_SAN_FRANCISCO_S02>>>",
+    "lecture_topic_refs": [
+      "SB_1_2"
+    ],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "scripture_chapter_based",
+    "lecture_basis_refs": [
+      "SB_1_2_8",
+      "SB_1_2_9",
+      "SB_1_2_10",
+      "SB_1_2_11",
+      "SB_1_2_12",
+      "SB_1_2_13",
+      "SB_1_2_14",
+      "SB_1_2_15",
+      "SB_1_2_16",
+      "SB_1_2_17",
+      "SB_1_2_18"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 80,
+    "lecture_basis_confidence_score_percent": 95,
+    "occasion_context_confidence_score_percent": 40,
+    "language_detection_confidence_score_percent": 90,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": "verse_recitation",
+      "audience_type": "devotees"
+    },
+    "lecture_language": "Sanskrit",
+    "lecture_language_code": "sa",
+    "transcript_script": "Latin",
+    "lecture_language_note": "This target segment is pure recitation of Śrīmad-Bhāgavatam Sanskrit verses (IAST) with bracketed English translations supplied by the edition; the surrounding conversation (context segments) is English.",
+    "translation_available": true,
+    "translation_language_code": "en",
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "Prabhupāda (reciting Śrīmad-Bhāgavatam of Vyāsadeva, as presented in A.C. Bhaktivedanta Swami Prabhupāda's edition)",
+    "section_type": "verse_recitation",
+    "date": "1969-04-01",
+    "place": "San Francisco",
+    "language": "sa",
+    "edition_or_collection": "PRABHUPADA_LECTURES / CONV",
+    "source_path_or_reference": "690401_RC1_SAN_FRANCISCO / segment S02",
+    "canonical_source_reference": "Room Conversation, San Francisco, April 1, 1969 — recitation of Śrīmad-Bhāgavatam 1.2.8–1.2.18 (segment S02)",
+    "raw_text_ref": "TARGET SEGMENT 690401_RC1_SAN_FRANCISCO_S02",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "690401_RC1_SAN_FRANCISCO",
+    "lecture_title": "Conversation Including Śrīmad-Bhāgavatam 1.2.2–34 Recitation & Purport",
+    "date_iso": "1969-04-01",
+    "location": "San Francisco",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "690401_RC1_SAN_FRANCISCO_S02",
+    "segment_index": 2,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Recitation of Śrīmad-Bhāgavatam 1.2.8 through 1.2.18 (Sanskrit verses with bracketed English translations). No Prabhupāda explanatory monologue and no audience dialogue occur within this segment; it is continuous verse recitation.",
+    "verse_refs": [
+      "SB_1_2_8",
+      "SB_1_2_9",
+      "SB_1_2_10",
+      "SB_1_2_11",
+      "SB_1_2_12",
+      "SB_1_2_13",
+      "SB_1_2_14",
+      "SB_1_2_15",
+      "SB_1_2_16",
+      "SB_1_2_17",
+      "SB_1_2_18"
+    ],
+    "segment_discussed_refs": [
+      "SB_1_2_8",
+      "SB_1_2_9",
+      "SB_1_2_10",
+      "SB_1_2_11",
+      "SB_1_2_12",
+      "SB_1_2_13",
+      "SB_1_2_14",
+      "SB_1_2_15",
+      "SB_1_2_16",
+      "SB_1_2_17",
+      "SB_1_2_18"
+    ],
+    "target_segment_basis_type": "verse_quoted",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "SB_1_2_8",
+      "SB_1_2_9",
+      "SB_1_2_10",
+      "SB_1_2_11",
+      "SB_1_2_12",
+      "SB_1_2_13",
+      "SB_1_2_14",
+      "SB_1_2_15",
+      "SB_1_2_16",
+      "SB_1_2_17",
+      "SB_1_2_18"
+    ],
+    "basis_ref_confidence_score_percent": 95,
+    "speaker_turns": [
+      {
+        "turn_id": "690401_RC1_SAN_FRANCISCO_S02_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "reading",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "sa",
+        "turn_script": "Latin",
+        "text_or_pointer": "Recitation of SB 1.2.8–1.2.18 (continuation of the chanting begun in S01).",
+        "source_text_reference": "S02 turn 1 (recitation)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "690401_RC1_SAN_FRANCISCO_S02",
+    "paragraphs": [
+      {
+        "paragraph_id": "690401_RC1_SAN_FRANCISCO_S02_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "SB 1.2.8–1.2.18 Sanskrit verses with bracketed edition translations.",
+        "source_text_reference": "S02 recitation block",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "690401_RC1_SAN_FRANCISCO_S02_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation S02 — SB 1.2.8–1.2.18 recitation",
+      "work_id": "690401_RC1_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_2_8",
+        "SB_1_2_9",
+        "SB_1_2_10",
+        "SB_1_2_11",
+        "SB_1_2_12",
+        "SB_1_2_13",
+        "SB_1_2_14",
+        "SB_1_2_15",
+        "SB_1_2_16",
+        "SB_1_2_17",
+        "SB_1_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "parent_node_id": "690401_RC1_SAN_FRANCISCO",
+      "source_text_reference": "S02",
+      "canonical_source_reference": "Room Conversation, San Francisco, April 1, 1969, segment S02",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundary are explicit from the input manifest and markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "690401_RC1_SAN_FRANCISCO_S02_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda recitation turn (SB 1.2.8–1.2.18)",
+      "work_id": "690401_RC1_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_2_8",
+        "SB_1_2_9",
+        "SB_1_2_10",
+        "SB_1_2_11",
+        "SB_1_2_12",
+        "SB_1_2_13",
+        "SB_1_2_14",
+        "SB_1_2_15",
+        "SB_1_2_16",
+        "SB_1_2_17",
+        "SB_1_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "parent_node_id": "690401_RC1_SAN_FRANCISCO_S02_SEG",
+      "source_text_reference": "S02 turn 1",
+      "canonical_source_reference": "Room Conversation, San Francisco, April 1, 1969, segment S02, turn 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Speaker is Prabhupāda by manifest and continuity from S01 chanting; turn marker was inferred (no explicit in-segment marker).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "690401_RC1_SAN_FRANCISCO_S02_IC_001",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "dharmaḥ svanuṣṭhitaḥ puṁsāṁ viṣvaksena-kathāsu yaḥ / notpādayed yadi ratiṁ śrama eva hi kevalam [SB 1.2.8]",
+      "english_rendering_for_retrieval": "Occupational duty performed according to one's own position is only useless labor if it does not provoke attraction for the message of the Personality of Godhead.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "parent_ref": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "parent_paragraph_id": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "SB 1.2.8 as recited (see scriptural_source_node 690401_RC1_SAN_FRANCISCO_S02_CIT_008)",
+      "source_text_reference": "S02 SB 1.2.8",
+      "summary": "Quoted verse SB 1.2.8: prescribed duty without attraction to Kṛṣṇa's message is mere labor.",
+      "answers_questions": [
+        "What is the value of occupational duty that does not awaken attraction to hearing about God?"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_001"
+      ],
+      "relationship_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with edition translation; quoted-scripture content directly present in target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "690401_RC1_SAN_FRANCISCO_S02_IC_002",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "kāmasya nendriya-prītir lābho jīveta yāvatā / jīvasya tattva-jijñāsā nārtho yaś ceha karmabhiḥ [SB 1.2.10]",
+      "english_rendering_for_retrieval": "Desires should not be for sense gratification; one should desire only self-preservation, because a human being is meant for inquiry into the Absolute Truth.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_10"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "parent_ref": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "parent_paragraph_id": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "SB 1.2.10 as recited (see scriptural_source_node 690401_RC1_SAN_FRANCISCO_S02_CIT_010)",
+      "source_text_reference": "S02 SB 1.2.10",
+      "summary": "Quoted verse SB 1.2.10: human life is meant for inquiry into the Absolute Truth, not sense gratification.",
+      "answers_questions": [
+        "What is the proper goal of human life and of one's works?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character",
+        "Soteriology",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_002"
+      ],
+      "relationship_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with edition translation; quoted-scripture content directly present in target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "690401_RC1_SAN_FRANCISCO_S02_IC_003",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "vadanti tat tattva-vidas tattvaṁ yaj jñānam advayam / brahmeti paramātmeti bhagavān iti śabdyate [SB 1.2.11]",
+      "english_rendering_for_retrieval": "Learned transcendentalists who know the Absolute Truth call that nondual substance Brahman, Paramātmā, or Bhagavān.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "parent_ref": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "parent_paragraph_id": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "SB 1.2.11 as recited (see scriptural_source_node 690401_RC1_SAN_FRANCISCO_S02_CIT_011)",
+      "source_text_reference": "S02 SB 1.2.11",
+      "summary": "Quoted verse SB 1.2.11: the one nondual Absolute Truth is realized in three features — Brahman, Paramātmā, Bhagavān.",
+      "answers_questions": [
+        "How do transcendentalists describe the Absolute Truth?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Epistemology",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_003"
+      ],
+      "relationship_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_REL_005",
+        "690401_RC1_SAN_FRANCISCO_S02_REL_006",
+        "690401_RC1_SAN_FRANCISCO_S02_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with edition translation; Kṛṣṇa-/Brahman-tattva content requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "690401_RC1_SAN_FRANCISCO_S02_IC_004",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "ataḥ pumbhir dvija-śreṣṭhā varṇāśrama-vibhāgaśaḥ / svanuṣṭhitasya dharmasya saṁsiddhir hari-toṣaṇam [SB 1.2.13]",
+      "english_rendering_for_retrieval": "The highest perfection of discharging one's prescribed duties according to varṇāśrama is to please the Personality of Godhead.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "parent_ref": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "parent_paragraph_id": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "SB 1.2.13 as recited (see scriptural_source_node 690401_RC1_SAN_FRANCISCO_S02_CIT_013)",
+      "source_text_reference": "S02 SB 1.2.13",
+      "summary": "Quoted verse SB 1.2.13: perfection of varṇāśrama duty is pleasing the Personality of Godhead.",
+      "answers_questions": [
+        "What is the highest perfection of prescribed duty?"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sociology",
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_004"
+      ],
+      "relationship_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with edition translation; quoted-scripture content directly present in target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "690401_RC1_SAN_FRANCISCO_S02_IC_005",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "śṛṇvatāṁ sva-kathāḥ kṛṣṇaḥ puṇya-śravaṇa-kīrtanaḥ / hṛdy antaḥ stho hy abhadrāṇi vidhunoti suhṛt satām [SB 1.2.17]",
+      "english_rendering_for_retrieval": "Kṛṣṇa, as Paramātmā in the heart and benefactor of the devotee, cleanses desire for material enjoyment from the heart of one who develops the urge to hear His messages.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_17"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "parent_ref": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "parent_paragraph_id": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "chunk_sequence_number": 5,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "SB 1.2.17 as recited (see scriptural_source_node 690401_RC1_SAN_FRANCISCO_S02_CIT_017)",
+      "source_text_reference": "S02 SB 1.2.17",
+      "summary": "Quoted verse SB 1.2.17: hearing Kṛṣṇa's messages causes the Lord in the heart to cleanse material desire.",
+      "answers_questions": [
+        "How is the heart purified of material desire?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_005"
+      ],
+      "relationship_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_REL_011",
+        "690401_RC1_SAN_FRANCISCO_S02_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim; Paramātmā/Supersoul tattva content requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "690401_RC1_SAN_FRANCISCO_S02_ST_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "advaya",
+      "legacy_transliteration": null,
+      "base_form": "advaya",
+      "english_gloss": "nondual; without a second (describing the one Absolute Truth)",
+      "grammar_note": "In SB 1.2.11, 'jñānam advayam' — the nondual substance/knowledge.",
+      "source_text_reference": "S02 SB 1.2.11",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_AbsoluteTruthNondual"
+      ],
+      "related_sanskrit_terms": [
+        "690401_RC1_SAN_FRANCISCO_S02_ST_002"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term appears verbatim in the recited verse.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "690401_RC1_SAN_FRANCISCO_S02_ST_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "tattva-jijñāsā",
+      "legacy_transliteration": null,
+      "base_form": "tattva-jijñāsā",
+      "english_gloss": "inquiry into the Absolute Truth / the truth of things",
+      "grammar_note": "From SB 1.2.10 'jīvasya tattva-jijñāsā' — the living entity's business of inquiring about truth.",
+      "source_text_reference": "S02 SB 1.2.10",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_InquiryIntoAbsoluteTruth"
+      ],
+      "related_sanskrit_terms": [
+        "690401_RC1_SAN_FRANCISCO_S02_ST_001"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term appears verbatim in the recited verse.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_PrescribedDuty",
+      "label": "Prescribed Occupational Duty (sva-dharma / varṇāśrama-dharma)",
+      "type": "domain_concept",
+      "aliases": [
+        "sva-dharma",
+        "occupational duty",
+        "prescribed duty"
+      ],
+      "sanskrit_labels": [
+        "dharmaḥ svanuṣṭhitaḥ",
+        "svanuṣṭhitasya dharmasya"
+      ],
+      "description": "Duty performed according to one's own position and varṇāśrama division.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 SB 1.2.8",
+        "S02 SB 1.2.13"
+      ],
+      "source_occurrence_refs": [
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_008",
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_013"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_001",
+        "690401_RC1_SAN_FRANCISCO_S02_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_001",
+        "690401_RC1_SAN_FRANCISCO_S02_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Dharma",
+        "Concept_VarnasramaDharma",
+        "Concept_PrescribedDuty"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept clearly present in recited verses; canonical registry id to be resolved later.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AttractionToKrishnaMessage",
+      "label": "Attraction to the Message of the Personality of Godhead (viṣvaksena-kathā-rati)",
+      "type": "state",
+      "aliases": [
+        "attraction for hearing about God",
+        "rati for Kṛṣṇa-kathā",
+        "vāsudeva-kathā-ruci"
+      ],
+      "sanskrit_labels": [
+        "viṣvaksena-kathāsu",
+        "vāsudeva-kathā-ruciḥ",
+        "kathā-ratim"
+      ],
+      "description": "The awakened taste/attraction for hearing narrations about the Lord, which validates one's duty.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 SB 1.2.8",
+        "S02 SB 1.2.16"
+      ],
+      "source_occurrence_refs": [
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_008",
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_016"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AttractionToKrishnaMessage",
+        "Concept_HearingAboutKrishna"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly present in recited verses; registry id pending.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AbsoluteTruthNondual",
+      "label": "Absolute Truth — one nondual substance (advaya-jñāna-tattva)",
+      "type": "theological_entity",
+      "aliases": [
+        "nondual Absolute Truth",
+        "advaya tattva",
+        "the one without a second"
+      ],
+      "sanskrit_labels": [
+        "tattvaṁ jñānam advayam"
+      ],
+      "description": "The single nondual Absolute Truth realized in three features: Brahman, Paramātmā, and Bhagavān.",
+      "canonical_definition": "The nondual substance that learned transcendentalists call Brahman, Paramātmā or Bhagavān (SB 1.2.11).",
+      "definition_source_refs": [
+        "S02 SB 1.2.11"
+      ],
+      "source_occurrence_refs": [
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_011"
+      ],
+      "related_sanskrit_terms": [
+        "690401_RC1_SAN_FRANCISCO_S02_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AbsoluteTruth",
+        "Concept_AbsoluteTruthNondual"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly defined in recited SB 1.2.11; Kṛṣṇa-tattva sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahman",
+      "label": "Brahman (impersonal feature of the Absolute)",
+      "type": "theological_entity",
+      "aliases": [
+        "Brahman"
+      ],
+      "sanskrit_labels": [
+        "brahman"
+      ],
+      "description": "One of the three features by which the nondual Absolute Truth is realized, per SB 1.2.11.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 SB 1.2.11"
+      ],
+      "source_occurrence_refs": [
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_011"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Brahman"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in recited SB 1.2.11; tattva sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Paramatma",
+      "label": "Paramātmā (Supersoul)",
+      "type": "theological_entity",
+      "aliases": [
+        "Paramātmā",
+        "Supersoul"
+      ],
+      "sanskrit_labels": [
+        "paramātmā"
+      ],
+      "description": "The localized feature of the Absolute Truth, the Lord as Supersoul in everyone's heart (SB 1.2.11, SB 1.2.17).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 SB 1.2.11",
+        "S02 SB 1.2.17"
+      ],
+      "source_occurrence_refs": [
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_011",
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_017"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_003",
+        "690401_RC1_SAN_FRANCISCO_S02_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_003",
+        "690401_RC1_SAN_FRANCISCO_S02_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jīva-tattva",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Paramatma",
+        "Concept_Supersoul"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in recited SB 1.2.11 and SB 1.2.17; tattva sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Bhagavan",
+      "label": "Bhagavān (Supreme Personality of Godhead)",
+      "type": "theological_entity",
+      "aliases": [
+        "Bhagavān",
+        "Personality of Godhead",
+        "Vāsudeva",
+        "Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "bhagavān"
+      ],
+      "description": "The complete personal feature of the nondual Absolute Truth (SB 1.2.11), the object of devotional service.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 SB 1.2.11",
+        "S02 SB 1.2.14"
+      ],
+      "source_occurrence_refs": [
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_011",
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_014"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhagavan",
+        "Concept_PersonalityOfGodhead",
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in recited SB 1.2.11; Kṛṣṇa-tattva sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DevotionalService",
+      "label": "Devotional Service (bhakti-yoga)",
+      "type": "practice",
+      "aliases": [
+        "bhakti",
+        "bhakti-yoga",
+        "devotional service",
+        "loving service"
+      ],
+      "sanskrit_labels": [
+        "bhakti",
+        "bhaktyā",
+        "bhaktir bhavati naiṣṭhikī"
+      ],
+      "description": "Loving devotional service to the Personality of Godhead; the means of realizing the Absolute and the goal of hearing.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 SB 1.2.12",
+        "S02 SB 1.2.18"
+      ],
+      "source_occurrence_refs": [
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_012",
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_018"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_PC_001"
+      ],
+      "related_instruction_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DevotionalService",
+        "Concept_BhaktiYoga"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept of recited verses; bhakti-tattva requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_InquiryIntoAbsoluteTruth",
+      "label": "Inquiry into the Absolute Truth (tattva-jijñāsā)",
+      "type": "process",
+      "aliases": [
+        "tattva-jijñāsā",
+        "inquiry into truth",
+        "self-inquiry"
+      ],
+      "sanskrit_labels": [
+        "tattva-jijñāsā"
+      ],
+      "description": "The real business of the human being (jīva): to inquire into the Absolute Truth rather than pursue sense gratification.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 SB 1.2.10"
+      ],
+      "source_occurrence_refs": [
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_010"
+      ],
+      "related_sanskrit_terms": [
+        "690401_RC1_SAN_FRANCISCO_S02_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_INS_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_InquiryIntoAbsoluteTruth",
+        "Concept_TattvaJijnasa"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated in recited SB 1.2.10.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SenseGratification",
+      "label": "Sense Gratification (indriya-prīti)",
+      "type": "refuted_view",
+      "aliases": [
+        "indriya-prīti",
+        "sense gratification",
+        "material enjoyment"
+      ],
+      "sanskrit_labels": [
+        "indriya-prītiḥ",
+        "kāma"
+      ],
+      "description": "The pursuit of sense pleasure, which the recited verses reject as the goal of desires, works, and occupational engagement.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 SB 1.2.9",
+        "S02 SB 1.2.10"
+      ],
+      "source_occurrence_refs": [
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_009",
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_INS_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SenseGratification",
+        "Concept_IndriyaPriti"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "The recited verses reject sense gratification as the goal; modeled as the view corrected by the verses.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PleasingThePersonalityOfGodhead",
+      "label": "Pleasing the Personality of Godhead (hari-toṣaṇam)",
+      "type": "state",
+      "aliases": [
+        "hari-toṣaṇam",
+        "satisfying the Lord",
+        "pleasing Hari"
+      ],
+      "sanskrit_labels": [
+        "hari-toṣaṇam"
+      ],
+      "description": "The highest perfection and purpose of discharging prescribed duties (SB 1.2.13).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 SB 1.2.13"
+      ],
+      "source_occurrence_refs": [
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_013"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PleasingThePersonalityOfGodhead",
+        "Concept_HariTosanam"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated in recited SB 1.2.13.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HearingAboutKrishna",
+      "label": "Hearing the Messages of Kṛṣṇa (śravaṇam of kṛṣṇa-kathā)",
+      "type": "practice",
+      "aliases": [
+        "śravaṇa",
+        "hearing kṛṣṇa-kathā",
+        "hearing about God"
+      ],
+      "sanskrit_labels": [
+        "śṛṇvatāṁ sva-kathāḥ",
+        "śuśrūṣoḥ",
+        "bhāgavata-sevayā"
+      ],
+      "description": "Hearing the messages/narrations of the Lord, which purifies the heart and establishes fixed devotion.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 SB 1.2.16",
+        "S02 SB 1.2.17",
+        "S02 SB 1.2.18"
+      ],
+      "source_occurrence_refs": [
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_016",
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_017",
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_018"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_PC_001"
+      ],
+      "related_instruction_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HearingAboutKrishna",
+        "Concept_Sravanam"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Repeatedly present across recited SB 1.2.16–18.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "690401_RC1_SAN_FRANCISCO_S02_CL_001",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "sa",
+      "original_claim_text_or_pointer": "dharmaḥ svanuṣṭhitaḥ puṁsāṁ viṣvaksena-kathāsu yaḥ / notpādayed yadi ratiṁ śrama eva hi kevalam [SB 1.2.8]",
+      "english_rendering_for_retrieval": "Prescribed occupational duty is only useless labor if it does not awaken attraction for hearing about the Personality of Godhead.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "claim_text": "Occupational duty, however well performed, is mere wasted labor if it does not produce attraction for the message of the Personality of Godhead.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 SB 1.2.8 (quoted scripture)",
+      "basis_chunk_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_IC_001"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim is the direct statement of the recited SB 1.2.8; authority is that of the quoted scripture (P0A), recited in a P0C conversation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "690401_RC1_SAN_FRANCISCO_S02_CL_002",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "sa",
+      "original_claim_text_or_pointer": "kāmasya nendriya-prītir lābho jīveta yāvatā / jīvasya tattva-jijñāsā nārtho yaś ceha karmabhiḥ [SB 1.2.10]",
+      "english_rendering_for_retrieval": "A human being is meant for inquiry into the Absolute Truth; desires should be only for self-preservation, not for sense gratification.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_10"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "claim_text": "The business of the living entity is inquiry into the Absolute Truth; life's desires should be directed only toward self-preservation, not sense gratification.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 SB 1.2.10 (quoted scripture)",
+      "basis_chunk_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character",
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement of recited SB 1.2.10.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "690401_RC1_SAN_FRANCISCO_S02_CL_003",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "sa",
+      "original_claim_text_or_pointer": "vadanti tat tattva-vidas tattvaṁ yaj jñānam advayam / brahmeti paramātmeti bhagavān iti śabdyate [SB 1.2.11]",
+      "english_rendering_for_retrieval": "The one nondual Absolute Truth is called Brahman, Paramātmā, or Bhagavān by knowers of the truth.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "claim_text": "Learned transcendentalists who know the Absolute Truth call the one nondual substance Brahman, Paramātmā, or Bhagavān.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 SB 1.2.11 (quoted scripture)",
+      "basis_chunk_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement of recited SB 1.2.11; Brahman/Paramātmā/Bhagavān-tattva is sensitive and requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "690401_RC1_SAN_FRANCISCO_S02_CL_004",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "sa",
+      "original_claim_text_or_pointer": "ataḥ pumbhir dvija-śreṣṭhā varṇāśrama-vibhāgaśaḥ / svanuṣṭhitasya dharmasya saṁsiddhir hari-toṣaṇam [SB 1.2.13]",
+      "english_rendering_for_retrieval": "The highest perfection of discharging one's prescribed varṇāśrama duties is to please the Personality of Godhead.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "claim_text": "The highest perfection attainable by discharging one's own prescribed duties according to varṇāśrama is the pleasing of the Personality of Godhead.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 SB 1.2.13 (quoted scripture)",
+      "basis_chunk_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sociology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement of recited SB 1.2.13.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "690401_RC1_SAN_FRANCISCO_S02_CL_005",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "sa",
+      "original_claim_text_or_pointer": "śṛṇvatāṁ sva-kathāḥ kṛṣṇaḥ puṇya-śravaṇa-kīrtanaḥ / hṛdy antaḥ stho hy abhadrāṇi vidhunoti suhṛt satām [SB 1.2.17]",
+      "english_rendering_for_retrieval": "Kṛṣṇa, situated in the heart as Supersoul, cleanses material desire from the heart of the devotee who develops the urge to hear His messages.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_17"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "claim_text": "When one develops the urge to hear Kṛṣṇa's messages, Kṛṣṇa as the Supersoul in the heart cleanses away material desires and inauspiciousness.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 SB 1.2.17 (quoted scripture)",
+      "basis_chunk_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement of recited SB 1.2.17; Paramātmā/purification tattva requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_000",
+      "applies_to_verse_ids": [
+        "SB_1_2_8",
+        "SB_1_2_9",
+        "SB_1_2_10",
+        "SB_1_2_11",
+        "SB_1_2_12",
+        "SB_1_2_13",
+        "SB_1_2_14",
+        "SB_1_2_15",
+        "SB_1_2_16",
+        "SB_1_2_17",
+        "SB_1_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "690401_RC1_SAN_FRANCISCO_S02_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S02",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment of the speaker turn within the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_008",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 SB 1.2.8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim in the segment turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_008",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "690401_RC1_SAN_FRANCISCO_S02_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 SB 1.2.8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The claim is the direct content of the quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_003",
+      "applies_to_verse_ids": [
+        "SB_1_2_10"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_010",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 SB 1.2.10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim in the segment turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_004",
+      "applies_to_verse_ids": [
+        "SB_1_2_10"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_010",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_InquiryIntoAbsoluteTruth",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 SB 1.2.10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "The verse specifies tattva-jijñāsā as the jīva's business.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_004B",
+      "applies_to_verse_ids": [
+        "SB_1_2_10"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "Concept_SenseGratification",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 SB 1.2.9–1.2.10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Psychology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Recited verses explicitly reject sense gratification as the goal of desires and works.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Sense gratification modeled as the refuted view corrected by the quoted verses.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_005",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_011",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 SB 1.2.11",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim; tattva content flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_006",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_011",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_AbsoluteTruthNondual",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 SB 1.2.11",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.2.11 directly defines the nondual Absolute Truth.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_007",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "Concept_Brahman",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Bhagavan",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 SB 1.2.11",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 62,
+      "confidence_band": "low",
+      "confidence_reason": "SB 1.2.11 names Brahman, Paramātmā and Bhagavān as features of the one Truth; the ordering/subordination (Bhagavān as complete feature) is standard Gauḍīya siddhānta but inferred, not explicit in this verse's recitation, so flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction/subordination is doctrinally standard but inferred; requires senior confirmation against purport.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_007B",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "Concept_Paramatma",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Bhagavan",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 SB 1.2.11",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 62,
+      "confidence_band": "low",
+      "confidence_reason": "Paramātmā as a feature subordinate to the complete Bhagavān feature is standard siddhānta but inferred from the verse, not explicit; flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Inferred doctrinal hierarchy; requires senior confirmation.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_008",
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_008",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_AttractionToKrishnaMessage",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 SB 1.2.8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.2.8 identifies attraction to Kṛṣṇa's message as the test of duty.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_008B",
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_008",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "Concept_PrescribedDuty",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 SB 1.2.8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.2.8 concerns prescribed occupational duty.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_009",
+      "applies_to_verse_ids": [
+        "SB_1_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_013",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 SB 1.2.13",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim in the segment turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_009B",
+      "applies_to_verse_ids": [
+        "SB_1_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_013",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "690401_RC1_SAN_FRANCISCO_S02_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 SB 1.2.13",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Claim is the direct content of SB 1.2.13.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_009C",
+      "applies_to_verse_ids": [
+        "SB_1_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_013",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_PleasingThePersonalityOfGodhead",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 SB 1.2.13",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.2.13 identifies hari-toṣaṇam as the perfection of duty.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_010",
+      "applies_to_verse_ids": [
+        "SB_1_2_17"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_017",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 SB 1.2.17",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim; Paramātmā tattva flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_011",
+      "applies_to_verse_ids": [
+        "SB_1_2_17"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_017",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "690401_RC1_SAN_FRANCISCO_S02_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 SB 1.2.17",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim is the direct content of SB 1.2.17.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_012",
+      "applies_to_verse_ids": [
+        "SB_1_2_17"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "Concept_HearingAboutKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_DevotionalService",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 SB 1.2.17–1.2.18",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Recited SB 1.2.17–18 describe hearing leading to purification and fixed devotional service.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_013",
+      "applies_to_verse_ids": [
+        "SB_1_2_14"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_014",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 SB 1.2.14",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim in the segment turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_013B",
+      "applies_to_verse_ids": [
+        "SB_1_2_14"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_014",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "Concept_Bhagavan",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 SB 1.2.14",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.2.14 directs hearing, glorifying, remembering and worshiping Bhagavān.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_014",
+      "applies_to_verse_ids": [
+        "SB_1_2_9"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_009",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 SB 1.2.9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Economics",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim in the segment turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_015",
+      "applies_to_verse_ids": [
+        "SB_1_2_12"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_012",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 SB 1.2.12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim in the segment turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_015B",
+      "applies_to_verse_ids": [
+        "SB_1_2_12"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_012",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "Concept_DevotionalService",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 SB 1.2.12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.2.12 states the Absolute is realized by devotional service with knowledge and detachment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_016",
+      "applies_to_verse_ids": [
+        "SB_1_2_15"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_015",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 SB 1.2.15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim in the segment turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_017",
+      "applies_to_verse_ids": [
+        "SB_1_2_16"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_016",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 SB 1.2.16",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim in the segment turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_017B",
+      "applies_to_verse_ids": [
+        "SB_1_2_16"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_016",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "Concept_HearingAboutKrishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 SB 1.2.16",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.2.16 describes gaining taste for hearing of Vāsudeva through service to pure devotees.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_018",
+      "applies_to_verse_ids": [
+        "SB_1_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_018",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 SB 1.2.18",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim in the segment turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "690401_RC1_SAN_FRANCISCO_S02_REL_018B",
+      "applies_to_verse_ids": [
+        "SB_1_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_018",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "Concept_DevotionalService",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 SB 1.2.18",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.2.18 describes fixed devotional service (naiṣṭhikī bhakti) arising through regular Bhāgavata hearing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "690401_RC1_SAN_FRANCISCO_S02_EV_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S02 SB 1.2.8 (recited)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.2.8",
+      "raw_text_pointer": "dharmaḥ svanuṣṭhitaḥ puṁsāṁ viṣvaksena-kathāsu yaḥ / notpādayed yadi ratiṁ śrama eva hi kevalam",
+      "short_evidence_phrase": "śrama eva hi kevalam — only useless labor",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "690401_RC1_SAN_FRANCISCO_S02_EV_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_10"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S02 SB 1.2.10 (recited)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.2.10",
+      "raw_text_pointer": "kāmasya nendriya-prītir lābho jīveta yāvatā / jīvasya tattva-jijñāsā nārtho yaś ceha karmabhiḥ",
+      "short_evidence_phrase": "jīvasya tattva-jijñāsā — the jīva is meant for inquiry into truth",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "690401_RC1_SAN_FRANCISCO_S02_EV_003",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S02 SB 1.2.11 (recited)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.2.11",
+      "raw_text_pointer": "vadanti tat tattva-vidas tattvaṁ yaj jñānam advayam / brahmeti paramātmeti bhagavān iti śabdyate",
+      "short_evidence_phrase": "brahmeti paramātmeti bhagavān iti śabdyate",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim; tattva content requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "690401_RC1_SAN_FRANCISCO_S02_EV_004",
+      "applies_to_verse_ids": [
+        "SB_1_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S02 SB 1.2.13 (recited)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.2.13",
+      "raw_text_pointer": "ataḥ pumbhir dvija-śreṣṭhā varṇāśrama-vibhāgaśaḥ / svanuṣṭhitasya dharmasya saṁsiddhir hari-toṣaṇam",
+      "short_evidence_phrase": "saṁsiddhir hari-toṣaṇam — perfection is pleasing Hari",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "690401_RC1_SAN_FRANCISCO_S02_EV_005",
+      "applies_to_verse_ids": [
+        "SB_1_2_17"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S02 SB 1.2.17 (recited)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.2.17",
+      "raw_text_pointer": "śṛṇvatāṁ sva-kathāḥ kṛṣṇaḥ puṇya-śravaṇa-kīrtanaḥ / hṛdy antaḥ stho hy abhadrāṇi vidhunoti suhṛt satām",
+      "short_evidence_phrase": "hṛdy antaḥ sthaḥ ... vidhunoti — the Lord in the heart cleanses",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim; Paramātmā tattva requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_008",
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.8",
+      "citation_text_or_pointer": "S02 recitation block, SB 1.2.8",
+      "quoted_text_as_appears": "dharmaḥ svanuṣṭhitaḥ puṁsāṁ\nviṣvaksena-kathāsu yaḥ\nnotpādayed yadi ratiṁ\nśrama eva hi kevalam",
+      "quoted_text_iast": "dharmaḥ svanuṣṭhitaḥ puṁsāṁ viṣvaksena-kathāsu yaḥ notpādayed yadi ratiṁ śrama eva hi kevalam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "The occupational activities a man performs according to his own position are only so much useless labor if they do not provoke attraction for the message of the Personality of Godhead.",
+      "citation_marker_text": "[SB 1.2.8]",
+      "appears_in_paragraph_id": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_T001",
+        "690401_RC1_SAN_FRANCISCO_S02_IC_001"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_PrescribedDuty",
+        "Concept_AttractionToKrishnaMessage"
+      ],
+      "normalized_reference_candidate": "SB_1_2_8",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (as presented/commented by A.C. Bhaktivedanta Swami Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "dharmaḥ svanuṣṭhitaḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam (SB)",
+      "canonical_passage_candidate_id": "SB_1_2_8",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_8_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_8_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_2_8"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 SB 1.2.8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with edition translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_009",
+      "applies_to_verse_ids": [
+        "SB_1_2_9"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.9",
+      "citation_text_or_pointer": "S02 recitation block, SB 1.2.9",
+      "quoted_text_as_appears": "dharmasya hy āpavargyasya\nnārtho 'rthāyopakalpate\nnārthasya dharmaikāntasya\nkāmo lābhāya hi smṛtaḥ",
+      "quoted_text_iast": "dharmasya hy āpavargyasya nārtho 'rthāyopakalpate nārthasya dharmaikāntasya kāmo lābhāya hi smṛtaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "All occupational engagements are certainly meant for ultimate liberation. They should never be performed for material gain. Furthermore, one engaged in the ultimate occupational service should never use material gain to cultivate sense gratification.",
+      "citation_marker_text": "[SB 1.2.9]",
+      "appears_in_paragraph_id": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_PrescribedDuty",
+        "Concept_SenseGratification"
+      ],
+      "normalized_reference_candidate": "SB_1_2_9",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (as presented/commented by A.C. Bhaktivedanta Swami Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "dharmasya hy āpavargyasya",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam (SB)",
+      "canonical_passage_candidate_id": "SB_1_2_9",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_9_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_9_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_2_9"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 SB 1.2.9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with edition translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_010",
+      "applies_to_verse_ids": [
+        "SB_1_2_10"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.10",
+      "citation_text_or_pointer": "S02 recitation block, SB 1.2.10",
+      "quoted_text_as_appears": "kāmasya nendriya-prītir\nlābho jīveta yāvatā\njīvasya tattva-jijñāsā\nnārtho yaś ceha karmabhiḥ",
+      "quoted_text_iast": "kāmasya nendriya-prītir lābho jīveta yāvatā jīvasya tattva-jijñāsā nārtho yaś ceha karmabhiḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Life's desires should never be directed toward sense gratification. One should desire only a healthy life, or self-preservation, since a human being is meant for inquiry about the Absolute Truth. Nothing else should be the goal of one's works.",
+      "citation_marker_text": "[SB 1.2.10]",
+      "appears_in_paragraph_id": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_T001",
+        "690401_RC1_SAN_FRANCISCO_S02_IC_002"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_InquiryIntoAbsoluteTruth",
+        "Concept_SenseGratification"
+      ],
+      "normalized_reference_candidate": "SB_1_2_10",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (as presented/commented by A.C. Bhaktivedanta Swami Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "kāmasya nendriya-prītir",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam (SB)",
+      "canonical_passage_candidate_id": "SB_1_2_10",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_10_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_10_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_2_10"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 SB 1.2.10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with edition translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_011",
+      "applies_to_verse_ids": [
+        "SB_1_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.11",
+      "citation_text_or_pointer": "S02 recitation block, SB 1.2.11",
+      "quoted_text_as_appears": "vadanti tat tattva-vidas\ntattvaṁ yaj jñānam advayam\nbrahmeti paramātmeti\nbhagavān iti śabdyate",
+      "quoted_text_iast": "vadanti tat tattva-vidas tattvaṁ yaj jñānam advayam brahmeti paramātmeti bhagavān iti śabdyate",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Learned transcendentalists who know the Absolute Truth call this nondual substance Brahman, Paramātmā or Bhagavān.",
+      "citation_marker_text": "[SB 1.2.11]",
+      "appears_in_paragraph_id": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_T001",
+        "690401_RC1_SAN_FRANCISCO_S02_IC_003"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_AbsoluteTruthNondual",
+        "Concept_Brahman",
+        "Concept_Paramatma",
+        "Concept_Bhagavan"
+      ],
+      "normalized_reference_candidate": "SB_1_2_11",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (as presented/commented by A.C. Bhaktivedanta Swami Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "vadanti tat tattva-vidas",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam (SB)",
+      "canonical_passage_candidate_id": "SB_1_2_11",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_11_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_11_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_2_11"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 SB 1.2.11",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim; Brahman/Paramātmā/Bhagavān-tattva requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_012",
+      "applies_to_verse_ids": [
+        "SB_1_2_12"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.12",
+      "citation_text_or_pointer": "S02 recitation block, SB 1.2.12",
+      "quoted_text_as_appears": "tac chraddadhānā munayo\njñāna-vairāgya-yuktayā\npaśyanty ātmani cātmānaṁ\nbhaktyā śruta-gṛhītayā",
+      "quoted_text_iast": "tac chraddadhānā munayo jñāna-vairāgya-yuktayā paśyanty ātmani cātmānaṁ bhaktyā śruta-gṛhītayā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "The seriously inquisitive student or sage, well equipped with knowledge and detachment, realizes that Absolute Truth by rendering devotional service in terms of what he has heard from the Vedānta-śruti.",
+      "citation_marker_text": "[SB 1.2.12]",
+      "appears_in_paragraph_id": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_T001"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_DevotionalService",
+        "Concept_AbsoluteTruthNondual"
+      ],
+      "normalized_reference_candidate": "SB_1_2_12",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (as presented/commented by A.C. Bhaktivedanta Swami Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tac chraddadhānā munayo",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam (SB)",
+      "canonical_passage_candidate_id": "SB_1_2_12",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_12_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_12_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_2_12"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 SB 1.2.12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim; realization-of-Absolute tattva flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_013",
+      "applies_to_verse_ids": [
+        "SB_1_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.13",
+      "citation_text_or_pointer": "S02 recitation block, SB 1.2.13",
+      "quoted_text_as_appears": "ataḥ pumbhir dvija-śreṣṭhā\nvarṇāśrama-vibhāgaśaḥ\nsvanuṣṭhitasya dharmasya\nsaṁsiddhir hari-toṣaṇam",
+      "quoted_text_iast": "ataḥ pumbhir dvija-śreṣṭhā varṇāśrama-vibhāgaśaḥ svanuṣṭhitasya dharmasya saṁsiddhir hari-toṣaṇam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "O best among the twice-born, it is therefore concluded that the highest perfection one can achieve by discharging the duties prescribed for one's own occupation according to caste divisions and orders of life is to please the Personality of Godhead.",
+      "citation_marker_text": "[SB 1.2.13]",
+      "appears_in_paragraph_id": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_T001",
+        "690401_RC1_SAN_FRANCISCO_S02_IC_004"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_PrescribedDuty",
+        "Concept_PleasingThePersonalityOfGodhead"
+      ],
+      "normalized_reference_candidate": "SB_1_2_13",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (as presented/commented by A.C. Bhaktivedanta Swami Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "ataḥ pumbhir dvija-śreṣṭhā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam (SB)",
+      "canonical_passage_candidate_id": "SB_1_2_13",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_13_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_13_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_2_13"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 SB 1.2.13",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with edition translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_014",
+      "applies_to_verse_ids": [
+        "SB_1_2_14"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.14",
+      "citation_text_or_pointer": "S02 recitation block, SB 1.2.14",
+      "quoted_text_as_appears": "tasmād ekena manasā\nbhagavān sātvatāṁ patiḥ\nśrotavyaḥ kīrtitavyaś ca\ndhyeyaḥ pūjyaś ca nityadā",
+      "quoted_text_iast": "tasmād ekena manasā bhagavān sātvatāṁ patiḥ śrotavyaḥ kīrtitavyaś ca dhyeyaḥ pūjyaś ca nityadā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Therefore, with one-pointed attention, one should constantly hear about, glorify, remember and worship the Personality of Godhead, who is the protector of the devotees.",
+      "citation_marker_text": "[SB 1.2.14]",
+      "appears_in_paragraph_id": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_Bhagavan",
+        "Concept_HearingAboutKrishna",
+        "Concept_DevotionalService"
+      ],
+      "normalized_reference_candidate": "SB_1_2_14",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (as presented/commented by A.C. Bhaktivedanta Swami Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tasmād ekena manasā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam (SB)",
+      "canonical_passage_candidate_id": "SB_1_2_14",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_14_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_14_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_2_14"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 SB 1.2.14",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with edition translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_015",
+      "applies_to_verse_ids": [
+        "SB_1_2_15"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.15",
+      "citation_text_or_pointer": "S02 recitation block, SB 1.2.15",
+      "quoted_text_as_appears": "yad-anudhyāsinā yuktāḥ\nkarma-granthi-nibandhanam\nchindanti kovidās tasya\nko na kuryāt kathā-ratim",
+      "quoted_text_iast": "yad-anudhyāsinā yuktāḥ karma-granthi-nibandhanam chindanti kovidās tasya ko na kuryāt kathā-ratim",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "With sword in hand, intelligent men cut through the binding knots of reactionary work [karma] by remembering the Personality of Godhead. Therefore, who will not pay attention to His message?",
+      "citation_marker_text": "[SB 1.2.15]",
+      "appears_in_paragraph_id": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_T001"
+      ],
+      "citation_function": "illustrates_point",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_AttractionToKrishnaMessage",
+        "Concept_HearingAboutKrishna"
+      ],
+      "normalized_reference_candidate": "SB_1_2_15",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (as presented/commented by A.C. Bhaktivedanta Swami Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yad-anudhyāsinā yuktāḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam (SB)",
+      "canonical_passage_candidate_id": "SB_1_2_15",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_15_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_15_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_2_15"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 SB 1.2.15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with edition translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_016",
+      "applies_to_verse_ids": [
+        "SB_1_2_16"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.16",
+      "citation_text_or_pointer": "S02 recitation block, SB 1.2.16",
+      "quoted_text_as_appears": "śuśrūṣoḥ śraddadhānasya\nvāsudeva-kathā-ruciḥ\nsyān mahat-sevayā viprāḥ\npuṇya-tīrtha-niṣevaṇāt",
+      "quoted_text_iast": "śuśrūṣoḥ śraddadhānasya vāsudeva-kathā-ruciḥ syān mahat-sevayā viprāḥ puṇya-tīrtha-niṣevaṇāt",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "O twice-born sages, by serving those devotees who are completely freed from all vice, great service is done. By such service, one gains affinity for hearing the messages of Vāsudeva.",
+      "citation_marker_text": "[SB 1.2.16]",
+      "appears_in_paragraph_id": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_T001"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_HearingAboutKrishna"
+      ],
+      "normalized_reference_candidate": "SB_1_2_16",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (as presented/commented by A.C. Bhaktivedanta Swami Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "śuśrūṣoḥ śraddadhānasya",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam (SB)",
+      "canonical_passage_candidate_id": "SB_1_2_16",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_16_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_16_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_2_16"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 SB 1.2.16",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with edition translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_017",
+      "applies_to_verse_ids": [
+        "SB_1_2_17"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.17",
+      "citation_text_or_pointer": "S02 recitation block, SB 1.2.17",
+      "quoted_text_as_appears": "śṛṇvatāṁ sva-kathāḥ kṛṣṇaḥ\npuṇya-śravaṇa-kīrtanaḥ\nhṛdy antaḥ stho hy abhadrāṇi\nvidhunoti suhṛt satām",
+      "quoted_text_iast": "śṛṇvatāṁ sva-kathāḥ kṛṣṇaḥ puṇya-śravaṇa-kīrtanaḥ hṛdy antaḥ stho hy abhadrāṇi vidhunoti suhṛt satām",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Śrī Kṛṣṇa, the Personality of Godhead, who is the Paramātmā [Supersoul] in everyone's heart and the benefactor of the truthful devotee, cleanses desire for material enjoyment from the heart of the devotee who has developed the urge to hear His messages.",
+      "citation_marker_text": "[SB 1.2.17]",
+      "appears_in_paragraph_id": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_T001",
+        "690401_RC1_SAN_FRANCISCO_S02_IC_005"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Paramatma",
+        "Concept_HearingAboutKrishna",
+        "Concept_DevotionalService"
+      ],
+      "normalized_reference_candidate": "SB_1_2_17",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (as presented/commented by A.C. Bhaktivedanta Swami Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "śṛṇvatāṁ sva-kathāḥ kṛṣṇaḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam (SB)",
+      "canonical_passage_candidate_id": "SB_1_2_17",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_17_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_17_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_2_17"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 SB 1.2.17",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim; Paramātmā/Supersoul tattva requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_018",
+      "applies_to_verse_ids": [
+        "SB_1_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.18",
+      "citation_text_or_pointer": "S02 recitation block, SB 1.2.18",
+      "quoted_text_as_appears": "naṣṭa-prāyeṣv abhadreṣu\nnityaṁ bhāgavata-sevayā\nbhagavaty uttama-śloke\nbhaktir bhavati naiṣṭhikī",
+      "quoted_text_iast": "naṣṭa-prāyeṣv abhadreṣu nityaṁ bhāgavata-sevayā bhagavaty uttama-śloke bhaktir bhavati naiṣṭhikī",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "By regular attendance in classes on the Bhāgavatam and by rendering of service to the pure devotee, all that is troublesome to the heart is almost completely destroyed, and loving service unto the Personality of Godhead is established as an irrevocable fact.",
+      "citation_marker_text": "[SB 1.2.18]",
+      "appears_in_paragraph_id": "690401_RC1_SAN_FRANCISCO_S02_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_T001"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_DevotionalService",
+        "Concept_HearingAboutKrishna"
+      ],
+      "normalized_reference_candidate": "SB_1_2_18",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (as presented/commented by A.C. Bhaktivedanta Swami Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "naṣṭa-prāyeṣv abhadreṣu",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam (SB)",
+      "canonical_passage_candidate_id": "SB_1_2_18",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_18_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_18_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_2_18"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 SB 1.2.18",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with edition translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "690401_RC1_SAN_FRANCISCO_S02_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_9",
+        "SB_1_2_10"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "scope": "quoted_scripture",
+      "view_label": "Religion/duty exists for material gain and sense gratification",
+      "view_summary": "The view that occupational engagement and desires are meant for material profit and sense enjoyment.",
+      "who_or_what_holds_view": "Materialistic conception (implicitly rejected by the quoted verses)",
+      "refuted_by_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_002"
+      ],
+      "corrected_view_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_002"
+      ],
+      "source_text_reference": "S02 SB 1.2.9–1.2.10",
+      "refutation_reason": "SB 1.2.9–1.2.10 state occupational duties are meant for liberation, not material gain, and that human life is for inquiry into the Absolute Truth, not sense gratification.",
+      "domain_tags": [
+        "Ethics and Character",
+        "Economics",
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The refuted view is implicit; the quoted verses explicitly correct it, but no explicit opponent is named in this segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "690401_RC1_SAN_FRANCISCO_S02_PC_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_16",
+        "SB_1_2_17",
+        "SB_1_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "process_chain_scope": "quoted_scripture",
+      "title": "Progression from service and hearing to fixed devotional service",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S02 SB 1.2.16–1.2.18",
+      "central_claim_id": "690401_RC1_SAN_FRANCISCO_S02_CL_005",
+      "related_concept_ids": [
+        "Concept_HearingAboutKrishna",
+        "Concept_DevotionalService"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Sādhana and Practice"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "690401_RC1_SAN_FRANCISCO_S02_PC_001_STEP_001",
+          "step_label": "service to pure devotees",
+          "step_description": "By serving pure devotees freed from vice, one gains taste (ruci) for hearing the messages of Vāsudeva (SB 1.2.16).",
+          "source_text_reference": "S02 SB 1.2.16",
+          "related_concept_ids": [
+            "Concept_HearingAboutKrishna"
+          ],
+          "leads_to_step_id": "690401_RC1_SAN_FRANCISCO_S02_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "690401_RC1_SAN_FRANCISCO_S02_PC_001_STEP_002",
+          "step_label": "hearing cleanses the heart",
+          "step_description": "As one develops the urge to hear, Kṛṣṇa in the heart cleanses material desire and inauspiciousness (SB 1.2.17).",
+          "source_text_reference": "S02 SB 1.2.17",
+          "related_concept_ids": [
+            "Concept_Paramatma",
+            "Concept_HearingAboutKrishna"
+          ],
+          "leads_to_step_id": "690401_RC1_SAN_FRANCISCO_S02_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "690401_RC1_SAN_FRANCISCO_S02_PC_001_STEP_003",
+          "step_label": "fixed devotional service established",
+          "step_description": "With inauspiciousness almost destroyed through regular Bhāgavata-sevā, irrevocable (naiṣṭhikī) loving devotional service is established (SB 1.2.18).",
+          "source_text_reference": "S02 SB 1.2.18",
+          "related_concept_ids": [
+            "Concept_DevotionalService"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence clearly present across recited SB 1.2.16–18; bhakti-tattva progression flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "690401_RC1_SAN_FRANCISCO_S02_INS_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_14"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "With one-pointed attention, one should constantly hear about, glorify, remember and worship the Personality of Godhead.",
+      "basis_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Bhagavan",
+        "Concept_HearingAboutKrishna",
+        "Concept_DevotionalService"
+      ],
+      "source_text_reference": "S02 SB 1.2.14 (quoted scripture)",
+      "application_domains": [
+        "devotee_training",
+        "sadhana",
+        "class_material"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.2.14 gives a direct prescriptive instruction (śrotavyaḥ kīrtitavyaś ca dhyeyaḥ pūjyaś ca).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "690401_RC1_SAN_FRANCISCO_S02_INS_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_10"
+      ],
+      "applies_to_segment_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not direct life's desires toward sense gratification; use desires only for self-preservation and devote human life to inquiry into the Absolute Truth.",
+      "basis_claim_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_SenseGratification",
+        "Concept_InquiryIntoAbsoluteTruth"
+      ],
+      "source_text_reference": "S02 SB 1.2.10 (quoted scripture)",
+      "application_domains": [
+        "spiritual_counseling",
+        "devotee_training",
+        "class_material"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.2.10 gives a direct prohibitive/prescriptive instruction on the goal of desires and works.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Bhakti Science",
+    "Dharma and Duty",
+    "Epistemology",
+    "Soteriology",
+    "Ethics and Character",
+    "Psychology",
+    "Consciousness Studies",
+    "Sādhana and Practice",
+    "Scriptural Citation Layer",
+    "Ontology"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "690401_RC1_SAN_FRANCISCO_S02_SF_001",
+      "topic": "Kṛṣṇa-tattva / Brahman-Paramātmā-Bhagavān (SB 1.2.11)",
+      "reason": "Nondual Absolute Truth realized in three features; sensitive tattva requiring senior review.",
+      "related_node_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_003",
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_011",
+        "Concept_AbsoluteTruthNondual",
+        "Concept_Bhagavan"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "690401_RC1_SAN_FRANCISCO_S02_SF_002",
+      "topic": "Paramātmā / Supersoul purifying the heart (SB 1.2.17)",
+      "reason": "Supersoul-tattva and the mechanism of heart purification require senior review.",
+      "related_node_ids": [
+        "690401_RC1_SAN_FRANCISCO_S02_CL_005",
+        "690401_RC1_SAN_FRANCISCO_S02_CIT_017",
+        "Concept_Paramatma"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy appears in this target segment; it is pure verse recitation with no explanatory comparisons.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrative, incident, līlā reference, or dialogue situation appears in this target segment; it is continuous recitation.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "No audience Q&A occurs within this target segment (has_audience_qa=false).",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamp",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps not supplied; timestamp_status is PENDING_ALIGNMENT. Char offsets also not supplied in the input; segment-prefixed IDs preserve alignment for later re-attachment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "OTHER",
+      "layer_or_field": "speaker_turns",
+      "description": "The single speaker turn carries turn_status INFERRED_NO_EXPLICIT_MARKER in the manifest; the recitation is attributed to Prabhupāda by continuity from S01, not by an explicit in-segment speaker label.",
+      "impact": "low",
+      "action_required": "human_confirm_speaker"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "analogies, stories_or_events, question_nodes, answer_nodes, and cross_segment_link_candidates are empty: this target segment is pure Śrīmad-Bhāgavatam verse recitation (SB 1.2.8–1.2.18) with no Prabhupāda explanatory monologue, no analogy, no narrative, and no audience dialogue.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Brahman/Paramātmā/Bhagavān-tattva (SB 1.2.11), realization of the Absolute by bhakti (SB 1.2.12), and Supersoul purifying the heart (SB 1.2.17) are sensitive; nodes flagged senior_review_required.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Authority modeling: the lecture manifest/metadata classifies this unit as P0C (room conversation). Claims/concepts/evidence derived from the quoted Śrīmad-Bhāgavatam verses carry the quoted-source authority P0A; the containment/QUOTES relationships and segment/turn nodes carry the conversational P0C. Scriptural_source_nodes record quoting_context_authority_code=P0B per schema enum (P0B|null) since no P0C value is permitted in that field — reviewer should confirm whether a conversational quoting-context tier is desired.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "The target segment transcript contains only quoted scripture; all verses were emitted as scriptural_source_nodes and not treated as Prabhupāda-authored composition. No conversational teaching claims (P0C) were extractable from this segment because Prabhupāda does not explain these verses here (explanations occur in later segments S05–S13).",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 9,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "WARNING",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "PASS",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Speaker turn attribution is inferred (no explicit in-segment marker); confirmed by continuity from S01.",
+      "Conversational unit authority (P0C) vs quoted-scripture authority (P0A) vs schema-constrained quoting_context (P0B) should be confirmed by a reviewer."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "690401_RC1_SAN_FRANCISCO_S02_XLINK_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "690401_RC1_SAN_FRANCISCO_S02_T001",
+      "to_segment_id": "690401_RC1_SAN_FRANCISCO_S01",
+      "to_reference_hint": "Recitation of SB Chapter 2 begins in S01 (SB 1.2.2–1.2.7); S02 continues the same unbroken recitation from SB 1.2.8.",
+      "evidence_span_or_pointer": "S02 opens mid-recitation at SB 1.2.8, immediately following SB 1.2.7 at the end of S01.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse numbering is continuous across the S01→S02 boundary.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "690401_RC1_SAN_FRANCISCO_S02_XLINK_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_008",
+      "to_segment_id": "690401_RC1_SAN_FRANCISCO_S09",
+      "to_reference_hint": "Prabhupāda explains SB 1.2.8 (dharmaḥ svanuṣṭhitaḥ ... śrama eva hi kevalam) in S09.",
+      "evidence_span_or_pointer": "S09 explicitly discusses SB 1.2.8 with explanation; S02 only recites it.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The explanatory treatment of this verse occurs in a later segment (read-only context), warranting a staging link.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "690401_RC1_SAN_FRANCISCO_S02_XLINK_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_009",
+      "to_segment_id": "690401_RC1_SAN_FRANCISCO_S10",
+      "to_reference_hint": "Prabhupāda explains SB 1.2.9 (dharmasya hy āpavargyasya) in S10.",
+      "evidence_span_or_pointer": "S10 explicitly discusses SB 1.2.9; S02 only recites it.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explanatory treatment occurs in a later segment (read-only context).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "690401_RC1_SAN_FRANCISCO_S02_XLINK_004",
+      "link_type": "topic_continued_in",
+      "from_node_id": "690401_RC1_SAN_FRANCISCO_S02_CIT_010",
+      "to_segment_id": "690401_RC1_SAN_FRANCISCO_S11",
+      "to_reference_hint": "Prabhupāda explains SB 1.2.10 (kāmasya nendriya-prītiḥ ... jīvasya tattva-jijñāsā) in S11.",
+      "evidence_span_or_pointer": "S11 explicitly discusses SB 1.2.10; S02 only recites it.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explanatory treatment occurs in a later segment (read-only context).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No novelty beyond the registered schema: this segment is standard Śrīmad-Bhāgavatam verse recitation; all content maps to existing domains, node types, relationship types, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_690401_RC1_SAN_FRANCISCO_S02",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped node IDs use the 690401_RC1_SAN_FRANCISCO_S02 prefix. Concept IDs use canonical global registry form (Concept_*) per P0.5. Verse reference ids (SB_1_2_*) are quoted-source normalization candidates, not segment nodes."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "690401_RC1_SAN_FRANCISCO_S02_REL_007",
+      "690401_RC1_SAN_FRANCISCO_S02_REL_007B"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "No risky phrasing was introduced by extraction. Tattva-sensitive quoted verses (SB 1.2.11, 1.2.12, 1.2.17) and the inferred Brahman/Paramātmā SUBORDINATE_TO Bhagavān edges are flagged for senior review; the hierarchy edges are standard Gauḍīya siddhānta but inferred rather than explicit in this segment's recited text."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm speaker-turn attribution (inferred from S01 continuity).",
+      "Confirm authority modeling for a P0C conversation that recites P0A scripture, including the quoting_context field constraint."
+    ],
+    "minor_improvements": [
+      "Align timestamps and char offsets when available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

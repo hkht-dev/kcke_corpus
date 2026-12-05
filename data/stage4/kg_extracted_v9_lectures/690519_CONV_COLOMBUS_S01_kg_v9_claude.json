@@ -1,0 +1,2681 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_690519_CONV_COLOMBUS_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "690519_CONV_COLOMBUS_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "690519_CONV_COLOMBUS.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_690519_CONV_COLOMBUS_S01",
+    "lecture_id": "690519_CONV_COLOMBUS",
+    "title": "Lecture at Engagement",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "690519_CONV_COLOMBUS_S01",
+    "segment_index": 1,
+    "total_segments": 8,
+    "previous_segment_id": null,
+    "next_segment_id": "690519_CONV_COLOMBUS_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 690519_CONV_COLOMBUS_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 690519_CONV_COLOMBUS_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "general_address",
+    "lecture_occasion_name": "public_program",
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 70,
+    "lecture_basis_confidence_score_percent": 70,
+    "occasion_context_confidence_score_percent": 65,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": "Lecture at Engagement (Columbus)",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "students"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit verses (Gautamīya-tantra, SB) in IAST",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1969-05-19",
+    "place": "Columbus",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "690519_CONV_COLOMBUS / segment S01",
+    "canonical_source_reference": "Lecture at Engagement, Columbus, 19 May 1969, segment 1",
+    "raw_text_ref": "LECTURE_690519_CONV_COLOMBUS_S01_T001",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": "690519_CONV_COLOMBUS.json",
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": "690519_CONV_COLOMBUS_S01_T001",
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "690519_CONV_COLOMBUS",
+    "lecture_title": "Lecture at Engagement",
+    "date_iso": "1969-05-19",
+    "location": "Columbus",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "690519_CONV_COLOMBUS_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Opening guru-vandana invocation followed by Śrīla Prabhupāda's introduction of the saṅkīrtana movement, the symptoms of Kali-yuga (shortened lifespan, decreasing memory/mercy/strength), and the purpose of human life as self-realization rather than animal-like sense gratification.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "public_address_context",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 70,
+    "speaker_turns": [
+      {
+        "turn_id": "690519_CONV_COLOMBUS_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Full S01 teaching turn: guru-vandana + Kali-yuga symptoms + purpose of human life.",
+        "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+        "input_file_trace": {
+          "input_file_name": "690519_CONV_COLOMBUS.json",
+          "paragraph_id": "690519_CONV_COLOMBUS_S01_T001"
+        }
+      }
+    ],
+    "transcript_ref": "690519_CONV_COLOMBUS_S01_T001",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_690519_CONV_COLOMBUS_S01",
+      "node_type": "LectureSegment",
+      "label": "Lecture at Engagement, Columbus — Segment 1",
+      "work_id": "690519_CONV_COLOMBUS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "parent_node_id": "690519_CONV_COLOMBUS",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01",
+      "canonical_source_reference": "Lecture at Engagement, Columbus, 19 May 1969, segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly given in manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn S01",
+      "work_id": "690519_CONV_COLOMBUS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "parent_node_id": "LECTURE_690519_CONV_COLOMBUS_S01",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "canonical_source_reference": "Lecture at Engagement, Columbus, 19 May 1969, segment 1, turn 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Single Prabhupāda turn; turn_status INFERRED_NO_EXPLICIT_MARKER but speaker unambiguous from context.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_690519_CONV_COLOMBUS_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This saṅkīrtana movement is recommended for self-realization in this age... called Kali-yuga, the age of quarrel and disagreement.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "parent_ref": "LECTURE_690519_CONV_COLOMBUS_S01_T001",
+      "parent_paragraph_id": "690519_CONV_COLOMBUS_S01_T001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "This saṅkīrtana movement is recommended for self-realization in this age. This age is called, according to Vedic understanding, Kali-yuga, the age of quarrel and disagreement.",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "summary": "Saṅkīrtana is the recommended process of self-realization in Kali-yuga, the age of quarrel.",
+      "answers_questions": [
+        "What is recommended for self-realization in this age?",
+        "What is this age called?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Cosmology",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_001",
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_REL_001",
+        "LECTURE_690519_CONV_COLOMBUS_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690519_CONV_COLOMBUS_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "the duration of life is very small... the duration of life gradually decreases. This is the symptom of this age.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "parent_ref": "LECTURE_690519_CONV_COLOMBUS_S01_T001",
+      "parent_paragraph_id": "690519_CONV_COLOMBUS_S01_T001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "In this age the duration of life is very small and gradually decreases. At the end of this millennium one who lives from twenty to thirty years will be considered a very old man. Memory, mercy, strength and stature are also decreasing.",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "summary": "Kali-yuga symptom: human lifespan, memory, mercy, strength and stature all progressively decrease.",
+      "answers_questions": [
+        "What happens to lifespan and human qualities in Kali-yuga?"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Cosmology",
+        "Anthropology of Life Forms"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_003",
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_REL_003",
+        "LECTURE_690519_CONV_COLOMBUS_S01_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and supported by SB 1.1.10 quotation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690519_CONV_COLOMBUS_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This human form of life is meant for self-realization. This life is not meant for working hard like cats and dogs and hogs for sense gratification.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "parent_ref": "LECTURE_690519_CONV_COLOMBUS_S01_T001",
+      "parent_paragraph_id": "690519_CONV_COLOMBUS_S01_T001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "This human form of life is meant for self-realization. It is not meant for working hard like cats, dogs and hogs for sense gratification. Humans have developed consciousness and intelligence and should ask, 'What is this life?'",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "summary": "Human life, endowed with developed consciousness, is meant for self-realization, not animal-like sense gratification.",
+      "answers_questions": [
+        "What is the purpose of human life?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Ontology",
+        "Consciousness Studies",
+        "Ethics and Character"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_005",
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_REL_005",
+        "LECTURE_690519_CONV_COLOMBUS_S01_REL_006",
+        "LECTURE_690519_CONV_COLOMBUS_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Core doctrinal point stated plainly and repeatedly in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_690519_CONV_COLOMBUS_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "As long as one does not inquire about the spiritual values of life, one is defeated... We should see whether we are gaining or losing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "parent_ref": "LECTURE_690519_CONV_COLOMBUS_S01_T001",
+      "parent_paragraph_id": "690519_CONV_COLOMBUS_S01_T001",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Quoting SB 5.5.5 (parābhavas tāvad abodha-jātaḥ), Prabhupāda teaches that one born in ignorance who does not inquire into spiritual values is defeated; we should examine whether we are gaining or losing, conquering or being defeated.",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "summary": "Without inquiry into spiritual values, life is defeat (parābhava); one must evaluate whether one is gaining or losing.",
+      "answers_questions": [
+        "What is the result of not inquiring about spiritual values?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Soteriology",
+        "Ontology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_007",
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_REL_008",
+        "LECTURE_690519_CONV_COLOMBUS_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated and supported by quoted verse; some interpretive framing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_690519_CONV_COLOMBUS_S01_SK_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "saṅkīrtana",
+      "legacy_transliteration": null,
+      "base_form": "saṅkīrtana",
+      "english_gloss": "congregational chanting of the holy names",
+      "grammar_note": null,
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SankirtanaMovement"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken in segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_690519_CONV_COLOMBUS_S01_SK_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "Kali-yuga",
+      "legacy_transliteration": null,
+      "base_form": "kali-yuga",
+      "english_gloss": "the age of quarrel and disagreement",
+      "grammar_note": null,
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KaliYuga"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and defined in segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_690519_CONV_COLOMBUS_S01_SK_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "parābhava",
+      "legacy_transliteration": null,
+      "base_form": "parābhava",
+      "english_gloss": "defeat; being subjected to miseries of ignorance",
+      "grammar_note": "from SB 5.5.5 parābhavas tāvad abodha-jātaḥ",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Parabhava"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term from quoted verse, glossed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KaliYuga",
+      "label": "Kali-yuga",
+      "type": "domain_concept",
+      "aliases": [
+        "age of quarrel",
+        "iron age"
+      ],
+      "sanskrit_labels": [
+        "kali-yuga"
+      ],
+      "description": "The present cosmic age, characterized by quarrel and disagreement, in which lifespan and human qualities progressively decline.",
+      "canonical_definition": "The age of quarrel and disagreement, last of the four yugas.",
+      "definition_source_refs": [
+        "690519_CONV_COLOMBUS_S01 turn T001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_001",
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_SK_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KaliYuga",
+        "Concept_AgeOfKali"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly named and defined.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SankirtanaMovement",
+      "label": "Saṅkīrtana movement",
+      "type": "practice",
+      "aliases": [
+        "Kṛṣṇa consciousness movement",
+        "congregational chanting"
+      ],
+      "sanskrit_labels": [
+        "saṅkīrtana"
+      ],
+      "description": "The congregational chanting of the holy names, recommended as the process of self-realization for the present age.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "690519_CONV_COLOMBUS_S01 turn T001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_SK_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SankirtanaMovement"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SelfRealization",
+      "label": "Self-realization",
+      "type": "state",
+      "aliases": [
+        "ātma-tattva (context)",
+        "spiritual self-understanding"
+      ],
+      "sanskrit_labels": [],
+      "description": "Understanding one's self as distinct from the body; the stated purpose of the human form of life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "690519_CONV_COLOMBUS_S01 turn T001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_001",
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SelfRealization"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central repeated theme.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DurationOfLife",
+      "label": "Duration of life (lifespan)",
+      "type": "domain_concept",
+      "aliases": [
+        "lifespan",
+        "āyuṣaḥ"
+      ],
+      "sanskrit_labels": [],
+      "description": "The length of human life, which progressively decreases as a symptom of Kali-yuga.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "690519_CONV_COLOMBUS_S01 turn T001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DurationOfLife"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly discussed as a symptom.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HumanFormOfLife",
+      "label": "Human form of life",
+      "type": "ontological_entity",
+      "aliases": [
+        "human life",
+        "human civilization"
+      ],
+      "sanskrit_labels": [],
+      "description": "The human body endowed with developed consciousness and intelligence, meant for self-realization.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "690519_CONV_COLOMBUS_S01 turn T001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Anthropology of Life Forms",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HumanFormOfLife"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central theme of segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SenseGratification",
+      "label": "Sense gratification",
+      "type": "domain_concept",
+      "aliases": [
+        "eating sleeping mating defending"
+      ],
+      "sanskrit_labels": [],
+      "description": "Working hard merely to satisfy the bodily senses, likened to the activity of animals; contrasted with the human purpose of self-realization.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "690519_CONV_COLOMBUS_S01 turn T001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SenseGratification"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly contrasted in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Parabhava",
+      "label": "Parābhava (defeat in life)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "defeat",
+        "being defeated"
+      ],
+      "sanskrit_labels": [
+        "parābhava"
+      ],
+      "description": "The condition of defeat and subjection to the miseries of ignorance that befalls one who does not inquire into spiritual values.",
+      "canonical_definition": "Defeat arising from not inquiring about self/spiritual values (SB 5.5.5).",
+      "definition_source_refs": [
+        "690519_CONV_COLOMBUS_S01 turn T001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_SK_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Parabhava"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived from quoted verse and gloss.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VedicScripture",
+      "label": "Vedic literature / scripture",
+      "type": "domain_concept",
+      "aliases": [
+        "Vedic literatures",
+        "śāstra"
+      ],
+      "sanskrit_labels": [],
+      "description": "Authoritative Vedic texts that describe the symptoms of the ages; Prabhupāda states their predictions are coming exactly true.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "690519_CONV_COLOMBUS_S01 turn T001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VedicScripture"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as authority source.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DevelopedConsciousness",
+      "label": "Developed consciousness and intelligence",
+      "type": "domain_concept",
+      "aliases": [
+        "human intelligence"
+      ],
+      "sanskrit_labels": [],
+      "description": "The higher consciousness and intelligence present in the human form, which enables inquiry into the meaning of life and self-realization.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "690519_CONV_COLOMBUS_S01 turn T001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DevelopedConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Mentioned as basis for inquiry.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This saṅkīrtana movement is recommended for self-realization in this age.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "claim_text": "The saṅkīrtana movement is the recommended process of self-realization for the present age.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "basis_chunk_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This age is called, according to Vedic understanding, Kali-yuga, the age of quarrel and disagreement.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "claim_text": "The present age is Kali-yuga, the age of quarrel and disagreement, whose symptoms are described in Vedic literature and are coming true.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "basis_chunk_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the duration of life is very small... the duration of life gradually decreases.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "claim_text": "In this age the duration of human life is very short and progressively decreases, so that at the end of the millennium a person of twenty to thirty years will be considered very old.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "basis_chunk_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated and verse-supported.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "memory is decreasing also... Strength is decreasing, stature is decreasing... another side they're very slow for self-realization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "claim_text": "In Kali-yuga memory, the sentiment of mercy, strength, and stature all decrease, while people also become slow and uninterested in self-realization.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "basis_chunk_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Psychology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated and supported by mandāḥ sumanda-matayo quotation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This human form of life is meant for self-realization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "claim_text": "The human form of life, endowed with developed consciousness and intelligence, is meant for self-realization.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "basis_chunk_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and repeatedly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This life is not meant for working hard like cats and dogs and hogs for sense gratification.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "claim_text": "Human life is not meant for hard labor for sense gratification like cats, dogs and hogs; such a life is not proper human civilization.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "basis_chunk_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_003"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Psychology",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with animal comparison.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "parābhavas tāvad abodha-jātaḥ ... one is defeated and subjected to miseries arising from ignorance.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "claim_text": "As long as one born in ignorance does not inquire about the spiritual values of life, all his activity is defeat (parābhava) and he is subjected to the miseries of ignorance.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "basis_chunk_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated and supported by SB 5.5.5 quotation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "we should see whether we are gaining or losing, whether we are conquering or being defeated.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "claim_text": "Though born ignorant and busy with many activities, one should examine whether one is actually gaining or losing, conquering or being defeated.",
+      "claim_type": "practical",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "basis_chunk_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as practical instruction.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn asserts claim directly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "Concept_SankirtanaMovement",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_SelfRealization",
+      "target_node_type": "Concept",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Saṅkīrtana recommended for self-realization in this age.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped to the Kali-yuga context stated in the segment.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn asserts claim directly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "Concept_KaliYuga",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_DurationOfLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Kali-yuga is the stated cause of the decreasing lifespan (progressive decrease of duration of life).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: age causes decrease in lifespan.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Turn asserts claim directly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "Concept_HumanFormOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_MEANT_FOR",
+      "target_node_id": "Concept_SelfRealization",
+      "target_node_type": "Concept",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated purpose.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "Concept_HumanFormOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "NOT_MEANT_FOR",
+      "target_node_id": "Concept_SenseGratification",
+      "target_node_type": "Concept",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly contrasted in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn asserts claim directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001 (SB 5.5.5)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 5.5.5 quoted to support the parābhava teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001 (SB 1.1.10)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.1.10 quoted to support short-lifespan symptom.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001 (SB 1.1.10 mandāḥ...)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "mandāḥ sumanda-matayo quoted to support decline of qualities.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_Parabhava",
+      "target_node_type": "Concept",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001 (SB 5.5.5)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "parābhava concept derives from quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "Concept_VedicScripture",
+      "source_node_type": "Concept",
+      "relationship_type": "DESCRIBES",
+      "target_node_id": "Concept_KaliYuga",
+      "target_node_type": "Concept",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Symptoms of the age stated to be described in Vedic literature.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "Concept_DevelopedConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "ENABLES",
+      "target_node_id": "Concept_SelfRealization",
+      "target_node_type": "Concept",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Developed consciousness/intelligence enables inquiry 'What is this life?'",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "LECTURE_690519_CONV_COLOMBUS_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment from manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001 (Gautamīya-tantra invocation)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Opening guru-vandana verse recited.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001 (grandmother/father ages)",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Personal anecdote illustrates the decreasing-lifespan claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_690519_CONV_COLOMBUS_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "source_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001 (cats, dogs, hogs)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Animal comparison illustrates the sense-gratification claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_690519_CONV_COLOMBUS_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "canonical_source_reference": "Lecture at Engagement, Columbus, 19 May 1969, segment 1",
+      "raw_text_pointer": "This saṅkīrtana movement is recommended for self-realization in this age... called Kali-yuga.",
+      "short_evidence_phrase": "saṅkīrtana recommended for self-realization in Kali-yuga",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation of teaching.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690519_CONV_COLOMBUS_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001 (SB 1.1.10)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.1.10 (prāyeṇālpāyuṣaḥ)",
+      "raw_text_pointer": "Prāyeṇālpāyuṣaḥ kalāv asmin yuge janāḥ",
+      "short_evidence_phrase": "short lives in the Age of Kali",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted and translated in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690519_CONV_COLOMBUS_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001 (SB 1.1.10 mandāḥ)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.1.10 (mandāḥ sumanda-matayo)",
+      "raw_text_pointer": "mandāḥ sumanda-matayo manda-bhāgyā",
+      "short_evidence_phrase": "slow, misguided, unlucky",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse fragment quoted in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690519_CONV_COLOMBUS_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001 (SB 5.5.5)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 5.5.5 (parābhavas tāvad abodha-jātaḥ)",
+      "raw_text_pointer": "parābhavas tāvad abodha-jātaḥ",
+      "short_evidence_phrase": "defeat until one inquires",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted and translated in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_690519_CONV_COLOMBUS_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "canonical_source_reference": "Lecture at Engagement, Columbus, 19 May 1969, segment 1",
+      "raw_text_pointer": "This human form of life is meant for self-realization. This life is not meant for working hard like cats and dogs and hogs for sense gratification.",
+      "short_evidence_phrase": "human life meant for self-realization, not animal sense gratification",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation of teaching.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Gautamīya-tantra",
+      "source_reference": "Gautamīya-tantra (guru-vandana: oṁ ajñāna-timirāndhasya)",
+      "citation_text_or_pointer": "oṁ ajñāna-timirāndhasya jñānāñjana-śalākayā / cakṣur unmīlitaṁ yena tasmai śrī-gurave namaḥ",
+      "quoted_text_as_appears": "oṁ ajñāna-timirāndhasya jñānāñjana-śalākayā cakṣur unmīlitaṁ yena tasmai śrī-gurave namaḥ",
+      "quoted_text_iast": "oṁ ajñāna-timirāndhasya jñānāñjana-śalākayā cakṣur unmīlitaṁ yena tasmai śrī-gurave namaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "I was born in the darkest ignorance, and my spiritual master opened my eyes with the torch of knowledge. I offer my respectful obeisances unto him.",
+      "citation_marker_text": "[Gautamīya-tantra]",
+      "appears_in_paragraph_id": "690519_CONV_COLOMBUS_S01_T001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": "Gautamiya-tantra guru-pranama",
+      "quoted_source_work_type": "other_sastra",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "praṇāma-mantra",
+      "quoted_source_opening_words": "oṁ ajñāna-timirāndhasya",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Gautamīya-tantra",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Standard guru-praṇāma; citation marker present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.1.10",
+      "citation_text_or_pointer": "Prāyeṇālpāyuṣaḥ kalāv asmin yuge janāḥ",
+      "quoted_text_as_appears": "Prāyeṇālpāyuṣaḥ kalāv asmin yuge janāḥ",
+      "quoted_text_iast": "prāyeṇālpāyuṣaḥ kalāv asmin yuge janāḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "O learned one, in this iron Age of Kali men almost always have but short lives. They are quarrelsome, lazy, misguided, unlucky and, above all, always disturbed.",
+      "citation_marker_text": "SB 1.1.10",
+      "appears_in_paragraph_id": "690519_CONV_COLOMBUS_S01_T001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_KaliYuga",
+        "Concept_DurationOfLife"
+      ],
+      "normalized_reference_candidate": "SB_1_1_10",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "prāyeṇālpāyuṣaḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_1_1_10",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_1_10_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_1_10_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_1_10"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit SB 1.1.10 citation with translation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.1.10",
+      "citation_text_or_pointer": "mandāḥ sumanda-matayo manda-bhāgyā",
+      "quoted_text_as_appears": "mandāḥ sumanda-matayo manda-bhāgyā",
+      "quoted_text_iast": "mandāḥ sumanda-matayo manda-bhāgyā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 1.1.10",
+      "appears_in_paragraph_id": "690519_CONV_COLOMBUS_S01_T001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_KaliYuga"
+      ],
+      "normalized_reference_candidate": "SB_1_1_10",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "mandāḥ sumanda-matayo",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_1_1_10",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_1_10_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_1_10_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_1_10"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Same verse second pāda quoted without translation here.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CIT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 5.5.5",
+      "citation_text_or_pointer": "parābhavas tāvad abodha-jātaḥ ... yāvan na jijñāsata ātma-tattvam",
+      "quoted_text_as_appears": "parābhavas tāvad abodha-jātaḥ",
+      "quoted_text_iast": "parābhavas tāvad abodha-jātaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "As long as one does not inquire about the spiritual values of life, one is defeated and subjected to miseries arising from ignorance... As long as the mind is impure, consciousness is unclear, and as long as one is absorbed in fruitive activity, he has to accept a material body.",
+      "citation_marker_text": "SB 5.5.5",
+      "appears_in_paragraph_id": "690519_CONV_COLOMBUS_S01_T001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Parabhava",
+        "Concept_SelfRealization"
+      ],
+      "normalized_reference_candidate": "SB_5_5_5",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "parābhavas tāvad abodha-jātaḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_5_5_5",
+      "linked_prabhupada_translation_node_candidate_id": "SB_5_5_5_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_5_5_5_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_5_5_5"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit SB 5.5.5 citation with translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_690519_CONV_COLOMBUS_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Working like cats, dogs and hogs for sense gratification",
+      "source_domain": "animal life (cats, dogs, hogs)",
+      "target_domain": "human life absorbed only in sense gratification",
+      "analogy_summary": "Humans who merely work hard for eating, sleeping, mating and defending are compared to cats, dogs and hogs, showing that such a life wastes the human opportunity for self-realization.",
+      "illustrates_claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_SenseGratification",
+        "Concept_HumanFormOfLife"
+      ],
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "limitations": "The comparison targets a life devoted only to sense gratification; it does not equate humans with animals in essence, since humans possess developed consciousness for self-realization.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear comparison stated in segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_690519_CONV_COLOMBUS_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Use the human form of life for self-realization — inquire 'What is this life?' — rather than spending it in animal-like sense gratification.",
+      "basis_claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_005",
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_HumanFormOfLife",
+        "Concept_SelfRealization"
+      ],
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical conclusion from stated claims.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_690519_CONV_COLOMBUS_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Examine one's activities to see whether one is actually gaining or losing, conquering or being defeated — making self-evaluation one's business.",
+      "basis_claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Parabhava",
+        "Concept_SelfRealization"
+      ],
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "application_domains": [
+        "preaching_content",
+        "spiritual_counseling",
+        "study_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as 'our business to see.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_690519_CONV_COLOMBUS_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "690519_CONV_COLOMBUS_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "Prabhupāda's grandmother and father's longevity",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Śrīla Prabhupāda recalls that his grandmother died at ninety-six and his father at eighty-four, and that he himself is now seventy-three, to illustrate that the duration of human life is gradually decreasing in Kali-yuga.",
+      "characters_or_persons": [
+        "Prabhupāda's grandmother",
+        "Prabhupāda's father",
+        "Prabhupāda"
+      ],
+      "places": [],
+      "time_context": "Prabhupāda's earlier family life; spoken 19 May 1969",
+      "source_text_reference": "690519_CONV_COLOMBUS_S01 turn T001",
+      "teaching_purpose": "illustrates_claim",
+      "related_claim_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_DurationOfLife",
+        "Concept_KaliYuga"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_690519_CONV_COLOMBUS_S01_IC_002"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Personal anecdote clearly narrated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Anecdotal illustration of a general principle; not independent doctrinal proof.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Cosmology",
+    "Eschatology",
+    "Soteriology",
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Epistemology",
+    "Ontology",
+    "Consciousness Studies",
+    "Ethics and Character",
+    "Anthropology of Life Forms"
+  ],
+  "siddhanta_validation_flags": [],
+  "source_gap_report": [
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No refuted view is explicitly presented in this segment; the teaching is affirmative (symptoms of the age, purpose of human life).",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No explicit ordered/causal sequence is laid out as a stage-by-stage chain in this segment; the decline of qualities is described as parallel symptoms rather than a step chain.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps provided; timestamp_status PENDING_ALIGNMENT. Char offsets also null in manifest.",
+      "impact": "low",
+      "action_required": "align_later"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Manifest lecture metadata and authority_profile set authority_code P0C (conversational), while the target speaker_turn carried P0B. Per the inheritance rule, P0C was applied to all emitted nodes/claims/concepts. A human may review whether this engagement lecture warrants P0B; the pipeline must not act silently.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "refuted_views and process_chains are empty; reasons recorded in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Segment S01 ends mid-thought ('That should be our business to see'); the 'zero has no value' development continues in S02. Emitted as cross_segment_link_candidate.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 2,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 0,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "WARNING",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority conflict P0C(manifest) vs P0B(turn) resolved to P0C with escalation flag."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_690519_CONV_COLOMBUS_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_690519_CONV_COLOMBUS_S01_CL_007",
+      "to_segment_id": "690519_CONV_COLOMBUS_S02",
+      "to_reference_hint": "S02 develops 'this is zero / parābhava' and the value-of-time teaching (Cāṇakya, SB 5.5.5 yāvan na jijñāsata).",
+      "evidence_span_or_pointer": "S01: 'whether we are gaining or losing, whether we are conquering or being defeated' → S02: 'whatever you are doing, it is simply defeat. Zero.'",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear thematic continuation across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing beyond the registered schema/domains emerged; all content maps to existing node, relationship, chunk, and domain types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_690519_CONV_COLOMBUS_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use canonical Concept_* registry form per P0.5; all segment-scoped IDs use the LECTURE_690519_CONV_COLOMBUS_S01 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "none",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": null,
+    "notes": "Segment content is introductory/ethical (symptoms of the age, purpose of human life); no rasa/guru/jīva/Kṛṣṇa-tattva risk phrases present."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve the P0C vs P0B authority conflict with a human decision (escalation flag recorded)."
+    ],
+    "minor_improvements": [
+      "Add char offsets/timestamps once alignment is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "excellent",
+    "recommended_action": "approve_for_staging"
+  }
+}
