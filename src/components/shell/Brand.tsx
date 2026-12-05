@@ -31,12 +31,16 @@ export function BrandMark({ className, title }: { className?: string; title?: st
 
 /** Mark + wordmark, linking home. */
 export function Brand({ className, compact }: { className?: string; compact?: boolean }) {
+  const word = "whitespace-nowrap font-display text-[1.2rem] font-semibold leading-none tracking-tight";
   return (
-    <Link to="/" viewTransition aria-label="Vāṇī Atlas — home" className={cn("group flex items-center gap-2.5 rounded-xl", compact ? "min-w-8 shrink" : "shrink-0", className)}>
+    <Link to="/" viewTransition aria-label="Vāṇī Atlas — home" className={cn("group flex items-center gap-1 rounded-xl sm:gap-1.5", compact ? "min-w-8 shrink" : "shrink-0", className)}>
       <BrandMark className="size-8 shrink-0 rounded-[9px] shadow-e1 transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-rotate-3" />
-      {/* compact: when the header runs out of room the wordmark gives way (clipped) before any control does */}
-      <span className={cn("py-1 font-display text-[1.2rem] font-semibold leading-none tracking-tight text-ink", compact && "min-w-0 overflow-hidden whitespace-nowrap max-[339px]:hidden")}>
-        Vāṇī <span className="gradient-text">Atlas</span>
+      {/* The words sit on the first line of a wrapping row that is one line tall and clipped. Where the header runs out of room
+          (compact), a word that no longer fits drops to the hidden second line: the name shortens word by word — "Vāṇī Atlas",
+          "Vāṇī", then the mark alone — and is never cut through a letter. The empty ::before lets even the first word drop. */}
+      <span aria-hidden className={cn("flex h-8 flex-wrap content-start items-center gap-x-[0.24em] overflow-hidden text-[1.2rem] before:h-8 before:w-0 before:content-['']", compact ? "min-w-0 shrink" : "shrink-0")}>
+        <span className={cn(word, "text-ink")}>Vāṇī</span>
+        <span className={cn(word, "gradient-text")}>Atlas</span>
       </span>
     </Link>
   );

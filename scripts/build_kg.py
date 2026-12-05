@@ -28,8 +28,8 @@ PART_BUDGET = {"l": 2300, "b": 3900}   # bytes per part for multi-part units (le
 MAX_FILE = 5 * 1024 * 1024
 CAT_SPLIT = 4 * 1024 * 1024
 CONCEPT_SHARD_MAX = int(4.6 * 1024 * 1024)
-CONCEPT_SHARE = 0.40             # share of what is left after the unit files that goes to concept records (rest: catalogues)
-CONCEPT_MIN_MB, CONCEPT_MAX_MB = 18, 36
+CONCEPT_SHARE = 0.56             # share of what is left after the unit files that goes to concept records (rest: catalogues)
+CONCEPT_MIN_MB, CONCEPT_MAX_MB = 18, 40
 TOP_N = 4000
 MAX_LINKS = 12000
 BLOCK = 4096
@@ -54,9 +54,14 @@ LEVELS = [
     (3, 150, 7, 3, 170, 2, 130, 1, 4, 55, 1, 150, 1, 130, 1, 130, 2, 40, 4, 2),
     (3, 140, 6, 3, 160, 2, 120, 1, 4, 50, 1, 140, 1, 120, 1, 120, 2, 0, 3, 2),
     (2, 130, 6, 3, 150, 1, 110, 1, 3, 45, 1, 120, 1, 100, 1, 100, 2, 0, 3, 2),
-    (2, 120, 5, 2, 140, 1, 100, 1, 3, 40, 1, 100, 1, 90, 1, 90, 2, 0, 2, 1),
-    (2, 100, 4, 2, 120, 1, 80, 1, 3, 30, 1, 80, 1, 70, 1, 70, 1, 0, 2, 1),
-    (1, 90, 3, 1, 100, 1, 60, 0, 0, 0, 1, 60, 1, 50, 1, 50, 1, 0, 1, 1),
+    # from here on (small budgets: lecture segments) whole families are dropped rather than cutting texts down to fragments
+    (2, 130, 5, 2, 150, 1, 110, 1, 3, 40, 1, 110, 1, 100, 1, 100, 2, 0, 2, 1),
+    (2, 130, 5, 2, 150, 1, 110, 0, 0, 0, 1, 110, 1, 100, 1, 0, 2, 0, 2, 1),     # no chains; story = title + who
+    (2, 120, 4, 2, 140, 1, 100, 0, 0, 0, 1, 0, 1, 100, 1, 0, 1, 0, 2, 1),       # analogy = title + what it illustrates
+    (2, 120, 4, 2, 140, 0, 0, 0, 0, 0, 1, 0, 1, 100, 0, 0, 1, 0, 1, 1),         # no instructions, no stories
+    (1, 120, 4, 1, 140, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1),           # no refuted views
+    (1, 110, 3, 1, 120, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0),
+    (1, 90, 2, 1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),            # last resort
 ]
 
 # ----------------------------------------------------------------------------- text helpers
@@ -162,7 +167,9 @@ DOMAINS = [
     "Ontology", "Comparative Philosophy", "Consciousness Studies", "Sociology", "Psychology", "Cosmology",
     "Hermeneutics and Interpretation", "Leadership and Political Science", "Economics", "Spiritual Psychology of Love",
     "Dharma and Duty", "Eschatology", "Modern Commentary Layer", "Aesthetics and Divine Art", "Jīva-tattva", "Education",
-    "Anthropology of Life Forms", "Media and Communication", "Genealogy and Dynasties", "Karma", "Guru-tattva", "Management", "Avatāra-tattva",
+    "Anthropology of Life Forms", "Media and Communication", "Genealogy and Dynasties",
+    # frequent domains the extractions proposed on top of the 29 standard ones
+    "Karma", "Guru-tattva", "Management", "Avatāra-tattva", "Sacred Geography",
 ]
 TAG_ALIASES = {
     "theology": "Theology / Bhagavat-tattva", "bhagavat tattva": "Theology / Bhagavat-tattva", "theology bhagavat tattva": "Theology / Bhagavat-tattva",
@@ -201,6 +208,36 @@ def tagkey(s):
 
 TAGMAP = {tagkey(d): d for d in DOMAINS}
 TAGMAP.update(TAG_ALIASES)
+# free-form tags that are not in the table: a compound "A / B" takes its first known half, then these keyword rules apply
+_TAG_RULES = (
+    (re.compile(r"\b(?:manage\w*|administrat\w*|logistics?|organi[sz]ation\w*)\b"), "Management"),
+    (re.compile(r"\bbiograph\w*\b"), "History / Sacred History"),
+    (re.compile(r"\b(?:geograph\w*|pilgrimage|holy places?)\b"), "Sacred Geography"),
+    (re.compile(r"\b(?:deity worship|arcana)\b"), "Sādhana and Practice"),
+    (re.compile(r"\bbhakti tattva\b"), "Bhakti Science"),
+)
+_TAG_CACHE = {}
+
+
+def canon_tag(r):
+    """canonical domain of one raw tag, or None"""
+    k = tagkey(r)
+    c = TAGMAP.get(k)
+    if c is None:
+        if k in _TAG_CACHE:
+            return _TAG_CACHE[k]
+        if "/" in r:
+            for half in r.split("/"):
+                c = TAGMAP.get(tagkey(half))
+                if c:
+                    break
+        if c is None:
+            for rx, dom in _TAG_RULES:
+                if rx.search(k):
+                    c = dom
+                    break
+        _TAG_CACHE[k] = c
+    return c
 
 
 def canon_tags(v, st, lim=8):
@@ -230,7 +267,7 @@ def canon_tags(v, st, lim=8):
         r = _WS.sub(" ", raw).strip()
         if not r or len(r) > 70:
             continue
-        c = TAGMAP.get(tagkey(r))
+        c = canon_tag(r)
         if c is None:
             st["tagunk:" + r] += 1
             continue
@@ -758,18 +795,20 @@ def step_cut(s, n):
     return cut(s, n)
 
 
-def shape(p, lv):
+def shape(p, lv, li=0):
     (nsum, lsum, ncon, ncl, lcl, nin, lin, nch, nst, lst, nan, lan, nrf, lrf, nsto, lsto, nci, lqu, nq, nfl) = lv
+    deep = lrf <= 110            # small budget: the label already names the refuted view, so the bytes go to the reply
     return {
-        "seg": p["seg"], "tags": p["tags"][:6],
+        "seg": p["seg"], "tags": p["tags"][:6 if li < 12 else 4],
         "summary": [cut(s, lsum) for s in p["summary"][:nsum]],
         "concepts": p["concepts"][:ncon],
         "claims": [{"t": cut(c[0], lcl), "type": c[1], "ev": c[2], "conf": c[3], "review": c[4]} for c in p["claims"][:ncl]],
         "instr": [{"t": cut(i[0], lin), "type": i[1], "dom": i[2][:3]} for i in p["instr"][:nin]],
         "chains": [{"title": cut(c[0], 90), "type": c[1], "steps": [step_cut(s, lst) for s in c[2][:nst]]} for c in p["chains"][:nch]],
         "analogies": [{"title": cut(a[0], 90), "text": cut(a[1], lan), "illustrates": cut(a[2], 90)} for a in p["analogies"][:nan]],
-        "refuted": [{"label": cut(r[0], 100), "text": cut(r[1], lrf), "holder": cut(r[2], 70), "reply": cut(r[3], lrf)} for r in p["refuted"][:nrf]],
-        "stories": [{"title": cut(s[0], 90), "text": cut(s[1], lsto), "who": s[2][:5], "where": s[3][:3]} for s in p["stories"][:nsto]],
+        "refuted": [{"label": cut(r[0], 100), "text": "" if (deep and r[3]) else cut(r[1], lrf), "holder": cut(r[2], 70),
+                     "reply": cut(r[3], lrf + 30 if deep else lrf)} for r in p["refuted"][:nrf]],
+        "stories": [{"title": cut(s[0], 90), "text": cut(s[1], lsto), "who": s[2][:5 if lsto else 3], "where": s[3][:3 if lsto else 2]} for s in p["stories"][:nsto]],
         "cites": [{"ref": c[0], "id": c[1], "quote": cut(c[2], lqu)} for c in p["cites"][:nci]],
         "questions": p["questions"][:nq], "flags": [cut(f, 70) for f in p["flags"][:nfl]], "status": p["status"],
     }
@@ -777,7 +816,7 @@ def shape(p, lv):
 
 def fit(p, budget):
     for li, lv in enumerate(LEVELS):
-        o = shape(p, lv)
+        o = shape(p, lv, li)
         s = dumps(o)
         if len(s.encode("utf-8")) <= budget:
             return s, li
@@ -1318,31 +1357,50 @@ def layout(n_nodes, links, dom_of):
                             Y[i] -= dy * push
                             X[j] += dx * push
                             Y[j] += dy * push
+    # robust frame: the few stragglers (concepts without a kept link stay at their cluster centre while the linked cloud
+    # contracts) are pulled back to the rim of the cloud, so that one outlier cannot shrink the whole picture
+    mx, my = sorted(X)[n_nodes // 2], sorted(Y)[n_nodes // 2]
+    rad = sorted(math.hypot(x - mx, y - my) for x, y in zip(X, Y))
+    rim = rad[min(n_nodes - 1, int(n_nodes * 0.985))] * 1.05 or 1.0
+    for i in range(n_nodes):
+        dx, dy = X[i] - mx, Y[i] - my
+        d = math.hypot(dx, dy)
+        if d > rim:
+            X[i], Y[i] = mx + dx / d * rim, my + dy / d * rim
     mx = (max(X) + min(X)) / 2.0
     my = (max(Y) + min(Y)) / 2.0
     sc = max(max(abs(x - mx) for x in X), max(abs(y - my) for y in Y)) or 1.0
     return [round((x - mx) / sc * 0.98, 4) for x in X], [round((y - my) / sc * 0.98, 4) for y in Y]
 
 
-TIERS = ((200, (12, 60, 24, 400, 8)), (50, (10, 48, 24, 400, 8)), (15, (6, 30, 18, 360, 8)), (6, (4, 14, 12, 300, 6)), (4, (3, 8, 10, 260, 5)), (0, (2, 4, 8, 220, 4)))
-FLOOR_TOP, FLOOR_TAIL = (8, 30, 16, 280, 6), (1, 2, 3, 110, 0)
+# concept record caps (claims, sources, related, description chars, aliases) by mention count:
+#   mentions >=   rich (tight 0)            lean (tight LEAN_AT)       floor (tight FLOOR_AT)
+TIERS = (
+    (200, (12, 60, 24, 400, 8), (12, 60, 24, 400, 8), (8, 30, 16, 280, 6)),
+    (50,  (10, 48, 24, 400, 8), (6, 24, 16, 300, 6),  (3, 8, 8, 200, 3)),
+    (15,  (6, 30, 18, 360, 8),  (3, 10, 10, 240, 4),  (2, 4, 5, 150, 2)),
+    (6,   (4, 14, 12, 300, 6),  (2, 5, 6, 180, 3),    (1, 3, 4, 120, 1)),
+    (4,   (3, 8, 10, 260, 5),   (1, 3, 4, 140, 2),    (1, 2, 3, 110, 0)),
+    (3,   (2, 4, 8, 220, 4),    (1, 3, 3, 130, 1),    (1, 2, 2, 100, 0)),
+    (0,   (2, 4, 8, 220, 4),    (1, 2, 2, 130, 0),    (0, 2, 2, 100, 0)),      # exactly 2 mentions (the bulk of the records)
+)
+LEAN_AT, FLOOR_AT = 12, 18
 
 
 def caps_for(n, tight=0):
-    """(n claims, n sources, n related, desc length, n aliases) by mention count; each `tight` step shrinks the caps by
-    22 % (the long tail first: concepts with >= 200 mentions only start shrinking from step 4)"""
-    for lim, c in TIERS:
+    """(n claims, n sources, n related, desc length, n aliases) by mention count. `tight` 0 = rich caps; they shrink linearly to
+    the lean caps at LEAN_AT (the most mentioned concepts are not touched) and, only if the budget still does not hold, on to
+    the floor at FLOOR_AT."""
+    for lim, rich, lean, floor in TIERS:
         if n >= lim:
             break
-    if not tight:
-        return c
-    if n >= 200:
-        if tight < 4:
-            return c
-        f = 0.78 ** (tight - 3)
-        return tuple(max(lo, int(round(v * f))) for v, lo in zip(c, FLOOR_TOP))
-    f = 0.78 ** tight
-    return tuple(max(lo, int(round(v * f))) for v, lo in zip(c, FLOOR_TAIL))
+    if tight <= 0:
+        return rich
+    if tight <= LEAN_AT:
+        f, a, b = tight / float(LEAN_AT), rich, lean
+    else:
+        f, a, b = min(1.0, (tight - LEAN_AT) / float(FLOOR_AT - LEAN_AT)), lean, floor
+    return tuple(int(round(x + (y - x) * f)) for x, y in zip(a, b))
 
 
 def uniq_names(counter, label, k=8):
@@ -1561,7 +1619,7 @@ def finish(A, meta, out_dir, rep, t0, budget, mode):
     ids = sorted(base, key=lambda i: A.cids[i])
     sample = ids[::7] or ids
     tight = 0
-    while tight < 14:
+    while tight < FLOOR_AT:
         est = sum(len(dumps(record(i, tight)).encode("utf-8")) + len(A.cids[i]) + 4 for i in sample) * (len(ids) / float(len(sample)))
         if est <= cbudget * 0.985:
             break
@@ -1577,7 +1635,7 @@ def finish(A, meta, out_dir, rep, t0, budget, mode):
         t_ = tight
         while True:
             data = dumps({A.cids[i]: record(i, t_) for i in idxs}).encode("utf-8")
-            if len(data) <= CONCEPT_SHARD_MAX or t_ >= 16:
+            if len(data) <= CONCEPT_SHARD_MAX or t_ >= FLOOR_AT:
                 break
             t_ += 1
         if t_ != tight:
@@ -1587,8 +1645,8 @@ def finish(A, meta, out_dir, rep, t0, budget, mode):
         shard_bytes += len(data)
     tiers = Counter()
     for i in ids:
-        tiers[next(lim for lim, _ in TIERS if nn[i] >= lim)] += 1
-    rep["concept_shards"] = {"files": len(shards), "bytes": shard_bytes, "budget_bytes": cbudget, "tight_level": tight, "caps_by_min_mentions": {str(lim): caps_for(lim, tight) for lim, _ in TIERS},
+        tiers[next(t_[0] for t_ in TIERS if nn[i] >= t_[0])] += 1
+    rep["concept_shards"] = {"files": len(shards), "bytes": shard_bytes, "budget_bytes": cbudget, "tight_level": tight, "caps_by_min_mentions": {str(t_[0]): caps_for(t_[0], tight) for t_ in TIERS}, "lean_at": LEAN_AT, "floor_at": FLOOR_AT,
                              "concepts_by_min_mentions": {str(k): v for k, v in sorted(tiers.items(), reverse=True)}, "shards_tightened_further": extra_tight}
     print("  concept shards: %d records in %d files, %.1f MB (budget %.1f, tight level %d)  (%.0fs)" % (len(ids), len(shards), shard_bytes / 1e6, cbudget / 1e6, tight, time.time() - t0), flush=True)
 
@@ -1797,7 +1855,9 @@ def main():
         man = load_json(os.path.join(OUT, "manifest.json"))
         man["catalogued"] = {k: v["items"] for k, v in rep["catalogs"].items()}
         write(os.path.join(OUT, "manifest.json"), man)
-    rep["runtime_seconds"] = {"map": round(t_map, 1), "total": round(time.time() - t0, 1)}
+    tm = os.times()                                     # CPU seconds of the parent and of the (joined) worker processes
+    rep["runtime_seconds"] = {"map": round(t_map, 1), "total": round(time.time() - t0, 1), "cpu_parent": round(tm[0] + tm[1], 1),
+                              "cpu_workers": round(tm[2] + tm[3], 1), "jobs": args.jobs, "load_avg_1m": round(os.getloadavg()[0], 1)}
     biggest = []
     for dp, _, fs in os.walk(OUT):
         for f in fs:

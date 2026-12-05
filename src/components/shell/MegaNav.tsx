@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Sparkles } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { NAV_GROUPS, TONE, activeNav, type NavGroup } from "./nav";
+import { NAV_GROUPS, TONE, activeChild, activeNav, noteText, type NavGroup } from "./nav";
 
-/** Desktop primary navigation: four disclosure buttons, each opening a mega-menu panel (hover, click or keyboard). */
+/** Desktop primary navigation: one disclosure button per group, each opening a mega-menu panel (hover, click or keyboard). */
 export function MegaNav({ pathname, className }: { pathname: string; className?: string }) {
   const [open, setOpen] = useState<string | null>(null);
   const root = useRef<HTMLElement>(null);
@@ -13,6 +13,7 @@ export function MegaNav({ pathname, className }: { pathname: string; className?:
   const openedAt = useRef(0);
   const reduce = useReducedMotion();
   const current = activeNav(pathname);
+  const child = activeChild(pathname);
   const currentGroup = NAV_GROUPS.find((g) => g.items.some((i) => i.to === current))?.id ?? null;
 
   const cancel = () => window.clearTimeout(timer.current);
@@ -62,12 +63,15 @@ export function MegaNav({ pathname, className }: { pathname: string; className?:
               <button type="button" data-trigger={g.id} aria-expanded={isOpen} aria-controls={`mega-${g.id}`}
                 onClick={() => { cancel(); if (isOpen && performance.now() - openedAt.current > 450) setOpen(null); else show(g.id); }}
                 onKeyDown={(e) => onTriggerKey(e, g, i)}
-                className={cn("relative flex h-9 items-center gap-1 whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors",
+                className={cn("relative flex h-9 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-sm font-medium transition-colors xl:px-3",
                   isOpen ? "bg-[var(--hover)] text-ink" : here ? "text-ink" : "text-muted hover:text-ink")}>
-                {g.label}
-                <ChevronDown aria-hidden className={cn("size-3.5 opacity-60 transition-transform duration-200", isOpen && "rotate-180")} />
+                {/* between lg and xl the header is tight: short label, no chevron */}
+                {g.short === g.label ? g.label : <><span className="xl:hidden">{g.short}</span><span className="hidden xl:inline">{g.label}</span></>}
+                {g.note && <span aria-hidden className="ml-0.5 rounded-[5px] border border-line-strong px-1 text-[0.5625rem] font-semibold leading-[0.9375rem] tracking-[0.06em] text-muted">{g.note.tag}</span>}
+                {g.note && <span className="sr-only"> ({noteText(g.note)})</span>}
+                <ChevronDown aria-hidden className={cn("hidden size-3.5 opacity-60 transition-transform duration-200 xl:block", isOpen && "rotate-180")} />
                 {here && <motion.span layoutId="nav-here" transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 38 }}
-                  className="absolute inset-x-3 -bottom-[10px] h-0.5 rounded-full bg-[image:var(--grad-accent)] shadow-[0_0_10px_var(--accent)]" />}
+                  className="absolute inset-x-2.5 -bottom-[10px] h-0.5 rounded-full bg-[image:var(--grad-accent)] shadow-[0_0_10px_var(--accent)] xl:inset-x-3" />}
                 {here && <span className="sr-only"> (current section)</span>}
               </button>
               <AnimatePresence>
@@ -82,6 +86,12 @@ export function MegaNav({ pathname, className }: { pathname: string; className?:
                         <div>
                           <div className="eyebrow">{String(i + 1).padStart(2, "0")} · Vāṇī Atlas</div>
                           <div className="mt-2 font-display text-2xl font-semibold leading-tight tracking-tight text-ink">{g.label}</div>
+                          {g.note && (
+                            <p role="note" className="mt-2.5 flex items-center gap-2 rounded-xl border border-line bg-accent-soft/40 px-2.5 py-1.5 text-[0.6875rem] leading-tight text-muted">
+                              <Sparkles aria-hidden className="size-3.5 shrink-0 text-accent" />
+                              <span><span className="block font-semibold text-ink">{g.note.title}</span><span className="block first-letter:uppercase">{g.note.detail}</span></span>
+                            </p>
+                          )}
                           <p className="mt-2 text-[0.8125rem] leading-relaxed text-muted">{g.blurb}</p>
                         </div>
                         <p className="flex items-center gap-1.5 text-xs text-faint"><kbd className="kbd">⌘K</kbd> jumps anywhere</p>
@@ -89,10 +99,11 @@ export function MegaNav({ pathname, className }: { pathname: string; className?:
                       <ul className={cn("grid content-start gap-1 p-2.5", g.items.length > 4 ? "grid-cols-2" : "grid-cols-1")}>
                         {g.items.map((it) => {
                           const on = current === it.to;
+                          const kid = it.children?.find((c) => c.to === child)?.to;
                           return (
-                            <li key={it.to}>
-                              <Link to={it.to} viewTransition aria-current={on ? "page" : undefined} onClick={() => setOpen(null)}
-                                className={cn("group/item flex h-full items-start gap-3 rounded-2xl p-2.5 transition-colors", on ? "bg-accent-soft/70" : "hover:bg-[var(--hover)]")}>
+                            <li key={it.to} className={cn(it.children && "col-span-full")}>
+                              <Link to={it.to} viewTransition aria-current={on && !kid ? "page" : undefined} onClick={() => setOpen(null)}
+                                className={cn("group/item flex items-start gap-3 rounded-2xl p-2.5 transition-colors", !it.children && "h-full", on ? "bg-accent-soft/70" : "hover:bg-[var(--hover)]")}>
                                 <span className={cn("mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl ring-1 ring-inset transition-transform duration-200 group-hover/item:scale-105", TONE[it.tone].tile)}>
                                   <it.icon aria-hidden className="size-[1.125rem]" />
                                 </span>
@@ -103,6 +114,19 @@ export function MegaNav({ pathname, className }: { pathname: string; className?:
                                   <span className="mt-0.5 block text-xs leading-snug text-muted">{it.desc}</span>
                                 </span>
                               </Link>
+                              {it.children && (
+                                <ul aria-label={it.label} className="flex flex-wrap gap-1.5 pb-1.5 pl-[3.625rem] pr-2.5 pt-1">
+                                  {it.children.map((c) => (
+                                    <li key={c.to}>
+                                      <Link to={c.to} viewTransition aria-current={kid === c.to ? "page" : undefined} onClick={() => setOpen(null)}
+                                        className={cn("inline-flex h-7 items-center rounded-full border px-2.5 text-xs font-medium transition-colors",
+                                          kid === c.to ? "border-accent/60 bg-accent-soft text-ink" : "border-line bg-bg/60 text-muted hover:border-accent/50 hover:text-ink")}>
+                                        {c.label}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
                             </li>
                           );
                         })}

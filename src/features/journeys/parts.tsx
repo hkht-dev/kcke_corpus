@@ -1,7 +1,7 @@
 /* Small visual pieces shared by the gallery, the journey page and the journey bar. Colours are theme tokens only:
    a stop's kind always wears its collection colour (talks teal, letters rose, verses saffron, books indigo) and is
    always named in text beside it; progress wears the accent. */
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { BookOpen, BookText, Check, Hourglass, ListChecks, Mail, MapPin, Mic, ScrollText, Sparkles, type LucideIcon } from "lucide-react";
 import { catLabel } from "@/lib/refs";
 import { cn } from "@/lib/cn";
@@ -16,6 +16,15 @@ export const KIND: Record<StopKind, { label: string; one: string; many: string; 
 };
 const KIND_ORDER: StopKind[] = ["talk", "letter", "verse", "chapter", "prose"];
 export const tint = (color: string, pct = 16) => `color-mix(in oklab, ${color} ${pct}%, transparent)`;
+/** Fill of a chart mark or legend swatch. Talks and letters share most charts, and the site's teal and rose are hard to
+    tell apart with red-green colour blindness (worst in the dark theme), so letters are also hatched: the two series
+    differ by texture and by position (talks at the base of a bar, letters above), not by hue alone. */
+export function fillOf(kind: StopKind): CSSProperties {
+  const c = KIND[kind].color;
+  return kind === "letter"
+    ? { backgroundColor: tint(c, 34), backgroundImage: `repeating-linear-gradient(135deg, ${c} 0 1.5px, transparent 1.5px 4px)` }
+    : { backgroundColor: c };
+}
 
 export const GROUPS: { key: GroupKey; label: string; hint: string; Icon: LucideIcon }[] = [
   { key: "time", label: "Through time", hint: "Periods and single years, in date order.", Icon: Hourglass },
@@ -42,7 +51,7 @@ export function KindLegend({ j, className }: { j: Journey; className?: string })
     <ul className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted tabular-nums", className)}>
       {kindCounts(j).map(([k, n]) => (
         <li key={k} className="inline-flex items-center gap-1.5">
-          <span aria-hidden className="size-2 rounded-full" style={{ background: KIND[k].color }} />
+          <span aria-hidden className="size-2.5 rounded-[3px]" style={fillOf(k)} />
           {nf(n)} {n === 1 ? KIND[k].one : KIND[k].many}
         </li>
       ))}
@@ -94,7 +103,7 @@ export function Spark({ data, height = 36, onPick, className }: { data: SparkDat
           const title = `${bk.label} · ${bucketValue(bk, data.mode)}`;
           const cls = cn("flex h-full min-w-0 flex-1 flex-col-reverse gap-px transition-opacity", hover != null && hover !== i && "opacity-40");
           const bars = bk.parts.map(([kind, v]) => (
-            <span key={kind} className="block w-full last:rounded-t-[3px]" style={{ height: `${(v / data.max) * 100}%`, minHeight: 2, background: KIND[kind].color }} />
+            <span key={kind} className="block w-full last:rounded-t-[3px]" style={{ height: `${(v / data.max) * 100}%`, minHeight: 2, ...fillOf(kind) }} />
           ));
           return onPick && bk.total > 0
             ? <button key={i} type="button" title={title} aria-label={title} onClick={() => onPick(bk)} onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)} onBlur={() => setHover(null)}

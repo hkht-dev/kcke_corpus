@@ -35,5 +35,6 @@ function stage4Files(): Plugin {
 export default defineConfig({
   plugins: [react(), tailwindcss(), stage4Files(), prerender()],
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
-  server: { host: "::", port: 8080 },
+  // The mirrored corpus (public/**, data/**) is tens of thousands of files: never watch it (inotify limits, memory).
+  server: { host: "::", port: 8080, watch: { ignored: ["**/data/**", "**/public/**", "**/dist/**", "**/lovable/**", "**/scripts/**", "**/docs/**"] } },
 });

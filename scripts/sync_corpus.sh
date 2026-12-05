@@ -1,0 +1,204 @@
+#!/usr/bin/env bash
+# Mirror the corpus of the source repository byte-for-byte and rebuild everything that is generated from it.
+#
+#   stage 3 (the texts)            data/stage3 → public/corpus/stage3
+#                                  provenance public/corpus/SOURCE.json · checksums public/index/SHA256SUMS.txt
+#                                  changelog  public/index/changelog.json
+#   stage 4 (AI-extracted graph)   data/stage4 → data/stage4
+#                                  provenance data/SOURCE_stage4.json · checksums data/stage4.SHA256SUMS.txt
+#                                  changelog  public/index/changelog_stage4.json
+#
+#   bash scripts/sync_corpus.sh              both stages, then every stale builder (scripts/build_all.py)
+#   STAGES=4 bash scripts/sync_corpus.sh     one stage only (scripts/sync_stage3.sh = STAGES=3)
+#
+#   SOURCE_REPO        owner/name on GitHub                  (default zelarhq/kkce-kg-poc)
+#   SOURCE_REF         branch or tag                         (default main)
+#   SOURCE_REPO_TOKEN  token with read access to the repo    (optional for public repos)
+#   SOURCE_DIR         use this local clone/directory instead of fetching (its working tree is mirrored)
+#   SOURCE_URL         override the clone URL (e.g. file:///path/to/clone, for tests)
+#   SOURCE_PATH        stage-3 directory inside the repo     (default data/stage3)
+#   STAGE4_PATH        stage-4 directory inside the repo     (default data/stage4)
+#   SYNC_EXCLUDE       name pattern of working folders that are not mirrored, at any depth (default "_*": upstream
+#                      keeps archives, repair backups and quarantined files in lectures/_archive, _repair_backup,
+#                      _quarantine …; they are not corpus content)
+#   FORCE=1            skip the "up to date" shortcuts and compare every file
+#   CHECK_ONLY=1       only run the cheap checks and say which stages need a sync (writes stale=/stages= to $GITHUB_OUTPUT)
+#   PRUNE_UNKNOWN=1    also delete files found in a mirror that were never mirrored from upstream
+#   ALLOW_MASS_DELETE=1  let one run delete more than a quarter of a mirror
+#   ALLOW_OLDER=1      accept a source whose commit is older than the one the mirror records
+#   SKIP_BUILD=1       mirror + records only;  SKIP_SEARCH=1 skips scripts/build_search.mjs;  FORCE_BUILD=1 rebuilds all
+#   Output locations (tests): OUT_ROOT moves everything below another root; or one by one with
+#   MIRROR_DIR, SOURCE_JSON, INDEX_DIR (stage 3) · STAGE4_DIR, STAGE4_SOURCE_JSON, STAGE4_SUMS, STAGE4_CHANGELOG · KG_DIR
+#
+# A mirror is never edited: files are only ever written from the source or deleted when the source deleted them
+# (and only if this script put them there), and the result is verified against the source before anything is recorded.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+OUT_ROOT="${OUT_ROOT:-$ROOT}"
+STAGES="${STAGES:-3 4}"
+SOURCE_REPO="${SOURCE_REPO:-zelarhq/kkce-kg-poc}"
+SOURCE_REF="${SOURCE_REF:-main}"
+SOURCE_REF="${SOURCE_REF#refs/heads/}"
+STAGE3_PATH="${SOURCE_PATH:-data/stage3}"; STAGE3_PATH="${STAGE3_PATH%/}"
+STAGE4_PATH="${STAGE4_PATH:-data/stage4}"; STAGE4_PATH="${STAGE4_PATH%/}"
+EXCLUDE_NAME="${SYNC_EXCLUDE:-_*}"
+MIRROR_DIR="${MIRROR_DIR:-$OUT_ROOT/public/corpus/stage3}"
+SOURCE_JSON="${SOURCE_JSON:-$(dirname "$MIRROR_DIR")/SOURCE.json}"
+INDEX_DIR="${INDEX_DIR:-$OUT_ROOT/public/index}"
+STAGE4_DIR="${STAGE4_DIR:-$OUT_ROOT/data/stage4}"
+STAGE4_SOURCE_JSON="${STAGE4_SOURCE_JSON:-$(dirname "$STAGE4_DIR")/SOURCE_stage4.json}"
+STAGE4_SUMS="${STAGE4_SUMS:-$(dirname "$STAGE4_DIR")/stage4.SHA256SUMS.txt}"
+STAGE4_CHANGELOG="${STAGE4_CHANGELOG:-$INDEX_DIR/changelog_stage4.json}"
+KG_DIR="${KG_DIR:-$OUT_ROOT/public/kg}"
+FORCE="${FORCE:-0}"
+export OUT_ROOT MIRROR_DIR SOURCE_JSON INDEX_DIR STAGE4_DIR STAGE4_SOURCE_JSON STAGE4_SUMS KG_DIR
+
+log() { printf '[sync] %s\n' "$*"; }
+die() { printf '[sync] ERROR: %s\n' "$*" >&2; exit 1; }
+recorded() { python3 "$ROOT/scripts/changelog.py" get --file "$1" --key "$2"; }
+
+command -v python3 >/dev/null || die "python3 is required"
+command -v git >/dev/null || die "git is required"
+
+# per-stage settings → S_NAME S_PATH S_MIRROR S_JSON S_SUMS S_LOG S_NOTE
+stage_config() {
+  case "$1" in
+    3) S_NAME=stage3; S_PATH="$STAGE3_PATH"; S_MIRROR="$MIRROR_DIR"; S_JSON="$SOURCE_JSON"
+       S_SUMS="$INDEX_DIR/SHA256SUMS.txt"; S_LOG="$INDEX_DIR/changelog.json"; S_NOTE="" ;;
+    4) S_NAME=stage4; S_PATH="$STAGE4_PATH"; S_MIRROR="$STAGE4_DIR"; S_JSON="$STAGE4_SOURCE_JSON"
+       S_SUMS="$STAGE4_SUMS"; S_LOG="$STAGE4_CHANGELOG"
+       S_NOTE="AI-extracted knowledge-graph files, pending review. Mirrored byte-for-byte; never edited here." ;;
+    *) die "unknown stage '$1' (STAGES may contain 3 and 4)" ;;
+  esac
+}
+
+# hand one stage to mirror_tool.py (compare, download what differs, verify, record); extra arguments say where the source is
+run_stage() {
+  local args=(stage --name "$S_NAME" --path "$S_PATH" --mirror "$S_MIRROR" --source-json "$S_JSON" --sums "$S_SUMS"
+              --changelog "$S_LOG" --repo "$SOURCE_REPO" --ref "$SOURCE_REF" --exclude "$EXCLUDE_NAME"
+              --status "$WORK/$S_NAME.status" "$@")
+  if [ "$FORCE" = 1 ]; then args+=(--force); fi
+  if [ "${PRUNE_UNKNOWN:-0}" = 1 ]; then args+=(--prune-unknown); fi
+  if [ "${ALLOW_MASS_DELETE:-0}" = 1 ]; then args+=(--allow-mass-delete); fi
+  if [ "${ALLOW_OLDER:-0}" = 1 ]; then args+=(--allow-older); fi
+  if [ -n "$S_NOTE" ]; then args+=(--note "$S_NOTE"); fi
+  local rc=0
+  python3 "$ROOT/scripts/mirror_tool.py" "${args[@]}" || rc=$?
+  if [ "$rc" != 0 ]; then die "$S_NAME was not synchronised (mirror_tool exit $rc)"; fi
+}
+
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/corpus-sync.XXXXXX")"
+trap 'rm -rf "$WORK"' EXIT
+for s in $STAGES; do stage_config "$s"; done   # validate STAGES early
+TODO=""
+
+if [ -n "${SOURCE_DIR:-}" ]; then
+  # ---------------------------------------------------------------- source = a local clone or plain directory
+  IS_GIT=0
+  if git -C "$SOURCE_DIR" rev-parse --git-dir >/dev/null 2>&1; then IS_GIT=1; fi
+  for s in $STAGES; do
+    stage_config "$s"
+    [ -d "$SOURCE_DIR/$S_PATH" ] || die "$SOURCE_DIR/$S_PATH does not exist"
+    HEAD_SHA=""; HEAD_DATE=""; PATH_SHA=""; PATH_DATE=""; TREE=""
+    if [ "$IS_GIT" = 1 ]; then
+      HEAD_SHA="$(git -C "$SOURCE_DIR" rev-parse HEAD)"
+      HEAD_DATE="$(git -C "$SOURCE_DIR" log -1 --format=%cI HEAD)"
+      PATH_SHA="$(git -C "$SOURCE_DIR" log -1 --format=%H HEAD -- "$S_PATH")"
+      PATH_DATE="$(git -C "$SOURCE_DIR" log -1 --format=%cI HEAD -- "$S_PATH")"
+      TREE="$(git -C "$SOURCE_DIR" rev-parse "HEAD:$S_PATH" 2>/dev/null || true)"
+      if [ -n "$(git -C "$SOURCE_DIR" status --porcelain -- "$S_PATH" 2>/dev/null | head -n 1)" ]; then
+        log "warning: $SOURCE_DIR has uncommitted changes under $S_PATH; mirroring the working tree"
+        TREE=""
+      fi
+    fi
+    if [ "$FORCE" != 1 ] && [ -n "$PATH_SHA" ] && [ "$PATH_SHA" = "$(recorded "$S_JSON" commit)" ] \
+       && [ -n "$TREE" ] && [ "$TREE" = "$(recorded "$S_JSON" tree)" ] && [ -f "$S_SUMS" ]; then
+      log "$S_NAME: up to date ($S_PATH last touched by ${PATH_SHA:0:12})"
+      continue
+    fi
+    TODO="$TODO $s"
+    if [ "${CHECK_ONLY:-0}" = 1 ]; then continue; fi
+    log "$S_NAME: source is $SOURCE_DIR/$S_PATH @ ${PATH_SHA:0:12}"
+    run_stage --src-dir "$SOURCE_DIR/$S_PATH" --commit "$PATH_SHA" --commit-date "$PATH_DATE" \
+              --head "$HEAD_SHA" --head-date "$HEAD_DATE" --tree "$TREE"
+  done
+else
+  # ---------------------------------------------------------------- source = the repository on GitHub (or SOURCE_URL)
+  URL="${SOURCE_URL:-https://github.com/$SOURCE_REPO.git}"
+  export GIT_TERMINAL_PROMPT=0
+  AUTH=()
+  if [ -n "${SOURCE_REPO_TOKEN:-}" ]; then
+    # pass the token as a header through the environment: never on a command line, never written to disk
+    B64="$(printf 'x-access-token:%s' "$SOURCE_REPO_TOKEN" | base64 | tr -d '\n')"
+    export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.https://github.com/.extraheader" GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $B64"
+    AUTH=(-H "Authorization: Bearer $SOURCE_REPO_TOKEN")
+  fi
+  PSHA_3=""; PDATE_3=""; PSHA_4=""; PDATE_4=""
+  # 1a. cheapest check, per stage — ask the API which commit last touched the path (no clone needed)
+  for s in $STAGES; do
+    stage_config "$s"
+    API_SHA=""; API_DATE=""
+    if [ -z "${SOURCE_URL:-}" ] && command -v curl >/dev/null 2>&1; then
+      API="https://api.github.com/repos/$SOURCE_REPO/commits?path=$S_PATH&sha=$SOURCE_REF&per_page=1"
+      if curl -fsSL --max-time 30 ${AUTH[@]+"${AUTH[@]}"} -H "Accept: application/vnd.github+json" "$API" -o "$WORK/api.json" 2>/dev/null; then
+        read -r API_SHA API_DATE < <(python3 -c 'import json,sys
+try:
+    c = json.load(open(sys.argv[1]))[0]; print(c["sha"], c["commit"]["committer"]["date"])
+except Exception:
+    print("", "")' "$WORK/api.json") || true
+      fi
+    fi
+    eval "PSHA_$s=\$API_SHA; PDATE_$s=\$API_DATE"
+    if [ "$FORCE" != 1 ] && [ -n "$API_SHA" ] && [ "$API_SHA" = "$(recorded "$S_JSON" commit)" ] && [ -f "$S_SUMS" ]; then
+      log "$S_NAME: up to date ($S_PATH last touched by ${API_SHA:0:12})"
+    else
+      TODO="$TODO $s"
+    fi
+  done
+  # 1b. has the branch moved at all since a stage was last mirrored?
+  if [ -n "$TODO" ]; then
+    HEAD_SHA="$(git ls-remote "$URL" "$SOURCE_REF" | awk 'NR==1{print $1}')" \
+      || die "cannot reach $SOURCE_REPO (is SOURCE_REPO_TOKEN set and allowed to read it?)"
+    [ -n "$HEAD_SHA" ] || die "ref '$SOURCE_REF' not found in $SOURCE_REPO"
+    REST=""
+    for s in $TODO; do
+      stage_config "$s"
+      if [ "$FORCE" != 1 ] && [ "$HEAD_SHA" = "$(recorded "$S_JSON" head)" ] && [ -f "$S_SUMS" ]; then
+        log "$S_NAME: up to date ($SOURCE_REF still at ${HEAD_SHA:0:12})"
+      else
+        REST="$REST $s"
+      fi
+    done
+    TODO="$REST"
+  fi
+  # 1c. one shallow, blob-less clone for all stages: a single commit, trees only. mirror_tool.py compares the tree ids
+  #     with what was mirrored last time and downloads file contents only for files that are new or different.
+  if [ -n "$TODO" ] && [ "${CHECK_ONLY:-0}" != 1 ]; then
+    log "fetching $SOURCE_REPO@$SOURCE_REF (trees only)"
+    git clone --quiet --depth 1 --filter=blob:none --no-checkout --single-branch --branch "$SOURCE_REF" "$URL" "$WORK/src" \
+      || die "clone of $SOURCE_REPO failed"
+    HEAD_SHA="$(git -C "$WORK/src" rev-parse HEAD)"
+    HEAD_DATE="$(git -C "$WORK/src" log -1 --format=%cI HEAD)"
+    for s in $TODO; do
+      stage_config "$s"
+      eval "PATH_SHA=\$PSHA_$s; PATH_DATE=\$PDATE_$s"
+      run_stage --clone "$WORK/src" --commit "$PATH_SHA" --commit-date "$PATH_DATE" --head "$HEAD_SHA" --head-date "$HEAD_DATE"
+    done
+    rm -rf "$WORK/src"
+  fi
+fi
+
+if [ "${CHECK_ONLY:-0}" = 1 ]; then
+  if [ -n "$TODO" ]; then log "sync needed for stage(s):$TODO"; else log "every mirror is up to date"; fi
+  if [ -n "${GITHUB_OUTPUT:-}" ]; then
+    if [ -n "$TODO" ]; then echo "stale=true" >> "$GITHUB_OUTPUT"; else echo "stale=false" >> "$GITHUB_OUTPUT"; fi
+    echo "stages=${TODO# }" >> "$GITHUB_OUTPUT"
+  fi
+  exit 0
+fi
+
+# ---------------------------------------------------------------- rebuild what is generated from the mirrors
+if [ "${SKIP_BUILD:-0}" = 1 ]; then log "SKIP_BUILD=1 — generated files not rebuilt"; exit 0; fi
+python3 "$ROOT/scripts/build_all.py"
+log "done"

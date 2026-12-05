@@ -16,13 +16,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(HERE, "..");
 const OVERLAY = path.join(HERE, "overlay");
 const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const DRY = process.argv.includes("--dry-run");
-if (args.length !== 1) fail("usage: apply_overlay.sh <path-to-lovable-repo-clone> [--dry-run] [--no-install]");
+const FORCE = process.argv.includes("--force");
+if (args.length !== 1) fail("usage: apply_overlay.sh <path-to-lovable-repo-clone> [--dry-run] [--no-install] [--force]");
 const DEST = path.resolve(args[0]);
 
 const MANIFEST = ".vani-overlay.json";
@@ -31,10 +33,24 @@ const DATA_DIRS = ["corpus", "index", "kg", "pagefind"];
 /** public/ files that make no sense on Lovable (Netlify-style SPA fallback: TanStack Start answers every path). */
 const PUBLIC_SKIP = new Set(["_redirects"]);
 const PUBLIC_MAX_BYTES = 5 * 1024 * 1024;
-/** Lovable template files the overlay is allowed to replace (everything else Lovable-owned is left alone). */
-const OVERLAY_REPLACES = new Set(["src/router.tsx", "src/routes/__root.tsx", "src/routes/index.tsx", "src/styles.css", "public/robots.txt"]);
+/** A top-level public/ folder beyond these limits is data, not an asset folder: it is skipped (and reported). */
+const PUBLIC_DIR_MAX_FILES = 200;
+const PUBLIC_DIR_MAX_BYTES = 20 * 1024 * 1024;
+/**
+ * The ONLY Lovable template files the overlay replaces, with the sha256 of the template version each overlay file was
+ * derived from (Lovable repository commit 0034280 / 7b8f222). If Lovable changes one of them later, the script stops
+ * instead of silently undoing Lovable's change: port the change into lovable/overlay/<file>, add the new hash here
+ * (or run once with --force). Every other file Lovable owns is never overwritten and never deleted.
+ */
+const OVERLAY_REPLACES = new Map([
+  ["src/router.tsx", ["5beed290518eaf596ea66202efb3a01f6bd8d97313563b87b2ec387f54f4ca08"]],
+  ["src/routes/__root.tsx", ["f58d1947487ebcf16b288c0741220bce1b6331652b42455cc7d4d0d2d01ac4c0"]],
+  ["src/routes/index.tsx", ["32fe75b7e5dab9fd613e66f9b4853b614e31fb5ccf89a04d98e5d88454986166"]],
+  ["src/styles.css", ["2f104a29293b3fa9e3df9529a4980a0b3aa7949963cad1c2129b44a5194aab60"]],
+  ["public/robots.txt", ["a3d27b3ca5ce32341fa9f96f01169b521b1657c05d1860c45d1e53a6258e9e8b"]],
+]);
 /** Never written to, whatever the source tree contains. */
-const PROTECTED = [/^src\/components\/ui\//, /^src\/routeTree\.gen\.ts$/, /^supabase\//, /^drizzle\//, /^\.lovable\//, /^AGENTS\.md$/, /^bun\.lock$/, /^src\/integrations\//];
+const PROTECTED = [/^src\/components\/ui\//, /^src\/routeTree\.gen\.ts$/, /^supabase\//, /^drizzle\//, /^\.lovable\//, /^AGENTS\.md$/, /^bun\.lock$/, /^bunfig\.toml$/, /^src\/integrations\//, /^\.env$/, /^\.env\.(?!example$)/, /^src\/(server|start)\.ts$/, /^vite\.config\.ts$/, /^components\.json$/];
 const JUNK = /(^|\/)(\.DS_Store|node_modules|dist|__smoke[^/]*|[^/]*\.tsbuildinfo|[^/]*\.log)(\/|$)/;
 
 /** package.json: packages from OUR devDependencies that the app imports at runtime. */
@@ -85,38 +101,64 @@ add("src/index.css", path.join(SRC, "src/index.css"), (css) => {
   return lines.map((l) => (/^\s*@import\s+["']tailwindcss["']\s*;\s*$/.test(l) ? '/* @import "tailwindcss" lives in ./styles.css (removed here by kcke_corpus/lovable/apply_overlay.sh) */' : l)).join("\n");
 });
 const skippedPublic = [];
-for (const rel of walk(path.join(SRC, "public"))) {
-  const top = rel.split("/")[0];
-  if (DATA_DIRS.includes(top) || PUBLIC_SKIP.has(rel)) continue;
-  const abs = path.join(SRC, "public", rel);
-  if (fs.statSync(abs).size > PUBLIC_MAX_BYTES) { skippedPublic.push(rel); continue; }
-  add(`public/${rel}`, abs);
+{
+  // Small static assets only. Data folders (and their scratch copies such as pagefind.tmp/, index.old/) stay in
+  // kcke_corpus; so does any folder that is too big to be an asset folder — whatever it is called.
+  const isData = (top) => DATA_DIRS.some((d) => top === d || top.startsWith(`${d}.`) || top.startsWith(`${d}-`) || top.startsWith(`${d}_`));
+  const byTop = new Map();
+  for (const rel of walk(path.join(SRC, "public"))) {
+    const top = rel.split("/")[0];
+    if (isData(top) || top.startsWith(".") || /\.(tmp|bak|old)$/.test(top) || PUBLIC_SKIP.has(rel)) continue;
+    const abs = path.join(SRC, "public", rel);
+    let size = 0;
+    try { size = fs.statSync(abs).size; } catch { continue; } // vanished while we were looking: the tree is being edited
+    if (size > PUBLIC_MAX_BYTES) { skippedPublic.push(rel); continue; }
+    if (!byTop.has(top)) byTop.set(top, []);
+    byTop.get(top).push({ rel, abs, size });
+  }
+  for (const [top, files] of byTop) {
+    const bytes = files.reduce((n, f) => n + f.size, 0);
+    if (files.length > PUBLIC_DIR_MAX_FILES || bytes > PUBLIC_DIR_MAX_BYTES) { skippedPublic.push(`${top}/ (${files.length} files, ${(bytes / 1048576).toFixed(1)} MB)`); continue; }
+    for (const f of files) add(`public/${f.rel}`, f.abs);
+  }
 }
 for (const rel of walk(OVERLAY)) add(rel, path.join(OVERLAY, rel)); // the overlay wins over anything copied above
 
 /* ---------- guards ---------- */
+const sha = (buf) => createHash("sha256").update(buf).digest("hex");
 const previous = exists(path.join(DEST, MANIFEST)) ? JSON.parse(fs.readFileSync(path.join(DEST, MANIFEST), "utf8")) : { files: [] };
 const ours = new Set(previous.files);
-for (const dest of plan.keys()) {
-  if (PROTECTED.some((re) => re.test(dest))) fail(`refusing to write the protected path ${dest}`);
-  // a file that exists in the clone, that we did not install earlier and that we may not replace = Lovable's own
-  if (exists(path.join(DEST, dest)) && !ours.has(dest) && !OVERLAY_REPLACES.has(dest)) {
-    const same = fs.readFileSync(path.join(DEST, dest)).equals(render(plan.get(dest)));
-    if (!same) fail(`${dest} already exists in the Lovable repository and is not ours — rename it in kcke_corpus or add it to OVERLAY_REPLACES`);
-  }
-}
+const replacedNow = {};
 function render({ from, transform }) {
   const buf = fs.readFileSync(from);
   return transform ? Buffer.from(transform(buf.toString("utf8")), "utf8") : buf;
 }
+for (const [dest, item] of plan) {
+  if (PROTECTED.some((re) => re.test(dest))) fail(`refusing to write the protected path ${dest}`);
+  const abs = path.join(DEST, dest);
+  const next = render(item);
+  if (OVERLAY_REPLACES.has(dest)) {
+    // allowed when the file is the template version we derived from, what we wrote last time, or already up to date
+    replacedNow[dest] = sha(next);
+    if (!exists(abs)) continue;
+    const cur = sha(fs.readFileSync(abs));
+    const known = [...OVERLAY_REPLACES.get(dest), previous.replaced?.[dest], replacedNow[dest]];
+    if (!known.includes(cur) && !FORCE) fail(`${dest} was changed in the Lovable repository since the overlay was written.\n  Port that change into lovable/overlay/${dest} (and add sha256 ${cur} to OVERLAY_REPLACES), or re-run with --force to overwrite it.`);
+    continue;
+  }
+  // a file that exists in the clone and that we did not install earlier = Lovable's own: never overwrite it
+  if (exists(abs) && !ours.has(dest) && !fs.readFileSync(abs).equals(next)) fail(`${dest} already exists in the Lovable repository and is not ours — rename it in kcke_corpus (or add it to OVERLAY_REPLACES)`);
+}
 
 /* ---------- write ---------- */
 let written = 0, unchanged = 0, removed = 0;
+const touched = [];
 for (const [dest, item] of plan) {
   const abs = path.join(DEST, dest);
   const data = render(item);
   if (exists(abs) && fs.readFileSync(abs).equals(data)) { unchanged++; continue; }
   written++;
+  touched.push(`${exists(abs) ? "M" : "A"} ${dest}`);
   if (DRY) continue;
   fs.mkdirSync(path.dirname(abs), { recursive: true });
   fs.writeFileSync(abs, data);
@@ -127,6 +169,7 @@ for (const old of previous.files) {
   const abs = path.join(DEST, old);
   if (!exists(abs)) continue;
   removed++;
+  touched.push(`D ${old}`);
   if (DRY) continue;
   fs.rmSync(abs);
   for (let dir = path.dirname(abs); dir !== DEST && dir.startsWith(DEST) && fs.readdirSync(dir).length === 0; dir = path.dirname(dir)) fs.rmdirSync(dir);
@@ -137,8 +180,9 @@ const srcPkg = JSON.parse(fs.readFileSync(path.join(SRC, "package.json"), "utf8"
 const pkgBefore = JSON.stringify(destPkg);
 const has = (name) => destPkg.dependencies?.[name] ?? destPkg.devDependencies?.[name];
 /** Dependencies an earlier run added: they are ours to update or remove; everything else in package.json is Lovable's. */
-const oursDeps = new Set(previous.deps ?? []);
-const nowOurs = new Set();
+const lastDeps = previous.deps && !Array.isArray(previous.deps) ? previous.deps : {};
+const oursDeps = new Set(Object.keys(lastDeps).filter((name) => has(name) === lastDeps[name])); // Lovable changed the range -> it is Lovable's now
+const nowOurs = new Map();
 const merged = [], kept = [];
 /**
  * `^15.0.1` -> `^15.0.0`. Lovable's bunfig.toml refuses any version published in the last 24 hours
@@ -151,7 +195,7 @@ function want(name, range, section) {
   const version = floor(range);
   const current = has(name);
   if (current && !oursDeps.has(name) && !OURS_WINS.has(name)) { if (current !== range) kept.push(`${name} ${current} (ours: ${range})`); return; }
-  nowOurs.add(name);
+  nowOurs.set(name, version);
   if (current === version) return;
   const target = destPkg.devDependencies?.[name] !== undefined ? "devDependencies" : destPkg.dependencies?.[name] !== undefined ? "dependencies" : section;
   (destPkg[target] ??= {})[name] = version;
@@ -176,17 +220,14 @@ if (pkgChanged && !DRY) fs.writeFileSync(path.join(DEST, "package.json"), JSON.s
 /* ---------- 5: tsconfig, prettier, eslint ---------- */
 const notes = [];
 {
+  // Edited as TEXT so Lovable's formatting (and any comments) survive: only the flag values and the lib line change.
   const p = path.join(DEST, "tsconfig.json");
   const raw = fs.readFileSync(p, "utf8");
-  let ts;
-  try { ts = JSON.parse(raw); } catch { ts = null; notes.push("tsconfig.json is not plain JSON any more — relax these flags by hand: " + Object.keys(TS_RELAX).join(", ")); }
-  if (ts) {
-    const co = (ts.compilerOptions ??= {});
-    const before = JSON.stringify(ts);
-    for (const [flag, value] of Object.entries(TS_RELAX)) if (flag in co) co[flag] = value;
-    co.lib = TS_LIB;
-    if (JSON.stringify(ts) !== before && !DRY) fs.writeFileSync(p, JSON.stringify(ts, null, 2) + "\n");
-  }
+  let next = raw;
+  for (const [flag, value] of Object.entries(TS_RELAX)) next = next.replace(new RegExp(`("${flag}"\\s*:\\s*)(true|false)`), `$1${value}`);
+  next = next.replace(/("lib"\s*:\s*)\[[^\]]*\]/, `$1${JSON.stringify(TS_LIB).replace(/,/g, ", ")}`);
+  if (!/"lib"\s*:/.test(next)) notes.push('tsconfig.json has no "lib" entry — the app needs ES2023 (Array.prototype.toSorted & co.)');
+  if (next !== raw && !DRY) fs.writeFileSync(p, next);
 }
 {
   const p = path.join(DEST, ".prettierignore");
@@ -223,13 +264,14 @@ try {
 } catch { /* best effort */ }
 
 /* ---------- manifest + report ---------- */
-const manifest = JSON.stringify({ note: "Files installed by kcke_corpus/lovable/apply_overlay.sh. Do not edit by hand.", files: [...plan.keys()].sort(), deps: [...nowOurs].sort() }, null, 2) + "\n";
+const manifest = JSON.stringify({ note: "Files installed by kcke_corpus/lovable/apply_overlay.sh. Do not edit by hand.", files: [...plan.keys()].sort(), replaced: replacedNow, deps: Object.fromEntries([...nowOurs].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) }, null, 2) + "\n";
 if (!DRY && (!exists(path.join(DEST, MANIFEST)) || fs.readFileSync(path.join(DEST, MANIFEST), "utf8") !== manifest)) fs.writeFileSync(path.join(DEST, MANIFEST), manifest);
 
 console.log(`apply_overlay${DRY ? " (dry run)" : ""}: ${plan.size} files planned — ${written} written, ${unchanged} unchanged, ${removed} removed`);
+if (touched.length && touched.length <= 40) for (const t of touched) console.log(`  ${t}`);
 if (merged.length) console.log(`  package.json: added/changed ${merged.join(", ")}`);
 if (kept.length) console.log(`  package.json: kept Lovable's version of ${kept.join("; ")}`);
-if (skippedPublic.length) console.log(`  skipped large public files (> ${PUBLIC_MAX_BYTES / 1024 / 1024} MB): ${skippedPublic.join(", ")}`);
+if (skippedPublic.length) console.log(`  skipped in public/ (too large to be static assets — serve them through the data proxy): ${skippedPublic.join(", ")}`);
 for (const n of notes) console.log(`  NOTE: ${n}`);
 if (pkgChanged) console.log("  package.json changed -> the lockfile must be refreshed (bun install)");
 fs.writeFileSync(path.join(HERE, ".last-run.json"), JSON.stringify({ pkgChanged, dest: DEST }) + "\n");

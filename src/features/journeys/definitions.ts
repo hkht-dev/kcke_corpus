@@ -83,6 +83,9 @@ export function withJourney(href: string, slug: string, n: number): string {
   return `${base}${base.includes("?") ? "&" : "?"}journey=${encodeURIComponent(slug)}&stop=${n}${hash}`;
 }
 export const pathOf = (href: string) => href.split(/[?#]/)[0];
+const decoded = (p: string) => { try { return decodeURI(p); } catch { return p; } };
+/** Is the browser on this stop? The router reports the pathname percent-encoded (ids such as …_MĀYĀPUR), hrefs are not. */
+export const samePath = (href: string, pathname: string) => decoded(pathOf(href)).replace(/\/+$/, "") === decoded(pathname).replace(/\/+$/, "");
 
 /* ------------------------------------------------------------------ stops */
 const talkStop = (l: LectureStub): Stop => ({
@@ -256,7 +259,7 @@ export function buildJourneys(c: Corpus): Journey[] {
       return secs;
     };
     out.push(journey({
-      slug: `in-${p.slug}`, group: "places", family: "Prabhupāda in…", title: `Prabhupāda in ${p.name}`, unit: "visit", chrono: true,
+      slug: `in-${p.slug}`, group: "places", family: "Place by place", title: `Prabhupāda in ${p.name}`, unit: "visit", chrono: true,
       blurb: `${talksAndLetters(here)} from ${p.name}${p.country ? `, ${p.country}` : ""}, in date order across ${pl(visit, "visit")}.`,
       note: `Every talk and letter whose place is ${p.name}. A gap of more than ${VISIT_GAP_DAYS} days without one starts a new visit.`,
     }, here, sections));

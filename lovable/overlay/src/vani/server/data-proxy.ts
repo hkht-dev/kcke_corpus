@@ -4,16 +4,25 @@
  * The ~1 GB of corpus data is NOT stored in the Lovable project. The browser asks this site for
  *   /index/**   /corpus/**   /kg/**   /pagefind/**
  * and the server routes in src/routes/{index,corpus,kg,pagefind}/$.ts stream each file from the data repository:
- *   https://raw.githubusercontent.com/<DATA_REPO>/<DATA_REF>/public/<prefix>/<path>
  *
- * Environment (all optional; read from process.env AND from the Cloudflare env binding, whichever exists):
- *   DATA_REPO          owner/name of the data repository          default  hkht-dev/kcke_corpus
- *   DATA_REF           branch, tag or commit SHA                  default  main
- *   GITHUB_DATA_TOKEN  read-only token (secret). Required while the repository is private; recommended anyway
- *                      (anonymous raw.githubusercontent.com is heavily rate-limited). Only ever sent to
- *                      raw.githubusercontent.com — never to DATA_ORIGIN and never to the browser.
- *   DATA_ORIGIN        replaces GitHub altogether: a base URL that serves index/, corpus/, kg/ and pagefind/ directly
- *                      (a CDN / bucket, or `npx serve public` on localhost for tests), e.g. http://127.0.0.1:9123
+ *   /corpus/stage4/<path>   ->  <repo>/data/stage4/<path>          (the raw stage-4 mirror lives outside public/)
+ *   /<prefix>/<path>        ->  <repo>/public/<prefix>/<path>      (everything else: /index, /corpus/stage3, /kg, /pagefind, …)
+ *
+ *   https://raw.githubusercontent.com/<DATA_REPO>/<DATA_REF>/<path in the repository>
+ *
+ * Runtime configuration — all optional. It is read INSIDE the request handler, never at module scope: on the edge
+ * runtime secrets are injected per request. `process.env["NAME"]` is what Lovable guarantees; the Cloudflare env
+ * binding (nitro: request.runtime.cloudflare.env / globalThis.__env__) is accepted as well.
+ *   DATA_REPO           owner/name of the data repository         default  hkht-dev/kcke_corpus
+ *   DATA_REF            branch, tag or commit SHA                 default  claude/kind-dirac-nvp8a3
+ *   GITHUB_DATA_TOKEN   SECRET. Read-only token for the data repository. Required while it is private; recommended
+ *                       anyway (anonymous raw.githubusercontent.com is heavily rate-limited). Only ever sent to
+ *                       raw.githubusercontent.com — never to DATA_ORIGIN and never to the browser.
+ *   DATA_ORIGIN         replaces GitHub: a base URL that serves the SITE layout (index/, corpus/stage3/, kg/, pagefind/),
+ *                       e.g. a CDN / bucket, or for a local test  `python3 -m http.server 9123 -d kcke_corpus/public`
+ *                       → DATA_ORIGIN=http://127.0.0.1:9123
+ *   DATA_ORIGIN_STAGE4  with DATA_ORIGIN only: base URL for /corpus/stage4/** (a server over kcke_corpus/data/stage4).
+ *                       Without it stage 4 is read from <DATA_ORIGIN>/corpus/stage4/.
  *
  * Caching: every 200 carries
  *   Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
@@ -28,11 +37,13 @@ export type DataPrefix = (typeof PREFIXES)[number];
 const CACHE_OK = "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800";
 const CACHE_MISSING = "public, max-age=60";
 const EDGE_TTL = 86_400;
-const NEGATIVE_TTL_MS = 60_000; // a path GitHub answered 404 for is not asked again for a minute
+const NEGATIVE_TTL_MS = 60_000; // a path the source answered 404 for is not asked again for a minute
 const NEGATIVE_MAX = 5_000;
 const BREAKER_MS = 30_000; // after 401 / 403 / 429 from upstream, stop asking for half a minute
 const UPSTREAM_TIMEOUT_MS = 25_000;
 const MAX_PATH = 1_024;
+const DEFAULT_REPO = "hkht-dev/kcke_corpus";
+const DEFAULT_REF = "claude/kind-dirac-nvp8a3"; // the corpus repository's published branch (switch to "main" once it exists; or set DATA_REF)
 
 const TYPES: Record<string, string> = {
   json: "application/json; charset=utf-8",
@@ -54,26 +65,24 @@ type RuntimeRequest = Request & {
   waitUntil?: (p: Promise<unknown>) => void;
 };
 
-/** process.env (Node, Workers with nodejs_compat, Lovable) and the Cloudflare env binding (nitro: request.runtime / globalThis.__env__). */
-function readEnv(request: Request, name: string): string | undefined {
-  const g = globalThis as unknown as { __env__?: Bag; process?: { env?: Bag } };
-  const bags: Bag[] = [(request as RuntimeRequest).runtime?.cloudflare?.env, g.__env__, g.process?.env];
-  for (const bag of bags) {
-    const v = bag?.[name];
-    if (typeof v === "string" && v.trim()) return v.trim();
-  }
-  return undefined;
-}
+interface Source { repo: string; ref: string; origin: string | undefined; originStage4: string | undefined; token: string | undefined }
 
-interface Source { repo: string; ref: string; origin: string | undefined; token: string | undefined }
+/** Call per request, inside the handler (see the header comment). */
 function source(request: Request): Source {
-  const repo = readEnv(request, "DATA_REPO") ?? "hkht-dev/kcke_corpus";
-  const ref = readEnv(request, "DATA_REF") ?? "main";
+  const hasProcess = typeof process !== "undefined" && !!process.env;
+  const binding: Bag = (request as RuntimeRequest).runtime?.cloudflare?.env ?? (globalThis as unknown as { __env__?: Bag }).__env__;
+  const pick = (fromProcess: unknown, name: string) => {
+    for (const v of [fromProcess, binding?.[name]]) if (typeof v === "string" && v.trim()) return v.trim();
+    return undefined;
+  };
+  const repo = pick(hasProcess ? process.env["DATA_REPO"] : undefined, "DATA_REPO") ?? DEFAULT_REPO;
+  const ref = pick(hasProcess ? process.env["DATA_REF"] : undefined, "DATA_REF") ?? DEFAULT_REF;
   return {
-    repo: /^[\w.-]+\/[\w.-]+$/.test(repo) ? repo : "hkht-dev/kcke_corpus",
-    ref: /^[\w.\-/]+$/.test(ref) && !ref.includes("..") ? ref : "main",
-    origin: readEnv(request, "DATA_ORIGIN")?.replace(/\/+$/, ""),
-    token: readEnv(request, "GITHUB_DATA_TOKEN"),
+    repo: /^[\w.-]+\/[\w.-]+$/.test(repo) ? repo : DEFAULT_REPO,
+    ref: /^[\w.\-/]+$/.test(ref) && !ref.includes("..") ? ref : DEFAULT_REF,
+    origin: pick(hasProcess ? process.env["DATA_ORIGIN"] : undefined, "DATA_ORIGIN")?.replace(/\/+$/, ""),
+    originStage4: pick(hasProcess ? process.env["DATA_ORIGIN_STAGE4"] : undefined, "DATA_ORIGIN_STAGE4")?.replace(/\/+$/, ""),
+    token: pick(hasProcess ? process.env["GITHUB_DATA_TOKEN"] : undefined, "GITHUB_DATA_TOKEN"),
   };
 }
 
@@ -91,6 +100,18 @@ function segments(pathname: string, prefix: DataPrefix): string[] | null {
     out.push(seg);
   }
   return out.length ? out : null;
+}
+
+/** Where a request path lives: the URL to fetch, and whether it is GitHub (the only place the token may go). */
+function upstream(src: Source, prefix: DataPrefix, segs: string[]): { url: string; github: boolean } {
+  const enc = (parts: string[]) => parts.map(encodeURIComponent).join("/");
+  const stage4 = prefix === "corpus" && segs[0] === "stage4";
+  if (src.origin) {
+    if (stage4 && src.originStage4) return { url: `${src.originStage4}/${enc(segs.slice(1))}`, github: false };
+    return { url: `${src.origin}/${prefix}/${enc(segs)}`, github: false };
+  }
+  const inRepo = stage4 ? `data/stage4/${enc(segs.slice(1))}` : `public/${prefix}/${enc(segs)}`;
+  return { url: `https://raw.githubusercontent.com/${src.repo}/${src.ref}/${inRepo}`, github: true };
 }
 
 /* ---- small in-memory safeguards (per isolate) ---- */
@@ -136,13 +157,15 @@ export async function proxyData(request: Request, prefix: DataPrefix): Promise<R
   if (!segs) return plain(404, "Not found", { "Cache-Control": CACHE_MISSING });
 
   const src = source(request);
+  const target = upstream(src, prefix, segs);
   const file = segs.map(encodeURIComponent).join("/");
-  const key = `${src.origin ?? `${src.repo}@${src.ref}`}/${prefix}/${file}`;
+  const scope = target.github ? `${src.repo}@${src.ref}` : (src.origin ?? "");
+  const key = `${scope}/${prefix}/${file}`;
   if (knownMissing(key)) return plain(404, "Not found", { "Cache-Control": CACHE_MISSING, "X-Data-Cache": "NEGATIVE" });
 
-  // 1. edge cache (Cloudflare Workers). The key is synthetic: same host, repo + ref + path, no query string.
+  // 1. edge cache (Cloudflare Workers). The key is synthetic: same host, source + ref + path, no query string.
   const cache = edgeCache();
-  const cacheKey = new Request(`${url.origin}/__vani-data/${encodeURIComponent(src.origin ?? src.repo)}/${encodeURIComponent(src.ref)}/${prefix}/${file}`);
+  const cacheKey = new Request(`${url.origin}/__vani-data/${encodeURIComponent(scope)}/${prefix}/${file}`);
   if (cache) {
     try {
       const hit = await cache.match(cacheKey);
@@ -158,17 +181,14 @@ export async function proxyData(request: Request, prefix: DataPrefix): Promise<R
   if (Date.now() < breakerUntil) return plain(503, "Data source temporarily unavailable", { "Cache-Control": "no-store", "Retry-After": "30" });
 
   // 2. upstream
-  const upstreamUrl = src.origin
-    ? `${src.origin}/${prefix}/${file}`
-    : `https://raw.githubusercontent.com/${src.repo}/${src.ref}/public/${prefix}/${file}`;
   const headers = new Headers({ Accept: "*/*", "User-Agent": "vani-atlas-data-proxy" });
-  if (!src.origin && src.token) headers.set("Authorization", `Bearer ${src.token}`);
+  if (target.github && src.token) headers.set("Authorization", `Bearer ${src.token}`);
   const inm = request.headers.get("if-none-match");
   if (inm) headers.set("If-None-Match", inm);
 
   let up: Response;
   try {
-    up = await fetch(upstreamUrl, {
+    up = await fetch(target.url, {
       method: head ? "HEAD" : "GET",
       headers,
       redirect: "follow",
@@ -188,7 +208,7 @@ export async function proxyData(request: Request, prefix: DataPrefix): Promise<R
   }
   if (up.status === 401 || up.status === 403 || up.status === 429) {
     breakerUntil = Date.now() + BREAKER_MS;
-    console.error(`[data-proxy] upstream answered ${up.status} for ${src.origin ?? `${src.repo}@${src.ref}`} — check GITHUB_DATA_TOKEN / rate limits`);
+    console.error(`[data-proxy] upstream answered ${up.status} for ${scope} — check GITHUB_DATA_TOKEN (set: ${src.token ? "yes" : "no"}), DATA_REF and rate limits`);
     return plain(503, "Data source refused the request", { "Cache-Control": "no-store", "Retry-After": "30" });
   }
   if (!up.ok) {
@@ -223,5 +243,6 @@ export async function proxyData(request: Request, prefix: DataPrefix): Promise<R
 /** `server.handlers` for a TanStack Start route file: createFileRoute("/index/$")({ server: { handlers: dataHandlers("index") } }) */
 export function dataHandlers(prefix: DataPrefix) {
   const handle = ({ request }: { request: Request }) => proxyData(request, prefix);
-  return { GET: handle, HEAD: handle };
+  // ANY: every other method reaches proxyData too and gets a 405 instead of falling through to the page renderer
+  return { GET: handle, HEAD: handle, ANY: handle };
 }

@@ -258,11 +258,13 @@ export function EmbedToday() {
       ) : (
         <>
           <CardHead compact={c} eyebrow="On this day" title={title}
-            meta={rows.length ? <>
-              <span className="whitespace-nowrap"><i className="mr-1.5 inline-block size-2 rounded-full bg-lectures align-baseline" aria-hidden />{plural(talks, "talk")}</span>{dot}
-              <span className="whitespace-nowrap"><i className="mr-1.5 inline-block size-2 rounded-full bg-letters align-baseline" aria-hidden />{plural(letters, "letter")}</span>{dot}
-              <span className="whitespace-nowrap">{plural(rows.length, "year")}, {rows[0].year}{rows.length > 1 && `–${rows[rows.length - 1].year}`}</span>
-            </> : "In the life and teachings of Śrīla Prabhupāda"} />
+            meta={rows.length ? (
+              <span className="flex flex-wrap items-center gap-x-4 gap-y-0.5">
+                <span className="whitespace-nowrap"><i className="mr-1.5 inline-block size-2 rounded-full bg-lectures align-baseline" aria-hidden />{plural(talks, "talk")}</span>
+                <span className="whitespace-nowrap"><i className="mr-1.5 inline-block size-2 rounded-full bg-letters align-baseline" aria-hidden />{plural(letters, "letter")}</span>
+                <span className="whitespace-nowrap">{plural(rows.length, "year")}, {rows[0].year}{rows.length > 1 && `–${rows[rows.length - 1].year}`}</span>
+              </span>
+            ) : "In the life and teachings of Śrīla Prabhupāda"} />
           <div className={cn(c ? "px-2 pb-2 pt-2" : "px-3 pb-4 pt-3 sm:px-5")}>
             {rows.length === 0 && <p className="px-2 py-3 text-sm text-muted">No dated talks or letters fall on this day. The timeline has every other day from 1947 to 1977.</p>}
             <ul>

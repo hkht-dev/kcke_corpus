@@ -64,15 +64,17 @@ export function Layout() {
       <TopProgress />
       <header data-shell="header"
         className="sticky top-0 z-40 border-b border-[var(--glass-border)] bg-[var(--glass)] backdrop-blur-xl backdrop-saturate-150 [view-transition-name:site-header]">
-        <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-2 px-4 sm:gap-3 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-1.5 px-4 sm:gap-3 sm:px-6">
           <Brand compact />
           <MegaNav pathname={loc.pathname} className="ml-3 hidden lg:flex xl:ml-5" />
           <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button type="button" onClick={search} aria-label="Search or jump to anything" aria-keyshortcuts="Meta+K Control+K"
-              className="group flex h-9 shrink-0 items-center gap-2 rounded-full border border-line bg-surface px-2.5 text-sm text-muted shadow-e1 transition-colors hover:border-line-strong hover:text-ink sm:px-3 xl:w-60">
+              className="group flex h-9 shrink-0 items-center gap-2 rounded-full border border-line bg-surface px-[0.5625rem] text-sm text-muted shadow-e1 transition-colors hover:border-line-strong hover:text-ink sm:px-3 lg:px-[0.5625rem] xl:px-3 min-[87.5rem]:w-60">
+              {/* five menu groups share this row: the search control is a wide pill from 1400px, a short one from xl, an icon between lg and xl */}
               <Search aria-hidden className="size-4 shrink-0 transition-colors group-hover:text-accent" />
-              <span className="hidden flex-1 truncate text-left xl:inline">Search or jump…</span>
-              <kbd className="kbd hidden sm:inline-flex">⌘K</kbd>
+              <span className="hidden xl:max-[87.5rem]:inline">Search</span>
+              <span className="hidden flex-1 truncate text-left min-[87.5rem]:inline">Search or jump…</span>
+              <kbd className="kbd hidden sm:inline-flex lg:hidden xl:inline-flex">⌘K</kbd>
             </button>
             <TimeLensChip />
             <HeaderMe />

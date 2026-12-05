@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { Search, X } from "lucide-react";
+import { ChevronRight, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { Sheet } from "@/components/ui";
 import { Brand } from "./Brand";
 import { ReadingSize, ThemeSwitch } from "./DisplayMenu";
-import { NAV_GROUPS, TABS, TONE, activeNav } from "./nav";
+import { NAV_GROUPS, TABS, TONE, activeChild, activeNav } from "./nav";
+import { NoteChip } from "./NoteChip";
 
 /** Bottom tab bar (below lg): the five places a reader goes most. */
 export function TabBar({ pathname }: { pathname: string }) {
@@ -36,6 +37,7 @@ export function TabBar({ pathname }: { pathname: string }) {
 /** Full-screen menu (below lg): the whole site map, search, and display settings. */
 export function MenuSheet({ open, onClose, pathname, onSearch }: { open: boolean; onClose: () => void; pathname: string; onSearch: () => void }) {
   const current = activeNav(pathname);
+  const child = activeChild(pathname);
   return (
     <Sheet open={open} onClose={onClose} side="full" aria-label="Site menu" hideClose className="bg-bg" bodyClassName="p-0">
       <div className="aurora relative min-h-full">
@@ -52,16 +54,47 @@ export function MenuSheet({ open, onClose, pathname, onSearch }: { open: boolean
           </button>
           {NAV_GROUPS.map((g) => (
             <section key={g.id} aria-labelledby={`menu-${g.id}`} className="mt-7">
-              <h2 id={`menu-${g.id}`} className="eyebrow px-1">{g.label}</h2>
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-1">
+                <h2 id={`menu-${g.id}`} className="eyebrow">{g.label}</h2>
+                {g.note && <NoteChip note={g.note} />}
+              </div>
               <ul className="mt-2.5 grid grid-cols-2 gap-2">
                 {g.items.map((it) => {
                   const on = current === it.to;
+                  const tile = <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl ring-1 ring-inset", TONE[it.tone].tile)}><it.icon aria-hidden className="size-[1.125rem]" /></span>;
+                  // an entry with sub-pages takes the full row: its own link, then one chip per sub-page
+                  if (it.children) {
+                    const kid = it.children.find((c) => c.to === child)?.to;
+                    return (
+                      <li key={it.to} className="col-span-2">
+                        <div className={cn("rounded-2xl border transition-colors", on ? "border-accent/50 bg-accent-soft/70" : "border-line bg-surface")}>
+                          <Link to={it.to} viewTransition onClick={onClose} aria-current={on && !kid ? "page" : undefined}
+                            className="flex items-center gap-2.5 rounded-2xl p-2.5 text-sm font-medium text-ink -outline-offset-2 active:bg-raised">
+                            {tile}
+                            <span className="min-w-0 flex-1 leading-tight">{it.label}<span className="mt-0.5 block text-xs font-normal leading-snug text-muted">{it.desc}</span></span>
+                            <ChevronRight aria-hidden className="size-4 shrink-0 text-faint" />
+                          </Link>
+                          <ul aria-label={it.label} className="grid grid-cols-2 gap-1.5 px-2.5 pb-2.5 sm:grid-cols-3">
+                            {it.children.map((c) => (
+                              <li key={c.to}>
+                                <Link to={c.to} viewTransition onClick={onClose} aria-current={kid === c.to ? "page" : undefined}
+                                  className={cn("flex h-9 items-center rounded-xl border px-3 text-[0.8125rem] font-medium transition-colors",
+                                    kid === c.to ? "border-accent/60 bg-accent-soft text-ink" : "border-line bg-bg/70 text-muted active:bg-raised")}>
+                                  {c.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </li>
+                    );
+                  }
                   return (
                     <li key={it.to}>
                       <Link to={it.to} viewTransition onClick={onClose} aria-current={on ? "page" : undefined}
                         className={cn("flex h-full items-center gap-2.5 rounded-2xl border p-2.5 text-sm font-medium transition-colors",
                           on ? "border-accent/50 bg-accent-soft/70 text-ink" : "border-line bg-surface text-ink active:bg-raised")}>
-                        <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl ring-1 ring-inset", TONE[it.tone].tile)}><it.icon aria-hidden className="size-[1.125rem]" /></span>
+                        {tile}
                         <span className="min-w-0 leading-tight">{it.label}</span>
                       </Link>
                     </li>

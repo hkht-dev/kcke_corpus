@@ -1,0 +1,149 @@
+# Vāṇī Atlas on Lovable — deploy runbook
+
+The site is hosted by Lovable from its own repository **`hkht-dev/v-atlas`** (a TanStack Start template that builds to a
+Cloudflare Worker). This repository (`kcke_corpus`) stays the source of truth for the app **and** for the data:
+
+- the **app** is copied on top of the Lovable repository by `lovable/apply_overlay.sh` (re-runnable);
+- the **data** (~1 GB) is never copied. The Lovable site streams it from this repository on GitHub through a small
+  server-side proxy with edge caching.
+
+```
+browser ──/verse/BG_2_13──▶ Worker: TanStack route  src/routes/$.tsx  → HTML shell (head + splash)
+        ◀── client JS ────  src/vani/VaniHost.tsx → lazy src/vani/VaniApp.tsx = our react-router app (client only)
+browser ──/index/… /corpus/… /kg/… /pagefind/…──▶ Worker: src/routes/{index,corpus,kg,pagefind}/$.ts
+                                                  → src/vani/server/data-proxy.ts → raw.githubusercontent.com
+```
+
+## 1. Sync the app into the Lovable repository (repeat after every change here)
+
+```sh
+git -C ../v-atlas pull --ff-only                 # take Lovable's own commits first (never rebase / force-push there)
+lovable/apply_overlay.sh ../v-atlas              # copies the app, merges dependencies, runs `bun install` if needed
+cd ../v-atlas
+bunx vite build && bunx tsc --noEmit             # both must pass; the build also regenerates src/routeTree.gen.ts
+git add -A && git commit -m "Sync Vāṇī Atlas from kcke_corpus" && git push   # a NORMAL push to the default branch
+```
+
+`apply_overlay.sh <clone> [--dry-run] [--no-install] [--force]` — what it does, every time:
+
+| Step | Detail |
+| --- | --- |
+| app source | `src/lib`, `src/components`, `src/features`, `src/App.tsx`, `src/vite-env.d.ts`, `src/index.css` (its `@import "tailwindcss";` line is commented out — `src/styles.css` imports Tailwind). `__smoke*` scratch files are skipped. |
+| public assets | everything in `public/` **except** `corpus*`, `index*`, `kg*`, `pagefind*` (data, incl. scratch copies like `pagefind.tmp/`), `_redirects` (Netlify-style SPA fallback, meaningless here), files > 5 MB and folders > 200 files / 20 MB. |
+| overlay | `lovable/overlay/**` → same paths in the clone (routes, `src/vani/**`, `src/router.tsx`, `src/styles.css`, `.env.example`). |
+| `package.json` | adds what the app needs and Lovable lacks (see §5). Lovable's versions of everything it already has are kept. The lockfile is refreshed with `bun install` (the template is locked with bun; do not commit a `package-lock.json`). |
+| `tsconfig.json` | sets 7 extra-strict flags to `false` and `lib` to ES2023 (see §5). |
+| `.prettierignore`, `eslint.config.js` | our folders are excluded so `npm run format` / `lint` in the Lovable repo never restyle code that is synced from here. |
+| clean-up | files installed by an earlier run that no longer exist here are removed. The list lives in `.vani-overlay.json` in the clone (commit it). |
+
+Safety rules built into the script:
+
+- It **replaces only five Lovable files**: `src/router.tsx`, `src/routes/__root.tsx`, `src/routes/index.tsx`,
+  `src/styles.css`, `public/robots.txt`. Each is checked against the sha256 of the template version the overlay was
+  derived from; if Lovable changes one of them later the script **stops** and says so (port the change into
+  `lovable/overlay/…`, then add the hash to `OVERLAY_REPLACES`, or pass `--force`).
+- It never writes to `src/components/ui/**` (shadcn), `src/integrations/**`, `supabase/**`, `drizzle/**`, `.env`,
+  `.lovable/**`, `AGENTS.md`, `bun.lock`, `bunfig.toml`, `vite.config.ts`, `src/server.ts`, `src/start.ts`,
+  `src/routeTree.gen.ts`, and it refuses to overwrite any other file that exists in the clone and that it did not
+  install itself. It deletes only files listed in its own manifest.
+- A dependency is "ours" only while `package.json` still carries the exact range the script wrote; if Lovable edits
+  it, it becomes Lovable's and is left alone.
+
+## 2. One-time setup in Lovable
+
+1. **GitHub**: Project settings → Git (done: `hkht-dev/v-atlas`, branch `main`).
+2. **Secrets** (Project Settings → Secrets; the preview sees them at once, the published site after a re-publish):
+
+   | Name | Value |
+   | --- | --- |
+   | `GITHUB_DATA_TOKEN` | fine-grained personal access token, **read-only "Contents"** on `hkht-dev/kcke_corpus` only. Required while that repository is private. |
+   | `DATA_REF` | the branch, tag or commit of `kcke_corpus` that holds the data. **`main` is the default but does not exist on the remote yet** (only `claude/kind-dirac-nvp8a3` did when this was written) — set this, or create `main`. |
+   | `DATA_REPO` | only if the data moves; default `hkht-dev/kcke_corpus`. |
+
+   The ref must contain `public/index/**`, `public/corpus/stage3/**`, `public/kg/**`, `public/pagefind/**` and
+   `data/stage4/**`. Check `.git/info/exclude` and `.gitignore` here: a folder excluded from git is a 404 on the site.
+3. **Database**: Lovable Cloud is enabled (Lovable committed `.env` with `VITE_SUPABASE_URL`,
+   `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID` — Lovable-managed, never edit). Our client
+   (`src/features/me/supabase.ts`) reads the same variables, so sign-in switches on by itself. The tables are **not**
+   created by the overlay: ask Lovable in chat to apply the SQL of `supabase/migrations/0001_init.sql` and
+   `0002_highlights.sql` from this repository as its own migration (AGENTS.md there forbids adding
+   `supabase/migrations/` by hand).
+4. **Publish** in Lovable. Then check: `/`, `/verse/BG_2_13` (hard reload), `/search?q=krsna`, and
+   `curl -I https://<site>/index/manifest.json` → `200`, `content-type: application/json`, `x-data-cache: MISS` then `HIT`.
+
+## 3. How the pieces work
+
+- **Routing.** `src/routes/index.tsx` (`/`) and `src/routes/$.tsx` (everything else) render `VaniHost`, which shows a
+  splash on the server and mounts the react-router app in the browser (`<ClientOnly>` + lazy import guarded by
+  `import.meta.env.SSR`, so no app code is in the Worker bundle). `<div id="root">` is kept because `Layout.tsx`
+  observes it.
+- **No fighting between the two routers** (`src/vani/router-options.ts`, used by `src/router.tsx`):
+  TanStack Router gets an in-memory history in the browser, so after hydration it never sees a URL change, never
+  re-matches (which would remount the app), never resets scroll and never rewrites the address bar. Query strings are
+  passed through byte for byte — otherwise TanStack **redirects** requests whose query string is not in its own
+  JSON-ish canonical form. `scrollRestoration` is off. Consequence: a page added later as a native TanStack route must
+  be reached with a full page load (`<a href>`), not client-side navigation.
+- **Data proxy** (`src/vani/server/data-proxy.ts`): GET/HEAD only (others 405); path validated segment by segment (no
+  `..`, no hidden files, no encoded separators); `/corpus/stage4/x` → `data/stage4/x`, everything else →
+  `public/<prefix>/x`; Content-Type by extension (`.json`, `.js`, `.css`, `.txt`, `.wasm`; Pagefind's `.pf_*` /
+  `.pagefind` and unknown → `application/octet-stream`); `Cache-Control: public, max-age=300, s-maxage=86400,
+  stale-while-revalidate=604800`; Workers Cache API when present (key includes repo + ref); 404s passed through and
+  remembered for 60 s; after 401/403/429 from GitHub it stops asking for 30 s. Secrets are read with
+  `process.env["…"]` inside the handler (plus the Cloudflare env binding as a fallback). The token is only ever sent
+  to `raw.githubusercontent.com`. Response header `x-data-cache: HIT | MISS | NEGATIVE` helps debugging.
+- **`DATA_ORIGIN`** (optional) replaces GitHub with any base URL that serves the site layout, e.g. a CDN — or for a
+  local test: `python3 -m http.server 9123 -d public` → `DATA_ORIGIN=http://127.0.0.1:9123`
+  (`DATA_ORIGIN_STAGE4=http://127.0.0.1:9124` for a server over `data/stage4`).
+- **Styles.** `src/styles.css` is the one Tailwind entry: Tailwind + `tw-animate-css` + `./index.css` (ours) + a small
+  bridge that maps shadcn's tokens onto our theme. Where both systems use a name, ours wins: `muted` (a text colour
+  here, a background in shadcn), `accent`, `ring`, `chart-1…5`. The radius scale stays at Tailwind's defaults.
+
+## 4. Changing things later
+
+- **Normal flow:** edit in `kcke_corpus` → `lovable/apply_overlay.sh ../v-atlas` → build → commit → push.
+- **Edited in Lovable instead?** Port the change back here (same relative path under `src/`), otherwise the next sync
+  overwrites it. `src/index.css` in the Lovable repo differs from ours by one line (the Tailwind import).
+- **Lovable changed its template files / package.json?** `git pull --ff-only` in the clone first, then run the script;
+  it merges `package.json` again and stops if one of the five replaced files changed upstream.
+- **New data release:** push the data to `kcke_corpus`, then point `DATA_REF` at the new tag / commit — the cache key
+  changes, so every file is fresh at once. With a moving branch as `DATA_REF`, the edge may serve a file for up to
+  24 h (browsers: 5 min) after it changed.
+
+## 5. What the overlay adds to Lovable's configuration
+
+- **Dependencies added** (floor at the major on purpose: Lovable's `bunfig.toml` refuses versions published in the last
+  24 h, so `^15.0.1` failed while `^15.0.0` installs; `bun.lock` pins the exact versions):
+  `@fontsource-variable/fraunces ^5`, `@fontsource-variable/inter ^5`, `@fontsource-variable/source-serif-4 ^5`,
+  `@fontsource/noto-serif-devanagari ^5`, `@tanstack/react-virtual ^3`, `d3 ^7`, `d3-sankey ^0.12.3`,
+  `framer-motion ^15`, `globe.gl ^2`, `html-to-image ^1`, `react-router-dom ^7`, `three ^0.187.0`,
+  `topojson-client ^3`, `world-atlas ^2`, `zustand ^5`; dev: `@types/d3 ^7`, `@types/d3-sankey ^0.12.5`,
+  `@types/three ^0.187.0`, `@types/topojson-client ^3`.
+- **Changed:** `lucide-react ^0.575.0 → ^1` (our 140 icons and the 17 icons used by Lovable's shadcn components exist
+  in both majors; the script re-checks the shadcn icons on every run).
+- **Kept from Lovable:** `react`, `react-dom`, `@tanstack/*`, `@supabase/supabase-js`, `clsx`, `cmdk`, `date-fns`,
+  `tailwind-merge`, `tailwindcss`, `vite`, `typescript` (5.9 — our code type-checks under it without source edits).
+- **tsconfig:** `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noPropertyAccessFromIndexSignature`,
+  `noImplicitReturns`, `noImplicitOverride`, `noFallthroughCasesInSwitch`, `noUncheckedSideEffectImports` → `false`
+  (the app is written for plain `strict`), `lib` → ES2023. Lovable's build does not run `tsc`; this keeps
+  `tsc --noEmit` meaningful for whoever edits there.
+
+## 6. Limits, risks, not verified locally
+
+- **Not verified:** the real Cloudflare / Lovable edge (only the built Worker bundle, driven from Node with a
+  Cloudflare-style `fetch(request, env, ctx)` and a stand-in Cache API); real GitHub access with a token (the URLs
+  and the `Authorization` header were checked against a stub); that `caches.default` is available on Lovable's
+  hosting (if it is not, GitHub is asked once per file per browser cache window — watch the rate limit below).
+- **GitHub rate limits:** raw.githubusercontent.com allows roughly 5,000 authenticated requests per hour per token.
+  A cold cache plus a crawler can use that up; the proxy then answers 503 for 30 s at a time. If this bites, move
+  the data to a bucket / CDN and set `DATA_ORIGIN`.
+- **Service worker (`public/sw.js`)** keeps working, but its offline fallback serves the last HTML shell for every
+  route; with server-rendered heads this is untested offline.
+- **Root-mounted server routes:** the proxy answers at `/index`, `/corpus`, `/kg`, `/pagefind` (the app and Pagefind
+  ask for these paths). Lovable's own convention is `src/routes/api/`; if its edge ever stopped routing root paths
+  to the Worker, mount the same handlers under `/api/data/…` and set `VITE_INDEX_BASE`, `VITE_CORPUS_BASE`,
+  `VITE_KG_BASE` (Pagefind's base is hard-coded in `src/features/search/pagefind.ts`).
+- **SEO head per page** (title / description / og tags for `/verse/:id`, `/letters/:id`, … rendered on the server)
+  is not implemented yet: every page is served with the site-wide head and the app sets `document.title` in the
+  browser. The hook for it is a `loader` + `head()` on `src/routes/$.tsx` that reads through `proxyData`.
+- `vite preview` and `vite dev` could not be used on the build machine (preview looks for `dist/server/server.js`,
+  which this template does not produce; dev ran out of file watchers), so the dev server was not exercised.

@@ -4,11 +4,13 @@ from the untouched stage-3 mirror in public/corpus/stage3/.
 
     python3 scripts/build_index.py
 
-Pure standard library. The mirror is only ever READ. Files this script does not own inside
-public/index/ (changelog.json, anything written by build_search.mjs) are left alone.
+Pure standard library. The mirror is only ever READ. Inside public/index/ this script deletes nothing but files it
+wrote itself in an earlier run (they are listed in build_report.json → ownFiles); everything else there — changelog.json,
+songs/, related/, network/, stage4/, build_state.json … — belongs to other tools and is left alone.
 """
 import datetime
 import hashlib
+import heapq
 import json
 import math
 import os
@@ -16,6 +18,7 @@ import re
 import sys
 import time
 import unicodedata
+import zlib
 from collections import Counter, defaultdict
 from multiprocessing import Pool
 
@@ -43,6 +46,10 @@ COL_LABEL = {"BG": "Bhagavad-gītā lectures", "SB": "Śrīmad-Bhāgavatam lectu
 Q_MAX, A_MAX, SNIPPET_MAX = 500, 700, 160
 Q_MIN = 12          # questions shorter than this ("What?", "Hmm?") are noise
 RANGE_CAP = 30      # a cited range wider than this only counts its first verse
+STAY_GAP_DAYS = 45  # journey: a stay ends when no record places Prabhupāda there for longer than this
+SKETCH_K = 64       # duplicate recordings: size of the text sketch (bottom-k of hashed 5-word shingles)
+DUP_SIM = 0.30      # … two talks of the same day whose sketches overlap at least this much are one recording
+Q_TAIL_MAX = 120    # Q&A: a turn that goes on for longer than this after its last "?" is a statement, not a question
 
 # --------------------------------------------------------------------------- text helpers
 _COMB = re.compile("[̀-ͯ]")
@@ -110,6 +117,82 @@ def valid_date(d):
     except ValueError:
         return None
     return d
+
+
+def partial_date(d):
+    """'1949' or '1972-02' when only the year, or the year and month, of a date is known ('1949-00-00', '1972-02-00')."""
+    if not isinstance(d, str):
+        return None
+    m = re.match(r"^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$", d.strip())
+    if not m or not 1890 <= int(m.group(1)) <= 1980:
+        return None
+    mo = m.group(2) or "00"
+    return "%s-%s" % (m.group(1), mo) if "01" <= mo <= "12" else m.group(1)
+
+
+_TAIL_NOISE = re.compile(r"(?:\s*\[[^\]]{0,40}\])+\s*$")
+_QUOTED_Q = re.compile(r"\b(?:say|says|said|saying|ask|asks|asked|asking|think|thinks|thinking|question is|inquire|inquires)[,:]?\s*"
+                       r"[\"“'‘][^\"”]*\?[\"”'’]?$")
+
+
+def real_question(q):
+    """True when a turn that contains "?" really asks something: not an echo ("The building? It's stone."), not a
+    statement that happens to quote a question, not a long statement after an early question."""
+    t = _TAIL_NOISE.sub("", q).rstrip(" \"'”’)")
+    last = t.rfind("?")
+    if last < 0:
+        return False
+    head, tail = t[:last + 1], t[last + 1:].strip(" \"'”’).")
+    start = max(head.rfind(". ", 0, last), head.rfind("? ", 0, last), head.rfind("! ", 0, last), head.rfind("] ", 0, last))
+    sent = head[start + 2 if start >= 0 else 0:]
+    if not re.search(r"[A-Za-z]{2}", sent):
+        return False
+    if tail:
+        if len(tail) > Q_TAIL_MAX:
+            return False
+        if len(sent.split()) <= 3 and head.count("?") == 1:
+            return False
+    elif head.count("?") == 1 and _QUOTED_Q.search(head) and len(head) - len(sent) > 20:
+        return False
+    return True
+
+
+def sketch(texts):
+    """Bottom-k sketch of the folded 5-word shingles of a talk: two transcriptions of one recording share most of it."""
+    words = re.findall(r"[a-z]{2,}", fold(" ".join(texts)))
+    if len(words) < 80:
+        return []
+    cache, hs = {}, set()
+    for i in range(len(words) - 4):
+        w = words[i]
+        h = cache.get(w)
+        if h is None:
+            h = cache[w] = zlib.crc32(w.encode())
+        if h & 3:
+            continue  # content-defined sampling: about one shingle in four, the same ones in every transcription
+        hs.add(zlib.crc32(" ".join(words[i:i + 5]).encode()))
+    return heapq.nsmallest(SKETCH_K, hs)
+
+
+def sketch_sim(a, b):
+    if not a or not b:
+        return 0.0
+    sa, sb = set(a), set(b)
+    union = heapq.nsmallest(SKETCH_K, sa | sb)
+    return sum(1 for h in union if h in sa and h in sb) / float(len(union))
+
+
+def infer_category(title, col):
+    """Category of a talk whose upstream category is missing, from its title ("Arrival Lecture …", "Lecture BG 2.7 …")."""
+    t = fold(title)
+    for pat, cat in (("arrival", "arrival_address"), ("initiation", "initiation"), ("morning walk", "morning_walk"),
+                     ("press conference", "press_conference"), ("interview", "interview"), ("room conversation", "room_conversation"),
+                     ("conversation", "general_conversation")):
+        if pat in t:
+            return cat
+    if "lecture" in t or "class" in t or col in ("BG", "SB", "CC"):
+        return "regular_class"
+    return None
 
 
 def to_int(*vals):
@@ -286,6 +369,24 @@ def clean_turn(text):
     return squash(t.replace("*", ""))
 
 
+_CAP = "A-ZĀĪŪṚṜḶṄÑṬḌṆŚṢḤṀ"
+_INNER = re.compile(r"(?<=[.?!…\]\"”’'—-])\s+((?:[%s][\w'’.-]*)(?:\s+[%s(][\w'’.()-]*){0,3}):\s" % (_CAP, _CAP))
+
+
+def split_turns(text, known):
+    """A few upstream turns hold several speakers' lines ("…assembled devotees. Devotees: All glories! Prabhupāda: Yes.").
+    Returns (text before the first inner speaker label, [(label, text), …]); labels count only when the recording
+    has a speaker of that name."""
+    cuts = [m for m in _INNER.finditer(text) if _PAREN_N.sub("", m.group(1)).strip() in known]
+    if not cuts:
+        return text, []
+    parts = []
+    for i, m in enumerate(cuts):
+        end = cuts[i + 1].start() if i + 1 < len(cuts) else len(text)
+        parts.append((_PAREN_N.sub("", m.group(1)).strip(), text[m.end():end].strip()))
+    return text[:cuts[0].start()].strip(), parts
+
+
 def is_prabhupada(turn):
     if turn.get("speaker_role") == "primary_lecturer":
         return True
@@ -364,22 +465,39 @@ def parse_lecture(d, parts):
         for t in s.get("speaker_turns") or []:
             flat.append((idx, t))
     qa = []
+    qa_stat = [0, 0, 0]  # turns holding several speakers' lines, of which usable after splitting, statements dropped
+    known = {"Prabhupāda", "Śrīla Prabhupāda"}
+    p_names = set(known)
+    for _, t in flat:
+        nm = _PAREN_N.sub("", squash(t.get("speaker") or "").strip("*: ")).strip()
+        if nm:
+            known.add(nm)
+            if is_prabhupada(t):
+                p_names.add(nm)
     for i, (idx, t) in enumerate(flat):
         if is_prabhupada(t):
             continue
         name = squash(t.get("speaker") or "").strip("*: ")
         if name:
             speakers[name] += 1
-        if i + 1 >= len(flat):
-            continue
         q = clean_turn(t.get("text"))
         if "?" not in q or len(q) < Q_MIN:
             continue
-        nxt = flat[i + 1][1]
-        if not is_prabhupada(nxt):
+        q, inner = split_turns(q, known)
+        if inner:
+            qa_stat[0] += 1
+            if inner[0][0] not in p_names:
+                continue  # somebody else spoke next: no direct answer
+            a = inner[0][1]
+            qa_stat[1] += 1
+        else:
+            if i + 1 >= len(flat) or not is_prabhupada(flat[i + 1][1]):
+                continue
+            a = split_turns(clean_turn(flat[i + 1][1].get("text")), known)[0]
+        if not a or "?" not in q or len(q) < Q_MIN:
             continue
-        a = clean_turn(nxt.get("text"))
-        if not a:
+        if not real_question(q):
+            qa_stat[2] += 1
             continue
         qa.append([t.get("turn_id") or "%s_S%02d_T%03d" % (stem, idx, i + 1), idx, name or "Unknown", trim_question(q, Q_MAX), trim(a, A_MAX)])
     llr = d.get("lecture_level_refs") or {}
@@ -388,12 +506,16 @@ def parse_lecture(d, parts):
         for r in llr.get(fld) or []:
             if isinstance(r, str) and r not in ll:
                 ll.append(r)
+    tl = [r for r in (llr.get("lecture_topic_refs") or []) if isinstance(r, str)]
+    title = squash(d.get("lecture_title") or d.get("raw_title") or stem)
+    title = re.sub(r"\.txt$", "", re.sub(r"^\d{6}[a-z]?\s*-\s*", "", title)) or title  # raw file names used as titles
     au, ve = authority(d)
     return {
-        "k": "L", "id": stem, "col": m.group(1), "t": squash(d.get("lecture_title") or d.get("raw_title") or stem),
+        "k": "L", "id": stem, "col": m.group(1), "t": title,
         "d": d.get("date_iso"), "loc": d.get("location"), "cat": d.get("lecture_category_type") or "unknown",
-        "wc": words, "ns": len(segs), "seg_refs": seg_refs, "ll": ll, "qa": qa_flag, "speakers": dict(speakers),
-        "qa_items": qa, "no_ts": no_ts, "au": au, "ve": ve,
+        "wc": words, "ns": len(segs), "seg_refs": seg_refs, "ll": ll, "tl": tl, "qa": qa_flag, "speakers": dict(speakers),
+        "qa_items": qa, "qa_stat": qa_stat, "no_ts": no_ts, "au": au, "ve": ve,
+        "sk": sketch([s.get("text") or "" for s in segs if isinstance(s, dict)]),
         "iid": (segs[0].get("lecture_id") if segs and isinstance(segs[0], dict) else None) or d.get("lecture_id") or stem,
     }
 
@@ -474,7 +596,8 @@ def parse_file(rel):
 # name, country, lat, lng, aliases
 PLACES = [
     ("Los Angeles", "USA", 34.0522, -118.2437, ["LA", "L.A.", "Los Angeles, California"]),
-    ("Vṛndāvana", "India", 27.5650, 77.6593, ["Vrindaban", "Vrindavan", "Vrndavana", "Vrndavan", "Vrindavana", "Brindaban", "Brindavan", "Krishna Balaram Mandir", "Krsna Balarama Mandir", "Raman Reti"]),
+    ("Vṛndāvana", "India", 27.5650, 77.6593, ["Vrindaban", "Vrindavan", "Vrndavana", "Vrndavan", "Vrindavana", "Brindaban", "Brindavan", "Krishna Balaram Mandir", "Krsna Balarama Mandir", "Raman Reti",
+                                             "Shanti Kutir"]),  # the 1956 letter headed "Shanti Kutir" continues ", Vrindaban"
     ("Bombay", "India", 19.0760, 72.8777, ["Mumbai", "Juhu", "Juhu Beach", "Hare Krsna Land", "Hare Krishna Land"]),
     ("New York", "USA", 40.7128, -74.0060, ["New York City", "NYC", "N.Y.", "Brooklyn"]),
     ("Māyāpur", "India", 23.4232, 88.3883, ["Mayapur", "Mayapura", "Sridhama Mayapur", "Sridham Mayapur", "Sri Mayapur", "Sri Mayapura"]),
@@ -497,6 +620,7 @@ PLACES = [
     ("Paris", "France", 48.8566, 2.3522, []),
     ("Sydney", "Australia", -33.8688, 151.2093, []),
     ("Dallas", "USA", 32.7767, -96.7970, []),
+    ("Arlington", "USA", 32.7357, -97.1081, ["Arlington, Texas"]),  # 1972-09-13, between two Dallas days
     ("Ahmedabad", "India", 23.0225, 72.5714, []),
     ("Hamburg", "Germany", 53.5511, 9.9937, []),
     ("Perth", "Australia", -31.9505, 115.8605, []),

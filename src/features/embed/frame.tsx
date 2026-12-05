@@ -147,7 +147,7 @@ export function CardFoot({ href, cta, brandSuffix, compact }: { href: string; ct
           <span className="truncate"><span className="font-display font-semibold text-ink">{SITE}</span>{brandSuffix && <> <span className="text-faint">·</span> {brandSuffix}</>}</span>
           {!cta && <ArrowUpRight className={cn(arrow, TONE)} aria-hidden />}
         </a>
-        {cta && <span className="shrink-0 text-[10px] text-faint" title={CREDIT}>© BBT</span>}
+        {cta && <span className="shrink-0 text-[10px] text-faint max-[400px]:hidden" title={CREDIT}>© BBT</span>}
       </div>
       {cta
         ? <a href={href} target="_blank" rel="noopener" className={cn("group flex shrink-0 items-center gap-1 rounded-sm text-[13px] font-medium hover:underline", TONE)}>{cta}<ArrowUpRight className={arrow} aria-hidden /></a>

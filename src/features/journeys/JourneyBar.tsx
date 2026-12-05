@@ -5,7 +5,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from "react-router-do
 import { motion, useReducedMotion } from "framer-motion";
 import { Check, ChevronLeft, ChevronRight, Loader2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { nf, pathOf, withJourney } from "./definitions";
+import { nf, samePath, withJourney } from "./definitions";
 import { progressOf, useProgress, useVisited } from "./progress";
 import { useJourneys } from "./useJourneys";
 
@@ -30,12 +30,12 @@ function Bar({ slug, n }: { slug: string; n: number }) {
   const idx = useMemo(() => {
     if (!j?.stops.length) return -1;
     const byN = Math.min(Math.max(n, 1), j.stops.length) - 1;
-    if (pathOf(j.stops[byN].href) === loc.pathname) return byN;
-    const found = j.stops.findIndex((s) => pathOf(s.href) === loc.pathname);
+    if (samePath(j.stops[byN].href, loc.pathname)) return byN;
+    const found = j.stops.findIndex((s) => samePath(s.href, loc.pathname));
     return found >= 0 ? found : byN;
   }, [j, n, loc.pathname]);
   const cur = j && idx >= 0 ? j.stops[idx] : undefined;
-  const onStop = !!cur && pathOf(cur.href) === loc.pathname;
+  const onStop = !!cur && samePath(cur.href, loc.pathname);
   const isVisited = !!cur && visited.has(cur.id);
   const curId = cur?.id;
 
