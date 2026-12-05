@@ -60,8 +60,8 @@ export type Explorer = ReturnType<typeof useExplorer>;
 export function SurpriseButton({ ex, className }: { ex: Explorer; className?: string }) {
   return (
     <button type="button" onClick={ex.surprise} disabled={!ex.loaded.rows.length}
-      className={cn("inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm text-muted transition-colors hover:border-accent hover:text-accent disabled:opacity-40", className)}>
-      <Dices className="size-4" />Surprise me
+      className={cn("btn", className)}>
+      <Dices className="size-4" aria-hidden />Surprise me
     </button>
   );
 }
@@ -193,7 +193,7 @@ function LoadProgress({ ex }: { ex: Explorer }) {
           {L.done} of {L.order.length} domains loaded · {nf(L.itemsLoaded)} {ex.meta.many}{L.failed ? ` · ${L.failed} could not be read` : ""}
         </span>
         {L.paused && (
-          <button type="button" onClick={L.more} className="rounded-full border border-line px-3 py-1 text-ink hover:border-accent hover:text-accent">
+          <button type="button" onClick={L.more} className="btn btn-sm">
             Load the other {L.order.length - L.wanted} domains ({nf(total - got)} more)
           </button>
         )}
@@ -215,8 +215,8 @@ function Spotlight({ ex, render }: { ex: Explorer; render: (r: Row) => ReactNode
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
               <span className="label inline-flex items-center gap-2"><Dices className="size-3.5 text-accent" />Drawn from the catalogue</span>
               <span className="flex items-center gap-1.5">
-                <button type="button" onClick={ex.surprise} className="rounded-full border border-line bg-surface px-3 py-1 text-xs text-muted hover:border-accent hover:text-accent">Another</button>
-                <button type="button" onClick={() => ex.set({ pick: null })} aria-label="Close the selected item" className="grid size-7 place-items-center rounded-full border border-line bg-surface text-muted hover:text-ink"><X className="size-3.5" /></button>
+                <button type="button" onClick={ex.surprise} className="btn btn-sm">Another</button>
+                <button type="button" onClick={() => ex.set({ pick: null })} aria-label="Close the selected item" className="btn btn-sm btn-icon"><X className="size-3.5" aria-hidden /></button>
               </span>
             </div>
             <div className="mx-auto max-w-4xl">{render(r)}</div>
@@ -259,7 +259,7 @@ export function ExplorerShell({ ex, children, filters, hero, search = true, plac
               <Empty>
                 <p>No {meta.one} matches{ex.loaded.busy ? " yet — more domains are still loading" : " these filters"}.</p>
                 {ex.lensOn && <p className="mt-1 text-sm">The time lens is on, which hides undated sources. <button type="button" onClick={ex.lens.clearLens} className="text-accent hover:underline">Clear the lens</button></p>}
-                {ex.activeCount > 0 && <button type="button" onClick={ex.clear} className="mt-3 rounded-full border border-line bg-surface px-4 py-2 text-sm text-ink hover:border-accent">Clear filters</button>}
+                {ex.activeCount > 0 && <button type="button" onClick={ex.clear} className="btn mt-3">Clear filters</button>}
               </Empty>
             ) : children}
         </CatalogProvider>

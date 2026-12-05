@@ -5,10 +5,11 @@ import { motion } from "framer-motion";
 import { Flame } from "lucide-react";
 import { useVerseToc } from "@/lib/data";
 import { BOOK_TITLES, to } from "@/lib/refs";
-import { ErrorState, Loading, Page, PageHeader, Stat, compact, nf } from "@/components/ui";
+import { ErrorState, Page, PageHeader, Stat, compact, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { Eyebrow, HeatBar } from "./bits";
-import { heat, heatBg, loadPositions, readMinutes, useDocTitle } from "./lib";
+import { HeatBar } from "./bits";
+import { PageSkeleton } from "./skeleton";
+import { heatBg, heatScale, loadPositions, readMinutes, useDocTitle } from "./lib";
 
 export default function BookToc() {
   const { book = "" } = useParams();
@@ -20,9 +21,10 @@ export default function BookToc() {
   const saved = useMemo(() => loadPositions(), []);
   const all = useMemo(() => (toc?.groups ?? []).flatMap((g) => g.divisions), [toc]);
   const max = useMemo(() => Math.max(0, ...all.map((d) => d.cites)), [all]);
+  const scale = useMemo(() => heatScale(max), [max]);
   const totals = useMemo(() => all.reduce((s, d) => ({ v: s.v + d.count, w: s.w + d.words, c: s.c + d.cites }), { v: 0, w: 0, c: 0 }), [all]);
 
-  if (q.isLoading) return <Page><Loading /></Page>;
+  if (q.isLoading) return <PageSkeleton label="Opening the contents…" />;
   if (q.error || !toc) {
     return <Page><PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: title }]} title={title} /><ErrorState error={q.error ?? "No table of contents"} /></Page>;
   }
@@ -49,19 +51,25 @@ export default function BookToc() {
       {/* Whole-book heat map: one cell per chapter */}
       {all.length > 6 && max > 0 && (
         <section aria-label="Citation heat map" className="card mb-8 p-4 sm:p-5">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <Eyebrow>Most cited chapters — each cell is a chapter</Eyebrow>
-            <div className="flex items-center gap-2 text-[11px] text-faint">rarely<span className="h-2 w-24 rounded-full" style={{ background: `linear-gradient(90deg, ${heatBg(0.12)}, var(--c-verses))` }} />most cited</div>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <h2 className="label">How often each chapter is cited — one cell per chapter</h2>
+            {/* the colour steps, each with the number of citations it stands for */}
+            <ul aria-label="Citations of a chapter's verses elsewhere in the corpus" className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tabular-nums text-muted">
+              <li className="flex items-center gap-1.5"><i className="size-3 rounded-[3px] border border-line/70" />0</li>
+              {scale.legend.map((l) => (
+                <li key={l.to} className="flex items-center gap-1.5"><i className="size-3 rounded-[3px] border border-line/70" style={{ background: heatBg(l.level) }} />{l.from === l.to ? nf(l.to) : `${nf(l.from)}–${nf(l.to)}`}</li>
+              ))}
+            </ul>
           </div>
           <div className={cn("flex flex-wrap gap-y-2", tabbed ? "gap-x-4" : "gap-x-0")}>
             {groups.map((g) => (
               <div key={g.key} className="flex min-w-0 flex-col gap-1">
-                {tabbed && <button type="button" onClick={() => setSp({ g: g.key }, { replace: true })} className={cn("w-fit text-[10px] uppercase tracking-wider", g.key === group?.key ? "text-accent" : "text-faint hover:text-ink")}>{g.label}</button>}
+                {tabbed && <button type="button" onClick={() => setSp({ g: g.key }, { replace: true })} className={cn("label w-fit", g.key === group?.key ? "text-accent" : "hover:text-ink")}>{g.label}</button>}
                 <div className="flex flex-wrap gap-[3px]">
                   {g.divisions.map((d) => (
                     <Link key={d.key} to={to.chapter(d.key)} title={`${tabbed ? `${g.label} · ` : ""}Chapter ${d.chapter}${d.title ? ` — ${d.title}` : ""} · ${nf(d.cites)} citations`}
                       aria-label={`${g.label} chapter ${d.chapter}, ${d.cites} citations`}
-                      className="size-4 rounded-[4px] border border-line/70 transition-transform hover:scale-125 hover:border-accent focus-visible:outline-2 focus-visible:outline-accent sm:size-[18px]" style={{ background: heatBg(heat(d.cites, max)) }} />
+                      className="size-4 rounded-[4px] border border-line/70 transition-transform hover:scale-125 hover:border-accent focus-visible:outline-2 focus-visible:outline-accent sm:size-[18px]" style={{ background: heatBg(scale.level(d.cites)) }} />
                   ))}
                 </div>
               </div>
@@ -74,8 +82,8 @@ export default function BookToc() {
         <div role="tablist" aria-label={book === "SB" ? "Cantos" : "Līlās"} className="sticky top-14 z-20 -mx-4 mb-5 flex gap-1.5 overflow-x-auto border-b border-line bg-bg/90 px-4 py-2.5 backdrop-blur scrollbar-thin sm:-mx-6 sm:px-6">
           {groups.map((g) => (
             <button key={g.key} role="tab" type="button" aria-selected={g.key === group?.key} onClick={() => setSp({ g: g.key }, { replace: true })}
-              className={cn("shrink-0 rounded-full px-3.5 py-1.5 text-sm transition-colors", g.key === group?.key ? "bg-accent text-accent-ink" : "border border-line bg-surface text-muted hover:text-ink")}>
-              {g.label}<span className={cn("ml-1.5 text-xs tabular-nums", g.key === group?.key ? "opacity-70" : "text-faint")}>{g.divisions.length}</span>
+              className="tab shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent max-sm:min-h-11">
+              {g.label}<span className="text-xs tabular-nums opacity-70">{g.divisions.length}</span>
             </button>
           ))}
         </div>
@@ -93,14 +101,15 @@ export default function BookToc() {
                   <span className="min-w-0 flex-1">
                     <span className="block font-display text-lg font-medium leading-snug text-ink">{d.title || `Chapter ${d.chapter}`}</span>
                     <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-                      <span className="tabular-nums">{nf(d.count)} {d.count === 1 ? "text" : "texts"}</span>
+                      <span className="tabular-nums">{nf(d.count)} {d.count === 1 ? "verse" : "verses"}</span>
                       <span className="tabular-nums">{readMinutes(d.words)} min</span>
                       {top && <span className="inline-flex items-center gap-1 text-accent"><Flame className="size-3" />Most cited</span>}
                       {pos && <span className="rounded-full bg-accent-soft px-1.5 text-accent">Resume {pos.label}</span>}
                     </span>
+                    {/* the bar is linear: half the length, half the citations (of the book's most cited chapter) */}
                     <span className="mt-2.5 flex items-center gap-2.5" title={`${nf(d.cites)} citations of this chapter's verses elsewhere in the corpus`}>
-                      <HeatBar value={heat(d.cites, max)} className="flex-1" />
-                      <span className="w-20 shrink-0 text-right text-[11px] tabular-nums text-faint">{nf(d.cites)} cited</span>
+                      <HeatBar value={max > 0 ? d.cites / max : 0} className="flex-1" />
+                      <span className="w-24 shrink-0 text-right text-xs tabular-nums text-faint">{nf(d.cites)} {d.cites === 1 ? "citation" : "citations"}</span>
                     </span>
                   </span>
                 </Link>

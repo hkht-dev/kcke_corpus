@@ -140,12 +140,12 @@ export function AzStrip({ value, counts, onChange, label }: { value: string | nu
   return (
     <nav aria-label={label} className="scrollbar-thin -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
       <div className="flex min-w-max items-center gap-0.5 sm:min-w-0 sm:flex-wrap">
-        <button type="button" aria-pressed={!value} onClick={() => onChange(null)} className={cn("h-8 rounded-full px-3 text-xs font-semibold uppercase tracking-wider transition-colors", !value ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}>All</button>
+        <button type="button" aria-pressed={!value} onClick={() => onChange(null)} className={cn("h-8 rounded-full px-3 text-xs font-semibold uppercase tracking-wider transition-colors max-sm:h-10", !value ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}>All</button>
         {AZ.map((l) => {
           const n = counts.get(l) ?? 0; const on = value === l;
           return (
             <button key={l} type="button" disabled={!n && !on} aria-pressed={on} aria-label={l === "#" ? `Other characters, ${n}` : `${l}, ${n}`} title={`${nf(n)}`} onClick={() => onChange(on ? null : l)}
-              className={cn("grid size-8 place-items-center rounded-full font-display text-sm transition-colors", on ? "bg-accent text-accent-ink" : n ? "text-ink hover:bg-raised" : "cursor-default text-faint/50")}>
+              className={cn("grid size-8 place-items-center rounded-full font-sans text-sm font-medium transition-colors max-sm:size-10", on ? "bg-accent-soft font-semibold text-accent" : n ? "text-ink hover:bg-raised" : "cursor-default text-faint/50")}>
               {l}
             </button>
           );
@@ -169,7 +169,34 @@ export function ChartTip({ x, y, width, children }: { x: number; y: number; widt
 
 export const SectionTitle = ({ children, aside, className }: { children: ReactNode; aside?: ReactNode; className?: string }) => (
   <div className={cn("mb-3 flex items-baseline justify-between gap-3", className)}>
-    <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-faint">{children}</h2>
-    {aside && <div className="text-xs text-muted">{aside}</div>}
+    <h2 className="label min-w-0">{children}</h2>
+    {aside && <div className="shrink-0 text-xs text-muted">{aside}</div>}
   </div>
 );
+
+/* ---------- side rail card: the one box of the rail beside a talk or a letter ---------- */
+export function RailCard({ title, aside, children, className }: { title: ReactNode; aside?: ReactNode; children: ReactNode; className?: string }) {
+  return (
+    <section className={cn("card p-4", className)}>
+      <SectionTitle aside={aside}>{title}</SectionTitle>
+      {children}
+    </section>
+  );
+}
+/** A rail that scrolls inside the window fades out at its lower edge instead of being cut off. */
+export const RAIL = "scrollbar-thin space-y-4 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:pb-8 lg:pr-1 lg:[mask-image:linear-gradient(to_bottom,#000_calc(100%-2.5rem),transparent)]";
+
+/** A verse cited by a talk or a letter, as a chip in the verses colour (pass as className of <VerseRef>). */
+export const CITED_VERSE = "inline-flex items-center gap-1.5 rounded-full border border-verses/40 bg-verses/10 px-2.5 py-1 font-sans text-xs font-medium text-ink no-underline transition-colors hover:border-verses";
+
+/* ---------- the count line of a list: sans, the number in ink, exact (never "3.2M") ---------- */
+export function Tally({ n, noun, of, children, className }: { n: number; noun: string; of?: number | null; children?: ReactNode; className?: string }) {
+  return (
+    <p className={cn("min-w-0 text-sm text-muted", className)} aria-live="polite">
+      <span className="font-semibold tabular-nums text-ink">{nf(n)}</span> {n === 1 ? noun : `${noun}s`}{of != null && <> of <span className="tabular-nums">{nf(of)}</span></>}{children}
+    </p>
+  );
+}
+
+/** Selected look of a filter chip: the `.tab` look (accent on accent-soft), never a solid fill. */
+export const CHIP_ON = "!border-accent/50 !bg-accent-soft !text-accent";

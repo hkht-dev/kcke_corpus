@@ -8,7 +8,7 @@ import { catLabel, fmtDate, to, verseLabel } from "@/lib/refs";
 import { useUi } from "@/lib/store";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { btn, Eyebrow } from "./bits";
+import { btn } from "./bits";
 
 type Tab = "L" | "T" | "B" | "V";
 const TABS: { k: Tab; label: string; icon: typeof Mic; color: string; dot: string }[] = [
@@ -89,8 +89,8 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
     <section aria-labelledby="hub-title" className="mt-16">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <Eyebrow className="text-accent">Verse hub</Eyebrow>
-          <h2 id="hub-title" className="mt-1 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Where this verse is discussed</h2>
+          <div className="eyebrow">Verse hub</div>
+          <h2 id="hub-title" className="h-section mt-1">Where this verse is discussed</h2>
           {!waiting && total > 0 && (
             <p className="mt-1 text-sm text-muted">
               Cited in <span className="tabular-nums text-ink">{nf(total)}</span> {total === 1 ? "place" : "places"} across the corpus.

@@ -164,11 +164,11 @@ export function Preparing({ what, detail }: { what?: string; detail?: ReactNode 
   return (
     <div className="card mx-auto mt-6 max-w-2xl p-8 text-center">
       <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-accent-soft text-accent"><Hourglass className="size-5" /></span>
-      <h2 className="mt-4 font-display text-2xl font-semibold text-ink">The knowledge layer is being prepared</h2>
+      <h2 className="h-section mt-4">The knowledge layer is being prepared</h2>
       <p className="mx-auto mt-2 max-w-md text-muted">{detail ?? <>{what ?? "This catalogue"} is not available yet. The source texts are all here in the meantime — nothing in the library depends on it.</>}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-2 text-sm">
-        <Link to={BROWSE} className="rounded-full border border-line bg-surface px-4 py-2 text-muted hover:border-accent hover:text-accent">All catalogues</Link>
-        <Link to={to.library()} className="rounded-full border border-line bg-surface px-4 py-2 text-muted hover:border-accent hover:text-accent">Go to the library</Link>
+        <Link to={BROWSE} className="btn">All catalogues</Link>
+        <Link to={to.library()} className="btn">Go to the library</Link>
       </div>
       <KgNotice compact className="mx-auto mt-6 w-fit" />
     </div>

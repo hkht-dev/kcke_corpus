@@ -126,7 +126,8 @@ export const COL_LABEL: Record<LectureCol, string> = {
   BG: "Bhagavad-gītā classes", SB: "Śrīmad-Bhāgavatam classes", CC: "Caitanya-caritāmṛta classes", CONV: "Conversations & other talks",
 };
 export const COL_SHORT: Record<LectureCol, string> = { BG: "Bg. classes", SB: "SB classes", CC: "Cc. classes", CONV: "Conversations" };
-export const colColor = (c: LectureCol) => (c === "CONV" ? "var(--c-convo)" : "var(--c-lectures)");
+/** @deprecated every collection of talks is a talk: one colour. Kept so that older imports still compile. */
+export const colColor = (_c: LectureCol) => "var(--c-lectures)";
 
 /** Five named kinds of talk keep a fixed colour; every other occasion folds into "other". */
 export const CAT_GROUPS = ["regular_class", "room_conversation", "morning_walk", "initiation", "interview", "other"] as const;
@@ -162,15 +163,15 @@ export function speakerKeys(name: string): string[] {
   const folded = fold(base);
   return [...new Set([nameKey(base), nameKey(folded.replace(HONORIFIC, ""))])].filter(Boolean);
 }
-// --c-verses is left out: in the dark theme it is the accent colour, which marks Prabhupāda himself.
-const SPEAKER_HUES = ["var(--c-convo)", "var(--c-lectures)", "var(--c-letters)", "var(--c-books)"];
-export const speakerHue = (i: number) => SPEAKER_HUES[i % SPEAKER_HUES.length];
-/** Stable hue for a name when there is no per-talk ordering (Q&A wall). */
-export function hueFor(name: string): string {
-  let h = 0;
-  for (const ch of fold(name)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return SPEAKER_HUES[h % SPEAKER_HUES.length];
-}
+/* People who speak or ask are not collections, so they never wear a collection colour: Śrīla Prabhupāda is the accent,
+   everyone else a grey (three greys in turn, so that neighbours in the "voices" bar can be told apart). */
+const VOICE_GREYS = ["var(--muted)", "var(--line-strong)", "var(--faint)"];
+export const speakerHue = (i: number) => VOICE_GREYS[i % VOICE_GREYS.length];
+/** @deprecated names carry no colour any more; kept so that older imports still compile. */
+export const hueFor = (_name: string): string => "var(--faint)";
+/** The transcript numbers unnamed speakers within one talk ("Guest (2)", "Devotee (1)"). Across talks those numbers mean
+    nothing, so questions are grouped under the label without its number. */
+export const askerBase = (who: string) => who.replace(/\s*\(\d+\)\s*$/, "");
 
 /* ---------- verse ids ----------
    Canonical ids are the verse file stems: BG_4_01, SB_7_05_030, CC_ADI_01_001, ISO_01 (chapter/canto of BG and SB are

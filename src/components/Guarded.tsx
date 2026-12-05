@@ -13,7 +13,7 @@ class Boundary extends Component<{ children: ReactNode; resetKey: string }, { fa
   componentDidCatch(error: unknown) { console.warn("[guarded] optional panel failed to render", error); }
   render() { return this.state.failed ? null : this.props.children; }
 }
-const guard = (resetKey: string, el: ReactNode, fallback: ReactNode = null) => <Boundary resetKey={resetKey}><Suspense fallback={fallback}>{el}</Suspense></Boundary>;
+const guard = (resetKey: string, el: ReactNode) => <Boundary resetKey={resetKey}><Suspense fallback={null}>{el}</Suspense></Boundary>;
 
 const RelatedVersesLazy = lazy(() => import("@/features/network/RelatedVerses").then((m) => ({ default: m.RelatedVerses })));
 const KnowledgePanelLazy = lazy(() => import("@/features/kg/panel/KnowledgePanel").then((m) => ({ default: m.KnowledgePanel })));
@@ -64,10 +64,9 @@ const Stage4CardLazy = fromPipeline<{ kind: Stage4Kind; id: string; className?: 
 const Stage4PairLazy = fromPipeline<{ path: string; className?: string }>("Stage4Pair");
 const PipelineTeaserLazy = fromPipeline<{ className?: string }>("PipelineTeaser");
 
-/** "Does the stage 4 file of this text exist, and what is in it" card for an item page.
- *  `reserve`: hold the card's place (the size of its own loading state) while its code is still on the way. */
-export const Stage4Card = ({ kind, id, className, reserve }: { kind: Stage4Kind; id: string; className?: string; reserve?: boolean }) =>
-  (Stage4CardLazy && id ? guard(`s4:${kind}:${id}`, <Stage4CardLazy kind={kind} id={id} className={className} />, reserve ? <div aria-hidden className={cn("card min-h-[9.5rem]", className)} /> : null) : null);
+/** "Does the stage 4 file of this text exist, and what is in it" — the marker under every text (pipeline feature). */
+export const Stage4Card = ({ kind, id, className }: { kind: Stage4Kind; id: string; className?: string }) =>
+  (Stage4CardLazy && id ? guard(`s4:${kind}:${id}`, <Stage4CardLazy kind={kind} id={id} className={className} />) : null);
 /** The stage 4 file(s) made from one stage 3 mirror file; `path` is relative to the stage 3 root ("verses/BG/BG_2_13.json"). */
 export const Stage4Pair = ({ path, className }: { path: string; className?: string }) =>
   (Stage4PairLazy && path ? guard(`s4p:${path}`, <Stage4PairLazy path={path} className={className} />) : null);

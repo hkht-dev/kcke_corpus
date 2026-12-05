@@ -1,0 +1,76 @@
+# Design rules
+
+One look and one vocabulary for the whole site. Decided on 5 December 2026 from the design review of that day
+(`docs/reviews/2026-12-05-design-review.md`: 76 pages in three themes at desktop and phone width, findings D1–D114, rules
+R1–R12). Whoever adds or changes a page follows these; a rule is changed here first, then in the code.
+
+## In place (shared, in `src/index.css` and `src/components/ui.tsx`)
+- **Phone grids.** Every `grid` that states its columns only at a breakpoint has a base `grid-cols-1` (66 grids, fixed
+  on 5 Dec 2026: without it a long line or a wide chart pushes the column past the screen — letters, journeys, the heat
+  list and the embed guide were cut off at 375 px). A new grid with `sm:/md:/lg:grid-cols-…` always gets `grid-cols-1`.
+- **Shared classes and tokens** (use them, do not re-create them locally):
+  - `--c-songs` + utilities `text-songs / bg-songs / border-songs` (violet). `--c-convo` is its old name: no new uses.
+  - `.label` — small uppercase grey label (stat labels, rail headings, table headers, legends).
+  - `.h-section` — heading of a section of a page. `.h-card` — title of a card.
+  - `.measure` — max-width 41rem (about 71 characters) for running serif text.
+  - `Tone` in `src/components/ui.tsx` has `"songs"`; `<Stat>` uses `.label`.
+
+## Rules
+- **R1 width.** A section must not change width between its landing page and its detail pages. Add `wide` to `<Page>` on:
+  compare; place, day, today, journey; `/constellation` (network); knowledge browse / concept / domain / review / unit;
+  the stage 4 item page. Reading pages (chapter, verse, prose chapter, song, about) stay narrow. Text keeps its own measure.
+- **R2 colour — one colour per collection, and those five colours mean nothing else.**
+  verses `--c-verses` · every kind of talk `--c-lectures` · letters `--c-letters` · books `--c-books` · songs `--c-songs`.
+  - All books of scripture (BG, SB, CC, ISO, NOI …) are verses colour. No per-book colours.
+  - Kinds of talk, when a chart must tell them apart, use ONE exported map:
+    `import { TALK_KIND_COLOR, talkKindColor, CAT_GROUPS } from "@/features/lectures/lib"`.
+    `TALK_KIND_COLOR: Record<CatGroup, string>` with CatGroup = regular_class | room_conversation | morning_walk |
+    initiation | interview | other; values are CSS variables (`var(--c-lectures)`, `var(--chart-1)`, `var(--chart-6)`,
+    `var(--chart-2)`, `var(--chart-8)`, `var(--faint)`). `talkKindColor(cat)` takes any raw `cat` of lectures.json (small
+    occasions fold into "other"). `CAT_GROUPS` is the fixed order. On a canvas, resolve the variable with
+    getComputedStyle first.
+  - Any other category: `--chart-1…8` in a declared order, or one hue. UI state (selected, active): `--accent` only.
+  - People who ask or speak are not collections: neutral chips (`bg-raised text-muted`), no cycling collection hues.
+- **R3 / R4 headings and labels.** h1 through `PageHeader`. Section heading `.h-section`; card title `.h-card`; list item
+  `font-sans text-base font-semibold`. `.eyebrow` only above a page or section title; everything else small-and-uppercase
+  is `.label`.
+- **R5 cards.** `.card` with `p-4` (item, stat) / `p-5` (default) / `p-6` (feature, chart). Shadows only `shadow-e1/e2/e3`.
+- **R6 buttons.** `.btn` (+ `btn-sm`, `btn-lg`). The primary action is `btn btn-primary` — ONE per view. Hand-made
+  `bg-accent …` buttons go (list in D6). A row of equal actions ("Try it" ×28) is `btn btn-sm`, not primary.
+- **R7 selected state.** One look for "this option among its peers": the `.tab` look (accent text on `--accent-soft`).
+  Solid accent is for the primary button only.
+- **R8 AI notice.** Only `<KgNotice/>` (full sentence, or compact: "AI-extracted, pending review"). No other wording.
+- **R9 measure.** Purport and prose chapter text: `.measure`. Quoted passages in cards: serif 16–17 px; the display face
+  never runs beyond two lines.
+- **R10 stat tiles.** `<Stat>`; the number in ink, the collection shown by `tone`.
+- **R11 charts.** Title, unit and legend; lengths on a linear scale (log only for colour, with labelled steps); no chart
+  with fewer than 5 marks; no chart that only repeats the list beside it. A chart opens on its most telling state.
+- **R12 phones.** Standalone controls at least 44 px; text at least 12 px (chart ticks may be 11); toolbars take one row.
+
+## Two rulings that differ from the review
+1. **D32 — the stage 4 marker stays on every reading page.** The owner asked that every text shows whether its stage 4
+   file exists, and links to it. So nothing is removed: `Stage4Card` (`src/features/pipeline/embeds.tsx`) itself becomes
+   ONE quiet line at the foot of the text — "Knowledge file: extracted · 21 concepts · File and status →" or "Knowledge
+   file: not extracted yet · Status →" — instead of a card with a file path. Reading pages keep their
+   `<Stage4Card …/>` call; do not remove or move those calls.
+2. **Questions.** Three things keep three names:
+   - `/qa` — the exchanges in the exact words of the talks: h1 "Questions people asked Śrīla Prabhupāda".
+   - `/knowledge/questions` — the catalogue "Questions the teachings answer".
+   - `/knowledge/asked` (new) — "Question atlas": the questions mapped by year, kind, theme and asker.
+
+## Names (one name per thing; nav label = page h1)
+- "Talks" (nav, h1; eyebrow "Lectures, walks and conversations · 1966–1977"). "Lectures" only for the kind "class".
+- Counts say "verses" ("39 verses"); the label of one verse stays "Text 2.13".
+- "Books" for the prose books. "Songs" / "Songs of the ācāryas".
+- "Views answered" (not refuted / examined). "Processes" (not step-by-step processes).
+- "My Atlas" (nav, h1, breadcrumb). The tab-bar item stays "Me".
+- Always "Śrīla Prabhupāda".
+- `/pipeline`: nav label and h1 "Extraction coverage" (which texts have a knowledge file, which are waiting), under
+  More. `/knowledge/review`: nav label and h1 "Review status". No "Stage 3 → Stage 4", "Pipeline health", "For the
+  team", "orphans", "quarantined" in headings or navigation; those words may appear in the detail tables with a
+  one-line explanation.
+- New knowledge pages: `/knowledge/asked` "Question atlas", `/knowledge/time` "Themes over time".
+
+## Fonts
+Inter (interface), Source Serif 4 (reading text), Fraunces (display), Noto Serif Devanagari and Noto Serif Bengali
+(scripts; the Bengali face is fetched only on pages that show Bengali text). All bundled — no request to a font service.

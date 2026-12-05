@@ -99,7 +99,7 @@ export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, 
       {live && (
         <section aria-label="Word-for-word" className={compact ? "mt-6" : "mt-9"}>
           <Eyebrow className="mb-2.5 text-center">Word for word</Eyebrow>
-          <p className="text-center font-serif leading-[2] text-muted" style={{ fontSize: scaled(1.02) }}>
+          <p className="text-pretty font-serif leading-[1.8] text-muted sm:text-center sm:leading-[2]" style={{ fontSize: scaled(1.02) }}>
             {syns.map((s, i) => (
               <span key={i} className="inline">
                 <button type="button" ref={(el) => { btns.current[i] = el; }} aria-expanded={active === i}
@@ -121,14 +121,14 @@ export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, 
       )}
 
       {show.translation && verse.translation && (
-        <section aria-label="Translation" className={recite ? "hidden" : compact ? "mt-6" : "mt-10"}>
+        <section aria-label="Translation" className={cn("measure mx-auto", recite ? "hidden" : compact ? "mt-6" : "mt-10")}>
           {!focus && <><Ornament className="mb-6" /><Eyebrow className="mb-2.5 text-center">Translation</Eyebrow></>}
           <p className="text-pretty font-serif font-semibold leading-[1.6] text-ink" style={{ fontSize: scaled(compact ? 1.2 : 1.32) }}><Inline text={verse.translation} /></p>
         </section>
       )}
 
       {show.purport && paras.length > 0 && (
-        <section aria-label="Purport" className={compact ? "mt-7" : "mt-12"}>
+        <section aria-label="Purport" className={cn("measure mx-auto", compact ? "mt-7" : "mt-12")}>
           <Ornament className="mb-6" />
           <Eyebrow className="mb-4 text-center">Purport</Eyebrow>
           {paras.map((p, i) => {

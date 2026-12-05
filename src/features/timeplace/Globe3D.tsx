@@ -3,7 +3,7 @@
    site's own type and keep their diacritics. */
 import { useEffect, useRef } from "react";
 import Globe, { type GlobeInstance } from "globe.gl";
-import { MeshPhongMaterial } from "three";
+import { MeshBasicMaterial, MeshPhongMaterial } from "three";
 import { interpolateRgb } from "d3";
 import { alpha, canRender3D, type ThemeColors, type World } from "./shared";
 
@@ -15,15 +15,17 @@ export interface Globe3DProps {
   focus: { lat: number; lng: number; altitude?: number; n: number } | null;
   activeSlug: string | null; colors: ThemeColors; width: number; height: number;
   onSelect: (slug: string) => void; onFail?: () => void;
+  /** called once the globe has drawn a frame at the size it was given (the page shows its light stand-in until then) */
+  onReady?: () => void;
 }
 type Tag = { kind: "here" | "name"; slug: string; lat: number; lng: number; name: string; size: number };
 const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch] ?? ch);
 const NAMES = 26;      // at most this many places are named at once; every place is named on hover and in the panel beside the globe
 
-export default function Globe3D({ world, points, arcs, current, focus, activeSlug, colors, width, height, onSelect, onFail }: Globe3DProps) {
+export default function Globe3D({ world, points, arcs, current, focus, activeSlug, colors, width, height, onSelect, onFail, onReady }: Globe3DProps) {
   const elRef = useRef<HTMLDivElement>(null);
   const gRef = useRef<GlobeInstance | null>(null);
-  const cb = useRef({ onSelect, onFail }); cb.current = { onSelect, onFail };
+  const cb = useRef({ onSelect, onFail, onReady }); cb.current = { onSelect, onFail, onReady };
   const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const data = useRef({ points, current, width, height }); data.current = { points, current, width, height };
   const tags = useRef({ pool: new Map<string, Tag>(), here: null as Tag | null, shown: "", timer: 0 });
@@ -66,9 +68,13 @@ export default function Globe3D({ world, points, arcs, current, focus, activeSlu
     // ask first: a renderer that cannot get its context throws, and logs the failure, before anyone can catch it quietly
     if (!canRender3D()) { cb.current.onFail?.(); return; }
     let g: GlobeInstance;
-    try { g = new Globe(el, { animateIn: !reduced, waitForGlobeReady: false, rendererConfig: { antialias: true, alpha: true, powerPreference: "high-performance" } }); }
+    try { g = new Globe(el, { animateIn: false, waitForGlobeReady: false, rendererConfig: { antialias: true, alpha: true, powerPreference: "high-performance" } }); }
     catch { cb.current.onFail?.(); return; }
     gRef.current = g;
+    // the renderer starts at the window's size: give it the container's before anything is shown
+    if (data.current.width > 0 && data.current.height > 0) g.width(data.current.width).height(data.current.height);
+    // ready = the first build (land, points, arcs) is done and two frames have been drawn at that size
+    let raf = 0; const readyTimer = window.setTimeout(() => { raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => cb.current.onReady?.()); }); }, 60);
     g.backgroundColor("rgba(0,0,0,0)").showGlobe(true).showAtmosphere(true).atmosphereAltitude(0.17).showGraticules(true)
       .polygonsTransitionDuration(0).polygonAltitude(0.007)
       .pointLat("lat").pointLng("lng").pointsMerge(false).pointResolution(14).pointsTransitionDuration(500)
@@ -97,7 +103,7 @@ export default function Globe3D({ world, points, arcs, current, focus, activeSlu
     g.pointOfView({ lat: 22, lng: 58, altitude: 2.2 }, 0);
     return () => {
       el.removeEventListener("pointerdown", stop); el.removeEventListener("wheel", stop); el.removeEventListener("touchstart", stop); el.removeEventListener("keydown", stop);
-      window.clearTimeout(tags.current.timer); tags.current.timer = 0;
+      window.clearTimeout(tags.current.timer); tags.current.timer = 0; window.clearTimeout(readyTimer); cancelAnimationFrame(raf);
       try { g.pauseAnimation(); g._destructor(); } catch { /* already gone */ }
       el.replaceChildren(); gRef.current = null;
     };
@@ -106,9 +112,11 @@ export default function Globe3D({ world, points, arcs, current, focus, activeSlu
   // theme + land
   useEffect(() => {
     const g = gRef.current; if (!g) return;
-    const land = interpolateRgb(colors.raised, colors.ink)(colors.dark ? 0.2 : 0.16);
-    const mat = new MeshPhongMaterial({ color: colors.dark ? colors.surface : colors.raised, shininess: 6, specular: colors.dark ? "#222" : "#111" });
-    g.globeMaterial(mat).atmosphereColor(colors.accent)
+    // dark: a lit sphere with a faint halo. Light and sepia: flat paper colours — sea in the surface colour, land a step
+    // darker than the raised colour, no shading and no halo (on a light page both read as smudges).
+    const land = interpolateRgb(colors.raised, colors.ink)(colors.dark ? 0.2 : 0.1);
+    const mat = colors.dark ? new MeshPhongMaterial({ color: colors.surface, shininess: 6, specular: "#222" }) : new MeshBasicMaterial({ color: colors.surface });
+    g.globeMaterial(mat).showAtmosphere(colors.dark).atmosphereColor(colors.accent)
       .polygonsData(world.features.filter((f) => f.properties?.name !== "Antarctica"))
       .polygonCapColor(() => land).polygonSideColor(() => alpha(colors.accent, 0.12)).polygonStrokeColor(() => alpha(colors.faint, 0.75));
     return () => mat.dispose();

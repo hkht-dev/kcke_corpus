@@ -61,7 +61,7 @@ export default function HubPage() {
     <Page wide className="pb-14">
       <PageHeader eyebrow="Knowledge layer" title="The teachings as a map of ideas"
         lede="Every verse, talk, letter and chapter has been read for the ideas it carries: the concepts it names, what it says about them, the questions it answers and the pictures it uses. Explore them as one connected map — and step from any point straight back to the original words."
-        actions={<Link to={kgTo.review()} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-sm text-muted hover:border-accent hover:text-ink"><Activity className="size-4" />Review status</Link>} />
+        actions={<Link to={kgTo.review()} className="btn"><Activity className="size-4" aria-hidden />Review status</Link>} />
       <KgNotice className="mb-6" />
       <ConceptSearch onPick={(r) => navigate(kgTo.concept(r[0]))} placeholder="Look up a concept — try “karma”, “guru”, “ātmā”…" className="mb-8 max-w-xl" limit={12} />
 
@@ -100,7 +100,7 @@ export default function HubPage() {
               <div className="card grid grid-cols-1 items-center gap-6 p-4 sm:p-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
                 <DomainWheel domains={m.domains} />
                 <div>
-                  <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-faint">Most discussed domains · tagged passages</h3>
+                  <h3 className="label mb-3">Most discussed domains · tagged passages</h3>
                   <HBars unit="tagged passages" rows={m.domains.slice(0, 12).map((d) => ({ key: d.slug, label: labelOf(d.tag), value: d.n, href: kgTo.domain(d.slug) }))} />
                   {m.domains.length > 12 && (
                     <details className="mt-4 text-sm">
@@ -179,7 +179,7 @@ function GalaxyTeaser({ stubs, failed }: { stubs?: ConceptStub[]; failed: boolea
           : <div className="grid h-full place-items-center px-6 text-center text-sm text-muted">{failed ? "The galaxy is still being charted — the concepts will appear here soon." : "Charting the concepts…"}</div>}
         <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-end gap-3 bg-gradient-to-t from-bg/90 to-transparent p-4 pt-16 sm:justify-between">
           <span className="hidden max-w-md text-sm text-muted sm:block">{caption}</span>
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink shadow-lg transition-transform group-hover:translate-x-0.5"><Orbit className="size-4" />Enter the galaxy</span>
+          <span className="btn btn-primary shrink-0 transition-transform group-hover:translate-x-0.5"><Orbit className="size-4" aria-hidden />Enter the galaxy</span>
         </span>
       </Link>
       {/* on a phone the caption would run across the picture: it goes underneath */}

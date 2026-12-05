@@ -82,7 +82,7 @@ function AskBox({ ex }: { ex: Explorer }) {
         <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-accent" aria-hidden />
         <input id="kg-ask" ref={ref} type="search" value={ex.text} onChange={(e) => ex.setText(e.target.value)} autoComplete="off" enterKeyHint="search"
           placeholder={hint ?? "Ask a question…"}
-          className="h-14 w-full rounded-2xl border border-line bg-bg pl-12 pr-12 font-serif text-lg text-ink shadow-sm outline-none placeholder:text-faint focus:border-accent sm:h-16 sm:text-xl [&::-webkit-search-cancel-button]:hidden" />
+          className="h-14 w-full rounded-2xl border border-line bg-bg pl-12 pr-12 font-serif text-lg text-ink shadow-e1 outline-none placeholder:text-faint focus:border-accent sm:h-16 sm:text-xl [&::-webkit-search-cancel-button]:hidden" />
         {ex.text && <button type="button" onClick={() => { ex.setText(""); ref.current?.focus(); }} aria-label="Clear the question" className="absolute right-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-faint hover:bg-raised hover:text-ink"><X className="size-4" /></button>}
       </div>
       <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted" role="status" aria-live="polite">
@@ -150,7 +150,7 @@ function Grouped({ ex, tokens }: { ex: Explorer; tokens: string[] }) {
             </div>
             {searching && rows.length > shown.length && (
               <button type="button" onClick={() => setMore((m) => ({ ...m, [key]: (m[key] ?? 0) + 12 }))}
-                className="mt-3 rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-muted hover:border-accent hover:text-accent">
+                className="btn btn-sm mt-3">
                 Show more from {domain(key)} ({nf(rows.length - shown.length)} left)
               </button>
             )}

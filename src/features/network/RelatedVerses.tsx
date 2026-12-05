@@ -54,7 +54,7 @@ export function RelatedVerses({ id, className }: { id: string; className?: strin
   return (
     <section className={cn("not-prose", className)} aria-labelledby={`related-${id}`}>
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 id={`related-${id}`} className="font-display text-xl font-semibold text-ink">Often quoted together</h2>
+        <h2 id={`related-${id}`} className="h-section">Often quoted together</h2>
         <Link to={toConstellation("verse", id)} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent">
           <Orbit className="size-4" />Explore its constellation
         </Link>

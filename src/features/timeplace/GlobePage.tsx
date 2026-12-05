@@ -24,7 +24,7 @@ const Globe3D = lazy(() => import("./Globe3D"));
 const M0 = 1947;
 const ymOf = (i: number) => `${M0 + Math.floor(i / 12)}-${pad2((i % 12) + 1)}`;
 const idxOf = (s: string | null | undefined) => { const m = s?.match(/^(\d{4})-(\d{2})/); if (!m || +m[2] < 1 || +m[2] > 12) return null; const i = (+m[1] - M0) * 12 + (+m[2] - 1); return i >= 0 ? i : null; };
-const START = idxOf("1965-01")!, END = idxOf("1977-11")!, VOYAGE = idxOf("1965-08")!;
+const START = idxOf("1965-01")!, END = idxOf("1977-11")!;
 const lastDay = (ym: string) => `${ym}-${pad2(new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7), 0)).getUTCDate())}`;
 const dayMonth = (iso: string) => fmtDate(iso, { day: "numeric", month: "short" });
 const VIEW0 = { lat: 22, lng: 58 };      // where both the placeholder and the 3D globe first look
@@ -42,7 +42,10 @@ export default function GlobePage() {
   const [params, setParams] = useSearchParams();
   const lens = useLensFilter();
   const { tallies, talks, letters, isLoading: recordsLoading } = usePlaceTallies(lens);
-  const [monthRaw, setMonth] = useState<number | null>(() => idxOf(params.get("m")));      // null: the last month of the range
+  // The page opens on the whole record (or the whole lens period): every place and every journey. A month is chosen with
+  // the scrubber, the buttons or ?m=YYYY-MM; the scrubber's last stop, after the last month, is the whole record again.
+  const [monthRaw, setMonth] = useState<number | null>(() => idxOf(params.get("m")));
+  const [ready3d, setReady3d] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [selected, setSelected] = useState<string | null>(() => params.get("place"));
   const [webgl] = useState(canRender3D);
@@ -63,9 +66,10 @@ export default function GlobePage() {
     const a = lens.from ? idxOf(lens.from) ?? 0 : idxOf(stays[0]?.from) ?? 0;
     return [Math.max(0, Math.min(a, b)), b];
   }, [lens, stays]);
-  const month = monthRaw == null ? hi : Math.max(lo, Math.min(hi, monthRaw));
-  const monthRef = useRef(month); monthRef.current = month;
-  const ym = ymOf(month); const monthStart = `${ym}-01`; const monthEnd = lastDay(ym);
+  const overview = monthRaw == null;
+  const month = overview ? hi : Math.max(lo, Math.min(hi, monthRaw));      // in the overview everything up to the last month counts
+  const monthRef = useRef<number | null>(null); monthRef.current = overview ? null : month;
+  const ym = ymOf(month); const monthStart = overview ? "9999-12-31" : `${ym}-01`; const monthEnd = lastDay(ym);
   const year = M0 + Math.floor(month / 12); const monthName = MONTHS[month % 12];
 
   /* what was spoken and written, month by month (a record dated to a month only is listed in that month, after the days) */
@@ -105,12 +109,13 @@ export default function GlobePage() {
   }, [monthStays, monthStart, monthEnd]);
   // where the marker stands: the place with most days this month, or else the last place on record before it
   const here = useMemo(() => {
+    if (overview) return null;
     const dom = whereabouts.find(([slug]) => geo(slug));
     if (dom) return { p: geo(dom[0])!, kind: whereabouts.length > 1 ? "mostly in" : "in" };
     let last: Place | null = null;
     for (const s of stays) { if (s.from > monthEnd) break; const p = geo(s.place); if (p) last = p; }
     return last ? { p: last, kind: "last recorded in" } : null;
-  }, [whereabouts, stays, monthEnd, bySlug]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [whereabouts, stays, monthEnd, bySlug, overview]); // eslint-disable-line react-hooks/exhaustive-deps
   const legsAll = useMemo(() => {
     const out: { key: string; a: Place; b: Place; date: string; km: number }[] = []; let prev: Place | null = null;
     for (const s of stays) {
@@ -154,27 +159,39 @@ export default function GlobePage() {
   }, [focusN]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* the story of the month: journeys made in it, and a key date if one falls in it */
-  const keyDates = useMemo(() => KEY_DATES.filter((k) => k.date.slice(0, 7) === ym), [ym]);
+  const keyDates = useMemo(() => (overview ? [] : KEY_DATES.filter((k) => k.date.slice(0, 7) === ym)), [ym, overview]);
+  /* the whole record at a glance: totals, and the places where the most was spoken and written */
+  const whole = useMemo(() => {
+    let nT = 0, nL = 0; const rows: { p: Place; talks: number; letters: number }[] = [];
+    for (const [slug, t] of tallies ?? []) { nT += t.talks; nL += t.letters; const p = bySlug.get(slug); if (p) rows.push({ p, talks: t.talks, letters: t.letters }); }
+    rows.sort((a, b) => b.talks + b.letters - (a.talks + a.letters) || a.p.name.localeCompare(b.p.name));
+    return { nT, nL, rows };
+  }, [tallies, bySlug]);
+  const firstMonth = useMemo(() => { const k = activity.a.findIndex((v) => v > 0); return lo + Math.max(0, k); }, [activity, lo]);
 
   /* play loop + URL */
   useEffect(() => {
     if (!playing) return;
-    const id = window.setInterval(() => { if (monthRef.current >= hi) setPlaying(false); else setMonth(monthRef.current + 1); }, 1150);
+    const id = window.setInterval(() => {
+      const cur = monthRef.current;
+      if (cur == null) setPlaying(false); else if (cur >= hi) { setMonth(null); setPlaying(false); } else setMonth(cur + 1);      // after the last month: the whole record again
+    }, 1150);
     return () => window.clearInterval(id);
   }, [playing, hi]);
-  useEffect(() => { if (playing || month !== hi) setFocusN((n) => n + 1); }, [month, here?.p.slug]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!overview) setFocusN((n) => n + 1); }, [month, overview, here?.p.slug]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const t = window.setTimeout(() => {
       const next = new URLSearchParams(window.location.search);
-      if (month === hi) next.delete("m"); else next.set("m", ym);
+      if (overview) next.delete("m"); else next.set("m", ym);
       if (selected) next.set("place", selected); else next.delete("place");
       if (next.toString() !== new URLSearchParams(window.location.search).toString()) setParams(next, { replace: true, preventScrollReset: true });
     }, 350);
     return () => window.clearTimeout(t);
-  }, [month, selected, hi]); // eslint-disable-line react-hooks/exhaustive-deps
-  const toggle = () => { if (!playing && month >= hi) setMonth(lens.active ? lo : Math.max(lo, VOYAGE)); setSelected(null); setPlaying((p) => !p); };
+  }, [month, overview, selected]); // eslint-disable-line react-hooks/exhaustive-deps
+  const toggle = () => { if (!playing && overview) setMonth(firstMonth); setSelected(null); setPlaying((p) => !p); };      // from the whole record, play starts at the first month that has a record
   const pick = (slug: string) => { setPlaying(false); setSelected(slug); setFocusN((n) => n + 1); };
-  const step = (d: number) => { setPlaying(false); setMonth(Math.max(lo, Math.min(hi, month + d))); };
+  const step = (d: number) => { setPlaying(false); setMonth(overview ? (d < 0 ? hi : null) : month + d > hi ? null : Math.max(lo, month + d)); };
+  useEffect(() => { if (mode !== "3d" || failed) setReady3d(false); }, [mode, failed]);
 
   const error = places.error ?? journey.error;
   const use3d = mode === "3d" && webgl && !failed;
@@ -184,20 +201,27 @@ export default function GlobePage() {
   // the light stand-in while the 3D chunk is on its way: the same data on an SVG half-globe, framed like the 3D view
   const standIn = (
     <>
-      <MiniMap places={mapPlaces} legs={legs2d} current={current} activeSlug={selected} labels={w < 640 ? 4 : 9} center={sel && sel.lat != null ? { lat: sel.lat, lng: sel.lng! } : current && month !== hi ? current : VIEW0} globeFill={0.7} height={stageH}
+      <MiniMap places={mapPlaces} legs={legs2d} current={current} activeSlug={selected} labels={w < 640 ? 4 : 9} center={sel && sel.lat != null ? { lat: sel.lat, lng: sel.lng! } : current ?? VIEW0} globeFill={0.7} height={stageH}
         onSelect={(p) => p.slug && pick(p.slug)} unit={unit} ariaLabel="Globe of the places Śrīla Prabhupāda visited, with the journeys between them" className="rounded-none" />
       <div role="status" className="pointer-events-none absolute inset-x-0 bottom-3 mx-auto w-fit rounded-full border border-line bg-surface/90 px-3 py-1 text-xs text-muted shadow-sm">Loading the 3D globe…</div>
     </>
   );
   // slider geometry: the thumb travels between 8 px insets; ticks and bars are placed on the same travel
-  const span = Math.max(1, hi - lo);
+  // and its stops are the months lo…hi plus one last stop for the whole record
+  const stops = hi - lo + 1;
   const ticks = useMemo(() => {
-    const every = span < 30 ? 3 : 12; const all: number[] = [];
+    const every = stops < 30 ? 3 : 12; const all: number[] = [];
     for (let i = lo; i <= hi; i++) if (i % every === 0) all.push(i);
-    const room = Math.max(2, Math.floor(Math.max(sliderW, 200) / (every === 3 ? 58 : 44))); const stepN = Math.max(1, Math.ceil(all.length / room));
-    return all.filter((_, k) => k % stepN === 0).map((i) => ({ i, label: every === 3 ? `${MONTHS[i % 12].slice(0, 3)} ${M0 + Math.floor(i / 12)}` : String(M0 + Math.floor(i / 12)) }));
-  }, [lo, hi, span, sliderW]);
-  const at = (i: number) => `calc(8px + (100% - 16px) * ${(i - lo) / span})`;
+    const name = (i: number) => (every === 3 ? `${MONTHS[i % 12].slice(0, 3)} ${M0 + Math.floor(i / 12)}` : String(M0 + Math.floor(i / 12)));
+    const wide = Math.max(sliderW, 200), px = (i: number) => 8 + (wide - 16) * ((i - lo) / stops);
+    let keep = all;
+    if (sliderW < 520) keep = all.length > 2 ? [all[0], all[Math.floor(all.length / 2)]] : all.slice(0, 1);      // a phone: two dates and the last stop
+    else { const room = Math.max(2, Math.floor(wide / (every === 3 ? 62 : 46))); const n = Math.max(1, Math.ceil(all.length / room)); keep = all.filter((_, k) => k % n === 0); }
+    return keep.filter((i) => px(i) < wide - (every === 3 ? 92 : 62)).map((i) => ({ i, label: name(i) }));      // nothing under the last stop's own label
+  }, [lo, hi, stops, sliderW]);
+  const at = (i: number) => `calc(8px + (100% - 16px) * ${(i - lo) / stops})`;
+  const wholeName = lens.active ? "Whole period" : "All years";
+  const nowLabel = overview ? (lens.active ? `All of ${lens.label}` : "All years, 1947–1977") : `${monthName} ${year}${here ? `, ${here.kind} ${here.p.name}` : ""}`;
   const outside = lens.active && ((!!lens.to && monthStart > lens.to) || (!!lens.from && monthEnd < lens.from));
 
   return (
@@ -219,17 +243,33 @@ export default function GlobePage() {
                 : use3d && w > 0 ? (
                   <Boundary fallback={flat} onError={() => setFailed("load")}>
                     <Suspense fallback={standIn}>
-                      {world.data ? <Globe3D world={world.data} points={points} arcs={arcs} current={current} focus={focus} activeSlug={selected} colors={colors} width={w} height={stageH} onSelect={pick} onFail={() => setFailed("webgl")} /> : standIn}
+                      {/* the stand-in stays up until the 3D globe has drawn a frame at its real size */}
+                      {!(ready3d && world.data) && standIn}
+                      {world.data && (
+                        <div className={cn("absolute inset-0", !ready3d && "pointer-events-none opacity-0")}>
+                          <Globe3D world={world.data} points={points} arcs={arcs} current={current} focus={focus} activeSlug={selected} colors={colors} width={w} height={stageH} onSelect={pick} onFail={() => setFailed("webgl")} onReady={() => setReady3d(true)} />
+                        </div>
+                      )}
                     </Suspense>
                   </Boundary>
                 ) : flat}
               <div className="pointer-events-none absolute left-4 top-3">
-                <div className="font-display text-4xl font-semibold tabular-nums leading-none text-ink sm:text-5xl">{year}</div>
-                <div className="mt-1 text-sm font-medium uppercase tracking-[0.18em] text-accent">{monthName}</div>
-                {here && <div className="mt-2 text-sm text-muted">{here.kind} <span className="font-medium text-ink">{here.p.name}</span></div>}
+                {overview ? (
+                  <>
+                    <div className="font-display text-3xl font-semibold leading-none text-ink sm:text-4xl">{lens.active ? lens.label : "All years"}</div>
+                    <div className="mt-1.5 text-sm font-medium uppercase tracking-[0.18em] text-accent">{lens.active ? "The whole period" : "1947 – 1977"}</div>
+                    <div className="mt-2 max-w-[13rem] text-sm text-muted">every place and journey on record</div>
+                  </>
+                ) : (
+                  <>
+                    <div className="font-display text-4xl font-semibold tabular-nums leading-none text-ink sm:text-5xl">{year}</div>
+                    <div className="mt-1 text-sm font-medium uppercase tracking-[0.18em] text-accent">{monthName}</div>
+                    {here && <div className="mt-2 text-sm text-muted">{here.kind} <span className="font-medium text-ink">{here.p.name}</span></div>}
+                  </>
+                )}
               </div>
               <dl className="pointer-events-none absolute right-4 top-3 text-right text-xs text-muted tabular-nums">
-                <div><dd className="inline font-semibold text-ink">{nf(visited.size)}</dd> <dt className="inline">{visited.size === 1 ? "place" : "places"} so far</dt></div>
+                <div><dd className="inline font-semibold text-ink">{nf(visited.size)}</dd> <dt className="inline">{visited.size === 1 ? "place" : "places"}{overview ? "" : " so far"}</dt></div>
                 <div><dd className="inline font-semibold text-ink">{nf(legCount)}</dd> <dt className="inline">{legCount === 1 ? "journey" : "journeys"} between them</dt></div>
                 {km >= 1 && <div><dd className="inline font-semibold text-ink">{nf(km < 1000 ? Math.round(km / 10) * 10 : Math.round(km / 1000) * 1000)} km</dd> <dt className="inline">in straight lines</dt></div>}
               </dl>
@@ -244,20 +284,23 @@ export default function GlobePage() {
 
             {/* time machine */}
             <div className="border-t border-line p-3 sm:p-4">
-              <div className="flex items-center gap-2">
-                <button type="button" className={iconBtn} aria-label="Previous month" onClick={() => step(-1)} disabled={month <= lo}><SkipBack className="size-4" /></button>
-                <button type="button" onClick={toggle} aria-label={playing ? "Pause" : month >= hi ? "Play the journey from the start" : "Play the journey from this month"} className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-accent-ink shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                <button type="button" className={iconBtn} aria-label={overview ? "Last month of the period" : "Previous month"} onClick={() => step(-1)} disabled={!overview && month <= lo}><SkipBack className="size-4" /></button>
+                <button type="button" onClick={toggle} aria-label={playing ? "Pause" : overview ? "Play the journey from its first month" : "Play the journey from this month"} className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-accent-ink shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
                   {playing ? <Pause className="size-5" /> : <Play className="size-5 translate-x-px" />}
                 </button>
-                <button type="button" className={iconBtn} aria-label="Next month" onClick={() => step(1)} disabled={month >= hi}><SkipForward className="size-4" /></button>
-                <div ref={setSlider} className="relative ml-1 h-12 min-w-0 flex-1">
-                  <svg className="absolute top-0 h-7" style={{ left: `calc(8px - (100% - 16px) / ${2 * span})`, width: `calc((100% - 16px) * ${(span + 1) / span})` }} viewBox={`0 0 ${span + 1} 28`} preserveAspectRatio="none" aria-hidden>
-                    {activity.a.map((v, k) => v > 0 && <rect key={k} x={k + 0.12} width={0.76} y={28 - Math.max(1.5, (v / activity.max) * 27)} height={Math.max(1.5, (v / activity.max) * 27)} fill={lo + k === month ? "var(--ink)" : lo + k < month ? "var(--accent)" : "var(--faint)"} opacity={lo + k <= month ? 0.95 : 0.4} />)}
+                <button type="button" className={iconBtn} aria-label={!overview && month >= hi ? wholeName : "Next month"} onClick={() => step(1)} disabled={overview}><SkipForward className="size-4" /></button>
+                <div className="min-w-0 flex-1 truncate pl-1 text-sm text-muted sm:hidden">{nowLabel}</div>
+                {/* the scrubber: its own row on a phone */}
+                <div ref={setSlider} className="relative h-12 min-w-0 basis-full sm:ml-1 sm:flex-1 sm:basis-0">
+                  <svg className="absolute top-0 h-7" style={{ left: `calc(8px - (100% - 16px) / ${2 * stops})`, width: "calc(100% - 16px)" }} viewBox={`0 0 ${stops} 28`} preserveAspectRatio="none" aria-hidden>
+                    {activity.a.map((v, k) => v > 0 && <rect key={k} x={k + 0.12} width={0.76} y={28 - Math.max(1.5, (v / activity.max) * 27)} height={Math.max(1.5, (v / activity.max) * 27)} fill={!overview && lo + k === month ? "var(--ink)" : overview || lo + k < month ? "var(--accent)" : "var(--faint)"} opacity={overview || lo + k <= month ? 0.95 : 0.4} />)}
                   </svg>
-                  <input type="range" min={lo} max={hi} step={1} value={month} onChange={(e) => { setPlaying(false); setMonth(+e.target.value); }}
-                    aria-label="Month" aria-valuetext={`${monthName} ${year}${here ? `, ${here.kind} ${here.p.name}` : ""}`} className="absolute inset-x-0 top-5 h-4 w-full cursor-pointer accent-[var(--accent)]" />
-                  <div className="absolute inset-x-0 bottom-0 h-3.5 text-[10px] tabular-nums text-faint" aria-hidden>
+                  <input type="range" min={lo} max={hi + 1} step={1} value={overview ? hi + 1 : month} onChange={(e) => { setPlaying(false); const v = +e.target.value; setMonth(v > hi ? null : v); }}
+                    aria-label={`Month; the last stop is ${wholeName.toLowerCase()}`} aria-valuetext={nowLabel} className="absolute inset-x-0 top-5 h-4 w-full cursor-pointer accent-[var(--accent)]" />
+                  <div className="absolute inset-x-0 bottom-0 h-3.5 text-[11px] tabular-nums text-faint" aria-hidden>
                     {ticks.map((t) => <button key={t.i} type="button" tabIndex={-1} onClick={() => { setPlaying(false); setMonth(t.i); }} className="absolute top-0 -translate-x-1/2 whitespace-nowrap hover:text-accent" style={{ left: at(t.i) }}>{t.label}</button>)}
+                    <button type="button" tabIndex={-1} onClick={() => { setPlaying(false); setMonth(null); }} className={cn("absolute right-0 top-0 whitespace-nowrap hover:text-accent", overview && "font-semibold text-accent")}>{wholeName}</button>
                   </div>
                 </div>
               </div>
@@ -286,6 +329,30 @@ export default function GlobePage() {
                 <Link to={to.place(sel.slug)} className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-accent-ink hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Open {sel.name} <ArrowRight className="size-4" aria-hidden /></Link>
               </div>
             )}
+            {overview ? (
+              <div className="card flex min-h-0 flex-1 flex-col p-4">
+                <div className="flex items-baseline justify-between gap-2">
+                  <h2 className="font-display text-xl font-semibold text-ink">{lens.active ? `All of ${lens.label}` : "The whole record"}</h2>
+                  <Link to={to.timeline()} className="text-xs text-accent hover:underline">On the timeline</Link>
+                </div>
+                <div className="mt-1 text-xs tabular-nums text-muted">{recordsLoading ? "Counting…" : `${nf(whole.nT)} ${whole.nT === 1 ? "talk" : "talks"} · ${nf(whole.nL)} ${whole.nL === 1 ? "letter" : "letters"} with a known place`}</div>
+                <p className="mt-3 text-sm text-muted">Press play to follow the journey month by month, or select a place. These are the places where the most was spoken and written:</p>
+                {recordsLoading ? <Loading /> : whole.rows.length === 0 ? <p className="py-8 text-center text-sm text-muted">Nothing with a known place falls inside the time lens.</p> : (
+                  <ol className="scrollbar-thin mt-2 max-h-[min(52vh,520px)] min-h-0 flex-1 overflow-auto">
+                    {whole.rows.slice(0, 20).map(({ p, talks: nt, letters: nl }, i) => (
+                      <li key={p.slug}>
+                        <button type="button" onClick={() => pick(p.slug)} aria-pressed={selected === p.slug} className={cn("flex w-full items-baseline gap-3 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent", selected === p.slug && "bg-accent-soft")}>
+                          <span className="w-5 shrink-0 text-right text-xs tabular-nums text-faint">{i + 1}</span>
+                          <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium text-ink">{p.name}</span><span className="block truncate text-xs text-muted">{p.country}</span></span>
+                          <span className="shrink-0 text-right text-xs tabular-nums text-muted">{nf(nt)} {nt === 1 ? "talk" : "talks"}<br />{nf(nl)} {nl === 1 ? "letter" : "letters"}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+                <Link to={to.places()} className="mt-2 border-t border-line pt-2 text-sm font-medium text-accent hover:underline">All {nf(whole.rows.length)} places <ArrowRight className="inline size-3.5" aria-hidden /></Link>
+              </div>
+            ) : (
             <div className="card flex min-h-0 flex-1 flex-col p-4">
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="font-display text-xl font-semibold text-ink">{monthName} {year}</h2>
@@ -318,6 +385,7 @@ export default function GlobePage() {
               </div>
               {monthStays.length > 0 && <p className="mt-2 border-t border-line pt-2 text-[11px] text-faint">Stays this month: {monthStays.slice(0, 4).map((s) => `${bySlug.get(s.place)?.name ?? s.place} (${fmtRange(s.from, s.to)})`).join(" · ")}{monthStays.length > 4 ? ` · and ${nf(monthStays.length - 4)} more` : ""}</p>}
             </div>
+            )}
           </aside>
         </div>
       )}

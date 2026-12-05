@@ -112,7 +112,7 @@ export default function GalaxyPage() {
   const modeToggle = (
     <div role="group" aria-label="Colour the map by" className="inline-flex h-11 items-center rounded-full border border-line bg-surface p-1 text-sm">
       {(["type", "domain"] as Mode[]).map((m) => (
-        <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={cn("h-full rounded-full px-3.5 transition-colors", mode === m ? "bg-accent text-accent-ink" : "text-muted hover:text-ink")}>{m === "type" ? "By kind" : "By domain"}</button>
+        <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={cn("h-full rounded-full px-3.5 transition-colors", mode === m ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink")}>{m === "type" ? "By kind" : "By domain"}</button>
       ))}
     </div>
   );
@@ -148,7 +148,7 @@ export default function GalaxyPage() {
   );
   const viewBtn = (v: "map" | "list", icon: ReactNode, text: string) => (
     <button type="button" aria-pressed={view === v} aria-label={text} title={text} onClick={() => setParam("view", v === "map" ? null : "list")}
-      className={cn("flex h-full items-center gap-1.5 rounded-full px-3 sm:px-3.5", view === v ? "bg-raised text-ink" : "text-muted hover:text-ink")}>{icon}<span className="hidden sm:inline">{text}</span></button>
+      className={cn("flex h-full items-center gap-1.5 rounded-full px-3 transition-colors sm:px-3.5", view === v ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink")}>{icon}<span className="hidden sm:inline">{text}</span></button>
   );
   const legendItems = legend.map((l) => <li key={l.key} className="flex min-w-0 items-center gap-1.5"><FamilyMark fam={l.mark} size={12} /><span className="truncate text-ink">{l.label}</span></li>);
   const sizeKey = sizes.length > 0 && (
@@ -245,7 +245,7 @@ function ConceptDrawer({ id, stub, fallbackRelated, onClose, onGo, domName }: { 
   const related = c?.related?.length ? c.related.slice(0, 10) : fallbackRelated;
   return (
     <motion.aside aria-label={`About ${label}`} initial={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }} transition={{ duration: 0.22 }}
-      className="scrollbar-thin absolute inset-x-2 bottom-2 z-20 max-h-[52%] overflow-y-auto rounded-2xl border border-line bg-surface/95 p-4 shadow-2xl backdrop-blur md:inset-x-auto md:bottom-3 md:right-3 md:top-3 md:max-h-none md:w-[340px]">
+      className="scrollbar-thin absolute inset-x-2 bottom-2 z-20 max-h-[52%] overflow-y-auto rounded-2xl border border-line bg-surface/95 p-4 shadow-e3 backdrop-blur md:inset-x-auto md:bottom-3 md:right-3 md:top-3 md:max-h-none md:w-[340px]">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="text-xs font-semibold uppercase tracking-wider text-accent">{human(c?.type ?? stub?.type)}</div>
@@ -257,7 +257,7 @@ function ConceptDrawer({ id, stub, fallbackRelated, onClose, onGo, domName }: { 
       {q.isLoading ? <div className="mt-4 space-y-2"><Skeleton className="h-4" /><Skeleton className="h-4 w-5/6" /><Skeleton className="h-4 w-2/3" /></div>
         : c ? (
           <>
-            {c.desc && <p className="mt-3 font-serif text-[15px] leading-relaxed text-ink">{c.desc}</p>}
+            {c.desc && <p className="mt-3 font-serif text-base leading-relaxed text-ink">{c.desc}</p>}
             <dl className="mt-4 grid grid-cols-4 gap-1.5 text-center">
               {KIND_ORDER.map((k) => (
                 <div key={k} className="rounded-xl bg-raised/70 px-1 py-2">
@@ -284,7 +284,7 @@ function ConceptDrawer({ id, stub, fallbackRelated, onClose, onGo, domName }: { 
           <p className="mt-1 px-2 text-[11px] text-faint">The link names come from the extraction and carry no direction.</p>
         </div>
       )}
-      <Link to={kgTo.concept(id)} className="mt-4 flex items-center justify-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink hover:opacity-90">Open concept page <ArrowRight className="size-4" /></Link>
+      <Link to={kgTo.concept(id)} className="btn btn-primary mt-4 w-full">Open concept page <ArrowRight className="size-4" aria-hidden /></Link>
       <KgNotice compact className="mt-3" />
     </motion.aside>
   );

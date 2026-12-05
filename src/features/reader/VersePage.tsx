@@ -3,15 +3,15 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
-import { BookOpen, Focus, GalleryVerticalEnd, Image as ImageIcon, Layers as LayersIcon, Quote, ScrollText, SlidersHorizontal, X } from "lucide-react";
+import { BookOpen, BookOpenText, Check, ChevronDown, Ellipsis, Focus, GalleryVerticalEnd, Image as ImageIcon, Layers as LayersIcon, Quote, ScrollText, X } from "lucide-react";
 import { useCiteCounts, useVerse, useVerseChapter } from "@/lib/data";
 import type { RawVerse } from "@/lib/types";
 import { BOOK_TITLES, divisionKey, divisionLabel, rawPath, to, verseBook } from "@/lib/refs";
 import { usePrefs, useUi } from "@/lib/store";
-import { ErrorState, Page, PageHeader, Sheet, nf } from "@/components/ui";
+import { ErrorState, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
-import { AuthorityBadge, BodySkeleton, btn, CopyButton, Eyebrow, iconBtn, NavArrow, Ornament, PrevNext, Segmented, SizeControl, SourceLink, TextSkeleton } from "./bits";
+import { AuthorityBadge, BodySkeleton, btn, CopyButton, iconBtn, MenuButton, menuItem, NavArrow, Ornament, PrevNext, Segmented, SizeControl, SourceLink, TextSkeleton } from "./bits";
 import { authorityOf, canonicalId, editionOf, fullLabel, isBengali, isTyping, longLabel, shortLabel, stemKnown, translatorOf, useDocTitle, useReaderMode, useResolvedVerse, verseQuery, type ReadMode } from "./lib";
 import { useReadingFonts } from "./skeleton";
 import { VerseLayers, type Layers } from "./VerseLayers";
@@ -21,12 +21,13 @@ import { EmbedButton, KnowledgeSlot, RelatedVerses, Stage4Card } from "./Guarded
 import { isWidgetTarget } from "@/features/shell/dom";
 
 const LAYERS: { k: keyof Layers; label: string }[] = [
-  { k: "deva", label: "Script" }, { k: "iast", label: "IAST" }, { k: "synonyms", label: "Word-for-word" }, { k: "translation", label: "Translation" }, { k: "purport", label: "Purport" },
+  { k: "deva", label: "Script" }, { k: "iast", label: "Transliteration" }, { k: "synonyms", label: "Word-for-word" }, { k: "translation", label: "Translation" }, { k: "purport", label: "Purport" },
 ];
+/* on a phone the three names stand without their icons, and "Recitation" is shortened, so that the toolbar keeps to one row */
 const MODES: { value: ReadMode; label: React.ReactNode; title: string }[] = [
-  { value: "study", label: <><LayersIcon className="size-3.5" />Study</>, title: "Every layer, with the citation hub" },
-  { value: "focus", label: <><Focus className="size-3.5" />Focus</>, title: "Text only, distraction-free (f)" },
-  { value: "recite", label: <><GalleryVerticalEnd className="size-3.5" />Recitation</>, title: "Script and transliteration, very large" },
+  { value: "study", label: <><BookOpenText aria-hidden className="size-3.5 max-sm:hidden" />Study</>, title: "Every layer, with the citation hub" },
+  { value: "focus", label: <><Focus aria-hidden className="size-3.5 max-sm:hidden" />Focus</>, title: "Text only, distraction-free (f)" },
+  { value: "recite", label: <><GalleryVerticalEnd aria-hidden className="size-3.5 max-sm:hidden" /><span className="sm:hidden">Recite</span><span className="max-sm:hidden">Recitation</span></>, title: "Recitation: script and transliteration, very large" },
 ];
 
 /** An address typed by hand (/verse/CC_ADI_1_1, /verse/iso_1) is brought to the file's own name before anything is asked of the server. */
@@ -180,6 +181,10 @@ function Verse({ id }: { id: string }) {
 
       {v && (
         <>
+          {!overlay && <KnowledgeSlot kind="v" id={id} className="mx-auto mt-12 max-w-3xl" />}
+          {/* stage 3 → stage 4 status of this verse's file (pipeline feature); renders nothing until that feature exists */}
+          {!overlay && <Stage4Card kind="v" id={id} className="mx-auto mt-6 max-w-3xl" />}
+
           <div className="mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-line pt-5">
             <AuthorityBadge profile={v.authority_profile} />
             {edition && <span className="text-xs text-muted">{edition}</span>}
@@ -188,15 +193,10 @@ function Verse({ id }: { id: string }) {
             <SourceLink path={rawPath.verse(id)} />
           </div>
 
-          {/* the reading goes on: previous / next come before the study apparatus */}
           <PrevNext prev={prev} next={next} pending={pending} className="mx-auto mt-8 max-w-3xl" />
           <p className="mt-3 hidden text-center text-xs text-faint sm:block">
-            <kbd className="rounded border border-line px-1">←</kbd> <kbd className="rounded border border-line px-1">→</kbd> previous / next verse · <kbd className="rounded border border-line px-1">f</kbd> focus mode
+            <kbd className="kbd">←</kbd> <kbd className="kbd">→</kbd> previous / next verse · <kbd className="kbd">f</kbd> focus mode
           </p>
-
-          {!overlay && <KnowledgeSlot kind="v" id={id} className="mx-auto mt-12 max-w-3xl" />}
-          {/* stage 3 → stage 4 status of this verse's file (pipeline feature); renders nothing until that feature exists */}
-          {!overlay && <Stage4Card kind="v" id={id} reserve className="mx-auto mt-6 max-w-3xl" />}
 
           <VerseHub key={id} id={id} cited={nCites} />
           <RelatedVerses id={id} className="mt-16" />
@@ -256,53 +256,35 @@ function Provenance({ verse }: { verse: RawVerse }) {
   );
 }
 
-/** Reading settings and actions. From `sm` up: modes and actions on the first row, layers and text size on the second.
- *  On a phone everything about display folds into one sheet, so the verse begins on the first screen. */
+/** Reading settings and actions — one row at every width: the reading mode, which layers are shown, and a menu of
+ *  things to do with the verse. (Text size is in the site's Display menu.) */
 function Toolbar({ id, mode, setMode, scriptName, citation, onShare }: { id: string; mode: ReadMode; setMode: (m: ReadMode) => void; scriptName: string; citation: (() => string) | null; onShare: (() => void) | null }) {
   const layers = usePrefs((s) => s.layers);
   const toggleLayer = usePrefs((s) => s.toggleLayer);
-  const [sheet, setSheet] = useState(false);
-  const chips = (big?: boolean) => LAYERS.map((l) => (
-    <button key={l.k} type="button" aria-pressed={layers[l.k]} onClick={() => toggleLayer(l.k)}
-      className={cn("rounded-full border transition-colors", big ? "px-3.5 py-2 text-sm" : "px-2.5 py-1 text-xs", layers[l.k] ? "border-accent/40 bg-accent-soft text-ink" : "border-line text-faint line-through decoration-faint/50 hover:text-muted")}>
-      {l.k === "deva" ? scriptName : l.label}
-    </button>
-  ));
   const shown = LAYERS.filter((l) => layers[l.k]).length;
-  const square = "max-sm:size-11 max-sm:justify-center max-sm:px-0";      // icon-only, thumb-sized, on a phone
+  const row = cn(menuItem, "justify-start border-0 bg-transparent shadow-none hover:border-0");      // a menu row, also when the control brings its own button look
   return (
-    <div className="card mb-8 flex flex-wrap items-center gap-x-3 gap-y-2.5 p-2.5 sm:mb-10 sm:p-3">
-      <Segmented label="Reading mode" value={mode} onChange={setMode} options={MODES} className="max-sm:hidden" />
-      <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" aria-expanded={sheet} className={cn(btn, "h-11 px-4 sm:hidden")}>
-        <SlidersHorizontal className="size-4" />Display{shown < LAYERS.length && <span className="text-xs tabular-nums text-faint">· {shown} of {LAYERS.length} layers</span>}
-      </button>
-      <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-        <CopyButton text={citation ?? ""} disabled={!citation} label="Copy with citation" icon={<Quote className="size-4" />} className={square} labelClassName="max-sm:sr-only" />
-        <button type="button" onClick={onShare ?? undefined} disabled={!onShare} aria-label="Share card" className={cn(btn, square)}><ImageIcon className="size-4" /><span className="max-sm:hidden">Share card</span></button>
-        {/* the embed feature arrives on its own; its place is kept so its neighbours do not move */}
-        <span className="inline-flex min-h-9 min-w-[5.6rem] justify-end max-sm:min-h-11"><EmbedButton kind="verse" id={id} className={cn(btn, "max-sm:h-11")} /></span>
-      </div>
-      <div className="hidden basis-full items-center justify-between gap-3 sm:flex">
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Layers shown">{chips()}</div>
-        <SizeControl />
-      </div>
-
-      <Sheet open={sheet} onClose={() => setSheet(false)} side="bottom" title="Display" description="How this verse is shown. Remembered on this device.">
-        <div className="space-y-6 pb-2">
-          <div>
-            <Eyebrow className="mb-2">Reading mode</Eyebrow>
-            <Segmented label="Reading mode" value={mode} onChange={(m) => { setMode(m); if (m !== "study") setSheet(false); }} options={MODES} className="flex w-full [&>button]:flex-1 [&>button]:justify-center [&>button]:py-2" />
-          </div>
-          <div>
-            <Eyebrow className="mb-2">Layers shown</Eyebrow>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Layers shown">{chips(true)}</div>
-          </div>
-          <div className="flex items-center justify-between gap-3">
-            <Eyebrow>Text size</Eyebrow>
-            <SizeControl />
-          </div>
-        </div>
-      </Sheet>
+    <div className="card mb-8 flex items-center gap-2 p-2 sm:mb-10 sm:gap-3 sm:p-2.5">
+      <Segmented label="Reading mode" value={mode} onChange={setMode} options={MODES} />
+      <MenuButton label={`Layers shown: ${shown} of ${LAYERS.length}`} title="Choose which layers of the verse are shown" panelClassName="max-sm:-left-24"
+        button={<><LayersIcon aria-hidden className="size-4" /><span className="max-sm:sr-only">Layers</span>{shown < LAYERS.length && <span className="text-xs tabular-nums text-faint">{shown}/{LAYERS.length}</span>}<ChevronDown aria-hidden className="size-3.5 text-faint max-sm:hidden" /></>}>
+        {LAYERS.map((l) => (
+          <button key={l.k} type="button" role="switch" aria-checked={layers[l.k]} onClick={() => toggleLayer(l.k)} className={menuItem}>
+            <span aria-hidden className={cn("grid size-4 shrink-0 place-items-center rounded border", layers[l.k] ? "border-accent bg-accent-soft text-accent" : "border-line-strong")}>{layers[l.k] && <Check className="size-3" />}</span>
+            {l.k === "deva" ? scriptName : l.label}
+          </button>
+        ))}
+        <p className="px-3 pb-1 pt-2 text-xs text-faint">Remembered on this device.</p>
+      </MenuButton>
+      <MenuButton label="Verse actions: copy, share card, embed" title="Copy with citation, share card, embed" align="end" className="ml-auto" button={<Ellipsis aria-hidden className="size-4" />}>
+        {(close) => (
+          <>
+            <CopyButton text={citation ?? ""} disabled={!citation} label="Copy with citation" done="Copied to the clipboard" icon={<Quote className="size-4 text-muted" />} className={row} />
+            <button type="button" disabled={!onShare} onClick={() => { close(); onShare?.(); }} className={menuItem}><ImageIcon aria-hidden className="size-4 text-muted" />Share card</button>
+            <EmbedButton kind="verse" id={id} className={cn(row, "h-auto")} />
+          </>
+        )}
+      </MenuButton>
     </div>
   );
 }

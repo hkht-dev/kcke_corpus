@@ -5,7 +5,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNod
 import { Link } from "react-router-dom";
 import { Search, Telescope } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { nf } from "@/components/ui";
+import { nf, type Tone } from "@/components/ui";
 import { useBooks, useLectureMap, useLetterMap } from "@/lib/data";
 import { BOOK_TITLES, fmtDate, fold, to, verseLabel } from "@/lib/refs";
 import { kgTo, useConceptSearch, type ConceptSearchRow, type KgKind, type KgSrc } from "@/lib/kg";
@@ -91,11 +91,11 @@ export const relTag = (rel: string | null | undefined) => (!rel || rel === "CO" 
 
 export const KIND_ORDER: KgKind[] = ["v", "l", "t", "b"];
 /** many: the collection ("mentions in …"); units: what one source unit of that kind is */
-export const KIND: Record<KgKind, { one: string; many: string; units: string; css: string; dot: string }> = {
-  v: { one: "Verse", many: "Verses", units: "Verses", css: "var(--c-verses)", dot: "bg-verses" },
-  l: { one: "Talk", many: "Talks", units: "Talks", css: "var(--c-lectures)", dot: "bg-lectures" },
-  t: { one: "Letter", many: "Letters", units: "Letters", css: "var(--c-letters)", dot: "bg-letters" },
-  b: { one: "Book chapter", many: "Books", units: "Book chapters", css: "var(--c-books)", dot: "bg-books" },
+export const KIND: Record<KgKind, { one: string; many: string; units: string; css: string; dot: string; tone: Tone }> = {
+  v: { one: "Verse", many: "Verses", units: "Verses", css: "var(--c-verses)", dot: "bg-verses", tone: "verses" },
+  l: { one: "Talk", many: "Talks", units: "Talks", css: "var(--c-lectures)", dot: "bg-lectures", tone: "lectures" },
+  t: { one: "Letter", many: "Letters", units: "Letters", css: "var(--c-letters)", dot: "bg-letters", tone: "letters" },
+  b: { one: "Book chapter", many: "Books", units: "Book chapters", css: "var(--c-books)", dot: "bg-books", tone: "books" },
 };
 
 /* ------------------------------------------------------------------ links back to the source texts */
@@ -134,11 +134,11 @@ export function KgPreparing({ what = "This part of the map", className }: { what
   return (
     <div role="status" className={cn("card flex flex-col items-center gap-3 px-6 py-14 text-center", className)}>
       <span className="grid size-12 place-items-center rounded-full bg-accent-soft text-accent"><Telescope className="size-6" /></span>
-      <h2 className="font-display text-2xl font-semibold text-ink">The knowledge layer is being prepared</h2>
+      <h2 className="h-section">The knowledge layer is being prepared</h2>
       <p className="max-w-md text-sm text-muted">{what} is not available yet. The concepts, claims and connections are still being distilled from the source texts — please look in again shortly.</p>
       <div className="mt-1 flex flex-wrap justify-center gap-2 text-sm">
-        <Link to={kgTo.hub()} className="rounded-full border border-line bg-surface px-4 py-1.5 text-ink hover:border-accent">Knowledge hub</Link>
-        <Link to={to.library()} className="rounded-full border border-line bg-surface px-4 py-1.5 text-ink hover:border-accent">Read the books</Link>
+        <Link to={kgTo.hub()} className="btn">Knowledge hub</Link>
+        <Link to={to.library()} className="btn">Read the books</Link>
       </div>
     </div>
   );
@@ -149,7 +149,7 @@ export function Section({ title, hint, children, className, id }: { title: React
   return (
     <section id={id} className={cn("mt-10", className)}>
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">{title}</h2>
+        <h2 className="h-section">{title}</h2>
         {hint && <div className="text-sm text-muted">{hint}</div>}
       </div>
       {children}
@@ -231,7 +231,7 @@ export function YearChart({ data, unit = "mentions", color = "var(--accent)", he
         })}
       </svg>
       {h && hot != null && (
-        <div className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg border border-line bg-raised px-2.5 py-1 text-xs text-ink shadow-lg"
+        <div className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg border border-line bg-raised px-2.5 py-1 text-xs text-ink shadow-e2"
           style={{ left: `${((m.l + hot * step + step / 2) / W) * 100}%`, top: Math.max(26, y(h.n) - 4) }}>
           <span className="font-semibold tabular-nums">{nf(h.n)}</span> <span className="text-muted">{unit} · {h.y}</span>
         </div>
@@ -319,7 +319,7 @@ export function ConceptSearch({ rows: given, onPick, placeholder = "Search conce
         }}
         className="h-11 w-full rounded-full border border-line bg-surface pl-10 pr-4 text-sm text-ink outline-none placeholder:text-faint focus:border-accent" />
       {show && (
-        <ul id={listId} role="listbox" aria-label="Matching concepts" className="scrollbar-thin absolute inset-x-0 top-full z-40 mt-2 max-h-80 overflow-y-auto rounded-2xl border border-line bg-surface p-1.5 shadow-2xl">
+        <ul id={listId} role="listbox" aria-label="Matching concepts" className="scrollbar-thin absolute inset-x-0 top-full z-40 mt-2 max-h-80 overflow-y-auto rounded-2xl border border-line bg-surface p-1.5 shadow-e3">
           {results.map((r, i) => (
             <li key={r[0]} id={`${listId}-${i}`} role="option" aria-selected={i === active}
               onPointerEnter={() => setActive(i)} onPointerDown={(e) => e.preventDefault()} onClick={() => pick(r)}

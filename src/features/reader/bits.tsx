@@ -18,8 +18,10 @@ export function Ornament({ className }: { className?: string }) {
   );
 }
 
+/** A small uppercase label over a block of a reading page ("Word for word", "Purport"): the site's `.label`.
+ *  (The accent `.eyebrow` is kept for the line above a page or section title.) */
 export const Eyebrow = ({ children, className }: { children: ReactNode; className?: string }) => (
-  <div className={cn("text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-faint", className)}>{children}</div>
+  <div className={cn("label", className)}>{children}</div>
 );
 
 export const btn = "inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent/50 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40";
@@ -181,7 +183,7 @@ export function MenuButton({ button, label, title, children, align = "start", cl
       onBlur={(e) => { if (open && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node) && !inDialog(e.relatedTarget)) setOpen(false); }}>
       <button ref={trigger} type="button" aria-haspopup="true" aria-expanded={open} aria-controls={id} aria-label={label} title={title}
         onClick={(e) => { const byKey = e.detail === 0; setOpen((o) => !o); if (!open && byKey) requestAnimationFrame(() => items()[0]?.focus()); }}
-        className={cn(btn, "max-sm:min-h-11", open && "border-accent/50 text-ink")}>
+        className={cn(btn, "justify-center max-sm:min-h-11 max-sm:min-w-11", open && "border-accent/50 text-ink")}>
         {button}
       </button>
       <div ref={panel} id={id} role="group" aria-label={label} hidden={!open} data-no-shortcuts

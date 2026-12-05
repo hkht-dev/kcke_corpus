@@ -65,7 +65,7 @@ export default function ConceptPage() {
     <Page wide className="pb-14">
       <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Concept galaxy", to: kgTo.atlas() }, { label: c.label }]} eyebrow={human(c.type)} title={c.label}
         actions={<>
-          {inGalaxy && <Link to={`${kgTo.atlas()}?c=${encodeURIComponent(c.id)}`} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-sm text-muted hover:border-accent hover:text-ink"><Orbit className="size-4" />Show in galaxy</Link>}
+          {inGalaxy && <Link to={`${kgTo.atlas()}?c=${encodeURIComponent(c.id)}`} className="btn"><Orbit className="size-4" aria-hidden />Show in galaxy</Link>}
           <BookmarkButton kind="concept" id={c.id} title={c.label} href={kgTo.concept(c.id)} />
         </>} />
 
@@ -149,7 +149,7 @@ export default function ConceptPage() {
           <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
             {c.claims.map((cl, i) => (
               <li key={i} className="card flex flex-col justify-between gap-3 p-4 sm:p-5">
-                <p className="font-serif text-[17px] leading-relaxed text-ink"><Inline text={cl.t} /></p>
+                <p className="font-serif text-[1.0625rem] leading-relaxed text-ink"><Inline text={cl.t} /></p>
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-muted">
                   <SourceLink info={info(cl.src)} />
                   <Confidence value={cl.conf} />

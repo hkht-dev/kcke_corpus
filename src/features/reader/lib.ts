@@ -291,8 +291,29 @@ export function matchSynonyms(syns: Syn[], keys: string[]): { bySyn: number[][];
 export const isBengali = (s: string) => /[ঀ-৿]/.test(s);
 
 /* ------------------------------------------------------------------ misc */
-/** 0..1 on a log scale so a handful of very famous verses don't flatten everything else. */
-export const heat = (c: number, max: number) => (c > 0 && max > 0 ? 0.12 + 0.88 * (Math.log1p(c) / Math.log1p(max)) : 0);
+/* Colour steps for "how often cited". A few very famous verses are cited hundreds of times and most a handful, so the
+   steps are spaced on a log scale — and because a log scale cannot be read off a colour, there are at most five of
+   them, each with its range written out in the legend. Lengths (bars) are never drawn on this scale: they stay linear. */
+export interface HeatScale {
+  /** 0 for "not cited", else the strength of the step the count falls in: 0.2, 0.4 … 1 (the top step is always 1) */
+  level: (count: number) => number;
+  /** the steps, weakest first, with the counts each one covers */
+  legend: { from: number; to: number; level: number }[];
+}
+export function heatScale(max: number): HeatScale {
+  const STEPS = 5;
+  const bounds: number[] = [];      // inclusive upper bound of each step: 1,175 → [3, 15, 68, 284, 1175]
+  for (let k = 1; max > 0 && k <= STEPS; k++) {
+    const b = k === STEPS ? max : Math.max(Math.floor(Math.expm1((Math.log1p(max) * k) / STEPS)), (bounds[bounds.length - 1] ?? 0) + 1);
+    bounds.push(Math.min(b, max));
+    if (b >= max) break;
+  }
+  const strength = (i: number) => (i + 1 + STEPS - bounds.length) / STEPS;
+  return {
+    level: (c) => { if (!(c > 0) || !bounds.length) return 0; const i = bounds.findIndex((b) => c <= b); return strength(i < 0 ? bounds.length - 1 : i); },
+    legend: bounds.map((to, i) => ({ from: (bounds[i - 1] ?? 0) + 1, to, level: strength(i) })),
+  };
+}
 export const heatBg = (h: number, v = "--c-verses") => (h > 0 ? `color-mix(in oklab, var(${v}) ${Math.round(h * 100)}%, transparent)` : "transparent");
 
 export async function copyText(s: string): Promise<boolean> {
