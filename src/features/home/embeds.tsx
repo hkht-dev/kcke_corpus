@@ -38,8 +38,10 @@ const PipelineTeaserLazy = lazyNamed(import.meta.glob("../pipeline/index.{ts,tsx
 
 const Skeleton = ({ h }: { h: string }) => <div aria-hidden className={`card animate-pulse bg-raised/40 ${h}`} />;
 
-/** Holds a widget back until its place comes near the viewport: teasers far down the page then cost no code and no data on arrival. */
-function WhenNear({ h, children }: { h: string; children: ReactNode }) {
+/** Holds a widget back until its place comes near the viewport: blocks far down the page then cost no code and no data on
+ *  arrival. `label`: the region name the widget gives itself, kept by the placeholder (a busy region of that name), so the
+ *  page's regions are all there from the start and a reader or test that looks for one finds it (and scrolls it in). */
+function WhenNear({ h, label, children }: { h: string; label?: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   useEffect(() => {
@@ -50,22 +52,28 @@ function WhenNear({ h, children }: { h: string; children: ReactNode }) {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return near ? <>{children}</> : <div ref={ref}><Skeleton h={h} /></div>;
+  if (near) return <>{children}</>;
+  return label
+    ? <section ref={ref} aria-label={label} aria-busy="true"><Skeleton h={h} /></section>
+    : <div ref={ref}><Skeleton h={h} /></div>;
 }
 
 type Frame = (widget: ReactNode) => ReactNode;
 /** The optional `frame` (heading, card…) lives inside the boundary, so a missing or crashing widget leaves no empty shell behind. */
-function Embed({ C, h, frame, className, deferred }: { C: Widget | null; h: string; frame?: Frame; className?: string; deferred?: boolean }) {
+function Embed({ C, h, frame, className, deferred, label }: { C: Widget | null; h: string; frame?: Frame; className?: string; deferred?: boolean; label?: string }) {
   if (!C) return null;
   const lazyWidget = <Suspense fallback={<Skeleton h={h} />}><C className={className} /></Suspense>;
-  const widget = deferred ? <WhenNear h={h}>{lazyWidget}</WhenNear> : lazyWidget;
+  const widget = deferred ? <WhenNear h={h} label={label}>{lazyWidget}</WhenNear> : lazyWidget;
   return <Boundary>{frame ? frame(widget) : widget}</Boundary>;
 }
 
-/** `OnThisDay` from the timeplace feature — renders nothing if that file is missing or throws. */
-export const OnThisDayEmbed = (p: { frame?: Frame; className?: string }) => <Embed C={OnThisDayLazy} h="h-64" {...p} />;
-/** `CorpusPulse` from the explore feature — renders nothing if that file is missing or throws. */
-export const CorpusPulseEmbed = (p: { frame?: Frame; className?: string }) => <Embed C={CorpusPulseLazy} h="h-40" {...p} />;
+/** `OnThisDay` from the timeplace feature — renders nothing if that file is missing or throws. Far down the page and it
+ *  reads the day, talk and letter indexes (about 0.6 MB): it waits until it is nearly in view. Its placeholder is the
+ *  region it names itself ("On this day"). */
+export const OnThisDayEmbed = (p: { frame?: Frame; className?: string }) => <Embed C={OnThisDayLazy} h="h-64" deferred label="On this day" {...p} />;
+/** `CorpusPulse` from the explore feature — renders nothing if that file is missing or throws. A chart (d3) over the talk
+ *  and letter indexes, far down the page: it waits until it is nearly in view. */
+export const CorpusPulseEmbed = (p: { frame?: Frame; className?: string }) => <Embed C={CorpusPulseLazy} h="h-40" deferred {...p} />;
 /** `SongsTeaser` from the songs feature (three songs at random). Its index is large, so it waits until it is nearly in view. */
 export const SongsTeaserEmbed = (p: { frame?: Frame; className?: string }) => <Embed C={SongsTeaserLazy} h="h-56" deferred {...p} />;
 /** `PipelineTeaser` from the pipeline feature (stage 3 → stage 4 coverage) — renders nothing while that feature does not exist. */

@@ -4,10 +4,10 @@ Everything needed to rebuild, check and continue the meaning search lives in the
 tests in `scripts/sem/`, the browser code in `src/features/sem/`, the generated files in `public/index/sem/` (made only
 by the generator), and this file. Scratch folders are not needed for anything.
 
-**Status (5 December 2026).** Generator, validator, evaluation, paraphrase test and tokenizer twin test: done. Data
-built and validated (numbers below). Browser engine (`src/features/sem/core.ts`, `engine.ts`): written. The `/meaning`
-page, the `<CloseInMeaning/>` rail, the routes, the browser QA and the copy into `public/index/sem/`: see §12 for what
-is done at the time you read this (the hand-back updates it).
+**Status (5 December 2026).** Done and checked in a real browser: generator, validator, tests, tokenizer twin test,
+the data in `public/index/sem/` (written by the generator through `build_all.py`), the browser engine, the `/meaning`
+page (route registered in `src/components/Site.tsx`) and the `<CloseInMeaning/>` rail (exported, not mounted on any
+reading page). Not done: a menu entry, the rail on reading pages, a map page, a behaviour flow — see §12.
 
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -58,24 +58,25 @@ as the scheduled sync, is not blocked; see §3.5).
     python3 scripts/sem/build_sem.py --out /scratch/sem           # anywhere else, e.g. to look before replacing
     python3 scripts/sem/build_sem.py --work /scratch/semwork      # keep the intermediate files between runs (§3.3)
     python3 scripts/sem/build_sem.py --threads 3 --no-eval        # thread cap (default 3); skip the tests
+    SEM_WORK=/scratch/semwork python3 scripts/build_all.py --only sem   # the same through build_all (records its state)
 
 The generator writes into `<out>.tmp`, runs the tests and the validator there, and only then swaps the folder into
 place; a failed run leaves the old files untouched. It re-runs itself with `PYTHONHASHSEED=0` and caps the numeric
-libraries at `--threads`. Peak memory about 3 GB.
+libraries at `--threads`. Peak memory 3.1 GB (measured).
 
-Times on this machine (4 cores, 3 threads used, 15 GB):
+Times on this machine (4 cores, 3 threads used, 15 GB), measured on a build from nothing (empty `--work`, 5 Dec 2026):
 
 | Step | Time |
 |---|---|
-| Reading the mirror into units | ≈ 60 s (cached in `--work`) |
-| Tokens | ≈ 10 s (cached) |
-| **Training the word vectors** (word2vec, 18.2 M tokens, 8 epochs) | **6–14 min** (443 s for d128 and 384 s for d96 on a quiet machine; 838 s for the shipped d64 on a busy one). Cached in `--work` as `w2v.kv` (8.7 MB). |
-| Stems, BM25, meaning vectors | ≈ 5 s |
+| Reading the mirror into units | 7 s (cached in `--work`) |
+| Tokens | 10 s (cached) |
+| **Training the word vectors** (word2vec, 18.2 M tokens, 8 epochs) | **468 s ≈ 8 min** (earlier runs: 384–838 s, depending on the load of the machine). Cached in `--work` as `w2v.kv` (8.7 MB). |
+| Stems, BM25, meaning vectors | 5 s |
 | Neighbours (exact tf-idf, 52,821 units) | 65–95 s |
-| Postings files | ≈ 3 s |
-| Map (UMAP) + 100 regions | ≈ 45 s |
-| Tests (question + paraphrase + citation) | ≈ 11 s |
-| **Whole build** | **≈ 2.5 min with a cached model; ≈ 10–17 min from nothing** |
+| Postings files | 3 s |
+| Map (UMAP) + 100 regions | 40–46 s |
+| Tests (question + paraphrase + citation) | 11–14 s |
+| **Whole build** | **629 s ≈ 10.5 min from nothing; ≈ 3 min with a cached model** |
 
 ### 3.3 The intermediate files and the model
 
@@ -87,9 +88,14 @@ folder is used and deleted.
 **The trained model is not kept in git** (it is rebuilt from the corpus in the time above). The browser does not need
 it: `wvec.bin` carries the 16,000 most frequent of its words, quantised, and `uvec.bin` the passage vectors. To retrain,
 delete `w2v.kv` from the work folder (or use a new folder) and run the build. Training uses 3 worker threads; gensim is
-then not bit-for-bit repeatable (thread scheduling), so a retrained model gives slightly different vectors and numbers
-within noise of those below. Every build measures itself again and writes the numbers into `manifest.json` (`eval`).
-For a repeatable model use `--threads 1` (about 2–3 × slower to train).
+then not bit-for-bit repeatable (thread scheduling), so a retrained model gives slightly different vectors. Measured: the
+build from nothing above (a second, independent training) gave question R@10 38.5 (shipped 38.6), paraphrase P@10 21.0
+(21.3); against word search +1.7 [+0.6, +2.8] (won 225 / lost 165) and +2.5 [+0.8, +4.3] P@10 (won 17 / lost 4) — the
+same conclusions. Every build measures itself again and writes the numbers into `manifest.json` (`eval`). gensim
+documents that only a single worker thread makes training repeatable (`--threads 1`; slower, not tried here).
+
+The shipped set was built with the model trained on 5 December 2026 (kept in a scratch work folder, which does not
+outlive the session): the next build trains a new one.
 
 ### 3.4 Checks
 
@@ -306,13 +312,15 @@ Decisions:
 |---|---|---|
 | First query: `words.txt` 758 kB, `wvec.bin` 1,088 kB, `uvec.bin` 1,690 kB, `umeta.bin` 106 kB, `labels.json` 1,298 kB, `manifest.json` 47 kB | **4.94 MB** | **3.01 MB** |
 | + per distinct query stem, one postings file | 36–107 kB (median 55 kB) | |
-| Rail: `manifest.json` + `labels.json` + one neighbour file | ≈ 1.5 MB (≤ 160 kB for the neighbour file) | |
+| Rail alone: `manifest.json` + `labels.json` + one neighbour file | 1.3 MB + ≤ 150 kB | ≈ 17 + 218 + ≤ 128 kB |
 | Map data: `map.bin` 211 kB, `cluster.bin` 53 kB, `clusters.json` 34 kB | | |
 | Whole folder: 256 postings files (15.4 MB), 21 neighbour files (2.9 MB), the rest | 23.5 MB, 286 files | |
 
-**The first query downloads about 3 MB (gzip)**; the page shows a short loading state while it arrives. Later queries
-fetch only the postings files of new stems. Browsers cache the files (`?v=` + checksum in the URL; the manifest is
-fetched with `no-cache`).
+**The first query downloads about 3 MB (gzip)**; the page starts the download when it opens (usually done before a
+thought is typed) and shows a short loading state ("Loading the meaning index — about 3.0 MB, once per visit") while it
+arrives. Later queries fetch only the postings files of new stems. Browsers cache the files (`?v=` + checksum in the
+URL; the manifest is fetched with `no-cache`). `.bin` files hardly compress (int8 / 4-bit data); JSON and text do.
+Code: `engine` chunk 12 kB (5.3 kB gzip), `SemPage` chunk ≈ 18 kB (6.5 kB gzip).
 
 ## 9. Browser contract (the engine)
 
@@ -324,6 +332,28 @@ fetched with `no-cache`).
   first and at least one other collection when one scores ≥ 0.6 × the nearest.
 - `describe(table, i)` → title, sub-line, date, place, link, stage 3 file and the text span to show.
 - `closestSentences(...)` (core) → the 2–3 sentences of a passage closest to the query, exactly as written.
+- A missing index (manifest 404, or a host that answers with the app's HTML page) raises `SemMissing`: the page shows
+  "Search by meaning is being prepared." with a link to word search, the rail hides itself, and the manifest is never
+  asked for again in that visit (one request; Chrome itself logs that one 404 line, the page logs nothing).
+
+Measured in Chrome (Playwright, local QA server, this machine, 5 Dec 2026):
+
+| What | Time |
+|---|---|
+| Scoring a query (all 52,821 units, both halves, top 50), as shown on the page | 5–24 ms over 15 queries (the first ones of a visit are the slower) |
+| Enter → results on screen, index already loaded (incl. fetching new postings files locally) | 80–190 ms |
+| A link with `?q=` on a fresh profile → results on screen (download of 5.4 MB from a local server, decoding, first search) | ≈ 1.0 s; first excerpt ≈ 1.0 s |
+| Opening `/meaning` → all first-query files in | 0.8–1.3 s (local server; on a real network add ≈ 3 MB of transfer) |
+
+Browser checks passed (scripts kept out of the repo; the list is what a behaviour flow should check, §12): heading;
+focus in the box; six example thoughts; the honest line; "How this works" with the manifest's numbers; `?q=` in the
+address; 10 cards, then "Show 10 more"; closest sentences with exactly one marked; ↓ from the box to the first card,
+↓/↑ between cards, Esc back; back/forward restore the thought and its results; the Letters chip keeps letters only;
+"More like this" lists 6 passages; unknown words shown; the "no known words" and "too common" states; the loading
+state on a slow network; the error state and its "Try again"; 375 px in dark, light and sepia without sideways scroll
+and with every control at least 44 px tall; the rail (`?like=`) for a verse, a talk, a talk part, a letter and a prose
+chapter (6–8 passages, other works only); zero console errors, zero page errors, zero failed requests. Tokenizer twin
+test: 508 passages (500 random + 8 hard strings), 175,073 tokens, identical.
 
 ## 10. File formats (`public/index/sem/`, little-endian)
 
@@ -343,27 +373,54 @@ fetched with `no-cache`).
 
 ## 11. The page and the rail
 
-- `/meaning` (`SemPage.tsx`): heading "Search by meaning", one input (autofocus), `?q=` in the address (back/forward
-  work), example thoughts, collection filter chips (one colour per collection), result cards that load the stage 3
-  file lazily and show the 2–3 closest sentences exactly as written (the closest marked), "more like this" under each
-  card, empty / loading / error / "no known words" states, ↑/↓ and Enter. One honest line: ranked by closeness of
-  meaning, computed on this device from the texts; a statistical ranking, not an interpretation; complements the
-  word search (link to `/search?q=…`).
-- `<CloseInMeaning kind id [seg] />` (exported from `src/features/sem/index.ts`): 6–8 passages, loads the manifest,
-  `labels.json` and one neighbour file. **Not mounted on reading pages** (the coordinator decides where).
+- `/meaning` (`SemPage.tsx`): heading "Search by meaning", one input (autofocus), a search runs on Enter (or the
+  Search button, or an example) — not while typing, because every half-typed word would fetch a postings file. `?q=`
+  and `?kind=verse,talk,letter,book` in the address; each new thought is a history step (back/forward work), the
+  collection chips replace the current step. Six example thoughts (each checked: its first passages are on it); "How
+  this works" with the method and the manifest's measured numbers; cards (top 50, 10 at a time) that load their stage 3
+  file when they come near the window (React Query key `["raw", path]`, shared with the reading pages) and show the
+  2–3 closest sentences exactly as written (talks: `normalized_text`, the words without markup; `**bold**`/`*italic*`
+  of purports and books rendered as on the reading pages), the closest in a `<mark>`; "More like this" under each card
+  (6 passages close to that passage). States: loading index, searching, error (+ Try again), unknown words listed, no
+  known words, only common words, nothing in the chosen collections, index missing. Keys: ↓ from the box, ↑/↓, Esc,
+  Enter (links), "/" focuses the box. The honest line under the box: ranked by closeness of meaning, computed on this
+  device from the texts themselves — a statistical ranking, not an interpretation; complements word search (link to
+  `/search?q=…`), which is better for exact words, names and phrases.
+- `/meaning?like=verse:BG_2_13` (also `talk:<id>`, `talk:<id>#3`, `letter:<id>`, `book:<chapter stem>`): the rail on the
+  page, for one text, with a link to it — shows the rail in a real browser before it is mounted anywhere, and loads only
+  what the rail loads.
+- `<CloseInMeaning kind id [seg] [limit] />` (exported from `src/features/sem/index.ts`, lazily loaded): 6–8 passages
+  from other works, nearest first, at least one other collection when one is close enough; titles with the collection
+  dot, sub-line (book / kind of talk and part / date / place). Loads nothing until it is within 600 px of the window;
+  then the manifest, `labels.json` and exactly one neighbour file. Hides itself when the text is not in the index or the
+  index is missing. **Not mounted on reading pages** (the coordinator decides where). Suggested props per page: verse
+  page `kind="verse" id={verseId}`; talk page `kind="talk" id={lectureId}` (whole talk); letter page `kind="letter"
+  id={letterId}`; prose chapter `kind="book" id={chapterStem}`.
 
 ## 12. Status, weak spots, next
 
-Done in this session: see the hand-back of 5 December 2026 (HANDOFF.md session log). Weak spots known now:
+Done (5 December 2026): everything in §2, the data in `public/index/sem/` (generated through `build_all.py --only sem`,
+validated with `validate_sem.py --current`), the route, the browser checks of §9. Outside `src/features/sem` and
+`scripts/sem`: one import + spread in `src/components/Site.tsx` (where the app lists its pages), one `sem` entry (and
+its line in the docstring table) in `scripts/build_all.py`, `/meaning` in the route list of `scripts/qa/smoke.mjs`
+(the coordinator made it conditional on `public/index/sem/manifest.json`).
 
-- letters (§6.2) and narrative paraphrases (§6.3);
-- region labels are frequent words, some odd ("Kevin · Layhart"-like names from transcripts);
+Weak spots known now:
+
+- letters (§6.2) and the 18 thoughts both rankers miss (§6.3);
+- the scoring cannot tell a story from its paraphrase when the names are avoided (64-dimension averages);
+- talk titles are what `lectures.json` says ("Lecture", "Room Conversation"): the sub-line carries kind, part, date
+  and place;
+- region labels are frequent words, some odd (names and fillers from transcripts, e.g. "Ware · Khān · Mensa");
 - the scheduled sync cannot rebuild these files (§3.5).
 
 Next, in order of value:
 
-1. A map page from `map.bin` / `cluster.bin` / `clusters.json` (data ready).
-2. Mount `<CloseInMeaning/>` on the reading pages (coordinator).
-3. Letters: let the page fall back to the word half when the query is a name or a date; or fuse per collection.
-4. A behaviour flow for `/meaning` in `scripts/qa/flows/discover.mjs` (row 6.4).
+1. Mount `<CloseInMeaning/>` on the reading pages and add `/meaning` to the menus (coordinator; the menu only once the
+   data is published).
+2. A behaviour flow for `/meaning` in `scripts/qa/flows/discover.mjs` (row 6.4), checking what §9 lists.
+3. A map page from `map.bin` / `cluster.bin` / `clusters.json` (data ready; labels to be shown as "frequent words").
+4. Letters: let the page lean on the word half when the query holds a name or a date, or fuse per collection.
 5. Decide the sync caveat (§3.5).
+6. Larger gains need a better meaning half: e.g. a small dual encoder trained here on (question, passage) pairs from
+   `public/kg` and on paraphrase pairs, evaluated on the same two tests (the ICT encoder of §7 was the start).

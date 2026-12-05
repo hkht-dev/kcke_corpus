@@ -25,14 +25,28 @@ function once<T>(make: () => Promise<T>): () => Promise<T> {
   return () => (p ??= make().catch((e) => { p = null; throw e; }));
 }
 
-export const loadManifest = once(async () => {
-  const r = await fetch(url("manifest.json"), { cache: "no-cache" });
-  if (r.status === 404) throw new Error("The meaning index has not been built yet.");
-  if (!r.ok) throw new Error(`The meaning index could not be loaded (${r.status}).`);
-  const m = (await r.json()) as C.Manifest;
-  if (m.format !== 1) throw new Error(`The meaning index is in an unknown format (${m.format}).`);
-  return m;
-});
+/** The meaning index is not on the server yet (not generated): the page says so, and nothing more is requested. */
+export class SemMissing extends Error {
+  constructor() { super("Search by meaning is being prepared."); this.name = "SemMissing"; }
+}
+export const isMissing = (e: unknown): e is SemMissing => e instanceof SemMissing;
+
+let manifest: Promise<C.Manifest> | null = null;
+/** The manifest, revalidated once per visit. A missing index is remembered for the visit (one request, never repeated);
+ *  any other failure is retried on the next call. */
+export function loadManifest(): Promise<C.Manifest> {
+  return (manifest ??= (async () => {
+    const r = await fetch(url("manifest.json"), { cache: "no-cache" });
+    if (r.status === 404 || r.status === 410) throw new SemMissing();
+    if (!r.ok) throw new Error(`The meaning index could not be loaded (${r.status}).`);
+    // a host that answers an unknown path with the app's own page has no index either
+    if (/html/i.test(r.headers.get("content-type") ?? "")) throw new SemMissing();
+    let m: C.Manifest;
+    try { m = (await r.json()) as C.Manifest; } catch { throw new SemMissing(); }
+    if (m.format !== 1) throw new Error(`The meaning index is in an unknown format (${m.format}).`);
+    return m;
+  })().catch((e: unknown) => { if (!isMissing(e)) manifest = null; throw e; }));
+}
 
 async function fetchFile(m: C.Manifest, f: string): Promise<ArrayBuffer> {
   const meta = m.files[f];

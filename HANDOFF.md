@@ -237,8 +237,9 @@ The tracker's "Open decisions" section has the details; the short list:
 
 ## 9. Known faults and traps
 
-- First search after opening the site takes 3–5 s (the per-kind index blocks the first results) — being fixed (§6).
-- The signed-out sign-in page downloads most of the app before it shows — being fixed (§6).
+- First search: fixed in release 10 (first results ≈ 0.6–0.9 s on a calm machine; `?kind=` links 0.8–1.4 s; it was 3–5 s).
+- The sign-in page: since release 10 it no longer downloads the application (38 scripts, 238 KiB gzip on Lovable); its
+  7 font files (343 KiB) and the full Supabase client (≈ 57 KiB) are what is left (the latter is a gate-file decision).
 - After a publish, files of the previous deployment answer 404; an open tab reloads itself once (`src/features/shell/stale.ts`).
 - Lovable's free-plan badge covers part of "Email me a sign-in link" on a phone's first screen. Do not hide it with CSS
   (owner decision 8/11).

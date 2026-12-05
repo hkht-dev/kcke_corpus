@@ -13,7 +13,7 @@ import { cn } from "@/lib/cn";
 import { corpusUrl, getJSON } from "@/lib/data";
 import { usePageTitle } from "@/features/shell/title";
 import { closestSentences, KINDS, unitsOf, type Excerpt, type Manifest, type SemKind } from "./core";
-import { describe, loadManifest, loadSearch, loadUnits, search, textOf, type SearchCore, type SearchResult, type UnitInfo } from "./engine";
+import { describe, isMissing, loadManifest, loadSearch, loadUnits, search, textOf, type SearchCore, type SearchResult, type UnitInfo } from "./engine";
 import CloseInMeaning from "./CloseInMeaning";
 import { Emph, KIND_META, KindBadge, NeighbourList, NeighbourSkeleton, subLine, useInView, useNeighbours } from "./ui";
 
@@ -86,7 +86,8 @@ export default function SemPage() {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const { run, core, busy, retry } = useMeaning(urlQ, kinds, !like || !!urlQ);
-  const man = useQuery({ queryKey: ["sem", "manifest"], queryFn: loadManifest, staleTime: Infinity, retry: 1 });
+  const man = useQuery({ queryKey: ["sem", "manifest"], queryFn: loadManifest, staleTime: Infinity, retry: (n, e) => !isMissing(e) && n < 1 });
+  const missing = isMissing(man.error) || (run.status === "error" && isMissing(run.error));
 
   usePageTitle(urlQ && `“${urlQ}”`, "Search by meaning");
 
@@ -141,11 +142,27 @@ export default function SemPage() {
 
   const ready = run.status === "ready" ? run : null;
   const firstBytes = man.data?.first_query.gzip;
+  const header = (
+    <PageHeader eyebrow="Discover" title="Search by meaning"
+      lede="Type a thought in your own words. Passages from the verses and purports, the talks, the letters and the books come back ranked by closeness of meaning — also when they say it in other words." />
+  );
+
+  // the index is not on the server yet: say so, and ask for nothing more
+  if (missing) {
+    return (
+      <Page>
+        {header}
+        <div role="status" className="card p-5 text-sm text-muted sm:p-6" data-sem-missing>
+          <p className="font-medium text-ink">Search by meaning is being prepared.</p>
+          <p className="mt-1">Until it is ready, <Link to={wordSearch(urlQ)} className="text-accent underline-offset-4 hover:underline">word search</Link> finds passages by their words.</p>
+        </div>
+      </Page>
+    );
+  }
 
   return (
     <Page>
-      <PageHeader eyebrow="Discover" title="Search by meaning"
-        lede="Type a thought in your own words. Passages from the verses and purports, the talks, the letters and the books come back ranked by closeness of meaning — also when they say it in other words." />
+      {header}
 
       <form role="search" aria-label="Search by meaning" onSubmit={(e) => { e.preventDefault(); submit(text); }}>
         <div className="flex items-center gap-2 rounded-2xl border border-line bg-surface pl-4 pr-2 shadow-e1 transition-colors focus-within:border-accent">
@@ -213,7 +230,7 @@ function Loading({ label }: { label: string }) {
 
 /* ------------------------------------------------------------------------------------------------ ?like= */
 function Like({ like }: { like: { kind: SemKind; id: string; seg: number | null } }) {
-  const units = useQuery({ queryKey: ["sem", "units"], queryFn: loadUnits, staleTime: Infinity, retry: 1 });
+  const units = useQuery({ queryKey: ["sem", "units"], queryFn: loadUnits, staleTime: Infinity, retry: (n, e) => !isMissing(e) && n < 1 });
   const src = useMemo(() => {
     if (!units.data) return null;
     const us = unitsOf(units.data.table, like.kind, like.id, like.seg);

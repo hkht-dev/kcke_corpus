@@ -8,7 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { cn } from "@/lib/cn";
 import { fmtDate } from "@/lib/refs";
 import type { SemKind } from "./core";
-import { neighbours, neighboursOfUnits, type Neighbour } from "./engine";
+import { isMissing, neighbours, neighboursOfUnits, type Neighbour } from "./engine";
 
 /** One colour per collection (docs/DESIGN_RULES.md R2): every kind of talk is the lectures colour. */
 export const KIND_META: Record<SemKind, { label: string; plural: string; badge: string; dot: string }> = {
@@ -76,7 +76,7 @@ export function useNeighbours(src: NeighbourSource, limit: number, enabled: bool
   return useQuery({
     queryKey: key,
     queryFn: () => ("units" in src ? neighboursOfUnits(src.units, limit) : neighbours(src.kind, src.id, { seg: src.seg, limit })),
-    enabled, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1,
+    enabled, staleTime: Infinity, gcTime: 30 * 60_000, retry: (n, e) => !isMissing(e) && n < 1,
   });
 }
 

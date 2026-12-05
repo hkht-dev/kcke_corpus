@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { animate, motion, MotionConfig, useReducedMotion } from "framer-motion";
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
@@ -10,7 +10,7 @@ import { getJSON, indexUrl, useManifest, useStats, useVerse } from "@/lib/data";
 import { kgTo, useKgManifest } from "@/lib/kg";
 import { BOOK_TITLES, fmtDate, to, verseBook, verseLabel } from "@/lib/refs";
 import { useUi } from "@/lib/store";
-import { compact, nf } from "@/components/ui";
+import { compact, nf, SectionTitle } from "@/components/ui";
 import { Inline } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import type * as T from "@/lib/types";
@@ -20,17 +20,16 @@ import { CorpusPulseEmbed, OnThisDayEmbed, PipelineTeaserEmbed, SongsTeaserEmbed
 
 /* ------------------------------------------------------------------ helpers */
 
-type Tone = "verses" | "lectures" | "letters" | "books" | "convo" | "accent";
+/** The four collections the home page shows, and accent for everything else (design rule R2: the menus use the same). */
+type Tone = "verses" | "lectures" | "letters" | "books" | "accent";
 /** Literal class names so Tailwind can see them. */
 const TONE: Record<Tone, { text: string; soft: string; ring: string; bar: string; dot: string }> = {
   verses: { text: "text-verses", soft: "bg-verses/12", ring: "hover:border-verses/60", bar: "bg-verses", dot: "bg-verses" },
   lectures: { text: "text-lectures", soft: "bg-lectures/12", ring: "hover:border-lectures/60", bar: "bg-lectures", dot: "bg-lectures" },
   letters: { text: "text-letters", soft: "bg-letters/12", ring: "hover:border-letters/60", bar: "bg-letters", dot: "bg-letters" },
   books: { text: "text-books", soft: "bg-books/12", ring: "hover:border-books/60", bar: "bg-books", dot: "bg-books" },
-  convo: { text: "text-convo", soft: "bg-convo/12", ring: "hover:border-convo/60", bar: "bg-convo", dot: "bg-convo" },
   accent: { text: "text-accent", soft: "bg-accent-soft", ring: "hover:border-accent/60", bar: "bg-accent", dot: "bg-accent" },
 };
-const BOOK_TONE: Record<string, Tone> = { BG: "verses", SB: "lectures", CC: "letters", ISO: "books", NOI: "convo" };
 
 /** Counts up to `value` once it is known; jumps straight to the value under reduced motion. */
 function Counter({ value, format = nf }: { value: number | undefined; format?: (n: number) => string }) {
@@ -54,18 +53,6 @@ const fadeUp = {
   transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
 };
 
-function SectionTitle({ eyebrow, title, action }: { eyebrow: string; title: string; action?: ReactNode }) {
-  return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <div className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{eyebrow}</div>
-        <h2 className="mt-1 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{title}</h2>
-      </div>
-      {action}
-    </div>
-  );
-}
-
 /** Days since the Unix epoch for the reader's local calendar date — the seed of "verse of the day". */
 function localDayNumber(d = new Date()) { return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000); }
 
@@ -80,20 +67,21 @@ function Hero({ manifest, quick }: { manifest: T.Manifest | undefined; quick: st
   const setPalette = useUi((s) => s.setPaletteOpen);
   const c = manifest?.counts;
   const years = manifest?.years;
-  const counters: { label: string; value: number | undefined; tone: Tone; format?: (n: number) => string }[] = [
+  // a dot only where the figure is a collection's
+  const counters: { label: string; value: number | undefined; tone?: Tone; format?: (n: number) => string }[] = [
     { label: "Verses", value: c?.verses, tone: "verses" },
-    { label: "Lectures & conversations", value: c?.lectures, tone: "lectures" },
+    { label: "Talks", value: c?.lectures, tone: "lectures" },
     { label: "Letters", value: c?.letters, tone: "letters" },
     { label: "Book chapters", value: c?.bookChapters, tone: "books" },
-    { label: "Words", value: c?.words, tone: "convo", format: compact },
-    { label: "Places", value: c?.places, tone: "accent" },
+    { label: "Words", value: c?.words, format: compact },
+    { label: "Places", value: c?.places },
   ];
   return (
     <section className="relative isolate overflow-hidden border-b border-line">
       <Constellation className="absolute inset-0 -z-10 size-full" />
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10"
         style={{ background: "radial-gradient(ellipse 75% 60% at 50% -5%, color-mix(in oklab, var(--accent) 24%, transparent), transparent 70%)" }} />
-      <div aria-hidden className="deva pointer-events-none absolute inset-x-0 top-6 -z-10 select-none text-center text-[34vw] font-semibold leading-none text-ink/[0.035] sm:top-0 sm:text-[22vw]">वाणी</div>
+      <div aria-hidden className="deva pointer-events-none absolute inset-x-0 top-6 -z-10 select-none text-center text-[34vw] font-semibold leading-none text-ink/[0.035] sm:top-8 sm:text-[22vw]">वाणी</div>
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28 bg-gradient-to-b from-transparent to-bg" />
 
       <div className="mx-auto max-w-5xl px-4 pb-12 pt-14 text-center sm:px-6 sm:pb-16 sm:pt-24">
@@ -118,7 +106,7 @@ function Hero({ manifest, quick }: { manifest: T.Manifest | undefined; quick: st
             className="group flex w-full items-center gap-3 rounded-2xl border border-line bg-surface/90 px-4 py-4 text-left shadow-[0_18px_60px_-28px_var(--accent)] backdrop-blur transition hover:border-accent/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-5 sm:py-5">
             <Search className="size-5 shrink-0 text-accent" />
             <span className="min-w-0 flex-1 truncate text-base text-faint sm:text-lg">Search, or jump to “Bg. 2.13”, a place, a person…</span>
-            <kbd className="hidden shrink-0 rounded-md border border-line bg-raised px-2 py-0.5 font-sans text-xs text-muted sm:inline">⌘K</kbd>
+            <kbd className="kbd hidden shrink-0 sm:inline-flex">⌘K</kbd>
             <ArrowRight className="size-4 shrink-0 text-faint transition group-hover:translate-x-0.5 group-hover:text-accent" />
           </button>
           {quick.length > 0 && (
@@ -138,8 +126,8 @@ function Hero({ manifest, quick }: { manifest: T.Manifest | undefined; quick: st
           {counters.map((k) => (
             <div key={k.label} className="flex flex-col items-center">
               <dd className="font-display text-3xl font-semibold text-ink sm:text-4xl"><Counter value={k.value} format={k.format} /></dd>
-              <dt className="mt-1 flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted">
-                <span className={cn("size-1.5 rounded-full", TONE[k.tone].dot)} />{k.label}
+              <dt className="mt-1 flex items-center justify-center gap-1.5 text-center text-xs uppercase tracking-wider text-muted">
+                {k.tone && <span className={cn("size-1.5 shrink-0 rounded-full", TONE[k.tone].dot)} />}{k.label}
               </dt>
             </div>
           ))}
@@ -185,7 +173,7 @@ function VerseOfTheDay({ top }: { top: [string, number][] | undefined }) {
   const v = useVerse(id);
   const today = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
   return (
-    <motion.article {...fadeUp} className="card relative overflow-hidden p-6 sm:p-9">
+    <motion.article {...fadeUp} className="card relative overflow-hidden p-4 sm:p-9">
       <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-verses/10 blur-3xl" />
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-xs font-semibold uppercase tracking-[0.18em] text-verses">Verse of the day</div>
@@ -212,14 +200,14 @@ function VerseOfTheDay({ top }: { top: [string, number][] | undefined }) {
               {v.data.verse_text_iast && (
                 <p lang="sa-Latn" className="mt-4 whitespace-pre-line text-center font-serif text-base italic text-muted">{v.data.verse_text_iast}</p>
               )}
-              <blockquote className="mt-6 border-l-2 border-verses/70 pl-5 font-serif text-lg leading-relaxed text-ink sm:text-xl">
+              <blockquote className="mt-6 border-verses/70 font-serif text-[1.0625rem] leading-relaxed text-ink sm:border-l-2 sm:pl-5 sm:text-xl">
                 <Inline text={v.data.translation ?? ""} />
               </blockquote>
             </>
           )}
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-            <Link to={to.verse(id)} className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 font-medium text-accent-ink transition hover:opacity-90">
-              Read with purport <ArrowRight className="size-4" />
+            <Link to={to.verse(id)} className="btn btn-primary">
+              Read with purport <ArrowRight aria-hidden className="size-4" />
             </Link>
             <span className="text-muted">Cited <span className="font-semibold tabular-nums text-ink">{nf(entry![1])}</span> times across the corpus</span>
           </div>
@@ -268,23 +256,21 @@ function Surprise({ manifest }: { manifest: T.Manifest | undefined }) {
     { k: "letter", label: "A letter", tone: "letters", Icon: Mail },
   ];
   return (
-    <motion.div {...fadeUp} className="card flex flex-1 flex-col justify-between gap-6 p-6 sm:p-7">
+    <motion.div {...fadeUp} className="card flex flex-1 flex-col gap-5 p-6 sm:p-7">
       <div>
-        <div className="text-xs font-semibold uppercase tracking-[0.18em] text-convo">Serendipity</div>
+        <div className="eyebrow">Serendipity</div>
         <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight">Open the corpus anywhere</h2>
         <p className="mt-2 text-muted">
           {manifest ? <>One of <span className="tabular-nums text-ink">{nf(manifest.counts.files)}</span> source texts, chosen at random.</> : "A source text chosen at random."} You may land in a 1947 letter, a morning walk, or the middle of the Tenth Canto.
         </p>
       </div>
       <div>
-        <button type="button" onClick={() => go("any")} disabled={!!busy}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3.5 text-base font-semibold text-accent-ink transition hover:opacity-90 disabled:opacity-60">
+        <button type="button" onClick={() => go("any")} disabled={!!busy} className="btn btn-primary btn-lg w-full">
           {busy === "any" ? <Loader2 className="size-5 animate-spin" /> : <Shuffle className="size-5" />} Surprise me
         </button>
         <div className="mt-3 grid grid-cols-3 gap-2">
           {kinds.map(({ k, label, tone, Icon }) => (
-            <button key={k} type="button" onClick={() => go(k)} disabled={!!busy}
-              className={cn("inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-surface px-2 py-2.5 text-sm text-muted transition hover:text-ink disabled:opacity-60", TONE[tone].ring)}>
+            <button key={k} type="button" onClick={() => go(k)} disabled={!!busy} className={cn("btn btn-sm w-full px-2 text-muted hover:text-ink", TONE[tone].ring)}>
               {busy === k ? <Loader2 className="size-4 animate-spin" /> : <Icon className={cn("size-4", TONE[tone].text)} />}{label}
             </button>
           ))}
@@ -351,19 +337,19 @@ function Areas({ manifest }: { manifest: T.Manifest | undefined }) {
       blurb: "The prose books, chapter by chapter, with every scripture citation linked." },
     { title: "Talks", href: to.lectures(), tone: "lectures", Icon: Mic, figure: n(c?.lectures), unit: "lectures & conversations",
       blurb: "Classes, morning walks, room conversations and interviews — filter by year, place and kind." },
-    { title: "Q&A", href: to.qa(), tone: "convo", Icon: MessageCircleQuestion, figure: n(c?.qa), unit: "questions answered",
+    { title: "Q&A", href: to.qa(), tone: "accent", Icon: MessageCircleQuestion, figure: n(c?.qa), unit: "questions answered",
       blurb: "Questions put to Śrīla Prabhupāda, each with the opening of his answer." },
     { title: "Letters", href: to.letters(), tone: "letters", Icon: Mail, figure: n(c?.letters), unit: "letters",
       blurb: "Three decades of correspondence, by recipient, place and date." },
     { title: "Timeline", href: to.timeline(), tone: "accent", Icon: History, figure: span, unit: "day by day",
       blurb: "Every dated talk and letter laid out along the years." },
-    { title: "Globe", href: to.globe(), tone: "lectures", Icon: Globe, figure: n(c?.places), unit: "places",
+    { title: "Globe", href: to.globe(), tone: "accent", Icon: Globe, figure: n(c?.places), unit: "places",
       blurb: "Follow the journey around the world and see what was spoken and written where." },
-    { title: "People", href: to.people(), tone: "letters", Icon: Users, figure: n(c?.people), unit: "people",
+    { title: "People", href: to.people(), tone: "accent", Icon: Users, figure: n(c?.people), unit: "people",
       blurb: "Recipients of letters and voices in conversations, each with their own page." },
-    { title: "Sanskrit dictionary", href: to.dictionary(), tone: "verses", Icon: Languages, figure: n(c?.dictWords), unit: "words",
+    { title: "Sanskrit dictionary", href: to.dictionary(), tone: "accent", Icon: Languages, figure: n(c?.dictWords), unit: "words",
       blurb: "Every word of the word-for-word synonyms, with its meanings and the verses it appears in." },
-    { title: "Explore", href: to.explore(), tone: "convo", Icon: Compass, figure: n(c?.words, compact), unit: "words, visualised",
+    { title: "Explore", href: to.explore(), tone: "accent", Icon: Compass, figure: n(c?.words, compact), unit: "words, visualised",
       blurb: "Maps of the whole corpus: what cites what, what was taught when, and how much." },
     { title: "On this day", href: to.today(), tone: "accent", Icon: CalendarDays, figure: today, unit: "across the years",
       blurb: "What Śrīla Prabhupāda said and wrote on today's date." },
@@ -404,11 +390,11 @@ function MostDiscussed({ top }: { top: [string, number][] | undefined }) {
   return (
     <section aria-label="Most discussed verses">
       <SectionTitle eyebrow="Cross-references" title="Most discussed verses"
-        action={<Link to={to.explore()} className="inline-flex items-center gap-1 text-sm text-muted hover:text-accent">See the citation map <ArrowRight className="size-4" /></Link>} />
+        actions={<Link to={to.explore()} className="inline-flex items-center gap-1 text-sm text-muted hover:text-accent">See the citation map <ArrowRight className="size-4" /></Link>} />
       <ol className="scrollbar-thin -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
         {(top ? rows : Array.from({ length: 8 }, () => null)).map((r, i) => {
           if (!r) return <li key={i} aria-hidden className="card h-28 w-56 shrink-0 animate-pulse bg-raised/40 sm:w-auto" />;
-          const [id, n] = r; const t = TONE[BOOK_TONE[verseBook(id)] ?? "accent"];
+          const [id, n] = r; const t = TONE.verses;     // every book of scripture is saffron (R2)
           return (
             <motion.li key={id} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.04 }} className="w-56 shrink-0 snap-start sm:w-auto">
               <Link to={to.verse(id)} className={cn("card group flex h-full flex-col p-4 transition-colors", t.ring)}>
