@@ -103,9 +103,9 @@ export default function About() {
             <p className="mt-2 text-sm text-muted">Each verse is one file with Devanagari, transliteration, word-for-word synonyms, translation and purport.</p>
             <ul className="mt-4 divide-y divide-line text-sm">
               {(manifest?.verseBooks ?? []).map((b) => (
-                <li key={b.book} className="flex items-baseline justify-between gap-3 py-2">
+                <li key={b.book} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 py-2">
                   <Link to={to.book(b.book)} className="text-ink hover:text-accent">{b.title}</Link>
-                  <span className="shrink-0 tabular-nums text-muted">{nf(b.verses)} verses · {nf(b.divisions)} ch. · {compact(b.words)} words</span>
+                  <span className="tabular-nums text-muted">{nf(b.verses)} verses · {nf(b.divisions)} ch. · {compact(b.words)} words</span>
                 </li>
               ))}
               {!manifest && <li className="py-2 text-faint">Loading…</li>}

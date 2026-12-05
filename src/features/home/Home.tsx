@@ -96,7 +96,7 @@ function Hero({ manifest, quick }: { manifest: T.Manifest | undefined; quick: st
 
       <div className="mx-auto max-w-5xl px-4 pb-12 pt-14 text-center sm:px-6 sm:pb-16 sm:pt-24">
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 text-xs font-medium uppercase tracking-[0.16em] text-muted backdrop-blur">
+          className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface/70 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.1em] text-muted backdrop-blur sm:text-xs sm:tracking-[0.16em]">
           <Sparkles className="size-3.5 text-accent" />
           The complete teachings{years ? <span className="tabular-nums"> · {years[0]}–{years[1]}</span> : null}
         </motion.div>
@@ -311,14 +311,14 @@ function Composition({ words }: { words: Record<string, number> | undefined }) {
   const pct = (n: number) => { const p = (n / total) * 100; return p < 10 ? p.toFixed(1) : String(Math.round(p)); };
   return (
     <motion.div {...fadeUp} className="card p-6 sm:p-7">
-      <div className="flex items-baseline justify-between gap-3">
-        <div className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Where the words are</div>
-        <div className="text-sm text-muted"><span className="font-display text-lg font-semibold tabular-nums text-ink">{compact(total)}</span> words</div>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <div className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.18em] text-accent">Where the words are</div>
+        <div className="whitespace-nowrap text-sm text-muted"><span className="font-display text-lg font-semibold tabular-nums text-ink">{compact(total)}</span> words</div>
       </div>
       <div className="mt-4 flex h-3 gap-0.5 overflow-hidden rounded-full" role="img" aria-label={parts.map((p) => `${p.label} ${pct(p.n)}%`).join(", ")}>
         {parts.map((p) => <div key={p.key} title={`${p.label}: ${nf(p.n)} words`} className={cn("h-full min-w-1", TONE[p.tone].bar)} style={{ width: `${(p.n / total) * 100}%` }} />)}
       </div>
-      <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+      <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         {parts.map((p) => (
           <li key={p.key}>
             <Link to={p.href} className="group flex items-center gap-2">
@@ -373,18 +373,18 @@ function Areas({ manifest }: { manifest: T.Manifest | undefined }) {
         return (
           <motion.div key={a.title} {...fadeUp} transition={{ ...fadeUp.transition, delay: Math.min(i, 8) * 0.04 }} whileHover={{ y: -4 }}
             className={cn(i === 0 && "sm:col-span-2")}>
-            <Link to={a.href} className={cn("card group relative flex h-full flex-col overflow-hidden p-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent", t.ring)}>
+            <Link to={a.href} className={cn("card group relative flex h-full items-center gap-4 overflow-hidden p-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:block sm:p-5", t.ring)}>
               <span aria-hidden className={cn("absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100", t.bar)} />
-              <div className="flex items-start justify-between gap-3">
-                <span className={cn("grid size-11 place-items-center rounded-xl", t.soft, t.text)}><a.Icon className="size-5" /></span>
-                <ArrowUpRight className="size-4 text-faint transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
+              <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl", t.soft, t.text)}><a.Icon className="size-5" /></span>
+              <div className="min-w-0 flex-1">
+                <h3 className="font-display text-lg font-semibold tracking-tight text-ink sm:mt-4 sm:text-xl">{a.title}</h3>
+                <div className="flex flex-wrap items-baseline gap-x-2 sm:mt-1">
+                  <span className={cn("font-display text-2xl font-semibold tabular-nums sm:text-3xl", t.text)}>{a.figure}</span>
+                  <span className="text-sm text-muted">{a.unit}</span>
+                </div>
+                <p className="mt-3 hidden text-sm leading-relaxed text-muted sm:block">{a.blurb}</p>
               </div>
-              <h3 className="mt-4 font-display text-xl font-semibold tracking-tight text-ink">{a.title}</h3>
-              <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
-                <span className={cn("font-display text-3xl font-semibold tabular-nums", t.text)}>{a.figure}</span>
-                <span className="text-sm text-muted">{a.unit}</span>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{a.blurb}</p>
+              <ArrowUpRight className="size-4 shrink-0 text-faint transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink sm:absolute sm:right-5 sm:top-5" />
             </Link>
           </motion.div>
         );
@@ -403,7 +403,7 @@ function MostDiscussed({ top }: { top: [string, number][] | undefined }) {
     <section aria-label="Most discussed verses">
       <SectionTitle eyebrow="Cross-references" title="Most discussed verses"
         action={<Link to={to.explore()} className="inline-flex items-center gap-1 text-sm text-muted hover:text-accent">See the citation map <ArrowRight className="size-4" /></Link>} />
-      <ol className="scrollbar-thin -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+      <ol className="scrollbar-thin -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
         {(top ? rows : Array.from({ length: 8 }, () => null)).map((r, i) => {
           if (!r) return <li key={i} aria-hidden className="card h-28 w-56 shrink-0 animate-pulse bg-raised/40 sm:w-auto" />;
           const [id, n] = r; const t = TONE[BOOK_TONE[verseBook(id)] ?? "accent"];

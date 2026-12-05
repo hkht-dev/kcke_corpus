@@ -1,10 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- Dark is the default theme; the inline script below keeps this in step with the light / sepia / dark themes. -->
     <meta name="theme-color" content="#14121f" />
     <meta name="description" content="The complete teachings of Śrīla Prabhupāda — books, lectures, conversations and letters — connected, searchable and visualised." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
@@ -13,9 +16,60 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Vāṇī Atlas" />
     <title>Vāṇī Atlas — The Prabhupāda Corpus</title>
+    <!-- Link-preview defaults. scripts/prerender.mjs replaces the title, description, Open Graph / Twitter tags and
+         JSON-LD on every prerendered page and makes the URLs absolute (SITE_URL). There is deliberately no static
+         canonical here: this file is also served for routes that are not prerendered (see docs/SEO.md). -->
+    <meta property="og:site_name" content="Vāṇī Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vāṇī Atlas — The complete teachings of Śrīla Prabhupāda" />
+    <meta property="og:description" content="The complete teachings of Śrīla Prabhupāda — books, lectures, conversations and letters — connected, searchable and visualised." />
+    <meta property="og:image" content="/og/default.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Vāṇī Atlas — The complete teachings of Śrīla Prabhupāda" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/og/default.png" />
+    <script>
+      /* 1. Paint the saved theme before React mounts and keep <meta name="theme-color"> in step with it.
+         2. Keep <link rel="canonical"> (and og:url) pointing at the current route: prerendered pages ship a static
+            canonical, every other route gets a self-referencing one, and in-app navigation updates it. */
+      (function () {
+        var d = document, root = d.documentElement;
+        try {
+          var t = (JSON.parse(localStorage.getItem("vani-prefs") || "{}").state || {}).theme;
+          if (t === "light" || t === "sepia" || t === "dark") { root.classList.remove("light", "sepia", "dark"); root.classList.add(t); }
+        } catch (e) {}
+        var tc = d.querySelector('meta[name="theme-color"]'), dark = tc && tc.content;
+        function paint() { if (tc) tc.content = root.classList.contains("light") ? "#faf6ee" : root.classList.contains("sepia") ? "#f1e7d0" : dark; }
+        paint();
+        if (window.MutationObserver) new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ["class"] });
+
+        var link = d.querySelector('link[rel="canonical"]'), origin = location.origin;
+        try { if (link) origin = new URL(link.href).origin; } catch (e) {}
+        function sync() {
+          var url = origin + (location.pathname.replace(/\/+$/, "") || "/");
+          if (!link) { link = d.createElement("link"); link.rel = "canonical"; d.head.appendChild(link); }
+          if (link.href !== url) link.href = url;
+          var og = d.querySelector('meta[property="og:url"]');
+          if (og) og.content = url;
+        }
+        ["pushState", "replaceState"].forEach(function (k) {
+          var f = history[k];
+          history[k] = function () { var r = f.apply(this, arguments); sync(); return r; };
+        });
+        addEventListener("popstate", sync);
+        sync();
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; font: 0.9rem/1.6 system-ui, sans-serif; opacity: 0.8">
+        Vāṇī Atlas is an interactive library of Śrīla Prabhupāda's books, lectures, conversations and letters. This page shows only the
+        beginning of the text — please enable JavaScript for the full reader, search and visualisations.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

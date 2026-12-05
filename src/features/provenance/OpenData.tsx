@@ -21,7 +21,7 @@ function CopyBtn({ text, label = "Copy" }: { text: string; label?: string }) {
 }
 function Code({ code }: { code: string }) {
   return (
-    <div className="relative">
+    <div className="relative min-w-0">
       <pre className="scrollbar-thin overflow-x-auto rounded-xl border border-line bg-raised/60 p-4 pr-20 font-mono text-[13px] leading-6 text-ink">{code}</pre>
       <div className="absolute right-2 top-2"><CopyBtn text={code} /></div>
     </div>
@@ -73,7 +73,7 @@ function EndpointCard({ e, base }: { e: Endpoint; base: string }) {
   useEffect(() => { setP(e.example); }, [e.example]);
   const url = `${base}/${p}`;
   return (
-    <li className="card p-4 sm:p-5">
+    <li className="card min-w-0 p-4 sm:p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <code className="break-all font-mono text-sm font-semibold text-ink">{base}/{e.path}</code>
         <code className="rounded bg-accent-soft px-2 py-0.5 font-mono text-xs text-accent">{e.type}</code>
@@ -159,8 +159,8 @@ print(len(letters), "letters;", letters[0]["id"], letters[0]["d"], letters[0]["t
         lede={<>The whole site runs on static JSON that you can use too: generated indexes under <code className="font-mono text-base text-ink">{INDEX_BASE}/</code> and the untouched source mirror under <code className="font-mono text-base text-ink">{CORPUS_BASE}/</code>{manifest ? <> — <span className="tabular-nums">{nf(manifest.counts.files)}</span> files</> : null}.</>} />
 
       <section className="grid gap-4 lg:grid-cols-2">
-        <div><h2 className="mb-2 font-display text-xl font-semibold">JavaScript</h2><Code code={js} /></div>
-        <div className="space-y-4">
+        <div className="min-w-0"><h2 className="mb-2 font-display text-xl font-semibold">JavaScript</h2><Code code={js} /></div>
+        <div className="min-w-0 space-y-4">
           <div><h2 className="mb-2 font-display text-xl font-semibold">Shell</h2><Code code={sh} /></div>
           <div><h2 className="mb-2 font-display text-xl font-semibold">Python</h2><Code code={py} /></div>
         </div>
