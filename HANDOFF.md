@@ -154,27 +154,22 @@ flagged changes only.
 
 ## 5. What is live now
 
-**Release 8**, published 23:17:02 UTC, 5 Dec 2026 — Lovable deployment `28d0a658-5dd6-5e82-9ca2-19eee75e1d73`.
-- v-atlas `c50cd76` ← app `hkht-dev/kcke_corpus@f3d2c00`, data pinned at `d126d23` (unchanged since release 7).
-- Release run (`scripts/ops/wait_and_release.sh` → `scripts/release/release.sh`): type-check, build, smoke 76/76,
-  server lock 56/56, browser lock 35/35 + 7/7, 3 min 00 s.
+**Release 9**, published 23:45 UTC, 5–6 Dec 2026 — Lovable deployment `bb8ce239-5de2-511e-a7e4-c766d806a002`.
+- v-atlas `3ca660d` ← app `hkht-dev/kcke_corpus@cb5f7f6`, data pinned at `d126d23`.
+- Release run (`scripts/ops/wait_and_release.sh` → `scripts/release/release.sh`): type-check, build, smoke 76/76, **behaviour tests 48/48 (the first release that ran them)**, server lock 56/56, browser lock 35/35 + 7/7, 4 min 39 s.
 - From outside after publishing (`scripts/ops/verify_live.sh`): `x-deployment-id` matches; `x-robots-tag: noindex,
   nofollow`; session endpoint `{"ok":true,"enforced":true,"ready":true,"valid":false}`; 401 on `/index`,
   `/index/stage4`, `/kg`, stage 3 and stage 4 files and the search index; `/pagefind/pagefind.js` served (library
-  code, by design). Real browser signed out (`scripts/qa/liveprobe.cjs`; 1440 and 375 px; home, a verse deep link, `/knowledge/asked`): sign-in page only, 0 data requests, 0 errors, no sideways scroll. The sign-in page now makes 49 requests (106–110 at release 7): 39 scripts ≈ 249 KB (was 96 ≈ 450 KB), 7 fonts ≈ 343 KB, CSS 36 KB — the speed builder's work so far.
-- New in release 8: the reading pages finished against the design review (fonts awaited — no reflow; about 1,090 more
-  scripture references open the verse drawer; wiki-link markup cleaned; `/source` fixed; print; 44 px phone targets),
-  **Themes over time** (`/knowledge/time`, new, in the Knowledge menu), the Question atlas fixes (phone targets, cut
-  bar names, Back position), and the other builders' work in progress at 23:13.
+  code, by design). Real browser signed out (`scripts/qa/liveprobe.cjs`; 1440 and 375 px; home, a verse deep link, `/knowledge/asked`): sign-in page only, 0 data requests, 0 errors, no sideways scroll; 49 requests — 39 scripts ≈ 249 KB, 7 fonts ≈ 343 KB, CSS 37 KB.
+- New in release 9: talks, letters, people, Q&A, time and place, globe, journeys, explore, network and My Atlas finished against the design review (talk transcripts open the verses they quote); the knowledge hub, galaxy, concept and subject pages, catalogues, unit view, panel and the coverage pages finished (the stage 4 marker is one quiet line; the panel holds its place while loading); the verse page's arrow keys use the new verse's neighbours at once; the speed and meaning builders' work in progress at 23:39.
 - Data: stage 3 32,705 files (source `b25a86038f61`); stage 4 50,933 files (source `4dae31fe7d87`); coverage: 31,095 of
   32,705 texts have their stage 4 file (95.1 %) — verses 20,301/20,301, talks 3,854/3,854, prose 402/402, letters
   6,538/6,582 (44 waiting upstream), songs 0/1,566 (no stage 4 exists for songs).
 - Source watched until 23:32 (watch stopped at the owner's request; the next session restarts it — §3 step 7): last
   move `e08b4597e` at 22:16 (reports and registry only — no stage 3/4 change, no sync).
-- Earlier releases: 1 (19:28), 2–4 (19:40, 19:55, 20:10), 5 (21:05, `53d3f562`), 6 (21:19, `ed184634`), 7 (22:21,
-  `170caf69`).
+- Earlier releases: 1 (19:28), 2–4 (19:40, 19:55, 20:10), 5 (21:05, `53d3f562`), 6 (21:19, `ed184634`), 7 (22:21, `170caf69`), 8 (23:17, `28d0a658`).
 
-## 6. Work in progress (at 23:17 UTC, 5 Dec)
+## 6. Work in progress (at 23:46 UTC, 5 Dec)
 
 At 21:43–21:47 every builder of the third wave stopped together on a model usage limit; their edits were committed
 (`df4022b`, one type error fixed by the coordinator). At 22:20 six builders were started again to continue, and at 22:45 a seventh for behaviour tests:
@@ -305,3 +300,9 @@ The tracker's "Open decisions" section has the details; the short list:
   time; Question atlas checked against the data). **Release 8** (v-atlas `c50cd76` from `f3d2c00`, data `d126d23`;
   smoke 76/76, locks 56/56 and 42/42; deployment `28d0a658`, live 23:17:02; checked from outside). Records: §5, §6, §9,
   tracker rows 1.1–1.6, 2.3, 5.1–5.2, 8.5, 9.1–9.4, 11.3, 11.8, 12.6, 14.10, 14.11; status report.
+- **23:37–23:46** — Talks / time and place / My Atlas builder finished (23:37); knowledge and coverage builder finished
+  (23:41). Behaviour tests wired into the release (trial run 23:35–23:39: all stages, flows 48/48) and used for the
+  first time in **release 9** (v-atlas `3ca660d` from `cb5f7f6`, data `d126d23`; smoke 76/76, flows 48/48, locks 56/56
+  and 42/42; deployment `bb8ce239`, live 23:45; checked from outside). Talks builder resumed at 23:43 for two
+  load-time layout shifts on phones (≈ 45 min). Owner's instruction at 23:30: let the builders complete, release each
+  result, stop the source watch (done 23:32; next session restarts it).
