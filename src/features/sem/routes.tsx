@@ -8,7 +8,8 @@ import { Loading } from "@/components/ui";
  * in, so nothing is fetched before that.
  */
 const SemPage = lazy(() => {
-  import("./engine").then((e) => e.loadSearch()).catch(() => undefined);
+  const sp = new URLSearchParams(window.location.search);
+  if (sp.get("q") || !sp.get("like")) import("./engine").then((e) => e.loadSearch()).catch(() => undefined);
   return import("./SemPage");
 });
 

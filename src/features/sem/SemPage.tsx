@@ -49,17 +49,19 @@ type Run =
   | { status: "error"; error: unknown };
 
 /** The search for the thought in the address; the last finished one stays on screen while the next one runs. */
-function useMeaning(q: string, kinds: SemKind[]) {
+function useMeaning(q: string, kinds: SemKind[], warm: boolean) {
   const [run, setRun] = useState<Run>({ status: "idle" });
   const [core, setCore] = useState<SearchCore | null>(null);
   const [attempt, setAttempt] = useState(0);
   const kindKey = kinds.join(",");
-  // the files are fetched when the page opens, so they are usually here by the time a thought has been typed
+  // the files are fetched when the page opens, so they are usually here by the time a thought has been typed (not for
+  // ?like= alone, which shows the rail and loads what the rail loads: the unit list and one neighbour file)
   useEffect(() => {
+    if (!warm) return;
     let live = true;
     loadSearch().then((c) => { if (live) setCore(c); }, () => undefined);
     return () => { live = false; };
-  }, [attempt]);
+  }, [attempt, warm]);
   useEffect(() => {
     if (!q) { setRun({ status: "idle" }); return; }
     let live = true;
@@ -83,7 +85,7 @@ export default function SemPage() {
   const [shown, setShown] = useState(STEP);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
-  const { run, core, busy, retry } = useMeaning(urlQ, kinds);
+  const { run, core, busy, retry } = useMeaning(urlQ, kinds, !like || !!urlQ);
   const man = useQuery({ queryKey: ["sem", "manifest"], queryFn: loadManifest, staleTime: Infinity, retry: 1 });
 
   usePageTitle(urlQ && `“${urlQ}”`, "Search by meaning");
@@ -324,7 +326,7 @@ function Results({ res, core, shown, more, listRef, onListKey, stale }: {
     );
   }
   return (
-    <div className={cn("transition-opacity", stale && "opacity-60")}>
+    <div className={cn("transition-opacity", stale && "opacity-60")} data-sem-results={res.query} data-stale={stale ? "1" : "0"}>
       <p className="text-sm text-muted" aria-live="polite" data-sem-status>
         <b className="font-semibold tabular-nums text-ink">{nf(hits.length)}</b> passages, closest first <span className="tabular-nums text-faint">· {Math.max(1, Math.round(res.ms))} ms</span>
       </p>

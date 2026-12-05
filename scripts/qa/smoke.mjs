@@ -53,7 +53,9 @@ const ROUTES = [
   ["/people", "people"], person && [`/people/${enc(person.slug || person.id || person[0])}`, "person"], ["/people/network", "people-network"],
   ["/timeline", "timeline"], ["/globe", "globe"], ["/places", "places"], place && [`/places/${enc(place.slug || place.id || place[0])}`, "place"],
   lec?.d && [`/day/${lec.d}`, "day"], ["/today", "today"],
-  ["/dictionary", "dictionary"], ["/dictionary/dharma", "word"], ["/slokas", "slokas"], ["/search?q=surrender", "search"], ["/meaning?q=pleasure%20and%20pain%20come%20and%20go", "meaning"],
+  ["/dictionary", "dictionary"], ["/dictionary/dharma", "word"], ["/slokas", "slokas"], ["/search?q=surrender", "search"],
+  // search by meaning: tested once its data is generated (public/index/sem/manifest.json), not before
+  fs.existsSync(path.join(ROOT, "public/index/sem/manifest.json")) && ["/meaning?q=pleasure%20and%20pain%20come%20and%20go", "meaning"],
   ["/explore", "explore"], ["/explore/atlas", "explore-atlas"], ["/explore/flows", "explore-flows"], ["/explore/heat", "explore-heat"],
   ["/explore/trends", "explore-trends"], ["/explore/words", "explore-words"], ["/explore/constellation", "explore-constellation"],
   ["/constellation", "constellation"], ["/constellation/verse/BG_2_13", "constellation-verse"],
