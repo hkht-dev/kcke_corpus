@@ -166,7 +166,7 @@ export function describe(t: C.UnitTable, i: number): UnitInfo {
       return {
         i, kind: "talk", id, work, title, date, place, seg, file: rawPath.lecture(id, col as never),
         sub: [cat ? catLabel(cat) : "", total > 1 ? `part ${seg} of ${total}` : ""].filter(Boolean).join(" · "),
-        href: `/lectures/${id}#S${String(seg).padStart(2, "0")}`,
+        href: to.lecture(id, seg),
       };
     }
     case 2: {

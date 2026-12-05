@@ -95,10 +95,10 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | Area | State | Notes |
 |---|---|---|
 | Songs (1,566; 93 authors; 26 songbooks; sing-along mode) | 🟡 | No knowledge layer (none exists upstream); translations are marked "translator unnamed, reference only" (owner decision 6). |
-| Knowledge layer: hub, concept galaxy (4,000 concepts), concept and subject pages, six catalogues, unit view, panel on reading pages | 🟡 🔨 | On the real digest (102,170 concepts, 342,883 claims, 308,060 questions answered …); always labelled "AI-extracted, pending review". Being finished. |
+| Knowledge layer: hub, concept galaxy (4,000 concepts), concept and subject pages, six catalogues, unit view, panel on reading pages | 🟡 | On the real digest (102,170 concepts, 342,883 claims, 308,060 questions answered …); always labelled "AI-extracted, pending review". Finished against the design review (23:41, release 9); the panel no longer pushes the page. |
 | Question atlas (`/knowledge/asked`) | 🟡 | Live since 22:21; about 115 scripted checks and every figure matched against the data (23:15); phone targets, cut-off names and the Back position fixed (release 8). |
 | Themes over time (`/knowledge/time`) | 🟡 | New in release 8: what each year holds, subject areas rising / steady / fading, concepts that rose and fell, compare up to five concepts. 34 scripted checks in three themes and two widths. |
-| Stage 3 ↔ stage 4 coverage for every file ("Extraction coverage") | ✅ data · 🟡 pages | The owner's request: every text shows whether its knowledge file exists and links to it; summary statistics per collection. The marker on reading pages is becoming one quiet line. |
+| Stage 3 ↔ stage 4 coverage for every file ("Extraction coverage") | ✅ data · ✅ pages | The owner's request: every text shows whether its knowledge file exists and links to it, with summary statistics per collection. Since release 9 the marker is one quiet line from the real index ("Knowledge file: extracted · 21 concepts · File and status →"), and every number on the coverage pages was checked against the tables. |
 | Talks, letters, books library, home page, About | 🟡 | Talks, letters, people, time and place, journeys, explore and My Atlas finished against the design review (23:37, release 9); talk transcripts open the verses they quote. The home page is being lightened (speed builder, step 2). |
 | Access lock: sign-in (Google, e-mail link), approval, administrators' page, server lock | ✅ lock · 🟡 flows | The lock is verified from outside after every release. Not yet tried live: a second person waiting/approved/blocked; e-mail sign-in. |
 | Design system and written design rules | 🟡 | Rules adopted after a full review (`docs/DESIGN_RULES.md`); being applied page by page. |
@@ -113,7 +113,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | Themes over time | **Finished 23:15, live in release 8.** `/knowledge/time`; checks of the Question atlas |
 | Speed | first search under 1.5 s; a small sign-in page; a lighter home page |
 | Reading pages | **Finished 23:05, live in release 8.** The design review's reader findings; smooth long chapters; no reflow when fonts arrive |
-| Knowledge and coverage | the one-line stage 4 marker; the names "Extraction coverage" and "Review status"; the review's knowledge findings |
+| Knowledge and coverage | **Finished 23:41, live in release 9.** The one-line stage 4 marker; the names "Extraction coverage" and "Review status"; the review's knowledge findings |
 | Talks, time and place, My Atlas | **Finished 23:37, live in release 9.** My Atlas, the globe and the constellation; the review's findings for talks, letters, people, time, place, explore |
 | Behaviour tests (started 22:45) | **Finished 23:31; a stage of every release since release 9.** 48 click-through tests over 47 tracker rows, all passing |
 
