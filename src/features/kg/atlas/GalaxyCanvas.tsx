@@ -40,7 +40,7 @@ const TAU = Math.PI * 2;
 const K_MIN = 0.7, K_MAX = 60;
 /** Label size: 13 px for the selected and the largest concepts; the others 11.5 px, and 12 px on a phone (R12). */
 const labelPx = (bold: boolean, small: boolean) => (bold ? 13 : small ? 12 : 11.5);
-const FONT = (bold: boolean, small: boolean) => `${bold ? 600 : 500} ${labelPx(bold, small)}px "Inter Variable", ui-sans-serif, system-ui, sans-serif`;
+const FONT = (bold: boolean, small: boolean) => `${bold ? 600 : 500} ${labelPx(bold, small)}px "Vani Diacritics Sans", "Inter Variable", ui-sans-serif, system-ui, sans-serif`;
 const sizeAt = (k: number) => Math.pow(k, 0.42); // points grow slower than the map, so zooming opens up space
 /** Radius in px at zoom 1 of a concept whose mentions sit at `t` (0…1) on the log scale between the least and the most mentioned. */
 export const starRadius = (t: number) => 1.5 + 9.5 * t * t;

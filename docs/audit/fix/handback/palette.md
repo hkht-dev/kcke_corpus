@@ -1,6 +1,6 @@
 # Hand-back — palette (Command palette, ⌘K)
 
-**State: done** (second builder, 05:50–08:10 UTC, 6 Dec 2026). The first builder was stopped at 05:36 UTC by a usage
+**State: done** (second builder, 05:50–08:10 UTC, 6 Dec 2026; follow-up run 08:56–09:06 UTC, see the last section). The first builder was stopped at 05:36 UTC by a usage
 limit; its edits are in the tree (save 22a5f58) and were judged, finished or taken out as below.
 
 Owned file: `src/components/CommandPalette.tsx`. Behaviour tests: `scripts/qa/flows/audit-palette.mjs` (new, 7 flows).
@@ -16,8 +16,8 @@ data; proof that the pre-test drops no match). All browser checks on a QA build 
 comparison. Both servers stopped 08:05.
 
 ## Counts
-Package findings: **5 fixed, 1 partly** (A1b-28 — its last part is done in the search generator and reaches the site
-at the next search build). Own findings from the reader pass: **palette-x1 … palette-x7, all fixed**.
+Package findings: **6 fixed** (A1b-28 closed in the follow-up run, with release 15's search data). Own findings:
+**palette-x1 … palette-x8, all fixed** (x8: `openPalette(words)` for the not-found page, follow-up run).
 
 ## Where the first builder stopped, and what was done with it
 - It had rewritten the palette: pages from the menu itself (`shell/nav.ts`), the five Explore views, commands, name
@@ -104,3 +104,37 @@ desktop 07:55 — 9/9 pass with the older `1.3-jump`, `1.3-command`, `13.5-palet
 5. Small, for search: once text is typed, `index/places.json` (26 KB) is fetched twice — by the palette (the query
    cache `usePlaces()` shares) and by the record table, which fetches it itself (`features/search/table.ts`). Harmless;
    the table could read the shared cache.
+
+## Follow-up run (08:56–09:06 UTC, 6 Dec 2026)
+
+Scratch `/tmp/claude-0/s/494554464780/scratchpad/b/palette` (`probe.cjs`: not-found → palette with words, desktop and
+phone; "dharmaksetre" rows). QA build of the tree on port 5534; port 5535 served a scratch copy of the tree
+(`proj/`, `src` copied, the rest linked) in which `NotFound.tsx` calls `openPalette` exactly as suggested to
+shell-features. Both servers stopped at the end.
+
+1. **A10a-22 point 2 (shell-features waits on palette) — palette-x8.** `CommandPalette.tsx` exports
+   `openPalette(words?: string)`: opens the palette with the words in its field, selected (typing replaces them, Enter
+   searches or takes the reference they make); blank or none → empty, as ⌘K; an already open palette's field takes
+   them. A small zustand store of the palette's own holds the words until the open dialog takes them (no change to
+   `src/lib/store.ts`); closing still empties the field. How to call it, with the suggested NotFound code (address parts
+   decoded, "-"/"_" as spaces, dots kept so "/bg2.13" stays a reference): appended to
+   `requests/shell-features--shell-header--A10a-22.md` (09:05). Checked on the scratch build, 1280 px and 375 px:
+   "/this-route-does-not-exist", "/krishna_consciousness/surrender" (See all 1,302 results), "/bg2.13" (Bg. 2.13 first,
+   Jump) — words in the field, all selected, focused; "x" typed replaced them; Esc, Ctrl+K → empty; no console errors.
+   `NotFound.tsx` itself not touched (shell-features' file).
+2. **The coordinator's check — passes.** With release 15's `public/pagefind/vani-songs.json` (generated 08:19 UTC;
+   0 rows "hari he" alone, 2 empty first lines as in the songs index): ⌘K "dharmaksetre" → first row "Dharmaksetre
+   Kuruksetre Haiya Ekatra · Śrīla Prabhupāda · ei / sthāne vartamān bahu yoddhāgaṇ", desktop and phone, no console
+   error.
+3. **A1b-28 → fixed.** Flow `13.5-palette-author` now also checks the songs' own first line beside the song (from the
+   songs index's `first`). Follow-up asked of search, not part of the finding's rows:
+   `requests/search--palette--A1b-28-author.md` — the full-text hit's excerpt of a song can quote the record's author
+   paragraph in the source spelling ("A.C. Bhaktivedanta Swami Prabh…"), on the search page as in the palette; best
+   mended at the index so the two stay alike (the palette shows excerpts as indexed, palette-x5).
+
+Flows on the real-tree build: desktop 09:01–09:04 — `13.5-palette-author`, `1.3-palette-menu`, `1.3-palette-refs`,
+`1.3-palette-commands`, `1.3-palette-place-first`, `1.3-palette-count`, `1.3-jump`, `1.3-command`, `13.5-palette-song`:
+9/9 pass; phone — `13.5-palette-author`, `1.3-palette-phone`: 2/2 pass. Whole-tree type check 09:03:53 UTC: 0 errors.
+No behaviour test for the not-found → palette words yet: it belongs with NotFound's change (shell-features' flow
+`audit-A10a-22-*`), e.g. visit "/krishna-consciousness", press "Search the corpus", expect the field to read
+"krishna consciousness".

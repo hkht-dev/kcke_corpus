@@ -311,7 +311,7 @@ export default function WhatsNew() {
                         </h3>
                         <span className="text-xs tabular-nums text-faint" data-fig-text="entry.syncedAt.time" data-value={e.syncedAt}>{time(e.syncedAt)}</span>
                       </header>
-                      <p className={cn("mt-1 text-xs font-semibold uppercase tracking-wide", mirror === "texts" ? "text-muted" : "text-accent")}>{mirror === "texts" ? "Source texts" : "Knowledge files"}</p>
+                      <p className={cn("label mt-1", mirror === "texts" ? "text-muted" : "text-accent")}>{mirror === "texts" ? "Source texts" : "Knowledge files"}</p>
                       {mirror === "knowledge" && <KgNotice compact className="mt-2 w-fit" />}
                       <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-muted">
                         <GitCommitHorizontal aria-hidden className="size-4 text-faint" />{e.commit ? <>commit <code className="rounded bg-raised px-1.5 py-0.5 font-mono text-xs text-ink" data-fig-text="entry.commit" data-value={e.commit}>{e.commit.slice(0, 7)}</code></> : "commit not recorded"}

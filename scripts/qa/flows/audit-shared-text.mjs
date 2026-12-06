@@ -319,4 +319,63 @@ export default [
       await other.close();
     },
   },
+  {
+    id: "audit-A3a-19-back-undoes-lens", rows: ["3.2"],
+    title: "Back undoes a change of the time lens's period on the same page (address, place and page kept), Forward brings it again, one more Back leaves the page",
+    async run(t) {
+      const { page } = t;
+      const chip = () => lensChip(page);
+      const label = async () => (await chip().getAttribute("aria-label")) ?? "";
+      const stored = () => page.evaluate(() => { try { return JSON.parse(localStorage.getItem("vani-lens") ?? "null")?.state ?? null; } catch { return null; } });
+      const panel = page.locator('div.vani-lens-pop[role="dialog"]');
+      /** choose the n-th single year in the panel and Apply; resolves once the chip names a new period and the step is written */
+      const choose = async (part) => {
+        const before = await label(), len = await page.evaluate(() => history.length);
+        await chip().click(); await panel.waitFor();
+        const years = panel.locator('[aria-label^="Single years"] button'), count = await years.count();
+        if (count < 4) throw new SkipFlow("the lens panel offers fewer than four single years");
+        await years.nth(Math.floor(count * part)).click();
+        await panel.getByRole("button", { name: "Apply" }).click();
+        await panel.waitFor({ state: "detached" });
+        await until(async () => (await label()) !== before, "the chip to name the period chosen");
+        await until(() => page.evaluate((l) => history.length === l + 1 && history.state?.vaniLens !== undefined, len), "one step added to the tab's history").catch(async () =>
+          t.expect(false, "one history entry added by Apply", `${await page.evaluate(() => history.length)} entries (were ${len})`, STORE));
+        return label();
+      };
+      const back = async (dir = -1) => { await page.evaluate((d) => history.go(d), dir); await page.waitForTimeout(400); };
+      await t.go("/");
+      await page.evaluate(() => localStorage.removeItem("vani-lens"));
+      await t.go("/lectures");
+      await page.locator("main h1").first().waitFor();
+      const all = await label();
+      t.expect(/all years/.test(all), "the lens off at the start", all, STORE);
+      await page.evaluate(() => window.scrollTo(0, 600)); await page.waitForTimeout(300);
+      const y0 = await page.evaluate(() => Math.round(window.scrollY));
+      t.step("/lectures: choose a year, Apply; then another year, Apply");
+      const first = await choose(1 / 3);
+      const second = await choose(2 / 3);
+      const s2 = await stored();
+      t.expect(first !== second && !!s2?.from, "two different periods chosen", `${first} / ${second}`, STORE);
+      t.step("Back: the first period again, on the same page");
+      await back();
+      await until(async () => (await label()) === first, `the chip to read “${first}” after Back`).catch(async () => t.expect(false, `the chip to read “${first}” after Back`, await label(), STORE));
+      t.expect(new URL(page.url()).pathname === "/lectures", "still on /lectures", page.url(), STORE);
+      const y1 = await page.evaluate(() => Math.round(window.scrollY));
+      t.expect(Math.abs(y1 - y0) <= 4, "the page kept its place", `${y1} (was ${y0})`, STORE);
+      t.step("Back: all years again");
+      await back();
+      await until(async () => /all years/.test(await label()), "the chip to read “all years” after a second Back").catch(async () => t.expect(false, "all years after a second Back", await label(), STORE));
+      t.expect(new URL(page.url()).pathname === "/lectures", "still on /lectures", page.url(), STORE);
+      const s0 = await stored();
+      t.expect(!s0?.from && !s0?.to, "the stored lens cleared too (every tab follows)", JSON.stringify(s0), STORE);
+      t.step("Forward: the first period again");
+      await back(1);
+      await until(async () => (await label()) === first, `the chip to read “${first}” after Forward`).catch(async () => t.expect(false, `the chip to read “${first}” after Forward`, await label(), STORE));
+      t.step("Back twice: all years, then the page before");
+      await back(); await back();
+      await until(() => new URL(page.url()).pathname === "/", "Back to leave /lectures for the page before").catch(() => t.expect(false, "the page before (/) after the last Back", page.url(), STORE));
+      const s3 = await stored();
+      t.expect(!s3?.from && !s3?.to, "all years kept on leaving", JSON.stringify(s3), STORE);
+    },
+  },
 ];

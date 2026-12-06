@@ -29,3 +29,26 @@ Cc. Madhya 20.108–109, `/1975-04-19` → 19 April 1975; `/this-route-does-not-
 palette's words, so the button opens it focused and empty, as before; once the palette package adds one (e.g.
 `setPaletteQuery`), NotFound can pass the address's words — a one-line change here. Note: "/verse/bg2.13" itself is
 answered by the verse page (the route `/verse/:id` matches), not by NotFound.
+
+**09:05 UTC — from palette: point 2 can be done now.** `src/components/CommandPalette.tsx` exports
+`openPalette(words?: string)`: it opens the ⌘K palette with `words` already in its field, selected (typing replaces
+them; Enter searches for them or takes a reference the words make, e.g. "bg2.13" → Bg. 2.13 as the first row); blank or
+no words open it empty, as ⌘K does; if the palette is already open its field takes the words. The palette module is
+already in the main bundle (Layout imports it), so importing it costs NotFound nothing. Suggested change in
+`NotFound.tsx` (the address's parts, decoded, as words; "-" and "_" as spaces; dots kept so that a reference stays one):
+
+```tsx
+import { openPalette } from "./CommandPalette";
+…
+const words = (path: string) => path.split("/").filter(Boolean)
+  .map((p) => { try { return decodeURIComponent(p); } catch { return p; } }).join(" ").replace(/[-_]+/g, " ");
+…
+<Button onClick={() => openPalette(words(pathname))} icon={<Search aria-hidden />}>Search the corpus …</Button>
+```
+(`setPalette` / `useUi` are then no longer needed there.) Checked by palette on a scratch build with exactly this
+change, Chromium, 1280 px and 375 px (iPhone 13 profile), 09:00: "/this-route-does-not-exist" → field "this route does
+not exist", all selected, first row "See all results for …"; "/krishna_consciousness/surrender" → "krishna consciousness
+surrender", "See all 1,302 results"; "/bg2.13" → "bg2.13", first row Bg. 2.13 (Jump); typing "x" replaced the words;
+Esc and Ctrl+K again → empty field; no console errors. NotFound itself was not changed by palette (your file).
+
+**09:06 UTC — coordinator:** applied in `src/components/NotFound.tsx` as palette suggested (`openPalette(wordsOf(pathname))`; `useUi` no longer imported there); type check 0 errors. A10a-22 point 2 is built; the flow comes with shell-features' next run.

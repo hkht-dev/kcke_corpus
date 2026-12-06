@@ -30,7 +30,7 @@ const STRIP_TOP = AXIS_H + EV_H + 2, LANES_TOP = STRIP_TOP + STRIP_H + GAP + 2;
 const DOT_PX = 7, PILL_PX = 84;                        // pixels per day at which bars become dots, and dots become titled labels
 const PILL_H = 16, PILL_STEP = 18;
 const YEARS = Array.from({ length: 31 }, (_, i) => 1947 + i);
-const FONT = "'Inter Variable', ui-sans-serif, system-ui, sans-serif";
+const FONT = "'Vani Diacritics Sans', 'Inter Variable', ui-sans-serif, system-ui, sans-serif"; // --font-sans: the IAST letters from the small cut (A9c-03)
 /** Bar widths in days: the narrowest of these that is at least three pixels wide. */
 const BIN_LADDER = [1, 2, 3, 7, 14, 28, 56, 84, 112, 168, 224, 336];
 const binDaysFor = (pxDay: number) => BIN_LADDER.find((b) => b * pxDay >= 3) ?? BIN_LADDER[BIN_LADDER.length - 1];

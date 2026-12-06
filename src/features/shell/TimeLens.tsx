@@ -745,7 +745,7 @@ function LensPopover({ anchor, onClose }: { anchor: RefObject<HTMLElement | null
 
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div id={titleId} className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Time lens</div>
+          <div id={titleId} className="eyebrow">Time lens</div>
           <div className="mt-0.5 truncate font-display text-2xl font-semibold tracking-tight text-ink">{period ? lensLabel(period.from, period.to) : "All years"}</div>
         </div>
         <button type="button" onClick={() => onClose(true)} aria-label="Close the time lens" className="-mr-1 -mt-1 grid size-8 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-[var(--hover)] hover:text-ink max-sm:-mr-2.5 max-sm:-mt-2.5 max-sm:size-11 pointer-coarse:size-11">

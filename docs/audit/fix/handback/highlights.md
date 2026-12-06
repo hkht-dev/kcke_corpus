@@ -99,3 +99,43 @@ Every status line is in `docs/audit/fix/status/highlights.jsonl`. Type check of 
 ## Next (suggested)
 Paragraph highlight button once reader-verse adds it; `data-cite-source` on talk pages (talks-ui) would add the place
 to talk citations.
+
+## Follow-up run — 6 Dec 2026, 08:50–09:05 UTC
+Scratch `/tmp/claude-0/s/494554464780/scratchpad/b/highlights`, port 5530 (5531 not used). **Result now: 17 findings,
+17 fixed** (A9b-33 closed; A13-19 was already closed after the songs answer). No database change.
+
+**framer-motion out of the always-loaded frame (shell-header's A9c-09, request answered).** No file of the package
+imports framer-motion any more:
+- `SelectionToolbar.tsx`: toolbar, pop-up and toast come in with CSS transitions (`starting:`; toolbar rises 6 px and
+  grows from 94 % in 0.2 s, transform origin following the side it sits on; pop-up 0.16 s; toast 0.18 s);
+  `useReducedMotion` removed (index.css's reduced-motion rule makes them instant). The way out is kept: new
+  `src/features/highlights/presence.ts` (`useLeaving(value, ms)`) keeps the last toolbar / pop-up / toast for
+  0.1–0.18 s, `inert` and click-through, while it fades; a leaving pop-up no longer listens for Esc or clicks.
+- `QuoteCard.tsx` (lazy): CSS entrance, and on the shared `useModal` (design-ui's A9b-31, request answered): focus to
+  the close button (`data-autofocus`, 44 px on a phone) and kept inside, Esc and the phone's Back close, page behind
+  inert and not scrolling, focus returned; the panel is the `role=dialog aria-modal` element, named by its heading.
+- `HighlightsPage.tsx` (lazy): toast on CSS + `useLeaving`.
+- Checked: scratch build 08:59 UTC — static import closure of `index-*.js` and `Site-*.js` (`scripts/qa/chunkgraph.py`)
+  holds no framer chunk; fresh browser on `/me/highlights` and `/search` fetches no `AnimatePresence`/`proxy`/`es-`
+  chunk. A verse page still fetches framer through its own lazy page chunks (VersePage, KnowledgePanel,
+  RelatedVerses; also LecturePage, LetterPage, MePage …) — other packages, not the frame. Playwright script
+  (`t/m1.cjs`, desktop, and with reduced motion): toolbar opacity 1 after its transition (1 at once and transitions 0 s
+  with reduced motion), "h" → first button, ArrowRight + Enter → stored green, toolbar fades then is removed, pop-up
+  opens on a click and closes with Esc, delete → toast → Undo restores → toast fades; share card: focus, 15 × Tab
+  inside, main inert, overflow hidden, Esc closes, nothing inert after, address unchanged; list-page toast; no page or
+  console error. Flows 8.5-highlight, 1.5-share, audit-hl-A7b-01 (desktop only, as before), audit-hl-A7b-42,
+  audit-hl-A7b-25, audit-me-A7b-22-highlights-card pass desktop and `--mobile`. Smoke `/me/highlights`,
+  `/verse/BG_2_13`: 3 themes desktop + phone pass. Shared type check 09:03:53 UTC: 0 errors.
+- New behaviour test `audit-hl-A9b-31-quote-card` in `scripts/qa/flows/audit-highlights.mjs` (toolbar fully shown;
+  share card modal: focus, Tab kept, page inert, Esc) — passes desktop and phone (phone run 3 times).
+
+**A9b-33 → fixed.** Reader-verse built "Highlight paragraph n" on `api.ts` `highlightElement` (checked: focus +
+Enter on paragraph 2 of /verse/BG_2_13 stores it with section "purport" and paints it); explore made the words bubble
+chart one Tab stop with arrows. Left (noted in the status line): no colour choice on the paragraph button itself.
+
+**Requests answered this run:** `highlights--shell-header--A9c-09.md`, `highlights--design-ui--A9b-31.md`. All five
+`highlights--*` requests now carry an answer. The three requests this package wrote are all answered "done".
+
+**Not checked:** a real phone; Safari/Firefox (`@starting-style` needs Safari 17.5 / Firefox 129 — older browsers
+simply show the toolbar without the entrance; nothing else depends on it). Focus after closing the share card goes
+back to where it was when the card opened — after a mouse share that is the page itself (as before).

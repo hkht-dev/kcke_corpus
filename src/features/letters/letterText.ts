@@ -266,3 +266,43 @@ export function reflow(text: string): Block[] {
   }
   return blocks;
 }
+
+/* ---------- a passage named by the knowledge layer ----------
+   The knowledge layer names the place of a passage in a letter by the file's own paragraphs (scripts/build_kg.py,
+   source_passages): "b3" is the 3rd piece of `body_text` cut at its blank lines, "ps" the `postscript`. The page prints
+   every character of both in the file's order (see the head of this file), so a place is found by counting: the letters
+   and digits of the file before the passage, and the same count over the parts of the page in reading order. */
+export type LetterPart = "address" | "salutation" | "closing" | "after" | "postscript";
+/** p<n>: the page's paragraph n (LetterBody's ids, through the postscript); else the part of the letter that begins it. */
+export type LetterPlace = { block: number } | { part: LetterPart };
+const countable = (s: string) => s.replace(/[^\p{L}\p{N}]+/gu, "").length;
+export function passagePlaceIn(raw: RawLetter, p: ParsedLetter, where: string): LetterPlace | null {
+  const bodyText = (raw.body_text ?? "").replace(/\r/g, "");
+  let at: number;
+  const m = /^b(\d+)$/.exec(where);
+  if (m) {
+    const paras = bodyText.split(/\n\s*\n/);
+    const n = Number(m[1]);
+    if (n < 1 || n > paras.length || !countable(paras[n - 1])) return null;
+    at = countable(paras.slice(0, n - 1).join(""));
+  } else if (where === "ps") {
+    if (!countable(raw.postscript ?? "")) return null;
+    at = countable(bodyText);
+  } else return null;
+  const body = reflow(p.body);
+  const slots: [LetterPlace, string][] = [
+    ...p.address.map((l): [LetterPlace, string] => [{ part: "address" }, l]),
+    [{ part: "salutation" }, p.salutation ?? ""],
+    ...body.map((b, i): [LetterPlace, string] => [{ block: i + 1 }, b.lines.join(" ")]),
+    [{ part: "closing" }, [p.closing ?? "", ...p.signature, p.typist ?? ""].join(" ")],
+    [{ part: "after" }, p.after ?? ""],
+    ...(p.postscript ? reflow(p.postscript) : []).map((b, i): [LetterPlace, string] => [{ block: body.length + i + 1 }, `${i === 0 ? p.psLabel ?? "" : ""} ${b.lines.join(" ")}`]),
+  ];
+  let start = 0;
+  for (const [place, text] of slots) {
+    const n = countable(text);
+    if (n && at < start + n) return place;
+    start += n;
+  }
+  return null;
+}

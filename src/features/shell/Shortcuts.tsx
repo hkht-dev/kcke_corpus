@@ -547,13 +547,13 @@ function HelpOverlay({ onClose, onRun }: { onClose: () => void; onRun: (s: Short
           <div className="gap-x-6 sm:columns-2">
             {here.length > 0 && (
               <section aria-label="On this page" className="mb-4 break-inside-avoid">
-                <h3 className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent max-sm:text-xs">On this page</h3>
+                <h3 className="label px-2 pb-1 text-accent">On this page</h3>
                 <ul>{here.map((k) => <li key={k.label} className={ROW}><span className="min-w-0 text-pretty">{k.label}</span><Keys s={k} off={off} /></li>)}</ul>
               </section>
             )}
             {groups.map(({ group, items }) => (
               <section key={group} aria-label={group} className="mb-4 break-inside-avoid">
-                <h3 className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-faint max-sm:text-xs">{group}</h3>
+                <h3 className="label px-2 pb-1">{group}</h3>
                 <ul>
                   {items.map((s) => (
                     <li key={s.id}>

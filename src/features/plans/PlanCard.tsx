@@ -118,7 +118,7 @@ export function PlanCard({ plan, proseTitles }: { plan: Plan; proseTitles?: Reco
       </div>
       {!view || !parts ? <div aria-hidden className="mt-4 h-16 animate-pulse rounded-xl bg-raised" /> : (
         <>
-          <Bar st={view.st} unit={parts.unit} />
+          <Bar st={view.st} unit={parts.unit} color={plan.text === DAYS_TEXT ? "var(--ink)" : isProseText(plan.text) ? "var(--c-books)" : "var(--c-verses)"} />
           <p className="mt-2 text-sm text-ink" aria-live="polite">{standingWords(view.st, parts.unit, view.sch.days)}</p>
           <div className="mt-3">
             <Next plan={plan} parts={parts} per={view.per} st={view.st} day={view.st.day} />
@@ -164,14 +164,15 @@ function standingWords(st: Standing, [one, many]: [string, string], days: number
 }
 
 /** Read so far, on a linear scale, with a mark where the plan stands at the end of today. */
-function Bar({ st, unit: [, many] }: { st: Standing; unit: [string, string] }) {
+/** `color`: the collection of the text (design rule R2: verses, books; "On this day" belongs to none and is drawn in ink) */
+function Bar({ st, unit: [, many], color }: { st: Standing; unit: [string, string]; color: string }) {
   const pct = (n: number) => (st.total ? (n / st.total) * 100 : 0);
   const showDue = st.state !== "finished" && st.state !== "not-begun";
   return (
     <div className="mt-4">
       <div role="img" aria-label={`${nf(st.read)} of ${nf(st.total)} ${many} read${showDue ? `; by the end of today the plan asks for ${nf(st.dueToday)}` : ""}.`}
         className="relative h-2.5 overflow-visible rounded-full bg-raised">
-        <span className="absolute inset-y-0 left-0 rounded-full bg-accent" style={{ width: `${pct(st.read)}%`, minWidth: st.read ? 4 : 0 }} />
+        <span className="absolute inset-y-0 left-0 rounded-full" style={{ background: color, width: `${pct(st.read)}%`, minWidth: st.read ? 4 : 0 }} />
         {showDue && <span aria-hidden title="Where the plan stands at the end of today" className="absolute -inset-y-1 w-0.5 rounded-full bg-ink" style={{ left: `calc(${pct(st.dueToday)}% - 1px)` }} />}
       </div>
       <p className="mt-1.5 flex flex-wrap justify-between gap-x-3 text-xs tabular-nums text-faint">

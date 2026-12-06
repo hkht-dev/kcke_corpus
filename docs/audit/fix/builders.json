@@ -64,10 +64,11 @@
   "note": "24 fixed, 5 partly (A9c-05, A10b-39, A10c-07, A4a-36, U4); A11-10 fixed: src/features/search/stem.ts (Pagefind 1.6 stemmer, 93,369 words) + pagefind.ts preloads the stem's chunks — same count after reload; left: queries needing more than 8 chunks; for the coordinator: remove phoneKnown 'search' from scripts/qa/design_routes.cjs; foreign edit docs/SEARCH_NOTES.md"
  },
  "palette": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 08:57",
   "runs": 3,
-  "note": "5 fixed, 1 partly (A1b-28: rest in build_search.mjs — after the search build ⌘K 'dharmaksetre' reads the song's first line); palette-x1..x7 fixed; flows audit-palette.mjs (desktop 9/9, phone 10/10); foreign: runShortcut in shell/Shortcuts.tsx (notice to shell-features)"
+  "note": "follow-up: openPalette(words) exported for NotFound (note to shell-features in A10a-22 request); dharmaksetre check passes with release 15 data; A1b-28 fixed; follow-up request to search on song excerpt author spelling",
+  "ended": "06 Dec 09:05"
  },
  "sem": {
   "state": "handed-back",
@@ -159,10 +160,11 @@
   "note": "4 fixed, 6 partly, 10 needs-owner, 6 deferred; server lock fails closed (A8a-01); server suite 162/162, browser lock suite to run at release; owner steps docs/OWNER_STEPS_LOCK_SERVER.md"
  },
  "highlights": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 08:57",
   "runs": 2,
-  "note": "15 fixed, 2 partly (A13-19 songs 44 px controls, A9b-33 reader-verse/explore — requests written); A7b-01 AI text kept as a study note everywhere, A7b-11 highlights tied to the account; release note: highlight colours Yellow, Green, Blue, Magenta; owner: credit wording on song share cards"
+  "note": "follow-up: framer-motion removed from all highlights files (CSS starting: + presence.ts way out); QuoteCard on useModal; A9b-33 fixed; requests A9c-09 and A9b-31 answered; new flow audit-hl-A9b-31-quote-card; 17/17 fixed",
+  "ended": "06 Dec 09:06"
  },
  "pipeline": {
   "state": "handed-back",

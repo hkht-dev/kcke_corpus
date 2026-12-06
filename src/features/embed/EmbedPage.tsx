@@ -151,7 +151,7 @@ function EmbedStudio() {
       <section ref={top} aria-labelledby="embed-build" className="scroll-mt-24">
         <SectionTitle id="embed-build" eyebrow="Configurator" title="Build an embed" lede="Type a reference the way you would cite it, or paste the address of a letter or talk from this site." />
         <div className="card p-4 sm:p-6">
-          <label htmlFor="embed-ref" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-faint">Reference</label>
+          <label htmlFor="embed-ref" className="label mb-1.5 block">Reference</label>
           <div className="relative">
             <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-faint" />
             <input id="embed-ref" ref={input} value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} autoComplete="off" autoCapitalize="off"
@@ -228,7 +228,7 @@ function EmbedStudio() {
               <table className="w-full min-w-[34rem] text-left text-sm">
                 <caption className="sr-only">Options of the embed script and the matching address parameters</caption>
                 <colgroup><col className="w-[12rem]" /><col className="w-[10.5rem]" /><col /></colgroup>
-                <thead className="border-b border-line bg-raised/50 text-xs uppercase tracking-wider text-faint">
+                <thead className="label border-b border-line bg-raised/50">
                   <tr><th scope="col" className="px-4 py-2.5 font-semibold">Attribute</th><th scope="col" className="px-4 py-2.5 font-semibold">Values</th><th scope="col" className="px-4 py-2.5 font-semibold">What it does</th></tr>
                 </thead>
                 <tbody className="divide-y divide-line">
