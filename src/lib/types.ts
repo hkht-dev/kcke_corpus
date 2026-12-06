@@ -97,7 +97,18 @@ export interface LetterStub {
 /** index/books.json */
 export interface ProseBook {
   code: string; title: string; words: number;
-  chapters: { id: string; n: number | null; title: string; wc: number }[]; // id = file stem, e.g. POY_CH05
+  chapters: ProseChapterStub[]; // id = file stem, e.g. POY_CH05
+}
+export interface ProseChapterStub {
+  id: string; n: number | null; title: string; wc: number;
+  /** Only on a piece that somebody else wrote (a foreword by the publishers, a newspaper article reprinted in the book …)
+   *  while its source file carries Śrīla Prabhupāda's authorship for the whole book: who wrote it, as the text itself
+   *  says. From the reviewed list scripts/overrides/authorship.json, checked against the text at every build. */
+  by?: string;
+  /** … the authority code to show instead of the file's own (A1, D1, S3, S5) */
+  tier?: string;
+  /** … and one sentence saying how the text shows it ("The text is signed “—The Publishers”.") */
+  byNote?: string;
 }
 
 /** index/places.json */

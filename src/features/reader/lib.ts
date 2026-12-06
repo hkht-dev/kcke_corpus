@@ -4,7 +4,7 @@ import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-quer
 import { create } from "zustand";
 import type { CiteCounts, RawVerse, VerseChapter, VerseStub, VerseToc } from "@/lib/types";
 import { corpusUrl, getJSON, indexUrl } from "@/lib/data";
-import { BOOK_TITLES, divisionKey, fold, rawPath, verseLabel } from "@/lib/refs";
+import { BOOK_TITLES, divisionKey, rawPath, verseLabel } from "@/lib/refs";
 import { authorityOf } from "@/components/AuthorityBadge";
 
 /* ------------------------------------------------------------------ ids */
@@ -135,159 +135,9 @@ export function useResolvedVerse(id?: string | null, enabled = true) {
 export const verseQuery = (id: string) => ({ queryKey: ["raw", rawPath.verse(id)], queryFn: () => getJSON<RawVerse>(corpusUrl(rawPath.verse(id))), staleTime: Infinity });
 
 /* ------------------------------------------------------------------ living word-for-word */
-export interface Syn { word: string; meaning: string }
-export function parseSynonyms(v: Pick<RawVerse, "synonyms_text" | "synonyms">): Syn[] {
-  const t = (v.synonyms_text ?? "").trim();
-  if (t) {
-    const out: Syn[] = [];
-    for (const part of t.split(/;\s*(?=\*[^*]+\*\s*(?:—|–|--))/)) {
-      const m = part.match(/^\s*\*([^*]+)\*\s*(?:—|–|--)+\s*([\s\S]*)$/);
-      if (m) out.push({ word: m[1].trim(), meaning: m[2].trim() });
-      else if (out.length) out[out.length - 1].meaning += `; ${part.trim()}`;
-    }
-    if (out.length) {
-      const last = out[out.length - 1];
-      last.meaning = last.meaning.replace(/[.;]\s*$/, "");
-      return out;
-    }
-  }
-  return Object.entries(v.synonyms ?? {}).map(([word, meaning]) => ({ word, meaning: String(meaning) }));
-}
-export const foldKey = (s: string) => fold(s).replace(/[^a-z]/g, "");
-export interface Tok { text: string; key: string | null; i: number }
-/** Split verse lines into word tokens (key = folded letters, i = running word index) and separators (key null). */
-export function tokenizeLines(text: string): { lines: Tok[][]; keys: string[] } {
-  const keys: string[] = [];
-  const lines = text.replace(/\r/g, "").split("\n").map((line) =>
-    line.split(/([\s\-—–]+|[.,;:!?'"‘’“”()[\]|/]+)/).filter(Boolean).map((text): Tok => {
-      const k = foldKey(text);
-      if (!k) return { text, key: null, i: -1 };
-      keys.push(k);
-      return { text, key: k, i: keys.length - 1 };
-    }));
-  return { lines, keys };
-}
-function near(tok: string, part: string): boolean {
-  if (tok === part) return true;
-  if (part.endsWith("ah") && tok === `${part.slice(0, -2)}o`) return true; // visarga sandhi: paraḥ → paro, yataḥ → yato
-  const max = Math.max(tok.length, part.length), min = Math.min(tok.length, part.length);
-  if (min < 2) return false;
-  let n = 0;
-  while (n < min && tok[n] === part[n]) n++;
-  return n >= Math.max(2, max <= 5 ? max - 1 : max - 2); // differs only in a sandhi ending
-}
-function affix(tok: string, part: string): boolean {
-  if (part.length < 4) return false;
-  if (tok.length > part.length && tok.startsWith(part.slice(0, -1))) return true; // yayātmā ← yayā
-  return tok.length >= part.length - 1 && tok.endsWith(part.slice(1));             // …ātmā, 'smin ← asmin
-}
-/** One place a synonym can sit in the verse: consecutive verse-word indexes (a compound may span several words). */
-type Occ = number[];
-/** `alt`: the places are alternatives (the same word several times in the verse) rather than the members of a compound.
- *  `stage`: how they were found — 0 the compound as consecutive words or as one word, 1 an exact word, 2 a word differing
- *  only in its sandhi ending, 3 a word the synonym is fused into. Up to 2 the verse word is the synonym, whole. */
-interface Found { occ: Occ[]; alt: boolean; stage: 0 | 1 | 2 | 3 }
-/** Where a synonym could sit, tried in that order and stopping at the first stage that finds anything. */
-function candidates(parts: string[], keys: string[]): Found {
-  const one = (test: (k: string) => boolean): Occ[] => keys.flatMap((k, i) => (test(k) ? [[i]] : []));
-  const joined = parts.join(""), alt = parts.length === 1;
-  if (parts.length > 1) {
-    const runs: Occ[] = [];
-    for (let i = 0; i + parts.length <= keys.length; i++) if (parts.every((p, j) => near(keys[i + j], p))) runs.push(parts.map((_, j) => i + j));
-    const all = [...runs, ...one((k) => near(k, joined))].sort((x, y) => x[0] - y[0]);
-    if (all.length) return { occ: all, alt: true, stage: 0 };
-  }
-  const cands = [...new Set([joined, ...parts])].filter(Boolean);
-  let occ = one((k) => cands.includes(k));
-  if (occ.length) return { occ, alt, stage: 1 };
-  occ = one((k) => cands.some((c) => near(k, c)));
-  if (occ.length) return { occ, alt, stage: 2 };
-  return { occ: one((k) => cands.some((c) => affix(k, c))), alt, stage: 3 };
-}
-/** Positions (or null) → which of them form the longest run that never steps backwards. Two glosses of the same word
- *  cannot both stand on one verse word, so for them the run must move forward. */
-function inOrder(pos: (number | null)[], word: string[]): boolean[] {
-  const len = pos.map(() => 0), from = pos.map(() => -1);
-  let best = -1;
-  for (let i = 0; i < pos.length; i++) {
-    const at = pos[i];
-    if (at == null) continue;
-    len[i] = 1;
-    for (let j = 0; j < i; j++) {
-      const pj = pos[j];
-      if (pj != null && (pj < at || (pj === at && word[j] !== word[i])) && len[j] + 1 > len[i]) { len[i] = len[j] + 1; from[i] = j; }
-    }
-    if (best < 0 || len[i] > len[best]) best = i;
-  }
-  const keep = pos.map(() => false);
-  for (let i = best; i >= 0; i = from[i]) keep[i] = true;
-  return keep;
-}
-/** Could `part` be hidden inside `tok` by sandhi? Loose on purpose: only ever asked about the few words between two fixed points. */
-const fused = (tok: string, part: string) => part.length >= 2 && tok !== part
-  && (tok.includes(part) || (part.length >= 3 && (tok.includes(part.slice(1)) || tok.includes(part.slice(0, -1)))));
-
-/** For every synonym, the verse-word indexes it corresponds to (sandhi-tolerant, best effort), plus the reverse map.
- *  The word-for-word follows the order of the verse, so after finding where each synonym *could* sit (see `candidates`):
- *  · the synonyms with a single possible place — taken in the longest run that never steps backwards — are fixed points;
- *  · a word that occurs several times (ca, na, tat…) is tied to the occurrence between its neighbours' fixed points,
- *    the n-th gloss of it to the n-th occurrence there;
- *  · a synonym that found no word of its own, or only one that an equal gloss already stands on, is looked for inside
- *    the sandhi-joined words of that same stretch (ca + eva + aham → caivāham). */
-export function matchSynonyms(syns: Syn[], keys: string[]): { bySyn: number[][]; byTok: number[][] } {
-  const parts = syns.map((s) => s.word.split(/[\s\-—–]+/).map(foldKey).filter(Boolean));
-  const word = parts.map((p) => p.join(" "));
-  const found = parts.map((p) => candidates(p, keys));
-  const glosses = new Map<string, number>();
-  word.forEach((w, i) => { if (found[i].alt) glosses.set(w, (glosses.get(w) ?? 0) + 1); });
-  // verse words that are some synonym, whole (and which one): a fused word is never one of these
-  const wholeOf = new Map<number, string>();
-  found.forEach((f, i) => { if (f.stage <= 2) for (const o of f.occ) for (const t of o) if (!wholeOf.has(t)) wholeOf.set(t, word[i]); });
-  const open = (t: number, w: string) => !wholeOf.has(t) || wholeOf.get(t) === w;
-  // a word glossed more often than it was found: its other occurrences are altered or fused by sandhi (aham … 'ham … svadhāham)
-  found.forEach((f, i) => {
-    const p = parts[i][0], want = glosses.get(word[i]) ?? 0;
-    if (!f.alt || parts[i].length !== 1 || f.stage > 2 || f.occ.length >= want) return;
-    const have = new Set(f.occ.map((o) => o[0]));
-    const add = (test: (k: string) => boolean) => keys.forEach((k, t) => { if (!have.has(t) && open(t, word[i]) && test(k)) { have.add(t); f.occ.push([t]); } });
-    if (f.stage === 1) add((k) => near(k, p));
-    if (f.occ.length < want) add((k) => affix(k, p));
-    f.occ.sort((x, y) => x[0] - y[0]);
-  });
-
-  const anchor = inOrder(found.map((f) => (f.alt && f.occ.length === 1 ? f.occ[0][0] : null)), word);
-  // the stretch of the verse each synonym must fall in: from the fixed point before it to the fixed point after it
-  const lo: number[] = [], hi: number[] = [], since: number[] = [];
-  for (let i = 0, at = -1, last = -1; i < syns.length; i++) { lo[i] = at; since[i] = last; if (anchor[i]) { at = found[i].occ[0][found[i].occ[0].length - 1]; last = i; } }
-  for (let i = syns.length - 1, at = keys.length; i >= 0; i--) { hi[i] = at; if (anchor[i]) at = found[i].occ[0][0]; }
-  const stands = new Set<string>();      // "word@verse-word" of every fixed point
-  found.forEach((f, i) => { if (anchor[i]) stands.add(`${word[i]}@${f.occ[0][0]}`); });
-
-  const hidden = (i: number): number[] => {
-    const free: number[] = [];
-    for (let t = Math.max(0, lo[i]); t <= Math.min(keys.length - 1, hi[i]); t++) if (!wholeOf.has(t)) free.push(t);
-    if (!free.length || free.length > 5) return [];
-    return free.filter((t) => parts[i].some((p) => fused(keys[t], p)));
-  };
-  const bySyn = found.map((f, i) => {
-    if (!f.alt || anchor[i]) return f.occ.flat();
-    const inside = f.occ.filter((o) => o[0] >= lo[i] && o[o.length - 1] <= hi[i] && !stands.has(`${word[i]}@${o[0]}`));
-    if (inside.length > 1) {
-      // the same word several times in this stretch: n-th gloss ↔ n-th occurrence; the last gloss also takes what is left over
-      let rank = 0, later = 0;
-      for (let j = since[i] + 1; j < syns.length && !anchor[j]; j++) if (j !== i && word[j] === word[i] && found[j].alt) { if (j < i) rank++; else later++; }
-      if (rank >= inside.length) return inside[inside.length - 1];
-      return later ? inside[rank] : inside.slice(rank).flat();
-    }
-    if (inside.length === 1) return inside[0];
-    // nothing of its own in this stretch: no match at all, or only words outside it / already stood on by an equal gloss
-    if (!f.occ.length || (glosses.get(word[i]) ?? 0) > 1) { const h = hidden(i); if (h.length) return h; }
-    return f.occ.flat();
-  });
-  const byTok: number[][] = keys.map(() => []);
-  bySyn.forEach((hits, si) => { for (const t of hits) byTok[t].push(si); });
-  return { bySyn, byTok };
-}
+/* The parser of the word-for-word list and its matching to the verse line live in ./wordforword — a file without
+   imports, so that the checks over every verse of the corpus can run it as it stands. */
+export { foldKey, matchSynonyms, parseSynonyms, plainTerm, tokenizeLines, type Syn, type Tok } from "./wordforword";
 export const isBengali = (s: string) => /[ঀ-৿]/.test(s);
 
 /* ------------------------------------------------------------------ misc */

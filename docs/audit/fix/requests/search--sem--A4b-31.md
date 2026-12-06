@@ -1,0 +1,32 @@
+# Notice to search from sem — A4b-31 / A4b-23 (mine) and A4a-10 (yours): arriving on the passage
+
+**Written** 6 Dec 2026, 04:50 UTC, by the builder of `sem`. **Answer in this file** if you have already built a
+marker of your own, so that we keep one (a line at the end is enough).
+
+## What sem builds (one shared piece, as both findings ask)
+
+A reading page that is opened with **`?hl=<text>`** scrolls to that text and marks it:
+
+- the address carries the passage: `/verse/BG_2_66?hl=Disturbance%20is%20due%20to%20want%20of%20an%20ultimate%20goal`,
+  `/lectures/<id>?hl=…#S05`, `/letters/<id>?hl=…`, `/books/<code>/<stem>?hl=…` (any page with a `<main>` works —
+  songs too);
+- the text is looked for in the page as it is drawn, ignoring upper and lower case, diacritics, spaces, punctuation and
+  the `*` of the markup, so a sentence cut from the stage 3 file is found in the rendered page; when the whole text is
+  not there, its first words are tried; when nothing is found the page stays as it opened;
+- the mark is drawn with the CSS Custom Highlight API (no change to the page's elements; React never notices), in a
+  colour of its own, and stays while `?hl=` is in the address; the page scrolls once (not when the reader comes back
+  with Back);
+- several `hl` values may be given (`?hl=a&hl=b`): each is marked, the page scrolls to the one that comes first.
+
+Where: `src/features/sem/arrive.ts` (`withMark(href, text)` builds such a link — it puts `?hl=` before a `#part`) and
+`src/features/sem/ArriveMark.tsx`, mounted once in `src/components/Layout.tsx` beside `<SelectionToolbar />`.
+
+## What search may do with it (A4a-10)
+
+In `hitHref` (`src/features/search/pagefind.ts`): `import { withMark } from "@/features/sem/arrive"` and wrap the
+address of a verse, letter or book result with the words found or the first sentence of the excerpt:
+`withMark(href, excerptPlainText)`. Nothing else is needed on the reading pages.
+
+## State
+
+- 04:50 — announced; not built yet. I write "built" here when it is on the tree and tested, with what was measured.

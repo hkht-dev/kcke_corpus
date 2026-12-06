@@ -11,7 +11,8 @@ import { fold, to, verseLabel } from "@/lib/refs";
 import { Inline, VerseRef } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import { FamilyMark } from "@/features/kg/FamilyMark";
-import { conceptFamily, domainSlug, familiesOf, humanize, partNoun, qAnchor, type KgView, type SectionKey } from "./kgview";
+import { conceptFamily, domainSlug, doorAnswer, familiesOf, humanize, onceNote, partNoun, qAnchor, type ConceptRow, type KgView, type SectionKey } from "./kgview";
+import { useConceptDoor, useDoors } from "./door";
 
 export interface SectionCtx {
   kind: KgKind; id: string;
@@ -172,38 +173,60 @@ function KeyPoints({ v, c }: { v: KgView; c: SectionCtx }) {
   );
 }
 
+/** One concept as a chip. A link only when the page knows the concept has a page of its own (door.ts): the concepts the
+    extraction recorded once have none, and their chip is the chip alone — dashed, with nothing to follow. */
+function ConceptChip({ x, kind, noun, onHot, onAnswer }: { x: ConceptRow; kind: KgKind; noun: string; onHot: (id: string | null) => void; onAnswer: (x: ConceptRow, has: boolean | null) => void }) {
+  const fam = conceptFamily(x.type);
+  const type = humanize(x.type).toLowerCase() || "concept";
+  const { door, busy, props } = useConceptDoor(x.id, x.page, (has) => onAnswer(x, has));
+  const none = door === "none";
+  return (
+    <a {...props} data-door={door} title={none ? `${x.label} — ${type}; ${onceNote(kind)}` : `${x.label} — ${type}`}
+      onMouseEnter={() => onHot(x.id)} onMouseLeave={() => onHot(null)} onFocus={() => onHot(x.id)} onBlur={() => onHot(null)}
+      className={cn("inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-colors max-sm:min-h-11 max-sm:px-3",
+        none ? "cursor-default border-dashed border-line-strong text-muted" : cn("cursor-pointer text-ink", fam.chip), busy && "cursor-progress")}>
+      <FamilyMark fam={fam} size={10} />
+      <span className="truncate">{x.label}</span>
+      <span className="sr-only">({type}{none ? `; ${onceNote(kind)}` : ""})</span>
+      {x.n > 1 && <span className="shrink-0 tabular-nums text-faint" title={`In ${x.n} ${noun}s`}>×{x.n}</span>}
+    </a>
+  );
+}
+
 function Concepts({ v, c }: { v: KgView; c: SectionCtx }) {
   const [hot, setHot] = useState<string | null>(null);
+  const [said, setSaid] = useState<{ id: string; t: string } | null>(null);   // the answer of the last look-up that did not lead to a page
+  const doorOf = useDoors();
   const fams = familiesOf(v.concepts);
   const hov = hot ? v.concepts.find((x) => x.id === hot) : undefined;
   const noun = partNoun(c.kind).toLowerCase();
+  const once = v.concepts.filter((x) => doorOf(x.id, x.page) === "none").length;
+  const onHot = (id: string | null) => { setHot(id); if (id) setSaid((s) => (s && s.id !== id ? null : s)); };   // the answer stays until the reader turns to another concept
+  const onAnswer = (x: ConceptRow, has: boolean | null) => { const t = doorAnswer(x.label, c.kind, has); setSaid(t ? { id: x.id, t } : null); };
   return (
     <div>
       <Capped items={v.concepts} limit={c.limit === Infinity ? Infinity : c.limit * 4} className="flex flex-wrap gap-1.5">
-        {(x) => {
-          const fam = conceptFamily(x.type);
-          const type = humanize(x.type).toLowerCase() || "concept";
-          return (
-            <li key={x.id}>
-              <Link to={kgTo.concept(x.id)} title={`${x.label} — ${type}`}
-                onMouseEnter={() => setHot(x.id)} onMouseLeave={() => setHot(null)} onFocus={() => setHot(x.id)} onBlur={() => setHot(null)}
-                className={cn("inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs text-ink transition-colors max-sm:min-h-11 max-sm:px-3", fam.chip)}>
-                <FamilyMark fam={fam} size={10} />
-                <span className="truncate">{x.label}</span>
-                <span className="sr-only">({type})</span>
-                {x.n > 1 && <span className="shrink-0 tabular-nums text-faint" title={`In ${x.n} ${noun}s`}>×{x.n}</span>}
-              </Link>
-            </li>
-          );
-        }}
+        {(x) => <li key={x.id} className="max-w-full"><ConceptChip x={x} kind={c.kind} noun={noun} onHot={onHot} onAnswer={onAnswer} /></li>}
       </Capped>
-      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-        {hov
-          ? <span aria-live="polite"><span className="font-medium text-ink">{hov.label}</span> · {humanize(hov.type).toLowerCase() || "concept"}{hov.n > 1 ? ` · in ${hov.n} ${noun}s` : ""}</span>
-          : fams.map(({ fam, n }) => (
+      {/* the legend keeps its place; the concept under the pointer or the focus is named over it, on one line — nothing below moves */}
+      <div className="relative mt-3 text-xs text-muted">
+        <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1", hov && "invisible")}>
+          {fams.map(({ fam, n }) => (
             <span key={fam.key} className="inline-flex items-center gap-1.5"><FamilyMark fam={fam} size={10} />{fam.label}<span className="tabular-nums text-faint">{n}</span></span>
           ))}
+          {once > 0 && (
+            <span data-once={once}>
+              <span aria-hidden className="mr-1.5 inline-block h-2.5 w-4 rounded-full border border-dashed border-line-strong align-[-1px]" />Dashed: {onceNote(c.kind)} <span className="tabular-nums text-faint">{once}</span>
+            </span>
+          )}
+        </div>
+        {hov && (
+          <p className="absolute inset-x-0 top-0 truncate">
+            <span className="font-medium text-ink">{hov.label}</span> · {humanize(hov.type).toLowerCase() || "concept"}{hov.n > 1 ? ` · in ${hov.n} ${noun}s` : ""}{doorOf(hov.id, hov.page) === "none" && said?.id !== hov.id ? ` · ${onceNote(c.kind)}` : ""}
+          </p>
+        )}
       </div>
+      <p role="status" className={cn("text-xs text-muted", said && "mt-2")}>{said?.t}</p>
     </div>
   );
 }

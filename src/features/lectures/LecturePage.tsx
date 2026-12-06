@@ -21,7 +21,7 @@ import {
   splitDate, stemRef, talkDateLabel, voicesOf, type Voice,
 } from "./lib";
 import { FIND_MAX, FIND_MIN, buildFindIndex, canHighlight, clearPaint, findAll, findNeedle, matchRange, paintCurrent, paintMatches, type FindIndex } from "./find";
-import { arrival, clearPos, keepPlace, loadPos, savePos, type TalkPos } from "./position";
+import { arrival, clearPos, keepPlace, loadPos, markShown, savePos, type TalkPos } from "./position";
 
 /** The line of the viewport (px from its top) that counts as "where the reader is". */
 const READ_LINE = 170;
@@ -313,6 +313,8 @@ export default function LecturePage() {
   const visit = `${id}|${location.key}|${location.hash}`;
   const arrived = useRef<{ visit: string; mode: "fresh" | "return"; hadText: boolean } | null>(null);
   if (arrived.current?.visit !== visit) arrived.current = { visit, mode: arrival(navType, location.key), hadText: parsed.length > 0 };
+  // only now is the page on screen for this history entry (a render may be thrown away before it gets this far)
+  useEffect(() => { markShown(location.key); }, [location.key]);
   const handled = useRef("");
   useEffect(() => {
     if (!parsed.length || handled.current === visit || !arrived.current) return;

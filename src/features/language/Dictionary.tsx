@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useQueries } from "@tanstack/react-query";
 import { ArrowDownAZ, ArrowDownWideNarrow, ChevronRight } from "lucide-react";
@@ -7,13 +7,16 @@ import { fold, to } from "@/lib/refs";
 import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import type { DictShard } from "@/lib/types";
-import { Hit, LETTERS, LetterTabs, SearchBox, shardOf, squash, VirtualList } from "./shared";
+import { firstLetter, Gloss, hasEntries, Hit, letterName, LetterTabs, letterTabId, plainGloss, readQuery, ROMAN_INITIALS, SearchBox, shardOf, squash, TranslitNote, VirtualList } from "./shared";
 
+/** n = the number of verses whose word-for-word gives the word (a word given twice in one verse counts once). */
 interface Row { w: string; key: string; n: number; top: string; meanings: number; hitN?: number }
 /** A word prepared for reverse lookup: its meanings with counts, and the same meanings diacritic-folded. */
 interface MRow extends Row { m: [string, number][]; mf: string[] }
 type Mode = "word" | "meaning";
 type Sort = "az" | "freq";
+const MODES: Mode[] = ["word", "meaning"];
+const PANEL = "dict-panel";
 
 function rowsOf(shard: DictShard): Row[] {
   return Object.entries(shard).map(([w, e]) => ({ w, key: squash(w), n: e.n, top: e.m[0]?.[0] ?? "", meanings: e.m.length }));
@@ -23,31 +26,59 @@ const reverseCache = new WeakMap<DictShard, MRow[]>();
 function reverseRows(shard: DictShard): MRow[] {
   let rows = reverseCache.get(shard);
   if (!rows) {
-    rows = Object.entries(shard).map(([w, e]) => ({ w, key: squash(w), n: e.n, top: e.m[0]?.[0] ?? "", meanings: e.m.length, m: e.m, mf: e.m.map((x) => fold(x[0])) }));
+    rows = Object.entries(shard).map(([w, e]) => ({ w, key: squash(w), n: e.n, top: e.m[0]?.[0] ?? "", meanings: e.m.length, m: e.m, mf: e.m.map((x) => fold(plainGloss(x[0]))) }));
     reverseCache.set(shard, rows);
   }
   return rows;
 }
 const byAz = (a: Row, b: Row) => (a.key < b.key ? -1 : a.key > b.key ? 1 : a.w.localeCompare(b.w));
 const byFreq = (a: Row, b: Row) => b.n - a.n || byAz(a, b);
+const verses = (n: number) => (n === 1 ? "verse" : "verses");
+
+/** "Search in": one Tab stop, the arrow keys move the choice (a radio group). */
+function ModeSwitch({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => void }) {
+  const group = useRef<HTMLDivElement>(null);
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const next = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
+    onChange(next);
+    group.current?.querySelector<HTMLButtonElement>(`[data-mode="${next}"]`)?.focus();
+  };
+  return (
+    <div ref={group} role="radiogroup" aria-label="Search in" onKeyDown={onKeyDown} className="flex rounded-2xl border border-line bg-surface p-1 text-sm">
+      {MODES.map((m) => (
+        <button key={m} type="button" role="radio" data-mode={m} aria-checked={mode === m} tabIndex={mode === m ? 0 : -1} onClick={() => onChange(m)}
+          className="tab flex-1 justify-center rounded-xl px-4 py-2 max-sm:min-h-11">
+          {m === "word" ? "Sanskrit" : "Meanings"}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export default function Dictionary() {
   const [sp, setSp] = useSearchParams();
   const [q, setQ] = useState(sp.get("q") ?? "");
-  const [tab, setTab] = useState(sp.get("l") ?? "a");
+  const [tab, setTab] = useState((sp.get("l") ?? "a").toLowerCase());
   const [mode, setMode] = useState<Mode>(sp.get("in") === "meaning" ? "meaning" : "word");
   const [sort, setSort] = useState<Sort>("az");
   const index = useDictIndex();
+  const counts = index.data?.letters;
+  const settled = !!counts || index.isError;                  // the table of letters is here — or will not come
 
-  const sq = squash(q);
-  // typing a word whose first letter differs from the open tab loads that letter's shard
-  const letter = mode === "word" && sq ? shardOf(q) : tab;
-  // letters with no words have no shard file — do not request it
-  const exists = !index.data || !!index.data.letters[letter];
-  const shard = useDictShard(mode === "word" && exists ? letter : undefined);
+  const query = useMemo(() => readQuery(q), [q]);             // Devanagari is read as IAST: कृष्ण is searched as kṛṣṇa
+  const sq = query.key;
+  // A typed word opens the letter it begins with. Without one the chosen letter is open — or, when that letter has no
+  // words (an unknown ?l= in the address), the first letter that has.
+  const letter = mode === "word" && sq ? shardOf(query.text) : hasEntries(tab, counts) || !settled ? tab : firstLetter(counts);
+  // The file of a letter is asked for only when it can exist: by the table of letters, and until that is here by the alphabet.
+  const open = hasEntries(letter, counts);
+  const undecided = !open && !settled;
+  const shard = useDictShard(mode === "word" && open ? letter : undefined);
 
   // reverse lookup (English → Sanskrit) needs every letter: load all shards, shared with the per-letter cache
-  const allLetters = useMemo(() => (index.data ? Object.keys(index.data.letters) : [...LETTERS, "_"]), [index.data]);
+  const allLetters = useMemo(() => (counts ? Object.keys(counts).filter((l) => hasEntries(l, counts)) : index.isError ? ROMAN_INITIALS.split("") : []), [counts, index.isError]);
   const all = useQueries({
     queries: allLetters.map((l) => ({
       queryKey: ["index", `dict/${l}.json`], queryFn: () => getJSON<DictShard>(indexUrl(`dict/${l}.json`)),
@@ -55,14 +86,15 @@ export default function Dictionary() {
     })),
   });
   const allLoaded = all.filter((r) => r.data).length;
-  const allDone = all.every((r) => !r.isLoading);
+  const allDone = settled && all.every((r) => !r.isLoading);
 
   useEffect(() => {
+    if (undecided) return;                                    // which letter is open is not known yet
     const next = new URLSearchParams();
     if (q) next.set("q", q);
     if (mode === "meaning") next.set("in", "meaning"); else if (letter !== "a") next.set("l", letter);
     if (next.toString() !== sp.toString()) setSp(next, { replace: true, preventScrollReset: true });
-  }, [q, letter, mode]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [q, letter, mode, undecided]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { document.title = "Sanskrit dictionary — Vāṇī Atlas"; }, []);
 
   const base = useMemo(() => (shard.data ? rowsOf(shard.data).sort(byAz) : []), [shard.data]);
@@ -73,9 +105,9 @@ export default function Dictionary() {
     return out;
   }, [mode, allLoaded]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const f = fold(query.text);                                 // what the meanings are searched for
   const rows = useMemo(() => {
     if (mode === "meaning") {
-      const f = fold(q.trim());
       if (f.length < 2) return [];
       const whole = new RegExp(`(^|[^a-z])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z]|$)`);
       // rank: 0 a meaning IS the query · 1 the query is a whole word of a meaning · 2 it is part of a word;
@@ -95,6 +127,7 @@ export default function Dictionary() {
       }
       return hits.sort((a, b) => a.rank - b.rank || b.weight - a.weight || byFreq(a.r, b.r)).map((x) => x.r);
     }
+    if (query.unreadable) return [];                          // nothing of what was typed can be looked up: no list, a message
     if (!sq) return sort === "freq" ? [...base].sort(byFreq) : base;
     const exact: Row[] = [], prefix: Row[] = [], inside: Row[] = [];
     for (const r of base) {
@@ -102,7 +135,7 @@ export default function Dictionary() {
     }
     if (sort === "freq") { prefix.sort(byFreq); inside.sort(byFreq); }
     return [...exact, ...prefix, ...inside];
-  }, [mode, q, sq, base, everything, sort]);
+  }, [mode, f, sq, query.unreadable, base, everything, sort]);
 
   const maxN = useMemo(() => rows.reduce((m, r) => Math.max(m, r.n), 1), [rows]);
   const cloud = useMemo(() => {
@@ -113,71 +146,80 @@ export default function Dictionary() {
       .sort((a, b) => fold(a.w).localeCompare(fold(b.w)));
   }, [index.data]);
 
-  const pickTab = (l: string) => { setTab(l); if (mode === "word" && sq && shardOf(q) !== l) setQ(""); };
-  const loading = mode === "word" ? shard.isLoading : !allDone && everything.length === 0;
-  const error = mode === "word" ? shard.error : (allDone && allLoaded === 0 ? all.find((r) => r.error)?.error : null);
+  // choosing a letter clears a typed word that does not belong under it
+  const pickTab = (l: string) => { setTab(l); if (mode === "word" && q && (!sq || shardOf(query.text) !== l)) setQ(""); };
+  // a letter the alphabet allows but the index has no file for (only possible while the table of letters is missing)
+  const missing = mode === "word" && shard.isError && /^404\b/.test(String((shard.error as Error | null)?.message ?? ""));
+  const loading = mode === "word" ? undecided || shard.isLoading : !allDone && everything.length === 0;
+  const error = mode === "word" ? (missing ? null : shard.error) : (allDone && allLoaded === 0 ? all.find((r) => r.error)?.error : null);
+  const name = letterName(letter);
+  const fullText = <Link className="text-accent underline" to={to.search(query.text)}>search the full text</Link>;
+  const tryMeanings = <button type="button" className="text-accent underline" onClick={() => setMode("meaning")}>meanings</button>;
+  const empty: ReactNode = mode === "meaning"
+    ? f.length < 2 ? "Type at least two letters of an English meaning."
+      : <>No word has “{query.text}” in its meanings. You can also {fullText}.</>
+    : query.unreadable ? <>Nothing in “{query.typed}” can be looked up here: the dictionary is searched in Roman letters — diacritics are optional — or in Devanagari.</>
+    : !open || missing ? <>No Sanskrit word in the dictionary begins with “{name}”.{sq ? <> Try the {tryMeanings} instead, or {fullText}.</> : null}</>
+    : <>No word under {name} matches “{query.text}”. Try the {tryMeanings} instead, or {fullText}.</>;
 
   return (
     <Page>
-      <PageHeader eyebrow="Language" title="Sanskrit dictionary"
-        lede={<>Every word of the word-for-word synonyms in the verse books, with the meanings Śrīla Prabhupāda gave it and the verses where it appears{index.data ? <> — <span className="tabular-nums text-ink">{nf(index.data.total)}</span> words.</> : "."}</>}
+      <PageHeader eyebrow={index.data ? <>Language · <span className="tabular-nums">{nf(index.data.total)}</span> words</> : "Language"} title="Sanskrit dictionary"
+        lede="Every word of the word-for-word synonyms in the verse books, with the meanings Śrīla Prabhupāda gave it and the verses where it appears."
         actions={<Link to={to.slokas()} className="btn">Śloka index</Link>} />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
         <SearchBox value={q} onChange={setQ} label="Search the dictionary"
           placeholder={mode === "word" ? "krsna, dharma, atma… (diacritics optional)" : "soul, devotional service, time…"} />
-        <div role="radiogroup" aria-label="Search in" className="flex rounded-2xl border border-line bg-surface p-1 text-sm">
-          {(["word", "meaning"] as const).map((m) => (
-            <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)}
-              className="tab flex-1 justify-center rounded-xl px-4 py-2 max-sm:min-h-11">
-              {m === "word" ? "Sanskrit" : "Meanings"}
-            </button>
-          ))}
-        </div>
+        <ModeSwitch mode={mode} onChange={setMode} />
       </div>
+      <TranslitNote query={query} />
 
       {mode === "word" && (
         <div className="mt-4">
           {index.isError ? <p className="mb-2 text-sm text-faint">Letter counts are unavailable (the dictionary index could not be loaded).</p> : null}
-          <LetterTabs value={letter} onChange={pickTab} counts={index.data?.letters} label="Dictionary letters" />
+          <LetterTabs value={letter} onChange={pickTab} counts={counts} counting={!index.isError} label="Dictionary letters" noun={["word", "words"]} panelId={PANEL} />
         </div>
       )}
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
+      <div className="mt-4 flex min-h-9 flex-wrap items-center justify-between gap-2 text-sm text-muted max-sm:min-h-11">
         <div aria-live="polite">
           {mode === "meaning"
-            ? fold(q.trim()).length < 2
-              ? <>Reverse lookup across the whole dictionary{!allDone ? <> — loading letters <span className="tabular-nums">{allLoaded}/{allLetters.length}</span>…</> : null}</>
-              : <><span className="tabular-nums text-ink">{nf(rows.length)}</span> words with “{q.trim()}” in their meanings{!allDone ? <> (still loading, <span className="tabular-nums">{allLoaded}/{allLetters.length}</span> letters)</> : null}</>
-            : shard.data
-              ? <><span className="tabular-nums text-ink">{nf(rows.length)}</span> {sq ? <>of {nf(base.length)} </> : null}words under <span className="font-display text-ink">{letter === "_" ? "#" : letter.toUpperCase()}</span></>
-              : null}
+            ? f.length < 2
+              ? <>Reverse lookup across the whole dictionary{!allDone && allLetters.length ? <> — loading letters <span className="tabular-nums">{allLoaded}/{allLetters.length}</span>…</> : null}</>
+              : <><span className="tabular-nums text-ink">{nf(rows.length)}</span> words with “{query.text}” in their meanings{!allDone && allLetters.length ? <> (still loading, <span className="tabular-nums">{allLoaded}/{allLetters.length}</span> letters)</> : null}</>
+            : query.unreadable || undecided ? null
+              : shard.data ? <><span className="tabular-nums text-ink">{nf(rows.length)}</span> {sq ? <>of {nf(base.length)} </> : null}words under <span className="font-display text-ink">{name}</span></>
+                : !open || missing ? <>No words under <span className="font-display text-ink">{name}</span></>
+                  : null}
         </div>
         {mode === "word" && (
           <button type="button" onClick={() => setSort(sort === "az" ? "freq" : "az")} className="btn btn-sm max-sm:h-11"
-            aria-label={sort === "az" ? "Sorted alphabetically. Switch to most frequent first" : "Sorted by frequency. Switch to alphabetical"}>
-            {sort === "az" ? <ArrowDownAZ className="size-4" /> : <ArrowDownWideNarrow className="size-4" />}{sort === "az" ? "A–Z" : "Most frequent"}
+            title={sort === "az" ? "Switch to most frequent first" : "Switch to alphabetical order"}>
+            {sort === "az" ? <ArrowDownAZ aria-hidden className="size-4" /> : <ArrowDownWideNarrow aria-hidden className="size-4" />}
+            <span><span className="sr-only">Sorted: </span>{sort === "az" ? "A–Z" : "Most frequent"}</span>
           </button>
         )}
       </div>
 
-      <div className="mt-3">
+      <div className="mt-3" id={PANEL} role={mode === "word" ? "tabpanel" : undefined} aria-labelledby={mode === "word" ? letterTabId(PANEL, letter) : undefined}>
         {loading ? <Loading label="Loading words…" />
           : error ? <ErrorState error={error} />
           : rows.length === 0
-            ? <div className="card"><Empty>{mode === "meaning" && fold(q.trim()).length < 2 ? "Type at least two letters of an English meaning." : <>No word matches “{q.trim()}”.{mode === "word" ? <> Try the <button type="button" className="text-accent underline" onClick={() => setMode("meaning")}>meanings</button> instead.</> : null}</>}</Empty></div>
+            ? <div className="card"><Empty>{empty}</Empty></div>
             : (
               <VirtualList items={rows} label="Dictionary words" rowHeight={64} row={(r) => (
                 <Link to={to.word(r.w)} className="group flex h-full items-center gap-3 border-b border-line/60 px-4 hover:bg-raised/60 sm:px-5">
                   <div className="min-w-0 flex-1">
                     <div lang="sa-Latn" className="truncate font-serif text-lg italic text-ink group-hover:text-accent">{mode === "word" ? <Hit text={r.w} q={sq} /> : r.w}</div>
-                    <div className="truncate text-sm text-muted">{r.top || "—"}{r.hitN != null ? <span className="text-faint"> · {nf(r.hitN)}×</span> : r.meanings > 1 ? <span className="text-faint"> · +{r.meanings - 1} more</span> : null}</div>
+                    <div className="truncate text-sm text-muted">{r.top ? <Gloss text={r.top} /> : "—"}{r.hitN != null ? <span className="text-faint"> · in {nf(r.hitN)} {verses(r.hitN)}</span> : r.meanings > 1 ? <span className="text-faint"> · +{r.meanings - 1} more</span> : null}</div>
                   </div>
-                  <div className="w-20 shrink-0 text-right sm:w-28">
-                    <div className="text-sm tabular-nums text-ink">{nf(r.n)}<span className="ml-1 text-xs text-faint">×</span></div>
-                    <div className="mt-1 h-1 overflow-hidden rounded-full bg-raised"><div className="h-full rounded-full bg-verses" style={{ width: `${Math.max(3, (Math.log(r.n + 1) / Math.log(maxN + 1)) * 100)}%` }} /></div>
+                  <div className="w-24 shrink-0 text-right sm:w-28">
+                    <div className="text-sm tabular-nums text-ink">{nf(r.n)}<span className="ml-1 text-xs text-faint">{verses(r.n)}</span></div>
+                    {/* the bar is the word's share of the most frequent word in the list (linear) */}
+                    <div className="mt-1 h-1 overflow-hidden rounded-full bg-raised"><div className="h-full rounded-full bg-verses" style={{ width: `max(2px, ${(r.n / maxN) * 100}%)` }} /></div>
                   </div>
-                  <ChevronRight className="size-4 shrink-0 text-faint group-hover:text-accent" />
+                  <ChevronRight aria-hidden className="size-4 shrink-0 text-faint group-hover:text-accent" />
                 </Link>
               )} />
             )}
@@ -187,11 +229,12 @@ export default function Dictionary() {
         <section className="mt-12" aria-labelledby="cloud-title">
           <div className="eyebrow">At a glance</div>
           <h2 id="cloud-title" className="h-section mt-1">The most frequent words</h2>
-          <p className="mt-1 text-sm text-muted">Sized by how often each word occurs in the synonyms. Select a word to see its meanings and verses.</p>
-          <div className="card mt-4 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1 p-5 sm:p-8">
+          <p className="mt-1 text-sm text-muted">Sized by the number of verses whose word-for-word gives the word. Select a word to see its meanings and verses.</p>
+          <div className="card mt-4 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1 p-6">
             {cloud.map((c) => (
-              <Link key={c.w} to={to.word(c.w)} lang="sa-Latn" title={`${c.w} — ${nf(c.n)} occurrences`} style={{ fontSize: `${c.size}rem` }}
-                className={cn("font-serif italic leading-snug transition-colors hover:text-accent", c.i < 8 ? "font-semibold text-ink" : c.i < 28 ? "text-ink" : "text-muted")}>
+              <Link key={c.w} to={to.word(c.w)} lang="sa-Latn" title={`${c.w} — in ${nf(c.n)} ${verses(c.n)}`} style={{ fontSize: `${c.size}rem` }}
+                className={cn("font-serif italic leading-snug transition-colors hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:min-w-11 max-sm:items-center max-sm:justify-center",
+                  c.i < 8 ? "font-semibold text-ink" : c.i < 28 ? "text-ink" : "text-muted")}>
                 {c.w}
               </Link>
             ))}

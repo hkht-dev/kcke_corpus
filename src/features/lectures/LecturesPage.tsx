@@ -23,13 +23,27 @@ import {
 const EYEBROW = "Lectures, walks and conversations · 1966–1977";
 interface Prep { l: LectureStub; hay: string; y: string }
 type Skip = "col" | "cat" | "y" | "place" | "qa" | "tv";
-const firstTopic = (l: LectureStub) => (l.tv?.length ? topicSortKey(refKey(l.tv[0])) : "~");
+/* Verse order: the classes run through the books in reading order (Bg. 1.1 … SB … Cc. …), a class on several verses under
+   its first one; the talks that are on no particular verse come after them all, oldest first. The keys are compared
+   character by character — a locale comparison puts punctuation before digits, which once placed the 2,217 talks
+   without a verse at the head of the list. */
+const topicKeys = new WeakMap<LectureStub, string | null>();
+const firstTopic = (l: LectureStub): string | null => {
+  let k = topicKeys.get(l);
+  if (k === undefined) { k = l.tv?.length ? topicSortKey(refKey(l.tv[0])) : null; topicKeys.set(l, k); }
+  return k;
+};
+const byVerse = (a: LectureStub, b: LectureStub) => {
+  const x = firstTopic(a), y = firstTopic(b);
+  if (x == null || y == null) return (x == null ? 1 : 0) - (y == null ? 1 : 0) || byDate(a, b);
+  return (x < y ? -1 : x > y ? 1 : 0) || byDate(a, b);
+};
 const SORTS: Record<string, { label: string; cmp: (a: LectureStub, b: LectureStub) => number }> = {
   date: { label: "Oldest first", cmp: byDate },
   "-date": { label: "Newest first", cmp: (a, b) => (talkDate(b) ?? "0000").localeCompare(talkDate(a) ?? "0000") || a.id.localeCompare(b.id) },
   "-len": { label: "Longest first", cmp: (a, b) => b.wc - a.wc || byDate(a, b) },
   len: { label: "Shortest first", cmp: (a, b) => a.wc - b.wc || byDate(a, b) },
-  verse: { label: "In verse order", cmp: (a, b) => firstTopic(a).localeCompare(firstTopic(b)) || byDate(a, b) },
+  verse: { label: "In verse order", cmp: byVerse },
 };
 
 function Facet({ active, onClick, children, count, dot, disabled, title }: { active: boolean; onClick: () => void; children: ReactNode; count?: number; dot?: string; disabled?: boolean; title?: string }) {

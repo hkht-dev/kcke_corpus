@@ -9,7 +9,7 @@ import { ErrorState, Loading, Page, PageHeader } from "@/components/ui";
 import { usePlaces } from "@/lib/data";
 import { to } from "@/lib/refs";
 import { cn } from "@/lib/cn";
-import { fmtDay, fmtDuration, fmtRange, isUnitSection, nf, pl, readMinutes, sparkOf, withJourney, type Journey, type Section, type Stop } from "./definitions";
+import { fmtDay, fmtDuration, fmtPart, fmtRange, isUnitSection, nf, pl, readMinutes, sparkOf, withJourney, type Journey, type Section, type Stop } from "./definitions";
 import { progressOf, useProgress, useVisited } from "./progress";
 import { useJourneys } from "./useJourneys";
 import { GROUPS, KIND, KindBadge, KindLegend, ProgressRing, Spark } from "./parts";
@@ -361,9 +361,9 @@ const StopRow = memo(function StopRow({ stop, n, slug, label, visited, isNext, f
             <Link to={withJourney(stop.href, slug, n)} className="outline-none after:absolute after:inset-0 after:rounded-2xl group-hover:text-accent focus-visible:after:ring-2 focus-visible:after:ring-accent/60">{stop.title}</Link>
           </h4>
           {stop.snippet && <p className="mt-1 line-clamp-2 font-serif text-[15px] leading-relaxed text-muted">{stop.snippet.replace(/\*+/g, "")}</p>}
-          {(stop.date || stop.place || stop.words) && (
+          {(stop.date || stop.datePart || stop.place || stop.words) && (
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tabular-nums text-muted">
-              {stop.date && <span className="inline-flex items-center gap-1.5"><CalendarDays aria-hidden className="size-3.5 text-faint" />{fmtDay(stop.date)}</span>}
+              {(stop.date || stop.datePart) && <span className="inline-flex items-center gap-1.5"><CalendarDays aria-hidden className="size-3.5 text-faint" />{stop.date ? fmtDay(stop.date) : fmtPart(stop.datePart!)}</span>}
               {stop.place && <span className="inline-flex items-center gap-1.5"><MapPin aria-hidden className="size-3.5 text-faint" />{stop.place}</span>}
               {!!stop.words && <span className="inline-flex items-center gap-1.5"><Clock aria-hidden className="size-3.5 text-faint" />{nf(stop.words)} words · {nf(readMinutes(stop.words))} min</span>}
             </div>

@@ -10,6 +10,10 @@ export interface Stop {
   kind: StopKind; id: string; title: string; date?: string; place?: string; words?: number; href: string;
   /** extras for the itinerary and the map */
   placeSlug?: string; snippet?: string; cat?: string;
+  /** a talk or letter whose day is not recorded: the part of the date that is known, "1972-02" or "1966" (`date` is then unset) */
+  datePart?: string;
+  /** a talk that is the second file the archive keeps of one recording: the id of the first file */
+  twinOf?: string;
 }
 /** A run of consecutive stops shown under one heading (a month, a visit, a chapter, a day…). */
 export interface Section { key: string; label: string; sub?: string; start: number; count: number }
@@ -64,6 +68,13 @@ const fmtMon = (d: string) => fmt(`${d.slice(0, 7)}-01`, MON, "m");
 const fmtMonth = (d: string) => fmt(`${d.slice(0, 7)}-01`, MONTH, "M");
 export const dayNum = (d: string) => { const [y, m, dd] = d.split("-").map(Number); return Math.round(Date.UTC(y, (m || 1) - 1, dd || 1) / 864e5); };
 const isoOfDay = (n: number) => new Date(n * 864e5).toISOString().slice(0, 10);
+/** The known part of a date whose day is not recorded: "1972-02" (the month) or "1966" (the year). */
+const partOf = (l: { d: string | null; dp?: string }) => (!l.d && l.dp && /^\d{4}(-\d{2})?$/.test(l.dp) ? l.dp : undefined);
+/** First and last day of the month or year a partial date names. */
+const partSpan = (p: string): [string, string] => (p.length === 4 ? [`${p}-01-01`, `${p}-12-31`]
+  : [`${p}-01`, `${p}-${String(new Date(Date.UTC(+p.slice(0, 4), +p.slice(5, 7), 0)).getUTCDate()).padStart(2, "0")}`]);
+/** "February 1972 (day not recorded)" · "1966 (year only)" — never a day or a month that the source does not give. */
+export const fmtPart = (p: string) => (p.length > 4 ? `${fmtMonth(p)} (day not recorded)` : `${p} (year only)`);
 /** "8 Jan – 12 Mar 1968", "28 Dec 1967 – 3 Jan 1968", "8 Jan 1968" */
 export function fmtRange(a?: string, b?: string): string {
   if (!a || !b) return a ? fmtDay(a) : b ? fmtDay(b) : "";
@@ -89,26 +100,61 @@ export const samePath = (href: string, pathname: string) => decoded(pathOf(href)
 
 /* ------------------------------------------------------------------ stops */
 const talkStop = (l: LectureStub): Stop => ({
-  kind: "talk", id: l.id, title: l.t || "Untitled talk", date: l.d ?? undefined, place: l.loc ?? undefined, words: l.wc,
-  href: to.lecture(l.id), placeSlug: l.place ?? undefined, cat: l.cat,
+  kind: "talk", id: l.id, title: l.t || "Untitled talk", date: l.d ?? undefined, datePart: partOf(l), place: l.loc ?? undefined, words: l.wc,
+  href: to.lecture(l.id), placeSlug: l.place ?? undefined, cat: l.cat, twinOf: l.dupOf || undefined,
 });
 const letterStop = (l: LetterStub): Stop => ({
-  kind: "letter", id: l.id, title: l.to ? `Letter to ${l.to}` : "Letter", date: l.d ?? undefined, place: l.loc ?? undefined, words: l.wc,
+  kind: "letter", id: l.id, title: l.to ? `Letter to ${l.to}` : "Letter", date: l.d ?? undefined, datePart: partOf(l), place: l.loc ?? undefined, words: l.wc,
   href: to.letter(l.id), placeSlug: l.place ?? undefined, snippet: l.sn || undefined,
 });
 const KIND_ORDER: Record<StopKind, number> = { verse: 0, chapter: 1, prose: 2, talk: 3, letter: 4 };
 const LATE = "9999";
+/** Where a stop stands in time: its date. A stop known to its month or year only stands after the last day of that
+    month or year ("1972-02-29~" sorts after 29 February and before 1 March); one with no date at all stands last. */
+const when = (s: Stop) => s.date ?? (s.datePart ? `${partSpan(s.datePart)[1]}~` : LATE);
 /** Date order; undated last; on the same day talks come before letters. */
 const chrono = (a: Stop, b: Stop) => {
-  const da = a.date ?? LATE, db = b.date ?? LATE;
+  const da = when(a), db = when(b);
   return da < db ? -1 : da > db ? 1 : KIND_ORDER[a.kind] - KIND_ORDER[b.kind] || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 };
+/** Does the stop lie inside the period a…b (ISO days)? A stop known to its month or year counts when that whole month or year does. */
+const inside = (s: Stop, a: string, b: string) => {
+  if (s.date) return s.date >= a && s.date <= b;
+  if (!s.datePart) return false;
+  const [p0, p1] = partSpan(s.datePart); return p0 >= a && p1 <= b;
+};
+
+/* ------------------------------------------------------------------ one recording, one stop
+   The archive keeps 149 recordings in two transcript files (the same tape filed twice: LectureStub.dupOf, here
+   Stop.twinOf, names the first file). On a path the second file is left out wherever the first file of the same
+   recording is there too — the rule of the day page and the person page — so no recording is met twice and every count
+   (stops, talks, words, reading time) counts recordings, as the place, year and talks pages do. A second file stays
+   only where the first is not on the path: the two files are then filed under different kinds or series (an
+   initiation also filed as a class, a Bhāgavatam class also filed under another series), and leaving it out would
+   take the recording off the path altogether. */
+export function oncePerRecording(stops: Stop[]): Stop[] {
+  let ids: Set<string> | undefined; const kept = new Set<string>();
+  const out = stops.filter((s) => {
+    if (!s.twinOf) return true;
+    ids ??= new Set(stops.map((x) => x.id));
+    if (ids.has(s.twinOf) || kept.has(s.twinOf)) return false;
+    kept.add(s.twinOf); return true;
+  });
+  return out.length === stops.length ? stops : out;
+}
+/** The sentence a path's note carries when second files were left out of it. */
+const onceNote = (left: number) => (left > 0 ? `A recording that the archive keeps in two transcript files is one stop (${nf(left)} on this path).` : "");
+const notes = (...parts: (string | undefined | false)[]) => parts.filter(Boolean).join(" ") || undefined;
+/** The last full date among stops that are in date order. */
+const lastDated = (stops: Stop[]) => { for (let i = stops.length - 1; i >= 0; i--) if (stops[i].date) return stops[i].date; return undefined; };
 
 /* ------------------------------------------------------------------ sections */
 const UNDATED = "undated";
-/** Headings that are not a unit of the journey: undated stops, classes naming no verse, the verse opening its own journey. */
+/** End of the month key of a stop whose year alone is known ("1966-??"). */
+const NO_MONTH = "-??";
+/** Headings that are not a unit of the journey: stops without a (full) date, classes naming no verse, the verse opening its own journey. */
 const ASIDE = new Set([UNDATED, "none", "verse"]);
-export const isUnitSection = (s: Section) => !ASIDE.has(s.key);
+export const isUnitSection = (s: Section) => !ASIDE.has(s.key) && !s.key.endsWith(NO_MONTH);
 function sectionsBy(stops: Stop[], keyOf: (s: Stop, i: number) => string, labelOf: (key: string) => { label: string; sub?: string }): Section[] {
   const out: Section[] = [];
   stops.forEach((s, i) => {
@@ -117,8 +163,11 @@ function sectionsBy(stops: Stop[], keyOf: (s: Stop, i: number) => string, labelO
   });
   return out;
 }
-const byMonth = (stops: Stop[]) => sectionsBy(stops, (s) => (s.date ? s.date.slice(0, 7) : UNDATED), (k) => ({ label: k === UNDATED ? "Undated" : fmtMonth(k) }));
-const byYear = (stops: Stop[]) => sectionsBy(stops, (s) => (s.date ? s.date.slice(0, 4) : UNDATED), (k) => ({ label: k === UNDATED ? "Undated" : k }));
+/** A stop known to its month joins that month (at its end, see `when`); one known to its year only gets a heading of its own. */
+const monthKey = (s: Stop) => (s.date ? s.date.slice(0, 7) : s.datePart ? (s.datePart.length > 4 ? s.datePart : `${s.datePart}${NO_MONTH}`) : UNDATED);
+const yearKey = (s: Stop) => (s.date ?? s.datePart)?.slice(0, 4) ?? UNDATED;
+const byMonth = (stops: Stop[]) => sectionsBy(stops, monthKey, (k) => ({ label: k === UNDATED ? "Undated" : k.endsWith(NO_MONTH) ? `${k.slice(0, 4)}, month not recorded` : fmtMonth(k) }));
+const byYear = (stops: Stop[]) => sectionsBy(stops, yearKey, (k) => ({ label: k === UNDATED ? "Undated" : k }));
 /** Months when the path covers up to two years of months, otherwise years. Sections are built on first use. */
 function byTime(stops: Stop[]): { sections: () => Section[]; unit: string } {
   const months = new Set<string>(); for (const s of stops) if (s.date) months.add(s.date.slice(0, 7));
@@ -193,6 +242,8 @@ export const TOP_PLACES = 12;
 export const TOP_VERSES = 8;
 /** Prose "chapters" shorter than this are title pages or empty stubs and are left off reading plans. */
 const MIN_CHAPTER_WORDS = 20;
+/** A book becomes a reading plan from this many chapters on. */
+export const MIN_PLAN_STOPS = 3;
 
 /* ================================================================== all journeys */
 export function buildJourneys(c: Corpus): Journey[] {
@@ -201,51 +252,72 @@ export function buildJourneys(c: Corpus): Journey[] {
   const talks = lectures.map(talkStop);                         // talks[i] ↔ lectures[i]
   const letters = (c.letters ?? []).map(letterStop);
   const all = [...talks, ...letters].sort(chrono);              // one chronological spine shared by the time and place journeys
-  const dated = all.filter((s) => s.date);
+  const timed = all.filter((s) => s.date || s.datePart);        // the stops that stand somewhere in time (a day, a month or a year)
+  /** A selection as a path: each recording once. `left` = how many second files were left out. */
+  const path = (sel: Stop[]) => { const stops = oncePerRecording(sel); return { stops, left: sel.length - stops.length }; };
 
   /* ---------- 1–3. Through time: periods ---------- */
   const ny = c.places?.find((p) => fold(p.name) === "new york")?.slug ?? "new-york";
-  const firstYear = dated.filter((s) => s.placeSlug === ny && s.date! >= "1965-09-01" && s.date! <= "1967-01-31");
-  if (firstYear.length) out.push(journey({
-    slug: "first-year-in-new-york", group: "time", family: "Periods", title: "The first year in New York", unit: "month", chrono: true,
-    blurb: `${talksAndLetters(firstYear)} from New York, ${fmtRange(firstYear[0].date, firstYear[firstYear.length - 1].date)}, in date order.`,
-    note: "Every talk and letter whose place is New York and whose date falls between 1 September 1965 and 31 January 1967.",
-  }, firstYear, () => byMonth(firstYear)));
+  const { stops: firstNy, left: firstNyLeft } = path(timed.filter((s) => s.placeSlug === ny && inside(s, "1965-09-01", "1967-01-31")));
+  if (firstNy.length) {
+    const a = firstNy.find((s) => s.date)?.date, b = lastDated(firstNy);
+    out.push(journey({
+      // the slug keeps its first name ("first year"): the path runs over fifteen months, and addresses and progress hold on to the slug
+      slug: "first-year-in-new-york", group: "time", family: "Periods", unit: "month", chrono: true,
+      title: a && b && a.slice(0, 4) !== b.slice(0, 4) ? `The first New York period, ${a.slice(0, 4)}–${b.slice(0, 4)}` : "The first New York period",
+      blurb: `${talksAndLetters(firstNy)} from New York, ${fmtRange(a, b)}, in date order.`,
+      note: notes("Every talk and letter whose place is New York and whose date falls between 1 September 1965 and 31 January 1967.", onceNote(firstNyLeft)),
+    }, firstNy, () => byMonth(firstNy)));
+  }
 
-  const early = letters.filter((s) => s.date && s.date < "1965-09-01").sort(chrono);
+  const early = letters.filter((s) => (s.date || s.datePart) && when(s) < "1965-09-01").sort(chrono);
   if (early.length) {
     const t = byTime(early);
     out.push(journey({
       slug: "before-america", group: "time", family: "Periods", title: "Before America: the early letters", unit: t.unit, chrono: true,
-      blurb: `${pl(early.length, "letter")} dated before September 1965 (${early[0].date!.slice(0, 4)}–${early[early.length - 1].date!.slice(0, 4)}), in date order.`,
+      blurb: `${pl(early.length, "letter")} dated before September 1965 (${when(early[0]).slice(0, 4)}–${when(early[early.length - 1]).slice(0, 4)}), in date order.`,
       note: "Every letter dated earlier than 1 September 1965.",
     }, early, t.sections));
   }
 
-  const byYearMap = new Map<string, Stop[]>();
-  for (const s of dated) { const y = s.date!.slice(0, 4); const a = byYearMap.get(y); if (a) a.push(s); else byYearMap.set(y, [s]); }
-  const y77 = byYearMap.get("1977");
-  if (y77?.length) out.push(journey({
-    slug: "final-year", group: "time", family: "Periods", title: "The final year", unit: "month", chrono: true,
-    blurb: `${talksAndLetters(y77)} dated 1977, in date order.`,
-    note: "Every dated talk and letter of 1977.",
-  }, y77, () => byMonth(y77)));
+  // The last twelve months of the record — not the calendar year 1977, which is its own path below.
+  const lastDay = lastDated(timed);
+  if (lastDay) {
+    const from = isoOfDay(dayNum(`${+lastDay.slice(0, 4) - 1}${lastDay.slice(4)}`) + 1);
+    const { stops: last12, left } = path(timed.filter((s) => inside(s, from, lastDay)));
+    if (last12.length) out.push(journey({
+      slug: "final-year", group: "time", family: "Periods", title: "The final year", unit: "month", chrono: true,
+      blurb: `${talksAndLetters(last12)} from the last twelve months of the record, ${fmtRange(from, lastDay)}, in date order.`,
+      note: notes(`Every talk and letter dated within the twelve months that end with the last dated record (${fmtDay(lastDay)}).`, onceNote(left)),
+    }, last12, () => byMonth(last12)));
+  }
 
-  /* ---------- 5. Through time: year by year (from the first year with a recorded talk) ---------- */
+  /* ---------- 5. Through time: year by year (from the first year with a recorded talk) ----------
+     A talk or letter dated to a month or a year only belongs to its year, as in the lists and the time lens. */
+  const byYearMap = new Map<string, Stop[]>();
+  for (const s of timed) { const y = yearKey(s); const a = byYearMap.get(y); if (a) a.push(s); else byYearMap.set(y, [s]); }
   const firstTalkYear = talks.reduce<string>((m, s) => (s.date && s.date.slice(0, 4) < m ? s.date.slice(0, 4) : m), LATE);
-  for (const [y, stops] of [...byYearMap].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+  for (const [y, sel] of [...byYearMap].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
     if (y < (firstTalkYear === LATE ? "1966" : firstTalkYear)) continue;
+    const { stops, left } = path(sel);
     out.push(journey({
       slug: `year-${y}`, group: "time", family: "Year by year", title: `The year ${y}`, unit: "month", chrono: true,
       blurb: `${talksAndLetters(stops)} dated ${y}, month by month.`,
+      note: notes(stops.some((s) => !s.date) && "A talk or letter whose day is not recorded stands at the end of its month, or of the year when the month is not known either.", onceNote(left)),
     }, stops, () => byMonth(stops)));
   }
 
-  /* ---------- 4. Through places: the most active places, visit by visit ---------- */
-  const top = [...(c.places ?? [])].sort((a, b) => b.lectures + b.letters - (a.lectures + a.letters)).slice(0, TOP_PLACES);
-  for (const p of top) {
-    const here = all.filter((s) => s.placeSlug === p.slug);
-    if (!here.length) continue;
+  /* ---------- 4. Through places: the most active places, visit by visit ----------
+     The twelve places are chosen by what the paths themselves hold (recordings and letters), so the choice and the
+     counts agree with the place pages. */
+  const byPlace = new Map<string, Stop[]>();
+  for (const s of all) if (s.placeSlug) { const a = byPlace.get(s.placeSlug); if (a) a.push(s); else byPlace.set(s.placeSlug, [s]); }
+  const top = (c.places ?? []).flatMap((p) => { const sel = byPlace.get(p.slug); return sel ? [{ p, ...path(sel) }] : []; })
+    .sort((a, b) => b.stops.length - a.stops.length || (a.p.name < b.p.name ? -1 : a.p.name > b.p.name ? 1 : 0)).slice(0, TOP_PLACES);
+  for (const { p, stops, left } of top) {
+    // visits are told apart by full dates; whatever has none (a month, a year, nothing) follows under one last heading
+    const loose = stops.filter((s) => !s.date);
+    const here = loose.length ? [...stops.filter((s) => s.date), ...loose] : stops;
     let visit = 0; let prev: number | null = null; const keys: string[] = [];
     for (const s of here) {
       if (!s.date) { keys.push(UNDATED); continue; }
@@ -253,22 +325,25 @@ export function buildJourneys(c: Corpus): Journey[] {
       if (prev === null || d - prev > VISIT_GAP_DAYS) visit++;
       prev = d; keys.push(`v${visit}`);
     }
+    const looseLabel = loose.some((s) => s.datePart) ? "Without a full date" : "Undated";
     const sections = () => {
-      const secs = sectionsBy(here, (_, i) => keys[i], (k) => ({ label: k === UNDATED ? "Undated" : `Visit ${k.slice(1)}` }));
+      const secs = sectionsBy(here, (_, i) => keys[i], (k) => ({ label: k === UNDATED ? looseLabel : `Visit ${k.slice(1)}` }));
       for (const sec of secs) if (sec.key !== UNDATED) sec.sub = fmtRange(here[sec.start].date, here[sec.start + sec.count - 1].date);
       return secs;
     };
     out.push(journey({
-      slug: `in-${p.slug}`, group: "places", family: "Place by place", title: `Prabhupāda in ${p.name}`, unit: "visit", chrono: true,
+      slug: `in-${p.slug}`, group: "places", family: "Place by place", title: `Śrīla Prabhupāda in ${p.name}`, unit: "visit", chrono: true,
       blurb: `${talksAndLetters(here)} from ${p.name}${p.country ? `, ${p.country}` : ""}, in date order across ${pl(visit, "visit")}.`,
-      note: `Every talk and letter whose place is ${p.name}. A gap of more than ${VISIT_GAP_DAYS} days without one starts a new visit.`,
+      note: notes(`Every talk and letter whose place is ${p.name}. A gap of more than ${VISIT_GAP_DAYS} days without one starts a new visit — the place page counts stays instead, and a stay ends as soon as the records move to another place.`, onceNote(left)),
     }, here, sections));
   }
 
   /* ---------- 6. Through the books: classes in verse order ---------- */
   const divisions = (book: "BG" | "SB" | "CC") => c.toc[book]?.groups.flatMap((g) => g.divisions) ?? [];
   const classJourney = (col: ClassCol, slug: string, title: string, series: string, unit: string, labelOf: (group: string) => { label: string; sub?: string }) => {
-    const rows = lectures.map((l, i) => ({ l, stop: talks[i], v: l.col === col ? classVerse(l) : null })).filter((r) => r.l.col === col);
+    const filed = lectures.flatMap((l, i) => (l.col === col ? [{ l, stop: talks[i], v: classVerse(l) }] : []));
+    const once = new Set(oncePerRecording(filed.map((r) => r.stop)));
+    const rows = filed.filter((r) => once.has(r.stop));
     if (!rows.length) return;
     rows.sort((a, b) => (a.v && b.v ? cmpOrder(a.v.order, b.v.order) : a.v ? -1 : b.v ? 1 : 0) || chrono(a.stop, b.stop));
     const stops = rows.map((r) => r.stop);
@@ -276,7 +351,7 @@ export function buildJourneys(c: Corpus): Journey[] {
     out.push(journey({
       slug, group: "books", family: "In class", title, unit, chrono: false,
       blurb: `${pl(stops.length, "class", "classes")} from the ${series} series, in the order of the verses discussed, ${unit} by ${unit}.`,
-      note: "Order follows the verse named in each recording; several classes on one verse follow in date order. Classes that name no verse come last.",
+      note: notes("Order follows the verse named in each recording; several classes on one verse follow in date order. Classes that name no verse come last.", onceNote(filed.length - rows.length)),
     }, stops, sections));
   };
   const bgDiv = new Map(divisions("BG").map((d) => [`BG_${d.chapter}`, d]));
@@ -291,16 +366,17 @@ export function buildJourneys(c: Corpus): Journey[] {
 
   /* ---------- 7. Through the books: the most-cited verses, talk by talk ---------- */
   for (const [vid, cites] of (c.stats?.topCited ?? []).slice(0, TOP_VERSES)) {
-    const its = lectures.flatMap((l, i) => (l.refs.includes(vid) ? [talks[i]] : [])).sort(chrono);
+    const { stops: cited, left } = path(lectures.flatMap((l, i) => (l.refs.includes(vid) ? [talks[i]] : [])));
+    const its = [...cited].sort(chrono);
     if (!its.length) continue;
     const label = verseLabel(vid);
     const verse: Stop = { kind: "verse", id: vid, title: `${label}: the verse and its purport`, href: to.verse(vid) };
     const stops = [verse, ...its];
-    const sections = sectionsBy(stops, (s) => (s.kind === "verse" ? "verse" : s.date ? s.date.slice(0, 4) : UNDATED), (k) => ({ label: k === "verse" ? "The verse" : k === UNDATED ? "Undated" : k }));
+    const sections = sectionsBy(stops, (s) => (s.kind === "verse" ? "verse" : yearKey(s)), (k) => ({ label: k === "verse" ? "The verse" : k === UNDATED ? "Undated" : k }));
     out.push(journey({
       slug: `verse-${vid}`, group: "books", family: "A verse through the years", title: `${label} through the years`, unit: "year", chrono: true,
       blurb: `The verse itself, then the ${pl(its.length, "talk")} that refer to it, in date order.`,
-      note: `${label} is cited ${nf(cites)} times across the corpus, which places it among the ${TOP_VERSES} most-cited verses.`,
+      note: notes(`${label} is cited ${nf(cites)} times across the corpus, which places it among the ${TOP_VERSES} most-cited verses.`, onceNote(left)),
     }, stops, sections));
   }
 
@@ -335,7 +411,7 @@ export function buildJourneys(c: Corpus): Journey[] {
 
   for (const b of c.books ?? []) {
     const chapters = b.chapters.filter((ch) => ch.wc >= MIN_CHAPTER_WORDS);
-    if (!chapters.length) continue;
+    if (chapters.length < MIN_PLAN_STOPS) continue;               // a book of one or two chapters is a link, not a path
     const stops: Stop[] = chapters.map((ch) => ({ kind: "prose", id: ch.id, title: ch.title || ch.id, words: ch.wc, href: to.proseChapter(b.code, ch.id) }));
     out.push(journey({
       slug: `book-${b.code}`, group: "plans", family: "Books, chapter by chapter", title: b.title, unit: "sitting", chrono: false,
@@ -346,11 +422,13 @@ export function buildJourneys(c: Corpus): Journey[] {
 
   /* ---------- 8. By occasion ---------- */
   for (const o of OCCASIONS) {
-    const stops = lectures.flatMap((l, i) => (o.cats.includes(l.cat) ? [talks[i]] : [])).sort(chrono);
+    const sel = lectures.flatMap((l, i) => (o.cats.includes(l.cat) ? [talks[i]] : []));
+    const { stops: filed, left } = path(sel);
+    const stops = [...filed].sort(chrono);
     if (!stops.length) continue;
     if (stops.length <= PART_CAP) {
       const t = byTime(stops);
-      out.push(journey({ slug: o.slug, group: "occasion", family: "Occasions", title: o.title, unit: t.unit, chrono: true, blurb: `${pl(stops.length, o.one, o.many)} in date order.` }, stops, t.sections));
+      out.push(journey({ slug: o.slug, group: "occasion", family: "Occasions", title: o.title, unit: t.unit, chrono: true, blurb: `${pl(stops.length, o.one, o.many)} in date order.`, note: notes(onceNote(left)) }, stops, t.sections));
       continue;
     }
     // Pack whole years, in order, into parts of at most PART_CAP stops (a single larger year stays whole).
@@ -361,6 +439,7 @@ export function buildJourneys(c: Corpus): Journey[] {
       if (lastPart && lastPart.stops.length + chunk.length <= PART_CAP) { lastPart.years.push(sec.key); lastPart.stops.push(...chunk); }
       else parts.push({ years: [sec.key], stops: chunk });
     }
+    const keptHere = new Set(filed); const leftOut = left ? sel.filter((s) => !keptHere.has(s)) : [];
     parts.forEach((part, i) => {
       const y1 = part.years[0], y2 = part.years[part.years.length - 1];
       const span = !y1 ? "undated" : y1 === y2 ? y1 : `${y1}–${y2}`;
@@ -368,7 +447,7 @@ export function buildJourneys(c: Corpus): Journey[] {
       out.push(journey({
         slug: `${o.slug}-${!y1 ? "undated" : y1 === y2 ? y1 : `${y1}-${y2}`}`, group: "occasion", family: "Occasions", title: `${o.title}, ${span}`, unit: t.unit, chrono: true,
         blurb: `Part ${i + 1} of ${parts.length}: ${pl(part.stops.length, o.one, o.many)} dated ${span}, in date order.`,
-        note: `The ${nf(stops.length)} ${o.many} are divided into parts of whole years with at most ${PART_CAP} stops each.`,
+        note: notes(`The ${nf(stops.length)} ${o.many} are divided into parts of whole years with at most ${PART_CAP} stops each.`, onceNote(leftOut.filter((s) => part.years.includes(yearKey(s))).length)),
       }, part.stops, t.sections));
     });
   }
@@ -416,7 +495,9 @@ export function sparkOf(j: Journey): SparkData | null {
       };
     }
     const t = tally(n);
-    j.stops.forEach((s, i) => { if (s.date) t.add(idxOf(s.date), s.kind, 1, i); });
+    // a stop known to its month only stands in the bar of that month (or of its quarter or year); one known to its year only, in a bar of years
+    const barDate = (s: Stop) => s.date ?? (s.datePart && unit !== "day" && (s.datePart.length > 4 || unit === "year") ? partSpan(s.datePart)[0] : undefined);
+    j.stops.forEach((s, i) => { const d = barDate(s); if (d) t.add(idxOf(d), s.kind, 1, i); });
     data = { mode: "time", unit, buckets: t.done(labelOf), max: 0 };
   } else if (j.stops.some((s) => s.words)) {
     const size = Math.ceil(j.stops.length / 48); const n = Math.ceil(j.stops.length / size);

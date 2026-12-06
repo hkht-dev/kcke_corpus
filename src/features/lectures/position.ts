@@ -36,16 +36,20 @@ export function clearPos(id: string): void {
 
 /* ---------- how the reader arrived ----------
    "fresh": by a link or a typed address — a #S07 in the address is honoured, and a remembered position is only offered.
-   "return": by reload or back / forward — the reader is put back where they were. */
+   "return": by reload or back / forward — the reader is put back where they were.
+   `arrival` only reads. It is called while the page renders, and React may throw a render away and start again (a part
+   of the page that is still being fetched, a store that changed meanwhile): had the first call marked the history entry
+   as seen, the second would take a first visit for a return — a link to #S04 then opened on the stored position
+   instead. The entry is marked by `markShown`, called from an effect, that is, once the page is really on screen. */
 const SEEN = new Set<string>();      // history entries on which a talk page has been shown since this document loaded
 export function arrival(navType: string, key: string): "fresh" | "return" {
-  const seen = SEEN.has(key);
-  SEEN.add(key);
   if (navType !== "POP") return "fresh";
-  if (seen) return "return";
+  if (SEEN.has(key)) return "return";
   const nav = typeof performance !== "undefined" ? (performance.getEntriesByType?.("navigation")[0] as PerformanceNavigationTiming | undefined) : undefined;
   return nav && nav.type !== "navigate" ? "return" : "fresh";
 }
+/** A talk page has been shown on this history entry (call it from an effect, never while rendering). */
+export function markShown(key: string): void { SEEN.add(key); }
 
 /* ---------- keeping a place while the page settles ----------
    A long transcript is laid out once with the fallback font and again when the web font arrives, and panels below

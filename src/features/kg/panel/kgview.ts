@@ -15,8 +15,27 @@ export function humanize(s: string | null | undefined): string {
   return t ? t[0].toUpperCase() + t.slice(1) : "";
 }
 export const KIND_LABEL: Record<KgKind, string> = { v: "Verse", l: "Talk", t: "Letter", b: "Book chapter" };
+/** What a text of each kind is called inside a sentence. */
+export const TEXT_NOUN: Record<KgKind, string> = { v: "verse", l: "talk", t: "letter", b: "chapter" };
 /** What a part of this kind of source is called. */
 export const partNoun = (kind: KgKind) => (kind === "l" ? "Segment" : "Part");
+
+/* ------------------------------------------------------------------ has a concept a page of its own?
+   A concept has a page only when the digest holds a record for it, and the extraction's concepts that were recorded once
+   have none (by design: docs/KG_PIPELINE.md, contract notes — 43,089 of the 295,587 chips of the unit files on 6 Dec
+   2026, each of them the only chip of its id). Linked blindly, every one of them opened "Concept not found" (review
+   finding A5a-05). So a chip says what the page knows:
+     true   the digest marks the chip as having a record (fourth element 1)      → a link
+     false  the digest marks it as recorded once, without a record (0)           → the chip, never a link
+     null   the digest does not say (a file written before the mark existed)     → the chip asks first (door.ts) */
+export type HasPage = boolean | null;
+export const conceptPage = (chip: readonly unknown[]): HasPage => (chip[3] === 1 || chip[3] === true ? true : chip[3] === 0 || chip[3] === false ? false : null);
+/** The one sentence about a concept without a page. True by the digest's rule: a record needs two mentions, this entry has
+    one — the one in the text the reader is looking at. (The same name may still stand under another entry.) */
+export const onceNote = (kind: KgKind) => `recorded once, in this ${TEXT_NOUN[kind]} — no page of its own`;
+/** What a look-up that did not lead to a concept page says (false: no page · null: the digest could not be read just now). */
+export const doorAnswer = (label: string, kind: KgKind, has: boolean | null) =>
+  has === false ? `“${label}” is ${onceNote(kind)}.` : has === null ? `“${label}” could not be looked up just now — please try again.` : "";
 export const isKgKind = (s: string | undefined): s is KgKind => s === "v" || s === "l" || s === "t" || s === "b";
 
 /** Book code of a prose chapter stem when the books index has not resolved it: the part before "_CH<digits>"
@@ -95,7 +114,7 @@ export function markPath(shape: MarkShape, r: number): string {
 
 /* ------------------------------------------------------------------ view model */
 type WithSeg<T> = T & { seg: number | null };
-export interface ConceptRow { id: string; label: string; type: string; n: number }   // n: parts it occurs in
+export interface ConceptRow { id: string; label: string; type: string; n: number; page: HasPage }   // n: parts it occurs in; page: see conceptPage
 export interface KgView {
   nParts: number;
   tags: { tag: string; n: number }[];
@@ -135,7 +154,8 @@ export function buildView(parts: KgPart[]): KgView {
       if (!Array.isArray(c) || !c[0] || here.has(c[0])) continue;
       here.add(c[0]);
       const row = concepts.get(c[0]);
-      if (row) row.n++; else concepts.set(c[0], { id: c[0], label: c[1] || c[0].replace(/^[A-Za-z]+_/, ""), type: c[2] || "other", n: 1 });
+      if (row) { row.n++; row.page ??= conceptPage(c); }
+      else concepts.set(c[0], { id: c[0], label: c[1] || c[0].replace(/^[A-Za-z]+_/, ""), type: c[2] || "other", n: 1, page: conceptPage(c) });
     }
     for (const c of arr(p.claims)) if (c?.t) v.claims.push({ ...c, seg });
     for (const c of arr(p.instr)) if (c?.t) v.instr.push({ ...c, dom: strs(c.dom), seg });

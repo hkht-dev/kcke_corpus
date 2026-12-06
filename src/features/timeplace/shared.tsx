@@ -1,23 +1,25 @@
 /* Shared helpers for the time-and-place feature (dates, records, lanes, chart series, theme colours, world geometry, list rows). */
-import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery, type UseQueryResult } from "@tanstack/react-query";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { feature } from "topojson-client";
 import type { Topology } from "topojson-specification";
 import type { FeatureCollection, Geometry } from "geojson";
-import { CalendarDays, Mail, MessageCircle, Footprints, BookOpen, Sparkles } from "lucide-react";
-import type { LectureStub, LetterStub } from "@/lib/types";
-import { useLectures, useLetters } from "@/lib/data";
-import { catLabel, fmtDate, to } from "@/lib/refs";
+import { CalendarDays, Mail, MessageCircle, Footprints, BookOpen, Sparkles, AudioLines } from "lucide-react";
+import type { LectureStub, LetterStub, RawLecture, Stay } from "@/lib/types";
+import { corpusUrl, getJSON, useJourney, useLectures, useLetters } from "@/lib/data";
+import { catLabel, fmtDate, rawPath, to } from "@/lib/refs";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 
 /* ------------------------------------------------------------------ dates */
 export const DAY = 86_400_000;
-export const isIso = (d: unknown): d is string => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(isoToMs(d));
+/** A real calendar day written YYYY-MM-DD. The pattern alone is not enough: the browser's date arithmetic rolls 30 February
+    over into 2 March and month 13 into the next year, so the date is turned into a day and back and must come out unchanged. */
+export const isIso = (d: unknown): d is string => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && msToIso(isoToMs(d)) === d;
 export function isoToMs(d: string) { return Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10) || 1); }
-export const msToIso = (t: number) => new Date(t).toISOString().slice(0, 10);
+export const msToIso = (t: number) => { const d = new Date(t); return Number.isNaN(d.getTime()) ? "" : d.toISOString().slice(0, 10); };
 export const addDays = (d: string, n: number) => msToIso(isoToMs(d) + n * DAY);
 export const dayNum = (d: string) => Math.round(isoToMs(d) / DAY);
 export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -120,6 +122,10 @@ export function usePlaceTallies(lens: { active: boolean; from: string | null; to
 export const NO_TALLY: PlaceTally = { talks: 0, letters: 0, first: null, last: null, byYear: new Map() };
 
 /* ------------------------------------------------------------------ key dates */
+/** The day of Śrīla Prabhupāda's disappearance, from the standard biography. It bounds every sentence these pages write
+    themselves: of a later day no page says that he was somewhere, spoke or wrote, and no stay runs past it — a record
+    the source dates later is listed as a record dated that day, and nothing more is said of it. */
+export const LAST_DAY = "1977-11-14";
 /** Five dates from the standard biography. They are not records of this collection, and the pages that show them say so. */
 export interface KeyDate { date: string; label: string; short: string; from: "biography" | "records" }
 export const KEY_DATES: KeyDate[] = [
@@ -127,8 +133,78 @@ export const KEY_DATES: KeyDate[] = [
   { date: "1965-08-13", label: "Sails from Calcutta aboard the Jaladuta", short: "Jaladuta sails", from: "biography" },
   { date: "1965-09-17", label: "Lands at Commonwealth Pier, Boston", short: "Lands in Boston", from: "biography" },
   { date: "1966-07-13", label: "ISKCON is incorporated in New York", short: "ISKCON incorporated", from: "biography" },
-  { date: "1977-11-14", label: "Disappearance in Vṛndāvana", short: "Disappearance", from: "biography" },
+  { date: LAST_DAY, label: "Disappearance in Vṛndāvana", short: "Disappearance", from: "biography" },
 ];
+/** The key dates of one day ("1977-11-14"), or of one month-day in any year ("11-14"). */
+export const keyDatesOn = (date: string) => KEY_DATES.filter((k) => (date.length === 5 ? k.date.slice(5) === date : k.date === date));
+/** A key date in one line, on the page of its day or of its month-day. Always says where the date comes from. */
+export function KeyDateNote({ k, year, link, className }: { k: KeyDate; year?: boolean; link?: boolean; className?: string }) {
+  return (
+    <p className={cn("flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm text-muted", className)}>
+      <span className="label inline-flex items-center gap-1.5"><svg aria-hidden width="9" height="9" viewBox="0 0 10 10" className="shrink-0 self-center"><path d="M5 .5 9.5 5 5 9.5.5 5z" fill="var(--ink)" /></svg>Key date</span>
+      {year && <span className="tabular-nums">{k.date.slice(0, 4)}</span>}
+      {link ? <Link to={to.day(k.date)} className="font-medium text-ink underline decoration-accent/50 underline-offset-4 hover:text-accent">{k.label}</Link> : <span className="font-medium text-ink">{k.label}</span>}
+      <span className="text-faint">from the standard biography, not a record of this collection</span>
+    </p>
+  );
+}
+
+/* ------------------------------------------------------------------ stays */
+/** The stays of the journey index as "where he was": none runs past the day of disappearance. (The index builds a stay
+    from the dates of the records alone, and one recording — a procession — is dated the day after. `n` and `days` of a
+    shortened stay still count that record.) */
+export function lifeStays(stays: Stay[]): Stay[] {
+  const out: Stay[] = [];
+  for (const s of stays) { if (s.from > LAST_DAY) continue; out.push(s.to > LAST_DAY ? { ...s, to: LAST_DAY } : s); }
+  return out;
+}
+export function useStays() {
+  const q = useJourney();
+  const data = useMemo(() => (q.data ? lifeStays(q.data) : undefined), [q.data]);
+  return { data, isLoading: q.isLoading, error: q.error };
+}
+/** The stay that holds a day, if any. */
+export const stayOn = (stays: Stay[] | undefined, date: string): Stay | null => (stays ?? []).find((s) => s.from <= date && s.to >= date) ?? null;
+
+/* ------------------------------------------------------------------ recordings without a transcript */
+/* Sixteen talk files hold no transcript: their whole text is a note of the source in brackets — "[Audio only. This
+   recording is in Hindi and has no written transcript.]", "[Transcript pending.]", "[Audio recording — kīrtana /
+   procession. No spoken transcript.]" — or a speaker's name with nothing after it. The index lists them as talks of
+   their kind ("Class", 9 words). These pages do not say of such a file that something was spoken: it is a recording
+   without a transcript, and the note is shown as the source gives it. Counted over all 3,854 talk files (6 Dec 2026):
+   none of the sixteen has more than 14 words, so only the files of up to NOTE_MAX_WORDS words (27) are opened to see. */
+export const NOTE_MAX_WORDS = 40;
+const BRACKETED = /\[[^[\]]*\]|\([^()]*\)/g;
+/** The source's note when a talk file holds no transcript ("" when it holds a speaker's name and nothing else);
+    null when the file holds words outside brackets, that is, a transcript. */
+export function transcriptNote(raw: { segments?: { text?: string | null }[] | null } | null | undefined): string | null {
+  const text = (raw?.segments ?? []).map((s) => s.text ?? "").join("\n\n").replace(/\*/g, "");
+  const body = text.replace(/^[ \t]*[^\n:[\]()]{1,40}:[ \t]*/gm, "");      // a speaker's name at the start of a line
+  if (/\p{L}/u.test(body.replace(BRACKETED, ""))) return null;
+  return (body.match(BRACKETED) ?? []).map((n) => n.trim()).join(" ");
+}
+/** Which of these talks are recordings without a transcript: id → the source's note. Read from the files themselves —
+    only the few that are short enough to be such a file are opened. `pending` while one of them is still on its way. */
+export function useTranscriptNotes(talks: LectureStub[]): { notes: Map<string, string>; pending: boolean } {
+  const maybe = useMemo(() => talks.filter((l) => l.wc <= NOTE_MAX_WORDS), [talks]);
+  // the same cache entries as useLecture() in lib/data: a file a card has already fetched is not fetched again
+  const queries = useMemo(() => maybe.map((l) => { const p = rawPath.lecture(l.id, l.col); return { queryKey: ["raw", p], queryFn: () => getJSON<RawLecture>(corpusUrl(p)), staleTime: Infinity, gcTime: 30 * 60_000, retry: 1 }; }), [maybe]);
+  const combine = useCallback((rs: UseQueryResult<RawLecture>[]) => {
+    const notes = new Map<string, string>();
+    rs.forEach((r, i) => { const n = r.data ? transcriptNote(r.data) : null; if (n != null && maybe[i]) notes.set(maybe[i].id, n); });
+    return { notes, pending: rs.some((r) => r.isPending) };
+  }, [maybe]);
+  return useQueries({ queries, combine });
+}
+/** What a talk is called in a list: its kind as the source classes it — or "Recording" when the file holds no transcript. */
+export const talkKind = (l: LectureStub, notes?: Map<string, string>) => (notes?.has(l.id) ? "Recording" : catLabel(l.cat || "talk"));
+
+/** The talks of one day as recordings: a second file of a recording is folded into the first when both are listed. */
+export function foldRecordings(all: LectureStub[]) {
+  const ids = new Set(all.map((l) => l.id)); const second = new Map<string, LectureStub[]>(); const talks: LectureStub[] = [];
+  for (const l of all) { if (l.dupOf && ids.has(l.dupOf)) { const a = second.get(l.dupOf); if (a) a.push(l); else second.set(l.dupOf, [l]); } else talks.push(l); }
+  return { talks: sortTalksForDay(talks), second };
+}
 
 /* ------------------------------------------------------------------ talks and letters as chart series */
 /* Colour follows the collection: talks in the talks colour, letters in the letters colour, both as plain fills. On their

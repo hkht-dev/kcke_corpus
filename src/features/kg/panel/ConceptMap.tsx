@@ -1,14 +1,15 @@
 /* A small concept map of ONE unit: its concepts as dots, joined when they occur in the same part
-   (talk segment / chapter part). Laid out once with d3-force (no animation), drawn as SVG so every dot is a
-   real, focusable link to the concept's page. Hue + shape = type family (see the encoding in kgview.ts); a legend
-   and the hover / focus card name the type, so identity never rests on colour alone. */
+   (talk segment / chapter part). Laid out once with d3-force (no animation), drawn as SVG so every dot of a concept
+   that has a page is a real, focusable link to it (a concept recorded once has none: its dot is hollow and leads
+   nowhere — door.ts). Hue + shape = type family (see the encoding in kgview.ts); a legend and the hover / focus card
+   name the type, so identity never rests on colour alone. */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { forceCollide, forceLink, forceManyBody, forceSimulation, forceX, forceY, type SimulationLinkDatum, type SimulationNodeDatum } from "d3";
-import { kgTo, type KgKind, type KgPart } from "@/lib/kg";
+import type { KgKind, KgPart } from "@/lib/kg";
 import { cn } from "@/lib/cn";
 import { FamilyMark } from "@/features/kg/FamilyMark";
-import { conceptFamily, familiesOf, humanize, markPath, partNoun } from "./kgview";
+import { conceptFamily, conceptPage, doorAnswer, familiesOf, humanize, markPath, onceNote, partNoun, type HasPage } from "./kgview";
+import { useConceptDoor, useDoors } from "./door";
 import { LABEL } from "./sections";
 
 const MAX_NODES = 40;
@@ -16,9 +17,9 @@ const MAX_NODES = 40;
    — within ONE part every concept meets every other, so the lines would be a complete graph by construction — and
    at least five concepts. */
 const MIN_NODES = 5;
-interface Node extends SimulationNodeDatum { id: string; label: string; short: string; type: string; n: number; r: number; named: boolean; x: number; y: number; lx: number }   // lx: label centre (kept inside the frame)
+interface Node extends SimulationNodeDatum { id: string; label: string; short: string; type: string; n: number; page: HasPage; r: number; hit: number; named: boolean; x: number; y: number; lx: number }   // lx: label centre (kept inside the frame); hit: radius of the pointer / touch area
 interface Edge extends SimulationLinkDatum<Node> { a: string; b: string; w: number }
-interface Graph { nodes: Omit<Node, "x" | "y" | "lx" | "r" | "named">[]; edges: { a: string; b: string; w: number }[]; total: number; maxN: number; maxW: number }
+interface Graph { nodes: Omit<Node, "x" | "y" | "lx" | "r" | "hit" | "named">[]; edges: { a: string; b: string; w: number }[]; total: number; maxN: number; maxW: number }
 
 const shorten = (label: string, max: number) => {
   const s = label.replace(/\s*\([^)]*\)/g, "").trim() || label;
@@ -26,7 +27,7 @@ const shorten = (label: string, max: number) => {
 };
 
 function buildGraph(parts: KgPart[]): Graph {
-  const rows = new Map<string, { id: string; label: string; short: string; type: string; n: number }>();
+  const rows = new Map<string, { id: string; label: string; short: string; type: string; n: number; page: HasPage }>();
   const perPart: string[][] = [];
   for (const p of parts) {
     const ids: string[] = [];
@@ -34,7 +35,8 @@ function buildGraph(parts: KgPart[]): Graph {
       if (!Array.isArray(c) || !c[0] || ids.includes(c[0])) continue;
       ids.push(c[0]);
       const row = rows.get(c[0]);
-      if (row) row.n++; else rows.set(c[0], { id: c[0], label: c[1] || c[0], short: "", type: c[2] || "other", n: 1 });
+      if (row) { row.n++; row.page ??= conceptPage(c); }
+      else rows.set(c[0], { id: c[0], label: c[1] || c[0], short: "", type: c[2] || "other", n: 1, page: conceptPage(c) });
     }
     perPart.push(ids);
   }
@@ -61,7 +63,7 @@ function layout(g: Graph, W: number, H: number): { nodes: Node[]; edges: Edge[] 
   const few = g.nodes.length <= (narrow ? 8 : 16);
   const nodes: Node[] = g.nodes.map((d, i) => ({
     ...d, short: shorten(d.label, narrow ? 18 : few ? 28 : 22), named: few || i < (narrow ? 10 : 18),   // label candidates; see the fitting pass below
-    r: g.maxN > 1 ? 5 + 6.5 * Math.sqrt((d.n - 1) / (g.maxN - 1)) : 6, x: 0, y: 0, lx: 0,
+    r: g.maxN > 1 ? 5 + 6.5 * Math.sqrt((d.n - 1) / (g.maxN - 1)) : 6, hit: 0, x: 0, y: 0, lx: 0,
   }));
   const edges: Edge[] = g.edges.map((e) => ({ ...e, source: e.a, target: e.b }));
   const clique = g.maxW === 1;
@@ -87,6 +89,13 @@ function layout(g: Graph, W: number, H: number): { nodes: Node[]; edges: Edge[] 
   const s = Math.min(1.5, fx, fy), sx = Math.min(fx, s * 1.3), sy = Math.min(fy, s * 1.3);
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, ox = W / 2, oy = padTop + (H - padTop - padBottom) / 2;
   for (const n of nodes) { n.x = ox + (n.x - cx) * sx; n.y = oy + (n.y - cy) * sy; }
+  // The area that takes the pointer or the finger: as large as it can be without reaching into a neighbour's — half the
+  // way to the nearest dot — up to the 44 px a finger needs (R12), and never smaller than the mark itself.
+  for (const n of nodes) {
+    let d = Infinity;
+    for (const m of nodes) if (m !== n) d = Math.min(d, Math.hypot(m.x - n.x, m.y - n.y));
+    n.hit = Math.max(n.r + 3, Math.min(22, d / 2));
+  }
 
   // Labels: the most frequent concepts first; a label is kept only where it collides with no label already
   // placed and covers no other dot — the rest show on hover / focus.
@@ -107,6 +116,8 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
   const box = useRef<HTMLDivElement>(null);
   const [W, setW] = useState(0);
   const [hot, setHot] = useState<string | null>(null);
+  const [said, setSaid] = useState<{ id: string; t: string } | null>(null);   // the answer of the last look-up that did not lead to a page
+  const doorOf = useDoors();
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -131,6 +142,8 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
   const fams = familiesOf(graph.nodes);
   const hov = hot && lay ? lay.nodes.find((n) => n.id === hot) : undefined;
   const lit = (id: string) => !hot || id === hot || !!near.get(hot)?.has(id);
+  const once = graph.nodes.filter((n) => doorOf(n.id, n.page) === "none").length;
+  const onHot = (id: string | null) => { setHot(id); if (id) setSaid((s) => (s && s.id !== id ? null : s)); };   // an answer stays until the reader turns to another dot
 
   return (
     <figure className={cn("card overflow-hidden", className)}>
@@ -153,23 +166,8 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
                   strokeWidth={graph.maxW === 1 ? 0.75 : 0.6 + 1.9 * k} strokeOpacity={hot ? (on ? 0.6 : 0.04) : graph.maxW === 1 ? 0.11 : 0.14 + 0.5 * k} strokeLinecap="round" />;
               })}
             </g>
-            {lay.nodes.map((n) => {
-              const fam = conceptFamily(n.type), on = lit(n.id), show = n.named || n.id === hot;
-              return (
-                <Link key={n.id} to={kgTo.concept(n.id)} aria-label={`${n.label} — ${humanize(n.type).toLowerCase() || "concept"}`}
-                  onMouseEnter={() => setHot(n.id)} onMouseLeave={() => setHot(null)} onFocus={() => setHot(n.id)} onBlur={() => setHot(null)}
-                  className="cursor-pointer outline-none [&:focus-visible>.mark]:stroke-[var(--ring)]" style={{ opacity: on ? 1 : 0.28, transition: "opacity .15s" }}>
-                  <circle cx={n.x} cy={n.y} r={n.r + 9} fill="transparent" />
-                  <path className="mark" d={markPath(fam.shape, n.id === hot ? n.r + 1.5 : n.r)} transform={`translate(${n.x} ${n.y})`} fill={fam.css} stroke="var(--surface)" strokeWidth={2} strokeLinejoin="round" />
-                  {show && (
-                    <text x={n.lx} y={n.y + n.r + 12} textAnchor="middle" fontSize={11} fontWeight={n.id === hot ? 600 : 500}
-                      fill={n.id === hot ? "var(--ink)" : "var(--muted)"} stroke="var(--surface)" strokeWidth={3} strokeLinejoin="round" paintOrder="stroke" style={{ pointerEvents: "none" }}>
-                      {n.short}
-                    </text>
-                  )}
-                </Link>
-              );
-            })}
+            {lay.nodes.map((n) => <Dot key={n.id} n={n} kind={kind} hot={n.id === hot} lit={lit(n.id)} onHot={onHot}
+              onAnswer={(has) => { const t = doorAnswer(n.label, kind, has); setSaid(t ? { id: n.id, t } : null); }} />)}
           </svg>
         )}
         {hov && (
@@ -180,6 +178,7 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
               <FamilyMark fam={conceptFamily(hov.type)} size={10} />
               {humanize(hov.type) || "Concept"}<span className="tabular-nums text-faint">· in {hov.n} of {parts.length} {noun}s</span>
             </div>
+            {doorOf(hov.id, hov.page) === "none" && <div className="mt-0.5 text-muted">{cap(onceNote(kind))}</div>}
           </div>
         )}
       </div>
@@ -188,8 +187,41 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
         {fams.map(({ fam, n }) => (
           <span key={fam.key} className="inline-flex items-center gap-1.5"><FamilyMark fam={fam} size={11} />{fam.label}<span className="tabular-nums text-faint">{n}</span></span>
         ))}
+        {once > 0 && (
+          <span className="inline-flex items-center gap-1.5">
+            <svg aria-hidden width={11} height={11} viewBox="-8 -8 16 16" className="shrink-0"><circle r={5} fill="none" stroke="var(--muted)" strokeWidth={1.6} strokeDasharray="2.6 2" /></svg>
+            Hollow: {onceNote(kind)}<span className="tabular-nums text-faint">{once}</span>
+          </span>
+        )}
         <span className="ml-auto text-faint">Select a dot to open the concept</span>
       </div>
+      <p role="status" className={cn("px-4 text-xs text-muted sm:px-5", said && "pb-3")}>{said?.t}</p>
     </figure>
+  );
+}
+
+const cap = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+
+/** One dot of the map: a link to the concept's page when it has one (door.ts), otherwise the mark alone, drawn hollow. */
+function Dot({ n, kind, hot, lit, onHot, onAnswer }: { n: Node; kind: KgKind; hot: boolean; lit: boolean; onHot: (id: string | null) => void; onAnswer: (has: boolean | null) => void }) {
+  const fam = conceptFamily(n.type);
+  const { door, busy, props } = useConceptDoor(n.id, n.page, onAnswer);
+  const none = door === "none";
+  const type = humanize(n.type).toLowerCase() || "concept";
+  return (
+    <a {...props} data-door={door} aria-label={none ? undefined : `${n.label} — ${type}`}
+      onMouseEnter={() => onHot(n.id)} onMouseLeave={() => onHot(null)} onFocus={() => onHot(n.id)} onBlur={() => onHot(null)}
+      className={cn("outline-none [&:focus-visible>.mark]:stroke-[var(--ring)]", none ? "cursor-default" : busy ? "cursor-progress" : "cursor-pointer")} style={{ opacity: lit ? 1 : 0.28, transition: "opacity .15s" }}>
+      {none && <title>{`${n.label} — ${type}; ${onceNote(kind)}`}</title>}
+      <circle cx={n.x} cy={n.y} r={n.hit} fill="transparent" />
+      <path className="mark" d={markPath(fam.shape, hot ? n.r + 1.5 : n.r)} transform={`translate(${n.x} ${n.y})`} strokeLinejoin="round"
+        {...(none ? { fill: "var(--surface)", stroke: fam.css, strokeWidth: 1.6, strokeDasharray: "2.6 2" } : { fill: fam.css, stroke: "var(--surface)", strokeWidth: 2 })} />
+      {(n.named || hot) && (
+        <text x={n.lx} y={n.y + n.r + 12} textAnchor="middle" fontSize={11} fontWeight={hot ? 600 : 500}
+          fill={hot ? "var(--ink)" : "var(--muted)"} stroke="var(--surface)" strokeWidth={3} strokeLinejoin="round" paintOrder="stroke" style={{ pointerEvents: "none" }}>
+          {n.short}
+        </text>
+      )}
+    </a>
   );
 }

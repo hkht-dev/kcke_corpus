@@ -1,6 +1,9 @@
 /* 2D world map (d3-geo + bundled world-atlas). Used as the compact map across the site and as the
-   no-WebGL fallback of the globe. Theme-aware: every colour is a CSS token. */
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+   no-WebGL fallback of the globe. Theme-aware: every colour is a CSS token.
+   Keyboard: the map is ONE tab stop, however many places it shows. Tab reaches one circle (the one last visited, else
+   the highlighted place, else the largest); the arrow keys walk the circles from the largest to the smallest, Home and
+   End jump to the first and the last, Enter or Space opens the place. */
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import { geoGraticule10, geoNaturalEarth1, geoOrthographic, geoPath, scaleSqrt, select, zoom as d3zoom, zoomIdentity, type GeoProjection, type ZoomBehavior } from "d3";
@@ -43,18 +46,22 @@ function tally(n: number, unit: NonNullable<MiniMapProps["unit"]>): string {
   const u = typeof unit === "string" ? unit : unit[n === 1 ? 0 : 1];
   return u ? `${nf(n)} ${u}` : "";
 }
+interface Pt { p: MiniMapPlace; x: number; y: number; r: number; key: string }
 
 export function MiniMap({ places, height = 240, legs, current, activeSlug, center, globeFill = 1, labels = 0, zoomable = false, onSelect, onHover, unit = ITEMS, className, ariaLabel }: MiniMapProps) {
   const world = useWorld();
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");      // several maps can share a page: their gradient and filter ids must differ
-  const oceanId = `mm-ocean-${uid}`, glowId = `mm-glow-${uid}`;
+  const oceanId = `mm-ocean-${uid}`, glowId = `mm-glow-${uid}`, hintId = `mm-keys-${uid}`;
   const nav = useNavigate();
   const still = useReducedMotion();
   const [setEl, { w }] = useSize<HTMLDivElement>();
   const svgRef = useRef<SVGSVGElement>(null);
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
   const [tf, setTf] = useState({ k: 1, x: 0, y: 0 });
-  const [hover, setHover] = useState<{ p: MiniMapPlace; x: number; y: number } | null>(null);
+  // the place under the pointer or the keyboard focus, at its place on the map (`keys`: reached with the keyboard)
+  const [hover, setHover] = useState<{ p: MiniMapPlace; x: number; y: number; keys: boolean } | null>(null);
+  const [rover, setRover] = useState<string | null>(null);      // the circle that holds the map's one tab stop
+  const nodes = useRef(new Map<string, SVGGElement>());
   const width = Math.max(w, 120);
 
   const { projection, path } = useMemo(() => {
@@ -74,26 +81,37 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
 
   const maxW = useMemo(() => places.reduce((m, p) => Math.max(m, p.weight), 1), [places]);
   const rScale = useMemo(() => scaleSqrt().domain([0, maxW]).range([2.4, Math.max(6, Math.min(20, height / 13))]), [maxW, height]);
+  // largest first: the order in which the circles are drawn (smaller ones on top) and in which the arrow keys walk them.
+  // The order does not depend on the highlighted place, so a circle keeps the keyboard focus when another place is chosen.
   const pts = useMemo(() => {
-    const out: { p: MiniMapPlace; x: number; y: number; r: number }[] = [];
-    for (const p of places) {
-      if (p.lat == null || p.lng == null || Number.isNaN(p.lat) || Number.isNaN(p.lng)) continue;
-      if (center && !path({ type: "Point", coordinates: [p.lng, p.lat] })) continue; // behind the globe
-      const xy = projection([p.lng, p.lat]); if (!xy) continue;
-      out.push({ p, x: xy[0], y: xy[1], r: rScale(p.weight) });
-    }
+    const out: Pt[] = [];
+    places.forEach((p, i) => {
+      if (p.lat == null || p.lng == null || Number.isNaN(p.lat) || Number.isNaN(p.lng)) return;
+      if (center && !path({ type: "Point", coordinates: [p.lng, p.lat] })) return; // behind the globe
+      const xy = projection([p.lng, p.lat]); if (!xy) return;
+      out.push({ p, x: xy[0], y: xy[1], r: rScale(p.weight), key: p.slug ?? `${p.label ?? ""}#${i}` });
+    });
     return out.sort((a, b) => b.r - a.r);
   }, [places, projection, path, rScale, center]);
-  // draw order: big first, small on top, the active place last of all
-  const ordered = useMemo(() => (activeSlug ? [...pts.filter((d) => d.p.slug !== activeSlug), ...pts.filter((d) => d.p.slug === activeSlug)] : pts), [pts, activeSlug]);
+  const activePt = useMemo(() => (activeSlug ? pts.find((d) => d.p.slug === activeSlug) ?? null : null), [pts, activeSlug]);
+  const cur = useMemo(() => {
+    if (!current) return null;
+    if (center && !path({ type: "Point", coordinates: [current.lng, current.lat] })) return null;
+    const xy = projection([current.lng, current.lat]); return xy ? { x: xy[0], y: xy[1] } : null;
+  }, [current, projection, path, center]);
+  // The marker of the current place writes that place's name itself: the place under it does not wear a second label.
+  const curLabel = cur && current?.label ? current.label : null;
+  const underMarker = (p: MiniMapPlace) => !!curLabel && !!current && Math.abs(p.lat - current.lat) < 1e-4 && Math.abs(p.lng - current.lng) < 1e-4;
+  const curLeft = !!cur && !!curLabel && cur.x * tf.k + tf.x + 9 + curLabel.length * 7.6 > width - 2;      // no room on the right: written on the left
   // greedy label placement in screen space: biggest places first, skip anything that would collide
   //   a label that would run past the right edge is written on the left of its circle (1: right, -1: left)
   const labelled = useMemo(() => {
     const out = new Map<MiniMapPlace, 1 | -1>(); const boxes: [number, number, number, number][] = [];
     const k = tf.k; let tried = 0;
+    if (cur && curLabel) { const sx = cur.x * k + tf.x, sy = cur.y * k + tf.y, w = curLabel.length * 7.6; boxes.push(curLeft ? [sx - 9 - w, sy - 8, sx - 9, sy + 8] : [sx + 9, sy - 8, sx + 9 + w, sy + 8]); }
     for (const d of pts) {
       if (out.size >= labels || tried++ > labels * 4) break;
-      if (!d.p.label) continue;
+      if (!d.p.label || underMarker(d.p)) continue;
       const sx = d.x * k + tf.x, sy = d.y * k + tf.y, gap = d.r * Math.sqrt(k) + 3, w = d.p.label.length * 6.4 + 4;
       const side: 1 | -1 = sx + gap + w > width - 2 ? -1 : 1;
       const x0 = side === 1 ? sx + gap : sx - gap - w, x1 = x0 + w, y0 = sy - 7, y1 = sy + 7;
@@ -101,15 +119,10 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
       boxes.push([x0, y0, x1, y1]); out.set(d.p, side);
     }
     return out;
-  }, [pts, labels, tf.k, tf.x, tf.y, width]);
+  }, [pts, labels, tf.k, tf.x, tf.y, width, cur, curLabel, curLeft, current?.lat, current?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
   /** the side of its circle a label is written on: the placed side, else the side with room for it */
   const sideOf = (p: MiniMapPlace, x: number, chars: number, px: number): 1 | -1 => labelled.get(p) ?? (x * tf.k + tf.x + 12 + chars * px > width - 2 ? -1 : 1);
   const legPaths = useMemo(() => (legs ?? []).map((l, i) => ({ i, hot: !!l.hot, d: path({ type: "LineString", coordinates: [l.a, l.b] }) ?? "" })).filter((l) => l.d), [legs, path]);
-  const cur = useMemo(() => {
-    if (!current) return null;
-    if (center && !path({ type: "Point", coordinates: [current.lng, current.lat] })) return null;
-    const xy = projection([current.lng, current.lat]); return xy ? { x: xy[0], y: xy[1] } : null;
-  }, [current, projection, path, center]);
 
   useEffect(() => {
     if (!zoomable || !svgRef.current) return;
@@ -128,9 +141,34 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
   const k = tf.k;
   const clickable = (p: MiniMapPlace) => !!onSelect || !!p.slug;
 
+  /* one tab stop: the circles that can be opened, in the order of the arrow keys */
+  const stops = pts.filter((d) => clickable(d.p));
+  const roverKey = (rover != null && stops.some((d) => d.key === rover) ? rover : (activePt && clickable(activePt.p) ? activePt.key : stops[0]?.key)) ?? null;
+  const onKeys = (e: KeyboardEvent<SVGGElement>) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const from = (e.target as Element).closest<SVGGElement>("[data-k]")?.dataset.k;
+    const i = stops.findIndex((d) => d.key === from); if (i < 0) return;
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(stops[i].p); return; }
+    const n = stops.length;
+    const j = e.key === "ArrowRight" || e.key === "ArrowDown" ? (i + 1) % n : e.key === "ArrowLeft" || e.key === "ArrowUp" ? (i - 1 + n) % n
+      : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : e.key === "PageDown" ? Math.min(n - 1, i + 10) : e.key === "PageUp" ? Math.max(0, i - 10) : -1;
+    if (j < 0) return;
+    e.preventDefault();
+    nodes.current.get(stops[j].key)?.focus();
+  };
+  /** a zoomed map follows the keyboard: a circle that takes the focus outside the visible part is brought to the middle */
+  const reveal = (d: Pt) => {
+    if (!zoomable || !svgRef.current || !zoomRef.current) return;
+    const sx = d.x * k + tf.x, sy = d.y * k + tf.y;
+    if (sx < 12 || sx > width - 12 || sy < 12 || sy > height - 12) zoomRef.current.translateTo(select(svgRef.current), d.x, d.y);
+  };
+  const verb = onSelect ? "selects" : "opens";
+  const hx = hover ? hover.x * k + tf.x : 0, hy = hover ? hover.y * k + tf.y : 0;
+
   return (
     <div ref={setEl} className={cn("relative w-full select-none overflow-hidden rounded-2xl", className)} style={{ height }}>
-      <svg ref={svgRef} width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={ariaLabel ?? `Map of ${places.length} places`}
+      <svg ref={svgRef} width={width} height={height} viewBox={`0 0 ${width} ${height}`} role={stops.length ? "group" : "img"} aria-label={ariaLabel ?? `Map of ${places.length} places`}
+        aria-describedby={stops.length > 1 ? hintId : undefined}
         className={cn("block", zoomable && "cursor-grab active:cursor-grabbing")} style={zoomable ? { touchAction: "pan-y" } : undefined}>
         <defs>
           <radialGradient id={oceanId} cx="50%" cy="42%" r="70%">
@@ -147,50 +185,68 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
               {l.hot && !still && <animate attributeName="stroke-dashoffset" from="18" to="0" dur="0.9s" repeatCount="indefinite" />}
             </path>)}
           </g>
-          <g>
-            {ordered.map(({ p, x, y, r }, i) => {
-              const active = !!activeSlug && p.slug === activeSlug;
+          <g onKeyDown={onKeys}>
+            {pts.map((d) => {
+              const { p, x, y, r, key } = d;
+              const active = d === activePt, can = clickable(p);
               const rr = (active ? Math.max(r, 5) : r) / Math.sqrt(k);
               return (
-                <g key={(p.slug ?? p.label ?? "") + i} transform={`translate(${x},${y})`}
-                  className={cn(clickable(p) && "cursor-pointer")} tabIndex={clickable(p) ? 0 : undefined} role={clickable(p) ? "link" : undefined}
+                <g key={key} data-k={key} ref={(el) => { if (el) nodes.current.set(key, el); else nodes.current.delete(key); }} transform={`translate(${x},${y})`}
+                  className={cn(can && "cursor-pointer")} tabIndex={can ? (key === roverKey ? 0 : -1) : undefined}
+                  role={can ? (onSelect ? "button" : "link") : undefined} aria-pressed={can && onSelect ? active : undefined}
                   aria-label={p.label ? [p.label, tally(p.weight, unit)].filter(Boolean).join(": ") : undefined}
-                  onMouseEnter={() => { setHover({ p, x: x * k + tf.x, y: y * k + tf.y }); onHover?.(p); }} onMouseLeave={() => { setHover(null); onHover?.(null); }}
-                  onFocus={() => setHover({ p, x: x * k + tf.x, y: y * k + tf.y })} onBlur={() => setHover(null)}
-                  onClick={() => pick(p)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(p); } }}>
-                  {!p.dim && <circle r={rr * 1.9} fill="var(--accent)" opacity={active ? 0.3 : 0.12} />}
-                  <circle r={rr} fill={active ? "var(--ink)" : p.dim ? "var(--faint)" : "var(--accent)"} fillOpacity={active ? 1 : p.dim ? 0.55 : 0.82} stroke="var(--bg)" strokeWidth={0.8 / k} filter={pts.length < 60 && !p.dim ? `url(#${glowId})` : undefined} />
+                  onMouseEnter={() => { setHover({ p, x, y, keys: false }); onHover?.(p); }} onMouseLeave={() => { setHover(null); onHover?.(null); }}
+                  onFocus={(e) => { const keys = e.currentTarget.matches(":focus-visible"); setRover(key); setHover({ p, x, y, keys }); if (keys) reveal(d); }} onBlur={() => setHover(null)}
+                  onClick={() => pick(p)}>
+                  {/* the highlighted place is drawn once more on top of its neighbours (below); here it keeps its hit area */}
+                  {active ? <circle r={rr * 1.9} fill="transparent" /> : (
+                    <>
+                      {!p.dim && <circle r={rr * 1.9} fill="var(--accent)" opacity={0.12} />}
+                      <circle r={rr} fill={p.dim ? "var(--faint)" : "var(--accent)"} fillOpacity={p.dim ? 0.55 : 0.82} stroke="var(--bg)" strokeWidth={0.8 / k} filter={pts.length < 60 && !p.dim ? `url(#${glowId})` : undefined} />
+                    </>
+                  )}
                 </g>
               );
             })}
           </g>
-          <g style={{ pointerEvents: "none" }}>
-            {ordered.map(({ p, x, y, r }, i) => {
-              const active = !!activeSlug && p.slug === activeSlug;
-              if (!p.label || !(active || labelled.has(p))) return null;
+          {activePt && (() => {
+            const rr = Math.max(activePt.r, 5) / Math.sqrt(k);
+            return (
+              <g transform={`translate(${activePt.x},${activePt.y})`} style={{ pointerEvents: "none" }} aria-hidden>
+                {!activePt.p.dim && <circle r={rr * 1.9} fill="var(--accent)" opacity={0.3} />}
+                <circle r={rr} fill="var(--ink)" stroke="var(--bg)" strokeWidth={0.8 / k} />
+              </g>
+            );
+          })()}
+          <g style={{ pointerEvents: "none" }} aria-hidden>
+            {[...pts.filter((d) => d !== activePt), ...(activePt ? [activePt] : [])].map(({ p, x, y, r, key }) => {
+              const active = !!activePt && p === activePt.p;
+              if (!p.label || underMarker(p) || !(active || labelled.has(p))) return null;
               const rr = (active ? Math.max(r, 5) : r) / Math.sqrt(k);
               const side = sideOf(p, x, p.label.length, active ? 7.3 : 6.4);
-              return <text key={(p.slug ?? p.label) + i} x={x + side * (rr + 4 / k)} y={y + 3.5 / k} textAnchor={side === 1 ? "start" : "end"} fontSize={(active ? 12 : 11) / k} fontWeight={active ? 600 : 500} fill="var(--ink)" stroke="var(--bg)" strokeWidth={3 / k} paintOrder="stroke">{p.label}</text>;
+              return <text key={key} x={x + side * (rr + 4 / k)} y={y + 3.5 / k} textAnchor={side === 1 ? "start" : "end"} fontSize={(active ? 12 : 11) / k} fontWeight={active ? 600 : 500} fill="var(--ink)" stroke="var(--bg)" strokeWidth={3 / k} paintOrder="stroke">{p.label}</text>;
             })}
           </g>
           {cur && (
-            <g transform={`translate(${cur.x},${cur.y})`} style={{ pointerEvents: "none" }}>
+            <g transform={`translate(${cur.x},${cur.y})`} style={{ pointerEvents: "none" }} aria-hidden>
               <circle r={(still ? 11 : 5) / k} fill="none" stroke="var(--ink)" strokeOpacity={still ? 0.5 : 1} strokeWidth={1.5 / k}>
                 {!still && <animate attributeName="r" values={`${5 / k};${20 / k}`} dur="1.8s" repeatCount="indefinite" />}
                 {!still && <animate attributeName="opacity" values="0.9;0" dur="1.8s" repeatCount="indefinite" />}
               </circle>
               <circle r={4.5 / k} fill="var(--ink)" stroke="var(--accent)" strokeWidth={2 / k} />
-              {current?.label && <text x={(cur.x * k + tf.x + 9 + current.label.length * 7.6 > width - 2 ? -9 : 9) / k} textAnchor={cur.x * k + tf.x + 9 + current.label.length * 7.6 > width - 2 ? "end" : "start"} y={4 / k} fontSize={12.5 / k} fontWeight={600} fill="var(--ink)" stroke="var(--bg)" strokeWidth={3.5 / k} paintOrder="stroke">{current.label}</text>}
+              {curLabel && <text x={(curLeft ? -9 : 9) / k} textAnchor={curLeft ? "end" : "start"} y={4 / k} fontSize={12.5 / k} fontWeight={600} fill="var(--ink)" stroke="var(--bg)" strokeWidth={3.5 / k} paintOrder="stroke">{curLabel}</text>}
             </g>
           )}
         </g>
       </svg>
+      {stops.length > 1 && <p id={hintId} className="sr-only">{nf(stops.length)} places. The arrow keys move from place to place, the largest first; Enter {verb} a place.</p>}
       {world.isLoading && <div className="absolute inset-0 grid place-items-center text-xs text-faint">Drawing the map…</div>}
       {hover && (
-        <div className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs shadow-lg"
-          style={{ left: Math.min(Math.max(hover.x, 70), width - 70), top: Math.max(hover.y - 10, 34) }}>
+        <div aria-hidden className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs shadow-lg"
+          style={{ left: Math.min(Math.max(hx, 70), width - 70), top: Math.max(hy - 10, hover.keys && stops.length > 1 ? 52 : 34) }}>
           <div className="font-medium text-ink">{hover.p.label ?? "Place"}</div>
           {tally(hover.p.weight, unit) && <div className="tabular-nums text-muted">{tally(hover.p.weight, unit)}</div>}
+          {hover.keys && stops.length > 1 && <div className="mt-0.5 text-faint">← → next place · Enter {verb} it</div>}
         </div>
       )}
       {zoomable && (
