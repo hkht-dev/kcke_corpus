@@ -3,7 +3,7 @@
  * the keyboard inside it (A9b-01), and a reference to a verse the library does not hold says why (A1a-10); a letter's
  * asterisks are note signs (A12-10); controls are named by the words they show and the authority profile opens by
  * keyboard (A9b-12, A6a-26); a name from the address is looked up only when plain (A2b-30); the stored lens is checked
- * (A3a-21) and shared by every tab (A3a-12).
+ * (A3a-21) and shared by every tab (A3a-12), and Back undoes a change of its period on the same page (A3a-19).
  * Every id is taken from the indexes and the files on disk (verses/toc, verses/ch, books.json, stage 3, the runner's
  * ids), never written in here. */
 import { SkipFlow, until } from "./lib.mjs";
@@ -317,6 +317,85 @@ export default [
       await until(async () => /all years/.test((await lensChip(page).getAttribute("aria-label")) ?? ""), "tab A's chip to read “all years” again").catch(async () =>
         t.expect(false, "tab A's chip to read “all years” after tab B cleared", await lensChip(page).getAttribute("aria-label"), STORE));
       await other.close();
+    },
+  },
+  {
+    id: "audit-A3a-19-back-undoes-lens", rows: ["3.2"],
+    title: "Back undoes a change of the time lens's period on the same page (address, place and page kept), Forward brings it again, one more Back leaves the page",
+    async run(t) {
+      const { page } = t;
+      const chip = () => lensChip(page);
+      const label = async () => (await chip().getAttribute("aria-label")) ?? "";
+      const stored = () => page.evaluate(() => { try { return JSON.parse(localStorage.getItem("vani-lens") ?? "null")?.state ?? null; } catch { return null; } });
+      const panel = page.locator('div.vani-lens-pop[role="dialog"]');
+      /** choose the n-th single year in the panel and Apply; resolves once the chip names a new period and the step is written */
+      const choose = async (part) => {
+        const before = await label(), len = await page.evaluate(() => history.length);
+        await chip().click(); await panel.waitFor();
+        const years = panel.locator('[aria-label^="Single years"] button'), count = await years.count();
+        if (count < 4) throw new SkipFlow("the lens panel offers fewer than four single years");
+        await years.nth(Math.floor(count * part)).click();
+        await panel.getByRole("button", { name: "Apply" }).click();
+        await panel.waitFor({ state: "detached" });
+        await until(async () => (await label()) !== before, "the chip to name the period chosen");
+        await until(() => page.evaluate((l) => history.length === l + 1 && history.state?.vaniLens !== undefined, len), "one step added to the tab's history").catch(async () =>
+          t.expect(false, "one history entry added by Apply", `${await page.evaluate(() => history.length)} entries (were ${len})`, STORE));
+        return label();
+      };
+      const back = async (dir = -1) => { await page.evaluate((d) => history.go(d), dir); await page.waitForTimeout(400); };
+      await t.go("/");
+      await page.evaluate(() => localStorage.removeItem("vani-lens"));
+      await t.go("/lectures");
+      await page.locator("main h1").first().waitFor();
+      const all = await label();
+      t.expect(/all years/.test(all), "the lens off at the start", all, STORE);
+      t.step("/lectures: choose a year, Apply; then another year, Apply");
+      const first = await choose(1 / 3);
+      const second = await choose(2 / 3);
+      const s2 = await stored();
+      t.expect(first !== second && !!s2?.from, "two different periods chosen", `${first} / ${second}`, STORE);
+      if (t.mobile) {
+        t.step("phone: open the panel, pick a year, press Back — the panel closes, the period stays");
+        const len = await page.evaluate(() => history.length);
+        await chip().click(); await panel.waitFor();
+        await panel.locator('[aria-label^="Single years"] button').first().click();
+        await back();
+        await until(async () => (await panel.count()) === 0, "Back to close the lens panel");
+        t.expect((await label()) === second, `the period still “${second}”`, await label(), STORE);
+        t.expect(await page.evaluate((l) => history.length === l + 1, len), "the panel's own entry left behind as forward history only", String(await page.evaluate(() => history.length)), STORE);
+      }
+      await page.evaluate(() => window.scrollTo(0, 600)); await page.waitForTimeout(400);
+      const y0 = await page.evaluate(() => Math.round(window.scrollY));
+      t.step("Back: the first period again, on the same page");
+      await back();
+      await until(async () => (await label()) === first, `the chip to read “${first}” after Back`).catch(async () => t.expect(false, `the chip to read “${first}” after Back`, await label(), STORE));
+      t.expect(new URL(page.url()).pathname === "/lectures", "still on /lectures", page.url(), STORE);
+      const y1 = await page.evaluate(() => Math.round(window.scrollY));
+      t.expect(Math.abs(y1 - y0) <= 4, "the page kept its place", `${y1} (was ${y0})`, STORE);
+      t.step("Back: all years again");
+      await back();
+      await until(async () => /all years/.test(await label()), "the chip to read “all years” after a second Back").catch(async () => t.expect(false, "all years after a second Back", await label(), STORE));
+      t.expect(new URL(page.url()).pathname === "/lectures", "still on /lectures", page.url(), STORE);
+      const s0 = await stored();
+      t.expect(!s0?.from && !s0?.to, "the stored lens cleared too (every tab follows)", JSON.stringify(s0), STORE);
+      t.step("Forward: the first period again");
+      await back(1);
+      await until(async () => (await label()) === first, `the chip to read “${first}” after Forward`).catch(async () => t.expect(false, `the chip to read “${first}” after Forward`, await label(), STORE));
+      t.step("Back twice: all years, then the page before");
+      await back();
+      await until(async () => /all years/.test(await label()), "all years after Back").catch(async () => t.expect(false, "all years after Back", await label(), STORE));
+      await page.goBack({ waitUntil: "domcontentloaded" });          // the page before was opened as a document of its own
+      await until(() => new URL(page.url()).pathname === "/", "Back to leave /lectures for the page before").catch(() => t.expect(false, "the page before (/) after the last Back", page.url(), STORE));
+      await page.locator("main h1").first().waitFor();
+      const s3 = await stored();
+      t.expect(!s3?.from && !s3?.to, "all years kept on leaving", JSON.stringify(s3), STORE);
+      t.step("a shared link's period makes no step: Back leaves the page the link opened");
+      await t.go("/lectures?lens=1968..1969");
+      await page.locator("[data-lens-link]").waitFor({ timeout: 15_000 });
+      await page.waitForTimeout(600);
+      t.expect(await page.evaluate(() => history.state?.vaniLens === undefined), "no step for the link's period", JSON.stringify(await page.evaluate(() => history.state)), STORE);
+      await page.goBack({ waitUntil: "domcontentloaded" });
+      await until(() => new URL(page.url()).pathname === "/", "Back from the link's page to the page before").catch(() => t.expect(false, "the page before (/) after Back", page.url(), STORE));
     },
   },
 ];

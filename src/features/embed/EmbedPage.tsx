@@ -151,7 +151,7 @@ function EmbedStudio() {
       <section ref={top} aria-labelledby="embed-build" className="scroll-mt-24">
         <SectionTitle id="embed-build" eyebrow="Configurator" title="Build an embed" lede="Type a reference the way you would cite it, or paste the address of a letter or talk from this site." />
         <div className="card p-4 sm:p-6">
-          <label htmlFor="embed-ref" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-faint">Reference</label>
+          <label htmlFor="embed-ref" className="label mb-1.5 block">Reference</label>
           <div className="relative">
             <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-faint" />
             <input id="embed-ref" ref={input} value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} autoComplete="off" autoCapitalize="off"
@@ -219,7 +219,7 @@ function EmbedStudio() {
             ].map(([t, body], i) => (
               <li key={i} className="card flex gap-4 p-4">
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft font-display text-sm font-semibold tabular-nums text-accent" aria-hidden>{i + 1}</span>
-                <div className="min-w-0"><h3 className="font-semibold text-ink">{t}</h3><p className="mt-1 text-pretty text-sm leading-relaxed text-muted">{body}</p></div>
+                <div className="min-w-0"><h3 className="font-sans text-base font-semibold text-ink">{t}</h3><p className="mt-1 text-pretty text-sm leading-relaxed text-muted">{body}</p></div>
               </li>
             ))}
           </ol>
@@ -228,7 +228,7 @@ function EmbedStudio() {
               <table className="w-full min-w-[34rem] text-left text-sm">
                 <caption className="sr-only">Options of the embed script and the matching address parameters</caption>
                 <colgroup><col className="w-[12rem]" /><col className="w-[10.5rem]" /><col /></colgroup>
-                <thead className="border-b border-line bg-raised/50 text-xs uppercase tracking-wider text-faint">
+                <thead className="label border-b border-line bg-raised/50">
                   <tr><th scope="col" className="px-4 py-2.5 font-semibold">Attribute</th><th scope="col" className="px-4 py-2.5 font-semibold">Values</th><th scope="col" className="px-4 py-2.5 font-semibold">What it does</th></tr>
                 </thead>
                 <tbody className="divide-y divide-line">
@@ -246,12 +246,12 @@ function EmbedStudio() {
         </div>
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="card p-4 sm:p-5">
-            <h3 className="font-semibold text-ink">Pages that load content later</h3>
+            <h3 className="font-sans text-base font-semibold text-ink">Pages that load content later</h3>
             <p className="mt-1 text-pretty text-sm leading-relaxed text-muted">The script upgrades the quotes it finds when it loads. If your site inserts posts afterwards (a single-page app, infinite scroll), call it again; quotes that are already cards are left alone.</p>
             <pre tabIndex={0} role="region" aria-label="Code sample: load the script again" className="scrollbar-thin mt-3 overflow-x-auto rounded-xl border border-line bg-raised/50 p-3 text-[12px] leading-relaxed text-ink"><code className="font-mono">{`VaniEmbed.load();            // whole page\nVaniEmbed.load(container);   // or just one element`}</code></pre>
           </div>
           <div className="card p-4 sm:p-5">
-            <h3 className="font-semibold text-ink">Your own iframe</h3>
+            <h3 className="font-sans text-base font-semibold text-ink">Your own iframe</h3>
             <p className="mt-1 text-pretty text-sm leading-relaxed text-muted">Without the script, a card is simply a page under <code className={code}>/embed/…</code>. It posts its height to the parent window whenever it changes; add <code className={code}>?id=</code> to tell several frames apart.</p>
             <pre tabIndex={0} role="region" aria-label="Code sample: your own iframe" className="scrollbar-thin mt-3 overflow-x-auto rounded-xl border border-line bg-raised/50 p-3 text-[12px] leading-relaxed text-ink"><code className="font-mono">{`addEventListener("message", (e) => {\n  if (e.origin !== "${origin}") return;\n  if (e.data.type === "vani-embed-height")\n    document.getElementById(e.data.id).style.height = e.data.height + "px";\n});`}</code></pre>
           </div>

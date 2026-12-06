@@ -1,12 +1,53 @@
 # Hand-back — letters-people (Letters, recipients, people pages)
 
-**State: handed back, 6 Dec 2026, 08:15 UTC** (second builder; the first was stopped at 05:36 UTC by a usage limit,
+**State: handed back again, 6 Dec 2026, follow-up run (see "Follow-up run" below); first hand-back 08:15 UTC** (second builder; the first was stopped at 05:36 UTC by a usage limit,
 its edits saved in commit 22a5f58 — its unfinished change, the closing taken only where it begins a sentence or a
 line, was judged sound and kept).
 
-Package: owns `src/features/letters/**`. Status: `docs/audit/fix/status/letters-people.jsonl` — **14 findings: 13 fixed,
-1 partly** (A5b-32: the page is ready, the data is not yet published). Behaviour flows:
-`scripts/qa/flows/audit-letters-people.mjs` (14 flows, picked up by name).
+Package: owns `src/features/letters/**`. Status: `docs/audit/fix/status/letters-people.jsonl` — **14 findings: 14 fixed**
+(A5b-32 fixed in the follow-up run). Behaviour flows: `scripts/qa/flows/audit-letters-people.mjs` (15 flows, picked up
+by name).
+
+## Follow-up run (6 Dec 2026, 08:57–09:30 UTC)
+
+1. **A5b-32 → fixed.** Release 15's data run published `public/kg/asked/index.json → people` (334 people; tamala-krsna
+   976). Flow `audit-people-asked` now also checks the atlas line (number, "AI-extracted" notice) and that following it
+   shows the same number in the atlas ("976 questions of 16,885"). Passes desktop and phone on a fresh build of the tree
+   (08:58 UTC).
+2. **Passage links into letters** (kg-panel's "Next" 2; recorded as a status line on A13-24 — me-data's line stays the
+   one that counts). Besides `#p1 … #pN`, a letter answers the places the digest gives its passages: `#b<n>` (the n-th
+   piece of `body_text` cut at blank lines, as `scripts/build_kg.py` numbers them) and `#ps` (the postscript).
+   `passagePlaces` (letterText.ts, still import-free) finds the parts of the page that hold that paragraph by counting
+   letters and digits — the page prints every character of the file in its order — and returns all of them (one file
+   paragraph can be up to 32 page paragraphs). LetterPage marks them (accent-soft tint with a ring of the same tint: no
+   layout shift; faint text set muted on it, 4.36:1 → 7.29:1 in dark), goes there on arrival like `#p<n>`, and says above
+   the letter (outside the letter's text) "Marked below: the passage a study note points to (paragraph 3 of the letter as
+   its file divides it)" with "Remove the mark". Salutation, address, closing and the lines after the signature carry
+   `data-part` so they can be marked too. **Foreign Edits (one branch each):** `src/features/kg/panel/kgview.ts`
+   `passageHref` and `src/features/kg/atlas/shared.tsx` `passageLink` — a letter's `b<n>`/`ps` → `to.letter(id)#<where>`
+   (note: `requests/kg-panel--letters-people--letter-passages.md`). Checked by program: 45,428 of 45,428 letter passages
+   of `public/kg/unit/t` have their words inside the parts found; 24,985 of 24,985 file paragraphs and postscripts lie
+   whole inside theirs. Chromium 1440 / 375: panel → Key points → "In the text" → "— The letter, paragraph 2" → `#b2`,
+   p1 marked at 112 px. New flow `audit-letters-passage` (whole-corpus check + arrival, mark, line, "Remove the mark").
+3. **Layout shift of the right column** (kg-panel's note; status line `LP-rail-shift`). Cause: on a slow line the letter
+   index came after the 1.5 s the page waits; the rail was drawn without it and the recipient's card came in above
+   "Same day" (303 px down). The rail's cards now wait for the index (or its failure), the recipients, the day and the
+   talks (or their failure), at most 20 s, and appear together; nothing is below them, so their space stays empty until
+   then. Measured (Chromium, 1440 px, throttled 4G, layout-shift entries): LTR_19760928_UNKNOWN_2_001 CLS 0.0569 →
+   0.0001 (375 px 0.0008); LTR_19721107_KRSNADASA_001 no rail shift. **Left:** on the same slow line the *letter column*
+   still moves once (0.0071 on LTR_19721107_KRSNADASA_001): when the index arrives after the 1.5 s grace, the addressee
+   line at the head of the letter (shown when the index spells the name otherwise) and the header pills change. Kept on
+   purpose: waiting longer would hold the letter's text back on a slow line.
+4. **Request `letters-people--index-b--A2b-14` answered (built, waiting for data):** `/people` counts persons only
+   (entries without the index's `kind`) and names the others in one sentence; "names" in the count line while they are
+   listed; the circle of correspondents shows persons only; cards and person pages carry "Office or firm", "Addressed
+   together", "Document", "Recipient not recorded" (`KIND_LABEL`, lib.ts). Nothing changes until `kind` is in
+   `public/index` (not yet). Checked with `kind` injected by the browser and without. A2b-14 is index-b's to mark.
+
+Checks of this run on the final build: my 15 flows + `11.6-letters` desktop 16/16, phone 14/14 (2 desktop-only
+skipped); `node scripts/qa/fidelity/letters.mjs` PASS (6,582 letters, 0 differences); smoke (`/letters`, a letter,
+`/people`, a person, the "not found" pages × 3 themes) desktop 21/21, phone 42/42; `npx tsc --noEmit -p .`
+clean. Servers on ports 5542/5543 stopped at the end.
 
 ## Checked, and how
 

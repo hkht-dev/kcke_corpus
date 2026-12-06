@@ -112,7 +112,7 @@ function Grid({ rowsIn, scale, pal, hotId, want, period }: { rowsIn: Omit<Row, "
     ctx.clearRect(0, 0, width, lay.height);
     const ramp = heatRamp(pal), { s, perLine } = lay, side = s - 1, rad = s >= 8 ? 2 : 1;
     const canRound = typeof ctx.roundRect === "function";
-    ctx.font = "11px Inter Variable, ui-sans-serif, system-ui, sans-serif";
+    ctx.font = "11px 'Vani Diacritics Sans', 'Inter Variable', ui-sans-serif, system-ui, sans-serif";
     ctx.textAlign = "right"; ctx.textBaseline = "middle";
     let ring: { x: number; y: number; accent: boolean }[] = [];
     lay.rows.forEach((row, ri) => {

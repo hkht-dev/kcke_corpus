@@ -1,4 +1,4 @@
-# docs-guides — hand-back (complete)
+# docs-guides — hand-back (complete; second run finished 6 Dec 08:51 UTC)
 
 Package: the guides under `docs/**` (except `docs/audit/**`, FEATURE_TRACKER.md, STATUS_REPORT.md, DESIGN_RULES.md,
 RELEASING.md, UPSTREAM_REPORT.md) where they say something untrue or stale. Each correction is checked against the code
@@ -64,3 +64,30 @@ written anywhere.
    after its real run; it had not arrived at 06:37. Whoever takes docs next applies it.
 5. Foreign files touched (small exact Edits): `index.html` (noscript line), `src/features/sem/CloseInMeaning.tsx`
    (header comment).
+
+## Second run — 6 Dec 2026, 08:02–08:25 (first account) and 08:47–08:51 UTC (second account): finished
+
+- **`docs/SEM_NOTES.md` after sem's request** (`requests/docs-guides--sem--SEM_NOTES.md`, items 1–10 and the three
+  additions of 07:53): §2, §3.1–3.5, §4.6–4.7, §6, §8–§12 now describe the audit build of `sem`; every figure is that of
+  `public/index/sem` as release 15's data run wrote it (08:25:21Z, `validate_sem.py --current` passed). Checked by
+  program at 08:48–08:52 against the manifest and the 1,167 files (sizes and gzip, rail counts per kind, `eval` and
+  `per_query`), against `scripts/sem/build_sem.py`, `validate_sem.py`, `scripts/build_all.py`,
+  `.github/workflows/sync-stage3.yml` and `src/features/sem/*`; the code sizes of §8 equal release 15's build of 08:45.
+  Marked `docs-guides-x11` fixed. docs-records also answered the request (08:48) and corrected one sentence of §12.
+  Not re-checked: the 1,606 twin skips (a log line of sem's scratch run; the manifest does not carry it).
+- **A10c-16** (docs-records' finding): answered by the generated `docs/KG_PIPELINE.md` of 08:12 ("5.97 GB in 50,977
+  files at this commit" = `data/SOURCE_stage4.json`); not hand-edited; docs-records marked it fixed.
+- **`docs/DATA_PIPELINE.md`** after sync's request (`requests/docs-guides--sync--A10e-06.md`, answered 08:24) and
+  **`docs/STAGE4_LINKS.md`** refreshed to the data run (A6b-01, 08:29); A4b-13 fixed (08:21); A6b-16 needs-owner (08:21).
+
+### Waiting on others (for the coordinator)
+
+1. **kg-generator** (handed back): `requests/kg-generator--docs-guides--A10c-16.md` — three sentences of
+   `scripts/kg/pipeline_doc.py` that are no longer true (the 50,976 vs 50,977 files without saying why; "falls back to
+   the scratch copy"; "keys the kg builder on the stage-4 mirror only"). A wording change for its next run; then the
+   `kgdoc` step rewrites `docs/KG_PIPELINE.md`. Not urgent.
+2. **The owner**: A8b-08 (decide from `docs/LETTERS_AND_PEOPLE.md`, HANDOFF §8 item 13) and A6b-16 (send
+   `docs/UPSTREAM_REPORT.md` to the source team).
+
+Status count (`status/docs-guides.jsonl`, latest line per id): 9 review findings (7 fixed, 2 needs-owner) and 11 own
+corrections (`x1`–`x11`, fixed).

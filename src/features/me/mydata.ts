@@ -82,6 +82,7 @@ export function buildExport(account: string | null): Record<string, unknown> {
     },
     lastPlace: last ? { href: last.href, title: last.title, kind: last.kind, at: iso(last.at) } : null,
     opened: useProgress.getState().books,
+    readingPlans: (readJson("vani-plans") as { state?: { plans?: unknown } } | null)?.state?.plans ?? [],   // plans (U9): text, pace, first day
     bookmarks: useSaved.getState().items.map((i) => ({ kind: i.kind, id: i.id, title: i.title, href: i.href, savedAt: iso(i.savedAt), note: i.note ?? null })),
     highlightKinds: { text: "a passage of the source text", kg: KG_WORDS },
     highlights: useHighlights.getState().items.map((h) => ({

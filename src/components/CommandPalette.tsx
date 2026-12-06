@@ -19,6 +19,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentProps, type ComponentType, type KeyboardEvent, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import { create } from "zustand";
 import { Command } from "cmdk";
 import {
   AArrowDown, AArrowUp, Activity, ArrowDownAZ, ArrowRight, BookMarked, BookOpen, CalendarDays, CalendarRange, CalendarX, Check, CornerDownLeft, Dices, Grid3x3, House,
@@ -53,6 +54,9 @@ type IconKey = "nav" | "verse" | "chapter" | "day" | "person" | "place" | "book"
 type Icon = ComponentType<{ className?: string }>;
 const ICONS: Record<IconKey, Icon> = { nav: ArrowRight, verse: BookOpen, chapter: Library, day: CalendarDays, person: User, place: MapPin, book: BookMarked, talk: MicVocal, letter: Mail, song: Music, search: TextSearch, concept: Lightbulb, journey: Route };
 const KIND_ICON: Record<Kind, IconKey> = { Verse: "verse", Talk: "talk", Letter: "letter", Book: "book", Song: "song" };
+/** A text hit's kind badge stands on the panel's own colour (the chosen row's tint would darken it) with a lighter tint than
+ *  the search page's /15: the verse saffron on that tint is 4.4:1 in the light theme, under 4.5:1 (A11-24). */
+const HIT_TINT: Record<Kind, string> = { Verse: "bg-verses/10", Talk: "bg-lectures/10", Letter: "bg-letters/10", Book: "bg-books/10", Song: "bg-songs/10" };
 const nf = (n: number) => n.toLocaleString("en-US");
 const plural = (n: number, one: string, many: string) => `${nf(n)} ${n === 1 ? one : many}`;
 
@@ -515,6 +519,19 @@ const usePhone = () => useSyncExternalStore(
 /** What had focus when the palette was asked to open — noted in the store's own callback, before the dialog takes focus. */
 let opener: Element | null = null;
 
+/** Words the palette is to show in its field when it opens next (null: none); taken, and cleared, by the open dialog. */
+const usePaletteWords = create<{ words: string | null }>(() => ({ words: null }));
+/**
+ * Opens the ⌘K palette with `words` already typed in its field (selected, so that typing replaces them and Enter
+ * searches for them); without words, or with blank ones, it opens empty, as ⌘K does. When the palette is already open,
+ * its field takes the words. For a page that offers "search for this", e.g. the not-found page with the address's
+ * words (A10a-22): `openPalette("bhagavad gita 2 13")`.
+ */
+export function openPalette(words?: string) {
+  usePaletteWords.setState({ words: words?.replace(/\s+/g, " ").trim() || null });
+  useUi.getState().setPaletteOpen(true);
+}
+
 export function CommandPalette() {
   const open = useUi((s) => s.paletteOpen);
   const [opened, setOpened] = useState(false);
@@ -569,6 +586,15 @@ function PaletteDialog() {
     return () => window.clearTimeout(t);
   }, [open]);
   useEffect(() => { moved.current = false; listRef.current?.scrollTo({ top: 0 }); }, [q]);
+  // words handed over by openPalette(): put in the field and selected once the dialog is open
+  const words = usePaletteWords((s) => s.words);
+  useEffect(() => {
+    if (!open || words == null) return;
+    usePaletteWords.setState({ words: null });
+    setQ(words);
+    // not cancelled on the re-render that clearing the words causes
+    requestAnimationFrame(() => inputRef.current?.select());
+  }, [open, words]);
   // On a phone the keyboard covers the lower part of the screen: the panel is kept inside what is left of it.
   useEffect(() => {
     const vv = window.visualViewport;
@@ -739,7 +765,10 @@ function PaletteDialog() {
           {searching ? <LoaderCircle className="size-5 shrink-0 animate-spin text-accent" aria-hidden /> : <Search className="size-5 shrink-0 text-faint" aria-hidden />}
           <Command.Input ref={inputRef} value={q} onValueChange={setQ} autoFocus placeholder={phone ? PLACEHOLDER_PHONE : PLACEHOLDER} enterKeyHint="go" autoCapitalize="none"
             className="h-14 w-full min-w-0 bg-transparent text-base text-ink outline-none placeholder:text-faint" />
-          <button type="button" onClick={() => setOpen(false)} onKeyDown={ownKeys} aria-label="Close" title="Close"
+          <button type="button" onClick={() => setOpen(false)} onKeyDown={ownKeys}
+            // the name holds what it shows, "Esc" on a wide screen (outside brackets: axe reads a bracketed word as not
+            // part of the name), the cross alone on a phone (WCAG 2.5.3, A11-24)
+            aria-label={phone ? "Close" : "Close, Esc"} title={phone ? "Close" : "Close (Esc)"}
             className="btn btn-ghost btn-icon shrink-0 sm:h-8 sm:w-auto sm:rounded-lg sm:px-1.5">
             <X className="size-5 sm:hidden" aria-hidden />
             <kbd className="kbd hidden sm:inline-flex" aria-hidden>Esc</kbd>
@@ -748,22 +777,23 @@ function PaletteDialog() {
         {phone && !q && <p className="-mt-1 px-4 pb-2.5 text-xs text-faint">Try: bg 2.13 · 19 apr 1975 · a name · a song</p>}
       </div>
 
+      {/* outside the list: a listbox holds only options and groups (A11-24); the list is empty whenever this shows */}
+      <div role="status" aria-live="polite" className="px-2">
+        {nothing && (
+          <p className="px-3 py-8 text-center text-sm text-muted">
+            {live.status === "missing"
+              ? <>No match in names or sections.</>
+              : lensHidesAll
+                ? <>Nothing for “{query}” in the time lens {lensLabel(lensFrom, lensTo, true)}.</>
+                : <>Nothing found for “{query}”.</>}
+          </p>
+        )}
+      </div>
       <RowActions.Provider value={actions.current}>
       <Command.List ref={listRef} label="Suggestions" onPointerMove={() => { moved.current = true; }}
         // a finger that scrolls the list puts the keyboard away, so that the rows under it can be seen
         onTouchMove={() => { if (document.activeElement === inputRef.current) listRef.current?.focus({ preventScroll: true }); }}
         className="scrollbar-thin min-h-0 flex-1 overflow-y-auto overscroll-contain p-2 outline-none">
-        <div role="status" aria-live="polite">
-          {nothing && (
-            <p className="px-3 py-8 text-center text-sm text-muted">
-              {live.status === "missing"
-                ? <>No match in names or sections.</>
-                : lensHidesAll
-                  ? <>Nothing for “{query}” in the time lens {lensLabel(lensFrom, lensTo, true)}.</>
-                  : <>Nothing found for “{query}”.</>}
-            </p>
-          )}
-        </div>
 
         {jump && (
           <Group heading="Jump to">
@@ -812,7 +842,7 @@ function PaletteDialog() {
               const sub = [d.meta.date ? fmtDate(d.meta.date, { year: "numeric", month: "short", day: "numeric" }) : "", d.meta.place ?? "", kind === "Verse" || kind === "Book" ? d.meta.sub ?? "" : "", kind === "Song" ? songAuthor(d.meta.author) : ""].filter(Boolean).join(" · ");
               return (
                 <Item key={`hit:${href}:${i}`} value={`hit:${href}:${i}`} onSelect={() => go({ label: d.meta.title || href, sub: sub || KIND_META[kind].label, href, icon: KIND_ICON[kind] })} className={ITEM}>
-                  <span className={cn("mt-0.5 w-[4.25rem] shrink-0 rounded-full border px-1.5 py-0.5 text-center text-xs font-semibold uppercase tracking-wide sm:w-[3.6rem] sm:text-[10px] sm:tracking-wider", KIND_META[kind].badge)}>{KIND_META[kind].label}</span>
+                  <span className="mt-0.5 shrink-0 rounded-full bg-surface"><span className={cn("block w-[4.25rem] rounded-full border px-1.5 py-0.5 text-center text-xs font-semibold uppercase tracking-wide sm:w-[3.6rem] sm:text-[10px] sm:tracking-wider", KIND_META[kind].badge, HIT_TINT[kind])}>{KIND_META[kind].label}</span></span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline gap-2">
                       <span className="truncate font-medium text-ink">{d.meta.title}</span>
@@ -880,7 +910,8 @@ function JourneyFeed({ onReady }: { onReady: (list: Journey[]) => void }) {
 }
 
 /* ------------------------------------------------------------------ rows */
-const ITEM = "flex cursor-pointer select-none items-start gap-3 rounded-xl px-3 py-2 text-sm text-muted outline-none transition-colors data-[selected=true]:bg-accent-soft data-[selected=true]:text-ink";
+/** The chosen row's faint lines take the muted ink: faint on accent-soft is under 4.5:1 in dark and light (A11-24). */
+const ITEM = "flex cursor-pointer select-none items-start gap-3 rounded-xl px-3 py-2 text-sm text-muted outline-none transition-colors data-[selected=true]:bg-accent-soft data-[selected=true]:text-ink data-[selected=true]:[&_.text-faint]:text-muted";
 const IconBox = ({ children, accent }: { children: ReactNode; accent?: boolean }) => (
   <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg border", accent ? "border-accent bg-accent text-accent-ink" : "border-line bg-bg text-muted")}>{children}</span>
 );

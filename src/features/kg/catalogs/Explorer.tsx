@@ -76,7 +76,7 @@ export function useExplorer(name: CatalogName, opts: ExplorerOpts = {}) {
     const r = pickRandom(pool);
     if (!r) return;
     set({ pick: r.id });
-    requestAnimationFrame(() => requestAnimationFrame(() => spotRef.current?.scrollIntoView({ block: "center", behavior: "smooth" })));
+    requestAnimationFrame(() => requestAnimationFrame(() => spotRef.current?.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })));
   }, [view.list, loaded.rows, shard, needAll, complete, order, want, qc, name, set]);
   const toggleKind = (k: KgKind) => { const n = new Set(f.kinds); if (n.has(k)) n.delete(k); else n.add(k); set({ k: [...n].sort().join(",") || null }); };
   const clear = () => { setText(""); set({ q: null, k: null, y1: null, y2: null, ...Object.fromEntries(extraKeys.map((k) => [k, null])) }); };

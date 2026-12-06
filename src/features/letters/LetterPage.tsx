@@ -18,7 +18,7 @@ import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
 import { arrival, keepPlace, markShown } from "@/features/lectures/position";
 import { CITED_VERSE, ConstellationLink, Holding, RAIL, RailCard, useBothIn } from "./parts";
 import {
-  addressParts, byDate, dateParts, isFullDate, listHeading, longList, niceDate, parseLetter, plural, recipientSlugs, reflow, sameSpelling, snippet, titleCase,
+  addressParts, byDate, dateParts, isFullDate, listHeading, longList, niceDate, parseLetter, passagePlaces, plural, recipientSlugs, reflow, sameSpelling, snippet, titleCase,
   withDates, yearOf, MONTHS,
 } from "./lib";
 import { useRecipients, type Recipients } from "./recipients";
@@ -97,9 +97,15 @@ export default function LetterPage() {
   useEffect(() => { markShown(loc.key); }, [loc.key]);
   const textRef = useRef<HTMLDivElement>(null);
   const bodyBlocks = useMemo(() => (parsed ? reflow(parsed.body).length : 0), [parsed]);
-  const goTo = arrived.current.fresh && /^#p\d+$/.test(loc.hash) ? loc.hash.slice(1) : null;
+  // A passage the knowledge layer names (#b3: the file's 3rd paragraph, #ps: its postscript — the links of the study
+  // notes and of the atlas, where it quotes the letter's words): the parts of the page that hold it are marked, and
+  // gone to as a #p is. One paragraph of the file may be several on the page (letterText.ts, passagePlaces).
+  const passage = useMemo(() => (/^#(?:b\d+|ps)$/.test(loc.hash) && letter.data && parsed ? passagePlaces(letter.data, parsed, loc.hash.slice(1)) : []), [loc.hash, letter.data, parsed]);
+  const marked = useMemo(() => new Set(passage.map((x) => ("block" in x ? `p${x.block}` : x.part))), [passage]);
+  const firstMark = passage[0] ? ("block" in passage[0] ? `p${passage[0].block}` : `part-${passage[0].part}`) : null;
+  const goTo = !arrived.current.fresh ? null : /^#p\d+$/.test(loc.hash) ? loc.hash.slice(1) : firstMark;
   useEffect(() => {
-    const el = parsed && goTo ? document.getElementById(goTo) : null;
+    const el = parsed && goTo ? (document.getElementById(goTo) ?? textRef.current?.querySelector(`[data-part="${goTo.replace(/^part-/, "")}"]`)) : null;
     if (!el) return;
     return keepPlace(() => el.scrollIntoView({ behavior: "instant", block: "start" }), textRef.current);
   }, [parsed, goTo]);
@@ -134,9 +140,13 @@ export default function LetterPage() {
   const sameDayTalks = today?.L ?? [];
   const title = `Letter to ${shown}, ${niceDate(date)}`;
   // The rail's cards under "Verses cited" (recipients and thread, from the recipients' own records; the same day and its
-  // talks; the neighbours) are drawn together once what they list is in — or 1.5 s after the page, if something is slow —
-  // in their final size, instead of growing and pushing one another down (layout shifts in the rail at 1440 px).
-  const railReady = useBothIn(id, ready, (!stub || recipients.settled) && !days.isLoading && (sameDayTalks.length === 0 || !!lectures.data));
+  // talks; the neighbours) are drawn together once what they list is in, in their final size, instead of growing and
+  // pushing one another down. Nothing stands below them in the rail, so drawing them late moves nothing; drawing them
+  // early did: on a slow line the letter index came after the 1.5 s the page itself waits, and the recipient's card then
+  // came in above "Same day" and pushed it 300 px down (CLS 0.057 at 1440 px on fast 4G, kg-panel's note). So the rail
+  // waits for the letter index too (or its failure), and for no more than 20 s in all.
+  const indexIn = !!index.data || index.isError;
+  const railReady = useBothIn(id, ready, indexIn && (!stub || recipients.settled) && !days.isLoading && (sameDayTalks.length === 0 || !!lectures.data || lectures.isError), 20_000);
 
   // placeholders as wide as the page and as tall as the screen; the Embed button is fetched meanwhile (see Holding)
   const embed = <EmbedButton kind="letter" id={id} />;
@@ -203,6 +213,13 @@ export default function LetterPage() {
             </p>
           )}
 
+          {passage.length > 0 && (
+            <p data-no-quote className="no-print mx-auto mb-4 flex max-w-[46rem] flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-muted">
+              <span>Marked below: the passage a study note points to ({loc.hash === "#ps" ? "the postscript" : `paragraph ${loc.hash.slice(2)}`} of the letter as its file divides it).</span>
+              <Link to={loc.pathname + loc.search} replace preventScrollReset className="text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Remove the mark</Link>
+            </p>
+          )}
+
           <motion.article initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: "easeOut" }} key={id}
             aria-label={title} className="relative mx-auto w-full max-w-[46rem] overflow-hidden rounded-md border border-line px-6 pb-12 pt-10 shadow-e3 sm:px-14 sm:pb-16 sm:pt-14" style={PAPER}>
             {/* the two folds of a letter that has lived in an envelope */}
@@ -226,7 +243,7 @@ export default function LetterPage() {
               // that a test can compare the letter on the page with its file, character for character
               <div ref={textRef} className="relative text-ink" data-letter-text>
                 {(parsed.address.length > 0 || meta.recipient_address || showWritten) && (
-                  <address className={cn("mb-8 font-sans text-sm not-italic leading-relaxed text-muted", written.length > 120 ? "max-w-none" : "max-w-[75%]")}>
+                  <address data-part="address" className={cn("mb-8 scroll-mt-28 font-sans text-sm not-italic leading-relaxed text-muted", written.length > 120 ? "max-w-none" : "max-w-[75%]", marked.has("address") && MARK)}>
                     {/* the addressee as the file writes it: always with a postal address from the file's own fields, and
                         whenever the heading above spells or shortens it (each name the people index confirms is a link) */}
                     {(parsed.address.length > 0 ? showWritten && !parsed.address.some((l) => sameSpelling(l, written) || l.includes(written)) : true) && (
@@ -240,12 +257,12 @@ export default function LetterPage() {
                       : meta.recipient_address ? <div data-added>{meta.recipient_address.replace(/,(?=\S)/g, ", ")}</div> : null}
                   </address>
                 )}
-                {parsed.salutation && <p className="mb-5 font-serif text-[1.3rem] leading-snug text-ink">{parsed.salutation}</p>}
-                <LetterBody text={parsed.body} />
+                {parsed.salutation && <p data-part="salutation" className={cn("mb-5 scroll-mt-28 font-serif text-[1.3rem] leading-snug text-ink", marked.has("salutation") && MARK)}>{parsed.salutation}</p>}
+                <LetterBody text={parsed.body} marked={marked} />
 
                 {(parsed.closing || parsed.signature.length > 0) && (
                   <div className="mt-10 flex justify-end">
-                    <div className="w-full max-w-[21rem] font-serif">
+                    <div data-part="closing" className={cn("w-full max-w-[21rem] scroll-mt-28 font-serif", marked.has("closing") && MARK)}>
                       {parsed.closing && <p className="italic leading-relaxed text-ink/90">{parsed.closing}</p>}
                       {parsed.signature.map((s, i) => (
                         <p key={i} className={cn(i === parsed.signature.length - 1 ? "mt-4 text-[1.4rem] italic leading-tight tracking-tight text-ink sm:text-[1.65rem]" : "mt-3 text-sm text-muted")}>{s}</p>
@@ -254,12 +271,12 @@ export default function LetterPage() {
                     </div>
                   </div>
                 )}
-                {parsed.after && <p className="mt-8 whitespace-pre-line font-serif text-[0.95rem] leading-relaxed text-muted">{parsed.after}</p>}
+                {parsed.after && <p data-part="after" className={cn("mt-8 scroll-mt-28 whitespace-pre-line font-serif text-[0.95rem] leading-relaxed text-muted", marked.has("after") && MARK)}>{parsed.after}</p>}
 
                 {parsed.postscript && (
                   <section aria-label="Postscript" className="mt-10 border-t border-dashed border-line pt-6">
                     <div className="label mb-2" data-added>Postscript</div>
-                    <LetterBody text={parsed.postscript} lead={parsed.psLabel} from={bodyBlocks + 1} />
+                    <LetterBody text={parsed.postscript} lead={parsed.psLabel} from={bodyBlocks + 1} marked={marked} />
                   </section>
                 )}
               </div>
@@ -465,7 +482,12 @@ function Postmark({ place, date }: { place: string | null; date: string | null }
 /** Letter text: paragraphs rebuilt from the file's hard line breaks; quoted verses and address blocks keep their lines.
  *  Each block is a place an address can name, "#p1", "#p2" …, numbered through the whole letter (`from`: the number of
  *  the first block; the postscript goes on from the body), as a verse's purport and a book chapter are (A13-24). */
-function LetterBody({ text, lead, from = 1 }: { text: string; lead?: string | null; from?: number }) {
+/** A passage a study note names (#b3, #ps): marked with a tint and a ring of the same tint, which takes no room (no
+ *  shift). Ink and muted text keep their colour on it (≥ 6.2:1); faint text (the typist's reference) would fall to 4.36:1
+ *  in the dark theme and is set muted there. */
+const MARK = "rounded-sm bg-accent-soft ring-[0.45rem] ring-accent-soft [&_.text-faint]:text-muted";
+
+function LetterBody({ text, lead, from = 1, marked }: { text: string; lead?: string | null; from?: number; marked?: Set<string> }) {
   const blocks = useMemo(() => reflow(text), [text]);
   return (
     <div className="prose-reading text-ink">
@@ -479,7 +501,7 @@ function LetterBody({ text, lead, from = 1 }: { text: string; lead?: string | nu
           return (
             <Fragment key={i}>
               {first && <p>{first}</p>}
-              <blockquote id={id} className="my-5 scroll-mt-28 border-l-2 border-accent/60 pl-4 italic text-ink/90">
+              <blockquote id={id} className={cn("my-5 scroll-mt-28 border-l-2 border-accent/60 pl-4 italic text-ink/90", marked?.has(id) && MARK)}>
                 {b.lines.map((l, j) => (/^[[(].*[\])]$/.test(l)
                   ? <div key={j} className="mb-3 mt-1 text-sm not-italic text-muted last:mb-0"><Inline text={l} notes /></div>
                   : <div key={j}><Inline text={l} notes /></div>))}
@@ -488,8 +510,8 @@ function LetterBody({ text, lead, from = 1 }: { text: string; lead?: string | nu
           );
         }
         // `notes`: a letter's asterisks are the signs of its notes, never emphasis (A12-10, @/components/RichText)
-        if (b.kind === "lines") return <p key={i} id={id} className="scroll-mt-28 leading-relaxed">{first}{b.lines.map((l, j) => <Fragment key={j}>{j > 0 && <br />}<Inline text={l} notes /></Fragment>)}</p>;
-        return <p key={i} id={id} className="scroll-mt-28">{first}<Inline text={b.lines[0]} notes /></p>;
+        if (b.kind === "lines") return <p key={i} id={id} className={cn("scroll-mt-28 leading-relaxed", marked?.has(id) && MARK)}>{first}{b.lines.map((l, j) => <Fragment key={j}>{j > 0 && <br />}<Inline text={l} notes /></Fragment>)}</p>;
+        return <p key={i} id={id} className={cn("scroll-mt-28", marked?.has(id) && MARK)}>{first}<Inline text={b.lines[0]} notes /></p>;
       })}
     </div>
   );

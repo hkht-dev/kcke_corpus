@@ -5,6 +5,7 @@
      p         the chosen person (slug)            with   a second person: the talks the two speak in together
      w         "linked when together in N+ talks"   from, to   the period, when it was set on this page (years)
      sort      the order of the table of recipients ("first")
+     by        "letters": the ties are "written to together" (one letter addressed to both) instead of "spoke together"
    Without from/to the period follows the global time lens. */
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -14,17 +15,21 @@ import { usePlaces } from "@/lib/data";
 import { fmtDate, fold, to } from "@/lib/refs";
 import { useTimeLens } from "@/lib/store";
 import { cn } from "@/lib/cn";
-import type { LectureStub } from "@/lib/types";
+import type { LectureStub, LetterStub } from "@/lib/types";
 import { talkDateLabel } from "@/features/lectures/lib";
 import { useFilters } from "@/features/letters/lib";
 import { ForceGraph, type FGHandle, type FGLink, type FGNode } from "./ForceGraph";
-import { sharedTalks, toConstellation, useCorrespondence, useLecturesWhen, useRecordingNet, yearOf, type CorrRow, type NetNode, type PeopleNet } from "./lib";
+import { letterNet, sharedLetters, sharedTalks, toConstellation, useCorrespondence, useLecturesWhen, useLettersWhen, useRecordingNet, yearOf, type CorrRow, type NetLink, type NetNode, type PeopleNet } from "./lib";
 
 const key = (s: string, t: string) => `${s}|${t}`;
 const LETTERS = "--c-letters", TALKS = "--c-lectures";
-const THRESHOLDS = [2, 3, 4, 6, 10, 20], DEFAULT_W = 4;
+const THRESHOLDS = [2, 3, 4, 6, 10, 20];
+/** The two kinds of tie (A2b-33). Letters to several people at once are fewer than shared talks: their lines start at 2. */
+type By = "talks" | "letters";
+const DEFAULT_W: Record<By, number> = { talks: 4, letters: 2 };
 const yearParam = (v: string | null) => (v && /^\d{4}$/.test(v) ? Number(v) : null);
 const talks = (n: number) => `${nf(n)} ${n === 1 ? "talk" : "talks"}`;
+const letters = (n: number) => `${nf(n)} ${n === 1 ? "letter" : "letters"}`;
 const dual = "pointer-events-none absolute inset-0 h-full w-full appearance-none bg-transparent focus-visible:outline-none [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-surface [&::-moz-range-thumb]:bg-accent [&::-moz-range-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-surface [&::-webkit-slider-thumb]:bg-accent max-sm:[&::-webkit-slider-thumb]:size-6 max-sm:[&::-moz-range-thumb]:size-6 [&:focus-visible::-webkit-slider-thumb]:ring-2 [&:focus-visible::-webkit-slider-thumb]:ring-ink [&:focus-visible::-moz-range-thumb]:ring-2 [&:focus-visible::-moz-range-thumb]:ring-ink";
 
 /** Two-thumb year scrubber with a little histogram of activity per year behind the track. */
@@ -92,7 +97,7 @@ const LIST_COLS: { key: ListSort; label: string; title: string }[] = [
 
 /** The graph is a picture; this is the same people as a list that a keyboard, a screen reader and a small screen can
     walk: every person, with the numbers the circles are drawn from. Choosing a name chooses the person in the graph. */
-function AllPeople({ nodes, ties, minW, sel, onChoose }: { nodes: NetNode[]; ties: Map<string, number>; minW: number; sel: string | null; onChoose: (id: string) => void }) {
+function AllPeople({ nodes, ties, minW, unit, sel, onChoose }: { nodes: NetNode[]; ties: Map<string, number>; minW: number; unit: string; sel: string | null; onChoose: (id: string) => void }) {
   const [open, setOpen] = useState(false);
   const [sort, setSort] = useState<ListSort>("name");
   const rows = useMemo(() => {
@@ -146,7 +151,7 @@ function AllPeople({ nodes, ties, minW, sel, onChoose }: { nodes: NetNode[]; tie
             </table>
           </div>
           <p className="border-t border-line px-4 py-2.5 text-xs text-faint">
-            Letters received and recorded talks spoken in, over the whole record. Ties: the people each one is joined to in the graph as it is set now ({minW} or more talks together).
+            Letters received and recorded talks spoken in, over the whole record. Ties: the people each one is joined to in the graph as it is set now ({minW} or more {unit}).
           </p>
         </div>
       )}
@@ -162,16 +167,29 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
   const [q, setQ] = useState("");
   const [reveal, setReveal] = useState(0);
 
+  // which kind of tie the lines are: spoke in the same talks (the default), or written to in the same letter (A2b-33)
+  const by: By = sp.get("by") === "letters" ? "letters" : "talks";
+  const byLetters = by === "letters";
+  const lettersQ = useLettersWhen(byLetters);
+  const letterList = lettersQ.data;
+  const tieLinks = useMemo<NetLink[]>(() => {
+    if (!byLetters) return net.links;
+    if (letterList) return letterNet(letterList, new Set(net.nodes.map((n) => n.id)));
+    return lettersQ.isError ? net.letterLinks ?? [] : [];
+  }, [byLetters, net, letterList, lettersQ.isError]);
+  const unit = byLetters ? "letters" : "talks";
+  const count = byLetters ? letters : talks;
+
   const { yMin, yMax, hist, byId } = useMemo(() => {
     const hist = new Map<number, number>();
-    for (const l of net.links) for (const [y, n] of Object.entries(l.years)) hist.set(Number(y), (hist.get(Number(y)) ?? 0) + n);
+    for (const l of tieLinks) for (const [y, n] of Object.entries(l.years)) hist.set(Number(y), (hist.get(Number(y)) ?? 0) + n);
     const ys = [...hist.keys()];
     return { yMin: ys.length ? Math.min(...ys) : 1966, yMax: ys.length ? Math.max(...ys) : 1977, hist, byId: new Map(net.nodes.map((n) => [n.id, n])) };
-  }, [net]);
+  }, [net, tieLinks]);
 
   // what the address says
   const wParam = Number(sp.get("w"));
-  const minW = THRESHOLDS.includes(wParam) ? wParam : DEFAULT_W;
+  const minW = THRESHOLDS.includes(wParam) ? wParam : DEFAULT_W[by];
   const pParam = sp.get("p"), withParam = sp.get("with");
   const sel = pParam && byId.has(pParam) ? pParam : null;
   const other = sel && withParam && withParam !== sel && byId.has(withParam) ? withParam : null;
@@ -206,7 +224,7 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
     id: n.id, label: n.name, r: 4 + Math.sqrt(n.letters + n.talks) * 0.8, color: colorOf(n),
     sub: `${nf(n.letters)} letters · ${nf(n.talks)} talks`,
   })), [net, colorOf]);
-  const links = useMemo<FGLink[]>(() => net.links.filter((l) => l.w >= minW).map((l) => ({ s: l.s, t: l.t, w: l.w })), [net, minW]);
+  const links = useMemo<FGLink[]>(() => tieLinks.filter((l) => l.w >= minW).map((l) => ({ s: l.s, t: l.t, w: l.w })), [tieLinks, minW]);
   /** the lines drawn from each person at the present setting */
   const ties = useMemo(() => { const m = new Map<string, number>(); for (const l of links) { m.set(l.s, (m.get(l.s) ?? 0) + 1); m.set(l.t, (m.get(l.t) ?? 0) + 1); } return m; }, [links]);
 
@@ -215,7 +233,7 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
     const w = new Map<string, number>();
     const degree = new Map<string, number>();
     const active = new Set<string>();
-    for (const l of net.links) {
+    for (const l of tieLinks) {
       let n = 0;
       if (full) n = l.w; else for (const [y, c] of Object.entries(l.years)) { const yy = Number(y); if (yy >= lo && yy <= hi) n += c; }
       if (!n) continue;
@@ -227,7 +245,7 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
       if (full || (f <= hi && l >= lo)) active.add(n.id);
     }
     return { w, degree, active };
-  }, [net, lo, hi, full]);
+  }, [net, tieLinks, lo, hi, full]);
 
   const nodeAlpha = useCallback((id: string) => (period.active.has(id) ? 1 : 0.1), [period]);
   const linkAlpha = useCallback((l: FGLink) => { const n = period.w.get(key(l.s, l.t)) ?? 0; return n ? 0.1 + 0.5 * Math.min(1, Math.sqrt(n / 40)) : 0.02; }, [period]);
@@ -256,27 +274,38 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
   const partners = useMemo(() => {
     if (!sel) return [];
     const out: { n: NetNode; all: number; inPeriod: number }[] = [];
-    for (const l of net.links) {
+    for (const l of tieLinks) {
       if (l.s !== sel && l.t !== sel) continue;
       const o = byId.get(l.s === sel ? l.t : l.s);
       if (o) out.push({ n: o, all: l.w, inPeriod: period.w.get(key(l.s, l.t)) ?? 0 });
     }
     return out.sort((x, y) => y.inPeriod - x.inPeriod || y.all - x.all);
-  }, [sel, net, byId, period]);
+  }, [sel, tieLinks, byId, period]);
   const hubs = useMemo(() => [...period.degree.entries()].sort((x, y) => y[1] - x[1]).slice(0, 12).map(([id, d]) => ({ n: byId.get(id)!, d })).filter((h) => h.n), [period, byId]);
   const shown = partners.filter((p) => full || p.inPeriod > 0).slice(0, 14);
   const fmtP = (x: number, y: number) => (x === y ? String(x) : `${x}–${String(y).slice(2)}`);
   const periodLabel = !local && lensOn ? fmtP(lf ?? Math.min(yMin, lt ?? yMin), lt ?? Math.max(yMax, lf ?? yMax)) : fmtP(a, b);
 
-  // the talks behind a tie: the recordings in which the chosen person and one other both speak
+  // what is behind a tie: the recordings in which the chosen person and one other both speak, or the letters to both
   const second = other ? byId.get(other) : undefined;
-  const tie = useMemo(() => (sel && other && lectures ? sharedTalks(lectures, sel, other) : null), [sel, other, lectures]);
+  type TieItem = { year: number | null } & ({ talk: LectureStub; letter?: undefined } | { letter: LetterStub; talk?: undefined });
+  const source = byLetters ? letterList : lectures;
+  const tie = useMemo<TieItem[] | null>(() => (!sel || !other ? null : byLetters ? (letterList ? sharedLetters(letterList, sel, other) : null) : lectures ? sharedTalks(lectures, sel, other) : null),
+    [sel, other, byLetters, letterList, lectures]);
   const tieIn = tie?.filter((x) => full || (x.year != null && x.year >= lo && x.year <= hi)) ?? [];
   const tieOut = tie && !full ? tie.filter((x) => !(x.year != null && x.year >= lo && x.year <= hi)) : [];
   // what a screen reader hears when the panel changes (the panel itself is not a live region)
-  const status = !person ? "" : second && tie ? `${person.name} and ${second.name}: ${talks(tie.length)} in which both speak.`
+  const status = !person ? "" : second && tie ? `${person.name} and ${second.name}: ${byLetters ? `${letters(tie.length)} addressed to both` : `${talks(tie.length)} in which both speak`}.`
     : `${person.name}: ${nf(person.letters)} letters received, ${talks(person.talks)} spoken in.`;
-  const talkRow = ({ talk }: { talk: LectureStub }) => (
+  const tieRow = (x: TieItem) => x.letter ? (
+    <li key={x.letter.id}>
+      <Link to={to.letter(x.letter.id)} className="group block rounded-lg px-2 py-1.5 hover:bg-raised max-sm:flex max-sm:min-h-11 max-sm:flex-col max-sm:justify-center">
+        <span className="block text-sm text-ink [overflow-wrap:anywhere] group-hover:text-accent">To {x.letter.to}</span>
+        <span className="block text-xs text-muted [overflow-wrap:anywhere]">{x.letter.d ? fmtDate(x.letter.d, { year: "numeric", month: "short", day: "numeric" }) : x.letter.dp ?? "Undated"}{x.letter.loc ? ` · ${x.letter.loc}` : ""}</span>
+      </Link>
+    </li>
+  ) : talkRow(x.talk!);
+  const talkRow = (talk: LectureStub) => (
     <li key={talk.id}>
       <Link to={to.lecture(talk.id)} className="group block rounded-lg px-2 py-1.5 hover:bg-raised max-sm:flex max-sm:min-h-11 max-sm:flex-col max-sm:justify-center">
         <span className="block text-sm text-ink [overflow-wrap:anywhere] group-hover:text-accent">{talk.t}</span>
@@ -322,11 +351,21 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
           </div>
           <YearRange min={yMin} max={yMax} value={[a, b]} onChange={setLocal} hist={hist} />
         </div>
-        <div>
-          <label htmlFor="net-w" className="label mb-1.5 block">Linked when together in</label>
-          <select id="net-w" value={minW} onChange={(e) => setParams({ w: Number(e.target.value) === DEFAULT_W ? null : e.target.value })} className="input w-auto rounded-full text-sm">
-            {THRESHOLDS.map((t) => <option key={t} value={t}>{t}+ talks</option>)}
-          </select>
+        <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
+          <div>
+            <label htmlFor="net-by" className="label mb-1.5 block">Lines join people who</label>
+            {/* a change of kind starts its own threshold again (the two kinds are not equally frequent) */}
+            <select id="net-by" value={by} onChange={(e) => setParams({ by: e.target.value === "letters" ? "letters" : null, w: null, with: null })} className="input w-auto rounded-full text-sm">
+              <option value="talks">spoke together</option>
+              <option value="letters">were written to together</option>
+            </select>
+          </div>
+          <div>
+            <label htmlFor="net-w" className="label mb-1.5 block">Linked when together in</label>
+            <select id="net-w" value={minW} onChange={(e) => setParams({ w: Number(e.target.value) === DEFAULT_W[by] ? null : e.target.value })} className="input w-auto rounded-full text-sm">
+              {THRESHOLDS.map((t) => <option key={t} value={t}>{t}+ {unit}</option>)}
+            </select>
+          </div>
         </div>
       </div>
 
@@ -334,13 +373,13 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
         <div className="card relative overflow-hidden">
           <ForceGraph ref={graph} nodes={nodes} links={links} selectedId={sel} nodeAlpha={nodeAlpha} linkAlpha={linkAlpha} labelTop={12} labelMinR={17}
             onNodeClick={(id) => setParams({ p: sel === id ? null : id, with: null })}
-            ariaLabel={`Network of ${net.nodes.length} people: circles sized by letters received plus talks spoken in, joined when two people spoke in the same recorded talks. The twelve largest circles carry their names. The panel beside the graph lists the most connected people, “Find a person” reaches any of them by name, and the list “All ${net.nodes.length} people” under the graph holds every one.`}
+            ariaLabel={`Network of ${net.nodes.length} people: circles sized by letters received plus talks spoken in, joined when ${byLetters ? "one letter was addressed to both of them" : "two people spoke in the same recorded talks"}. The twelve largest circles carry their names. The panel beside the graph lists the most connected people, “Find a person” reaches any of them by name, and the list “All ${net.nodes.length} people” under the graph holds every one.`}
             className="h-[62vh] min-h-[420px] w-full lg:h-[70vh] lg:max-h-[780px]" />
           <div className="pointer-events-none absolute left-3 top-3 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-line bg-surface/85 px-3 py-2 text-xs text-muted backdrop-blur">
             <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-lectures" />Mostly in talks</span>
             <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-letters" />Mostly letters</span>
             <span className="flex items-center gap-1.5"><span className="flex items-end gap-0.5"><span className="size-1.5 rounded-full bg-faint" /><span className="size-3 rounded-full bg-faint" /></span>letters + talks</span>
-            <span className="flex items-center gap-1.5"><span className="h-0.5 w-5 rounded bg-muted" />spoke together</span>
+            <span className="flex items-center gap-1.5"><span className="h-0.5 w-5 rounded bg-muted" />{byLetters ? "written to together" : "spoke together"}</span>
           </div>
         </div>
 
@@ -355,11 +394,12 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
                   </button>
                   <button type="button" aria-label="Close person panel" onClick={() => setAndShow({ p: null, with: null })} className="grid size-8 shrink-0 place-items-center rounded-full text-faint hover:bg-raised hover:text-ink max-sm:size-11"><X className="size-4" /></button>
                 </div>
-                <div className="label mt-2">In the same talks</div>
+                <div className="label mt-2">{byLetters ? "Written to together" : "In the same talks"}</div>
                 <h2 className="h-card mt-0.5 text-balance">{person.name} and {second.name}</h2>
                 <p className="mt-2 text-sm text-muted">
-                  {tie.length === 0 ? "No recorded talk in which both speak."
-                    : <>{talks(tie.length)} in which both speak{full ? "" : `; ${nf(tieIn.length)} of them in ${periodLabel}`}. Each recording stands once, the oldest first.</>}
+                  {tie.length === 0 ? (byLetters ? "No letter addressed to both." : "No recorded talk in which both speak.")
+                    : byLetters ? <>{letters(tie.length)} addressed to both{full ? "" : `; ${nf(tieIn.length)} of them in ${periodLabel}`}, the oldest first.</>
+                      : <>{talks(tie.length)} in which both speak{full ? "" : `; ${nf(tieIn.length)} of them in ${periodLabel}`}. Each recording stands once, the oldest first.</>}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <button type="button" onClick={() => chooseAndShow(second.id)} className="btn btn-sm max-sm:h-11">See {second.name} in the network</button>
@@ -368,8 +408,8 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
               <div className="scrollbar-thin min-h-0 flex-1 overflow-auto p-2">
                 {!full && tie.length > 0 && <h3 className="label px-2 pb-1 pt-2">In {periodLabel} · {nf(tieIn.length)}</h3>}
                 {!full && tie.length > 0 && tieIn.length === 0 && <p className="px-2 pb-2 text-sm text-muted">None in this period.</p>}
-                <ul>{tieIn.map(talkRow)}</ul>
-                {tieOut.length > 0 && <><h3 className="label px-2 pb-1 pt-4">Outside this period · {nf(tieOut.length)}</h3><ul>{tieOut.map(talkRow)}</ul></>}
+                <ul>{tieIn.map(tieRow)}</ul>
+                {tieOut.length > 0 && <><h3 className="label px-2 pb-1 pt-4">Outside this period · {nf(tieOut.length)}</h3><ul>{tieOut.map(tieRow)}</ul></>}
               </div>
             </div>
           ) : person ? (
@@ -393,19 +433,20 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
                 </div>
               </div>
               <div className="scrollbar-thin min-h-0 flex-1 overflow-auto p-2">
-                <h3 className="label px-2 pb-1 pt-2">Most often in the same talks{full ? "" : ` · ${periodLabel}`}</h3>
+                <h3 className="label px-2 pb-1 pt-2">{byLetters ? "Most often written to together" : "Most often in the same talks"}{full ? "" : ` · ${periodLabel}`}</h3>
                 {shown.length === 0
-                  ? <p className="px-2 py-3 text-sm text-muted">{partners.length ? "No shared talks in this period." : person.talks ? "No one shared two or more talks with this person." : "Known from letters only — no recorded conversations."}</p>
+                  ? <p className="px-2 py-3 text-sm text-muted">{byLetters ? (partners.length ? "No shared letters in this period." : !letterList && !lettersQ.isError ? "Counting the letters…" : "No letter to this person was also addressed to someone else of the network, twice or more.")
+                      : partners.length ? "No shared talks in this period." : person.talks ? "No one shared two or more talks with this person." : "Known from letters only — no recorded conversations."}</p>
                   : (
                     <>
                       <ul>
                         {shown.map((p) => {
                           const n = full ? p.all : p.inPeriod;
-                          return <PersonRow key={p.n.id} name={p.n.name} value={n} max={full ? shown[0].all : shown[0].inPeriod} color={colorOf(p.n)} sub="talks" onClick={() => chooseAndShow(p.n.id)}
-                            onCount={lectures ? () => setAndShow({ with: p.n.id }) : undefined} countLabel={`List the ${talks(n)} with ${p.n.name}`} />;
+                          return <PersonRow key={p.n.id} name={p.n.name} value={n} max={full ? shown[0].all : shown[0].inPeriod} color={colorOf(p.n)} sub={unit} onClick={() => chooseAndShow(p.n.id)}
+                            onCount={source ? () => setAndShow({ with: p.n.id }) : undefined} countLabel={`List the ${count(n)} ${byLetters ? "addressed to both" : `with ${p.n.name}`}`} />;
                         })}
                       </ul>
-                      {lectures && <p className="px-2 pb-1 pt-2 text-xs text-faint">A name chooses that person; the number lists the talks the two share.</p>}
+                      {source && <p className="px-2 pb-1 pt-2 text-xs text-faint">A name chooses that person; the number lists the {byLetters ? "letters addressed to both" : "talks the two share"}.</p>}
                     </>
                   )}
               </div>
@@ -419,16 +460,19 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
                 </p>
               )}
               <p className="mt-2 text-sm text-muted">
-                {nf(net.nodes.length)} people who appear at least three times in the letters and conversations. A line joins two people who spoke in the same recorded talks; {nf(links.length)} such ties are drawn. Correspondents who were never recorded in conversation drift at the rim.
+                {nf(net.nodes.length)} people who appear at least three times in the letters and conversations. {byLetters
+                  ? <>A line joins two people to whom one letter was addressed together, in {minW} or more letters; {nf(links.length)} such ties are drawn. Most letters have one recipient, so most people drift at the rim.</>
+                  : <>A line joins two people who spoke in the same recorded talks; {nf(links.length)} such ties are drawn. Correspondents who were never recorded in conversation drift at the rim.</>}
               </p>
               <p className="mt-2 text-xs text-faint">
-                {perFile
+                {byLetters ? (lettersQ.isError ? "The list of letters could not be loaded: the ties are those of the generated index, and the letters behind a tie cannot be listed." : "A letter addressed to several people ties each two of them; every letter counts once.")
+                  : perFile
                   ? "Talks are counted per transcript file here; a recording that is kept in two files counts twice."
                   : "A recording that the archive keeps in two transcript files counts once, with the speakers of either file."}
               </p>
               <p className="mt-2 text-sm text-muted">Select a circle for that person’s details. To zoom, use the buttons, pinch, or hold Ctrl (⌘ on a Mac) while scrolling; drag the background to move the picture and a circle to pull the web. On a touch screen, two fingers move and zoom.</p>
               <h3 className="label mb-1 mt-5 px-2">Most connected · {periodLabel}</h3>
-              {hubs.length === 0 ? <p className="px-2 text-sm text-muted">No shared conversations in this period.</p>
+              {hubs.length === 0 ? <p className="px-2 text-sm text-muted">{byLetters ? (!letterList && !lettersQ.isError ? "Counting the letters…" : "No shared letters in this period.") : "No shared conversations in this period."}</p>
                 : <ul>{hubs.map((h) => <PersonRow key={h.n.id} name={h.n.name} value={h.d} max={hubs[0].d} color={colorOf(h.n)} sub="shared" onClick={() => chooseAndShow(h.n.id)} />)}</ul>}
             </div>
           )}
@@ -436,7 +480,7 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
       </div>
 
       <p className="sr-only" aria-live="polite">{status}</p>
-      <AllPeople nodes={net.nodes} ties={ties} minW={minW} sel={sel} onChoose={chooseAndShow} />
+      <AllPeople nodes={net.nodes} ties={ties} minW={minW} unit={`${unit} together`} sel={sel} onChoose={chooseAndShow} />
     </>
   );
 }

@@ -241,8 +241,9 @@ function StayPanel({ s, nth, total, place, talks, lets, also, personName, placeN
         {place.lat != null && place.lng != null
           ? <Link to={`${to.globe()}?stay=${s.from}`} className="btn btn-sm max-sm:h-11">This stay on the globe<ArrowRight aria-hidden className="size-3.5" /></Link>
           : <Link to={`${to.globe()}?m=${s.from.slice(0, 7)}&place=${place.slug}`} className="btn btn-sm max-sm:h-11">On the globe, {fmtDate(`${s.from.slice(0, 7)}-01`, { month: "long", year: "numeric" })}<ArrowRight aria-hidden className="size-3.5" /></Link>}
-        {/* the stay as a reading path: the place's journey opens at the stay's first day (?at=), that stop marked */}
-        {journey && <Link to={`${to.journey(journey)}?at=${s.from}`} className="btn btn-sm max-sm:h-11">Read this stay in the guided journey<span className="sr-only">: Śrīla Prabhupāda in {place.name}</span><ArrowRight aria-hidden className="size-3.5" /></Link>}
+        {/* the stay as a reading path: the place's journey opens at the stay's first day (?at=), that stop marked; a stay
+            with no record has no stop of its own (the journey would open at a later visit), so it offers none */}
+        {journey && d.items.length > 0 && <Link to={`${to.journey(journey)}?at=${s.from}`} className="btn btn-sm max-sm:h-11">Read this stay in the guided journey<span className="sr-only">: Śrīla Prabhupāda in {place.name}</span><ArrowRight aria-hidden className="size-3.5" /></Link>}
       </div>
       {d.items.length > 0 && (
         <>

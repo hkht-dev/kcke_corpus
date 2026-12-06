@@ -3,7 +3,6 @@
 import { Component, Suspense, lazy, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { Link, useLocation, useNavigationType, useParams, useSearchParams } from "react-router-dom";
 import { useWindowVirtualizer, type VirtualItem } from "@tanstack/react-virtual";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Check, Clock, LocateFixed, MapPin, Play, RotateCcw, Undo2 } from "lucide-react";
 import { ErrorState, Loading, Page, PageHeader } from "@/components/ui";
 import { usePlaces } from "@/lib/data";
@@ -72,7 +71,6 @@ type Row = { t: "h"; si: number } | { t: "s"; i: number; label?: string };
 const MAX_LEGS = 240;
 
 function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
-  const reduce = useReducedMotion();
   const visited = useVisited(j.slug);
   const toggle = useProgress((s) => s.toggle);
   const reset = useProgress((s) => s.reset);
@@ -211,9 +209,10 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
         {/* progress, call to action, facts */}
         <section aria-label="Progress" className={cn("card flex flex-col gap-5 p-5 sm:p-6", map.pts.length || chart ? "lg:col-span-5" : "lg:col-span-12", complete && "border-accent/50")}>
           <div className="flex items-center gap-4">
-            <motion.div key={complete ? "complete" : "going"} initial={reduce ? false : { scale: 0.86 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 16 }}>
+            {/* a small spring as the ring appears and as the journey completes (CSS @starting-style; none with reduced motion) */}
+            <div key={complete ? "complete" : "going"} className="motion-safe:transition-[scale] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:starting:scale-[0.86]">
               <ProgressRing value={ratio} size={84} stroke={7} label={complete ? "Journey complete" : `${done} of ${total} stops visited`} />
-            </motion.div>
+            </div>
             <div className="min-w-0">
               <div className="font-display text-2xl font-semibold leading-tight text-ink">{complete ? "Journey complete" : done ? <><span className="tabular-nums">{nf(done)}</span> of <span className="tabular-nums">{nf(total)}</span> stops</> : <><span className="tabular-nums">{nf(total)}</span> stops ahead</>}</div>
               <div className="mt-0.5 text-sm text-muted">
@@ -315,15 +314,15 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
       </div>
 
       {complete && (
-        <motion.section aria-label="Journey complete" initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
-          className="card mt-6 flex flex-wrap items-center gap-4 border-accent/50 bg-accent-soft/40 p-5 sm:p-6">
+        <section aria-label="Journey complete" style={{ animationDuration: "0.5s" }}
+          className="rise-in card mt-6 flex flex-wrap items-center gap-4 border-accent/50 bg-accent-soft/40 p-5 sm:p-6">
           <ProgressRing value={1} size={56} stroke={5} label="Journey complete" />
           <div className="min-w-0 flex-1">
             <div className="font-display text-xl font-semibold text-ink">You have walked this whole path</div>
             <p className="text-sm text-muted">{pl(total, "stop")}{j.words > 0 ? ` · ${fmtDuration(j.words)} of reading` : ""}{j.first && j.last ? ` · ${fmtRange(j.first, j.last)}` : ""}</p>
           </div>
           <Link to={to.journeys()} className="btn max-sm:h-11">Choose another journey<ArrowRight aria-hidden className="size-4" /></Link>
-        </motion.section>
+        </section>
       )}
 
       {(before || after) && (

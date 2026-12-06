@@ -5,7 +5,6 @@
    holds it, and a key date of the biography is named on its day. */
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { ArrowRight, CalendarDays } from "lucide-react";
 import { usePlaces } from "@/lib/data";
 import type { LectureStub, LetterStub } from "@/lib/types";
@@ -105,9 +104,10 @@ export function OnThisDay({ limit = 4, md, className }: { limit?: number; md?: s
       ) : (
         <ul className="mt-4 space-y-1">
           {picks.map((p, i) => (
-            <motion.li key={p.date} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05, duration: 0.3 }}>
+            // CSS entrance (index.css .rise-in, none with reduced motion): the home page embeds this, without framer-motion (A9c-09)
+            <li key={p.date} className="rise-in" style={{ animationDelay: `${i * 0.05}s`, animationDuration: "0.3s" }}>
               <Link to={to.day(p.date)} className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-raised/70">
-                <span className="w-12 shrink-0 font-display text-lg font-semibold tabular-nums text-accent">{p.year}</span>
+                <span className="w-12 shrink-0 font-display text-lg font-semibold tabular-nums text-ink">{p.year}</span>
                 {LANES[p.lane]
                   ? <span className="grid size-7 shrink-0 place-items-center rounded-lg" style={{ background: `color-mix(in srgb, var(${LANES[p.lane].cssVar}) 16%, transparent)`, color: `var(${LANES[p.lane].cssVar})` }}><LaneIcon lane={p.lane} className="size-3.5" /></span>
                   : <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-raised text-muted"><LaneIcon lane={p.lane} className="size-3.5" /></span>}
@@ -116,7 +116,7 @@ export function OnThisDay({ limit = 4, md, className }: { limit?: number; md?: s
                   <span className="block truncate text-xs text-muted">{p.sub}</span>
                 </span>
               </Link>
-            </motion.li>
+            </li>
           ))}
         </ul>
       )}

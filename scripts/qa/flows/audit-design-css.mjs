@@ -54,8 +54,8 @@ export default [
         await sleep(500);
         await page.locator('nav[data-shell="tabbar"] a[href="/lectures"]').click();
       } else {
-        t.step("header menu Listen & Letters → Talks");
-        await page.locator("header").getByRole("button", { name: /Listen/ }).first().click();
+        t.step("header menu Talks & Letters → Talks");
+        await page.locator("header").getByRole("button", { name: /^Talks( & Letters)?\b/ }).first().click();
         await page.locator('header a[href="/lectures"]').first().click();
       }
       await heading(page, /^Talks$/, "the Talks page");
@@ -224,6 +224,33 @@ export default [
       t.metric("fonts", fonts.length);
       if (!fonts.some((f) => /vani-diacritics/.test(f))) t.warn(`no cut face fetched (cached? ${fonts.length} font requests)`);
       t.expect(ext.length === 0, "no latin-ext font file fetched", ext.join(", ") || "none", "src/index.css");
+    },
+  },
+  {
+    id: "10.3-reduced-motion-still", rows: ["10.3"], title: "With 'reduce motion' a change of style is in place at once (no 0.01 ms transition still reporting the old value), and an animation still ends in its end state",
+    async run(t) {
+      const { page } = t; const v = t.need("verse");
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await t.go(`/verse/${v.id}`, { wait: "main article" });
+      const r = await page.evaluate(async () => {
+        // a real element of the page that declares a transition (Tailwind transition-* classes)
+        const real = [...document.querySelectorAll('[class*="transition"]')].find((e) => e.getBoundingClientRect().width > 0);
+        const realCs = real ? getComputedStyle(real) : null;
+        // a probe with its own long transition and delay, changed and read in the same moment
+        const d = document.createElement("div"); d.style.cssText = "opacity:1;transition:opacity 300ms ease 50ms"; document.body.append(d);
+        getComputedStyle(d).opacity; d.style.opacity = "0.2"; const now = getComputedStyle(d).opacity;
+        // an animation that holds its end state (fill forwards) must still reach it
+        const st = document.createElement("style"); st.textContent = "@keyframes flow-rm{to{opacity:.25}} .flow-rm{animation:flow-rm 1s ease 200ms forwards}"; document.head.append(st);
+        const a = document.createElement("div"); a.className = "flow-rm"; document.body.append(a);
+        await new Promise((res) => setTimeout(res, 50));
+        const end = getComputedStyle(a).opacity;
+        d.remove(); a.remove(); st.remove();
+        return { real: real ? `${real.tagName.toLowerCase()} ${realCs.transitionDuration} / ${realCs.transitionDelay}` : null, realZero: realCs ? realCs.transitionDuration.split(",").every((x) => parseFloat(x) === 0) && realCs.transitionDelay.split(",").every((x) => parseFloat(x) === 0) : null, now, end };
+      });
+      if (r.real == null) t.warn("no element with a transition class on the page");
+      else t.expect(r.realZero, "an element of the page with a transition class: duration and delay 0 s", r.real, CSS);
+      t.expect(r.now === "0.2", "a style change read right after it is made gives the new value", r.now, CSS);
+      t.expect(r.end === "0.25", "an animation with an end state (fill forwards) shows that end state", r.end, CSS);
     },
   },
 ];

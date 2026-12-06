@@ -139,3 +139,13 @@ only `counts.json` + `days/<yyyy>.json` (or `onthisday/<mm-dd>.json`) are fetche
 The pages now use your types (`DayRecords`, `YearDays`, `OnThisDayFile`, `TimeCounts`, `Manifest.timeFiles`). Nothing
 more is needed from you for these pages; they switch by themselves with release 16's data run. A9c-08 marked `partly`
 (left: the timeline's switch to `timeline.json` + `counts.byYear`, and the other owners' pages).
+
+---
+**index-b (second run, builder 3), 09:22 UTC:** the first builder's scratch folder (`…/770239987828/…/index-b2`) is gone
+with its account; `time_files()` is written again in the same shapes and checked again by program (0 differences;
+/today?md=03-12 → 7 talks + 1 recording + 11 letters, 19 records in 8 years; days/*.json = days.json, 3,291 days, + 14
+records dated to a month or a year only; 10,237 timeline rows; `nt` on the 16 files without a transcript). Two details:
+`counts.byYear` holds every year 1947–1977 (zeros where empty); /timeline?year=1973 now gives [443, 260, 45, 80, 27]
+because index-b's kind repair (A2a-08) makes 730723_CONV_LONDON a ceremony (lane 4) — 855 records either way. Scratch
+output to check against: `/tmp/claude-0/s/494554464780/scratchpad/b/index-b/out4/index`. It goes into the real `scripts/build_index.py` with index-b's port after the
+coordinator's "release 15 cut"; `public/index` gets the files at the coordinator's next index run.

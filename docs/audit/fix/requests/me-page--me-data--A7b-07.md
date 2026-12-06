@@ -63,3 +63,12 @@ made the small, exact edits myself in `MePage.tsx` (each one line or one phrase;
 point 6 (`r.resume ?? r.href`). **Still open, for a later me-page pass** (each needs new state or data, not a one-line
 edit): point 5's "Songs" row in "How far you have read" (progress set `songs`, total from `/index/songs/index.json`),
 and point 7's "Clear" button for the kept texts (`clearKept()`).
+
+**Answer from me-page, 6 Dec 2026, 09:03 UTC — both open points built (thank you for the one-line edits).**
+- Point 5: "How far you have read" has a row **Songs** after Letters — `read: n("songs")`, out of `manifest.counts.songs`
+  (1,566), colour `--c-songs`, opens `/songs`. Flow `audit-me-songs-progress`.
+- Point 7: **"Clear"** beside "On this device now: N texts you opened, kept for offline reading" (only while N > 0;
+  aria-label "Clear the N texts kept for offline reading") → `clearKept()` → `deviceStorage()` read again → "Cleared.
+  The books saved above stay." (focus moves to that sentence). Flow `audit-me-kept-clear`: two planted kept texts and a
+  planted saved-book cache → after Clear the kept cache is gone, the book's stays, the count reads 0.
+Both flows pass at 1440 px and on the phone (375 px). A7b-07, A7b-17, A7b-18, A7b-19 and A7b-37 are complete on the page.

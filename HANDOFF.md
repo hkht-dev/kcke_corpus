@@ -64,7 +64,7 @@ see §8 decision 1). The owner signed in with Google on 5 Dec at 19:34 and holds
 | What | Where | Notes |
 |---|---|---|
 | Source (read only) | `github.com/zelarhq/kkce-kg-poc`, branch `main` | `data/stage3` (texts), `data/stage4` (AI extractions). Never push there. |
-| This repository | `github.com/hkht-dev/kcke_corpus` (public) | Working branch **`claude/kind-dirac-nvp8a3`**, GitHub's default branch. One other branch exists, `claude/festive-meitner-5ifye5` (the review session's, last commit 03:16 on 6 Dec; at 06:39 it held no commit the working branch lacks) — not worked on. If a new session is told to use another branch, bring it to the tip of this one (§3 step 1, "Branches"), push it, and record it here: releases read the data at a pinned commit, so any pushed branch works; the data proxy's fallback branch is `DEFAULT_BRANCH` in `lovable/overlay/src/vani/server/data-proxy.ts`. |
+| This repository | `github.com/hkht-dev/kcke_corpus` (public) | Working branch **`claude/sleepy-bell-pi9hjz`** since 08:43 on 6 Dec (the second account's session may push only there; it started at the tip of `claude/kind-dirac-nvp8a3`, `d280356`, which stays GitHub's default branch and is no longer written). One other branch exists, `claude/festive-meitner-5ifye5` (the review session's, last commit 03:16 on 6 Dec; at 06:39 it held no commit the working branch lacks) — not worked on. If a new session is told to use another branch, bring it to the tip of this one (§3 step 1, "Branches"), push it, and record it here: releases read the data at a pinned commit, so any pushed branch works; the data proxy's fallback branch is `DEFAULT_BRANCH` in `lovable/overlay/src/vani/server/data-proxy.ts`. |
 | Lovable repository | `github.com/hkht-dev/v-atlas`, branch `main` | What Lovable builds and hosts (TanStack Start template + our overlay). Written only by `scripts/release/release.sh` (normal pushes). Lovable itself also commits there (e.g. its Google sign-in integration) — the release fast-forwards first. |
 | Lovable project | "Vani Atlas", id `831ca51d-f84b-40e2-9c59-b730ca0ef3e9` | Editor <https://lovable.dev/projects/831ca51d-f84b-40e2-9c59-b730ca0ef3e9>; published <https://vani-atlas.lovable.app> (publish slug `vani-atlas`). Free plan (the "Edit with Lovable" badge and agent/database limits come from it). |
 | Sign-in and database | Lovable Cloud (Supabase) of that project | Tables and rules: `supabase/migrations/0001–0004` (applied live). Administrators approve readers at `/admin/access`. Everything about the lock: `docs/LOVABLE_SUPABASE.md`. |
@@ -409,8 +409,10 @@ The full comparison with the feature list is `docs/STATUS_REPORT.md`. In short, 
 5. Songs have no knowledge layer yet and are not in the corpus atlas. Upstream it is planned: the song model is
    accepted and its stages 1–3 are built, the stage 4 prompt and corpus entry are not
    (`docs/KCKE_Vaishnava_Song_Source_Model_v1.md` in the source, read at `e08b4597e`). Also being prepared upstream
-   (same reading): a corpus of pastimes and memoirs — intake done 5–6 Dec, 19,106 chapter files in 83 books, its
-   stage 3 builder's dry run makes 19,816 episodes — not yet in the source's `data/stage3`. When it arrives, the sync
+   (same reading): a corpus of pastimes and memoirs — intake done 5–6 Dec; by the source's intake report at `de5f924fa`
+   (08:17 UTC on 6 Dec, §9) 16,564 chapter files in 108 books (83 `PDB_` + 25 `RTF_W`), its stage 3 builder's dry run
+   makes 25,518 episodes (the earlier 19,106 files in 83 books, 19,816 episodes, are marked superseded there) — not yet
+   in the source's `data/stage3`. When it arrives, the sync
    stops on the new top-level folder until it is listed in `KNOWN_FOLDERS` (`scripts/mirror_tool.py`; an owner's
    decision, by design), and the app needs pages for it. Human review of the knowledge items is specified upstream
    (`docs/KNOWLEDGE_VALIDATION_SYSTEM.md`: a named person decides, append-only ledger), starting with 3,569
@@ -494,7 +496,8 @@ The tracker's "Open decisions" section has the details; the short list:
     it is backed up cannot be seen from here. The app and the data are in git (both repositories), and from the next
     release on each release is recorded in `releases/<n>.json`.
 18. **The corpus of pastimes and memoirs being prepared upstream** (findings A10e-17, A10e-06): books about Śrīla
-    Prabhupāda by other authors, many in copyright (of 83 books, 48 answered "permission yes" upstream, 30 "no").
+    Prabhupāda by other authors, many in copyright (16,564 chapter files in 108 books at the source's `de5f924fa`;
+    permission is recorded for 83 of them: 48 "yes", 30 "no", 5 interviews).
     Whether approved readers may see them at all, and which books. Until then nothing of it can arrive unseen: the sync
     stops on a new top folder until it is listed (`KNOWN_FOLDERS`, `scripts/mirror_tool.py`), and the index takes only
     the five folders it knows and holds back any other, with a warning. If yes: a separate collection, clearly labelled
@@ -686,3 +689,31 @@ The tracker's "Open decisions" section has the details; the short list:
   first account's credits ran low:** `docs/handover/` written (README: how to continue in another account, with the
   first prompt; STATE: every package); `scripts/ops/save_code_only.sh` and `save_data_only.sh` added; a chain that
   needs no model saves part 2's data and runs release 15 (`docs/handover/auto_r15.log`).
+- **08:43–08:55** — **Second account's session started** (the first ran out of credits at about 08:25). Its branch is
+  `claude/sleepy-bell-pi9hjz` (the session may push only there): created at the tip of `claude/kind-dirac-nvp8a3`
+  (`d280356`) and pushed; work continues there, merged from the old branch, never forced (§2). The auto chain's log
+  `docs/handover/auto_r15.log` never reached the repository (`*.log` is in `.gitignore`) and v-atlas `main` was still
+  at release 14 (`4c23cd2`): the chain's release run did not finish before the machine ended. Set up per §3 (clones,
+  `npm ci`, `bun install`, sem's Python packages, lock folder, trailer file); the tree type-checks (0 errors); the
+  14.5-catalogues fix is in (qa-flows, 08:28). Release 15 run again from this session; builders restarted for every
+  package STATE.md marks at work.
+- **08:55–09:39** — Second account's session, audit build continued. Restarted 14 builders (the 13 STATE.md marked at
+  work + docs-guides' second run) and, as they handed back, a follow-up wave of 11 packages with open requests
+  (highlights, home-journeys-network, palette, design-ui, reader-books, search, letters-people, me-page, shared-text,
+  shared-build, talks-ui), then palette (axe faults) and gate-client (gate files, both lock suites) — 20 at once at the
+  peak. Handed back since 08:50: docs-guides, provenance, timeplace-places, shell-features, shell-header, upstream,
+  docs-records, me-page, palette (twice), highlights, ask (U3: `/ask`, answers only with passages of his books, talks
+  and letters and questions put to him; nothing generated; the question is never stored), plans (U9 2–3: `/plans`,
+  continue where you stopped on every device and reading plans, no database change), lock-server (second run: server
+  188/188, db 119/119, browser 67/67 + 7/7), timeplace-days, qa-flows (8.1-time steadied; 10.3-axe; 16.6-quiet; flows
+  cover 80 of 108 rows), shared-build (offline helper keeps no data after sign-out — four gaps closed), design-ui,
+  home-journeys-network, shared-text, design-css, reader-books, letters-people, gate-client (sign-out tells the
+  offline helper to lock; SVG watermark on the sign-in page; server 188/188, browser 69/69 + 7/7), talks-ui, search.
+  Coordinator: A7b-08, A10b-02 ("Talks & Letters"), A1b-08 closed; the not-found page opens the palette with the
+  address's words (A10a-22 point 2); `docs/RELEASING.md` count corrected (doclint 0); the study-notes flow waits for
+  the fading toolbar. Audit totals at 09:39: 730 findings — 574 fixed, 72 partly, 27 need the owner, 14 upstream,
+  43 deferred, 0 open (90 % closed). **Release 15** run 1 (`db5b37f`, 08:45) stopped by the coordinator in the flows
+  stage (two provenance flows already fixed in the tree); run 2 (`dec79a7`, 09:13) failed one flow (the lens Back flow,
+  then mid-change) — every other stage passed; run 3 (`f80e2e4`, 09:37) running. Source watch restarted (420 s).
+  Held back until the cut (index-b's generator port, upstream's errata list, kg-generator's pipeline_doc sentences)
+  and other coordinator follow-ups: the session's scratch file, now also in §6's list once the cut is made.

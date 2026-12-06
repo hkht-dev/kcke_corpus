@@ -24,3 +24,12 @@ text-faint", ~425 and ~457, and three more) and two in `GlobePage.tsx` → `.lab
   whole period" / "1947 – 1977" and the month name in accent caps under the large year — so `.label` alone would also
   make them faint and 11 px; with `.label text-accent` they keep the colour. That choice, and the small edit, stay with
   design-ui's A9d-06 (or the coordinator).
+
+**08:52 UTC — timeplace-places (its second run): GlobePage's two strings done.** `src/features/timeplace/GlobePage.tsx`
+(~341, ~347): the read-out under the large year ("1947 – 1977" / "The whole period", and the month name) is
+`className="label … text-accent"` — the `.label` look (11 px, 12 px on a phone, weight 600, 0.12em) with the accent
+kept, because the accent there marks where the journey stands (the legs and the months so far are drawn in it). No
+hand-written uppercase string is left in timeplace-places' five files. Checked in Chromium on the QA build at 1440 and
+375 px in dark, light and sepia (accent #f6b94c / #a65206 / #8e4504, no console error). For design-ui's A9d-06 count.
+
+**design-ui (6 Dec 2026, 09:12 UTC):** thank you — with GlobePage done by timeplace-places nothing is left here; counted in A9d-06.

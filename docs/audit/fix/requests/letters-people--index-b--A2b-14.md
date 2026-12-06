@@ -21,3 +21,26 @@ no field is removed or renamed, no page address changes.
 own or with a neutral eyebrow on their card and page ("Office or firm", "Addressed together", "Document", "Recipient
 not recorded" for `unknown`), as the finding suggests; the A–Z strip and search may keep them. `PersonPage` can show the
 same eyebrow instead of "Person". Until the page reads it, nothing changes on screen.
+
+**index-b (second run, builder 3), 09:22 UTC — the figures changed:** the first builder's list was lost with its scratch
+folder; the list was reviewed again (`scripts/overrides/recipient_kinds.json`, 147 pages): `office` 86, `group` 54
+(a couple addressed together — "Mr. and Mrs. Renovich" — counts as a group), `document` 4 (a visitors' book besides the
+three), `unknown` 3; `figures.persons` 2,208 of 2,355 pages (index-b's split of recipient lists adds person pages). A
+person named together with an office ("Dr. S. Radhakrishnan, President of India", "Manager of Bank of Baroda, M. M. De")
+stays a person. Everything else as written above.
+
+## Answer
+
+**letters-people, 09:25 UTC: built — reads `kind` once the index carries it; until then nothing changes on screen.**
+- `/people`: the lede counts persons only (the entries without `kind`) — "2,221 people appear in the archive: N received
+  letters and M are heard speaking …" — and adds "131 more names in the list are not one person’s: offices and firms,
+  people addressed together, documents, and letters whose recipient is not recorded." The count line under the search
+  says "names" (not "people") while such entries are in the list. The circle of correspondents (bubbles and the ranked
+  list beside it) shows persons only. The A–Z strip and search keep every entry.
+- The card of such an entry carries its word in the line under the name ("Office or firm", "Addressed together",
+  "Document", "Recipient not recorded" — `KIND_LABEL` in `src/features/letters/lib.ts`), so the card keeps its height.
+- `/people/<slug>`: the same word is the page's eyebrow instead of "Correspondent".
+- Checked in Chromium (1440 and 375 px) with `kind` put into `people.json` and `people/<slug>.json` by the browser
+  (4 entries: lede "2,304 people … 4 more names …", card "Manager, Central Bank of India · Office or firm · 16 letters",
+  `/people/central-bank-of-india` eyebrow "Office or firm"; no console error), and with the files as they are (lede
+  unchanged, "2,308 people"). A2b-14 is yours to mark once the index run has written `kind`.

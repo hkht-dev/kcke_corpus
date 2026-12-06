@@ -212,4 +212,75 @@ export default [
       t.expect(/not yet in your account/.test(row), "the bookmark marked “not yet in your account”", row.slice(0, 160), ME);
     },
   },
+  {
+    id: "audit-me-songs-progress", rows: ["8.2"], title: "A7b-04 (me-data's request) — “How far you have read” has a Songs row, counted out of every song, that leads to the songs",
+    async run(t) {
+      const { page } = t; const song = t.need("song");
+      await plant(t, { "vani-progress": { state: { books: { songs: [song.id] }, dirty: [], base: {} }, version: 1 } });
+      await t.go("/me");
+      const row = page.locator("#progress li").filter({ has: page.getByText("Songs", { exact: true }) });
+      await row.waitFor();
+      await until(async () => /1 of [\d,]+ songs/.test(await row.innerText()), "“1 of … songs” once the totals are in", { timeout: 15_000 });
+      const text = (await row.innerText()).replace(/\s+/g, " ");
+      const total = Number((text.match(/1 of ([\d,]+) songs/) ?? [])[1]?.replace(/,/g, ""));
+      t.expect(total > 1000, "out of every song in the library", text, ME);
+      t.expect(await row.locator('a[href="/songs"]').count() === 1, "the row opens the songs", text, ME);
+    },
+  },
+  {
+    id: "audit-me-kept-clear", rows: ["8.4"], title: "A7b-05, A9a-30 — “Clear” empties the texts kept from reading and keeps the books saved for offline",
+    async run(t) {
+      const { page } = t;
+      await t.go("/me");
+      const ok = await page.evaluate(async () => {
+        if (!("caches" in window)) return false;
+        const kept = await caches.open("vani-corpus-v1");
+        await kept.put("/corpus/stage3/__flow-a.json", new Response("{}")); await kept.put("/corpus/stage3/__flow-b.json", new Response("{}"));
+        await (await caches.open("vani-offline-BG")).put("/corpus/stage3/__flow-book.json", new Response("{}"));
+        return true;
+      });
+      if (!ok) throw new SkipFlow("this browser offers no cache storage here");
+      await page.reload({ waitUntil: "domcontentloaded" });
+      const card = page.locator("#offline");
+      await until(async () => /On this device now: 2 texts you opened/.test(await card.innerText()), "“On this device now: 2 texts you opened”", { timeout: 15_000 });
+      await card.getByRole("button", { name: "Clear the 2 texts kept for offline reading" }).click();
+      await until(async () => /Cleared\. The books saved above stay\./.test(await card.innerText()), "“Cleared. The books saved above stay.”", { timeout: 15_000 });
+      const text = (await card.innerText()).replace(/\s+/g, " ");
+      t.expect(/On this device now: 0 texts you opened/.test(text), "the count reads 0 afterwards", text.slice(-240), ME);
+      const left = await page.evaluate(async () => ({ kept: await caches.has("vani-corpus-v1"), book: await caches.has("vani-offline-BG") }));
+      t.expect(!left.kept && left.book, "the kept texts gone, the saved book still there", JSON.stringify(left), ME);
+      const focus = await page.evaluate(() => document.activeElement?.textContent ?? "");
+      t.expect(/Cleared/.test(focus), "focus on the sentence that replaced the button", focus, ME);
+      await page.evaluate(() => caches.delete("vani-offline-BG"));
+    },
+  },
+  {
+    id: "audit-me-A8b-13-delete-account", rows: ["8.3"], title: "A8b-13 — “Delete my account” on My Atlas: asked first, then the account goes and the device is signed out (or, before the owner's update 0005, one quiet sentence)",
+    async run(t) {
+      if (!t.signedIn) throw new SkipFlow("needs a signed-in reader (--signin approved, against the mock login backend)");
+      const { page } = t;
+      await t.go("/me");
+      const open = page.locator("#data").getByRole("button", { name: "Delete my account" });
+      await open.waitFor({ timeout: 20_000 });
+      await open.click();
+      const group = page.getByRole("group", { name: "Delete my account" });
+      const ask = (await group.innerText()).replace(/\s+/g, " ");
+      t.expect(/ask again and be approved again/.test(ask), "says that a new request would have to be approved", ask.slice(0, 240), ME);
+      const focus = await page.evaluate(() => document.activeElement?.textContent ?? "");
+      t.expect(focus === "Keep it", "focus on “Keep it” first", focus, ME);
+      await group.getByRole("button", { name: "Keep it" }).click();
+      t.expect(await page.evaluate(() => document.activeElement?.textContent ?? "") === "Delete my account", "“Keep it” returns focus to the button", "", ME);
+      await open.click();
+      await group.getByRole("button", { name: "Delete the account" }).click();
+      await until(async () => /not possible here yet/.test(await page.locator("#data").innerText().catch(() => "")) || !/\/me$/.test(new URL(page.url()).pathname),
+        "the quiet sentence (0005 not applied) or the sign-in page", { timeout: 20_000 });
+      if (/\/me$/.test(new URL(page.url()).pathname)) {
+        t.expect(await open.count() === 0, "before 0005: the button is offered no more", "", ME);
+      } else {
+        await until(async () => /Your account has been deleted/.test(await page.locator("body").innerText()), "the farewell sentence on the sign-in page", { timeout: 20_000 });
+        const saved = await storage(page, "vani-saved");
+        t.expect(!saved || !(saved.state?.items ?? []).length, "nothing of the account left on the device", JSON.stringify(saved)?.slice(0, 120), ME);
+      }
+    },
+  },
 ];

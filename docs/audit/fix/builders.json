@@ -8,17 +8,17 @@
  },
  "talks-ui": {
   "state": "handed-back",
-  "started": "06 Dec 05:52",
-  "runs": 2,
-  "note": "18 fixed, 1 deferred (A9c-13: talks-text + talks-ui together); /qa?place=, question switch carries talk; kg-catalogs' AskedPage small edit; A10b-02 menu label: coordinator's decision 'Talks & Letters' (HANDOFF §6 list item 7)",
-  "ended": "06 Dec 08:02"
+  "started": "06 Dec 08:57",
+  "runs": 3,
+  "note": "follow-up: talk-page CLS <0.001 at 1440/375 (side cards together, faces before text, index wait 4 s, song table, letter summary held); flow audit-talk-shift; A10b-02 wording checked; A9c-13 still deferred",
+  "ended": "06 Dec 09:39"
  },
  "letters-people": {
   "state": "handed-back",
-  "started": "06 Dec 05:52",
-  "runs": 2,
-  "note": "13 fixed, 1 partly (A5b-32: after the kg real run run flow audit-people-asked, then mark fixed); answered U16 P.S. spacing, A12-12 letter header place, A9d-22, A6a-35, A12-10(b) 78 letters read as one text, A13-24 paragraph ids #p1…; letters fidelity PASS; flows 15/15 desktop, 13/13 phone; smoke 42/42; upstream: 78 split letters, LTR_19770408_H_S_DWIVEDI_001 postscript, 'Bombayh'",
-  "ended": "06 Dec 08:12"
+  "started": "06 Dec 08:57",
+  "runs": 3,
+  "note": "Follow-up: A5b-32 fixed (flow audit-people-asked passes desktop+phone on release 15 data); letter passage links #b<n>/#ps marked and gone to (passagePlaces; one-line branches in kg-panel kgview.ts and kg-atlas shared.tsx; flow audit-letters-passage); rail layout shift on letter pages 0.057 -> 0.0001; index-b A2b-14 page side built (waits for kind in the index).",
+  "ended": "06 Dec 09:29"
  },
  "reader-verse": {
   "state": "handed-back",
@@ -29,10 +29,10 @@
  },
  "reader-books": {
   "state": "handed-back",
-  "started": "06 Dec 05:52",
-  "runs": 2,
-  "note": "6 fixed, 2 partly (A1a-22 waits on reader-verse; A10c-03: 18 books, 402 sections — HANDOFF/tracker wording); all 8 requests answered, also design-ui's A9d-11/A9d-06 (Stat tiles on /read, .label verse labels); prose fidelity 0 differences; flows 13/13, smoke 28/28",
-  "ended": "06 Dec 07:59"
+  "started": "06 Dec 08:57",
+  "runs": 3,
+  "note": "follow-up: A1a-03 whole finding fixed (marked under reader-verse): /read tiles laid out by card width (@container grid), lede total in a fixed slot; title pages and /read/BG wait for books.json; CLS <= 0.0005 at 1440/768/375. A1a-22, A10c-03 closed. Phone heat map links no longer in the DOM (11.7-library passes on phone). New flow audit-library-shift. tsc 0, flows 13/13 desktop, 10/10 phone.",
+  "ended": "06 Dec 09:26"
  },
  "language": {
   "state": "handed-back",
@@ -42,37 +42,39 @@
   "ended": "06 Dec 07:26"
  },
  "timeplace-days": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 07:46",
   "runs": 3,
-  "note": "20 fixed, 3 partly (A3b-18, A3b-28, A3b-31), 2 deferred (A9c-08, A3a-24); 7 new flows pass; foreign edits: src/lib/store.ts, Globe3D.tsx, PlacePage.tsx, flows/timeplace.mjs; request to index-a A9c-08; owner decision A3b-31"
+  "note": "Second run: A12-05 day card (talks-text's, answered), A3a-24 period page fixed, A9c-08 partly (all five time pages incl. /timeline read the small files with a fallback; generator port left), design-ui A9d-11/06/18 and design-css A9b-18 requests done and answered. 21 fixed, 4 partly.",
+  "ended": "06 Dec 09:15"
  },
  "timeplace-places": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 08:07",
   "runs": 3,
-  "note": "11 fixed, 1 partly (A3b-30, waits home-journeys-network ?at=); /globe now loads committed vendor/globe-gl.js (scripts/vendor/globe_gl.mjs --check in release); phone flows 12/12, desktop 13/13 after keyboard fix"
+  "note": "12 fixed (A3b-30 closed in the second run: journey pages open at ?at=<day>, the place page's stay links 'Read this stay in the guided journey'); GlobePage read-out small caps -> .label text-accent (design-ui's A9d-06; answered in explore--design-ui--A9d-11.md); foreign: src/features/journeys/JourneyPage.tsx (?at=, noted to home-journeys-network); flows audit-timeplace-places 15/15 desktop, ?at= flows pass on phone",
+  "ended": "06 Dec 08:52"
  },
  "home-journeys-network": {
   "state": "handed-back",
-  "started": "06 Dec 05:52",
-  "runs": 2,
-  "note": "17 fixed, 2 partly (A3b-29, A9a-33), 1 deferred (A10a-23); release notes: home 'Talks' figure 3,705 recordings; 'Surprise me' opens chapters and songs; verse of the day from all 2,313 cited verses; journey pages link to their subject; person pages list the people most often in the same talks; foreign: nav.ts, discover.mjs, PersonPage.tsx, WhatsNew.tsx, About.tsx, Globe3D.tsx; ?at= on journey pages not built (timeplace-places second run builds it)",
-  "ended": "06 Dec 08:06"
+  "started": "06 Dec 08:57",
+  "runs": 3,
+  "note": "Follow-up: framer-motion out of Home/FrontDoor/journeys (+3-line Edit in OnThisDay) — / loads no framer chunk; ?at= (timeplace-places) reviewed and kept, hand-back corrected; index-b A2b-33 built ('written to together' ties, ?by=letters); A9a-33 adds Today's reading + Also continue (still partly: new-since-last-visit needs me-data key); 2 new flows; all my flows pass desktop+phone",
+  "ended": "06 Dec 09:25"
  },
  "search": {
   "state": "handed-back",
-  "started": "06 Dec 05:52",
-  "runs": 2,
-  "note": "24 fixed, 5 partly (A9c-05, A10b-39, A10c-07, A4a-36, U4); A11-10 fixed: src/features/search/stem.ts (Pagefind 1.6 stemmer, 93,369 words) + pagefind.ts preloads the stem's chunks — same count after reload; left: queries needing more than 8 chunks; for the coordinator: remove phoneKnown 'search' from scripts/qa/design_routes.cjs; foreign edit docs/SEARCH_NOTES.md",
-  "ended": "06 Dec 08:23"
+  "started": "06 Dec 08:57",
+  "runs": 3,
+  "note": "Follow-up: A11-10 re-checked (no race; 6.1 passes 2x desktop, cpu 6, 2x phone) and two-letter words now preloaded too (us 5,585 -> 8,086 fresh, flow audit-search-same-address); lang on excerpts re-checked (done 07:53); phoneKnown already gone; A10b-39 dictionary entry for a word typed as Sanskrit (flow audit-search-dict-word); requests answered: badges /10 (axe 0), chosen tab count text-muted, song excerpt author as Srila Prabhupada (siteExcerpt). 24 fixed, 5 partly.",
+  "ended": "06 Dec 09:39"
  },
  "palette": {
   "state": "handed-back",
-  "started": "06 Dec 05:52",
-  "runs": 2,
-  "note": "5 fixed, 1 partly (A1b-28: rest in build_search.mjs — after the search build ⌘K 'dharmaksetre' reads the song's first line); palette-x1..x7 fixed; flows audit-palette.mjs (desktop 9/9, phone 10/10); foreign: runShortcut in shell/Shortcuts.tsx (notice to shell-features)",
-  "ended": "06 Dec 08:05"
+  "started": "06 Dec 09:17",
+  "runs": 4,
+  "note": "third run: the three axe-core faults of the open palette (A11-24 request) fixed — live region out of the listbox, faint text on the chosen row and the hit badge, Close named 'Close, Esc'; AXE_KNOWN in shell.mjs emptied; 10.3-axe 4/4 pass desktop+phone with axe-core 4.14.1 from scratch; request to search for the light-theme verse badge",
+  "ended": "06 Dec 09:32"
  },
  "sem": {
   "state": "handed-back",
@@ -138,10 +140,10 @@
  },
  "me-page": {
   "state": "handed-back",
-  "started": "06 Dec 05:53",
-  "runs": 1,
-  "ended": "06 Dec 08:01",
-  "note": "15 fixed, 2 deferred (A7b-39 /me/year plan, A9a-30 offline plan); flows audit-me (11; A15-05 needs --signin at release); if the hosting's visitor statistics are turned off, drop 'The hosting' bullet in MePage.tsx"
+  "started": "06 Dec 08:57",
+  "runs": 2,
+  "note": "Follow-up: Songs row in How far you have read; Clear for kept offline texts; Delete my account on /me (lock-server A8b-13). Requests answered; new request gate-client--me-page--A8b-13. tsc clean; audit-me flows 23/23 (+3 new).",
+  "ended": "06 Dec 09:03"
  },
  "me-data": {
   "state": "handed-back",
@@ -152,23 +154,24 @@
  },
  "gate-client": {
   "state": "handed-back",
-  "started": "06 Dec 05:53",
-  "runs": 1,
-  "ended": "06 Dec 08:25",
-  "note": "27 fixed, 1 partly (A14-18 shared-computer choice waits a decision), 3 needs-owner (A8b-07, A8b-27 who runs the site + one contact address; A14-22 optional SQL docs/audit/fix/owner/gate-client--A14-22.sql); browser lock suite 35 → 67 checks (67/67 on the tree); locktest.sh gains 'smoke behind the lock'; BEFORE the release: flow 14.5-catalogues must count every part of a domain (request qa-flows--gate-client--A11-12.md, 08:25)"
+  "started": "06 Dec 09:19",
+  "runs": 2,
+  "note": "follow-up: vani-lock to the service worker in lockDevice; last-administrator refusal in words in deleteMyAccount; AdminAccessPage crumb to.me() and to.home(); sign-in watermark as the VaniWatermark drawing (A9c-03); e2e_lock 67->69 checks, both new seen to fail on the old build; server lock 188/0, browser lock 76/0 (69+7), flows 11/11, smoke 132/132",
+  "ended": "06 Dec 09:38"
  },
  "lock-server": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 07:50",
   "runs": 2,
-  "note": "4 fixed, 6 partly, 10 needs-owner, 6 deferred; server lock fails closed (A8a-01); server suite 162/162, browser lock suite to run at release; owner steps docs/OWNER_STEPS_LOCK_SERVER.md"
+  "note": "second run: security-review items done and checked (neutral preview picture on every address, order rule in every database file and tested, EDGE_CACHE_VERSION in the edge-cache key, short VANI_ACCESS_SECRET warned and unused, loud headers on test SQL and tested); server suite 188/188, db rules 119/119, browser lock 67/0 + 7/0, flows 11/11, smoke behind lock 130/131 (/ask registered after the copy) then 11/11 with /ask; no new migration",
+  "ended": "06 Dec 09:13"
  },
  "highlights": {
   "state": "handed-back",
-  "started": "06 Dec 05:53",
-  "runs": 1,
-  "ended": "06 Dec 08:25",
-  "note": "15 fixed, 2 partly (A13-19 songs 44 px controls, A9b-33 reader-verse/explore — requests written); A7b-01 AI text kept as a study note everywhere, A7b-11 highlights tied to the account; release note: highlight colours Yellow, Green, Blue, Magenta; owner: credit wording on song share cards"
+  "started": "06 Dec 08:57",
+  "runs": 2,
+  "note": "follow-up: framer-motion removed from all highlights files (CSS starting: + presence.ts way out); QuoteCard on useModal; A9b-33 fixed; requests A9c-09 and A9b-31 answered; new flow audit-hl-A9b-31-quote-card; 17/17 fixed",
+  "ended": "06 Dec 09:06"
  },
  "pipeline": {
   "state": "handed-back",
@@ -178,45 +181,53 @@
   "note": "16 fixed, 5 partly, 2 upstream (A8b-02, A10e-07), 1 deferred (A6b-17); coverage re-run via build_all: 0 changed; tracker 15.2 correction; owner A8b-02/A8b-01"
  },
  "provenance": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:53",
-  "runs": 1
+  "runs": 1,
+  "ended": "06 Dec 08:51",
+  "note": "18 fixed, 1 deferred (A6a-32), 2 needs-owner (A10e-16, A12-18); 2nd session: Data files cards for index/changes, privacy.json, kg/gone.json, kg/concepts/redirects.json (release 15 data); flows 8/8 desktop 7/7 phone"
  },
  "shell-header": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:53",
-  "runs": 1
+  "runs": 1,
+  "ended": "06 Dec 08:55",
+  "note": "19 fixed, 3 partly (A9b-29, A9d-16 page parts for page packages; A9c-09 framer-motion left only in SelectionToolbar and Home/FrontDoor), 2 deferred. Second session: MotionConfig removed from Layout (shell/motion.ts keeps reduced motion), menu group renamed Talks & Letters with design-css flow updated."
  },
  "shell-features": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:53",
-  "runs": 1
+  "runs": 1,
+  "ended": "06 Dec 08:53",
+  "note": "22/22 marked: 21 fixed, 1 deferred (A9c-12). Second session: A13-25 fixed (the lens in a link: Copy link with this period, ?lens= sets it with Undo); Reset settings (A7b-08) re-checked; 12 flows pass; tsc clean."
  },
  "design-css": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:53",
-  "runs": 1
+  "runs": 1,
+  "ended": "06 Dec 09:26",
+  "note": "13 fixed, 3 partly (A9c-03/A9c-19: font preload -> shared-build request, sign-in watermark -> coordinator; A9d-07: card paddings -> page owners). Reduced motion now 0 s (reader-verse request answered)."
  },
  "design-ui": {
   "state": "handed-back",
-  "started": "06 Dec 05:53",
-  "runs": 1,
-  "ended": "06 Dec 08:01",
-  "note": "6 fixed, 8 partly (rest in other packages' files, requested), 3 deferred; ui.tsx without framer-motion, sheets/dialogs close on Back (also AdminAccessPage's dialog — lock suites at release); recheck CLS and overlay animations on the release copy"
+  "started": "06 Dec 08:57",
+  "runs": 2,
+  "note": "Follow-up: A9b-31, A9d-11, A9d-18 fixed (useModal { back: false }, sing-along on it); A9d-05 15 headings left, A9d-06 17 strings left (listed); A9c-22 waits on A15-01; A10a-11 left /compare from talks + A10a-21; breadcrumb rows 44 px apart on phones (A1b-08); /read CLS confirmed fixed by reader-books (A1a-03). tsc 0, smoke 22/22.",
+  "ended": "06 Dec 09:22"
  },
  "shared-text": {
   "state": "handed-back",
-  "started": "06 Dec 05:53",
-  "runs": 1,
-  "ended": "06 Dec 08:13",
-  "note": "9 fixed, 2 upstream (A1a-10, A12-10), 1 needs-owner (A9a-04: first visit — follow the device's theme or stay dark?), 4 deferred; VerseDrawer/BookmarkButton without framer-motion; for the coordinator: AdminAccessPage.tsx:69 crumb '/me' → to.me() (gate file), index-a--shared-text--A9c-02 to index-b, tracker 2.3 (3,221 links in 1,638 files + 70 from A1a-11), routes_check.mjs into scripts/qa (A10a-19), framer-motion still loaded from Layout.tsx and SelectionToolbar.tsx"
+  "started": "06 Dec 08:57",
+  "runs": 2,
+  "note": "Follow-up: A3a-19 fixed (Back undoes a change of the lens period, store.ts + 1 line in Layout.tsx; flow audit-A3a-19-back-undoes-lens desktop+phone); A10a-19 partly (scripts/qa/routes_check.mjs: 69 builders, 115 addresses, 0 problems); index-b A2a-08 answered (CAT_LABEL song/kirtana); AdminAccessPage crumb left to coordinator; A9c-02 waits for release 15 cut.",
+  "ended": "06 Dec 09:25"
  },
  "shared-build": {
   "state": "handed-back",
-  "started": "06 Dec 05:53",
-  "runs": 1,
-  "ended": "06 Dec 07:54",
-  "note": "9 fixed, 4 partly, 2 upstream, 1 needs-owner; sw.js: check at release — no vani-* cache after sign-out, signed-out /kg or /pagefind gets 401 not a kept copy; owner: A15-01, decision 7, A9c-21"
+  "started": "06 Dec 08:57",
+  "runs": 2,
+  "note": "follow-up: 16 findings — 12 fixed, 2 upstream, 2 needs-owner, none open; sw.js lock hardening (18/18 mock test; server lock 188/0, locktest 74/0); embed tab date (A10a-10) and talk-embed speakers from parseTalk (A12-05) done; request to gate-client for the vani-lock message",
+  "ended": "06 Dec 09:19"
  },
  "qa-smoke": {
   "state": "handed-back",
@@ -226,10 +237,11 @@
   "note": "12 fixed, 3 partly (A11-14, A15-06, A9b-30), 1 deferred (A12-16); U14 fixed; page test 90 route patterns, 129 addresses; after the build: rebuild baselines, EXTRA_CHECKS on, noUnusedLocals, axe-core decision"
  },
  "qa-flows": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 08:17",
   "runs": 2,
-  "note": "11 fixed, 2 partly (A11-11, A11-24); stricter flows: console errors and 4xx/5xx fail a flow (FLOWS_CONSOLE=note); 6.1-search FLAKY until search fixes A11-10"
+  "note": "8.1-time flakiness fixed (pauseAt to the past on a busy machine; midnight); 6.1 was the page, fixed by search, flow passes; new flows 10.3-axe (skipped until axe-core@4.14.1 is added as a dev dependency) and 16.6-quiet; 80/108 rows; requests to palette, search, docs-records",
+  "ended": "06 Dec 09:17"
  },
  "release-ops": {
   "state": "handed-back",
@@ -246,23 +258,25 @@
   "note": "7 fixed, 4 partly (A10e-04 waits kg-atlas gone.json and upstream id maps; A8b-24 pipeline hideKeys + owner confirms two accepted privacy cases; A10c-08 owner's SOURCE_REPO_TOKEN + SYNC_SCHEDULE=on; A6b-04 next sync rewrites both SOURCE records), 1 deferred (A10e-14); docs/DATA_PIPELINE.md request to docs-guides open"
  },
  "docs-records": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 07:55",
   "runs": 2,
-  "note": "37 fixed, 3 partly, 1 deferred (A10d-29), 1 needs-owner (A8b-16); all 9 requests answered; to coordinator: sync due (44 letter extractions upstream at 04:43), HANDOFF §5/§6 corrections A10d-14, A10d-15, A10e-13"
+  "note": "second run: hand-backs of 15 packages folded into tracker and status report, figures checked in data; rows 4.2/10.5/13.x/15.2 and SEM_NOTES verified; stopped on call before 60 min, later second runs not yet folded",
+  "ended": "06 Dec 09:00"
  },
  "docs-guides": {
   "state": "handed-back",
   "started": "06 Dec 05:53",
   "runs": 1,
-  "ended": "06 Dec 07:54",
-  "note": "16 fixed, 2 partly (A4b-13, A6b-16), 1 needs-owner (A8b-08); guides read against code and data"
+  "ended": "06 Dec 08:51",
+  "note": "second run: SEM_NOTES.md brought to sem's audit build and checked against public/index/sem of 08:25 (x11 fixed); A10c-16 answered by the generated KG_PIPELINE.md; kg-generator request on pipeline_doc.py wording routed to the coordinator; 18 fixed, 2 needs-owner"
  },
  "upstream": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 08:10",
   "runs": 2,
-  "note": "done: docs/UPSTREAM_REPORT.md (exact file lists; no personal data), scripts/overrides/source_errata.json (92 files, 61 reader notes) and its checker; run once more at the end to fold in later 'upstream' marks and the 4 source faults the fidelity checks list"
+  "note": "Final run done: docs/UPSTREAM_REPORT.md folds in all 13 upstream-marked findings (§8 table) and the source part of 5 requests and ~25 other findings (§§6.6-6.13, §7 pastime figures 16,564/108 at de5f924fa); A8b-03 re-marked (7,727 local paths after the 08:03 stage-4 sync). scripts/overrides edits prepared in scratch b/upstream/overrides (RELEASE15_CUT never appeared): see hand-back.",
+  "ended": "06 Dec 09:00"
  },
  "fidelity": {
   "state": "handed-back",
@@ -272,13 +286,17 @@
   "note": "U16 partly: four source-fidelity checks in scripts/qa/fidelity/ (verses, prose pass; letters fail — 680 'P.S.' labels run into the next word, request to letters-people; songs fail — 1 stanza, request to songs); release-ops to run them as a release stage; 4 source faults for docs/UPSTREAM_REPORT.md"
  },
  "ask": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 08:05",
-  "runs": 1
+  "runs": 1,
+  "ended": "06 Dec 09:07",
+  "note": "Ask page /ask built (U3): answers only with his passages (books, talks, letters) and questions put to him; secretary letters, other speakers in conversation books and editors' paragraphs left out (his.ts, counted over all letters and chapters); question never stored or sent; flow audit-ask passes desktop+phone twice; Site.tsx, nav.ts, smoke.mjs one-line edits"
  },
  "plans": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 08:05",
-  "runs": 1
+  "runs": 1,
+  "ended": "06 Dec 09:12",
+  "note": "U9 parts 2-3 built: /plans (continue where you stopped on every device; reading plans with a pace; next unread), card on /me; synced via existing saved_items rows of kind 'continue', no database change; two-device check against the mock (21 checks) and flows audit-plans (3) pass desktop+phone"
  }
 }

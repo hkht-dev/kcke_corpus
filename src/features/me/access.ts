@@ -147,6 +147,9 @@ async function lockDevice(force = false): Promise<void> {
   const jobs: Promise<unknown>[] = [];
   // first, because its first step is immediate: from here on no request of this page carries a pass
   if (force || hadNote || holdsPass()) jobs.push(closePass());
+  // the service worker empties its data caches too and keeps no answer that was still on its way (public/sw.js
+  // "vani-lock"); all tabs share one worker, so one message covers them
+  if (hasWindow) { try { navigator.serviceWorker?.controller?.postMessage({ type: "vani-lock" }); } catch { /* no worker: nothing kept by it */ } }
   jobs.push(wipeContentCaches());
   await Promise.all(jobs);
 }
@@ -611,6 +614,8 @@ export async function deleteMyAccount(): Promise<LeaveAnswer> {
   console.warn("delete_my_account:", r.error.message);
   if (deviceOffline(r.error, r.status)) return { result: "failed", error: "Not done — the service could not be reached. Check the connection and try again." };
   if (r.status === 401 || /^PGRST30[0-3]$/.test(code)) return { result: "failed", error: "Not done — your sign-in is no longer accepted. Sign out, sign in again and try once more." };
+  // the last administrator (docs/owner/0005_lock_rules.sql, delete_my_account): a retry can never succeed, so say why
+  if (/without an administrator/i.test(r.error.message)) return { result: "failed", error: "Not done — the library would be left without an administrator. Make someone else an administrator first (Manage access)." };
   return { result: "failed", error: "Not done — the service could not do it just now. Please try again in a moment." };
 }
 async function callLeave(sb: SupabaseClient): Promise<{ error: { message: string; code?: string } | null; status: number }> {

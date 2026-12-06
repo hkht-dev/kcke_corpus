@@ -353,6 +353,52 @@ export default [
     },
   },
   {
+    id: "4.3-network-letters", rows: ["4.3"], title: "Network, second kind of tie: “were written to together” draws ties from letters addressed to two people, and the number beside a partner lists exactly those letters",
+    async run(t) {
+      const { page } = t;
+      const net = peopleNet(t);
+      const letters = t.index("public/index/letters.json") ?? [];
+      if (!letters.length) throw new SkipFlow("no letters.json");
+      // the heaviest pair from the index: people with three letters or more (always in the network), counted per letter
+      const ok = new Set(net.nodes.filter((n) => n.letters >= 3).map((n) => n.id));
+      const pairs = new Map();
+      for (const l of letters) {
+        const to = [...new Set(l.toSlugs?.length ? l.toSlugs : [l.toSlug])].filter((s) => ok.has(s)).sort();
+        for (let i = 0; i < to.length; i++) for (let j = i + 1; j < to.length; j++) { const k = `${to[i]}|${to[j]}`; pairs.set(k, (pairs.get(k) ?? 0) + 1); }
+      }
+      const top = [...pairs.entries()].sort((x, y) => y[1] - x[1])[0];
+      if (!top || top[1] < 2) throw new SkipFlow("no two people written to together twice");
+      const [a, b] = top[0].split("|");
+      const nameOf = new Map(net.nodes.map((n) => [n.id, n.name]));
+      await t.go(`/people/network?p=${encodeURIComponent(a)}`, { wait: "#net-by", timeout: 30_000 });
+      await panelHead(page, nameOf.get(a));
+      t.step("choose “were written to together”");
+      await page.selectOption("#net-by", "letters");
+      await page.waitForURL((u) => new URL(u).searchParams.get("by") === "letters");
+      const opts = () => page.locator("#net-w option").evaluateAll((os) => os.map((o) => o.textContent ?? ""));
+      await until(async () => (await opts()).every((o) => /letters$/.test(o)), "the threshold counts letters").catch(async () => t.expect(false, "the threshold counts letters", (await opts()).join(" / "), NET));
+      t.step(`the number beside ${b}`);
+      const count = page.locator("main aside li button[aria-label^='List the'][aria-label$='letters addressed to both']").first();
+      await count.waitFor({ timeout: 30_000 });
+      const label = (await count.getAttribute("aria-label")) ?? "";
+      const n = num(label.match(/^List the ([\d,]+) letters?/)?.[1]);
+      t.expect(n === top[1], `the first partner's number is the ${nf(top[1])} letters addressed to ${a} and ${b}`, label, "src/features/network/lib.ts");
+      await count.click();
+      await until(async () => (await page.locator("main aside h2").first().innerText()).includes(" and "), "the letters the two share");
+      // the first partner is b, or one with as many letters
+      const w = new URL(page.url()).searchParams.get("with") ?? "";
+      t.expect(pairs.get([a, w].sort().join("|")) === n, "the second person in the address, written to together with the first as often as the number said", here(page), NET);
+      const ids = await page.locator("main aside ul a[href^='/letters/']").evaluateAll((as) => as.map((a) => decodeURIComponent((a.getAttribute("href") ?? "").split("/")[2]?.split(/[?#]/)[0] ?? "")));
+      t.expect(ids.length === n, `${nf(n)} letters listed, as the number said`, ids.length, NET);
+      const byId = new Map(letters.map((l) => [l.id, l]));
+      const bad = ids.filter((id) => { const l = byId.get(id); const to = l ? (l.toSlugs?.length ? l.toSlugs : [l.toSlug]) : []; return !(to.includes(a) && to.includes(w)); });
+      t.expect(bad.length === 0 && new Set(ids).size === ids.length, "every letter listed once and addressed to both", bad.slice(0, 3).join(", "), "src/features/network/lib.ts");
+      t.step("back to “spoke together”");
+      await page.selectOption("#net-by", "talks");
+      await page.waitForURL((u) => !new URL(u).searchParams.has("by") && !new URL(u).searchParams.has("with"));
+    },
+  },
+  {
     id: "4.3-network-names", rows: ["4.3"], title: "One name, “Network”, for the page (heading, tab, breadcrumb, constellation button); no name in the table of recipients is cut",
     async run(t) {
       const { page } = t;
@@ -560,6 +606,31 @@ export default [
         const links = await page.locator("main a.btn").evaluateAll((as) => as.map((a) => decodeURIComponent(a.getAttribute("href") ?? "")));
         t.expect(links.includes(want(slug)), `a link back to ${want(slug)}`, links.join(" | "), PAGE);
       }
+    },
+  },
+  {
+    id: "11.8-home-returning-row", rows: ["11.8-home"], title: "Home page for a returning reader: after reading a talk and then a letter, “Continue reading” offers the letter, “Also continue” the talk, and a card shows today’s reading against the daily goal",
+    async run(t) {
+      const { page } = t;
+      const talk = t.need("talk"), letter = t.need("letter");
+      // read as a reader does: the tracker counts time while the page is visible and the reader active
+      const read = async (path) => {
+        await t.go(path, { wait: "main h1", timeout: 30_000 });
+        for (let i = 0; i < 14; i++) { await page.mouse.move(120 + i * 9, 320 + (i % 3) * 25); await page.mouse.wheel(0, 40); await page.waitForTimeout(1000); }
+      };
+      t.step("read a talk, then a letter");
+      await read(`/lectures/${encodeURIComponent(talk.id)}`);
+      await read(`/letters/${encodeURIComponent(letter.id)}`);
+      await t.go("/", { wait: "main h1" });
+      const row = page.getByRole("navigation", { name: "Continue each kind of reading" });
+      await row.waitFor({ timeout: 20_000 });
+      const hrefs = (await row.locator("a").evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""))).map((h) => decodeURIComponent(h.split(/[?#]/)[0]));
+      t.expect(hrefs.includes(`/lectures/${talk.id}`), "the talk under “Also continue”", hrefs.join(" | "), DOOR);
+      t.expect(!hrefs.includes(`/letters/${letter.id}`), "not the letter, which “Continue reading” already offers", hrefs.join(" | "), DOOR);
+      const cont = (await page.locator("main a").filter({ hasText: "Continue reading" }).first().getAttribute("href")) ?? "";
+      t.expect(decodeURIComponent(cont.split(/[?#]/)[0]) === `/letters/${letter.id}`, "“Continue reading” opens the letter", cont, DOOR);
+      const today = (await page.locator("main a[href='/me']").filter({ hasText: "Today’s reading" }).first().getAttribute("aria-label")) ?? "";
+      t.expect(/^Today: [\d,]+ of [\d,]+ minutes read/.test(today), "a card “Today’s reading” with the minutes read and the goal", today, DOOR);
     },
   },
 ];

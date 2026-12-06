@@ -507,7 +507,9 @@ function ChapterView({ code, stem, book, entry, pending }: { code: string; stem:
   const resolve = useCallback((hash: string) => placeOf(hash, blocks, (k) => passageStart(rawText, chunks, k)), [blocks, rawText, chunks]);
   const place = usePlace({ shown, blocks, resolve, text, storeKey: prosePosKey(code, stem), label: where, title: n != null ? `${title} — ${bookTitle}` : bookTitle });
 
-  if (q.isLoading || !fontsReady) return <PageSkeleton label="Opening the chapter…" reading />;
+  /* a heading-only file waits for the index too: its "Begin reading / Read on" button names the next chapter from it,
+     and a button that came in later pushed "Contents" and the source line down (0.012 at 375 px, A1a-03) */
+  if (q.isLoading || !fontsReady || (bare && pending)) return <PageSkeleton label="Opening the chapter…" reading />;
   if (q.error || !d) return <Page className={PAGE_FILL}><PageHeader crumbs={crumbs} title={entry ? entryTitle(entry) : "Chapter"} /><ErrorState error={q.error ?? "Missing chapter"} /></Page>;
   const actions = (
     <span className="no-print contents">{/* on paper: the text, not the controls (index.css, print) */}

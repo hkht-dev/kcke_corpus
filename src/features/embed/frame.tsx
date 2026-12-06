@@ -51,7 +51,7 @@ function inkFor(hex: string): string {
  * height message, and /embed.js swaps the host page's quote for the frame only once it is true — so a reader of that
  * page keeps the quote while the card loads, when the item is missing, and when the frame cannot show it at all.
  */
-export function EmbedShell({ id, opts, tone, label, shown = true, children }: { id: string; opts: FrameOpts; tone: string; label: string; shown?: boolean; children: ReactNode }) {
+export function EmbedShell({ id, opts, tone, label, tabDate, shown = true, children }: { id: string; opts: FrameOpts; tone: string; label: string; /** after the label in the tab: a talk's or a letter's date */ tabDate?: string | null; shown?: boolean; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const post = useRef<() => void>(() => {});
   const shownNow = useRef(shown);
@@ -83,8 +83,9 @@ export function EmbedShell({ id, opts, tone, label, shown = true, children }: { 
     };
   }, [opts.theme, opts.accent, opts.fit]);
 
-  // A frame opened on its own (a new tab, a screen reader's frame list) says what it shows.
-  usePageTitle(label.replace(" — ", " · "));
+  // A frame opened on its own (a new tab, a screen reader's frame list) says what it shows — a talk or a letter with
+  // its date, as the reading pages do ("Room Conversation · 25 March 1968").
+  usePageTitle(label.replace(" — ", " · "), tabDate);
 
   // Height → host page. ResizeObserver covers reflow; the explicit calls cover frames whose rendering is throttled.
   const msgId = opts.frameId ?? id;

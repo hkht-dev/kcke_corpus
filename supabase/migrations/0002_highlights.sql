@@ -2,6 +2,10 @@
 -- Safe to run more than once. Row Level Security: a signed-in reader can only read and write rows whose
 -- user_id is their own auth.uid(); anonymous visitors can touch nothing. Without an account the same data
 -- simply lives in the browser (localStorage key `vani-highlights`).
+-- Order rule: the files apply in order, 0001 to the newest. 0004 replaces delete_my_data() of 0001 so that it also
+-- clears highlights, and 0005 (prepared in docs/owner/0005_lock_rules.sql) adds rules on top of this table (only
+-- approved readers write; at most 20,000 rows per account). After re-running this file, run every later file again,
+-- in order. Tested by supabase/tests/test_rules.sh.
 
 -- ───────────────────────────────────────────────────────────── table
 create table if not exists public.highlights (

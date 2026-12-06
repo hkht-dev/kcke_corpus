@@ -6,7 +6,8 @@ Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/shared-text` (copies of my 
 `harness/`; browser checks `pw_*.mjs`, `a9c09/pw_motion.mjs`, `a9c09/pw_phone.mjs`). Ports 5362 / 5363.
 First builder of this package (started 06 Dec 2026, about 06:00 UTC; finished about 08:20 UTC).
 
-**All 16 findings marked: fixed 9 · upstream 2 · needs-owner 1 · deferred 4.**
+**All 16 findings marked: fixed 10 · partly 1 · upstream 2 · needs-owner 1 · deferred 2** (after the follow-up run below;
+the first run ended at fixed 9 · upstream 2 · needs-owner 1 · deferred 4).
 
 Behaviour test: `scripts/qa/flows/audit-shared-text.mjs` — flows `audit-A12-02-verse`, `audit-A12-02-prose`,
 `audit-A9b-01-drawer-focus`, `audit-A1a-10-drawer-missing`, `audit-A12-10-letter-signs`, `audit-A9b-12-A6a-26-names`,
@@ -87,3 +88,62 @@ Written: `search--shared-text--A12-02` (done), `letters-people--shared-text--A12
 A12-10` (notice), `me-data--shared-text--A9b-12` (done), `index-a--shared-text--A9c-02` (open).
 Received, all answered: `shared-text--songs--A9a-06`, `shared-text--letters-people--A9c-06`,
 `shared-text--coordinator--store-lens` (rule kept), `shared-text--shell-header--A9c-09`.
+
+
+---
+
+## Follow-up run (6 Dec 2026, about 09:00–09:30 UTC; scratch `/tmp/claude-0/s/494554464780/scratchpad/b/shared-text`, ports 5546 / 5547)
+
+The first run's scratch folder is gone; nothing of it was needed. Items given by the coordinator:
+
+1. **A3a-19 → fixed** (shell-features' note `requests/shared-text--shell-features--A3a-19.md`, answered there).
+   The shared-link half was built by shell-features in `TimeLens.tsx`. The Back half is in `src/lib/store.ts`:
+   every change of the lens made in this tab keeps the old period on the current history entry and pushes an entry
+   with the same address, router key and router state holding the new one (raw `history.pushState`, so the router sees
+   no page change: no scroll to the top, no new title, the place kept). A `popstate` between two entries of the same
+   page (`stepBack`) puts that entry's period back; Forward brings it again; one more Back leaves the page. One line in
+   `src/components/Layout.tsx`: `useLensSteps()` (tells the store the router's key of the page shown). No step for
+   another tab's change, Back's own change, a change made as the address changes (the `?lens=` link — Back still leaves
+   the page the link opened), or while a phone-layout layer still has its own entry (the step waits up to 3 s for it;
+   a step back that closes a layer holds the same period on both entries, so it is never taken for a lens step —
+   this matters because `stepBack` can hear the `popstate` before `components/ui.tsx` stops it).
+   Two things learnt on the way: react-router memoises the location from its parts, so a Back between two entries with
+   the same key reaches no `useLocation()` effect (hence the `popstate` listener); and react-router 7 writes a
+   `navigate(…, { replace: true })` to the history at once, before the caller's next line (hence "the address changed
+   under the router" as the sign of a link's period, not `?lens=` in the address).
+   **Not built:** a tab-only lens (sessionStorage) that wins over the stored one — it would undo A3a-12 (one lens for
+   every tab); shell-features came to the same view.
+   Flow `audit-A3a-19-back-undoes-lens` (in `scripts/qa/flows/audit-shared-text.mjs`): passes desktop (2 runs) and
+   phone (5 runs; one early phone failure was the flow's own evaluate during the cross-document Back, fixed with
+   `page.goBack`). Lens flows passing on the same build, desktop and phone: 3.2-lens, audit-A3a-02/-12/-21, A13-16,
+   A13-25, 1.3-palette-commands, 1.3-palette-phone, audit-search-lens, audit-explore-periods, 11.5-talks,
+   4.3-network-address.
+2. **A10a-19 → partly**: `scripts/qa/routes_check.mjs` (new, recreated — the scratch copy was gone). It loads the
+   builders from the TypeScript source with jiti (already in node_modules through the build; no new dependency):
+   `to`, `kgTo`, `songTo`, `s4To` — 69 builders, 115 addresses (every value of a fixed-value parameter, with and
+   without optional ones) against 92 route patterns read as `smoke.mjs` reads them: 0 problems. It fails when an
+   address leads to no page, when a builder has no samples (a new builder is noticed), or when samples name a builder
+   that is gone; checked by a negative run on a scratch copy (2 problems, exit 1). `--list` shows the 12 patterns no
+   builder reaches. Left: the release checks running it (coordinator; `scripts/release/` is no-touch) and step 2, the
+   registry `src/lib/routes.ts` (plan in the status line).
+3. **`src/features/me/AdminAccessPage.tsx:69`** crumb `'/me'` → `to.me()`: a gate file — not touched; still for the
+   coordinator.
+4. **A9c-02** stays deferred: `RELEASE15_CUT` is not in the lock folder; index-b is porting the generator change
+   (their note at the end of `requests/index-a--shared-text--A9c-02.md`). The data hooks and the three pages follow
+   once `public/index` has the year files and xref stubs.
+
+Also answered: **index-b's `requests/shared-text--index-b--A2a-08.md`** — two talk kinds added to `CAT_LABEL`
+(`src/lib/refs.ts`): `song` → "Song" (sung without a purport) and `kirtana` → "Kīrtana" (recorded without a spoken
+transcript). They are drawn as "Other" on the talk pages like every kind outside the five main groups, and show nowhere
+until the index gives the seven files these kinds.
+
+Files changed in this run: `src/lib/store.ts`, `src/lib/refs.ts` (mine); `src/components/Layout.tsx` (shell-header,
+2 lines by Edit: the import and `useLensSteps()`); `scripts/qa/flows/audit-shared-text.mjs` (mine);
+`scripts/qa/routes_check.mjs` (new, A10a-19); the two request files. Type check (`npx tsc --noEmit -p .`) clean after
+the last change. Server on 5546 stopped.
+
+### For the coordinator (this run)
+- Release note: Back undoes a change of the time lens's period (A3a-19).
+- Add `node scripts/qa/routes_check.mjs` to the release checks (A10a-19).
+- `AdminAccessPage.tsx:69` crumb (gate file), as before.
+- Not checked: Firefox and WebKit (Chromium only, desktop and phone); the locked build with sign-in.

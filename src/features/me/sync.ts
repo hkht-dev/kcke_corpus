@@ -20,6 +20,7 @@ import {
   addDays, dayKey, DEFAULT_GOAL, DEVICE_TRACES, NEW_SECTIONS, noteOf, parseDay, savedKey, timeRows,
   useProgress, useSaved, useTime, type SavedItem, type Section, type SectionTimes, type TimeRow,
 } from "./store";
+import { ACCOUNT_KIND } from "@/features/plans/kind";   // plans (U9): rows of saved_items that are not bookmarks
 
 interface SyncStatus { syncing: boolean; lastSyncAt: number | null; error: string | null }
 export const useSyncStatus = create<SyncStatus>(() => ({ syncing: false, lastSyncAt: null, error: null }));
@@ -92,6 +93,7 @@ async function forgetTraces(): Promise<void> {
     journeys.setState({ p: {} });
   } catch { /* the feature is not part of this build */ }
   try { const { clearKept } = await import("./offline"); await clearKept(); } catch { /* ignore */ }
+  try { (await import("@/features/plans/account")).forgetContinue(); } catch { /* plans (U9): the other devices' places and the plans go too */ }
 }
 
 /**
@@ -232,6 +234,7 @@ async function fetchSaved(run: Run): Promise<SavedItem[]> {
       .order("saved_at", { ascending: false }).order("kind", { ascending: true }).order("item_id", { ascending: true }).range(from, from + PAGE - 1);
     if (error) throw error;
     for (const r of (data ?? []) as SavedRow[]) {
+      if (r.kind === ACCOUNT_KIND) continue;   // plans (U9): "where you stopped" and the reading plans, synced by features/plans/account.ts
       const note = noteOf(r.note);
       out.push({ kind: r.kind, id: r.item_id, title: r.title ?? r.item_id, href: r.href ?? "/", savedAt: Date.parse(r.saved_at) || Date.now(), ...(note ? { note } : {}) });
     }
@@ -392,6 +395,7 @@ export async function syncNow(opts: { pull?: boolean; fresh?: boolean } = {}): P
       useTime.setState({ items: {} });
       await forgetTraces();
     }
+    await step(async () => (await import("@/features/plans/account")).syncContinue(uid, pull || fresh, () => check(run)));   // plans (U9): places per device, reading plans
     if (!errors.length && !stale) {
       const at = Date.now();
       if (pull) lastPull = at;

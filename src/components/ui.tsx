@@ -34,7 +34,9 @@ export function PageHeader({ eyebrow, title, lede, actions, crumbs, gradient, cl
   return (
     <header className={cn("mb-8", className)}>
       {crumbs && (
-        <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1 text-sm text-muted">
+        // on a phone a trail that wraps keeps its rows 44 px apart (20 px line + 24 px gap), so each row's links keep a
+        // whole 44 px tap band (R12, A1b-08); on wider screens the rows stay close
+        <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1 max-sm:gap-y-6 text-sm text-muted">
           {crumbs.map((c, i) => {
             const here = i === crumbs.length - 1 && !c.to;     // only the last step can be the page itself
             return (
@@ -580,10 +582,12 @@ let locks = 0;
  * Escape closes, the page behind does not scroll and is inert (not focusable, not read by a screen reader), Back closes
  * on a phone (useBackCloses), and focus returns to where it was on close. `panel` is the overlay's element (role="dialog",
  * aria-modal="true", tabIndex={-1}); mark what should take focus first with `data-autofocus`.
+ * `{ back: false }`: the layer keeps its own step in the history (an address such as `?sing=1`, so Back closes it on
+ * every device); the hook then adds no entry of its own and leaves Back to the caller.
  */
-export function useModal(open: boolean, onClose: () => void, panel: RefObject<HTMLElement | null>) {
+export function useModal(open: boolean, onClose: () => void, panel: RefObject<HTMLElement | null>, { back = true }: { back?: boolean } = {}) {
   const close = useRef(onClose); close.current = onClose;
-  useBackCloses(open, onClose);
+  useBackCloses(open && back, onClose);
   useEffect(() => {
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;

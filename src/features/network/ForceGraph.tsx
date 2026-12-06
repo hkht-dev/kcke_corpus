@@ -324,7 +324,7 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
     const free = (b: [number, number, number, number]) => { for (const o of boxes) if (b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]) return false; return true; };
     const measure = (font: string, s: string) => { const key = font + s; let m = widths.get(key); if (m === undefined) { m = ctx.measureText(s).width; widths.set(key, m); } return m; };
     ctx.textBaseline = "middle"; ctx.textAlign = "center"; ctx.lineJoin = "round";
-    const sans = '"Inter Variable", ui-sans-serif, system-ui, sans-serif';
+    const sans = '"Vani Diacritics Sans", "Inter Variable", ui-sans-serif, system-ui, sans-serif';
     if (p.notes?.length) {
       const font = `600 11px ${sans}`; ctx.font = font;
       for (const a of p.notes) {

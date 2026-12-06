@@ -4,7 +4,8 @@
  *   <TimeLensChip/>   header chip + glass popover: talks & letters per year with a brush, From / To dates, presets,
  *                     single years (a second year makes a span) and live counts
  *   useLensFilter()   { active, from, to, test(date), label } for any list that follows the lens
- *   <LensBanner/>     inline "Showing 1973–1975 only · Clear" notice; renders nothing while no lens is set
+ *   <LensBanner/>     inline "Showing 1973–1975 only · Clear · Copy link with this period" notice; nothing while no lens
+ *                     is set. The copied link carries the period (`?lens=1973..1975`); opening it sets the lens (Undo)
  *
  * A lens may be exact to the day (the timeline's "Use as time lens" sets one, so do the date fields). The panel shows
  * the period that is set, as it is set, and Apply without a change keeps it so.
@@ -14,7 +15,8 @@ import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerE
 import { createPortal } from "react-dom";
 import { useQuery } from "@tanstack/react-query";
 import { create } from "zustand";
-import { CalendarRange, MapPin, X } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { CalendarRange, Link2, MapPin, X } from "lucide-react";
 import { inLens, useTimeLens } from "@/lib/store";
 import { getJSON, indexUrl, useJourney, useLectures, useManifest, usePlaces, useStats } from "@/lib/data";
 import { fold } from "@/lib/refs";
@@ -110,6 +112,38 @@ function lensShort(from: string | null, to: string | null): string {
   if (f && t) return f.y === t.y ? String(f.y) : `${yy(f.y)}–${yy(t.y)}`;
   return f ? `${yy(f.y)}→` : `→${yy(t!.y)}`;
 }
+
+/* ------------------------------------------------------------------ the lens in the address (A13-25) */
+/** The address parameter: `?lens=1968..1969` · `1968-03..1969-08` · `1968-03-05..1969-08-20` · `1970..` · `..1969` ·
+ *  `1968` (one year). Both ends are written as finely as the finer of the two needs. */
+const LENS_PARAM = "lens";
+function lensParam(from: string | null, to: string | null): string {
+  const f = parseIso(from), t = parseIso(to);
+  const g = Math.max(f ? grain(f, "from") : 0, t ? grain(t, "to") : 0);
+  const part = (p: Ymd | null) => (!p ? "" : g === 0 ? String(p.y) : g === 1 ? `${p.y}-${pad2(p.m)}` : `${p.y}-${pad2(p.m)}-${pad2(p.d)}`);
+  return f && t && g === 0 && f.y === t.y ? String(f.y) : `${part(f)}..${part(t)}`;
+}
+const END = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/;
+/** One end of the parameter as an ISO day; null = open; undefined = not a date inside 1947–1977. */
+function paramEnd(s: string, edge: "from" | "to"): string | null | undefined {
+  if (!s) return null;
+  const m = END.exec(s);
+  if (!m) return undefined;
+  const y = +m[1], mo = m[2] ? +m[2] : edge === "from" ? 1 : 12;
+  if (y < Y0 || y > Y1 || mo < 1 || mo > 12) return undefined;
+  const d = m[3] ? +m[3] : edge === "from" ? 1 : lastDay(y, mo);
+  return d >= 1 && d <= lastDay(y, mo) ? `${y}-${pad2(mo)}-${pad2(d)}` : undefined;
+}
+/** The period a `?lens=` value names, or null when it names none (not readable, backwards, or every year). */
+function readLensParam(v: string | null): Period | null {
+  const parts = (v ?? "").trim().split("..");
+  if (parts.length > 2 || (!parts[0] && parts.length < 2)) return null;
+  const from = paramEnd(parts[0], "from"), to = paramEnd(parts.length === 2 ? parts[1] : parts[0], "to");
+  if (from === undefined || to === undefined || (from && to && from > to)) return null;
+  const p = { from, to };
+  return (from || to) && !coversAll(p) ? p : null;
+}
+
 const rangeLabel = (r: Range, tight = false) => (isFull(r) ? "All years" : lensLabel(startIso(r[0]), endIso(r[1]), tight));
 const monthName = (i: number) => `${MONTH_LONG[i % 12]} ${Y0 + Math.floor(i / 12)}`;
 const dayName = (iso: string) => { const p = parseIso(iso); return p ? `${p.d} ${MONTH_LONG[p.m - 1]} ${p.y}` : iso; };
@@ -152,8 +186,21 @@ export function LensBanner({ className }: { className?: string }) {
   const { active, from, to } = useLensFilter();
   const clearLens = useTimeLens((s) => s.clearLens);
   const hasChip = useLensUi((s) => s.chips > 0), setOpen = useLensUi((s) => s.setOpen);
+  // "Copy link": this page's address with the period in it (`?lens=`), so that the list can be shared as it is seen
+  const [copied, setCopied] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (copied === null) return;
+    const t = window.setTimeout(() => setCopied(null), 2500);
+    return () => window.clearTimeout(t);
+  }, [copied]);
+  useEffect(() => setCopied(null), [from, to]);
   if (!active) return null;
   const period = lensLabel(from, to, true);
+  const copyLink = async () => {
+    const u = new URL(window.location.href);
+    u.searchParams.set(LENS_PARAM, lensParam(from, to));
+    setCopied(await copyText(u.toString()));
+  };
   return (
     <div role="status" className={cn("flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-accent/30 bg-accent-soft/60 px-3 py-2 text-sm text-muted max-sm:py-0 pointer-coarse:py-0", className)}>
       <CalendarRange aria-hidden className="size-4 shrink-0 text-accent" />
@@ -166,7 +213,74 @@ export function LensBanner({ className }: { className?: string }) {
       </span>
       <span aria-hidden className="text-faint">·</span>
       <button type="button" onClick={clearLens} className={cn("inline-flex items-center px-1 font-medium text-accent underline-offset-4 hover:underline max-sm:min-w-11 max-sm:justify-center", TOUCH_H)}>Clear</button>
+      <span aria-hidden className="text-faint max-sm:hidden">·</span>
+      <button type="button" onClick={() => void copyLink()} data-lens-copy title="Copy the address of this page with the period in it"
+        className={cn("inline-flex items-center gap-1 px-1 font-medium text-accent underline-offset-4 hover:underline", TOUCH_H)}>
+        <Link2 aria-hidden className="size-3.5" />
+        {copied === true ? "Link copied" : copied === false ? "Could not copy"
+          : <>Copy link<span className="max-sm:hidden"> with this period</span></>}
+      </button>
     </div>
+  );
+}
+
+async function copyText(s: string): Promise<boolean> {
+  try { await navigator.clipboard.writeText(s); return true; } catch {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = s; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand("copy"); ta.remove();
+      return ok;
+    } catch { return false; }
+  }
+}
+
+/**
+ * A link with `?lens=` sets the time lens when it is opened, and the parameter leaves the address at once (a later
+ * reload, or a page that rewrites its own parameters, must not set it again after the reader changed the period). A
+ * note under the header says so and offers Undo, which puts back the period that was set before (or all years); it
+ * stays until it is closed or another page is opened. Every tab shares the lens (A3a-12), so the link's period is the
+ * reader's lens from then on, as if chosen in the panel.
+ */
+function LensFromLink() {
+  const loc = useLocation(), navigate = useNavigate();
+  const [note, setNote] = useState<{ path: string; set: Period | null; prev: Period } | null>(null);
+  useEffect(() => {
+    const q = new URLSearchParams(loc.search);
+    if (!q.has(LENS_PARAM)) return;
+    const p = readLensParam(q.get(LENS_PARAM));
+    q.delete(LENS_PARAM);
+    const rest = q.toString();
+    navigate({ pathname: loc.pathname, search: rest ? `?${rest}` : "", hash: loc.hash }, { replace: true, state: loc.state });
+    const { from, to, setLens } = useTimeLens.getState();
+    if (p && p.from === from && p.to === to) return;
+    if (p) setLens(p.from, p.to);
+    setNote({ path: loc.pathname, set: p, prev: { from, to } });
+  }, [loc.search]);      // eslint-disable-line react-hooks/exhaustive-deps -- the rest belongs to the same address
+  if (!note || note.path !== loc.pathname) return null;
+  const close = () => setNote(null);
+  const undo = () => { useTimeLens.getState().setLens(note.prev.from, note.prev.to); close(); };
+  const before = note.prev.from || note.prev.to ? lensLabel(note.prev.from, note.prev.to) : null;
+  return createPortal(
+    <div role="status" data-lens-link
+      className="fixed inset-x-3 top-[4.25rem] z-50 mx-auto flex max-w-md items-center gap-2 rounded-xl border border-accent/30 bg-surface py-1 pl-3 pr-1 text-sm text-muted shadow-e2">
+      <CalendarRange aria-hidden className="size-4 shrink-0 text-accent" />
+      <p className="min-w-0 flex-1 py-1.5">
+        {note.set
+          ? <>The link set the time lens to <b className="font-semibold text-ink">{lensLabel(note.set.from, note.set.to)}</b>.</>
+          : <>The period in this link could not be read; the time lens is unchanged.</>}
+      </p>
+      {note.set && (
+        <button type="button" onClick={undo} title={before ? `Back to ${before}` : "Show all years again"}
+          className={cn("inline-flex shrink-0 items-center rounded-lg px-2 font-medium text-accent underline-offset-4 hover:underline min-h-9", TOUCH_H)}>Undo</button>
+      )}
+      <button type="button" onClick={close} aria-label="Close this note"
+        className="grid size-9 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-accent-soft hover:text-ink max-sm:size-11 pointer-coarse:size-11">
+        <X aria-hidden className="size-4" />
+      </button>
+    </div>,
+    document.body,
   );
 }
 
@@ -200,6 +314,7 @@ export function TimeLensChip() {
         </button>
       )}
       {open && <LensPopover anchor={wrap} onClose={close} />}
+      <LensFromLink />
     </div>
   );
 }
@@ -630,7 +745,7 @@ function LensPopover({ anchor, onClose }: { anchor: RefObject<HTMLElement | null
 
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div id={titleId} className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Time lens</div>
+          <div id={titleId} className="eyebrow">Time lens</div>
           <div className="mt-0.5 truncate font-display text-2xl font-semibold tracking-tight text-ink">{period ? lensLabel(period.from, period.to) : "All years"}</div>
         </div>
         <button type="button" onClick={() => onClose(true)} aria-label="Close the time lens" className="-mr-1 -mt-1 grid size-8 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-[var(--hover)] hover:text-ink max-sm:-mr-2.5 max-sm:-mt-2.5 max-sm:size-11 pointer-coarse:size-11">

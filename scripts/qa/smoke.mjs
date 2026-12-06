@@ -134,6 +134,7 @@ const RAW_ROUTES = [
   lec && [`/day/${lec.d}`, "day"], ["/today", "today"], lec && [`/period/${lec.d.slice(0, 4)}`, "period"],
   ["/dictionary", "dictionary"], ["/dictionary/dharma", "word"], ["/slokas", "slokas"], ["/search?q=surrender", "search"], ["/search", "search-empty"],
   semData && ["/meaning?q=pleasure%20and%20pain%20come%20and%20go", "meaning"], semData && ["/meaning", "meaning-empty"], semMap && ["/meaning/map", "meaning-map"],
+  semData && ["/ask", "ask"],   // audit package ask (U3)
   ["/explore", "explore"], ["/explore/atlas", "explore-atlas"], ["/explore/flows", "explore-flows"], ["/explore/heat", "explore-heat"],
   ["/explore/trends", "explore-trends"], ["/explore/words", "explore-words"], ["/explore/constellation", "explore-constellation"],
   ["/explore/constellation/BG_2_13", "explore-constellation-id"],
@@ -157,6 +158,7 @@ const RAW_ROUTES = [
   unitB && [`/stage4/b/${enc(unitB)}`, "stage4-chapter"], ["/stage4", "stage4-up"], ["/stage4/v", "stage4-kind-up"],
   ["/source", "source"], ["/source/verses/BG", "source-folder"], ["/source/verses/BG/BG_2_13.json", "source-file"], ["/whats-new", "whats-new"], ["/open-data", "open-data"], ["/about", "about"],
   ["/me", "me"], ["/me/highlights", "highlights"], ["/login", "login"], ["/admin/access", "admin-access"],
+  ["/plans", "plans"],   // audit package plans (U9 parts 2–3)
   ["/embed", "embed"], ["/embed/verse/BG_2_13", "embed-verse"], let_ && [`/embed/letter/${enc(let_.id)}`, "embed-letter"], lec && [`/embed/talk/${enc(lec.id)}`, "embed-talk"],
   ["/embed/today", "embed-today"], ["/embed/daily-verse", "embed-daily"],
   ["/this-route-does-not-exist", "not-found", { expect: "not-found" }],

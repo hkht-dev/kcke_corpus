@@ -1,8 +1,35 @@
 # Hand-back — reader-books (Library, book contents, chapter pages, prose chapters)
 
-**Status: complete — 6 Dec 2026, 08:00 UTC** (second builder, started ~05:50 UTC). Every finding of the slice is
-marked (`docs/audit/fix/status/reader-books.jsonl`): **6 fixed, 2 partly** (what is left of those two is in other
-hands, below). Every request addressed to reader-books is answered in its file.
+**Status: complete — 6 Dec 2026, 09:26 UTC** (follow-up run 08:57–09:26 UTC; second builder 05:50–08:06). Every
+finding of the slice is marked (`docs/audit/fix/status/reader-books.jsonl`): **8 fixed** (A1a-22 and A10c-03 closed in
+the follow-up run), 0 open. A1a-03 (reader-verse's finding) is marked **fixed** under reader-verse — the whole finding.
+Every request addressed to reader-books is answered in its file.
+
+## Follow-up run (08:57–09:26 UTC)
+
+Scratch `/tmp/claude-0/s/494554464780/scratchpad/b/reader-books/` (build `dist/`, served on port 5538 by
+`scripts/qa/serve.mjs`, stopped at the end; probes in `probe/`: `cls.cjs` layout shift, `look.cjs` tiles per width,
+`phone.cjs` / `hit.cjs` phone targets).
+- **A1a-03, /read (`Library.tsx`)** — reproduced 0.0015 / 0.040 / 0.090 (1440 / 768 / 375). The figure tiles are a grid
+  in an `@container` (three columns from 22rem of card width, else two with "Words" across both; two tiles: two
+  columns): the layout follows the card's width only, never the figures. The lede's total sits on an unseen "00,000"
+  with a dash over it while loading (the lede re-wrapped: 0.008 at 375). Now 0.0001 / 0.0003 / ≤ 0.0005, also with the
+  manifest held back 1.5 s.
+- **Found on the way and fixed:** `/books/BBD/BBD_TITLE` 0.0115 at 375 (the "Begin reading" button came with
+  books.json after the page — a heading-only file waits for the index, `Prose.tsx`); `/read/BG` 0.025 / 0.047 at
+  1440 / 768 ("Before the chapters" came with books.json — `Contents` in `BookToc.tsx` waits for it when the book has
+  front matter). All three title pages tried, all verse contents, `/books`, a prose chapter: ≤ 0.0001.
+- **Phone heat map (`BookToc.tsx`)**: the link copy of the heat map was only hidden by CSS on a phone (0 × 0 links
+  before the chapter list), so flow `11.7-library` failed on a phone (it opens BG_18 from `/read/BG`). Now one
+  `HeatCells`, a picture when `usePhone()` (matchMedia below 40rem). 11.7-library passes on the phone.
+- **A1a-22** closed (reader-verse answered the verse-page part; checked at 375: every control under 44 px has a 44 px
+  hit area). **A10c-03** closed (the coordinator's documents now say "402 sections").
+- New flow `audit-library-shift` (holds manifest.json back on /read and books.json back on a title page; shift < 0.02).
+- Checks (build of 09:17): `npx tsc --noEmit -p .` 0 errors; flows desktop 13/13 (my ten + `11.7-library`,
+  `1.4-position`, `2.5-flows`) and phone 10/10 (three are desktop-only), no retries; smoke `/read`, `/books` desktop and
+  phone 28/28; design rules: no file of mine above the baseline.
+- Not checked: light and sepia themes for the layout shift (the theme changes colours, not sizes); Firefox / Safari
+  (the shift flow skips outside Chromium).
 
 Owns `src/features/reader/{Library,BookToc,Chapter,Prose,routes}.tsx` and `src/features/reader/proseText.ts` (pure text
 preparation and place helpers of the prose chapters, no React — written by the first builder, finished here).
@@ -37,8 +64,9 @@ that does not exist (the file is now asked for at once only when the stem begins
 | A1a-29 | fixed | one way through a book: address, memory, offer, ← → on verse and prose chapters |
 | A1a-30 | fixed | "Before the chapters" on /read/BG; BG_1 Previous = Introduction; front matter leads on |
 | A9b-09 | fixed | grid tint capped at 0.5, numbers in --ink: ≥ 4.92:1 in all three themes |
-| A1a-22 | partly | heat map a picture on phones, verse labels and bookmark 44 px; the verse page is reader-verse's (request, not answered yet) |
-| A10c-03 | partly | the site gives one count everywhere (/books, contents, /read, Home, Explore, About: 402 files, 334 chapters in 18 books — manifest.prose since 06:58); left: two lines of the coordinator's documents |
+| A1a-22 | fixed | heat map a picture on phones (no links in the page since the follow-up run), verse labels and bookmark 44 px; the verse page done by reader-verse |
+| A10c-03 | fixed | one count everywhere (402 files, 334 chapters in 18 books — manifest.prose); the coordinator's documents say "402 sections" |
+| A1a-03 | fixed (reader-verse's) | /read tiles by card width, lede slot; title pages and /read/BG wait for books.json — follow-up run |
 
 ## Requests
 
@@ -110,16 +138,14 @@ BookToc.tsx; shared-text — `unwiki` of link code in Chapter.tsx and Prose.tsx;
 
 ## Behaviour tests
 
-`scripts/qa/flows/audit-reader-books.mjs` (9 flows): audit-prose-text (now also A12-06's left-out heading and A1a-15's
+`scripts/qa/flows/audit-reader-books.mjs` (10 flows): audit-library-shift (follow-up run), audit-prose-text (now also A12-06's left-out heading and A1a-15's
 note), audit-prose-place, audit-continue-reading, audit-chapter-address, audit-chapter-hash, audit-front-matter,
 audit-verse-grid-contrast, audit-prose-figures, audit-phone-targets.
 
 ## Left (for the coordinator)
 
-- A10c-03: `HANDOFF.md` line 13 ("402 book chapters") and `docs/FEATURE_TRACKER.md` line ≈36 ("book chapters
-  402/402"): 402 are the prose-book **files**; the chapters are 334 (in 18 books). Then A10c-03 can close.
-- A1a-22: the verse page's part (reader-verse; request unanswered).
-- Close with the answers in the request files: A1a-03, A1a-05, A1a-23 (reader-verse's findings), A4a-36 (search's),
+- A10c-03, A1a-22, A1a-03: closed in the follow-up run (nothing left).
+- Close with the answers in the request files: A1a-05, A1a-23 (reader-verse's findings), A4a-36 (search's),
   A1a-15 (upstream's; the page part is in), A12-06 (prose side done).
 - `scripts/qa/fidelity/known.json`: the nine A12-06 entries stand for the page's present handling — change them with it.
 

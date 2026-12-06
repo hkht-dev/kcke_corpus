@@ -338,13 +338,13 @@ export default function GlobePage() {
                 {overview ? (
                   <>
                     <div className="font-display text-3xl font-semibold leading-none text-ink sm:text-4xl">{lens.active ? lens.label : "All years"}</div>
-                    <div className="label mt-1.5">{lens.active ? "The whole period" : "1947 – 1977"}</div>
+                    <div className="label mt-1.5 text-accent">{lens.active ? "The whole period" : "1947 – 1977"}</div>
                     <div className="mt-2 max-w-[13rem] text-sm text-muted max-sm:hidden">every place and journey on record</div>
                   </>
                 ) : (
                   <>
                     <div className="font-display text-4xl font-semibold tabular-nums leading-none text-ink sm:text-5xl">{year}</div>
-                    <div className="label mt-1">{monthName}</div>
+                    <div className="label mt-1 text-accent">{monthName}</div>
                     {here && <div className="mt-2 text-sm text-muted">{here.kind} <span className="font-medium text-ink">{here.p.name}</span></div>}
                     {cur && <div className="mt-0.5 text-xs tabular-nums text-faint">{fmtRange(cur.from, cur.to)}</div>}
                   </>

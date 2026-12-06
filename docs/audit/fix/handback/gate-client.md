@@ -5,7 +5,7 @@ Owns `src/features/me/{AccessGate,Landing,access,pass,accessAdmin,AdminAccessPag
 `scripts/release/{e2e_lock,e2e_lock_nocookie}.cjs`, `scripts/release/locktest.sh`.
 
 ## State
-- **Done.** All 31 findings are marked (`docs/audit/fix/status/gate-client.jsonl`): **fixed 27, partly 1, needs-owner
+- **Done** (follow-up run below). All 31 findings are marked (`docs/audit/fix/status/gate-client.jsonl`): **fixed 27, partly 1, needs-owner
   3**. Partly: A14-18 (the one list of device keys is done; a "shared computer" choice on the sign-in card waits for a
   decision). Needs-owner: A8b-07, A8b-27, A14-22. A15-02 is closed: me-data and highlights did its second half.
 - Every request to the package is answered: qa-flows A11-12; lock-server A8a-04, A8a-09, A8a-10, A8b-13; qa-smoke
@@ -14,6 +14,42 @@ Owns `src/features/me/{AccessGate,Landing,access,pass,accessAdmin,AdminAccessPag
 - **Left (not mine to do):** the owner's decisions A8b-07 / A8b-27 and A14-22 (SQL written); lock-server's A8b-13
   step 3 waits for the owner's retention period; A8a-09 waits for the owner's choice (CAPTCHA, or links only for known
   addresses — the wording for the second is ready in the answer).
+
+## Follow-up run (6 Dec 2026, from 09:19 UTC; scratch /tmp/claude-0/s/494554464780/scratchpad/b/gate-client, PORT_BASE 5670)
+Four items, no finding of this package changed status (31 marked: fixed 27, partly 1, needs-owner 3, as before).
+- **shared-build `sw-lock`** — `lockDevice()` (`access.ts`) posts `{ type: "vani-lock" }` to the service worker in
+  control, after the pass is given back and before the caches are emptied, on every call (the same rule as the caches);
+  `hasWindow` guard and `try`. `public/sw.js` then empties its data caches and keeps no answer to a request made before.
+  Answered in `requests/gate-client--shared-build--sw-lock.md`.
+- **me-page A8b-13** — `deleteMyAccount()` maps the database's refusal for the last administrator ("…without an
+  administrator", 42501, `docs/owner/0005_lock_rules.sql:188`) to "Not done — the library would be left without an
+  administrator. Make someone else an administrator first (Manage access)." Answered in
+  `requests/gate-client--me-page--A8b-13.md`. The mock does not imitate the refusal yet: asked of lock-server in
+  `requests/lock-server--gate-client--A8b-13-lastadmin.md` (then a browser case can follow).
+- **shared-text (A10a-08)** — `AdminAccessPage.tsx`: crumb `"/me"` → `to.me()`, and "Back to the atlas" `"/"` →
+  `to.home()` (import of `to` from `@/lib/refs`). `AccessGate.tsx`'s embed link `href="/"` is left: a plain anchor
+  that opens the site in a new tab, and the lock suite checks that it is exactly "/".
+- **design-css A9c-03 (coordinator's message)** — `Landing.tsx`: the sign-in watermark «वाणी» is the drawing
+  `VaniWatermark` (`src/components/fonts/VaniWatermark.tsx`), the same two replacements as in `Home.tsx` (no `deva`
+  / `font-semibold`; `mx-auto -my-[0.2775em] block h-[1.555em] w-auto`); aria-hidden wrapper and `aria-hidden` SVG,
+  no text — the sign-in page still names nothing inside. The Devanagari 600 font file is no longer fetched there.
+  A9c-03 is design-css's finding (still partly for the preload): its status line is not mine to write.
+- **Lock suite** (`e2e_lock.cjs`, 67 → 69): "signed out: the watermark is a hidden drawing; no Devanagari text or font
+  file on the sign-in page"; "sign-out: the service worker is told ("vani-lock") and no data cache is left" (the page's
+  messages to the worker are noted in sessionStorage, which outlives the reload of the tab). Both seen to FAIL on a
+  build without the two changes (run `work-old`: 67 passed, 2 failed — "drawing false · Devanagari text true · font
+  files noto-serif-devanagari-devanagari-600-normal-….woff2"; "worker in control true · posted nothing"). Counts
+  updated in `locktest.sh` (header), `docs/RELEASING.md` (§ table: Signed out 10, Sign-out 6).
+- **Runs** (copy of `/home/user/v-atlas` given the current tree by `lovable/apply_overlay.mjs --no-pin` from a scratch
+  view of this repository, so nothing was written here; built with `bunx vite build`):
+  1. 09:20, the tree with the first three items, the suite of 67: server lock **188 passed, 0 failed**; browser lock
+     **74 passed, 0 failed** (67 + 7), flows behind the lock 11/11 (the `14.5-catalogues` failure of the last run is
+     gone), smoke behind the lock 132/132.
+  2. old build + suite of 69 (`work-old`, smoke shortened to /me): 67 passed, 2 failed — the two new checks, as meant.
+  3. 09:32–09:38, the whole current tree with all four items, the suite of 69: server lock **188 passed, 0 failed**;
+     browser lock **76 passed, 0 failed** (69 + 7: the drawing true, no Devanagari text, no font file; the worker in
+     control, `vani-lock` posted, no data cache left), flows behind the lock 11/11, smoke behind the lock 132/132.
+- `npx tsc --noEmit -p .`: 0 errors after every change.
 
 ## What changed
 - `access.ts`, `pass.ts`, `AccessGate.tsx`: time limits (database 10 s, sign-in 10 s, pass 12 s); one "Cannot verify
@@ -54,10 +90,10 @@ Owns `src/features/me/{AccessGate,Landing,access,pass,accessAdmin,AdminAccessPag
   `docs/RELEASING.md` (count and table of the browser suite, the flows and smoke stages, the own-settings stop).
 
 ## What the coordinator must do
-- Release as usual: every release runs both lock suites. The browser one is now 67 + 7 checks, the core flows and the
+- Release as usual: every release runs both lock suites. The browser one is now 69 + 7 checks (follow-up run), the core flows and the
   129 smoke addresses behind the lock: about 15 minutes at load ~25, 40 or more at load ~90. No new file in the
   Lovable tree; the gate files changed. On the whole current tree it passes but for one flow (next point).
-- **Before the next release:** the flow `14.5-catalogues` (qa-flows' `scripts/qa/flows/knowledge.mjs`, finished
+- (Settled by 09:20 UTC: the flow passes behind the lock on the current tree, 11/11.) **Was, before the next release:** the flow `14.5-catalogues` (qa-flows' `scripts/qa/flows/knowledge.mjs`, finished
   package) fails on the current data — the stories domain "History / Sacred History" now comes in two files and the
   flow counts only the first. It stops the release twice (the flows stage and the lock suite's flows). The fix is in the
   flow (count every part listed under `shards` in `catalog/<name>/index.json`), not in the app:

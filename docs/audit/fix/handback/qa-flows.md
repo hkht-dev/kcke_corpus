@@ -134,7 +134,7 @@ machine at load 75–100 on 4 processors (waits ×4). Logs and report.json of ea
 - The flows use the present app: the release builds the tree it releases, so flows changed here follow pages that
   other builders changed this morning (listed under Verification).
 
-## Second run (6 Dec, 08:17– UTC) — in progress
+## Second run (6 Dec, 08:17– UTC; the session ended about 08:25, continued in the next section)
 
 Task: flows for the tracker rows without one (A11-11), why `8.1-time` is flaky, and — first, at the coordinator's
 request — `14.5-catalogues`. Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/qa-flows2` (a copy of the runner
@@ -147,3 +147,75 @@ changed; a flow goes into the tree only after it passes at desktop and phone siz
   part as `mergeParts` does and the count covers all of them. Build of the tree of 08:27: old version fails (“expected
   3,395 … got 6,790”), new one passes at desktop and phone size, twice each. Answer in
   `requests/qa-flows--gate-client--A11-12.md`.
+
+## Second run, continued (6 Dec, 08:47–09:17 UTC, another session) — work finished
+
+New scratch: `/tmp/claude-0/s/494554464780/scratchpad/b/qa-flows/` (`tree/`: a copy of the runner that loads the
+flow files through symlinks to the tree, real copies only of files being changed). Ports 5516 / 5517. Build of the
+tree of 08:47 (`dist/`).
+
+- **08:52 — why `8.1-time` was flaky: found and fixed** (`scripts/qa/flows/me.mjs`). Two causes, both in the test:
+  1. The flow paused the page's clock with `page.clock.pauseAt(<page's Date.now() + 500>)`. Playwright refuses a
+     moment already behind the page's clock ("clock.pauseAt: Error: Cannot fast-forward to the past"), and on a busy
+     machine more than 0.5 s can pass between reading the clock and pausing it. Reproduced: with 0.8 s between the two
+     the old flow fails with exactly that error. New `pauseClock()`: if Playwright says "to the past", the clock is
+     already stopped by then, so a second reading from the stopped clock cannot miss. With 0.8 s and 1.5 s of delay
+     injected: passes.
+  2. The page's clock started at the real time, and the test lets about 5 minutes pass on it: a run in the last
+     minutes before midnight UTC files the seconds under two days, and both 8.1-time ("the Letters section of today")
+     and 8.2-dashboard ("2 minutes today") fail — reproduced with the clock set to 23:58:30. The clock now starts at
+     noon UTC of today (`openWithClock`), and the day is read from the page.
+  The earlier cause (the letter's seconds counted before the pause, me-data's note) was fixed in the first run.
+  Checked: 8.1-time, 8.2-dashboard, 8.4-bookmark, 8.5-highlight at desktop and phone size, twice each: 4/4 every time.
+- **6.1-search (A11-10): the page was at fault, and search fixed it** (answer in
+  `requests/search--qa-flows--A11-10.md`, 08:16: Pagefind extends a word's stem only over the index chunks already
+  loaded; typing loaded more of them than a reload). The flow is right as it is (it compares the count before and
+  after the reload). Check on the build of 08:47 below.
+  Checked on the build of 08:47: a fresh tab at `/search?q=devotional+service&kind=Letter` 871 and `…&year=1970` 176
+  (the counts the typed tab gave; before search's fix 492 and 97), the typed tab 6,709 in all kinds; `6.1-search`
+  with `--retries 0` passes at desktop, phone, desktop `--cpu 6` (twice) and phone `--cpu 6`.
+- **09:07–09:16 — axe-core (A11-24): new flow `10.3-axe` in `scripts/qa/flows/shell.mjs` (in the tree since 09:16).** For the coordinator to add, dev
+  only: **`axe-core` version `4.14.1`** (npm, MPL-2.0; `npm install --save-dev --save-exact axe-core@4.14.1`, i.e.
+  `"axe-core": "4.14.1"` in `devDependencies`). The same package `scripts/qa/a11y.mjs` (qa-smoke) already looks for
+  (`node_modules/axe-core/axe.min.js`), so one dependency serves both; `@axe-core/playwright` is not needed (both
+  scripts inject `axe.min.js` themselves). The flow runs axe on what only a flow reaches — the open command palette, the
+  side panel, the open knowledge panel, a note, the search filters (a sheet on a phone) — in the three themes, failing
+  on serious and critical faults; it is skipped (not failed) until axe-core is installed (or `AXE_PATH` names the file).
+  Found on the way, written as requests and listed in the flow as known (they do not fail it; an entry no longer seen
+  is named in its warnings): `requests/palette--qa-flows--A11-24.md` (a live region inside the palette's listbox —
+  critical; faint text on the chosen row, 4.36:1 in dark; Close shows “Esc” but is named “Close”) and
+  `requests/search--qa-flows--A11-24.md` (the count on the chosen kind tab, 4.36:1 in dark; also in a11y.mjs's baseline).
+- **09:16 — new flow `16.6-quiet`** (`scripts/qa/flows/shell.mjs`, rows 16.6, 10.4, 10.5): what a visitor who is
+  not let in can read says nothing about what is inside (owner's decision of 6 Dec; CLAUDE.md rule 3) — the HTML the
+  server sends for `/`, a verse, a letter, `/knowledge` and a search before the app runs (title, `noindex`,
+  description and Open Graph / Twitter tags, no preview picture, no text in the body), the install manifest (name and
+  description, no shortcuts or screenshots) and robots.txt (`Disallow: /`). Mutation check on a copy of the build: it
+  fails on each of five faults put into index.html (a description with figures, an `og:image`, `index, follow`, a
+  verse reference in the body, a title naming the letters) and passes on the real one.
+- **Verification of this run** (build of the tree of 08:47 in the scratch folder, port 5516, load 7–65 on 4
+  processors, `--retries 0`): `me.mjs` (8.1-time, 8.2-dashboard, 8.4-bookmark, 8.5-highlight) 4/4 at desktop and
+  phone size, twice each (r6); `shell.mjs` (10.3-axe with `AXE_PATH` = axe-core 4.14.1 unpacked in the scratch folder,
+  10.3-names, 10.3-shell, 16.6-quiet) all pass at desktop and phone size, twice each (r16; 10.3-shell is desktop
+  only); 10.3-axe without axe-core: skipped with a plain message (r17); `node scripts/qa/flows.mjs --list` loads 298
+  flows, no `load-…` flow; `node --check` on both files.
+- **Rows (A11-11):** the flows now name 80 of the 108 tracker rows (my count; shared-build's new
+  `9.5-embed-tab-date` covers 9.5). The 28 left are not reader actions in the app (hosting 12.x, 13.6 not built, the
+  mirror 15.1, documentation 15.7, the lock 16.1/16.3–16.5, the test process 17.x): listed with where each is checked
+  in `requests/docs-records--qa-flows--A11-11.md`, asking the tracker to say so plainly. Marked `partly`.
+- **Marks:** A11-11 partly (the tracker's sentence, docs-records), A11-24 partly (the coordinator adds
+  `axe-core@4.14.1`; Firefox/WebKit only on another machine). The other 11 of this package stay fixed.
+
+### What the coordinator must do (this run)
+1. Add the dev dependency **`axe-core` `4.14.1`** (`npm install --save-dev --save-exact axe-core@4.14.1`). Then
+   `10.3-axe` runs in every release instead of being skipped, and `scripts/qa/a11y.mjs` gets its axe part too.
+2. Release note: `8.1-time` is no longer flaky (two causes in the test, both fixed); `6.1-search`'s count difference
+   was the page's (fixed by search at 08:16) — the flow now passes at both sizes and with a slowed processor.
+3. Requests written: `palette--qa-flows--A11-24.md`, `search--qa-flows--A11-24.md`,
+   `docs-records--qa-flows--A11-11.md`. When palette fixes its three faults, `10.3-axe` warns "known axe fault no longer
+   seen" — take the entries out of `AXE_KNOWN` in `scripts/qa/flows/shell.mjs`.
+
+### Not checked
+- 10.3-axe and 16.6-quiet on the locked build (`--signin approved`, locktest's stage): not run here (the lock suites
+  are the coordinator's at release). 16.6-quiet reads only static files, which the locked build serves the same way.
+- Firefox / WebKit: not installed on this machine (coordinator: must not be changed here).
+- The flows at a load of 80–100 (the release machine's usual load): this run saw up to 65.

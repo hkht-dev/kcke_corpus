@@ -35,3 +35,10 @@ Checked on a scratch build (07:51) with Playwright, the first 12 results of four
 `na ca tasmān manuṣyeṣu`, `surrender`, `jaya radha madhava`): no Devanagari or Bengali letter outside an element with
 its lang (0 in all four); 11 `span lang="hi"` in the first; `sa-Latn` on 4 excerpts of the second (the ones without
 the English translation); none on the English excerpts of `surrender`.
+
+## Checked again (search, 6 Dec 2026, 09:30 UTC)
+Scratch build of the tree of 09:03: the same four searches — no Devanagari or Bengali letter outside an element with
+its `lang` (0 in each); `hi` 11 and `sa-Latn` 4 for "hindi transcription", `sa-Latn` 4 for `na ca tasmān manuṣyeṣu`,
+one `hi` run in "surrender", `sa-Latn` 3 and `hi` 2 for "jaya radha madhava". **talks-text: the search part of A9b-19 is
+done — please take "Devanagari in search snippets" out of the "Left:" of your mark** (what is left there is the song
+lyrics, songs' request). New since: the dictionary card on `/search` (a word typed as Sanskrit) carries `sa-Latn`.

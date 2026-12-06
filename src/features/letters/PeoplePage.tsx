@@ -10,7 +10,7 @@ import { Empty, ErrorState, Page, PageHeader, nf } from "@/components/ui";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { recordingsBySpeaker } from "@/features/lectures/lib";
 import { AzStrip, ChartTip, Holding, SearchBox, Segmented, Tally, VirtualGrid } from "./parts";
-import { activeYears, azOf, initials, matcher, nameKey, plural, tint, useFilters, useQueryParam, useWidth } from "./lib";
+import { KIND_LABEL, activeYears, azOf, initials, matcher, nameKey, plural, tint, useFilters, useQueryParam, useWidth } from "./lib";
 
 type SortKey = "letters" | "talks" | "name";
 const SORTS: { value: SortKey; label: string }[] = [{ value: "letters", label: "Most letters" }, { value: "talks", label: "Most talks" }, { value: "name", label: "A–Z" }];
@@ -48,9 +48,11 @@ export default function PeoplePage() {
         : (a, b) => b.p.letters - a.p.letters || b.p.talks - a.p.talks || a.key.localeCompare(b.key));
     return { list, azC };
   }, [rows, dq, az, sort]);
+  // the people are the pages of persons: an office, people addressed together, a document or "Unknown" (the index's
+  // `kind`, A2b-14) is listed and searchable with them, under its own word, but not counted as a person
   const totals = useMemo(() => {
-    const d = people.data ?? [];
-    return { recipients: d.filter((p) => p.letters > 0).length, speakers: d.filter((p) => p.talks > 0).length };
+    const d = (people.data ?? []).filter((p) => !p.kind);
+    return { persons: d.length, others: (people.data?.length ?? 0) - d.length, recipients: d.filter((p) => p.letters > 0).length, speakers: d.filter((p) => p.talks > 0).length };
   }, [people.data]);
 
   if (people.isLoading) return <Holding label="Gathering the people…" />;
@@ -63,7 +65,7 @@ export default function PeoplePage() {
         crumbs={[{ label: "Letters", to: to.letters() }, { label: "People" }]}
         eyebrow="Correspondents & voices"
         title="People"
-        lede={<>{nf(all.length)} people appear in the archive: {nf(totals.recipients)} received letters and {nf(totals.speakers)} are heard speaking in the recorded talks and conversations.</>}
+        lede={<>{nf(totals.persons)} people appear in the archive: {nf(totals.recipients)} received letters and {nf(totals.speakers)} are heard speaking in the recorded talks and conversations.{totals.others > 0 && <> {nf(totals.others)} more names in the list are not one person’s: offices and firms, people addressed together, documents, and letters whose recipient is not recorded.</>}</>}
         actions={<Link to={to.network()} className="btn max-sm:h-11" title="Who spoke in the same talks: the people as a network"><Waypoints className="size-4" aria-hidden />Network</Link>}
       />
       <LensBanner className="mb-4" />
@@ -74,7 +76,7 @@ export default function PeoplePage() {
         <Segmented label="Sort people" value={sort} options={SORTS} onChange={(v) => setParams({ sort: v === "letters" ? null : v })} />
       </div>
       <div className="mt-3"><AzStrip label="People A to Z" value={az} counts={view.azC} onChange={(l) => setParams({ az: l })} /></div>
-      <Tally className="mb-3 mt-5" n={view.list.length} noun="person" plural="people" of={q || az || lens.active ? all.length : null}>
+      <Tally className="mb-3 mt-5" n={view.list.length} {...(totals.others > 0 ? { noun: "name", plural: "names" } : { noun: "person", plural: "people" })} of={q || az || lens.active ? all.length : null}>
         {lens.active && <>: those whose span in the record, from first to last letter or talk, overlaps {lens.label}. The numbers on the cards count all their letters and talks, in every year.</>}
       </Tally>
       {view.list.length === 0
@@ -94,6 +96,7 @@ const PersonCard = memo(function PersonCard({ p }: { p: PersonStub }) {
           <Link to={to.person(p.slug)} className="block truncate outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-accent">{p.name}</Link>
         </h3>
         <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted">
+          {p.kind && <span>{KIND_LABEL[p.kind]}</span>}
           {p.letters > 0 && <span className="flex items-center gap-1"><ScrollText className="size-3.5 text-letters" aria-hidden /><span className="tabular-nums">{plural(p.letters, "letter")}</span></span>}
           {p.talks > 0 && <span className="flex items-center gap-1"><Mic className="size-3.5 text-lectures" aria-hidden /><span className="tabular-nums">{plural(p.talks, "talk")}</span></span>}
           {years && <span className="tabular-nums text-faint">{years}</span>}
@@ -109,7 +112,7 @@ function PeopleBubbles({ people, period }: { people: PersonStub[]; period: strin
   const navigate = useNavigate();
   const [ref, width] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<string | null>(null);
-  const top = useMemo(() => people.filter((p) => p.letters > 0).sort((a, b) => b.letters - a.letters || a.name.localeCompare(b.name)).slice(0, 150), [people]);
+  const top = useMemo(() => people.filter((p) => p.letters > 0 && !p.kind).sort((a, b) => b.letters - a.letters || a.name.localeCompare(b.name)).slice(0, 150), [people]);
   const size = Math.min(width, 620);
   const nodes = useMemo(() => {
     if (!size || !top.length) return [];

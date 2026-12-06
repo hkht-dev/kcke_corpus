@@ -26,13 +26,21 @@
  *        - the page empties these caches the moment access ends, and again at every later check that finds
  *          the reader signed out, waiting or blocked (lockDevice in src/features/me/access.ts: every "vani-"
  *          cache except the shell and the code);
- *        - a copy the server gave out under a pass goes straight back only to a request that carries a pass.
- *          A request without one (a signed-out visitor, an address typed into the browser, a web worker that
- *          sends only the cookie) is always answered by the server — with its 401 when that is the answer — and
- *          gets the kept copy only when the server cannot be reached at all (no connection);
- *        - an answer that was fetched without a pass header is not kept, and an answer that is not a plain
- *          200 (401, 403, 503 …) is never kept, so it cannot replace a good copy.
- * The code caches (shell, assets) hold no text of the library and are never filled from a data address.
+ *        - a kept data copy goes straight back only to a request that carries a pass. A request without one (a
+ *          signed-out visitor, an address typed into the browser, a web worker that sends only the cookie) is
+ *          always answered by the server — with its 401 when that is the answer — and gets the kept copy only when
+ *          the server cannot be reached at all (no connection). This holds for every kept copy, also one kept
+ *          without a pass (an open build, the public Pagefind library), so no copy can outlive a lock;
+ *        - an answer the server gave out under a pass is kept only when the request carried the pass header, and
+ *          an answer that is not a plain 200 (401, 403, 503 …) is never kept, so it cannot replace a good copy;
+ *        - nothing is written into a data cache that access ended for while the answer was on its way: not when
+ *          the page has emptied that cache meanwhile (it was there when the request started and is gone now), and
+ *          not after the page's message "vani-lock" (which also empties the data caches here, at once);
+ *        - a request that is only looked up never creates a cache (an empty "vani-kg-v1" does not reappear after
+ *          sign-out because a signed-out visitor asked for a /kg/ file).
+ * The code caches (shell, assets) hold no text of the library: they are filled only from the app's own code, fonts,
+ * icons and page document — never from a data address (/index, /corpus, /kg, /pagefind, /api), and never with an
+ * answer the server gave out only to a pass.
  */
 const SHELL = "vani-shell-v1";
 const ASSETS = "vani-assets-v1";
@@ -54,6 +62,12 @@ const SHELL_FILES = [SHELL_URL, "/manifest.webmanifest", "/favicon.svg", "/icons
 /** Look a file up by its address alone, whatever headers (the pass above all) it was fetched with. */
 const ANY = { ignoreVary: true };
 const FONT = /\.(?:woff2?|ttf|otf)$/;
+/** Addresses of the library's data (and of the access server): never code, whatever their name ends with. */
+const DATA_PATH = /^\/(?:index|corpus|kg|pagefind|api)\//;
+/** The caches that hold library text: every "vani-" cache but the code's (the same rule as lockDevice in access.ts). */
+const isDataCache = (name) => name.startsWith("vani-") && name !== SHELL && name !== ASSETS;
+/** When the page last said that access ended ("vani-lock"): an answer to a request made before then is not kept. */
+let lockedAt = 0;
 /** Search-index files whose names carry their content's hash (fragment/, index/, filter/, the .pf_meta file). */
 const HASHED_SEARCH = /^\/pagefind\/(?:(?:fragment|index|filter)\/|[^/]+\.pf_meta$)/;
 
@@ -81,24 +95,48 @@ const cacheable = (res) => res && res.ok && res.type === "basic";
 /** True for an answer the server gives only to a reader's pass — it says so itself, in Vary. */
 const guarded = (res) => /(?:^|,)\s*x-vani-pass\s*(?:,|$)/i.test(res.headers.get("vary") || "");
 /** The app's own code and fonts: the only addresses the code caches are ever filled from. */
-const isCode = (path) => path.startsWith("/assets/") || FONT.test(path);
+const isCode = (path) => !DATA_PATH.test(path) && (path.startsWith("/assets/") || FONT.test(path));
+/** An answer the code caches may keep: a plain 200 of this site that the server does not reserve for a pass. */
+const codeLike = (res) => cacheable(res) && !guarded(res);
+
+/** Look a request up in one cache, without creating that cache when it is not there. */
+const lookup = (request, cacheName) => caches.match(request, { ignoreVary: true, cacheName });
 
 /** Drop the oldest entries beyond `max` (Cache keys are returned in insertion order). */
-async function trim(cacheName, max) {
-  const cache = await caches.open(cacheName);
+async function trim(cache, max) {
   const keys = await cache.keys();
   for (let i = 0; i < keys.length - max; i++) await cache.delete(keys[i]);
 }
 
+/**
+ * Keep `res` under `key` in a data cache — one copy per address, whichever pass it was kept under; re-inserting
+ * also moves the entry to the end of the key list = most recently used. `start`: when the request was made, and
+ * whether the cache was there then. Not kept when access ended meanwhile (see the top).
+ */
+async function keepData(cacheName, key, res, start, max) {
+  if (start.at <= lockedAt) return;
+  if (start.had && !(await caches.has(cacheName))) return; // the page emptied it while the answer was on its way
+  try {
+    const cache = await caches.open(cacheName);
+    await cache.delete(key, ANY);
+    await cache.put(key, res);
+    if (max) await trim(cache, max);
+  } catch { /* storage full, or the cache was emptied meanwhile: the answer itself is still good */ }
+}
+const started = async (cacheName) => ({ at: Date.now(), had: await caches.has(cacheName) });
+
 async function cacheFirst(request, cacheName, max) {
-  const cache = await caches.open(cacheName);
-  const hit = await cache.match(request, ANY);
+  const hit = await lookup(request, cacheName);
   if (hit) return hit;
   const res = await fetch(request);
   // (never a page: a host that answers a file of an older release with the app's page must not have it kept as code)
-  if (cacheable(res) && isJsonLike(res)) {
+  if (codeLike(res) && isJsonLike(res)) {
     // keeping a copy is a convenience: when it fails (storage full) the answer itself is still good
-    try { await cache.put(request, res.clone()); if (max) trim(cacheName, max).catch(() => undefined); } catch { /* not kept */ }
+    try {
+      const cache = await caches.open(cacheName);
+      await cache.put(request, res.clone());
+      if (max) trim(cache, max).catch(() => undefined);
+    } catch { /* not kept */ }
   }
   return res;
 }
@@ -121,10 +159,10 @@ async function keepCode(list) {
     if (await cache.match(p)) continue;
     try {
       const res = await fetch(p);
-      if (cacheable(res) && isJsonLike(res)) { await cache.put(p, res); added++; }
+      if (codeLike(res) && isJsonLike(res)) { await cache.put(p, res); added++; }
     } catch { /* no connection, or the file is gone with an older release: not kept */ }
   }
-  if (added) await trim(ASSETS, ASSETS_MAX);
+  if (added) await trim(cache, ASSETS_MAX);
 }
 /** The entry script, style sheet and preloaded modules named by the kept shell: with them the app can start offline. */
 async function keepShellCode(shellCache) {
@@ -136,26 +174,20 @@ async function keepShellCode(shellCache) {
 
 /**
  * Answer from cache at once and refresh in the background; `max` turns the cache into an LRU.
- * A copy the server gave out under a pass is answered that way only to a request that carries a pass; any other
- * request waits for the server and falls back to the copy only when the server cannot be reached (see the top).
+ * A kept data copy is answered that way only to a request that carries a pass; any other request waits for the
+ * server and falls back to the copy only when the server cannot be reached (see the top). `data` false: the shell's
+ * icons and manifest, which need no pass and are never kept from an answer reserved for one.
  */
-async function staleWhileRevalidate(event, request, cacheName, max) {
-  const cache = await caches.open(cacheName);
+async function staleWhileRevalidate(event, request, cacheName, max, data = true) {
+  const start = await started(cacheName);
   // own cache first, then any other (e.g. a book saved for offline)
-  const hit = (await cache.match(request, ANY)) || (await caches.match(request, ANY));
+  const hit = (await lookup(request, cacheName)) || (await caches.match(request, ANY));
   const withPass = request.headers.has("x-vani-pass");
-  const open = hit && (!guarded(hit) || withPass);
+  const open = hit && (withPass || !data);
   if (open && isFresh(hit, REVALIDATE_AFTER)) return hit;
   const refresh = fetch(request).then(async (res) => {
-    if (cacheable(res) && isJsonLike(res) && (!guarded(res) || withPass)) {
-      try {
-        // one copy per address, whichever pass it was kept under; re-inserting also moves the entry to the
-        // end of the key list = most recently used
-        await cache.delete(request, ANY);
-        await cache.put(request, res.clone());
-        if (max) await trim(cacheName, max);
-      } catch { /* storage full, or the page emptied the cache meanwhile: the answer itself is still good */ }
-    }
+    const keep = cacheable(res) && isJsonLike(res) && (data ? !guarded(res) || withPass : !guarded(res));
+    if (keep) await keepData(cacheName, request, res.clone(), start, max);
     return res;
   });
   if (open) { event.waitUntil(refresh.catch(() => undefined)); return hit; }
@@ -167,8 +199,10 @@ async function staleWhileRevalidate(event, request, cacheName, max) {
 /** For data files named by their content (the search index): a kept copy never goes stale, so it is answered without
  *  asking the server — under the same pass rule as above; everything else goes the stale-while-revalidate way. */
 async function keptFirst(event, request, cacheName, max) {
-  const hit = await (await caches.open(cacheName)).match(request, ANY);
-  if (hit && (!guarded(hit) || request.headers.has("x-vani-pass"))) return hit;
+  if (request.headers.has("x-vani-pass")) {
+    const hit = await lookup(request, cacheName);
+    if (hit) return hit;
+  }
   return staleWhileRevalidate(event, request, cacheName, max);
 }
 
@@ -179,15 +213,15 @@ async function keptFirst(event, request, cacheName, max) {
  * pass (or that needs none) is kept, and the kept copy goes out only when there is no connection.
  */
 async function networkFirst(request, cacheName, key, max) {
-  const cache = await caches.open(cacheName);
+  const start = await started(cacheName);
   try {
     const res = await fetch(request);
     if (cacheable(res) && isJsonLike(res) && (!guarded(res) || request.headers.has("x-vani-pass"))) {
-      try { await cache.delete(key, ANY); await cache.put(key, res.clone()); if (max) await trim(cacheName, max); } catch { /* not kept */ }
+      await keepData(cacheName, key, res.clone(), start, max);
     }
     return res;
   } catch (err) {
-    const hit = await cache.match(key, ANY);
+    const hit = await lookup(key, cacheName);
     if (hit) return hit;
     throw err;
   }
@@ -207,7 +241,8 @@ async function navigate(request) {
       new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 6000)),
     ]);
     // every route of the single-page app is the same document: keep the newest copy as the offline shell
-    if (cacheable(res) && (res.headers.get("content-type") || "").includes("text/html")) cache.put(SHELL_URL, res.clone());
+    // (never an answer reserved for a pass: the shell is shown to whoever opens the site on this device)
+    if (codeLike(res) && (res.headers.get("content-type") || "").includes("text/html")) cache.put(SHELL_URL, res.clone());
     return res;
   } catch (err) {
     const shell = await cache.match(SHELL_URL);
@@ -239,7 +274,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (isCode(path)) { event.respondWith(cacheFirst(request, ASSETS, ASSETS_MAX)); return; }
-  if (path.startsWith("/icons/") || path === "/favicon.svg" || path === "/manifest.webmanifest") { event.respondWith(staleWhileRevalidate(event, request, SHELL)); return; }
+  if (path.startsWith("/icons/") || path === "/favicon.svg" || path === "/manifest.webmanifest") { event.respondWith(staleWhileRevalidate(event, request, SHELL, 0, false)); return; }
   // page navigations to app routes (not to raw files such as /something.json)
   if (request.mode === "navigate" && !/\.[a-z0-9]{2,5}$/i.test(path)) { event.respondWith(navigate(request)); return; }
   // everything else: default network behaviour
@@ -248,6 +283,13 @@ self.addEventListener("fetch", (event) => {
 self.addEventListener("message", (event) => {
   const d = event.data;
   if (d === "skipWaiting") { self.skipWaiting(); return; }
+  // access ended on a page (signed out, not approved, blocked): empty the data caches here too, and keep no answer to
+  // a request made before this moment (one may still be on its way) — the page does the same from its side
+  if (d && d.type === "vani-lock") {
+    lockedAt = Date.now();
+    event.waitUntil(caches.keys().then((names) => Promise.all(names.filter(isDataCache).map((n) => caches.delete(n)))).catch(() => undefined));
+    return;
+  }
   // a page lists the files it loaded before this worker controlled it (src/features/me/Tracker.tsx): keep its code
   if (d && d.type === "vani-keep-code" && Array.isArray(d.urls)) event.waitUntil(keepCode(d.urls).catch(() => undefined));
 });

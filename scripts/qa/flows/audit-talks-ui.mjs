@@ -4,7 +4,7 @@
  * every button inside it (A13-11, A9b-23), an unknown talk asked for once (A2a-06), the occasion journey and the scoped
  * search from the talks list (A3b-17, A4a-36), and the print-outs of a talk and a letter (A12-13). Every id comes from
  * t.need(...) or from the index files on disk (public/index/*.json, only read), never written in here. */
-import { SkipFlow, here, inView, nf, settledTally, tally, until } from "./lib.mjs";
+import { SkipFlow, here, inView, nf, settledTally, sleep, tally, until } from "./lib.mjs";
 
 const TALK = "src/features/lectures/LecturePage.tsx", QUESTIONS = "src/features/lectures/TalkQuestions.tsx";
 const MORE = "src/features/lectures/TalkMore.tsx", QA = "src/features/lectures/QaPage.tsx", LIST = "src/features/lectures/LecturesPage.tsx";
@@ -213,6 +213,40 @@ export default [
       const onLetter = await tools();
       await page.emulateMedia({ media: "screen" });
       t.expect(onLetter.length === 0, "no button of the letter page on paper", onLetter.slice(0, 5).join(" · "), "src/features/letters/LetterPage.tsx");
+    },
+  },
+  {
+    id: "audit-talk-shift", rows: ["11.5"], title: "A talk page does not move while its indexes come in late: the side column's cards (Same day, Earlier / later, Other talks) come in together, a same-day letter keeps its place for its summary, the song line waits for its table",
+    async run(t) {
+      const { page } = t;
+      if (t.browser && t.browser !== "chromium") throw new SkipFlow("layout-shift entries are measured in Chromium only");
+      const stubs = stubsOf(t), days = t.index("public/index/days.json") ?? {};
+      const byId = new Map(stubs.map((l) => [l.id, l]));
+      // a dated talk (first file of its recording) whose day has another talk and at least two letters
+      const talk = stubs.filter((l) => !l.dupOf && l.d && (days[l.d]?.T?.length ?? 0) >= 2 && (days[l.d]?.L ?? []).some((x) => x !== l.id && byId.get(x) && !byId.get(x).dupOf))
+        .sort((a, b) => (a.id < b.id ? -1 : 1))[0];
+      if (!talk) throw new SkipFlow("no talk with another talk and two letters on its day");
+      const purports = t.index("public/index/songs/purports.json");
+      const song = Object.keys(purports?.talks ?? {}).filter((id) => byId.get(id) && !byId.get(id).dupOf).sort()[0];
+      await page.addInitScript(() => {
+        window.__shift = 0;
+        try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__shift += e.value; }).observe({ type: "layout-shift", buffered: true }); } catch { /* not Chromium */ }
+      });
+      // the index of talks within the page's wait for it, the days and the letters after it (each a while after the other)
+      const late = (re, ms) => page.route(re, async (r) => { await sleep(ms); await r.continue(); });
+      await late(/\/index\/lectures\.json/, 1500);
+      await late(/\/index\/days\.json/, 2500);
+      await late(/\/index\/letters\.json/, 4000);
+      await late(/\/index\/songs\/purports\.json/, 2000);
+      for (const id of [talk.id, song].filter(Boolean)) {
+        t.step(`open /lectures/${id} with its indexes held back`);
+        await t.go(`/lectures/${id}`, { wait: "main section[data-seg]", state: "attached" });   // a new document: the sum starts at 0
+        if (id === talk.id) await page.locator("aside section", { hasText: "Same day" }).first().waitFor({ state: "attached", timeout: 15_000 });
+        await sleep(4500);
+        const v = await page.evaluate(() => window.__shift);
+        t.metric(id, Math.round(v * 10000) / 10000);
+        t.expect(v < 0.01, `a layout shift under 0.01 on /lectures/${id} while its indexes come in late`, v.toFixed(4), TALK);
+      }
     },
   },
 ];

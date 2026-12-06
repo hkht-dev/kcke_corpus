@@ -20,7 +20,7 @@ import { KgNotice } from "@/features/kg/KgNotice";
 import { CITED_VERSE, ChartTip, ConstellationLink, Holding, SectionTitle, Segmented, TallLoading, VirtualGrid } from "./parts";
 import { LetterCard } from "./LetterCard";
 import {
-  MONTHS, activeYears, addressParts, byDate, dateParts, inLensLoose, isFullDate, isJointAddress, letterDate, monthKey, nameKeyStrict, niceDate, plural,
+  KIND_LABEL, MONTHS, activeYears, addressParts, byDate, dateParts, inLensLoose, isFullDate, isJointAddress, letterDate, monthKey, nameKeyStrict, niceDate, plural,
   sameSpelling, talkLooseDate, tint, useFilters, useWidth,
 } from "./lib";
 import { layerOf, useLettersWithoutLayer, type LayerState } from "./layer";
@@ -166,7 +166,7 @@ export default function PersonPage() {
     <Page wide>
       <PageHeader
         crumbs={[{ label: "Letters", to: to.letters() }, { label: "People", to: to.people() }, { label: p.name }]}
-        eyebrow={nLetters > 0 && nFiles > 0 ? "Correspondent & voice in the talks" : nLetters > 0 ? "Correspondent" : "Voice in the talks"}
+        eyebrow={p.kind ? KIND_LABEL[p.kind] : nLetters > 0 && nFiles > 0 ? "Correspondent & voice in the talks" : nLetters > 0 ? "Correspondent" : "Voice in the talks"}
         title={p.name}
         lede={p.aliases?.length ? <span className="text-base">Also appears as {p.aliases.map((a, i) => <span key={a}>{i > 0 && ", "}<span className="text-ink">{a}</span></span>)}</span> : undefined}
         actions={<BookmarkButton kind="person" id={p.slug} title={p.name} href={to.person(p.slug)} />}

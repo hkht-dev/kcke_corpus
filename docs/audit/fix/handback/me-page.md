@@ -57,3 +57,32 @@ the gate files (gate-client, no-touch), `src/features/highlights/**` (highlights
 - If the owner switches the hosting's visitor statistics off (decision 8), remove the "The hosting" bullet in
   `PrivacySection` (search "visitor-statistics" in MePage.tsx).
 - Not checked here: a real phone, the real login backend, the lock suites (the coordinator runs them at release).
+
+---
+## Follow-up run (6 Dec 2026, 08:45–09:05 UTC)
+
+Scratch `/tmp/claude-0/s/494554464780/scratchpad/b/me-page/`, ports 5544 / 5545 (both stopped). No findings were
+open (`slice.py me-page --open`: 0); the work came from two requests and the coordinator's list.
+
+| Asked by | What | Done |
+|---|---|---|
+| me-data (`requests/me-page--me-data--A7b-07.md`, point 5) | "Songs" row in "How far you have read" | row after Letters: progress set `songs`, out of `manifest.counts.songs`, `--c-songs`, opens /songs |
+| me-data (same file, point 7) | "Clear" for the texts kept for offline reading | button beside "On this device now: N texts …" (only while N > 0) → `clearKept()` → storage re-read → "Cleared. The books saved above stay." (focus moves there) |
+| lock-server (`requests/me-page--lock-server--A8b-13.md`) | "Delete my account" on /me | `LeaveLibrary` in "Your data, plainly": asked in place (what goes; a new request would need approval again; administrators told the library is never left without one) → gate-client's `deleteMyAccount()` → `signOut(farewell)`; locked site, signed in, `canLeave()` only; before 0005 one quiet sentence and the button is gone |
+
+All three requests answered in their files. New request: `requests/gate-client--me-page--A8b-13.md` (put the
+last-administrator refusal into words in `deleteMyAccount()`; today it reads as a generic "try again").
+
+Files: `src/features/me/MePage.tsx` (imports `clearKept` from offline.ts and `canLeave`, `deleteMyAccount` from
+access.ts — gate file read, not edited); `scripts/qa/flows/audit-me-page.mjs` (+3 flows: `audit-me-songs-progress`,
+`audit-me-kept-clear`, `audit-me-A8b-13-delete-account` — the last runs only with `--signin`). No foreign file edited.
+
+Checked: `npx tsc --noEmit -p .` clean at 09:03 (an earlier run showed one error in `src/features/reader/Library.tsx`,
+not mine, gone since). Plain build: `flows.mjs --only audit-me` 23/23 pass, 2 skipped (need `--signin`); `--mobile`
+for the two new plain flows + the jumps flow 3/3. Build against the mock login backend on 5545 (scratch
+`check_leave.cjs`, `shots.cjs`): without `MOCK_MIGRATION_0005` → quiet sentence, button gone (the browser logs the
+mock's 404 as a failed resource — expected, the same as the gate's own "Withdraw my request"); with it, as an
+administrator at 375 px → one `POST /rest/v1/rpc/delete_my_account`, the sign-in page with the farewell sentence,
+`vani-saved` empty, no console error. Screens of Progress / Read offline / Your data at 375 and 1440 px: nothing wider
+than the screen. Not checked: the full lock suites, a real phone, the real database (0005 is not applied live), light
+and sepia themes for the new rows (tokens only).

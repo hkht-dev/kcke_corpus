@@ -15,12 +15,12 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, use
 import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
-  ArrowRight, BookMarked, CalendarDays, CalendarRange, CornerDownLeft, History, Lightbulb, Loader2, MapPin, Music, RotateCcw, Search, SlidersHorizontal, Sparkles, User, X,
+  ArrowRight, BookMarked, CalendarDays, CalendarRange, CornerDownLeft, History, Languages, Lightbulb, Loader2, MapPin, Music, RotateCcw, Search, SlidersHorizontal, Sparkles, User, X,
 } from "lucide-react";
 import { Page, PageHeader, Segmented, Sheet, Skeleton, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { catLabel, to, unwiki } from "@/lib/refs";
-import { useVerse } from "@/lib/data";
+import { dictLetter, useDictShard, useVerse } from "@/lib/data";
 import { useTimeLens } from "@/lib/store";
 import { useNamedMatches, type NameGroup } from "@/components/CommandPalette";
 import { KgNotice } from "@/features/kg/KgNotice";
@@ -31,12 +31,12 @@ import { withMark } from "@/features/sem/arrive";
 import type { Excerpt, SemKind } from "@/features/sem/core";
 import type { UnitInfo } from "@/features/sem/engine";
 import {
-  COLLECTION_LABEL, FACET_TITLE, KINDS, KIND_META, SearchIndexMissing, asKind, exactTitleFirst, facetLabel, hitHref, inTurn, kindOf, loadPagefind, recordsOfKind, searchWords,
+  COLLECTION_LABEL, FACET_TITLE, KINDS, KIND_META, SearchIndexMissing, asKind, exactTitleFirst, facetLabel, hitHref, inTurn, kindOf, loadPagefind, recordsOfKind, searchWords, siteExcerpt,
   type Kind, type PagefindDoc, type PagefindHit,
 } from "./pagefind";
 import { FACETS, UNDATED, datedIn, emptySelection, loadTable, tableInMemory, type Facet, type FacetCounts, type Period, type SearchTable, type Selection } from "./table";
 import { parseRef, resolveRef, useRefsFile, type RefTarget } from "./refparse";
-import { planQuery, spellingsOf } from "./deva";
+import { devanagariToIast, hasDevanagari, looseKey, planQuery, spellingsOf } from "./deva";
 
 const PAGE_SIZE = 12;
 const SORTS = { relevance: "Best match", oldest: "Oldest first", newest: "Newest first" } as const;
@@ -717,6 +717,7 @@ export default function SearchPage() {
 
           {target && <GoTo target={target} />}
           {namesWanted && names.length > 0 && <Names groups={names} q={urlQ} />}
+          {namesWanted && typedAsSanskrit(urlQ) && <DictWord q={urlQ} />}
 
           {unavailable && <Unavailable onRetry={retry} />}
           {!listed && !unavailable && <Welcome onPick={pick} table={table} />}
@@ -824,7 +825,7 @@ function KindTabs({ value, counts, all, onPick, dateSorted, meaning, pending }: 
             {k ? KIND_META[k].plural : "All"}
             {pending
               ? <span aria-hidden data-count-pending className="skeleton h-2 w-6 rounded-full" />
-              : n !== undefined && <span className="text-xs tabular-nums text-faint" data-tab-count={n}>{nf(n)}</span>}
+              : n !== undefined && <span className={cn("text-xs tabular-nums", on ? "text-muted" : "text-faint")} data-tab-count={n}>{nf(n)}</span>}
           </button>
         );
       })}
@@ -949,8 +950,8 @@ function ResultCard({ doc, why, passages, scope, open, onToggle, onOpen }: {
           </div>
         )}
         {doc.excerpt && (
-          <p lang={translitLang(doc.excerpt)} className="measure mt-2.5 font-serif text-[calc(1.02rem*var(--reading-scale,1))] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-ink"
-            dangerouslySetInnerHTML={{ __html: `…${withLang(doc.excerpt, kind)}…` }} />
+          <p lang={translitLang(siteExcerpt(doc))} className="measure mt-2.5 font-serif text-[calc(1.02rem*var(--reading-scale,1))] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-ink"
+            dangerouslySetInnerHTML={{ __html: `…${withLang(siteExcerpt(doc), kind)}…` }} />
         )}
       </Link>
       {why && <Why why={why} />}
@@ -1049,7 +1050,7 @@ function Names({ groups, q }: { groups: NameGroup[]; q: string }) {
   if (!strong.length) return null;
   const rows = strong.flatMap((g) => g.entries.slice(0, g.kind === "concept" ? 2 : 3).map((e) => ({ g, e }))).slice(0, 8);
   const concepts = rows.some((r) => r.g.kind === "concept");
-  const word = q.split(/\s+/).length === 1 && q.length >= 3 ? q : null;
+  const word = q.split(/\s+/).length === 1 && q.length >= 3 && !typedAsSanskrit(q) ? q : null;
   return (
     <section aria-label="Pages that match" className="mb-4 rounded-2xl border border-line bg-surface/60 p-3 sm:p-4" data-names>
       <h2 className="label mb-2">Pages that match</h2>
@@ -1075,6 +1076,45 @@ function Names({ groups, q }: { groups: NameGroup[]; q: string }) {
           <Link to={`/dictionary?q=${encodeURIComponent(word)}`} className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline sm:min-h-0" data-dictionary-link>Look up “{word}” in the dictionary</Link>
         </p>
       )}
+    </section>
+  );
+}
+
+/** One word typed with the diacritics of transliteration, or in Devanagari: a word the reader means as Sanskrit or Bengali. */
+const typedAsSanskrit = (q: string) => /^\S{2,40}$/.test(q.trim()) && (hasDevanagari(q) || /[āīūṛṝḷḹṅñṭḍṇśṣṁṃḥ]/i.test(q));
+/**
+ * The dictionary entry of a word typed as Sanskrit or Bengali, above the text hits (review idea A10b-39: "show the thing
+ * itself first"): the word, the verses it is given in, its commonest renderings in the word-for-word translations, and a
+ * link to its page. Only for such a word: the dictionary's letter file (100–330 kB) is not fetched for an English word.
+ */
+function DictWord({ q }: { q: string }) {
+  const typed = q.trim().normalize("NFC");
+  const iast = hasDevanagari(typed) ? devanagariToIast(typed) : typed;
+  const shard = useDictShard(dictLetter(iast));
+  const entry = useMemo(() => {
+    const d = shard.data;
+    if (!d) return null;
+    const exact = iast.toLowerCase();
+    if (d[exact]) return { w: exact, e: d[exact] };
+    const k = looseKey(iast);
+    let best: { w: string; e: (typeof d)[string] } | null = null;
+    for (const [w, e] of Object.entries(d)) if (looseKey(w) === k && (!best || e.n > best.e.n)) best = { w, e };
+    return best;
+  }, [shard.data, iast]);
+  if (!entry) return null;      // still loading, or not a head-word ("Śrīmad-Bhāgavatam"): the text hits say enough
+  return (
+    <section aria-label="In the dictionary" className="mb-4 rounded-2xl border border-line bg-surface/60 p-3 sm:p-4" data-dict-word>
+      <h2 className="label mb-2">In the dictionary</h2>
+      <Link to={to.word(entry.w)} className="group flex min-h-11 items-start gap-2.5 rounded-xl px-2 py-1.5 outline-none hover:bg-raised focus-visible:ring-2 focus-visible:ring-accent" data-dict-entry>
+        <Languages aria-hidden className="mt-1 size-4 shrink-0 text-faint group-hover:text-accent" />
+        <span className="min-w-0 flex-1">
+          <span lang="sa-Latn" className="block font-serif text-base font-medium italic text-ink group-hover:text-accent">{entry.w}</span>
+          <span className="block text-xs text-muted">
+            Given in {nf(entry.e.n)} {entry.e.n === 1 ? "verse" : "verses"}
+            {entry.e.m.length > 0 && <> · rendered {entry.e.m.slice(0, 3).map(([r], i) => <Fragment key={r}>{i ? ", " : ""}“{r}”</Fragment>)}{(entry.e.mn ?? entry.e.m.length) > 3 ? " …" : ""}</>}
+          </span>
+        </span>
+      </Link>
     </section>
   );
 }

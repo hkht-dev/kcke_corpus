@@ -91,6 +91,26 @@ export default [
     },
   },
   {
+    id: "audit-search-same-address", rows: ["6.1"], title: "A word of two letters (“us”) counts the same on a fresh page as after longer words that begin with it were searched (A11-10, A4a-37)",
+    async run(t) {
+      const { page } = t;
+      // Pagefind extends a word over the index chunks it has loaded; "use", "useful", "usual" load the chunks of the
+      // words that begin with "us", so a page that does not load them itself counts fewer on a fresh tab
+      const fresh = await search(t, "us");
+      t.step("a new page: search use, useful, usual, then us");
+      await t.go("/search", { wait: BOX });
+      const box = page.locator(BOX);
+      for (const q of ["use", "useful", "usual", "us"]) {
+        await box.fill(q);
+        await until(async () => (await page.locator(COUNT).count()) > 0 && new URL(page.url()).searchParams.get("q") === q, `the results for ${q}`, { timeout: 30_000 }).catch(() => {});
+        await sleep(400);
+      }
+      await until(async () => (await page.locator(COUNT).count()) > 0, "the count", { timeout: 30_000 });
+      const typed = await counted(t);
+      t.expect(typed === fresh, "the same number for “us” as on the fresh page", `${typed} after the longer words vs ${fresh} fresh`, PF);
+    },
+  },
+  {
     id: "audit-search-meaning-link", rows: ["6.1", "6.4"], title: "Search by meaning is offered beside the count and when nothing is found (A10b-12)",
     async run(t) {
       const { page } = t;
@@ -183,6 +203,31 @@ export default [
       await page.locator("main [data-names]").waitFor({ timeout: 30_000 });
       const hrefs = await page.locator("main [data-names] a[data-name-kind]").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
       t.expect(hrefs.includes(`/people/${p.slug}`), `a link to /people/${p.slug}`, hrefs.join(" "), PAGE);
+    },
+  },
+  {
+    id: "audit-search-dict-word", rows: ["6.1", "5.3"], title: "A word typed as Sanskrit (with its diacritics) shows its dictionary entry above the text hits; an English word fetches no dictionary file (A10b-39)",
+    async run(t) {
+      const { page } = t;
+      const dict = t.index("public/index/dict/index.json");
+      const hit = (dict?.top ?? []).find(([w]) => w.length >= 4 && /^[^\s']+$/.test(w) && /[āīūṛṅñṭḍṇśṣṁḥ]/.test(w));
+      if (!hit) throw new SkipFlow("no dictionary word with diacritics in public/index/dict/index.json");
+      const [word, n] = hit;
+      const dictFiles = [];
+      page.on("request", (r) => { if (/\/index\/dict\//.test(r.url())) dictFiles.push(r.url()); });
+      await search(t, word);
+      const entry = page.locator("main [data-dict-word] a[data-dict-entry]");
+      await entry.waitFor({ timeout: 30_000 });
+      const href = await entry.getAttribute("href");
+      t.expect(href === `/dictionary/${encodeURIComponent(word)}`, `a link to the word's page /dictionary/${word}`, href, PAGE);
+      const text = await entry.innerText();
+      t.expect(text.includes(word) && /Given in [\d,]+ verses?/.test(text), `the word and the number of verses (${n} uses in the index)`, text.replace(/\s+/g, " "), PAGE);
+      const box = await page.locator("main [data-dict-word]").boundingBox(), first = await page.locator(HIT).first().boundingBox();
+      t.expect(box && first && box.y < first.y, "the entry above the text hits", `entry at ${box?.y}, first hit at ${first?.y}`, PAGE);
+      dictFiles.length = 0;
+      await search(t, "surrender");
+      await sleep(800);
+      t.expect((await page.locator("main [data-dict-word]").count()) === 0 && dictFiles.length === 0, "no dictionary entry and no dictionary file for an English word", dictFiles.join(" ") || "an entry shown", PAGE);
     },
   },
   {

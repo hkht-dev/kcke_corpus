@@ -2,7 +2,8 @@
 # The database rules on a throwaway PostgreSQL 16: supabase/migrations 0001–0004 and migration 0005
 # (supabase/migrations/0005_lock_rules.sql once applied; until then docs/owner/0005_lock_rules.sql).
 #
-#   0. the three test files refuse to run without the test marker (as on Supabase, where it does not exist);
+#   0. the three test files refuse to run without the test marker (as on Supabase, where it does not exist) and say
+#      so in their first lines; every database file states the order rule in its header;
 #   1. applies a stand-in for Supabase (supabase_shim.sql), then every migration twice in a row;
 #   2. seeds made-up people (seed.sql) as a database with 0001–0004 can hold them, then applies 0005 twice;
 #   3. checks person by person what each may do (checks.sql): waiting, blocked, approved, anonymous, administrator;
@@ -100,6 +101,20 @@ for f in supabase_shim.sql seed.sql checks.sql; do
     ok "without the test marker, supabase/tests/$f stops at once and changes nothing"
   else
     bad "without the test marker, supabase/tests/$f ran (exit $code; $before → $after): $(head -3 "$WORK/refuse.log" | tr '\n' ' ')"
+  fi
+  # the loud header: whoever opens the file (or pastes it into an SQL editor) reads the warning in its first lines
+  if head -n 3 "$T/$f" | grep -q "TEST FILE — NEVER RUN IT ON SUPABASE, ON LOVABLE CLOUD OR IN LOVABLE'S SQL EDITOR"; then
+    ok "supabase/tests/$f says in its first lines that it is a test file, never for Supabase or Lovable Cloud"
+  else
+    bad "supabase/tests/$f lacks the warning header (TEST FILE — NEVER RUN IT ON SUPABASE …) in its first lines"
+  fi
+done
+# the order rule: every database file says in its header that the files apply in order and what to do after re-running it
+for f in "$MIG"/*.sql "$M5"; do
+  if head -n 15 "$f" | grep -qiE "order rule: (the files apply in order|running an older file)"; then
+    ok "${f#"$ROOT"/} states the order rule in its header"
+  else
+    bad "${f#"$ROOT"/} does not state the order rule in its first 15 lines"
   fi
 done
 export PGOPTIONS="-c vani.rules_test=throwaway"   # from here on: this script's own sessions on its own server

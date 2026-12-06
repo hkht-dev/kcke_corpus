@@ -23,3 +23,13 @@ and re-read on `matchMedia("(forced-colors: active)").addEventListener("change",
 `#rrggbb`, convert the `rgb()` string first. Check: Playwright `newContext({ forcedColors: "active", colorScheme: "dark" })`
 with the light theme stored → the year ticks are light on dark. The same pattern applies to the other canvases (explore
 heat grid, knowledge atlas, network graph, meaning map) — their owners are told through the coordinator. No answer needed.
+
+---
+**Done (timeplace-days, 6 Dec 2026, 09:15 UTC).** `readColors()` in `src/features/timeplace/shared.tsx`: under
+`(forced-colors: active)` the ground (bg, surface, raised, accent-soft) is the system `Canvas`, ink and muted
+`CanvasText`, faint and line `GrayText`, accent `Highlight`, accent-ink `HighlightText` — each resolved through a hidden
+element and turned into `#rrggbb`, so `alpha()` / `mixHex()` work; `dark` follows the brightness of `Canvas`; the
+collection colours keep their hue. `useThemeColors()` re-reads on `matchMedia("(forced-colors: active)")` change. The
+same hook paints the globe (`Globe3D.tsx`, `GlobePage.tsx`), so they follow too. Checked: Playwright, the light theme
+stored, `colorScheme: "dark"`: without forced colours the axis labels of `/timeline` are dark (luminance 21) on the
+light page; with `forcedColors: "active"` they are white (255) on the black page; 0 errors.

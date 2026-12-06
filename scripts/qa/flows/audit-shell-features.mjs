@@ -311,4 +311,52 @@ export default [
       t.expect((await meant.count()) === 0, "no “Did you mean” for words that are no reference", String(await meant.count()), NF);
     },
   },
+  {
+    id: "audit-A13-25-lens-in-link", rows: ["3.2"],
+    title: "A13-25 — “Copy link with this period” carries the lens in the address; opening such a link sets it (Undo puts back the earlier one)",
+    async run(t) {
+      const { page } = t;
+      const note = page.locator("[data-lens-link]");
+      await t.go("/places");
+      await putLens(page, "1968-01-01", "1969-12-31");
+      await page.reload();
+      t.step("/places with 1968 – 1969: “Copy link with this period”");
+      const copy = page.locator("main [data-lens-copy]").first();
+      await copy.waitFor({ timeout: 20_000 });
+      await page.evaluate(() => { window.__copied = null; navigator.clipboard.writeText = async (s) => { window.__copied = s; }; });
+      await copy.click();
+      const link = await until(() => page.evaluate(() => window.__copied), "the link to be copied");
+      const u = new URL(link);
+      t.expect(u.pathname === "/places" && u.searchParams.get("lens") === "1968..1969", "a link to /places?lens=1968..1969", link, LENS);
+      await until(async () => /Link copied/.test(await copy.innerText()), "the button to say “Link copied”");
+      t.step("all years; open the link");
+      await page.evaluate(() => localStorage.removeItem("vani-lens"));
+      await t.go(u.pathname + u.search);
+      await note.waitFor({ timeout: 15_000 });
+      const set = await storedLens(page);
+      t.expect(set?.from === "1968-01-01" && set?.to === "1969-12-31", "the link's period stored", JSON.stringify(set), LENS);
+      t.expect(/1968\s*–\s*1969/.test(await note.innerText()), "the note to name 1968 – 1969", await note.innerText(), LENS);
+      t.expect(!new URL(page.url()).searchParams.has("lens"), "the parameter gone from the address", page.url(), LENS);
+      t.step("Undo");
+      await note.getByRole("button", { name: "Undo" }).click();
+      const undone = await storedLens(page);
+      t.expect(!undone?.from && !undone?.to, "all years again", JSON.stringify(undone), LENS);
+      t.expect((await note.count()) === 0, "the note closed", String(await note.count()), LENS);
+      t.step("1972 – 1975 set; open /lectures?lens=1970-03..1970-05, Undo");
+      await putLens(page, "1972-01-01", "1975-12-31");
+      await t.go("/lectures?lens=1970-03..1970-05");
+      await note.waitFor({ timeout: 15_000 });
+      const months = await storedLens(page);
+      t.expect(months?.from === "1970-03-01" && months?.to === "1970-05-31", "1970-03-01 … 1970-05-31 stored", JSON.stringify(months), LENS);
+      await note.getByRole("button", { name: "Undo" }).click();
+      const back = await storedLens(page);
+      t.expect(back?.from === "1972-01-01" && back?.to === "1975-12-31", "1972 – 1975 put back", JSON.stringify(back), LENS);
+      t.step("/lectures?lens=abc: said, nothing changed");
+      await t.go("/lectures?lens=abc");
+      await note.waitFor({ timeout: 15_000 });
+      t.expect(/could not be read/.test(await note.innerText()), "the note to say the period could not be read", await note.innerText(), LENS);
+      const same = await storedLens(page);
+      t.expect(same?.from === "1972-01-01" && same?.to === "1975-12-31", "the lens unchanged", JSON.stringify(same), LENS);
+    },
+  },
 ];

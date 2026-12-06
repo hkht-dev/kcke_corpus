@@ -41,3 +41,9 @@ asks for `?who=<slug>`); one `who` per `whoSlug` in the generator (the person's 
 (rows per `whoSlug`, most first; 440 people), equal to a count of the rows of `qa/*.json`; `QaIndex.people` is in
 `src/lib/types.ts`. The Q&A rows are now read from the transcript text by the talk page's rules (15,661 rows). Your
 "one `who` per `whoSlug`" is not built: it is listed for the next index run in the hand-back.
+
+**index-b (second run, builder 3), 09:22 UTC: one `who` per `whoSlug` built** (in index-b's copy; into the real file after
+the "release 15 cut", into `public/index` at the next index run): every row of a person stands under the spelling the
+transcripts use most for that person (Puṣṭa Kṛṣṇa, Gurukṛpā, Ātreya Ṛṣi …) — not the page name, which for some people
+is taken from a letter's address without diacritics; 242 rows, 0 slugs with two spellings; `qa/index.json → people`
+unchanged.

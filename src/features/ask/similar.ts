@@ -9,6 +9,7 @@
  *     "how" count for almost nothing and "sannyāsī" for much;
  *   · a question is offered only when it shares at least half of the reader's question by that weight (the floor of the
  *     passages, COVER_FLOOR) and, when the reader's question has two words or more that count, at least two of them;
+ *     and only when it has five words or more (MIN_WORDS);
  *   · among those, the ranking is four fifths the shared words and one fifth related words (the meaning vectors of the
  *     two questions), the rule of the meaning search; one question per talk.
  *
@@ -89,7 +90,10 @@ export interface Similar {
 }
 
 const K1 = 1.2, B = 0.75;
-/** a question that shares at most this share of the questions with the word … (a word nearly every question has) */
+/** A question of fewer words is mostly an echo in the conversation ("They don't eat meat?", "Jumping on the moon?"):
+ *  it repeats the reader's words without asking what the reader asks, and his reply to it is a word or two. */
+const MIN_WORDS = 5;
+/** a question folded to its letters and digits: the same question recorded twice is offered once */
 const reduce = (s: string) => s.normalize("NFD").replace(/\p{M}+/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 
 /** The questions of the index most like the reader's: at most `limit`, closest first; none when none is close. */
@@ -114,7 +118,7 @@ export async function similarQuestions(terms: Term[], unknown: number, rows: num
       g.has.push(k);
     }
   });
-  const cands = [...got.entries()].filter(([, g]) => g.w / whole >= COVER_FLOOR && g.has.length >= need);
+  const cands = [...got.entries()].filter(([r, g]) => g.w / whole >= COVER_FLOOR && g.has.length >= need && bank.len[r] >= MIN_WORDS);
   if (!cands.length) return [];
   const maxLex = Math.max(...cands.map(([, g]) => g.lex)) || 1;
   const qv = embedRows(core.wv, rows);

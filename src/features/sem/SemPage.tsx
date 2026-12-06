@@ -559,7 +559,7 @@ function Passage({ ex, loading, failed }: { ex: Excerpt | null; loading: boolean
   if (!ex.parts.length) return null;
   return (
     <blockquote className="measure mt-3 font-serif text-[1.02rem] leading-relaxed text-muted" data-excerpt>
-      {ex.speaker && <span className="mr-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-faint" data-speaker>{ex.speaker}</span>}
+      {ex.speaker && <span className="label mr-1.5 font-sans" data-speaker>{ex.speaker}</span>}
       {ex.gapBefore[0] && <span aria-hidden className="text-faint">… </span>}
       {ex.parts.map((p, k) => (
         <Fragment key={k}>

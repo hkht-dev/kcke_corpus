@@ -1,6 +1,6 @@
 # Hand-back — talks-ui (talk list, talk page, Q&A page)
 
-**Status: done — 6 Dec 2026, 08:02 UTC (second builder, from 05:47 UTC; the first was stopped at 05:36 by a usage
+**Status: done — follow-up run done 6 Dec 2026, 09:39 UTC (see below); first hand-back 08:02 UTC (second builder, from 05:47 UTC; the first was stopped at 05:36 by a usage
 limit).** 19 findings: **18 fixed, 1 deferred** (A9c-13, with a plan). Each is recorded in
 `docs/audit/fix/status/talks-ui.jsonl` (the last line of an id counts), with what was done and how it was checked.
 
@@ -10,6 +10,44 @@ copy of the tree with stand-ins, used while others' half-written exports broke t
 real build works again at 07:48), checks `atlaslink.cjs`, `qascale2.cjs`, `trunc.cjs`, `reflow.cjs`, `qcard.cjs`, `qatalk.cjs`,
 `printcheck.cjs`, `placecheck.cjs`, `cvcheck.cjs`, `longtask.cjs`, `targets.cjs`, …; images and PDFs in `after/`.
 Ports 5302 (build of the tree) and 5303 (build of the tree at the start, for before/after) — both stopped.
+
+## Follow-up run — 6 Dec 2026, 08:57–09:39 UTC (scratch `/tmp/claude-0/s/494554464780/scratchpad/b/talks-ui/`)
+
+Asked by the coordinator: (1) the layout shift left on talk pages (kg-panel's note) under 0.01 at 1440 and 375 px;
+(2) after A10b-02's decision ("Talks & Letters"), no "Listen" left where nothing plays; (3) A9c-13 if there is time.
+
+**(1) Done.** Measured with `qa/cls.cjs` (Chromium, layout-shift observer, session windows, CDP "fast 4G" 150 ms /
+9 Mbit/s and unthrottled; QA server, which sends the indexes uncompressed). Three causes, not one:
+- the side column's cards came in one by one — "Same day" (days.json) above "Earlier / later" (lectures.json), and a
+  same-day letter's summary when letters.json came (740419_MW_HYDERABAD 0.0136, 760218_MW_MĀYĀPUR 0.0089);
+- the transcript was drawn in the fallback faces and re-flowed when the italic serif and the ṁ face arrived — those are
+  fetched only once a letter on screen needs them (680521_CONV_BOSTON 0.067 of 0.099);
+- the page was drawn 1.5 s after the transcript without the talk index (which on fast 4G comes about 3 s after it), so
+  the twin note, the class's verses and the cards came later (680521_CONV_BOSTON 0.030), and the song line
+  (`TalkSongs`, purports.json) came after the text on the 46 song-purport talks (690108_CONV_LOS_ANGELES 0.032–0.038).
+
+Fixed in `LecturePage.tsx`: the transcript's faces are asked for (`document.fonts.load`) as the page opens and the text is
+drawn once they are in (at most 1.2 s); the page waits for the talk index up to 4 s after the transcript (was 1.5 s) and
+for the song table; the side column's cards that need the days or the talks index, with the questions card and the
+stage 4 marker under them, come in together once both indexes are in (`sideIn`); a same-day letter holds its summary's two
+lines while letters.json loads (6,576 of 6,582 letters have a summary of about 150 letters: always two lines there).
+**After (final build), 11 talks × 2 widths, fast 4G and unthrottled: 1440 px 0.0000–0.0001, 375 px 0.0000–0.0004
+(all 44 runs under 0.001).** Before (start build kept as `dist0`), the same set: up to 0.099 at 1440 px and 0.038 at 375 px
+(the grace path depends on timing, so a second run of the old build gave 0.0323 / 0.0378 at most).
+Cost: on a first visit over a slow link the text can come up to ~2 s later (it waits for the index it used to skip);
+on a fast link no difference (1.47 vs 1.59 s to the transcript), and every later talk has the index already.
+New flow `audit-talk-shift` (in `scripts/qa/flows/audit-talks-ui.mjs`): talks, days, letters and song table held back
+1.5 / 2.5 / 4 / 2 s, sum of shifts < 0.01 on a talk with another talk and two letters on its day and on a song-purport
+talk — passes desktop (0.0001) and phone (0); fails on the start build (0.0131). Rechecked: audit-talk-questions,
+-more, -bar, -unknown, -print-talk-letter, 11.5-talks (7/7 desktop, 5/5 phone); smoke talks, talk, qa, missing-talk
+4/4 desktop dark, 16/16 phone light and dark; whole-tree type check 0 errors (09:38).
+
+**(2) Nothing to change.** No page of mine says "Listen", "play" or "hear" (grep over `src/features/lectures`); the talk
+page and the sheet name the recording's file in the archive and say the sound is not on this site. A10b-02 re-marked
+`fixed` with this note.
+
+**(3) A9c-13 stays deferred** (plan unchanged, below): it needs talks-text's `Transcript.tsx`, and `content-visibility`
+changes the very heights this run made steady — it should be built and measured with `audit-talk-shift` beside it.
 
 ## Where the first builder stopped (05:36 UTC) and what became of it
 
@@ -56,7 +94,7 @@ where it matters, often against the build of the start (port 5303) for before/af
   status line: talks-text gives each section an estimated intrinsic size from its word count; talks-ui makes `jump()`
   and `restore()` re-apply after the parts render, as the arrival already does; then Ctrl+F and print must be checked.
 
-Behaviour tests: `scripts/qa/flows/audit-talks-ui.mjs`, 8 flows (audit-talk-questions, audit-talk-atlas,
+Behaviour tests: `scripts/qa/flows/audit-talks-ui.mjs`, 8 flows, 9 since the follow-up run with audit-talk-shift (audit-talk-questions, audit-talk-atlas,
 audit-qa-place-person, audit-talk-more, audit-talk-bar, audit-talk-unknown, audit-talks-list-ways,
 audit-print-talk-letter) — 8/8 pass on the build of 07:48 and again on the final build of 07:59 (with 4.2-qa and
 14.10-asked: 10/10). The existing flows of my rows and of the pages I touched — 11.5-talks, 3.2-lens, 3.4-place, 4.2-qa,
@@ -110,15 +148,17 @@ Others' edits in my files, kept: talks-text's word shares and the rail's segment
 
 ## Requests answered
 
+(Follow-up run, 09:39 UTC: no new request to talks-ui; all eight in `requests/talks-ui--*` answered.)
+
 index-b A12-12 (06:54), sem A9d-09 (06:58), timeplace-places A3b-17 (06:57) and A3b-18 (07:28), songs A9a-06 (07:28,
 rechecked 07:55), search A4a-36 (07:28), letters-people A10b-06 (a note, nothing asked) and A10b-07 (built by the first
 builder: `/qa?who=<slug>`).
 
 ## For the coordinator / the owner
 
-- **Owner:** A10b-02 notes that the menu group is called "Listen & Letters" although no screen offered the recording;
-  the talk page now names the recording and says that the sound itself is not on the site. Whether the group keeps
-  the word "Listen" is a naming decision for the owner.
+- A10b-02: decided and applied ("Talks & Letters", shell-header); nothing left in talks-ui.
+- Release note: talk pages no longer move while they load (side column, faces, index, song line); on a slow first visit
+  the transcript may appear up to ~2 s later than before.
 - A9c-13 needs talks-text and talks-ui together (plan above); it is a performance upgrade, not a fault.
 
 ## Not checked

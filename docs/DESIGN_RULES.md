@@ -43,7 +43,10 @@ R1–R12). Whoever adds or changes a page follows these; a rule is changed here 
 - **R5 cards.** `.card` with `p-4` (item, stat) / `p-5` (default) / `p-6` (feature, chart). Shadows only `shadow-e1/e2/e3`.
   Tailwind's own steps are mapped onto them in `src/index.css` (`shadow-xs/sm` = e1, `md/lg` = e2, `xl/2xl` = e3, 6 Dec
   2026, audit A9d-07), so a stray `shadow-xl` follows the theme — but write the token. A list of many short rows is one
-  card with `divide-y` rows, not a card per row; a feature card does not grow past `p-6` at wider screens.
+  card with `divide-y` rows, not a card per row; a feature card does not grow past `p-6` at wider screens. The rule is
+  about elevation (how far a surface stands off the page): an inset ring drawn with `box-shadow: inset 0 0 0 1px …` (a
+  hollow marker, a pipeline cell, a highlight's ring) and the small light under the menu's 2 px current-page line and
+  dot are drawing, not elevation, and stay as they are.
 - **R6 buttons.** `.btn` (+ `btn-sm`, `btn-lg`). The primary action is `btn btn-primary` — ONE per view. Hand-made
   `bg-accent …` buttons go (list in D6). A row of equal actions ("Try it" ×28) is `btn btn-sm`, not primary.
 - **R7 selected state.** One look for "this option among its peers": the `.tab` look (accent text on `--accent-soft`).
@@ -82,7 +85,10 @@ R1–R12). Whoever adds or changes a page follows these; a rule is changed here 
   should glide asks for it (`scrollTo({ behavior: "smooth" })`). A control reached with the keyboard is scrolled clear of
   the sticky header, of a page's own sticky bar and of the phone tab bar (scroll margins on `:focus-visible`, WCAG
   2.4.11); a page that pins a bar of its own taller than about 7 rem gives its controls a larger `scroll-mt-*`. Audit
-  A9a-01, A13-01/02, A1a-21, A9b-04/05.
+  A9a-01, A13-01/02, A1a-21, A9b-04/05. With "reduce motion" nothing moves: `src/index.css` sets every transition and
+  animation to 0 s (not a short time), so a style change is in place at once and code that measures right after it
+  reads the new values; an animation still ends in its end state. A JS motion (framer-motion, a smooth `scrollTo`)
+  checks the setting itself. Never wait for `transitionend` — it does not fire for these readers.
 - **R15 print.** On paper the shell, `.no-print` and fixed layers are left out; a full-screen reading layer that is the
   text (verse focus and recitation modes) carries `.print-sheet` and prints in place; a page whose text is not from the
   BBT books names its own source with a `.print-credit` element (it replaces the closing BBT line). Audit A1a-19, A7a-14.

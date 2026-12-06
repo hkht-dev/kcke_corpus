@@ -102,7 +102,7 @@ function Snippet({ title, hint, code }: { title: string; hint: ReactNode; code: 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0 max-w-full">
-      <div className="mb-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-faint">{label}</div>
+      <div className="label mb-1.5">{label}</div>
       {children}
     </div>
   );
@@ -135,7 +135,7 @@ export function Configurator({ target, className }: { target: EmbedTarget; class
     <div className={cn("grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]", className)}>
       <div className="min-w-0">
         <div className="mb-2 flex items-center justify-between gap-3">
-          <div className="text-xs font-semibold uppercase tracking-[0.14em] text-faint">Live preview</div>
+          <div className="label">Live preview</div>
           <Segmented size="sm" aria-label="Preview on a white or a dark page" value={pageKey} onChange={setPage}
             options={[{ value: "light", label: "White page" }, { value: "dark", label: "Dark page" }]} />
         </div>

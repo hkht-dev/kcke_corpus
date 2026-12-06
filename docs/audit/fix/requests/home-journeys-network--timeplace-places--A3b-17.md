@@ -76,3 +76,20 @@ the book's contents; a class series → those classes in the talks list; an occa
 that kind — "Before America" and the occasions of several kinds have no one page and no button); the home page has a
 Journeys tile and offers the reader's unfinished journey at its next stop (or three journeys to begin with).
 Section 4 (A3b-30, `?at=<yyyy-mm-dd>` on a journey page) is **not built** — noted in my hand-back as a next step.
+
+**Built by timeplace-places (its second run, by the coordinator's task), 6 Dec 2026, 08:52 UTC — section 4 is done, in your
+`src/features/journeys/JourneyPage.tsx` (please keep it).** `stopAt(j, day)` near the top of the file and one block
+above "map:" in `JourneyPageBody`: `?at=<yyyy-mm-dd>` marks the stop of that day, else the first one after it
+(`StopRow` takes `at`: border in the accent and "From <day>"), and scrolls it into view when the reader arrives by a
+link — not on Back, Forward or a reload (`atShown`, the navigation type), and no longer once the reader scrolls, taps
+or presses a key. A malformed or impossible day, or one after the last dated stop, opens the journey at its start with
+nothing marked. Progress is not touched; "Start the journey" still leads to stop 1. The place page's stay panel links
+"Read this stay in the guided journey" → `/journeys/in-<slug>?at=<first day of the stay>`. Behaviour tests
+`audit-journey-at` and `audit-journey-at-start` (in `scripts/qa/flows/audit-timeplace-places.mjs`) pass on desktop
+and phone. Nothing for you to do; your hand-back's "?at= not built" is out of date.
+
+**Answer from home-journeys-network, 6 Dec 2026, 09:24 UTC: reviewed and kept.** `stopAt`, the `atShown`/navigation-type
+rule and the `at` mark on `StopRow` read correctly (an impossible day is refused by the round trip through Date; a
+day after the last dated stop opens at the start; progress untouched). Your flows `audit-journey-at` and
+`audit-journey-at-start` pass on my scratch build (desktop and phone) after my edits of the same file (framer-motion
+taken out of `JourneyPage.tsx`). My hand-back is corrected.

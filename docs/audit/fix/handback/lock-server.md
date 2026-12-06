@@ -3,7 +3,7 @@
 Package: the server lock, the data proxy, the database rules, the server lock suite and its mock login.
 Owns `lovable/**`, `supabase/**`, `scripts/release/{test_server_lock.sh,mock_login_backend.mjs,harness.mjs,harness.env.example}`.
 
-## State — finished (6 Dec 2026, 07:35 UTC)
+## State — finished (first run 6 Dec 2026, 07:35 UTC; second run 09:14 UTC, below)
 
 All 26 findings have a status line: **4 fixed · 6 partly · 10 needs-owner · 6 deferred** (`slice.py lock-server --open`
 shows only the six `partly`). Requests to lock-server: all three answered.
@@ -14,6 +14,42 @@ shows only the six `partly`). Requests to lock-server: all three answered.
 | partly | A15-13 (refusal page for people; Download buttons → provenance, pipeline), A8a-09 (attempt limit; e-mail form → owner §4), A8a-04 (server + database suites; browser suite → gate-client), A15-07 (mock keeps rows; browser flow → qa-flows), O-01 (frame-ancestors + Permissions-Policy; full CSP deferred), A8a-10 (dialog wording → gate-client) |
 | needs-owner | A8b-01 (decision 1: private repository + token), A7b-14, A8a-07, A8a-12, A8a-13, A8b-13 (database update 0005), O-03 (look at the injected picture; code prepared), O-04 (host build files), A15-15 (Lovable's src/server.ts), A10e-20 (decision 10) |
 | deferred | A9c-10, A7b-36, A8a-19, A8a-20, A8a-21, A8b-25 (plans in the status lines) |
+
+## Second run (6 Dec 2026, from 08:47 UTC) — the improvements after the independent security review
+
+**Stopped at / in progress:** nothing; see the Log at the end. The earlier second-run session (another account, ended
+about 08:25 UTC) had already put most of it in the tree; this run checked each item on the present code, closed the gaps
+and ran both lock suites.
+
+| Item | Where | State |
+|---|---|---|
+| Our own neutral link-preview picture on **every** address, not only `/` | `lovable/overlay/src/vani/public-head.ts` (title, one sentence, the app icon `/icons/icon-512.png` at the page's absolute address, `twitter:card` summary), used by `routes/__root.tsx` (every page), `routes/index.tsx` and the server lock's refusal page (`server/access.ts`) | done; server suite checks `/`, a verse, a letter that does not exist, an unknown address and the refusal page |
+| The order rule of the database files | every file's header (0001, **0002 added in this run**, 0003, 0004, `docs/owner/0005_lock_rules.sql`); `docs/OWNER_STEPS_LOCK_SERVER.md` §2; `docs/LOVABLE_SUPABASE.md` §8 | done; `test_rules.sh` re-runs 0001/0002 after 0005 and 0003 out of order, and (new) checks that each file states the rule |
+| A version salt in the edge-cache key | `server/data-proxy.ts` `EDGE_CACHE_VERSION = 2` in the synthetic key `/__vani-data/v2/<scope>/…` (raise it whenever what the proxy stores changes) | done; server suite: a copy kept under an older key is not served, the proxy's own key is, stage 4 from the edge cache has no address |
+| A warning for a too-short dedicated secret | `server/access.ts` `config()`: a `VANI_ACCESS_SECRET` under 32 characters is not used (the derived key signs), logged once per instance, never the value; `.env.example`, `LOVABLE_SUPABASE.md` §5 say so | done; server suite: derived pass accepted, the log line once, the value never |
+| Loud headers on test-only SQL | `supabase/tests/{supabase_shim,seed,checks}.sql`: a boxed "TEST FILE — NEVER RUN IT ON SUPABASE …" header, and a guard that stops at the first statement unless `vani.rules_test = 'throwaway'` | done; `test_rules.sh` §0: each stops at once and changes nothing without the marker, and (new) each carries the header in its first lines |
+
+Also fixed in this run (the suite's own faults, found by running it on a copy made with `--no-pin`):
+- `mock_login_backend.mjs`: the GitHub stand-in took the ref as one path segment, so a copy that follows the data
+  branch (`claude/kind-dirac-nvp8a3`, with a slash) got 404 for every file; the path now starts at the first
+  `public/` or `data/stage4/` after the ref. `test_server_lock.sh`: the matching log check accepts a ref with slashes,
+  and `WANT_REF=$(grep …)` no longer ends the script under `pipefail` when `data-ref.ts` names no commit.
+- No new supabase migration: 0005 stays prepared in `docs/owner/` (owner steps §2); the 0002 change is a comment.
+- Foreign files (small exact edits): `docs/RELEASING.md` (counts 162 → 188 server checks, 100 → 119 database checks).
+
+**Checked (exactly):** throwaway Lovable copy `/tmp/claude-0/s/494554464780/scratchpad/b/lock-server/v-atlas` (tar copy
+of /home/user/v-atlas, its `.git` copied, node_modules linked; `node lovable/apply_overlay.mjs <copy> --no-install`,
+once `--no-pin`, once `--data-ref <HEAD>`); `bunx vite build` and `bunx tsc --noEmit` → exit 0.
+`WORK_DIR=<scratch>/work-srv PORT_BASE=5600 bash scripts/release/test_server_lock.sh <copy>/.output` → **188 passed,
+0 failed** (both the unpinned and the pinned copy; the pinned one checks `x-data-ref` = the commit).
+`WORK_DIR=<scratch>/pgtest bash supabase/tests/test_rules.sh` → **119 passed, 0 failed**; `SKIP_0005=1` → 61 failed
+(the faults 0005 closes). Browser lock suite
+`LOVABLE_DIR=<copy> WORK_DIR=<scratch>/work-lock PORT_BASE=5600 bash scripts/release/locktest.sh` → browser suite **67
+passed, 0 failed**, without the pass cookie **7 passed, 0 failed**, flows behind the lock 11/11, smoke behind the lock
+130/131 — the one was `/ask`, whose route another builder registered in `src/components/Site.tsx` at 08:57, after my
+copy was made (08:48), while the tree's smoke list already named it; re-run on a fresh overlay with
+`SMOKE_ONLY="=/ask,/verse,/me"` → RESULT **74 passed, 0 failed**, flows 11/11, smoke 11/11 (`/ask` ok). Final server
+suite on that fresh build: **188 passed, 0 failed**; `bunx tsc --noEmit` in the copy → exit 0.
 
 ## What is in the repository
 
@@ -96,3 +132,11 @@ The owner's six sections (above all §1 and §2); then A8a-19 (immediate block) 
 - 07:00 0005 written and tested on a scratch PostgreSQL (100/100; 59 faults without it); 0001 order fix.
 - 07:20 page headers, preview picture, stand-in rows, data headers (release-ops' request); 162/162; requests answered.
 - 07:35 every finding marked; data server and scratch database stopped; hand-back complete.
+- 08:47 second run (this account) start: scratch /tmp/claude-0/s/494554464780/scratchpad/b/lock-server, PORT_BASE 5600.
+  Found the five review items in the tree from the earlier second-run session; checked each.
+- 08:50 suite faults with an unpinned copy fixed (GitHub stand-in ref with a slash; WANT_REF under pipefail); 188/188.
+- 08:52 0002 order-rule header; test_rules.sh checks the order rule in every database file and the test files' header;
+  119/119 (SKIP_0005: 61 failed). RELEASING.md and owner steps counts.
+- 09:02 locktest 67/0, 7/0, flows 11/11, smoke 130/131 (/ask registered after my copy); re-run with /ask 74/0, smoke 11/11.
+- 09:13 final server suite 188/188; servers stopped (the suites stop their own); hand-back complete.
+

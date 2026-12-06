@@ -14,6 +14,9 @@ export type GuardedEntry = SyncEntry & {
   byFolder?: Record<string, { added?: number; changed?: number; removed?: number }>;
   unexpected?: Unexpected[];
   before?: Record<string, number>;
+  /** every path of the sync and the ids that changed inside the files: a file next to the change log, path relative to it
+   *  (index/changes/{stage}-{time}.json, written by scripts/mirror_tool.py since 6 December 2026) */
+  detail?: string;
 };
 
 /** The exceptions of one sync, as What's new shows them under the sync (also for the Technical details of /pipeline). */

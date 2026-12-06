@@ -56,3 +56,35 @@ home/Home, pipeline/embeds, embed/EmbedPage, sem/SemPage, sem/ui (KindBadge colo
   should be rechecked on the release copy.
 - Seen, not mine: on /lectures, after a kind chip is chosen, the other chips are dimmed with `opacity-60` (4.04:1 text,
   2.74:1 count in dark) — talks-ui's YearCategoryChart.
+
+## Follow-up run (6 Dec 2026, from 08:58 to 09:15 UTC)
+Scratch `/tmp/claude-0/s/494554464780/scratchpad/b/design-ui/` (`mktree.sh` copies the tree for private builds;
+probes `probe_crumbs.cjs`, `probe_cls.cjs`, `probe_sing.cjs`, `probe_look.cjs`); server on port 5536.
+**Now (17): fixed 10 (A2a-05 among them, closed 08:30 with kg-panel's and sem's work), partly 4 (A9d-05, A9d-06, A9c-22, A10a-11), deferred 3.**
+- **A9b-31 → fixed.** `useModal(open, onClose, panel, { back: false })`: the hook adds no history entry (for a layer
+  with its own step, like `?sing=1`). The sing-along (`songs/SingAlong.tsx`, small exact edits) is on it: portal on
+  body, page behind inert; its keys, wake lock and `?sing=1` step unchanged. Flows 13.3-singalong and
+  audit-songs-singalong-keys pass on desktop and phone; probe: Tab stays inside (40 presses), Esc closes and gives
+  focus back, phone Back closes, a second Back leaves the song. QuoteCard was moved by highlights. Own traps left by their
+  owners' choice: the shortcuts help (shell-features) and the verse focus/recitation sheets (reader-verse A9b-03).
+- **A9d-11 → fixed.** Every figure tile the finding named is on `<Stat>` or was judged a title-led navigation card
+  with the number in ink (songs, home tiles; design-ui agrees, answered in the songs request). Home figures 21/21 ink.
+- **A9d-18 → fixed.** Every option among peers has the .tab look; show/hide legends are R7's second pattern.
+- **A9d-06 partly:** 17 hand-written uppercase strings in 14 files (was 56 in 31, 47 in 28 at the last run). This run:
+  12 one-line edits onto .label / .eyebrow (Shortcuts, TimeLens, pipeline/embeds, WhatsNew, Configurator, EmbedPage,
+  Transcript, SemPage). What is left is listed by kind in the status line (images, badges, date stamps, embeds, the gate file).
+- **A9d-05 partly:** 15 hand-made headings (was 41, then 35). Listed with reasons in the status line.
+- **A9c-22 partly:** the boot-time start waits on A15-01's chunk groups (owner's yes), as shell-features measured.
+- **A10a-11 partly:** every sibling in the record is fixed; left: /compare/:id offered by talks (talks-ui) and A10a-21.
+- **A1b-08 (reader-verse's), the breadcrumb part:** `PageHeader`'s trail has `max-sm:gap-y-6` — on a phone, rows that
+  wrap are 44 px apart, so every link keeps a whole 44 px band (two-row trails /verse/SB_2_01_000 and
+  /verse/CC_MADHYA_20_108 measured 44 px per link; was 32 / 36). Desktop unchanged. Written in
+  `requests/design-ui--coordinator--breadcrumbs.md`; reader-verse's finding can close.
+- **A1a-03 (reader-verse's), /read:** reader-books fixed the tile layout in `Library.tsx` (08:58, container-query
+  grid). A shared `Stat fit` option was started for it and taken out again (not needed). Measured /read: 0.0012 at
+  1440, 0.0026 at 768, 0.008 at 375 (was 0.002 / 0.04 / 0.088). Note in `requests/reader-books--reader-verse--A1a-03.md`.
+- **Foreign files edited this run:** songs/SingAlong, shell/Shortcuts, shell/TimeLens, pipeline/embeds,
+  provenance/WhatsNew, embed/Configurator, embed/EmbedPage, lectures/Transcript, sem/SemPage.
+- **Requests answered:** songs--design-ui--A9b-31 (done), songs--design-ui--A9d-11 (agreed), explore--design-ui--A9d-11 (closed).
+- **Page test:** `smoke.mjs --only` /embed, a song (+ ?sing=1), /verse/SB_2_01_000, a talk, /meaning (with their sub-addresses), dark, phone: 22/22 (load ~44 on the machine). Server on 5536 stopped.
+- **Not checked:** WebKit/Firefox; the locked build (no gate file touched; useModal's change is opt-in); Windows forced colours.

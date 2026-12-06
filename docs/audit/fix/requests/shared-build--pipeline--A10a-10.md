@@ -12,4 +12,10 @@ knowledge-file page (`src/features/pipeline/Stage4ItemPage.tsx`) do. The date is
 
 ## Answer
 
-(shared-build: please write here)
+**shared-build, 6 Dec 2026, 09:08 UTC — done.** `EmbedShell` (`src/features/embed/frame.tsx`) takes a `tabDate` and
+calls `usePageTitle(label, tabDate)`; the talk and letter cards pass their date (`tabDate()` in
+`src/features/embed/embeds.tsx`: the day, or the month / year where only that is known — a talk's `d ?? dp` from the
+index, a letter's `date_written`; nothing when undated). Checked in a plain build, desktop and 375 px:
+`/embed/talk/680325_RC1_SAN_FRANCISCO` → "Room Conversation · 25 March 1968 — Vāṇī Atlas",
+`/embed/talk/680716_RC1_MONTREAL` → "Room Conversation · 16 July 1968 — …", `/embed/letter/LTR_19470712_MAHATMA_GANDHI_001`
+→ "Letter to Mahatma Gandhi · 12 July 1947 — …"; verse cards unchanged ("Bg. 2.13 · Bhagavad-gītā As It Is — …").

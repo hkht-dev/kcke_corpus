@@ -2,9 +2,11 @@
    a tap, or by the page itself at a steady pace the singer sets. The screen is kept awake where the browser allows.
    Nothing here adds to the text: the refrain shown again after a stanza (on request) is marked as a repetition. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useReducedMotion } from "framer-motion";
 import { ChevronDown, ChevronUp, Languages, Minus, Play, Plus, Rabbit, Repeat, Square, Turtle, X } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { useModal } from "@/components/ui";
 import { SING_SCALE, SING_TEMPO, lyricLinkOf, trLinkOf, useSongPrefs, type SongCanon, type Stanza, type VerseAuthority } from "./lib";
 import { Lotus } from "./parts";
 import { SingStanza, type SingRefrain } from "./stanza";
@@ -17,7 +19,6 @@ type WakeLockNavigator = Navigator & { wakeLock?: { request: (t: "screen") => Pr
 const READ_LINE = 0.28;
 /** Tempo 1 … 9 in lyric lines a minute: a line of a bhajan, sung and answered, takes between four and thirty seconds. */
 const LINES_A_MINUTE = [2, 3, 4, 5, 6, 8, 10, 12, 15];
-const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** What the "repeat" setting shows again after every stanza: the lines the file itself marks as a refrain; where it
  *  marks none, the first stanza — the singer's choice, as many of these songs are sung, and named as what it is. */
@@ -97,20 +98,14 @@ export function SingAlong({ title, author, stanzas, canon, authority, sourceUrl,
     return () => cancelAnimationFrame(raf);
   }, [playing, singTempo, singScale]);
 
-  // keys, focus, the page behind, the screen
+  // focus in and kept in, Escape, the page behind inert and still, focus back on close: the shared modal (A9b-31); the
+  // view keeps its own history step (?sing=1), so the hook adds none
+  useModal(true, onClose, box, { back: false });
+
+  // the view's own keys, the screen
   useEffect(() => {
-    const el = box.current;
     const onKey = (e: KeyboardEvent) => {
       const v = live.current;
-      if (e.key === "Escape") { e.preventDefault(); v.onClose(); return; }
-      if (e.key === "Tab" && el) {
-        const items = Array.from(el.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((x) => x.getClientRects().length > 0);
-        if (!items.length) return;
-        const first = items[0], end = items[items.length - 1], at = document.activeElement;
-        if (e.shiftKey && (at === first || !el.contains(at))) { e.preventDefault(); end.focus(); }
-        else if (!e.shiftKey && (at === end || !el.contains(at))) { e.preventDefault(); first.focus(); }
-        return;
-      }
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       const onControl = e.target instanceof Element && !!e.target.closest("button, a[href], [role='button']");
       if (e.key === " " && onControl) return;                                  // on a control, Space presses the control
@@ -130,10 +125,6 @@ export function SingAlong({ title, author, stanzas, canon, authority, sourceUrl,
       if (done) e.preventDefault();
     };
     document.addEventListener("keydown", onKey);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const before = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    el?.focus({ preventScroll: true });
     let lock: WakeLockLike | null = null; let gone = false;
     const awake = () => {
       if (gone || document.visibilityState !== "visible") return;
@@ -145,16 +136,14 @@ export function SingAlong({ title, author, stanzas, canon, authority, sourceUrl,
       gone = true;
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("visibilitychange", awake);
-      document.body.style.overflow = overflow;
       void lock?.release().catch(() => undefined);
-      if (before?.isConnected) before.focus({ preventScroll: true });
     };
   }, [setSingEnglish, setSingRepeat, setSingScale, setSingTempo]);
 
   const icon = "btn btn-icon";
   const toggle = (on: boolean) => cn("tab max-sm:min-h-11 max-sm:min-w-11 max-sm:justify-center max-sm:px-2", on && "is-active");
   const atMin = singScale <= SING_SCALE.min + 1e-6, atMax = singScale >= SING_SCALE.max - 1e-6;
-  return (
+  return createPortal(
     <div ref={box} role="dialog" aria-modal="true" aria-label={`Sing along: ${title}`} tabIndex={-1} className="fixed inset-0 z-[80] overflow-y-auto overflow-x-hidden bg-bg text-ink outline-none">
       <div className="sticky top-0 z-10 flex items-center gap-2 border-b border-line bg-bg/95 px-3 py-2 backdrop-blur sm:px-5">
         <div className="min-w-0 flex-1">
@@ -204,6 +193,7 @@ export function SingAlong({ title, author, stanzas, canon, authority, sourceUrl,
           </button>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

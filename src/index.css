@@ -492,8 +492,13 @@
 ::view-transition-old(site-header), ::view-transition-old(site-tabbar) { display: none; }
 ::view-transition-new(site-header), ::view-transition-new(site-tabbar) { animation: none; }
 
+/* Less motion: nothing moves at all. Durations and delays are 0 s, not a short time: a transition of 0 s is not started,
+   so a change of style is in place at once and code that measures right after it reads the new values (a 0.01 ms
+   transition still reported the old ones for that moment). An animation of 0 s still applies its end state (fill mode)
+   and still fires animationend, so anything that waits for its end state still gets it. No code of the site waits for
+   transitionend (none fires now). */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
   .aurora::before, .skeleton { animation: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

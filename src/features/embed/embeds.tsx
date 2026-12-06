@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useChapterTitle, useDays, useLecture, useLectureMap, useLectures, useLetter, usePlaces, useStats, useVerse, useVerseChapter } from "@/lib/data";
 import { BOOK_TITLES, catLabel, divisionKey, divisionLabel, fmtDate, to, verseBook } from "@/lib/refs";
-import type { RawTurn } from "@/lib/types";
+import { nameKey, parseTalk, showsName, voicesOf, type Turn } from "@/features/lectures/lib";
 import { CardFoot, CardHead, CardMessage, CardSkeleton, EmbedShell, Md, Ornament, TONE, useEmbedOpts, type FrameOpts } from "./frame";
 import { MONTHS, canonVerseId, coveringId, dayNumber, excerpt, guessCol, isFullDate, monthDay, monthDayLabel, pickDaily, refLabel, type VerseLayer } from "./lib";
 
@@ -14,6 +14,16 @@ const AUTHOR = "His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda";
  *  (isBengali in features/reader/lib, repeated here so the frame does not load the reader's helpers). */
 const isBengali = (s: string) => /[ঀ-৿]/.test(s);
 const dateLabel = (d: string | null | undefined) => (isFullDate(d) ? fmtDate(d) : d ? d.replace(/-00/g, "") : "Undated");
+/** What the tab adds after a talk's or a letter's title (440 talks are called "Room Conversation"), as the reading pages
+ *  do: the day, or the month or year where only that is known (00 in the date = not known); nothing when undated. */
+function tabDate(d: string | null | undefined): string | null {
+  // "1968-03-25", or a partial "1968-03" / "1968" / "1968-03-00" / "1968-00-00"
+  const m = /^(\d{4})(?:-(\d\d)(?:-(\d\d))?)?$/.exec((d ?? "").trim());
+  if (!m || m[1] === "0000") return null;
+  if (!m[2] || m[2] === "00") return m[1];
+  if (!m[3] || m[3] === "00") return /^(0[1-9]|1[0-2])$/.test(m[2]) ? fmtDate(`${m[1]}-${m[2]}-01`, { year: "numeric", month: "long" }) : m[1];
+  return isFullDate(d) ? fmtDate(d) : m[1];
+}
 const dot = <span className="px-1.5 text-faint" aria-hidden>·</span>;
 
 /* ───────────────────────────── verse ───────────────────────────── */
@@ -123,7 +133,7 @@ export function EmbedLetter() {
   }, [d, m, c]);
   const to_ = m?.recipient_name?.trim();
   return (
-    <EmbedShell id={id} opts={opts} tone={opts.accent ? "var(--accent)" : "var(--c-letters)"} label={to_ ? `Letter to ${to_}` : "Letter"} shown={!q.isLoading && !!d && !!body}>
+    <EmbedShell id={id} opts={opts} tone={opts.accent ? "var(--accent)" : "var(--c-letters)"} label={to_ ? `Letter to ${to_}` : "Letter"} tabDate={tabDate(m?.date_written)} shown={!q.isLoading && !!d && !!body}>
       {q.isLoading ? <CardSkeleton compact={c} lines={6} /> : !d || !body ? (
         <>
           <CardMessage compact={c} title="This letter could not be found">No letter file matches “{id}”.</CardMessage>
@@ -146,17 +156,25 @@ export function EmbedLetter() {
 
 /* ───────────────────────────── talk ───────────────────────────── */
 
-/** The first turns of a segment, within a character budget. */
-function openingTurns(turns: RawTurn[], budget: number): { speaker: string; text: string; own: boolean }[] {
-  const out: { speaker: string; text: string; own: boolean }[] = [];
+interface ShownTurn { speaker: string; text: string; own: boolean; name: boolean }
+/**
+ * The first turns of a segment, within a character budget — read from the transcript's own speaker marks (parseTalk,
+ * as the talk page reads them), never from the conversion's inferred `speaker_turns`. Words the transcript marks for
+ * no one carry no name; in a talk with more than one voice they say so, as the talk page does.
+ */
+function openingTurns(turns: Turn[], budget: number, dialogue: boolean): ShownTurn[] {
+  const out: ShownTurn[] = [];
   let used = 0;
+  let prev: string | null = null;
   for (const t of turns) {
     const left = budget - used;
     if (out.length >= 5 || (out.length > 0 && left < 90)) break;
-    const text = (t.text ?? "").trim();
+    // the transcript's heading over a Hindi rendering is nobody's words
+    const text = t.blocks.filter((b) => b.t !== "head").map((b) => (b.t === "verse" ? b.lines.join(" / ") : b.text)).join(" ").replace(/\s+/g, " ").trim();
     if (!text) continue;
     const ex = excerpt(text, Math.max(left, 90));
-    out.push({ speaker: t.speaker || "Speaker", text: ex.text, own: !!t.is_authoritative_teaching || /prabhup/i.test(t.speaker ?? "") });
+    out.push({ speaker: t.isP ? "Śrīla Prabhupāda" : t.speaker, text: ex.text, own: t.isP, name: showsName(t, prev, dialogue) });
+    prev = nameKey(t.speaker);
     used += ex.text.length;
     if (ex.cut) break;
   }
@@ -183,20 +201,21 @@ export function EmbedTalk() {
   const segs = lec?.segments ?? [];
   const wanted = seg ? segs.find((s) => s.segment_index === seg) : undefined;
   const s = wanted ?? segs[0];
-  const turns = useMemo(() => {
+  const parsed = useMemo(() => (lec ? parseTalk(lec.segments ?? []) : []), [lec]);
+  const dialogue = useMemo(() => voicesOf(parsed).length > 1, [parsed]);
+  const turns = useMemo((): ShownTurn[] => {
     if (!s) return [];
     const budget = c ? 340 : 640;
-    const t = openingTurns(s.speaker_turns ?? [], budget);
-    return t.length ? t : s.text ? [{ speaker: "", text: excerpt(s.text, budget).text, own: true }] : [];
-  }, [s, c]);
-  const solo = new Set(turns.map((t) => t.speaker)).size <= 1;
+    return openingTurns(parsed[segs.indexOf(s)] ?? [], budget, dialogue);
+  }, [s, c, parsed, segs, dialogue]);
   const cat = stub?.cat && stub.cat !== "unknown" ? stub.cat : lec?.lecture_category_type;
   const title = stub?.t || lec?.lecture_title || "Talk";
   const date = stub?.d ?? lec?.date_iso;
+  const when = tabDate(stub ? (stub.d ?? stub.dp) : lec?.date_iso);
   const place = stub?.loc ?? lec?.location;
   const col = stub?.col ?? guessCol(id);
   return (
-    <EmbedShell id={id} opts={opts} tone={opts.accent ? "var(--accent)" : "var(--c-lectures)"} label={title} shown={!loading && !!lec}>
+    <EmbedShell id={id} opts={opts} tone={opts.accent ? "var(--accent)" : "var(--c-lectures)"} label={title} tabDate={when} shown={!loading && !!lec}>
       {loading ? <CardSkeleton compact={c} lines={6} /> : !lec ? (
         <>
           <CardMessage compact={c} title="This talk could not be found">No lecture or conversation matches “{id}”.</CardMessage>
@@ -216,8 +235,10 @@ export function EmbedTalk() {
             <div className={cn(c ? "space-y-2" : "space-y-3")}>
               {turns.map((t, i) => (
                 <div key={i}>
-                  {!solo && t.speaker && <div className={cn("text-[11px] font-semibold uppercase tracking-[0.14em]", t.own ? TONE : "text-faint")}>{t.speaker}</div>}
-                  <p className={cn("font-serif [text-wrap:pretty]", t.own ? "text-ink" : "text-muted", c ? "text-[0.95rem] leading-relaxed" : "text-[1.08rem] leading-[1.7]")}><Md text={t.text} /></p>
+                  {t.name && (t.speaker
+                    ? <div className={cn("text-[11px] font-semibold uppercase tracking-[0.14em]", t.own ? TONE : "text-faint")}>{t.speaker}</div>
+                    : <div className="text-[11px] italic text-muted">Speaker not marked in the transcript</div>)}
+                  <p className={cn("font-serif [text-wrap:pretty]", t.own || !t.speaker ? "text-ink" : "text-muted", c ? "text-[0.95rem] leading-relaxed" : "text-[1.08rem] leading-[1.7]")}><Md text={t.text} /></p>
                 </div>
               ))}
             </div>

@@ -271,7 +271,9 @@ function dataRequest(req, res, url) {
   let inRepo;
   if (github) {
     if (verdict !== "expected") return plain(404, "404: Not Found");                    // a private repository, as GitHub answers
-    const m = /^\/__github\/[^/]+\/[^/]+\/[^/]+\/(.+)$/.exec(url.pathname);            // /<owner>/<repo>/<ref>/<path in the repository>
+    // /<owner>/<repo>/<ref>/<path in the repository>; a ref may hold slashes (a branch such as claude/…, which a copy
+    // made with --no-pin follows), so the path starts at the first public/ or data/stage4/ after the ref
+    const m = /^\/__github\/[^/]+\/[^/]+\/[^/]+(?:\/[^/]+)*?\/((?:public|data\/stage4)\/.+)$/.exec(url.pathname);
     inRepo = m?.[1] ?? "";
   } else {
     const rest = url.pathname.slice("/__origin/".length);                              // the site layout

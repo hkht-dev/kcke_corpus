@@ -19,14 +19,15 @@ import { useHlSync } from "@/features/highlights/sync";
 import { ensureStyle } from "@/features/highlights/paint";
 import { Ring } from "./Ring";
 import { DayBars, Heatmap, SectionBars, type DayPoint } from "./charts";
-import { deviceStorage, fmtBytes, KEPT_MAX, offlineSupported, OFFLINE_BOOKS, readOfflineMeta, removeBookOffline, saveBookOffline, verifyOffline, type DeviceStorage, type OfflineBook, type OfflineInfo } from "./offline";
+import { clearKept, deviceStorage, fmtBytes, KEPT_MAX, offlineSupported, OFFLINE_BOOKS, readOfflineMeta, removeBookOffline, saveBookOffline, verifyOffline, type DeviceStorage, type OfflineBook, type OfflineInfo } from "./offline";
 import { addDays, dayKey, DEVICE_TRACES, fmtDur, fmtLeft, fmtLong, kindMeta, SAVED_GROUPS, SECTION_META, savedKey, useProgress, useSaved, useTime, useTodayKey, type DayTime, type SavedGroup, type SavedItem, type Section } from "./store";
 import { dateOfId, places, readLast, streaks, tidyTitle, totals } from "./stats";
 import { buildExport, downloadJson, summarise } from "./mydata";
 import { Backup } from "./Backup";
-import { accessRequired, signOut, useAccess } from "./access";
+import { accessRequired, canLeave, deleteMyAccount, signOut, useAccess } from "./access";
 import { displayName, useSession } from "./supabase";
 import { deleteAllData, syncNow, useSyncStatus, type DeleteResult } from "./sync";
+import { ContinueElsewhere } from "@/features/plans/Continue";   // plans (U9): the place left on another device
 
 const VERSE_BOOKS = ["BG", "SB", "CC", "ISO", "NOI"] as const satisfies readonly VerseBook[];
 /** Buttons of this page: the shared look, and a full 44 px target on phones (design rule R12). */
@@ -173,6 +174,7 @@ export default function MePage() {
         </motion.div>
       )}
 
+      <ContinueElsewhere className="mt-4" />{/* plans (U9): "You stopped on your Mac …", only when that is newer than anything read here */}
       <Card id="year" i={5} className="mt-4" title="Your year" hint="Each square is a day; the deeper the colour, the closer you came to your daily goal.">
         <Heatmap days={days} goalMinutes={goal} />
       </Card>
@@ -463,6 +465,8 @@ function ProgressSection() {
     }),
     { key: "lectures", title: "Talks", href: to.lectures(), read: n("lectures"), total: m?.counts.lectures, unit: "talks", color: "var(--c-lectures)" },
     { key: "letters", title: "Letters", href: to.letters(), read: n("letters"), total: m?.counts.letters, unit: "letters", color: "var(--c-letters)" },
+    // songs are recorded since me-data's pass (progress set `songs`, song ids as in /songs/<id>)
+    { key: "songs", title: "Songs", href: to.songs(), read: n("songs"), total: m?.counts.songs, unit: "songs", color: "var(--c-songs)" },
     ...started.map((code) => {
       const info = m?.proseBooks.find((p) => p.code === code);
       return { key: `p:${code}`, title: info?.title ?? code, href: to.proseBook(code), read: n(`p:${code}`), total: info?.chapters, unit: "chapters", color: "var(--c-books)" };
@@ -527,6 +531,18 @@ function OfflineSection() {
     finally { setBusy(null); void deviceStorage().then(setDevice, () => undefined); }
   };
   const remove = async (book: OfflineBook) => { await removeBookOffline(book); setMeta(readOfflineMeta()); void deviceStorage().then(setDevice, () => undefined); };
+  // "Clear": the texts, lists and search files kept from reading go; the app itself and the books saved above stay
+  const [clearing, setClearing] = useState<"idle" | "working" | "done">("idle");
+  const clearNote = useRef<HTMLSpanElement>(null);
+  const clear = async () => {
+    setClearing("working");
+    try { await clearKept(); } finally {
+      const d = await deviceStorage().catch(() => null);
+      if (d) setDevice(d);
+      setClearing("done");
+      requestAnimationFrame(() => clearNote.current?.focus()); // the button is gone: focus goes to the sentence that replaced it
+    }
+  };
   const kept = device?.keptPages ?? null; const used = device?.usage ?? null;
   return (
     <Card id="offline" i={10} title="Read offline" hint={`Pages you open are kept for offline reading automatically (the most recent ${nf(KEPT_MAX)}). The three short scriptures can be saved whole.`}>
@@ -559,10 +575,19 @@ function OfflineSection() {
       )}
       {error && <p className="mt-3 text-sm text-muted" role="alert">{error}</p>}
       {supported && (kept !== null || used !== null) && (
-        <p className="mt-3 text-xs text-muted">
-          {kept !== null && <>On this device now: <span className="tabular-nums text-ink">{pl(kept, "text", "texts")}</span> you opened, kept for offline reading. </>}
-          {used !== null && <>This site uses <span className="tabular-nums text-ink">{fmtBytes(used)}</span> of the browser&rsquo;s storage here.</>}
-        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted">
+          <p className="min-w-0 flex-1 basis-full sm:basis-auto">
+            {kept !== null && <>On this device now: <span className="tabular-nums text-ink">{pl(kept, "text", "texts")}</span> you opened, kept for offline reading. </>}
+            {used !== null && <>This site uses <span className="tabular-nums text-ink">{fmtBytes(used)}</span> of the browser&rsquo;s storage here.</>}
+          </p>
+          {clearing === "done" && !kept ? (
+            <span ref={clearNote} tabIndex={-1} role="status" className="inline-flex items-center gap-1 outline-none"><Check className="size-3.5 text-accent" />Cleared. The books saved above stay.</span>
+          ) : kept ? (
+            <button type="button" className={BTN} disabled={clearing === "working" || !!busy}
+              aria-label={`Clear the ${pl(kept, "text", "texts")} kept for offline reading`} title="Removes the texts kept from your reading; the books saved above stay"
+              onClick={() => void clear()}><Trash2 className="size-4" />{clearing === "working" ? "Clearing…" : "Clear"}</button>
+          ) : null}
+        </div>
       )}
       {!import.meta.env.PROD && supported && <p className="mt-3 text-xs text-faint">Offline reading is active on the published site; in development the files are saved but not served offline.</p>}
     </Card>
@@ -821,6 +846,59 @@ const RESULT: Record<DeleteResult["remote"], (error?: string) => string> = {
   partial: (e) => `Everything but your highlights was deleted, here and in your account. The highlights could not be deleted from the account${e ? ` (${e})` : ""} and are still here; try again when you are online.`,
   failed: (e) => `Nothing was deleted: the account could not be reached${e ? ` (${e})` : ""}. Try again when you are online.`,
 };
+/**
+ * "Delete my account" (finding A8b-13, request of lock-server): the account, the access to the library and everything
+ * saved in it go (delete_my_account, docs/owner/0005_lock_rules.sql); then this device is signed out the way a removed
+ * account is — nothing is synced, nothing of it stays. Offered only on the locked site to a signed-in member, and only
+ * while the database has not answered that it cannot do it yet (0005 not applied): then it says so once, quietly.
+ */
+function LeaveLibrary() {
+  const isAdmin = useAccess((s) => s.isAdmin);
+  const [stage, setStage] = useState<"idle" | "asking" | "working" | "missing">("idle");
+  const [error, setError] = useState<string | null>(null);
+  const [offered] = useState(canLeave);
+  const openRef = useRef<HTMLButtonElement>(null);
+  const keepRef = useRef<HTMLButtonElement>(null);
+  const noteRef = useRef<HTMLParagraphElement>(null);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    if (stage === "asking") keepRef.current?.focus();
+    else if (stage === "idle") openRef.current?.focus();
+    else if (stage === "missing") noteRef.current?.focus();
+  }, [stage]);
+  if (!offered) return null;
+  const go = async () => {
+    setStage("working"); setError(null);
+    const answer = await deleteMyAccount();
+    if (answer.result === "done") { await signOut("Your account has been deleted, with your access to the library and everything saved in it."); return; }
+    if (answer.result === "missing") { setStage("missing"); return; }
+    setError(answer.error); setStage("asking");
+  };
+  return (
+    <div className="mt-4 border-t border-line pt-4 text-sm" data-leave>
+      {stage === "missing" ? (
+        <p ref={noteRef} tabIndex={-1} role="status" className="text-pretty text-xs text-muted outline-none">Deleting an account is not possible here yet. To have yours removed, tell the person who invited you.</p>
+      ) : stage === "idle" ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="mr-auto min-w-0 basis-full text-xs text-faint sm:basis-auto">Leave the library for good: your account goes with everything saved in it.</span>
+          <button ref={openRef} type="button" className={BTN} onClick={() => setStage("asking")}><Trash2 className="size-4" />Delete my account</button>
+        </div>
+      ) : (
+        <div role="group" aria-label="Delete my account" className="flex flex-wrap items-center gap-2">
+          <p className="basis-full text-pretty text-ink">Delete your account? It goes with your access to the library and everything saved in it — reading time, what you opened, bookmarks, notes and highlights, in your account and on this device — and your e-mail address. To read here again you would have to ask again and be approved again.</p>
+          {isAdmin && <p className="basis-full text-pretty text-xs text-muted">The library is never left without an administrator: if you are the only one, make someone else an administrator first (Manage access).</p>}
+          {error && <p role="alert" className="basis-full text-pretty text-danger">{error}</p>}
+          <button type="button" className="btn btn-sm border-danger/40 bg-danger/12 text-danger shadow-none hover:border-danger/70 hover:bg-danger/20 max-sm:h-11" disabled={stage === "working"} aria-busy={stage === "working" || undefined} onClick={() => void go()}>
+            <Trash2 className="size-4" />{stage === "working" ? "Deleting…" : "Delete the account"}
+          </button>
+          <button ref={keepRef} type="button" className={BTN} disabled={stage === "working"} onClick={() => { setError(null); setStage("idle"); }}>Keep it</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function PrivacySection({ signedIn, account }: { signedIn: boolean; account: string | null }) {
   const [step, setStep] = useState<"idle" | "confirm" | "working" | "done">("idle");
   const [note, setNote] = useState<string | null>(null);
@@ -868,6 +946,7 @@ function PrivacySection({ signedIn, account }: { signedIn: boolean; account: str
       {/* whether this browser keeps the record, a reminder to export when it lives here alone, and "Restore from a file" (A7b-07, A7b-37) */}
       <Backup signedIn={signedIn} />
       {note && <p className="mt-3 text-sm text-ink" role="status">{note}</p>}
+      {accessRequired && signedIn && <LeaveLibrary />}
     </Card>
   );
 }

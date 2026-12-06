@@ -97,6 +97,7 @@ export function passagePlace(kind: KgKind, where: string): string {
 export function passageHref(kind: KgKind, id: string, seg: number | null, where: string, bookCode?: string): string {
   const m = kind === "v" ? where.match(/^p(\d+)$/) : null;
   if (m && Number(m[1]) > 0) return `${to.verse(id)}#p${Number(m[1])}`;
+  if (kind === "t" && /^(?:b[1-9]\d*|ps)$/.test(where)) return `${sourceHref(kind, id, seg, bookCode)}#${where}`;   // the letter page marks the file's paragraph / postscript (letters-people)
   return sourceHref(kind, id, seg, bookCode);
 }
 /** An item's own authority code (KgTrace.tier: set only where it differs from its text's) in words. his: still words

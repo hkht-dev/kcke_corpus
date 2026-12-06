@@ -443,7 +443,7 @@ cache the files (`?v=` + checksum in the URL; the manifest is fetched with `no-c
 `?v=` and with `no-cache`, so it is revalidated once per visit). `.bin` files hardly compress (int8 / 4-bit data); JSON
 and text do.
 
-Code (a production build of the tree, 6 Dec 08:08): `SemPage` 21.9 kB (7.9 kB gzip), `MapPage` 10.9 kB (4.6 kB),
+Code (a production build of the tree, 6 Dec 08:08; the same to the byte in release 15's build of 08:45): `SemPage` 21.9 kB (7.9 kB gzip), `MapPage` 10.9 kB (4.6 kB),
 `engine` 9.3 kB (4.0 kB), `core` 9.2 kB (4.2 kB), `ui` 3.7 kB (1.6 kB), `CloseInMeaning` 2.0 kB (1.0 kB), `arriveRun`
 3.5 kB (1.7 kB). Each arrives only where it is needed: the rail's code (`CloseInMeaning`, `ui`, `engine`, `core`: 24 kB,
 11 kB gzip) where `<CloseInMeaning/>` is mounted, `SemPage` on `/meaning`, `MapPage` on `/meaning/map`, `arriveRun`
@@ -626,10 +626,9 @@ Done in the audit build (6 Dec, 05:00–07:58 UTC; in the tree, not yet released
 `docs/audit/fix/handback/sem.md`): the kept model (§3.3); exit 3 without the packages (§3.5); the neighbour rules and
 the rail files (§4.6); `leads.json` and arriving on the passage; the page's changes and the map page (§11); the flows
 `audit-sem-*` (§9), `/meaning/map` in the route list of `scripts/qa/smoke.mjs`. The generator ran at 07:05–07:41 into a
-scratch folder (the set stamped 07:30; its validator passed). The coordinator's data run for release 15 then wrote
-`public/index/sem` itself (6 Dec, 08:19–08:25 UTC; `validate_sem.py --current` passed): the same counts, and every
-file but `manifest.json` byte for byte that of the scratch set. The figures of §4.6, §4.7, §6 and §8 are from this
-set; it is in the tree and goes out with release 15.
+scratch folder (its validator passed); `public/index/sem` itself was rewritten by the coordinator's data run for
+release 15 (08:19–08:25, `validate_sem.py --current` passed), and the figures of §4.6, §4.7, §6 and §8 are those of
+that set (checked by program against its `manifest.json` and its files on 6 Dec at 08:50 UTC).
 
 Weak spots known now:
 

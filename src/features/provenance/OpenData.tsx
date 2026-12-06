@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, Copy, Loader2, Play } from "lucide-react";
-import { CORPUS_BASE, INDEX_BASE, useManifest, useStats } from "@/lib/data";
+import { CORPUS_BASE, INDEX_BASE, useChangelog, useManifest, useStats } from "@/lib/data";
 import { divisionKey, rawPath, to, xrefShard } from "@/lib/refs";
 import { KG_BASE, conceptShard, useKgManifest, useKgReview } from "@/lib/kg";
 import { STAGE4_BASE, s4Folder, s4Shard, s4Suffix } from "@/lib/stage4";
@@ -11,7 +11,8 @@ import { Page, PageHeader } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { JsonTree } from "./JsonTree";
 import { fmtBytes } from "./SourceBrowser";
-import { Fig, hasFiguresFile } from "./figures";
+import { Fig, hasFiguresFile, useChangelogStage4 } from "./figures";
+import type { GuardedEntry } from "./syncGuard";
 
 /** One family of data files: its path pattern, its shape and a real example. `text`: plain text, not JSON.
  *  `optional`: a file a generator writes from now on — the card shows only when the data says the file is there. */
@@ -115,6 +116,11 @@ export default function OpenData() {
   const stats = useStats().data;
   const kgm = useKgManifest().data;
   const kgReview = useKgReview().data;
+  const log3 = useChangelog().data, log4 = useChangelogStage4().data;
+  // the newest sync that wrote its full list of changes (index/changes/…), as the example of that card — and the sign that the folder exists
+  const detail = useMemo(() => [...(log3 ?? []), ...(log4 ?? [])]
+    .filter((e): e is GuardedEntry & { detail: string } => typeof (e as GuardedEntry).detail === "string" && !!(e as GuardedEntry).detail)
+    .sort((a, b) => b.syncedAt.localeCompare(a.syncedAt))[0]?.detail ?? null, [log3, log4]);
   useEffect(() => { document.title = "Data files — Vāṇī Atlas"; }, []);
   // a real, canonical verse id to build working examples from
   const v = stats?.topCited[0]?.[0] ?? "BG_2_13";
@@ -153,9 +159,11 @@ export default function OpenData() {
     { path: "SHA256SUMS.txt", type: "text", example: "SHA256SUMS.txt", text: true, what: "Checksum of every source file, one line each in `sha256sum -c` format, paths relative to the mirror folder: check a downloaded file or the whole mirror." },
     { path: "changelog.json", type: "SyncEntry[]", example: "changelog.json", what: "Sync history of the source texts, newest first: commit, date, files added / changed / removed and the first paths of each." },
     { path: "changelog_stage4.json", type: "SyncEntry[]", example: "changelog_stage4.json", what: "Sync history of the knowledge files (AI-extracted, pending review), in the same shape." },
+    { path: "changes/{mirror}-{time}.json", type: "object", example: detail ?? "changes/stage4-{time}.json", optional: true, what: "The whole record of one sync, named by the change-log entry that it belongs to (its detail): every path added, changed and removed (the change log lists only the first 20 of each), the commit before and after, and the ids inside the changed files that are gone, new, edited or moved." },
+    { path: "privacy.json", type: "object", example: "privacy.json", what: "Written by the sync: for each mirror, where its files hold personal or private data (e-mail addresses, local paths that name a user account, keys, storage addresses) — by kind, key, folder and file, never a value. The files stay as the source has them; the screens hide every key listed under hide and hideKeys." },
     { path: "build_state.json", type: "object", example: "build_state.json", what: "When each generator last ran (index, songs, graph, coverage, kg, search, sem), how long it took and the fingerprint of its inputs." },
     { path: "build_report.json", type: "object", example: "build_report.json", what: "Diagnostics of the last index build: parse errors and how many scripture references resolved to a verse file, with the most frequent unresolved ones." },
-  ], [v, year]);
+  ], [v, year, detail]);
 
   const songs = useMemo<Endpoint[]>(() => [
     { path: "songs/index.json", type: "SongIndex", example: "songs/index.json", what: "Every song: title (and in Devanagari), author, songbooks, number of stanzas, words, first line, moods and rāga — and the totals." },
@@ -183,6 +191,8 @@ export default function OpenData() {
     { path: "build_report.json", base: KG_BASE, type: "object", example: "build_report.json", what: "Diagnostics of the last digest build." },
     { path: "concepts/top.json", base: KG_BASE, type: "ConceptStub[]", example: "concepts/top.json", what: "The most mentioned concepts with their type, number of mentions, place on the concept map and domain." },
     { path: "concepts/search.json", base: KG_BASE, type: "ConceptSearchRow[]", example: "concepts/search.json", what: "Every searchable concept: [id, label, type, mentions]." },
+    { path: "concepts/redirects.json", base: KG_BASE, type: "ConceptRedirects", example: "concepts/redirects.json", what: "Old concept id → the id it was merged into by a reviewed decision; an address with an old id opens the record it became part of. Empty until a merge is approved." },
+    { path: "gone.json", base: KG_BASE, type: "KgGone", example: "gone.json", what: "Ids an earlier build of the digest published and a later one does not — concepts, texts and questions — with the day each left and the id that took its place, when one is known; and the ids that now stand for something else. A saved item or an old link uses it to say what became of it." },
     { path: "concepts/links.json", base: KG_BASE, type: "ConceptLink[]", example: "concepts/links.json", what: "The strongest relations between concepts (source, target, weight, relation)." },
     { path: "concepts/shard/{shard}.json", base: KG_BASE, type: "ConceptShard", example: `concepts/shard/${conceptShard("Concept_Krishna")}.json`, what: "Full records of the concepts whose id falls in the shard: definitions, where they are mentioned, related concepts." },
     { path: "domains/{slug}.json", base: KG_BASE, type: "DomainDetail", example: `domains/${domain}.json`, what: "One domain: its concepts, kinds of items, years and the texts that speak of it most." },
@@ -217,8 +227,9 @@ export default function OpenData() {
     const p = new Set<string>();
     if (hasFiguresFile(manifest)) for (const f of ["figures.json", "unresolved.json", "source_notes.json"]) p.add(`${INDEX_BASE}/${f}`);
     if (kgReview?.critical?.file) p.add(`${KG_BASE}/${kgReview.critical.file}`);
+    if (detail) p.add(`${INDEX_BASE}/${detail}`);
     return p;
-  }, [manifest, kgReview]);
+  }, [manifest, kgReview, detail]);
 
   const iBase = abs(INDEX_BASE), cBase = abs(CORPUS_BASE);
   const js = `// Plain JSON files, no query language.

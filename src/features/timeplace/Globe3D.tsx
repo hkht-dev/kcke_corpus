@@ -98,11 +98,11 @@ export default function Globe3D({ world, points, arcs, current, focus, activeSlu
         const t = d as Tag; const pin = document.createElement("div"); const n = document.createElement("span");
         pin.style.cssText = "width:0;height:0;pointer-events:none";
         n.style.cssText = t.kind === "here"
-          ? "position:absolute;left:0;bottom:12px;transform:translateX(-50%);white-space:nowrap;padding:3px 10px;border-radius:999px;font:600 12px 'Inter Variable',system-ui,sans-serif;background:var(--ink);color:var(--bg);box-shadow:0 4px 18px rgba(0,0,0,.35)"
-          : `position:absolute;left:8px;top:0;transform:translateY(-50%);white-space:nowrap;font:${t.active ? 700 : 500} ${t.size}px 'Inter Variable',system-ui,sans-serif;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 6px var(--bg)`;
+          ? "position:absolute;left:0;bottom:12px;transform:translateX(-50%);white-space:nowrap;padding:3px 10px;border-radius:999px;font:600 12px 'Vani Diacritics Sans','Inter Variable',system-ui,sans-serif;background:var(--ink);color:var(--bg);box-shadow:0 4px 18px rgba(0,0,0,.35)"
+          : `position:absolute;left:8px;top:0;transform:translateY(-50%);white-space:nowrap;font:${t.active ? 700 : 500} ${t.size}px 'Vani Diacritics Sans','Inter Variable',system-ui,sans-serif;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 6px var(--bg)`;
         n.textContent = t.name; pin.appendChild(n); return pin;
       })
-      .pointLabel((d) => { const p = d as GPoint; return `<div style="background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:500 12px 'Inter Variable',system-ui,sans-serif"><b>${esc(p.name)}</b>${p.note ? `<br/><span style="color:var(--muted)">${esc(p.note)}</span>` : ""}</div>`; })
+      .pointLabel((d) => { const p = d as GPoint; return `<div style="background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:500 12px 'Vani Diacritics Sans','Inter Variable',system-ui,sans-serif"><b>${esc(p.name)}</b>${p.note ? `<br/><span style="color:var(--muted)">${esc(p.note)}</span>` : ""}</div>`; })
       .onPointClick((d) => cb.current.onSelect((d as GPoint).slug))
       .onZoom(() => relabelSoon());
     const controls = g.controls();

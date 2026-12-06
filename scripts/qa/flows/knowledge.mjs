@@ -107,13 +107,18 @@ export default [
       let last = -1, since = Date.now();
       const n0 = await until(async () => { const n = await count(); if (!n) return false; if (n !== last) { last = n; since = Date.now(); return false; } return Date.now() - since > 800 ? n : false; }, "the analogies of the domain", { timeout: 20_000 });
       t.expect(!domN || n0 === domN, `${nf(domN)} analogies in the list, the number on the domain chip`, nf(n0), "src/features/kg/catalogs/Explorer.tsx");
-      const facets = page.locator('main [role="group"][aria-label="Source type"] button[aria-pressed="false"]:not([disabled])');
+      // a phone keeps the source-type chips in the "Filters" sheet (design rule R12), drawn outside <main>
+      const sheet = page.getByRole("dialog", { name: "Filters" });
+      if (t.mobile) { t.step("Filters"); await page.locator('main button[aria-haspopup="dialog"]').filter({ hasText: /^\s*Filters/ }).first().tap(); await sheet.waitFor({ timeout: 10_000 }); }
+      const facets = (t.mobile ? sheet : page.locator("main")).locator('[role="group"][aria-label="Source type"] button[aria-pressed="false"]:not([disabled])');
+      await facets.first().waitFor({ timeout: 10_000 });
       const texts = await facets.evaluateAll((bs) => bs.map((b) => b.innerText));
       const i = texts.reduce((a, s, k) => (num(s.match(/([\d,]+)\s*$/)?.[1]) > num(texts[a].match(/([\d,]+)\s*$/)?.[1]) ? k : a), 0);
       const fn = num(texts[i].match(/([\d,]+)\s*$/)?.[1]);
       t.step(`Source type: ${texts[i].replace(/\s+/g, " ")}`);
       await facets.nth(i).click();
-      const n1 = await until(async () => { const n = await count(); return n && n !== n0 ? n : (fn === n0 ? n : false); }, "the list to follow the filter");
+      if (t.mobile) { await sheet.getByRole("button", { name: /^Show [\d,]+/ }).tap(); await until(async () => !(await sheet.isVisible().catch(() => false)), "the Filters sheet closed"); }
+      const n1 =await until(async () => { const n = await count(); return n && n !== n0 ? n : (fn === n0 ? n : false); }, "the list to follow the filter");
       t.expect(n1 === fn, `${nf(fn)} analogies, the number on the chip`, nf(n1), "src/features/kg/catalogs/Explorer.tsx");
       // the line names the whole as well once a filter narrows it: "2,237 analogies of 3,520" (before: "… of 3,520 loaded")
       t.expect(new RegExp(`^\\s*${nf(n1)}\\s+analog\\w*\\s+of\\s+${nf(n0)}\\b`).test(await line.innerText()), `“${nf(n1)} analogies of ${nf(n0)}” once a filter is set`, await line.innerText(), "src/features/kg/catalogs/Explorer.tsx");

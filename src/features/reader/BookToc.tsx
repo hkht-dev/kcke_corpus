@@ -1,5 +1,5 @@
 /* /read/:book — table of contents with a citation heat map. */
-import { useMemo } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { BookOpen, Clock, Flame, Footprints, Search } from "lucide-react";
@@ -70,6 +70,13 @@ function BeforeTheChapters({ book }: { book: string }) {
   );
 }
 
+/** Whether the window is phone-sized (below Tailwind's `sm`, 40rem): the heat map is then drawn as a picture only, so
+ *  that no hidden copy of its chapter links stays in the page before the list of chapters. */
+const PHONE = "(max-width: 39.98rem)";
+const usePhone = () => useSyncExternalStore(
+  (changed) => { const m = window.matchMedia(PHONE); m.addEventListener("change", changed); return () => m.removeEventListener("change", changed); },
+  () => window.matchMedia(PHONE).matches, () => false);
+
 /** The citation heat map's cells: links from `sm` up; on a phone a picture — 16 px cells set edge to edge are no
  *  targets for a thumb (R12), and the list of chapters below has a full-size row for each (review finding A1a-22). */
 function HeatCells({ groups, tabbed, current, scale, onGroup, picture }: {
@@ -106,9 +113,13 @@ function Contents({ book }: { book: string }) {
   const all = useMemo(() => (toc?.groups ?? []).flatMap((g) => g.divisions), [toc]);
   const max = useMemo(() => Math.max(0, ...all.map((d) => d.cites)), [all]);
   const scale = useMemo(() => heatScale(max), [max]);
+  const phone = usePhone();
+  /* a book with texts before its chapters (the Gītā) waits for the index of the prose books too, which names them:
+     "Before the chapters" drawn later pushed the list of chapters 120 px down (0.04 at 768 px, A1a-03) */
+  const front = useBooks(!!FRONT_MATTER[book]);
   const totals = useMemo(() => all.reduce((s, d) => ({ v: s.v + d.count, w: s.w + d.words, c: s.c + d.cites }), { v: 0, w: 0, c: 0 }), [all]);
 
-  if (q.isLoading) return <PageSkeleton label="Opening the contents…" />;
+  if (q.isLoading || front.isLoading) return <PageSkeleton label="Opening the contents…" />;
   if (q.error || !toc) {
     return <Page className={PAGE_FILL}><PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: title }]} title={title} /><ErrorState error={q.error ?? "No table of contents"} /></Page>;
   }
@@ -180,8 +191,8 @@ function Contents({ book }: { book: string }) {
               ))}
             </ul>
           </div>
-          <HeatCells groups={groups} tabbed={tabbed} current={group?.key} scale={scale} onGroup={(g) => setSp({ g }, { replace: true })} />
-          <HeatCells groups={groups} tabbed={tabbed} current={group?.key} scale={scale} onGroup={(g) => setSp({ g }, { replace: true })} picture />
+          {/* links, or on a phone the picture (usePhone) */}
+          <HeatCells groups={groups} tabbed={tabbed} current={group?.key} scale={scale} onGroup={(g) => setSp({ g }, { replace: true })} picture={phone} />
           <p className="mt-3 text-xs text-muted sm:hidden">Each cell is a chapter; the chapters are listed below.</p>
         </section>
       )}

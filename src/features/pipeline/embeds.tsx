@@ -156,7 +156,7 @@ export function PipelineTeaser({ className }: { className?: string }) {
   const skipped = colls.filter((c) => c.excluded > 0).map((c) => plural(c.excluded, ...COLL_UNIT[c.key]));
   return (
     <section aria-label="Extraction coverage" className={cn("card flex min-w-0 flex-col p-5 sm:p-6", className)}>
-      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent"><FileCheck2 aria-hidden className="size-3.5" /> Extraction coverage</div>
+      <div className="label flex items-center gap-2"><FileCheck2 aria-hidden className="size-3.5" /> Extraction coverage</div>
       {!s ? (
         <div aria-hidden className="mt-3 space-y-3"><span className="skeleton block h-7 w-4/5" /><span className="skeleton block h-4 w-full" /><span className="skeleton block h-4 w-2/3" /><span className="skeleton mt-5 block h-3 w-full" /></div>
       ) : (

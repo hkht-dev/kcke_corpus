@@ -30,7 +30,7 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    id: "listen", label: "Listen & Letters", short: "Listen", blurb: "The spoken and written word: classes, walks, conversations and correspondence, dated and placed.",
+    id: "listen", label: "Talks & Letters", short: "Talks", blurb: "The spoken and written word: classes, walks, conversations and correspondence, dated and placed.",
     items: [
       { to: to.lectures(), label: "Talks", desc: "Lectures, morning walks and room conversations", icon: MicVocal, tone: "lectures" },
       { to: to.qa(), label: "Questions people asked", desc: "Each question and his answer, in the exact words of the talks", icon: MessageCircleQuestion, tone: "accent" },
@@ -51,6 +51,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { to: to.constellation(), label: "Constellation", desc: "The corpus as a night sky", icon: Orbit, tone: "accent" },
       // not under Knowledge: the results are the texts themselves, not AI-extracted items (src/features/sem)
       { to: to.meaning(), label: "Search by meaning", desc: "A thought in your own words; passages close in meaning", icon: TextSearch, tone: "accent" },
+      { to: "/ask", label: "Ask", desc: "A question answered only with his own passages, never a written answer", icon: MessageCircleQuestion, tone: "accent" },   // audit package ask (U3)
     ],
   },
   {
@@ -78,6 +79,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { to: to.me(), label: "My Atlas", desc: "Reading time, streaks and saved items", icon: LayoutDashboard, tone: "accent" },
       // each label is the page's own h1 (design rule "nav label = page h1"; the tab title follows the label)
       { to: to.highlights(), label: "Highlights & notes", desc: "Passages you have marked", icon: Highlighter, tone: "accent" },
+      { to: "/plans", label: "Reading plans", desc: "Continue where you stopped, on any device; read a book at your pace", icon: BookMarked, tone: "accent" },   // plans (U9)
       { to: to.whatsNew(), label: "What’s new", desc: "Recent additions and changes", icon: Sparkles, tone: "accent" },
       { to: to.sources(), label: "Source files", desc: "Browse the original JSON, untouched", icon: Braces, tone: "accent" },
       { to: to.pipeline(), label: "Extraction coverage", desc: "Which texts have a knowledge file, and which are waiting", icon: Workflow, tone: "accent" },
@@ -120,7 +122,7 @@ export const activeGroup = (pathname: string): string | null => {
 
 /**
  * The tab a page lights in the bottom bar. The bar has five places and the menu five groups, so every page of the menu
- * belongs to one tab, by the menu's own grouping: Read → Read; Listen & Letters, and the pages that place the talks and
+ * belongs to one tab, by the menu's own grouping: Read → Read; Talks & Letters, and the pages that place the talks and
  * letters in time and space (timeline, globe, places, days) → Talks; the rest of Explore and the knowledge layer → Search
  * (ways of finding); More → Me (your own reading, and how the site is made — where an app keeps its "about" pages).
  * Only a page that is in no menu (the not-found page) lights nothing.
