@@ -3,7 +3,6 @@
    their own heading with the AI notice, never set as a quotation), in Copy, in the Markdown and in the JSON export. */
 import { Component, useDeferredValue, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, Cloud, CloudOff, Copy, FileJson, FileText, HardDrive, Highlighter, NotebookPen, Printer, Quote, RefreshCw, Search, StickyNote, Trash2, TriangleAlert, Undo2, Upload, X } from "lucide-react";
 import { Empty, Page, PageHeader, nf } from "@/components/ui";
 import { KgNotice } from "@/features/kg/KgNotice";
@@ -14,6 +13,7 @@ import { citation, copyText, sourceLine } from "./dom";
 import { ensureStyle } from "./paint";
 import { HL_COLORS, hlHref, sanitize, sitePath, useHighlights, type Highlight, type HlColor, type HlKind } from "./store";
 import { syncHighlights, useHlSync } from "./sync";
+import { useLeaving } from "./presence";
 
 const SITE = "Vāṇī Atlas";
 const NOTE_LABEL = "AI-extracted, pending review";
@@ -125,6 +125,7 @@ export default function HighlightsPage() {
   const dq = useDeferredValue(q);
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [msg, setMsg] = useState<{ text: string; undo?: () => void; id: number } | null>(null);
+  const toast = useLeaving(msg, 180);                      // fades out instead of vanishing (presence.ts)
   const [confirmClear, setConfirmClear] = useState(false);
   const file = useRef<HTMLInputElement>(null);
 
@@ -309,17 +310,16 @@ export default function HighlightsPage() {
         </>
       )}
 
-      <AnimatePresence>
-        {msg && (
-          <motion.div key={msg.id} role="status" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.18 }}
-            className="pointer-events-none fixed inset-x-0 z-[65] flex justify-center px-4" style={{ bottom: "calc(var(--tabbar-h, 0px) + 1.25rem)" }}>
-            <div className="pointer-events-auto flex max-w-xl items-center gap-3 rounded-2xl border border-line-strong bg-raised py-2 pl-4 pr-2 text-sm text-ink shadow-e3">
-              <span className={msg.undo ? "" : "pr-2"}>{msg.text}</span>
-              {msg.undo && <button type="button" onClick={() => { msg.undo?.(); setMsg(null); }} className="flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent max-sm:min-h-11"><Undo2 className="size-3.5" />Undo</button>}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {toast.kept && (
+        <div key={toast.kept.id} role="status" inert={toast.leaving} data-leaving={toast.leaving || undefined}
+          className="pointer-events-none fixed inset-x-0 z-[65] flex justify-center px-4 transition-[opacity,translate] duration-[180ms] ease-[var(--ease)] starting:translate-y-3 starting:opacity-0 data-[leaving]:translate-y-2 data-[leaving]:opacity-0"
+          style={{ bottom: "calc(var(--tabbar-h, 0px) + 1.25rem)" }}>
+          <div className={cn("flex max-w-xl items-center gap-3 rounded-2xl border border-line-strong bg-raised py-2 pl-4 pr-2 text-sm text-ink shadow-e3", !toast.leaving && "pointer-events-auto")}>
+            <span className={toast.kept.undo ? "" : "pr-2"}>{toast.kept.text}</span>
+            {toast.kept.undo && <button type="button" onClick={() => { toast.kept?.undo?.(); setMsg(null); }} className="flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent max-sm:min-h-11"><Undo2 className="size-3.5" />Undo</button>}
+          </div>
+        </div>
+      )}
     </Page>
   );
 }

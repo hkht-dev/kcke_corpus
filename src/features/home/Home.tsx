@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { animate, motion, MotionConfig, useReducedMotion } from "framer-motion";
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
 import {
   ArrowRight, ArrowUpRight, BookOpen, Compass, Globe, History, Languages, Library, Loader2, Mail,
@@ -23,6 +22,7 @@ import { hasFiguresFile, useFiguresFile } from "@/features/provenance/figures";
 import { CorpusPulseEmbed, OnThisDayEmbed, PipelineTeaserEmbed, SongsTeaserEmbed } from "./embeds";
 import { ShortcutKey } from "@/components/shell/keys";
 import { VaniWatermark } from "@/components/fonts/VaniWatermark";
+import { Reveal, useCountUp } from "./reveal";
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -39,27 +39,11 @@ const TONE: Record<Tone, { text: string; soft: string; ring: string; bar: string
   neutral: { text: "text-muted", soft: "bg-raised", ring: "hover:border-line-strong", bar: "bg-faint", dot: "bg-faint" },
 };
 
-/** Counts up to `value` once it is known; jumps straight to the value under reduced motion. */
+/** Counts up to `value` once it is known; jumps straight to the value under reduced motion (useCountUp). */
 function Counter({ value, format = nf }: { value: number | undefined; format?: (n: number) => string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const reduce = useReducedMotion();
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (value == null) { el.textContent = "—"; return; }
-    if (reduce) { el.textContent = format(value); return; }
-    const ctl = animate(0, value, { duration: 1.8, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => { el.textContent = format(Math.round(v)); } });
-    return () => ctl.stop();
-  }, [value, reduce, format]);
+  const ref = useCountUp<HTMLSpanElement>(value, format);
   return <span ref={ref} className="tabular-nums" aria-label={value == null ? undefined : format(value)}>—</span>;
 }
-
-const fadeUp = {
-  initial: { opacity: 0, y: 14 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-60px" },
-  transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
-};
 
 /** Days since the Unix epoch for the reader's local calendar date — the seed of "verse of the day". */
 function localDayNumber(d = new Date()) { return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000); }
@@ -114,23 +98,22 @@ function Hero({ manifest, talks, quick, failed, onRetry }: { manifest: T.Manifes
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28 bg-gradient-to-b from-transparent to-bg" />
 
       <div className="mx-auto max-w-5xl px-4 pb-12 pt-14 text-center sm:px-6 sm:pb-16 sm:pt-24">
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface/70 px-3 py-1 eyebrow font-medium tracking-[0.06em] text-muted backdrop-blur max-[359px]:whitespace-normal sm:tracking-[0.16em]">
+        <div className="rise-in inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface/70 px-3 py-1 eyebrow font-medium tracking-[0.06em] text-muted backdrop-blur max-[359px]:whitespace-normal sm:tracking-[0.16em]">
           <Sparkles aria-hidden className="size-3.5 text-muted" />
           The complete teachings{years ? <span className="tabular-nums"> · {years[0]}–{years[1]}</span> : null}
-        </motion.div>
+        </div>
 
-        <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.05 }}
-          className="mt-6 bg-gradient-to-br from-ink via-ink to-accent bg-clip-text font-display text-6xl font-semibold leading-[0.95] tracking-tight text-transparent sm:text-8xl lg:text-9xl">
+        <h1 style={{ animationDelay: "0.05s", animationDuration: "0.7s" }}
+          className="rise-in mt-6 bg-gradient-to-br from-ink via-ink to-accent bg-clip-text font-display text-6xl font-semibold leading-[0.95] tracking-tight text-transparent sm:text-8xl lg:text-9xl">
           Vāṇī Atlas
-        </motion.h1>
+        </h1>
 
-        <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }}
-          className="mx-auto mt-6 max-w-2xl text-balance font-serif text-xl leading-relaxed text-muted sm:text-2xl">
+        <p style={{ animationDelay: "0.15s", animationDuration: "0.7s" }}
+          className="rise-in mx-auto mt-6 max-w-2xl text-balance font-serif text-xl leading-relaxed text-muted sm:text-2xl">
           Every verse, lecture, conversation and letter of <span className="whitespace-nowrap text-ink">Śrīla Prabhupāda</span> — connected.
-        </motion.p>
+        </p>
 
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.25 }} className="mx-auto mt-9 max-w-2xl">
+        <div style={{ animationDelay: "0.25s", animationDuration: "0.7s" }} className="rise-in mx-auto mt-9 max-w-2xl">
           {/* named by the words it shows (WCAG 2.5.3 Label in Name, finding A9b-12) */}
           <button type="button" onClick={() => setPalette(true)} aria-keyshortcuts="Meta+K Control+K"
             className="group flex w-full items-center gap-3 rounded-2xl border border-line bg-surface/90 px-4 py-4 text-left shadow-[0_18px_60px_-28px_var(--accent)] backdrop-blur transition hover:border-accent/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-5 sm:py-5">
@@ -150,10 +133,10 @@ function Hero({ manifest, talks, quick, failed, onRetry }: { manifest: T.Manifes
               ))}
             </div>
           )}
-        </motion.div>
+        </div>
 
-        <motion.dl initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.4 }}
-          className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+        <dl style={{ animationDelay: "0.4s", animationDuration: "0.8s" }}
+          className="rise-in mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
           {counters.map((k) => (
             <div key={k.label} className="flex flex-col items-center">
               <dd className="font-display text-3xl font-semibold text-ink sm:text-4xl"><Counter value={k.value} format={k.format} /></dd>
@@ -162,7 +145,7 @@ function Hero({ manifest, talks, quick, failed, onRetry }: { manifest: T.Manifes
               </dt>
             </div>
           ))}
-        </motion.dl>
+        </dl>
         {/* without its index the page has no figures and no verse: say so once, here, instead of dashes and grey bars */}
         {failed && (
           <p role="alert" className="mx-auto mt-8 flex max-w-xl flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-2xl border border-line bg-surface/90 px-4 py-3 text-sm text-muted backdrop-blur">
@@ -193,7 +176,7 @@ function VerseOfTheDay({ source, failed, onRetry }: { source: VerseSource | unde
   const v = useVerse(id);
   const today = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
   return (
-    <motion.article {...fadeUp} className="card relative overflow-hidden p-4 sm:p-9">
+    <Reveal as="article" className="card relative overflow-hidden p-4 sm:p-9">
       <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-verses/10 blur-3xl" />
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="eyebrow text-verses">Verse of the day</div>
@@ -243,7 +226,7 @@ function VerseOfTheDay({ source, failed, onRetry }: { source: VerseSource | unde
           </p>
         </>
       )}
-    </motion.article>
+    </Reveal>
   );
 }
 
@@ -311,7 +294,7 @@ function Surprise({ manifest }: { manifest: T.Manifest | undefined }) {
     { k: "song", label: "A song", tone: "songs", Icon: Music },
   ];
   return (
-    <motion.div {...fadeUp} className="card flex flex-1 flex-col gap-5 p-6 sm:p-7">
+    <Reveal className="card flex flex-1 flex-col gap-5 p-6 sm:p-7">
       <div>
         <div className="eyebrow">Serendipity</div>
         <h2 className="mt-2 h-section">Open the corpus anywhere</h2>
@@ -333,7 +316,7 @@ function Surprise({ manifest }: { manifest: T.Manifest | undefined }) {
         </div>
         <p role="status" className="mt-2 min-h-5 text-xs text-danger">{error}</p>
       </div>
-    </motion.div>
+    </Reveal>
   );
 }
 
@@ -354,7 +337,7 @@ function Composition({ words, failed }: { words: Record<string, number> | undefi
   if (!total) return null;
   const pct = (n: number) => { const p = (n / total) * 100; return p < 10 ? p.toFixed(1) : String(Math.round(p)); };
   return (
-    <motion.div {...fadeUp} className="card p-6 sm:p-7">
+    <Reveal className="card p-6 sm:p-7">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <div className="label whitespace-nowrap">Where the words are</div>
         <div className="whitespace-nowrap text-sm text-muted"><span className="font-display text-lg font-semibold tabular-nums text-ink">{compact(total)}</span> words</div>
@@ -373,7 +356,7 @@ function Composition({ words, failed }: { words: Record<string, number> | undefi
           </li>
         ))}
       </ul>
-    </motion.div>
+    </Reveal>
   );
 }
 
@@ -425,8 +408,8 @@ function Areas({ manifest, talks }: { manifest: T.Manifest | undefined; talks: T
         {areas.map((a, i) => {
           const t = TONE[a.tone];
           return (
-            <motion.div key={a.title} {...fadeUp} transition={{ ...fadeUp.transition, delay: Math.min(i, 8) * 0.04 }} whileHover={{ y: -4 }}>
-              <Link to={a.href} className={cn("card group relative flex h-full items-center gap-4 overflow-hidden p-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:block sm:p-5", t.ring)}>
+            <Reveal key={a.title} delay={Math.min(i, 8) * 0.04}>
+              <Link to={a.href} className={cn("card group relative flex h-full items-center gap-4 overflow-hidden p-4 transition-[color,background-color,border-color,translate] duration-200 motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:block sm:p-5", t.ring)}>
                 <span aria-hidden className={cn("absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100", t.bar)} />
                 <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl", t.soft, t.text)}><a.Icon className="size-5" /></span>
                 <div className="min-w-0 flex-1">
@@ -439,7 +422,7 @@ function Areas({ manifest, talks }: { manifest: T.Manifest | undefined; talks: T
                 </div>
                 <ArrowUpRight className="size-4 shrink-0 text-faint transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink sm:absolute sm:right-5 sm:top-5" />
               </Link>
-            </motion.div>
+            </Reveal>
           );
         })}
       </div>
@@ -471,7 +454,7 @@ function MostDiscussed({ top, failed }: { top: [string, number][] | undefined; f
           if (!r) return <li key={i} aria-hidden className="card h-28 w-56 shrink-0 animate-pulse bg-raised/40 sm:w-auto" />;
           const [id, n] = r; const t = TONE.verses;     // every book of scripture is saffron (R2)
           return (
-            <motion.li key={id} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.04 }} className="w-56 shrink-0 snap-start sm:w-auto">
+            <Reveal as="li" key={id} delay={i * 0.04} className="w-56 shrink-0 snap-start sm:w-auto">
               <Link to={to.verse(id)} className={cn("card group flex h-full flex-col p-4 transition-colors", t.ring)}>
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-display text-xl font-semibold text-ink group-hover:text-accent">{verseLabel(id)}</span>
@@ -486,7 +469,7 @@ function MostDiscussed({ top, failed }: { top: [string, number][] | undefined; f
                   <div className={cn("h-full rounded-full", t.bar)} style={{ width: `${Math.max(4, (n / max) * 100)}%` }} />
                 </div>
               </Link>
-            </motion.li>
+            </Reveal>
           );
         })}
       </ol>
@@ -500,7 +483,7 @@ function MostDiscussed({ top, failed }: { top: [string, number][] | undefined; f
 function KnowledgeTile() {
   const c = useKgManifest().data?.counts;
   return (
-    <motion.section {...fadeUp} aria-labelledby="home-knowledge-title" className="card flex min-w-0 flex-1 flex-col p-5 sm:p-6 lg:basis-2/5">
+    <Reveal as="section" aria-labelledby="home-knowledge-title" className="card flex min-w-0 flex-1 flex-col p-5 sm:p-6 lg:basis-2/5">
       <div className="eyebrow flex items-center gap-2"><Sparkles aria-hidden className="size-3.5" /> Knowledge layer</div>
       <h2 id="home-knowledge-title" className="mt-1 h-section">Concepts, key points and questions</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -511,7 +494,7 @@ function KnowledgeTile() {
         <Link to={to.knowledge()} className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline max-sm:min-h-11">Open the knowledge hub <ArrowRight aria-hidden className="size-4" /></Link>
         <Link to={kgTo.atlas()} className="text-muted hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Concept galaxy</Link>
       </div>
-    </motion.section>
+    </Reveal>
   );
 }
 
@@ -520,7 +503,7 @@ function KnowledgeTile() {
 function TrustStrip({ manifest }: { manifest: T.Manifest | undefined }) {
   const src = manifest?.source;
   return (
-    <motion.div {...fadeUp}>
+    <Reveal>
       <Link to={to.whatsNew()} className="card group flex flex-wrap items-center gap-x-4 gap-y-2 p-4 text-sm text-muted transition hover:border-accent/60 sm:p-5">
         <ShieldCheck aria-hidden className="size-5 shrink-0 text-muted" />
         <span className="font-medium text-ink">Source files shown unaltered</span>
@@ -534,7 +517,7 @@ function TrustStrip({ manifest }: { manifest: T.Manifest | undefined }) {
         </span>
         <span className="ml-auto inline-flex items-center gap-1 text-accent">What’s new <ArrowRight className="size-4 transition group-hover:translate-x-0.5" /></span>
       </Link>
-    </motion.div>
+    </Reveal>
   );
 }
 
@@ -559,8 +542,7 @@ export default function Home() {
   const retry = () => { if (manifestQ.isError) void manifestQ.refetch(); if (statsQ.isError) void statsQ.refetch(); if (citesQ.isError) void citesQ.refetch(); };
 
   return (
-    // reducedMotion="user": people who ask for less motion get plain fades, no sliding or lifting
-    <MotionConfig reducedMotion="user">
+    // less motion: no entrance, no lifting, figures written at once (reveal.tsx; index.css .rise-in)
     <main>
       <Hero manifest={manifest} talks={talks} quick={quick} failed={indexFailed} onRetry={retry} />
       <div className="mx-auto w-full max-w-[1400px] space-y-14 px-4 py-10 sm:space-y-20 sm:px-6 sm:py-14">
@@ -612,6 +594,5 @@ export default function Home() {
         <TrustStrip manifest={manifest} />
       </div>
     </main>
-    </MotionConfig>
   );
 }

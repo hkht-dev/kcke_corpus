@@ -87,7 +87,7 @@ function StartPlan({ proseTitles, full }: { proseTitles?: Record<string, string>
   const ids = useId();
   // prose books that read chapter by chapter (three chapters of some length, as the journeys' plans)
   const prose = useMemo(() => (books.data ?? [])
-    .filter((b) => b.chapters.filter((c) => c.wc >= MIN_CHAPTER_WORDS).length >= 3)
+    .filter((b) => !/FRONT_MATTER/.test(b.code) && b.chapters.filter((c) => c.wc >= MIN_CHAPTER_WORDS).length >= 3)
     .map((b) => ({ value: `p:${b.code}`, label: proseTitles?.[`p:${b.code}`] ?? b.title }))
     .sort((a, b) => a.label.localeCompare(b.label)), [books.data, proseTitles]);
   const offered = pacesFor(text);

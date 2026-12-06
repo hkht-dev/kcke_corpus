@@ -631,8 +631,9 @@ note.
   (stanza classes, two authority profiles per song — the lyric's and the translation's), but the prompt and the corpus
   entry are missing (A10e-18). Waiting for this as well: the owner's decision 6 (the translations are "translator
   unnamed, reference only").
-- **U16 (2) — an errata list for the source:** sections 1–4 and 6.8–6.9 of this report and
-  `scripts/overrides/source_errata.json`.
+- **U16 (2) — an errata list for the source:** sections 1–4 and 6.8–6.9 of this report. The text places of
+  sections 1–4 are in `scripts/overrides/source_errata.json`; those of 6.8–6.9 (35 units, 36 places) are prepared for
+  that list.
 
 ## 8. Findings of this build whose correction is at the source
 

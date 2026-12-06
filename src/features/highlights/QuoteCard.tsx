@@ -2,12 +2,12 @@
    as a 2× PNG. Never offered for AI-extracted study notes (SelectionToolbar): those are not words of the text.
    The credit follows the collection: Śrīla Prabhupāda's works name the Book Trust; a song names no rights holder and says
    that its English is a reference rendering by a translator the source does not name. */
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { motion, useReducedMotion } from "framer-motion";
 import { Check, Copy, Download, Loader2, Share2, X } from "lucide-react";
 import { toBlob } from "html-to-image";
 import { cn } from "@/lib/cn";
+import { useModal } from "@/components/ui";
 
 const SITE = "Vāṇī Atlas";
 const STYLES = { folio: "Folio", aurora: "Aurora", ink: "Ink" } as const;
@@ -102,12 +102,12 @@ export default function QuoteCard({ quote, title, url, credit = null, onClose }:
   const [done, setDone] = useState<Job | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [fit, setFit] = useState(1);
-  const reduce = useReducedMotion();
+  const titleId = useId();
+  const panel = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const text = useRef<HTMLDivElement>(null);
-  const closeBtn = useRef<HTMLButtonElement>(null);
   const ready = useRef<{ key: string; blob: Blob } | null>(null);
   const { w, h } = SHAPES[shape];
   const shown = clip(quote.trim(), 900);
@@ -120,15 +120,9 @@ export default function QuoteCard({ quote, title, url, credit = null, onClose }:
   // a song's English on the card itself, where a cropped picture still carries it
   const rendering = credit === "song" && /translation|rendering/i.test(title) ? "English: reference rendering, translator not named" : null;
 
-  useEffect(() => {
-    const prev = document.activeElement as HTMLElement | null;
-    closeBtn.current?.focus({ preventScroll: true });
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { e.stopPropagation(); onClose(); } };
-    document.addEventListener("keydown", onKey, true);
-    const o = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    return () => { document.removeEventListener("keydown", onKey, true); document.documentElement.style.overflow = o; prev?.focus?.({ preventScroll: true }); };
-  }, [onClose]);
+  // the site's one modal behaviour (A9b-31): focus in (the close button) and kept inside, Esc and the phone's Back close,
+  // the page behind neither scrolls nor can be reached, focus goes back where it was
+  useModal(true, onClose, panel);
 
   // scale the fixed-size card to the space available
   useEffect(() => {
@@ -210,10 +204,10 @@ export default function QuoteCard({ quote, title, url, credit = null, onClose }:
       : { background: "var(--grad-accent)", color: "var(--accent-ink)" };
 
   return createPortal(
-    <div data-vani-ui className="fixed inset-0 z-[80] flex items-end justify-center font-sans sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label="Share this passage as an image">
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 backdrop-blur-sm" style={{ background: "var(--scrim, rgb(0 0 0 / 0.6))" }} onClick={onClose} />
-      <motion.div initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}
-        className="relative flex max-h-dvh w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl border border-line bg-surface shadow-e3 sm:max-h-[92dvh] sm:rounded-3xl md:flex-row">
+    <div data-vani-ui className="fixed inset-0 z-[80] flex items-end justify-center font-sans sm:items-center sm:p-6">
+      <div aria-hidden className="absolute inset-0 backdrop-blur-sm transition-opacity duration-200 starting:opacity-0" style={{ background: "var(--scrim, rgb(0 0 0 / 0.6))" }} onClick={onClose} />
+      <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}
+        className="relative flex max-h-dvh w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl border border-line bg-surface shadow-e3 outline-none transition-[opacity,translate] duration-[250ms] ease-[var(--ease)] starting:translate-y-6 starting:opacity-0 sm:max-h-[92dvh] sm:rounded-3xl md:flex-row">
         <div ref={stage} className="grid min-h-0 flex-1 place-items-center overflow-hidden bg-raised/60" style={{ height: "min(56dvh, 700px)" }}>
           <div style={{ width: w * fit, height: h * fit }}>
             <div style={{ width: w, height: h, transform: `scale(${fit})`, transformOrigin: "top left" }}>
@@ -259,10 +253,10 @@ export default function QuoteCard({ quote, title, url, credit = null, onClose }:
         <div className="flex w-full shrink-0 flex-col gap-3.5 overflow-y-auto border-t border-line p-5 md:w-72 md:border-l md:border-t-0">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="h-card">Share card</h2>
+              <h2 id={titleId} className="h-card">Share card<span className="sr-only"> — share this passage as an image</span></h2>
               <p className="mt-0.5 text-sm text-muted">Your passage as a 2× PNG, in the theme you are reading in. The address printed on it opens for invited readers only.</p>
             </div>
-            <button ref={closeBtn} type="button" onClick={onClose} aria-label="Close share card" className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted hover:text-ink"><X className="size-4" /></button>
+            <button data-autofocus type="button" onClick={onClose} aria-label="Close share card" className="grid size-9 max-sm:size-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted hover:text-ink"><X className="size-4" /></button>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 md:flex-col md:items-start">
             <div className="grid gap-1.5"><span className="label">Style</span>
@@ -293,7 +287,7 @@ export default function QuoteCard({ quote, title, url, credit = null, onClose }:
             {credit && <p className="text-xs leading-snug text-faint">{CREDIT[credit]}</p>}
           </div>
         </div>
-      </motion.div>
+      </div>
     </div>,
     document.body,
   );

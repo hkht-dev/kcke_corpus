@@ -274,6 +274,20 @@ export default [
         await page.waitForURL(new RegExp(`/qa\\?who=${slug}`));
         await until(async () => { for (const el of await page.locator("main [aria-live]").allInnerTexts()) { const m = /^\s*([\d,]+)\s+questions?\b/i.exec(el); if (m) return num(m[1]) === n; } return false; }, `${nf(n)} questions listed in /qa (it reads the year files one after another)`, { timeout: 60_000 });
       }
+      // A5b-32: the same card opens the person's questions in the Question atlas (kg/asked/index.json → people)
+      if (qa?.people && atlas?.people) {
+        const [aslug, an] = Object.entries(atlas.people).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+        t.step("the Question atlas line of the card, for the person who asked most there");
+        await t.go(`/people/${aslug}`, { wait: 'main section[aria-label="Questions asked"]' });
+        const acard = page.locator('main section[aria-label="Questions asked"]');
+        const alink = acard.locator(`a[href="/knowledge/asked?who=${encodeURIComponent(aslug)}"]`);
+        await alink.waitFor({ timeout: 20_000 });
+        t.expect(num(await alink.innerText()) === an, `${nf(an)} questions in the Question atlas on the person's page`, await alink.innerText(), PERSON);
+        t.expect(/AI-extracted/i.test(await acard.innerText()), "the atlas line carries the AI-extracted notice", await acard.innerText(), PERSON);
+        await alink.click();
+        await page.waitForURL(new RegExp(`/knowledge/asked\\?who=${aslug}`));
+        await until(async () => { for (const el of await page.locator("main p").allInnerTexts()) { const m = /^\s*([\d,]+)\s+questions?\s+of\s+[\d,]+/i.exec(el); if (m) return num(m[1]) === an; } return false; }, `${nf(an)} questions shown in the Question atlas`, { timeout: 60_000 });
+      }
     },
   },
   {

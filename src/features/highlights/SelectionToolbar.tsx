@@ -14,7 +14,6 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BookA, Check, Highlighter, Image as ImageIcon, LibraryBig, NotebookPen, Quote, Search, StickyNote, Trash2, Undo2, X } from "lucide-react";
 import { to } from "@/lib/refs";
 import { usePrefs } from "@/lib/store";
@@ -24,6 +23,7 @@ import { capture, citation, copyText, creditFor, IGNORE_SEL, KG_SEL, mainOf, pag
 import { clearPaint, emphasise, ensureStyle, hitTest, paint, rectsOf, type Painted, type Rects } from "./paint";
 import { HL_COLORS, normPath, useHighlights, type Highlight, type HlColor } from "./store";
 import { startHighlightSync } from "./sync";
+import { useLeaving } from "./presence";
 
 const QuoteCard = lazy(() => import("./QuoteCard"));
 
@@ -388,34 +388,33 @@ function Highlights() {
 
   const activeP = active ? painted.current.find((p) => p.id === active.id) ?? null : null;
   const closeActive = useCallback(() => setActive(null), []);
+  // way in: CSS (`starting:`); way out: the last one is kept a moment, inert, while it fades (presence.ts)
+  const bar = useLeaving(snap && !share ? snap : null, 100);
+  const pop = useLeaving(active && activeP && !share ? { active, p: activeP } : null, 100);
+  const note = useLeaving(toast, 180);
   if (typeof document === "undefined") return null;
   return createPortal(
     <div data-vani-ui className="font-sans">
       <Markers painted={painted} tick={tick} activeId={active?.id ?? null} onOpen={(id) => setActive({ id, note: false })} />
-      <AnimatePresence>
-        {snap && !share && <Bar key="bar" barRef={barRef} snap={snap} copied={copied} onColor={onColor} onNote={onNote} onCopy={() => void onCopy()} onShare={onShare} onSearch={onSearch} onWord={onWord} />}
-      </AnimatePresence>
-      <AnimatePresence>
-        {active && activeP && !share && (
-          <Popover key={active.id} p={activeP} tick={tick} touch={touch.current} focusNote={active.note} onClose={closeActive} say={say}
-            onShare={(h) => { setShare({ quote: h.quote, title: sourceLine({ ...h, section: h.section ?? sectionOf(activeP.range) }), url: permalink(h), credit: creditFor(h.path) }); setActive(null); }} />
-        )}
-      </AnimatePresence>
-      <AnimatePresence>
-        {toast && (
-          <motion.div key={toast.id} role="status" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.18 }}
-            className="pointer-events-none fixed inset-x-0 z-[65] flex justify-center px-4" style={{ bottom: "calc(var(--tabbar-h, 0px) + 1.25rem)" }}>
-            <div className="pointer-events-auto flex max-w-xl items-center gap-3 rounded-2xl border border-line-strong bg-raised py-2 pl-4 pr-2 text-sm text-ink shadow-e3">
-              <span className={toast.undo ? "" : "pr-2"}>{toast.text}</span>
-              {toast.undo && (
-                <button type="button" onClick={() => { toast.undo?.(); setToast(null); }} className="flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent max-sm:min-h-11">
-                  {toast.action ? toast.action : <><Undo2 className="size-3.5" />Undo</>}
-                </button>
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {bar.kept && <Bar key="bar" barRef={barRef} snap={bar.kept} leaving={bar.leaving} copied={copied} onColor={onColor} onNote={onNote} onCopy={() => void onCopy()} onShare={onShare} onSearch={onSearch} onWord={onWord} />}
+      {pop.kept && (
+        <Popover key={pop.kept.active.id} p={pop.kept.p} tick={tick} touch={touch.current} focusNote={pop.kept.active.note} leaving={pop.leaving} onClose={closeActive} say={say}
+          onShare={(h) => { const at = pop.kept?.p; setShare({ quote: h.quote, title: sourceLine({ ...h, section: h.section ?? (at ? sectionOf(at.range) : null) }), url: permalink(h), credit: creditFor(h.path) }); setActive(null); }} />
+      )}
+      {note.kept && (
+        <div key={note.kept.id} role="status" inert={note.leaving} data-leaving={note.leaving || undefined}
+          className="pointer-events-none fixed inset-x-0 z-[65] flex justify-center px-4 transition-[opacity,translate] duration-[180ms] ease-[var(--ease)] starting:translate-y-3 starting:opacity-0 data-[leaving]:translate-y-2 data-[leaving]:opacity-0"
+          style={{ bottom: "calc(var(--tabbar-h, 0px) + 1.25rem)" }}>
+          <div className={cn("flex max-w-xl items-center gap-3 rounded-2xl border border-line-strong bg-raised py-2 pl-4 pr-2 text-sm text-ink shadow-e3", !note.leaving && "pointer-events-auto")}>
+            <span className={note.kept.undo ? "" : "pr-2"}>{note.kept.text}</span>
+            {note.kept.undo && (
+              <button type="button" onClick={() => { note.kept?.undo?.(); setToast(null); }} className="flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent max-sm:min-h-11">
+                {note.kept.action ? note.kept.action : <><Undo2 className="size-3.5" />Undo</>}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
       {share && <Quiet><Suspense fallback={null}><QuoteCard quote={share.quote} title={share.title} url={share.url} credit={share.credit} onClose={() => setShare(null)} /></Suspense></Quiet>}
     </div>,
     document.body,
@@ -423,9 +422,8 @@ function Highlights() {
 }
 
 /* ───────────────────────────── the selection toolbar ───────────────────────────── */
-interface BarProps { barRef: React.RefObject<HTMLDivElement | null>; snap: Snap; copied: boolean; onColor: (c: HlColor) => void; onNote: () => void; onCopy: () => void; onShare: () => void; onSearch: () => void; onWord: (w: string) => void }
-function Bar({ barRef, snap, copied, onColor, onNote, onCopy, onShare, onSearch, onWord }: BarProps) {
-  const reduce = useReducedMotion();
+interface BarProps { barRef: React.RefObject<HTMLDivElement | null>; snap: Snap; leaving: boolean; copied: boolean; onColor: (c: HlColor) => void; onNote: () => void; onCopy: () => void; onShare: () => void; onSearch: () => void; onWord: (w: string) => void }
+function Bar({ barRef, snap, leaving, copied, onColor, onNote, onCopy, onShare, onSearch, onWord }: BarProps) {
   const t = snap.touch;
   // touch: the system's own copy/paste callout sits above the selection, so ours goes below it (clear of the handles)
   useGlue(barRef, snap.range, t ? "below" : "above", t ? 30 : 10, snap.key);
@@ -435,10 +433,12 @@ function Bar({ barRef, snap, copied, onColor, onNote, onCopy, onShare, onSearch,
   const shareOk = snap.quotable && !kg && !(t && word);
   return (
     <div ref={barRef} role="toolbar" aria-label={kg ? `Selected study notes — ${NOTE_LABEL}` : "Selected text"} aria-keyshortcuts="h"
-      className="fixed left-0 top-0 z-[60]" style={{ visibility: "hidden" }} onMouseDown={(e) => e.preventDefault()} onKeyDown={rove}>
-      <motion.div initial={reduce ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.1 } }}
-        transition={{ type: "spring", stiffness: 560, damping: 34, mass: 0.6 }}
-        className={cn("flex max-w-[calc(100vw-1rem)] items-center rounded-2xl border border-line-strong bg-raised shadow-e3", t ? "p-0.5" : "p-1")}>
+      className={cn("group/hb fixed left-0 top-0 z-[60]", leaving && "pointer-events-none")} style={{ visibility: "hidden" }} inert={leaving} data-leaving={leaving || undefined}
+      onMouseDown={(e) => e.preventDefault()} onKeyDown={rove}>
+      {/* in: fades, rises 6 px and grows from 94 %; out: fades in 0.1 s (with less motion asked for, index.css makes both instant) */}
+      <div className={cn("flex max-w-[calc(100vw-1rem)] items-center rounded-2xl border border-line-strong bg-raised shadow-e3",
+        "origin-bottom transition-[opacity,translate,scale] duration-200 ease-[var(--ease)] starting:translate-y-1.5 starting:scale-[0.94] starting:opacity-0 group-data-[side=below]/hb:origin-top",
+        "group-data-[leaving]/hb:scale-[0.97] group-data-[leaving]/hb:opacity-0 group-data-[leaving]/hb:duration-100", t ? "p-0.5" : "p-1")}>
         {snap.quotable && <>
           {kg
             ? <span aria-hidden className="ml-2 mr-1 hidden whitespace-nowrap text-xs text-muted sm:block">AI study note</span>
@@ -458,16 +458,15 @@ function Bar({ barRef, snap, copied, onColor, onNote, onCopy, onShare, onSearch,
         <button type="button" onClick={onSearch} aria-label="Search the corpus for this" title="Search the corpus" className={iconBtn(t)}><Search className="size-[1.05rem]" /></button>
         {word && <button type="button" onClick={() => onWord(word)} aria-label={`Look up “${word}” in the dictionary`} title={`Dictionary · ${word}`} className={iconBtn(t)}><BookA className="size-[1.05rem]" /></button>}
         <span role="status" className="sr-only">{copied ? (kg ? "Copied as a study note" : "Copied with citation") : ""}</span>
-      </motion.div>
+      </div>
     </div>
   );
 }
 
 /* ───────────────────────────── popover on a highlight ───────────────────────────── */
-function Popover({ p, tick, touch, focusNote, onClose, onShare, say }: { p: Painted; tick: number; touch: boolean; focusNote: boolean; onClose: () => void; onShare: (h: Highlight) => void; say: (text: string, undo?: () => void) => void }) {
+function Popover({ p, tick, touch, focusNote, leaving, onClose, onShare, say }: { p: Painted; tick: number; touch: boolean; focusNote: boolean; leaving: boolean; onClose: () => void; onShare: (h: Highlight) => void; say: (text: string, undo?: () => void) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const area = useRef<HTMLTextAreaElement>(null);
-  const reduce = useReducedMotion();
   const live = useHighlights((s) => s.items.find((x) => x.id === p.id));
   const h = live ?? p.h;
   const kg = h.kind === "kg";
@@ -489,6 +488,7 @@ function Popover({ p, tick, touch, focusNote, onClose, onShare, say }: { p: Pain
   }, [p.id]);
   useEffect(() => flush, [flush]);                         // unmounted for any reason (navigation, re-render): keep what was typed
   useEffect(() => {
+    if (leaving) return;                                    // on its way out: no longer listening (Esc, clicks) — closed already
     if (focusNote) area.current?.focus({ preventScroll: true });
     const down = (e: PointerEvent) => {
       const t = e.target as Element | null;
@@ -500,7 +500,7 @@ function Popover({ p, tick, touch, focusNote, onClose, onShare, say }: { p: Pain
     document.addEventListener("keydown", key, true);
     window.addEventListener("pagehide", flush);
     return () => { document.removeEventListener("pointerdown", down, true); document.removeEventListener("keydown", key, true); window.removeEventListener("pagehide", flush); };
-  }, [focusNote, flush, onClose]);
+  }, [focusNote, leaving, flush, onClose]);
 
   const copy = async () => {
     const ok = await copyText(citation({ ...h, section: h.section ?? sectionOf(p.range) }));
@@ -515,9 +515,11 @@ function Popover({ p, tick, touch, focusNote, onClose, onShare, say }: { p: Pain
   };
 
   return (
-    <div ref={ref} role="dialog" aria-label={kg ? `Your study note — ${NOTE_LABEL}` : "Your highlight"} className="fixed left-0 top-0 z-[60]" style={{ visibility: "hidden" }}>
-      <motion.div initial={reduce ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.1 } }} transition={{ duration: 0.16 }}
-        className="w-[min(22rem,calc(100vw-1rem))] rounded-2xl border border-line-strong bg-raised p-2 shadow-e3">
+    <div ref={ref} role="dialog" aria-label={kg ? `Your study note — ${NOTE_LABEL}` : "Your highlight"} className={cn("group/hp fixed left-0 top-0 z-[60]", leaving && "pointer-events-none")} style={{ visibility: "hidden" }}
+      inert={leaving} data-leaving={leaving || undefined}>
+      <div className={cn("w-[min(22rem,calc(100vw-1rem))] rounded-2xl border border-line-strong bg-raised p-2 shadow-e3",
+        "origin-top transition-[opacity,translate,scale] duration-[160ms] ease-[var(--ease)] starting:-translate-y-1 starting:scale-[0.97] starting:opacity-0 group-data-[side=above]/hp:origin-bottom",
+        "group-data-[leaving]/hp:scale-[0.98] group-data-[leaving]/hp:opacity-0 group-data-[leaving]/hp:duration-100")}>
         <div className="flex items-center" onKeyDown={rove}>
           {HL_COLORS.map(({ c, name }) => (
             <button key={c} type="button" onClick={() => useHighlights.getState().update(p.id, { color: c })} aria-label={`${name} highlight`} aria-pressed={h.color === c} title={name} className={swatchBtn(touch)}>
@@ -540,7 +542,7 @@ function Popover({ p, tick, touch, focusNote, onClose, onShare, say }: { p: Pain
           <span>{note !== h.note ? "Saving…" : note ? "Saved · private to you" : "Private to you"}</span>
           <Link to={to.highlights()} onClick={() => { flush(); onClose(); }} className={cn("inline-flex items-center gap-1 text-muted hover:text-accent", touch && "min-h-11")}><LibraryBig className="size-3.5" />All highlights</Link>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

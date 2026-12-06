@@ -166,6 +166,16 @@ const excerpt = (c: Ctx, text: string) => {
   return closestSentences(text, res.parsed, core.words, core.wv, res.qv, res.weight, core.man.model.fusion.lexical, 5, 360, 520, false);
 };
 
+/** The excerpt of `text` to show, and what of the question it holds — or null when the excerpt itself (what the reader
+ *  sees, not the whole text it is cut from) holds less than COVER_FLOOR of the question. */
+function shownOf(c: Ctx, text: string): { ex: Excerpt; m: { cover: number; has: number[] } } | null {
+  if (!text) return null;
+  const ex = excerpt(c, text);
+  if (!ex.parts.length) return null;
+  const m = measure(ex.parts.map((p) => p.text).join(" "), c.a.terms, c.a.unknown.length, c.a.core);
+  return m.cover >= COVER_FLOOR ? { ex, m } : null;
+}
+
 /** The passage of unit `i` to show, or null: not his, not close enough, or its file could not be read. */
 async function passageOf(c: Ctx, i: number): Promise<Passage | null | "failed"> {
   const { core, terms, unknown } = c.a;
@@ -184,21 +194,19 @@ async function passageOf(c: Ctx, i: number): Promise<Passage | null | "failed"> 
     let best = "", m = { cover: -1, has: [] as number[] };
     for (const t of turns) { const s = score(t); if (s.cover > m.cover || (s.cover === m.cover && t.length > best.length)) { best = t; m = s; } }
     if (m.cover < COVER_FLOOR) return null;
-    const ex = excerpt(c, best);
-    if (!ex.parts.length) return null;
-    return { i, u, ex, spoken: true, href: withMark(u.href, ex.best), has: m.has, cover: m.cover };
+    const got = shownOf(c, best);
+    if (!got) return null;
+    return { i, u, ex: got.ex, spoken: true, href: withMark(u.href, got.ex.best), has: got.m.has, cover: got.m.cover };
   }
 
   if (u.kind === "letter" || u.kind === "book") {
     const { text, dialogue } = u.kind === "letter" ? { text: hisLetter(raw as RawLetter), dialogue: false } : hisProse(raw as RawProse, u.span);
-    if (!text) return null;
-    const m = score(text);
-    if (m.cover < COVER_FLOOR) return null;
-    const ex = excerpt(c, text);
-    if (!ex.parts.length) return null;
+    if (!text || score(text).cover < COVER_FLOOR) return null;
+    const got = shownOf(c, text);
+    if (!got) return null;
     // a book's href may already carry the passage's first words: the closest sentence is the better landing
     const base = u.kind === "book" ? u.href.replace(/[?&]hl=[^#&]*/, "") : u.href;
-    return { i, u, ex, spoken: dialogue || undefined, href: withMark(base, ex.best), has: m.has, cover: m.cover };
+    return { i, u, ex: got.ex, spoken: dialogue || undefined, href: withMark(base, got.ex.best), has: got.m.has, cover: got.m.cover };
   }
 
   // a verse: its translation and purport
@@ -211,9 +219,13 @@ async function passageOf(c: Ctx, i: number): Promise<Passage | null | "failed"> 
   const first = excerpt(c, text);
   const inTr = !!tr && !!first.best && tr.includes(first.best);
   const pur = text.slice(tr ? text.indexOf(tr) + tr.length : 0).trim();
-  const ex = inTr ? excerpt(c, tr) : pur ? excerpt(c, pur) : first;
-  if (!ex.parts.length) return null;
-  return { i, u, ex, part: inTr || !pur ? "Translation" : "Purport", href: withMark(u.href, ex.best), has: m.has, cover: m.cover };
+  // the part that holds the closest sentence first; the other when its excerpt holds more of the question
+  const order: ["Translation" | "Purport", string][] = inTr ? [["Translation", tr], ["Purport", pur]] : [["Purport", pur || text], ["Translation", tr]];
+  for (const [part, t] of order) {
+    const got = shownOf(c, t);
+    if (got) return { i, u, ex: got.ex, part: pur ? part : "Translation", href: withMark(u.href, got.ex.best), has: got.m.has, cover: got.m.cover };
+  }
+  return null;
 }
 
 /** One card: its closest passage that is his and close; for a talk or a chapter, the next of its passages otherwise. */

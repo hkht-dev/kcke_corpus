@@ -158,7 +158,7 @@ function standingWords(st: Standing, [one, many]: [string, string], days: number
     case "not-begun": return `${u(st.read)} of ${nf(st.total)} already read.`;
     case "over": return `${u(st.total - st.read)} still to read. Begin again from today to spread them over ${pl(days, "day", "days")} once more.`;
     case "ahead": return `Today's share is read — ${pl(st.lead, "day", "days")} ahead.`;
-    case "on-pace": return st.leftToday ? `On pace. Today: ${u(st.leftToday)} more.` : "Today's share is read.";
+    case "on-pace": return st.leftToday ? `On pace. Today: ${nf(st.leftToday)} more ${st.leftToday === 1 ? one : many}.` : "Today's share is read.";
     case "behind": return `${pl(-st.lead, "day", "days")} behind: ${u(st.leftToday)} to read to be on pace by the end of today.`;
   }
 }

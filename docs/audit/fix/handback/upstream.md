@@ -5,13 +5,60 @@
 **Owns:** `docs/UPSTREAM_REPORT.md`, `scripts/overrides/**` — except `authorship.json` and `chapter_titles.json`
 (index-a's) and `asked.json`, `concept_merges.json` (kg-generator's), which their packages wrote and keep.
 
-## Final run (6 Dec 2026, from 08:47 UTC) — in progress
+## Final run (6 Dec 2026, 08:47–09:00 UTC) — done
 
-Folding every `upstream` mark (13 findings in `docs/audit/fix/status/*.jsonl`) and the five requests addressed to this
-package (docs-records A10e-13, kg-generator A10e-15, songs A7a-36, sync A10e-04, talks-text A12-01) into
-`docs/UPSTREAM_REPORT.md`; every list re-found in the mirror by program (scratch `/tmp/claude-0/s/494554464780/scratchpad/b/upstream/`).
-Found on the way: the stage 4 mirror was synced at 08:03 UTC to source commit `3026e50e4` (44 new letter files), so
-§ 5 now counts 7,727 files with a local path (was 7,683). `scripts/overrides/**` edits wait for `RELEASE15_CUT`.
+`docs/UPSTREAM_REPORT.md` now carries every finding marked `upstream` (13; table in § 8) and the source part of every
+request to this package and of the findings marked otherwise whose builders named a source fault (§ 8, second list).
+All five requests are answered in their files. The source part of each finding is in a section:
+- § 6.6: letters-people's 78 split letters, and DWIVEDI's enclosed letter (A12-10, A2b-24).
+- § 6.7: 61 + 1 run-on places (A4a-31).
+- § 6.8: shared-text's A1a-10 and A1a-11 and talks-text's A2a-20 references.
+- § 6.9: link code (A4a-31, U16; a whole-collection scan found exactly fidelity's 4 places plus LCFL_CH02).
+- § 6.10: talks-text's transcript faults and kg-generator's speaker labels.
+- § 6.11: 149 recordings in two files. 138 pairs share segment ids, recounted by program, and 11 more were found by
+  their text (A10c-21, A3b-03).
+- § 6.12: songs (A7a-16, A7a-36, A7a-17, A7a-19).
+- § 6.13: prompt stamps, id maps, the registry and copied text (A10e-07, A10e-04, A10e-15, A6b-09).
+- § 6.3: index-a's A10e-01, now with the stage 3 / stage 4 code table. § 6.2: A5a-34. Both with their status and what
+  the app does.
+- § 7 U5: the pastime figures, corrected to the source's current intake report (16,564 chapter files in 108 books,
+  25,518 episodes, at `de5f924fa`; docs-records' 19,106 / 83 is superseded there).
+
+The at-a-glance table has a row per subsection.
+
+**Found on the way:** the stage 4 mirror was synced at 08:03 UTC to source commit `3026e50e4` (44 new letter files).
+The report's header, § 5, § 8 and § 9 now give 7,727 files with a local path (was 7,683), and A8b-03 is re-marked
+with the new count. The source checkout at `de5f924fa` has no change to `data/stage3` or `data/stage4` since the
+mirrored commits.
+
+**Checked:**
+- Every quoted string of §§ 6.8–6.10 was found in its file by program (`find_places.py`).
+- The 78 + 1 letters exist and each has a `postscript`. In 44 of the 78 the `postscript` holds more words than
+  `body_text`; in 13, `body_text` has fewer than 15 words.
+- The place run-ons were found by program: 61, all on their place's page in `places.json`.
+- The 138 shared-id pairs are the same as the index's `duplicatePairs` minus its 11 text-found pairs.
+- 123 "Song_" subtitles (103 obeisances) and 940 stanzas with `extracted: false` were recounted.
+- Prompt fields were counted over the `extraction_metadata` of all 50,977 stage 4 files.
+- `rg -l` gives 20,301 / 7,727 / 378.
+- `check_source_errata.py`: 92 units, 131 places, exit 0. `--scan`: 73 hits, 0 not listed, exit 0.
+- No e-mail address, storage address or path value is in the report (grep).
+
+**Not checked:** the talks-text and kg-generator counts of § 6.10 items 1–2 (1,158,346 words; 1,778 turns; 4,760
+segments) are the builders' own and were not recounted. The empty bold runs recount at 221 in 116 parts of 74 talks
+(talks-text: 224 / 118 / 72); the report says "about". Nothing against the printed books.
+
+**Prepared, not applied (`RELEASE15_CUT` did not appear by 09:00 UTC)** — in `/tmp/claude-0/s/494554464780/scratchpad/b/upstream/overrides/`:
+- `source_errata.json`: the real list plus the 35 units / 36 places of §§ 6.8–6.9, with kinds `reference` and
+  `link-code`, no reader note (so `public/index/source_notes.json` does not change). It is built by
+  `../build_errata_add.py` from the real list, so it is safe to rebuild it after any change.
+- `check_source_errata.py`: the real checker plus (a) a `link-code` scan in `--scan` (broken `[[…]]`; nested editor's
+  brackets such as `[Bs. 5.1]]` are left alone) and (b) `--status --missing` (the `upstream` findings the report does
+  not name).
+- Tested with `../run_new_checker.py`. The new list gives 127 units, 167 places, exit 0, and `--scan` 78 hits, 0 not
+  listed. The new checker on the old list names exactly the 5 link-code units as NEW. `--status --missing` gives 0.
+- To apply after the cut: `cp` both files over `scripts/overrides/`. Then change the U16 line of report § 7 ("prepared
+  for that list") and the intro's "92 files, 131 places" to 127 / 167. The index sees a changed list (its notes stay
+  the same).
 
 ## State of the first run: done (6 Dec 2026, about 06:55 UTC) — all three findings marked `upstream`
 
