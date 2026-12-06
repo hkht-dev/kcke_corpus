@@ -51,6 +51,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { to: to.constellation(), label: "Constellation", desc: "The corpus as a night sky", icon: Orbit, tone: "accent" },
       // not under Knowledge: the results are the texts themselves, not AI-extracted items (src/features/sem)
       { to: to.meaning(), label: "Search by meaning", desc: "A thought in your own words; passages close in meaning", icon: TextSearch, tone: "accent" },
+      { to: "/ask", label: "Ask", desc: "A question answered only with his own passages, never a written answer", icon: MessageCircleQuestion, tone: "accent" },   // audit package ask (U3)
     ],
   },
   {

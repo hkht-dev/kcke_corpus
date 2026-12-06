@@ -134,6 +134,7 @@ const RAW_ROUTES = [
   lec && [`/day/${lec.d}`, "day"], ["/today", "today"], lec && [`/period/${lec.d.slice(0, 4)}`, "period"],
   ["/dictionary", "dictionary"], ["/dictionary/dharma", "word"], ["/slokas", "slokas"], ["/search?q=surrender", "search"], ["/search", "search-empty"],
   semData && ["/meaning?q=pleasure%20and%20pain%20come%20and%20go", "meaning"], semData && ["/meaning", "meaning-empty"], semMap && ["/meaning/map", "meaning-map"],
+  semData && ["/ask", "ask"],   // audit package ask (U3)
   ["/explore", "explore"], ["/explore/atlas", "explore-atlas"], ["/explore/flows", "explore-flows"], ["/explore/heat", "explore-heat"],
   ["/explore/trends", "explore-trends"], ["/explore/words", "explore-words"], ["/explore/constellation", "explore-constellation"],
   ["/explore/constellation/BG_2_13", "explore-constellation-id"],
