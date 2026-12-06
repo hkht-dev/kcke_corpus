@@ -165,7 +165,7 @@ function BlockView({ b }: { b: Block }) {
       );
     }
     case "head":
-      return <h2 className="mb-3 mt-8 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-muted">{b.text}</h2>;
+      return <h2 className="label mb-3 mt-8 font-sans text-muted">{b.text}</h2>;
     case "note":
       return (
         <div className="my-4 flex items-center gap-3 font-sans text-xs italic text-faint" role="note">
@@ -207,7 +207,7 @@ export const TurnView = memo(function TurnView({ turn, voice, showName, href, di
     return (
       <div data-voice={turn.isP ? "P" : "none"} data-speaker={turn.speaker} className={cn("transition-opacity duration-300", dim && "opacity-30")}>
         {showName && !headOnly && (turn.isP
-          ? <div data-name className="mb-1 mt-5 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-accent sm:text-[11px]">{P_NAME}</div>
+          ? <div data-name className="label mb-1 mt-5 font-sans text-accent">{P_NAME}</div>
           : <div data-nofind className="mb-1 mt-5 font-sans text-xs italic text-muted">Speaker not marked in the transcript</div>)}
         <div className="prose-reading text-ink [&>p:last-child]:mb-3">{blocks}</div>
       </div>

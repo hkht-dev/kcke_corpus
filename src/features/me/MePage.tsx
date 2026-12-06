@@ -27,6 +27,7 @@ import { Backup } from "./Backup";
 import { accessRequired, canLeave, deleteMyAccount, signOut, useAccess } from "./access";
 import { displayName, useSession } from "./supabase";
 import { deleteAllData, syncNow, useSyncStatus, type DeleteResult } from "./sync";
+import { ContinueElsewhere } from "@/features/plans/Continue";   // plans (U9): the place left on another device
 
 const VERSE_BOOKS = ["BG", "SB", "CC", "ISO", "NOI"] as const satisfies readonly VerseBook[];
 /** Buttons of this page: the shared look, and a full 44 px target on phones (design rule R12). */
@@ -173,6 +174,7 @@ export default function MePage() {
         </motion.div>
       )}
 
+      <ContinueElsewhere className="mt-4" />{/* plans (U9): "You stopped on your Mac …", only when that is newer than anything read here */}
       <Card id="year" i={5} className="mt-4" title="Your year" hint="Each square is a day; the deeper the colour, the closer you came to your daily goal.">
         <Heatmap days={days} goalMinutes={goal} />
       </Card>

@@ -1,8 +1,8 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 08:57 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 09:07 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 559 fixed, 87 partly, 26 need the owner, 13 upstream, 45 deferred, 0 left as they are, 0 not reproduced, 0 open (643 closed, 88 %).**
+**730 findings: 562 fixed, 84 partly, 26 need the owner, 13 upstream, 45 deferred, 0 left as they are, 0 not reproduced, 0 open (646 closed, 88 %).**
 
 ## By severity
 
@@ -11,8 +11,8 @@ Written by `scripts/audit/progress.py` at 2026-12-06 08:57 UTC. Source: `docs/au
 | critical | 6 | 3 | 0 | 0 | 0 | 1 | 2 | 0 | 0 |
 | high | 19 | 16 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | medium | 243 | 197 | 31 | 0 | 0 | 8 | 3 | 4 | 0 |
-| low | 318 | 274 | 24 | 0 | 0 | 9 | 4 | 7 | 0 |
-| upgrade ideas | 144 | 69 | 32 | 0 | 0 | 8 | 1 | 34 | 0 |
+| low | 318 | 275 | 23 | 0 | 0 | 9 | 4 | 7 | 0 |
+| upgrade ideas | 144 | 71 | 30 | 0 | 0 | 8 | 1 | 34 | 0 |
 
 ## By package
 
@@ -22,7 +22,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 |---|---|---|---|---|---|---|---|---|---|---|
 | talks-text | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:45 |
 | talks-ui | 19 | 18 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | at work since 06 Dec 08:57 |
-| letters-people | 14 | 13 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:57 |
+| letters-people | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:57 |
 | reader-verse | 25 | 21 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:28 |
 | reader-books | 8 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:57 |
 | language | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:26 |
@@ -30,7 +30,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | timeplace-places | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:52 |
 | home-journeys-network | 20 | 17 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | at work since 06 Dec 08:57 |
 | search | 28 | 24 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:57 |
-| palette | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:57 |
+| palette | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:05 |
 | sem | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:59 |
 | explore | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:11 |
 | kg-panel | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:30 |
@@ -40,11 +40,11 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | index-a | 15 | 7 | 4 | 0 | 0 | 0 | 2 | 2 | 0 | handed back 06 Dec 07:25 |
 | index-b | 30 | 12 | 4 | 0 | 0 | 2 | 2 | 10 | 0 | at work since 06 Dec 07:29 |
 | songs | 31 | 28 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
-| me-page | 17 | 15 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | at work since 06 Dec 08:57 |
+| me-page | 17 | 15 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 09:03 |
 | me-data | 18 | 16 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
 | gate-client | 31 | 27 | 1 | 0 | 0 | 3 | 0 | 0 | 0 | handed back 06 Dec 08:25 |
 | lock-server | 26 | 4 | 6 | 0 | 0 | 10 | 0 | 6 | 0 | at work since 06 Dec 07:50 |
-| highlights | 17 | 16 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:57 |
+| highlights | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:06 |
 | pipeline | 24 | 16 | 5 | 0 | 0 | 0 | 2 | 1 | 0 | handed back 06 Dec 07:26 |
 | provenance | 21 | 18 | 0 | 0 | 0 | 2 | 0 | 1 | 0 | handed back 06 Dec 08:51 |
 | shell-header | 24 | 19 | 3 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 08:55 |
@@ -57,9 +57,9 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | qa-flows | 13 | 11 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:17 |
 | release-ops | 19 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:53 |
 | sync | 12 | 7 | 4 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:13 |
-| docs-records | 41 | 39 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | at work since 06 Dec 07:55 |
+| docs-records | 41 | 39 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 09:00 |
 | docs-guides | 9 | 7 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | handed back 06 Dec 08:51 |
-| upstream | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | at work since 06 Dec 08:10 |
+| upstream | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | handed back 06 Dec 09:00 |
 | fidelity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 06:37 |
 | ask | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:05 |
 | plans | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:05 |
@@ -76,7 +76,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **timeplace-places** — 12 fixed (A3b-30 closed in the second run: journey pages open at ?at=<day>, the place page's stay links 'Read this stay in the guided journey'); GlobePage read-out small caps -> .label text-accent (design-ui's A9d-06; answered in explore--design-ui--A9d-11.md); foreign: src/features/journeys/JourneyPage.tsx (?at=, noted to home-journeys-network); flows audit-timeplace-places 15/15 desktop, ?at= flows pass on phone
 - **home-journeys-network** — 17 fixed, 2 partly (A3b-29, A9a-33), 1 deferred (A10a-23); release notes: home 'Talks' figure 3,705 recordings; 'Surprise me' opens chapters and songs; verse of the day from all 2,313 cited verses; journey pages link to their subject; person pages list the people most often in the same talks; foreign: nav.ts, discover.mjs, PersonPage.tsx, WhatsNew.tsx, About.tsx, Globe3D.tsx; ?at= on journey pages not built (timeplace-places second run builds it)
 - **search** — 24 fixed, 5 partly (A9c-05, A10b-39, A10c-07, A4a-36, U4); A11-10 fixed: src/features/search/stem.ts (Pagefind 1.6 stemmer, 93,369 words) + pagefind.ts preloads the stem's chunks — same count after reload; left: queries needing more than 8 chunks; for the coordinator: remove phoneKnown 'search' from scripts/qa/design_routes.cjs; foreign edit docs/SEARCH_NOTES.md
-- **palette** — 5 fixed, 1 partly (A1b-28: rest in build_search.mjs — after the search build ⌘K 'dharmaksetre' reads the song's first line); palette-x1..x7 fixed; flows audit-palette.mjs (desktop 9/9, phone 10/10); foreign: runShortcut in shell/Shortcuts.tsx (notice to shell-features)
+- **palette** — follow-up: openPalette(words) exported for NotFound (note to shell-features in A10a-22 request); dharmaksetre check passes with release 15 data; A1b-28 fixed; follow-up request to search on song excerpt author spelling
 - **sem** — 14 fixed (A4b-20…A4b-38, A10b-01/-11, A9d-09, A2a-27, A2b-39, A4b-35); also A2a-05, A13-13, A9d-01, A13-25 for others; the map /meaning/map, rail files (one request per page), ?hl= arrival on the passage, 'No close passage'; U4 meaning part deferred (sem--search--U4.md); data: run sem after index, then validate_sem.py --current, flows audit-sem-* and 6.4-meaning
 - **explore** — all 22 fixed (0 partly); flows audit-explore 12/12 desktop, 11/11 phone; page test /explore 32/32; design-ui A9d-11/06 and design-css A9b-16 done in explore's files (A9b-16's status line still lists /explore/trends as left: now 0); GlobePage small caps left to timeplace-places (its second run)
 - **kg-panel** — handed back 08:30 UTC: all 8 findings fixed (A5a-05, A5b-18, A9b-10, A5b-20, A5b-21, A5b-24, A5b-25, A5b-28) and U2-step1-panel; 6 requests answered; asks the coordinator to close A9b-22, A10a-10, A2a-05, A9d-11, A9d-06
@@ -86,11 +86,11 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **index-a** — 7 fixed, 4 partly, 2 upstream (A10e-01, A5a-34), 2 deferred (A10e-17, A10c-24); real index run 06:58; build_index.py since holds reader-verse A1a-05/A10b-29 (scratch-checked, no real run): index+graph stale; A9c-08 not taken; owner: rights decision A10e-17
 - **index-b** — 30 marked (10 fixed, 6 partly, 10 deferred, 2 upstream, 2 needs-owner); its generator changes are in public/index (index-a's real run 06:58); generator fixes held back for the next index run are listed in its hand-back; after the last index run kg, sem and the search index must be rebuilt
 - **songs** — 28 fixed, 1 partly (A9a-06, kg-atlas request), 1 needs-owner (A7a-17), 1 deferred (A7a-30); fidelity songs pass; audit-songs flows 8/8 desktop 7/7 phone; foreign: VersePage.tsx, LecturePage.tsx
-- **me-page** — 15 fixed, 2 deferred (A7b-39 /me/year plan, A9a-30 offline plan); flows audit-me (11; A15-05 needs --signin at release); if the hosting's visitor statistics are turned off, drop 'The hosting' bullet in MePage.tsx
+- **me-page** — Follow-up: Songs row in How far you have read; Clear for kept offline texts; Delete my account on /me (lock-server A8b-13). Requests answered; new request gate-client--me-page--A8b-13. tsc clean; audit-me flows 23/23 (+3 new).
 - **me-data** — 14 fixed, 2 partly (A7b-08, A13-24), 1 needs-owner (A7b-03), 1 deferred (A7b-09); My Atlas flows 27/27
 - **gate-client** — 27 fixed, 1 partly (A14-18 shared-computer choice waits a decision), 3 needs-owner (A8b-07, A8b-27 who runs the site + one contact address; A14-22 optional SQL docs/audit/fix/owner/gate-client--A14-22.sql); browser lock suite 35 → 67 checks (67/67 on the tree); locktest.sh gains 'smoke behind the lock'; BEFORE the release: flow 14.5-catalogues must count every part of a domain (request qa-flows--gate-client--A11-12.md, 08:25)
 - **lock-server** — 4 fixed, 6 partly, 10 needs-owner, 6 deferred; server lock fails closed (A8a-01); server suite 162/162, browser lock suite to run at release; owner steps docs/OWNER_STEPS_LOCK_SERVER.md
-- **highlights** — 15 fixed, 2 partly (A13-19 songs 44 px controls, A9b-33 reader-verse/explore — requests written); A7b-01 AI text kept as a study note everywhere, A7b-11 highlights tied to the account; release note: highlight colours Yellow, Green, Blue, Magenta; owner: credit wording on song share cards
+- **highlights** — follow-up: framer-motion removed from all highlights files (CSS starting: + presence.ts way out); QuoteCard on useModal; A9b-33 fixed; requests A9c-09 and A9b-31 answered; new flow audit-hl-A9b-31-quote-card; 17/17 fixed
 - **pipeline** — 16 fixed, 5 partly, 2 upstream (A8b-02, A10e-07), 1 deferred (A6b-17); coverage re-run via build_all: 0 changed; tracker 15.2 correction; owner A8b-02/A8b-01
 - **provenance** — 18 fixed, 1 deferred (A6a-32), 2 needs-owner (A10e-16, A12-18); 2nd session: Data files cards for index/changes, privacy.json, kg/gone.json, kg/concepts/redirects.json (release 15 data); flows 8/8 desktop 7/7 phone
 - **shell-header** — 19 fixed, 3 partly (A9b-29, A9d-16 page parts for page packages; A9c-09 framer-motion left only in SelectionToolbar and Home/FrontDoor), 2 deferred. Second session: MotionConfig removed from Layout (shell/motion.ts keeps reduced motion), menu group renamed Talks & Letters with design-css flow updated.
@@ -102,9 +102,9 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **qa-flows** — 11 fixed, 2 partly (A11-11, A11-24); stricter flows: console errors and 4xx/5xx fail a flow (FLOWS_CONSOLE=note); 6.1-search FLAKY until search fixes A11-10
 - **release-ops** — 13 fixed, 9 partly; release.sh: data check (build_all --check) stops a stale release; tests and lock suites of the released commit; verify_live checks lock-server's headers; way back to release 14 rehearsed
 - **sync** — 7 fixed, 4 partly (A10e-04 waits kg-atlas gone.json and upstream id maps; A8b-24 pipeline hideKeys + owner confirms two accepted privacy cases; A10c-08 owner's SOURCE_REPO_TOKEN + SYNC_SCHEDULE=on; A6b-04 next sync rewrites both SOURCE records), 1 deferred (A10e-14); docs/DATA_PIPELINE.md request to docs-guides open
-- **docs-records** — 37 fixed, 3 partly, 1 deferred (A10d-29), 1 needs-owner (A8b-16); all 9 requests answered; to coordinator: sync due (44 letter extractions upstream at 04:43), HANDOFF §5/§6 corrections A10d-14, A10d-15, A10e-13
+- **docs-records** — second run: hand-backs of 15 packages folded into tracker and status report, figures checked in data; rows 4.2/10.5/13.x/15.2 and SEM_NOTES verified; stopped on call before 60 min, later second runs not yet folded
 - **docs-guides** — second run: SEM_NOTES.md brought to sem's audit build and checked against public/index/sem of 08:25 (x11 fixed); A10c-16 answered by the generated KG_PIPELINE.md; kg-generator request on pipeline_doc.py wording routed to the coordinator; 18 fixed, 2 needs-owner
-- **upstream** — done: docs/UPSTREAM_REPORT.md (exact file lists; no personal data), scripts/overrides/source_errata.json (92 files, 61 reader notes) and its checker; run once more at the end to fold in later 'upstream' marks and the 4 source faults the fidelity checks list
+- **upstream** — Final run done: docs/UPSTREAM_REPORT.md folds in all 13 upstream-marked findings (§8 table) and the source part of 5 requests and ~25 other findings (§§6.6-6.13, §7 pastime figures 16,564/108 at de5f924fa); A8b-03 re-marked (7,727 local paths after the 08:03 stage-4 sync). scripts/overrides edits prepared in scratch b/upstream/overrides (RELEASE15_CUT never appeared): see hand-back.
 - **fidelity** — U16 partly: four source-fidelity checks in scripts/qa/fidelity/ (verses, prose pass; letters fail — 680 'P.S.' labels run into the next word, request to letters-people; songs fail — 1 stanza, request to songs); release-ops to run them as a release stage; 4 source faults for docs/UPSTREAM_REPORT.md
 
 ## Critical and high findings
@@ -183,6 +183,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | palette-x5 | palette | fixed | Text hits show the excerpt as the index holds it, as the search page does. The first builder's clean-up of excerpts (for '[[target/label]]' markup) is out: the markup is now removed where the index is built (search, A4a-31), and the clean-up also took out bracketed words that belong to the transcrip |
 | palette-x6 | palette | fixed | Words a reader uses for pages and commands that led nowhere or to the wrong place: 'notes' / 'my notes' lead to Highlights & notes; the Access row (administrators only, as in the menu) takes its address from to.admin(); 'normal size' / 'reset font size' list the command 'Reading text at its normal s |
 | palette-x7 | palette | fixed | Enter on the selected row is answered from the rows' own record before cmdk: each row registers its action as it renders, and the palette's key handler runs the action of the row marked selected (not while an input method is composing). cmdk attaches a row's select listener in an effect, so on a bus |
+| palette-x8 | palette | fixed | openPalette(words?) exported from CommandPalette.tsx (for A10a-22 point 2, shell-features): opens the palette with the words in its field, selected; blank or none opens it empty; an open palette's field takes them. Held in a small store of the palette's own (not src/lib/store.ts), taken and cleared  |
 
 ## Needs the owner
 
@@ -227,4 +228,4 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **A12-10** (medium) — What the page does now (both parts): (a) a letter's asterisks are the signs of its notes, never emphasis — Inline 'notes' (RichText.tsx) prints each '*' raised as the sign of a note, '**…**' stays bold, a run of three or more stands as written; LetterPage.tsx passes it, and the fidelity check reads letters the same way (scripts/qa/fidelity stars 'notes'). (b) done by letters-people on request (src
 - **A1a-15** (high) — Source file wrong: data/stage3/other_texts/BBD/BBD_CH01.json has 'of' for 'as' in 15 words (14 lines) of the quoted Sanskrit verses in full_chapter_text — lines 9 sarvofya, 11 tofmāt, 13 arhofi (Bg. 2.30), 35 and 107 titikṣofva (Bg. 2.14), 51 ofya, 53 ivāmbhofi (Bg. 2.67), 59 bhogaiśvarya-profaktānāṁ, 61 tayāpahṛta-cetofām, 63 vyavofāyātmikā (Bg. 2.44), 87 yajña-tapofāṁ (Bg. 5.29), 115 nityofyoktā
 - **A6b-08** (high) — Source files wrong (data/stage3/verses/<BOOK>/<id>.json; the mirror is faithful). (a) Field translation holds more than the translation, 21 files: purport or another passage run in CC_MADHYA_23_051 (2,711 characters), CC_MADHYA_23_052, CC_ADI_07_102; translation split into the purport CC_ANTYA_05_124, CC_ANTYA_19_044; chapter colophon inside SB_1_07_058, SB_1_12_036, SB_1_16_036, SB_1_19_040, SB_4
-- **A8b-03** (low) — Source files carry internal locations (values never written anywhere here). (1) A cloud-storage bucket address (gs://...) in every file of data/stage4/kg_extracted_v8/ (20,301 files; no other folder), 101,083 times under 76 key paths: source_record.source_path_or_reference (20,301 files), source_record.raw_text_ref (20,289), source_record.input_file_trace.input_file_supplied_by (15,499), evidence_
+- **A8b-03** (low) — Source files carry internal locations (values never written anywhere here). (1) A cloud-storage bucket address (gs://...) in every file of data/stage4/kg_extracted_v8/ (20,301 files; no other folder), 101,083 times under 76 key paths (source_record.source_path_or_reference, raw_text_ref, input_file_trace.input_file_supplied_by, evidence_records[].raw_text_pointer, the input_file_trace of every ite
