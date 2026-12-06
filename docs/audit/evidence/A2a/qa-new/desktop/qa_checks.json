@@ -3,6 +3,263 @@
  "view": "desktop",
  "checks": [
   {
+   "name": "h1",
+   "ok": true,
+   "detail": "Questions people asked Śrīla Prabhupāda"
+  },
+  {
+   "name": "tally + entries left out = index total (14,551)",
+   "ok": true,
+   "detail": {
+    "tally": "14,549 questions",
+    "details": "The index lists 14,551 entries in all; 2 are not questions and are left out.",
+    "indexTotal": 14551,
+    "files": 14551
+   }
+  },
+  {
+   "name": "year bars = index per year (bars count the questions listed; differences are the entries left out)",
+   "ok": true,
+   "detail": {
+    "bars": {
+     "1966": 2,
+     "1967": 1,
+     "1968": 91,
+     "1969": 30,
+     "1970": 16,
+     "1971": 265,
+     "1972": 1254,
+     "1973": 1781,
+     "1974": 1569,
+     "1975": 3142,
+     "1976": 3873,
+     "1977": 2525
+    },
+    "differencesFromIndex": [
+     [
+      "1970",
+      17,
+      16
+     ],
+     [
+      "1973",
+      1782,
+      1781
+     ]
+    ]
+   }
+  },
+  {
+   "name": "first cards carry the label “Śrīla Prabhupāda” over the answer",
+   "ok": true,
+   "detail": [
+    {
+     "who": "Young man (2)",
+     "meta": "Young man (2)asked on 2 Mar 1966 in New York",
+     "q": ". . . how does he know which master to choose? I mean, because he doesn't have the knowledge . . .",
+     "a": "Yes.",
+     "kind": "Class",
+     "href": "/lectures/660302_BG_2_7_NEW_YORK#S05",
+     "label": "Śrīla Prabhupāda"
+    },
+    {
+     "who": "Devotee or guest",
+     "meta": "Devotee or guestasked on 8 Jan 1968 in Los Angeles",
+     "q": "I said if we were with Kṛṣṇa before, why is it that we're here now?",
+     "a": "Why you are here now?",
+     "kind": "Class",
+     "href": "/lectures/680108_CC_MADHYA_6_254_LOS_ANGELES#S09",
+     "label": "Śrīla Prabhupāda"
+    }
+   ]
+  },
+  {
+   "name": "the page links to its two sister pages (/knowledge/questions and /knowledge/asked)",
+   "ok": false,
+   "detail": {
+    "questions": 0,
+    "asked": 0,
+    "mainLinks": [
+     "/lectures/…",
+     "/people/…"
+    ]
+   }
+  },
+  {
+   "name": "1973: the bar and the list agree",
+   "ok": true,
+   "detail": {
+    "bar": 1781,
+    "tally": "1,781 questions of 1973",
+    "index": 1782,
+    "details": "The index lists 1,782 entries for 1973; 1 is not a question and is left out.",
+    "url": "/qa?y=1973"
+   }
+  },
+  {
+   "name": "a filter click adds a history entry",
+   "ok": false,
+   "detail": {
+    "before": 2,
+    "after": 2
+   }
+  },
+  {
+   "name": "1973 + Morning walk: the tally equals the chip's number",
+   "ok": true,
+   "detail": {
+    "chip": "Morning walk409",
+    "tally": "409 questions of 1973",
+    "url": "/qa?y=1973&cat=morning_walk"
+   }
+  },
+  {
+   "name": "…and every card shown is a morning walk of 1973",
+   "ok": true,
+   "detail": [
+    [
+     "Morning walk",
+     "Svarūpa Dāmodaraasked on 19 Apr 1973 in Los Angeles"
+    ],
+    [
+     "Morning walk",
+     "Svarūpa Dāmodaraasked on 19 Apr 1973 in Los Angeles"
+    ]
+   ]
+  },
+  {
+   "name": "+ asker “Svarūpa Dāmodara138”: the tally equals the chip's number",
+   "ok": true,
+   "detail": {
+    "tally": "138 questions of 1973",
+    "url": "/qa?y=1973&cat=morning_walk&who=Svar%C5%ABpa+D%C4%81modara"
+   }
+  },
+  {
+   "name": "reload keeps year, occasion and asker",
+   "ok": true,
+   "detail": {
+    "url": "/qa?y=1973&cat=morning_walk&who=Svar%C5%ABpa+D%C4%81modara",
+    "tally": "138 questions of 1973"
+   }
+  },
+  {
+   "name": "All years + Clear filters → the full list again",
+   "ok": true,
+   "detail": "14,549 questions"
+  },
+  {
+   "name": "search “soul”: about as many as the index holds (questions, answers, names, places)",
+   "ok": true,
+   "detail": {
+    "screen": 446,
+    "index": 446
+   }
+  },
+  {
+   "name": "search: “krsna” = “Kṛṣṇa”",
+   "ok": true,
+   "detail": {
+    "krsna": 4659,
+    "diacritics": 4659
+   }
+  },
+  {
+   "name": "search without result: a plain empty state and Random question disabled",
+   "ok": true,
+   "detail": {
+    "tally": 0,
+    "empty": "No questions match these filters.",
+    "random": {
+     "disabled": true,
+     "title": "No question matches these filters"
+    },
+    "first": null
+   }
+  },
+  {
+   "name": "readings of the verse (“Translation = …”) are NOT listed as questions",
+   "ok": false,
+   "detail": {
+    "cardsOnScreen": 4,
+    "example": {
+     "who": "Pradyumna",
+     "meta": "Pradyumnaasked on 31 May 1976 in Honolulu",
+     "q": "Translation = \"When the order carriers of Yamarāja, the son of the sun-god, were thus forbidden, they replied, 'Who are you, sirs, that have",
+     "href": "/lectures/760531_SB_6_1_32_HONOLULU#S01"
+    }
+   }
+  },
+  {
+   "name": "no answer shown under “Śrīla Prabhupāda” contains the words of Śyāmasundara",
+   "ok": false,
+   "detail": {
+    "cardsOnScreen": 5,
+    "example": {
+     "who": "Viṣṇujana",
+     "meta": "Viṣṇujanaasked on 9 Mar 1968 in San Francisco",
+     "a": "Begin from the lips. Then you go to the mind. Śyāmasundara: Do different spirit souls have different activities, spiritual activities?",
+     "href": "/lectures/680309_SB_7_6_3_SAN_FRANCISCO#S04"
+    }
+   }
+  },
+  {
+   "name": "no answer ends with a stray “Dr.” / “Mr.”",
+   "ok": false,
+   "detail": {
+    "cardsOnScreen": 5,
+    "example": {
+     "who": "Singh",
+     "meta": "Singhasked on 25 Nov 1971 in Delhi",
+     "a": "Yes. Dr.",
+     "href": "/lectures/711125_RC1_DELHI#S12"
+    }
+   }
+  },
+  {
+   "name": "Newest first: the first card is from 1977",
+   "ok": true,
+   "detail": "Bhakti-caruasked on 13 Nov 1977 in Vṛndāvana"
+  },
+  {
+   "name": "paging: more cards arrive on scrolling (30 at a time)",
+   "ok": true,
+   "detail": {
+    "before": 30,
+    "after": 120
+   }
+  },
+  {
+   "name": "More opens the whole exchange; the button becomes Less",
+   "ok": true,
+   "detail": {
+    "h0": 387,
+    "h1": 527,
+    "less": [
+     44,
+     24
+    ],
+    "expanded": "true"
+   }
+  },
+  {
+   "name": "Random question shows one exchange in view",
+   "ok": true,
+   "detail": {
+    "q": "What is that verse where Kṛṣṇa says on achieving this he thinks there is no high",
+    "href": "/lectures/730804_RC1_LONDON#S35",
+    "top": 573
+   }
+  },
+  {
+   "name": "no console errors or failed requests",
+   "ok": true,
+   "detail": {
+    "console": [],
+    "failed": []
+   }
+  },
+  {
    "name": "1968: card “Are we supposed to chant twenty-four hours?…” (Guest (1)) — question and answer are words of segment S05 of 680309_SB_7_6_3_SAN_FRANCISCO in stage 3; the link lands on that segment and the question is there",
    "ok": true,
    "detail": {
@@ -178,6 +435,395 @@
    }
   }
  ],
+ "initial": {
+  "url": "/qa",
+  "h1": "Questions people asked Śrīla Prabhupāda",
+  "tally": "14,549 questions",
+  "tallyN": 14549,
+  "bars": [
+   {
+    "label": "1966: 2 questions",
+    "pressed": "false",
+    "w": 102,
+    "h": 98
+   },
+   {
+    "label": "1967: 1 question",
+    "pressed": "false",
+    "w": 102,
+    "h": 98
+   },
+   {
+    "label": "1968: 91 questions",
+    "pressed": "false",
+    "w": 102,
+    "h": 98
+   },
+   {
+    "label": "1969: 30 questions",
+    "pressed": "false",
+    "w": 102,
+    "h": 98
+   },
+   {
+    "label": "1970: 16 questions",
+    "pressed": "false",
+    "w": 102,
+    "h": 98
+   },
+   {
+    "label": "1971: 265 questions",
+    "pressed": "false",
+    "w": 102,
+    "h": 98
+   },
+   {
+    "label": "1972: 1,254 questions",
+    "pressed": "false",
+    "w": 102,
+    "h": 98
+   },
+   {
+    "label": "1973: 1,781 questions",
+    "pressed": "false",
+    "w": 102,
+    "h": 98
+   },
+   {
+    "label": "1974: 1,569 questions",
+    "pressed": "false",
+    "w": 102,
+    "h": 98
+   },
+   {
+    "label": "1975: 3,142 questions",
+    "pressed": "false",
+    "w": 102,
+    "h": 98
+   },
+   {
+    "label": "1976: 3,873 questions",
+    "pressed": "false",
+    "w": 102,
+    "h": 98
+   },
+   {
+    "label": "1977: 2,525 questions",
+    "pressed": "false",
+    "w": 102,
+    "h": 98
+   }
+  ],
+  "groups": {
+   "Occasion": [
+    {
+     "text": "Class3,271",
+     "pressed": "false"
+    },
+    {
+     "text": "Room conversation5,875",
+     "pressed": "false"
+    },
+    {
+     "text": "Morning walk3,972",
+     "pressed": "false"
+    },
+    {
+     "text": "Initiation98",
+     "pressed": "false"
+    },
+    {
+     "text": "Interview1,083",
+     "pressed": "false"
+    },
+    {
+     "text": "Arrival address141",
+     "pressed": "false"
+    },
+    {
+     "text": "Festival4",
+     "pressed": "false"
+    },
+    {
+     "text": "University talk105",
+     "pressed": "false"
+    }
+   ],
+   "Asked by": [
+    {
+     "text": "Tamāla Kṛṣṇa1,625",
+     "pressed": "false"
+    },
+    {
+     "text": "Devotee988",
+     "pressed": "false"
+    },
+    {
+     "text": "Guest813",
+     "pressed": "false"
+    },
+    {
+     "text": "Indian man678",
+     "pressed": "false"
+    },
+    {
+     "text": "Puṣṭa Kṛṣṇa562",
+     "pressed": "false"
+    },
+    {
+     "text": "Patel476",
+     "pressed": "false"
+    },
+    {
+     "text": "Hari-śauri473",
+     "pressed": "false"
+    },
+    {
+     "text": "Reporter442",
+     "pressed": "false"
+    },
+    {
+     "text": "Svarūpa Dāmodara339",
+     "pressed": "false"
+    },
+    {
+     "text": "Harikeśa193",
+     "pressed": "false"
+    }
+   ]
+  },
+  "cards": [
+   {
+    "who": "Young man (2)",
+    "meta": "Young man (2)asked on 2 Mar 1966 in New York",
+    "q": ". . . how does he know which master to choose? I mean, because he doesn't have the knowledge . . .",
+    "a": "Yes.",
+    "kind": "Class",
+    "href": "/lectures/660302_BG_2_7_NEW_YORK#S05",
+    "label": "Śrīla Prabhupāda"
+   },
+   {
+    "who": "Devotee or guest",
+    "meta": "Devotee or guestasked on 8 Jan 1968 in Los Angeles",
+    "q": "I said if we were with Kṛṣṇa before, why is it that we're here now?",
+    "a": "Why you are here now?",
+    "kind": "Class",
+    "href": "/lectures/680108_CC_MADHYA_6_254_LOS_ANGELES#S09",
+    "label": "Śrīla Prabhupāda"
+   },
+   {
+    "who": "Gargamuni",
+    "meta": "Gargamuniasked on 9 Mar 1968 in San Francisco",
+    "q": "Are we more conditioned than the people in the Satya-yuga?",
+    "a": "Oh, yes, certainly. Just like a particular type of body... Just like a dog and man, there is difference of condition. A dog's living is more conditional than a man's living. Animal and human being, there is difference of condition. Similarly, there is difference of condition between human being and demigods. There are different other living entities in the higher planets, their condition of life, or standard of life, is different. Just like your American, your standard of life, in other poor countries, their standard of life is different. So the same principle = according to the body you have got, the standard of so-called happiness and distress and everything is different. So this age…",
+    "kind": "Class",
+    "href": "/lectures/680309_SB_7_6_3_SAN_FRANCISCO#S04",
+    "label": "Śrīla Prabhupāda"
+   }
+  ],
+  "cardCount": 30,
+  "details": "The index lists 14,551 entries in all; 2 are not questions and are left out.",
+  "empty": null,
+  "random": {
+   "disabled": false,
+   "title": "Draw one of the 14,549 questions listed below"
+  },
+  "hist": 2,
+  "docH": 4588,
+  "overflow": 0
+ },
+ "translationCards": [
+  {
+   "who": "Pradyumna",
+   "meta": "Pradyumnaasked on 31 May 1976 in Honolulu",
+   "q": "Translation = \"When the order carriers of Yamarāja, the son of the sun-god, were thus forbidden, they replied, 'Who are you, sirs, that have",
+   "href": "/lectures/760531_SB_6_1_32_HONOLULU#S01"
+  },
+  {
+   "who": "Pradyumna",
+   "meta": "Pradyumnaasked on 3 Jan 1974 in Los Angeles",
+   "q": "Translation = \"The devotees of the Lord are accustomed to licking up the honey available from the lotus feet of the Lord. What is the use of",
+   "href": "/lectures/740103_SB_1_16_6_LOS_ANGELES#S01"
+  },
+  {
+   "who": "Puṣṭa Kṛṣṇa",
+   "meta": "Puṣṭa Kṛṣṇaasked on 17 Mar 1976 in Māyāpur",
+   "q": "Translation = \"My dear Lord from the Vaikuṇṭha planets, where there is no anxiety, my mind is extremely sinful and lusty. It is sometimes so",
+   "href": "/lectures/760317_SB_7_9_39_MĀYĀPUR#S01"
+  },
+  {
+   "who": "Puṣṭa Kṛṣṇa",
+   "meta": "Puṣṭa Kṛṣṇaasked on 5 Apr 1976 in Vṛndāvana",
+   "q": "Translation = \"Therefore, O Supreme Personality of Godhead, the best of all persons to whom prayers are offered, I offer my respectful obeis",
+   "href": "/lectures/760405_SB_7_9_50_VṚNDĀVANA#S01"
+  }
+ ],
+ "syamaCards": [
+  {
+   "who": "Viṣṇujana",
+   "meta": "Viṣṇujanaasked on 9 Mar 1968 in San Francisco",
+   "a": "Begin from the lips. Then you go to the mind. Śyāmasundara: Do different spirit souls have different activities, spiritual activities?",
+   "href": "/lectures/680309_SB_7_6_3_SAN_FRANCISCO#S04"
+  },
+  {
+   "who": "Arnold",
+   "meta": "Arnoldasked on 7 Aug 1971 in London",
+   "a": "Not Speaker. Śyāmasundara: If a man is chastised in Parliament, what is the name?",
+   "href": "/lectures/710807_RC1_LONDON#S07"
+  },
+  {
+   "who": "Arnold",
+   "meta": "Arnoldasked on 7 Aug 1971 in London",
+   "a": "Oh, yes. Śyāmasundara: She can come up here.",
+   "href": "/lectures/710807_RC1_LONDON#S19"
+  },
+  {
+   "who": "Guest",
+   "meta": "Guestasked on 22 Sept 1971 in Nairobi",
+   "a": "Do not say that God is dead. God disappears. Śyāmasundara: He is asking if…, are His descendants still on this planet?",
+   "href": "/lectures/710922_RC1_NAIROBI#S08"
+  },
+  {
+   "who": "Guest",
+   "meta": "Guestasked on 24 Sept 1971 in Nairobi",
+   "a": "Is there necessity…? Śyāmasundara: To be…, as we sitting in this manner.",
+   "href": "/lectures/710924_RC1_NAIROBI#S01"
+  }
+ ],
+ "drCards": [
+  {
+   "who": "Singh",
+   "meta": "Singhasked on 25 Nov 1971 in Delhi",
+   "a": "Yes. Dr.",
+   "href": "/lectures/711125_RC1_DELHI#S12"
+  },
+  {
+   "who": "Tamāla Kṛṣṇa",
+   "meta": "Tamāla Kṛṣṇaasked on 29 Nov 1971 in Vṛndāvana",
+   "a": ". London, it is always gloomy. You cannot find such bright sun; very rarely. Dr.",
+   "href": "/lectures/711129_CONV_VRINDAVAN_B#S01"
+  },
+  {
+   "who": "Kapoor",
+   "meta": "Kapoorasked on 15 Oct 1972 in Vṛndāvana",
+   "a": "Yes. $500,000 means five crores, according to Indian exchange. Dr.",
+   "href": "/lectures/721015_CONV_VṚNDĀVANA#S02"
+  },
+  {
+   "who": "Devotee (1)",
+   "meta": "Devotee (1)asked on 25 Oct 1972 in Vṛndāvana",
+   "a": "] ...speak of God, \"Here is a nonsense.\" This is the tendency in India also. Dr.",
+   "href": "/lectures/721025_RC3_VṚNDĀVANA#S07"
+  },
+  {
+   "who": "Arnold Toynbee",
+   "meta": "Arnold Toynbeeasked on 22 Jul 1973 in London",
+   "a": "Yes. Dr.",
+   "href": "/lectures/730722_RC1_LONDON#S09"
+  }
+ ],
+ "search": {
+  "soul": {
+   "tally": 446,
+   "empty": null,
+   "random": {
+    "disabled": false,
+    "title": "Draw one of the 446 questions listed below"
+   },
+   "first": {
+    "who": "Viṣṇujana",
+    "q": "...if you chant from the lips or if you chant just in your mind as you walk?",
+    "a": "Begin from the lips. Then you go to the mind. Śyāmasundara: "
+   }
+  },
+  "krsna": {
+   "tally": 4659,
+   "empty": null,
+   "random": {
+    "disabled": false,
+    "title": "Draw one of the 4,659 questions listed below"
+   },
+   "first": {
+    "who": "Devotee or guest",
+    "q": "If we were in Kṛṣṇa's abode at one time, why is it necessary that we come here?",
+    "a": "Hmm?"
+   }
+  },
+  "Kṛṣṇa": {
+   "tally": 4659,
+   "empty": null,
+   "random": {
+    "disabled": false,
+    "title": "Draw one of the 4,659 questions listed below"
+   },
+   "first": {
+    "who": "Devotee or guest",
+    "q": "If we were in Kṛṣṇa's abode at one time, why is it necessary that we come here?",
+    "a": "Hmm?"
+   }
+  },
+  "why Krsna": {
+   "tally": 661,
+   "empty": null,
+   "random": {
+    "disabled": false,
+    "title": "Draw one of the 661 questions listed below"
+   },
+   "first": {
+    "who": "Devotee or guest",
+    "q": "If we were in Kṛṣṇa's abode at one time, why is it necessary that we come here?",
+    "a": "Hmm?"
+   }
+  },
+  "zzzzqq": {
+   "tally": 0,
+   "empty": "No questions match these filters.",
+   "random": {
+    "disabled": true,
+    "title": "No question matches these filters"
+   },
+   "first": null
+  },
+  "Translation =": {
+   "tally": 42,
+   "empty": null,
+   "random": {
+    "disabled": false,
+    "title": "Draw one of the 42 questions listed below"
+   },
+   "first": {
+    "who": "Pradyumna",
+    "q": "…was spoken; rājā---the King; niśamya---by hearing; bharata-ṛṣabhaḥ---Mahārāja Parīkṣit; kim---what; anyat---m",
+    "a": "Hm. So Vaiṣṇava, Śukadeva Gosvāmī, is learned and poet. So t"
+   }
+  },
+  "Śyāmasundara:": {
+   "tally": 154,
+   "empty": null,
+   "random": {
+    "disabled": false,
+    "title": "Draw one of the 154 questions listed below"
+   },
+   "first": {
+    "who": "Viṣṇujana",
+    "q": "...if you chant from the lips or if you chant just in your mind as you walk?",
+    "a": "Begin from the lips. Then you go to the mind. Śyāmasundara: "
+   }
+  },
+  "Yes. Dr.": {
+   "tally": 177,
+   "empty": null,
+   "random": {
+    "disabled": false,
+    "title": "Draw one of the 177 questions listed below"
+   },
+   "first": {
+    "who": "Singh",
+    "q": "Do you know that story of Ekalavya?",
+    "a": "Yes. Dr."
+   }
+  }
+ },
  "deep_second-file card": {
   "url": "/qa?y=1968&q=Boston",
   "tally": "6 questions of 1968",

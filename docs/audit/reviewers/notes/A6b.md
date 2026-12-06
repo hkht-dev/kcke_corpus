@@ -58,7 +58,7 @@ out on purpose. Stage 4: 50,933 files, 5,964,768,577 bytes (verses 20,301 / 2,01
 2,322,011 bytes). `scripts/verify_mirror.py`: OK for both (5 s and 49 s). All seven builder keys in
 `build_state.json` are current.
 
-**Staleness.** Source head `6559a3b51` (5 Dec 2026 23:53:55 UTC): 9 commits after the stage 3 commit and 2 after the
+**Staleness.** Source head `6559a3b51` (5 Dec 2026 23:53:55 UTC; the head of the local clone `/home/user/kkce-kg-poc` as last fetched at 00:13:41 UTC on 6 Dec — a reviewer may not fetch, so anything pushed to the source later is not seen here): 9 commits after the stage 3 commit and 2 after the
 stage 4 commit, none touching `data/stage3` or `data/stage4` (tree ids equal at head). `git diff --stat
 b25a86038..HEAD -- data/stage3 data/stage4`: 17,913 files changed — all stage 4, all already mirrored;
 `4dae31fe7..HEAD`: nothing. HANDOFF's statement that `e08b4597e` changed reports and registry only is true (4 paths).
@@ -126,7 +126,9 @@ in 286); `public/kg` 214,381,167 bytes in 31,490 files; `public/pagefind` 101,31
 canonical graph" · "40,650 ready for staging · 35,923 ask for senior review" · quarantined 19, unexpected names 1,
 id disagreements 2, alias twins 138, empty files 81, lacking sections 131 · 3,307 self-named models.
 `/pipeline/letters?st=missing`: "6,538 of the 6,582 letters … 44 are waiting", 99.3 %, 718.0 MB, "44 of 6,582
-letters". Every one of these figures equals the recount from the files. The AI notice stands on every page.
+letters". `/pipeline/verses`: 20,301 of 20,301, 1.88 GB. `/pipeline/lectures`: 3,854 of 3,854,
+22,949 files, 2.78 GB. `/pipeline/prose`: 402 of 402, 1,145 files, 200.2 MB. `/pipeline/songs`: "None of the 1,566
+songs has its knowledge file yet: 1,547 are waiting, and for 19 none is planned." Every one of these figures equals the recount from the files. The AI notice stands on every page.
 
 ## The 44 letters that wait for their knowledge file
 None has a file in the source at `4dae31fe7d87` nor at the head `6559a3b51`; the only paths in the source tree that
@@ -201,6 +203,7 @@ the letter page of one says "Knowledge file: not extracted yet").
   (A10c-26, A6a-35). A6b-02 concerns rows 15.1, 15.2, 15.7 and 17.4, which no other reviewer judged.
 - Agreement with facts recorded by others: 378 stage 4 files carry a personal contact value in the field
   `input_file_supplied_by` (A8b-02) — the mirror is byte-identical to the source, so the values came with the source;
-  my count is in `E/contact_field_count.txt` (numbers only, no value). Ten forewords by other people carry authority
-  P0A in stage 3 (A10e-01) — three of them are the book pieces whose knowledge-file page shows the raw id as title
-  (A6b-12). Mirror lag against the source is 0 (A10e): confirmed by tree ids at the source head.
+  my own count agrees: 378 files, 2 distinct values (verses 31, talk segments 299, letters 18, book chunks 30) —
+  `E/contact_field_count.txt` holds numbers only, no value. Ten forewords by other people carry authority
+  P0A in stage 3 (A10e-01) — not examined by me. `BG_FOREWORD_DIMOCK`, whose knowledge-file page shows the raw id
+  as title (A6b-12), is not one of them: its stage 3 file names its author and carries authority A1. Mirror lag against the source is 0 (A10e): confirmed by tree ids at the source head.

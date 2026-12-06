@@ -4,7 +4,10 @@ Reviewed build: commit `4274632bd` on `http://127.0.0.1:4902` (production build,
 scripts, logs, screenshots and downloads: `/tmp/claude-0/s/691897617006/scratchpad/audit/agents/A1b/` (below: `E/`).
 Tracker rows: 1.2, 1.5, 5.1, 5.2, 5.3, 8.5. Row 5.3 was judged against the new row text (only its status changed).
 Nothing of this area changed in the later commits (releases 11–14 touch talk, letter and people pages, the time lens,
-the logo and documents); the two document findings (A1b-13) were read again in the newest tracker.
+the logo, the sign-in page and documents). Re-checked on the build of `c2ee82182` (port 4931): search figures of row
+5.3, the dictionary's handling of Devanagari, highlighting and citing on a talk and a letter page (`E/supp2.json`,
+`E/supp4.json`). The two tracker sentences of A1b-13 were read again in the newest documents (`S/docs-r14/`).
+28 findings: 1 critical, 2 high, 10 medium, 10 low, 5 ideas (filed as medium).
 
 ## (a) What was checked
 
@@ -24,14 +27,15 @@ the logo and documents); the two document findings (A1b-13) were read again in t
 - **Living word-for-word** on desktop and at 375 px with touch (`E/wfw.desktop.json`, `E/wfw.phone.json`): hover,
   click, tap, Tab / Enter / Esc, popover placement, six verses including Bengali and joined verses.
 - **Highlights and notes** (`E/hl.desktop.dark.json`, `E/hl.desktop.light.json`, `E/hl.phone.light.json`,
-  `E/supp.light.json`): mouse drag and programmatic selections on a verse (translation, purport, word-for-word,
+  `E/supp.light.json`, `E/supp2.json`, `E/supp3.json`): mouse drag and programmatic selections on a verse (translation, purport, word-for-word,
   transliteration, Devanagari), a talk, a letter, a prose chapter, the knowledge panel; four colours; note; reload;
   popover of a stored highlight; `/me/highlights` (filters, search, copy, edit, delete + undo, delete all, Markdown,
   JSON, import of a good, a broken and a hostile file); "Open in context"; touch emulation at 375 px (touch
   `pointerdown` + programmatic selection, the events the code listens for).
-- **Share cards and citations** (`E/share.desktop.json`, 13 PNG files looked at in `E/downloads/`): verse card in
-  three palettes and three shapes, download, "Copy image", twelve verses (long, Bengali, disciples' translation,
-  Invocation, joined verses); quote card in dark, light, sepia, long passage, talk; clipboard read for seven verse
+- **Share cards and citations** (`E/share.desktop.json`, PNG files in `E/downloads/`, eight of them looked at): verse
+  card in three palettes and three shapes, download, "Copy image", twelve verses (long, Bengali, disciples'
+  translation, Invocation, joined verses) and a sample of 18 verses spaced evenly through the corpus in all three
+  shapes (`E/supp.light.json`); quote card in dark, light, sepia, long passage, talk; clipboard read for seven verse
   citations and for toolbar citations.
 - **Forgiving search** (`E/search.json`): `krsna`, `kṛṣṇa`, `KRSNA`, `Krishna`, `bhagavad-gita`, Devanagari on the
   search page and in the palette.
@@ -41,12 +45,12 @@ the logo and documents); the two document findings (A1b-13) were read again in t
 | Rule | Verdict | Evidence |
 |---|---|---|
 | R1 width | pass (by eye) | `/dictionary` and `/dictionary/dharma`, `/slokas` keep one width — `E/matrix/dictionary.desktop.dark.png`, `E/matrix/dictionary-dharma.desktop.dark.png` |
-| R2 colour | **fail (one place)** | The verse share dialog prints its error text in the letters colour: `src/features/reader/ShareCard.tsx:159` (`text-letters`); the quote card uses `text-danger` (`QuoteCard.tsx:278`). Book colours on the word page chart are the collection colours (pass). |
+| R2 colour | **fail (one place)** | The verse share dialog prints its error text in the letters colour: `src/features/reader/ShareCard.tsx:159` (`text-letters`); the quote card uses `text-danger` (`QuoteCard.tsx:278`) — A1b-25. Book colours on the word page chart are the collection colours (pass). |
 | R3 / R4 headings and labels | pass | h1 through `PageHeader` on all four pages; section headings `.h-section` (`WordPage.tsx:103`); the dictionary's h1 equals the menu name "Sanskrit dictionary"; "Śloka index" likewise |
-| R5 cards, shadows | **fail (one place)** | `ShareCard.tsx:92` uses `shadow-2xl` and `:90` `bg-black/60`; the quote card uses `shadow-e3` and `--scrim` (`QuoteCard.tsx:202-204`) |
+| R5 cards, shadows | **fail (one place)** | `ShareCard.tsx:92` uses `shadow-2xl` and `:90` `bg-black/60`; the quote card uses `shadow-e3` and `--scrim` (`QuoteCard.tsx:202-204`) — A1b-25 |
 | R6 buttons | pass | One primary button per dialog ("Download PNG"); header actions are `.btn` (`Dictionary.tsx:124`, `Slokas.tsx:49`) |
 | R7 selected state | pass | Letter tabs, Sanskrit / Meanings, palette and shape options use the shared selected look (matrix screenshots; `E/shots/share-verse-dialog-desktop.png`) |
-| R8 AI notice | **fail** | The knowledge panel itself carries `<KgNotice/>`, but AI text highlighted there is shown on `/me/highlights` and exported with no notice (A1b-01); the quote card prints its own wording "knowledge layer — AI-extracted, pending review" taken from the section label (A1b-11) |
+| R8 AI notice | **fail** | The knowledge panel itself carries `<KgNotice/>`, but AI text highlighted there is shown on `/me/highlights`, copied and exported with no notice (A1b-01; `E/shots/supp-list-light.png`, `E/downloads/export-dark.md`); the quote card prints its own wording "knowledge layer — AI-extracted, pending review" taken from the section label (A1b-11) |
 | R9 measure, quoted passages | pass | Quote card and list cards set quotations in the serif face; purport measure unchanged by the highlight paint |
 | R10 stat tiles | pass (figures wrong) | Word page uses `<Stat>` (`WordPage.tsx:75-78`); the "Books" figure is wrong for 384 words (A1b-03), "Occurrences" counts verses (A1b-15) |
 | R11 charts | pass in form, **fail in content** | "Where it appears" has title, caption and linear bars, but is drawn from the first 60 verses in corpus order (A1b-03) |
@@ -56,14 +60,16 @@ the logo and documents); the two document findings (A1b-13) were read again in t
 
 - Word-for-word entries are real buttons with `aria-expanded`; focus shows the meaning, Enter pins the popover and
   moves focus to "Dictionary", Esc closes and returns focus (`E/wfw.desktop.json`). Each entry is its own Tab stop
-  (14 on Bg. 2.13, 31 on Bg. 1.16–18) and Left / Right change the verse while a word has focus. After Tab from the
-  popover's link focus was seen on the page body once (not repeated — to re-verify).
+  (14 on Bg. 2.13, 31 on Bg. 1.16–18) and Left / Right change the verse while a word has focus. Tab from the
+  pinned popover's link sends focus to the page body and then to "Skip to content" (A1b-27, `E/wfw_focus.json`).
 - The words of the verse itself cannot be focused (A1b-07).
 - Letter tabs: 22 / 27 Tab stops, no arrow keys; the filter box has no focus ring (A1b-10).
 - Verse share dialog: opens with focus on "Close share card", Esc returns focus to "Verse actions", but Tab leaves
   the dialog (A1b-09).
 - Selection toolbar: cannot be reached by keyboard (the tracker says so); the note marker button (22 × 22 px) can,
-  and opens the note. Keyboard and screen-reader users cannot make a highlight (idea A1b-21).
+  and opens the note. A click or a tap on painted words opens the highlight's popover (3 of 3 taps at 375 px,
+  `E/supp3.json`); focus stays on the page body. At 375 px the toolbar lies over the two lines below the selection
+  and lets the text shine through (`E/shots/hlp-toolbar-light.png`). Keyboard and screen-reader users cannot make a highlight (idea A1b-21).
 - `/me/highlights`: filter chips are toggle buttons with counts in their names; delete has Undo; "Delete all" asks
   first. Console: no error on any page of the area except the failed requests for letters without a file (A1b-12).
 - Layout shift far above 0.1 on the dictionary, word and sloka pages: the site footer is in view under the short
@@ -88,21 +94,27 @@ the logo and documents); the two document findings (A1b-13) were read again in t
 | First "Meanings" lookup | "downloads the whole dictionary" | 22 files, 9,063,263 bytes decoded |
 | Layout shift | — | `/dictionary` 0.44 (desktop), 0.67–0.71 (tablet); word page 0.91 / 1.17 / 0.99; `/slokas` 0.21; verse page 0.0001 |
 | Verse share card, attribution pushed below the card edge (4:5) | — | ISO_00 46 px, SB_10_13_035 18 px, SB_5_14_001 76 px, CC_MADHYA_23_051 89 px; 0 for BG_2_13, BG_18_66, SB_2_03_002, SB_5_09_009 |
+| The same on 18 verses spaced evenly through the corpus | — | 4:5 (default): pushed for 8, text clipped for 6 · 1:1: pushed for 17, clipped for 12 · 9:16: pushed for 7, clipped for 1 |
+| Citations from the toolbar | — | purport "Bg. 2.13, purport"; talk "Lecture BG 02.07-11 - New York, segment 2"; letter "To Mahatma Gandhi, letter to Mahatma Gandhi, 12 July 1947"; prose "The Second Morning Walk: April 19, 1973" (no book); knowledge panel "Bg. 2.13, knowledge layer — AI-extracted, pending review" — but "Bg. 2.13" alone from the list |
 | Translations that open with a quotation mark | — | 4,058 of 20,301 (the citation adds a second pair) |
 | Translator named | — | 20,272 verse files by Śrīla Prabhupāda; 29 (SB 10.13.35–64) "Disciples of A.C. Bhaktivedanta Swami Prabhupāda" — card and citation say so |
 
 ## (e) Not checked, and why
 
 - **Sync of highlights to the account, sign-out, "Delete my data"** — needs a signed-in reader; no sign-in allowed.
-- **A real phone**: the system's selection handles and its own selection menu, the share sheet, saving a PNG to the
-  photo library. Touch was emulated (touch `pointerdown` + programmatic selection); tapping a painted highlight did
-  not open its popover in that emulation (one try) — to re-verify on a device.
+- **A real phone**: the system's selection handles and its own selection menu (does it cover the toolbar?), the
+  share sheet, saving a PNG to the photo library. Touch was emulated (touch `pointerdown` + programmatic selection).
 - **The published site** behind the lock; fonts as served there.
 - **Firefox and Safari** for the CSS highlight painting and for "Copy image" (Chromium only here).
-- **Second pass on the newest build** (ports 4931–4938): not run for this area — no file of the area changed.
+- **Newest build** (ports 4931–4938): only row 5.3 and highlights / citations on a talk and a letter were tried
+  there; everything else was seen on the reviewed build only (no file of the area changed).
+- **Whether a first-time visitor lands on a highlight of a letter or prose chapter from an exported link** (these
+  have no anchor): the same tab scrolled to it, which may be the browser restoring its position.
+- **How many verses in all lose the attribution on the share card**: sample of 18 only.
 - Highlights inside the verse side panel and the chapter view (documented: tied to one address) — seen once, not
-  explored further. Arrow-key behaviour inside the word list and the focus after Tab from the popover link — seen
-  once.
+  explored further.
+- The song author and title shown without diacritics in a palette result, and raw link markup in a search snippet
+  (`E/shots/palette-devanagari.png`) — outside this area, seen once, filed as A1b-28 for the neighbours to confirm.
 
 ## (f) Five best upgrades for this area (also filed as ideas)
 

@@ -3,7 +3,7 @@
 Reviewed: production build of commit `4274632bd` on `http://127.0.0.1:4908`; re-check of the changed parts (rails on
 talk and letter pages, documents) at `c2ee82182` on `:4934` and in `S/src-new/`, `S/docs-r14/`. The explore pictures,
 the constellation and the meaning page are byte-identical in both commits (checked with `diff -rq`).
-32 findings: critical 0, high 1, medium 15, low 11, plus 5 ideas. Evidence folder: `S/agents/A4b/` (scripts `*.cjs`, results `*.json`, `shots/`, `matrix/`).
+36 findings: critical 0, high 1, medium 17, low 13, plus 5 ideas. Evidence folder: `S/agents/A4b/` (scripts `*.cjs`, results `*.json`, `shots/`, `matrix/`).
 
 ## (a) What was checked
 

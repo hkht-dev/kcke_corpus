@@ -4,7 +4,7 @@ Reviewer A9a · 6 December 2026 · tracker rows 11.3 (shell), 10.1, 11.8 (home),
 Builds: the reviewed commit `4274632bd` on port 4917 (plain build, no lock); the newest plain build `c2ee82182` on port 4933 for
 the re-checks of brief §10; release 14 (`1814c1f3c`) by its diff and by the lock reviewer's signed-out capture
 (`S/shared/live/head_r14.txt`) — it changed only the page head and the manifest in my area. One browser: Chromium.
-Result: **35 findings** (1 high, 8 medium, 26 low; 5 of them ideas) in `S/findings/A9a.jsonl`, 4 matrix lines, 10 connection
+Result: **37 findings** (1 high, 8 medium, 28 low; 5 of them ideas; 1 already fixed in the newest commit) in `S/findings/A9a.jsonl`, 4 matrix lines, 10 connection
 lines. All evidence is in `S/agents/A9a/` (`E/` below). The result files are regenerated from `E/findings_src.py`,
 `E/matrix_src.py`, `E/connections_src.py`.
 
@@ -19,7 +19,7 @@ lines. All evidence is in `S/agents/A9a/` (`E/` below). The result files are reg
 | Display menu (themes, reading size, persistence, no flash on a hard load, `t` key, corrupt stored settings, first visit with system light / dark), reading size on 11 kinds of page | 1440 px and phone sheet · three themes | `display.cjs`, `display2.cjs` → `display.json`, `display2.json` |
 | Phone menu sheet and tab bar (focus kept inside, Esc, focus return, Back gesture, target sizes, text sizes) | 375 px · dark, light, sepia | `phone.cjs` → `phone.json`, `shots/sheet1.png`, `sheet2.png` |
 | Footer (same 38 links, same order; buttons) | 1440 and 375 px | `nav_table.json`, `home_shots.json` |
-| Where a new page starts after coming from a scrolled page | 5 routes × 2–3 trials on each build · 1440 and 375 px | `scroll.cjs`, `scroll2.cjs`, `recheck.cjs` → `scroll2.json`, `recheck_4917.json`, `recheck_4933.json` |
+| Where a new page starts after coming from a scrolled page | 5 routes × 2–3 trials on each build · 1440 and 375 px; once more with reduced motion on the newest build | `scroll.cjs`, `scroll2.cjs`, `recheck.cjs`, `scroll_rm.cjs` → `scroll2.json`, `recheck_4917.json`, `recheck_4933.json`, `scroll_rm.json` |
 | Unknown addresses and unknown ids | 34 addresses · 1440 px · dark | `errors.cjs` → `errors.json`, `shots/notfound/` |
 | Failing data request (talks list, home, verse — each twice); a page that throws (twice); a code file that cannot be fetched (aborted, 404, HTML answer, failing once) | 1440 px · dark | `errors2.cjs`, `crumbs.cjs`, `home_fail_new.cjs` → `errors2.json`, `home_fail_new.json`, `shots/errors/` |
 | Service worker and offline: what is kept after 1, 2 and 15 pages; save and remove a book; 31 addresses offline (two rounds, fresh contexts); first visit then offline (twice); the saved book read 1 → 11 offline; the jump palette offline; `/me` after the cache was dropped | 1440 px · dark · service workers on | `offline.cjs`, `offline2.cjs`, `first_offline.cjs` → `offline_1.json`, `offline_2.json`, `first_offline.log`, `shots/offline/` |
@@ -28,6 +28,7 @@ lines. All evidence is in `S/agents/A9a/` (`E/` below). The result files are reg
 | Breadcrumbs (33 links followed, touch areas hit-tested), tab bar over the page end, progress line | 30 kinds of page · 375 px · dark | `crumbs.cjs` → `crumbs.json`, `shots/crumbs/` |
 | Re-checks on the newest build (brief §10) | port 4933 | `recheck.cjs`, `final_new.cjs`, `home_fail_new.cjs`, `rules.cjs` → `recheck_4933.json`, `final_new.json`, `home_fail_new.json`, `rules.json` |
 | Design-rule measurements on the home page and the 404 page | port 4933 · 375 and 1440 px · dark | `rules.cjs` → `rules.json` |
+| Time-lens control of the header: opens inside the screen, focus, Esc, panel height, sizes of its controls on a phone | both builds · 1440 and 375 px | `lens.cjs`, `lens2.cjs` → `lens.json`, `lens2.json`, `shots/recheck/lens_*.png` |
 
 Read, not run: `public/sw.js`, `public/manifest.webmanifest`, `public/robots.txt`, `index.html`, `src/features/me/{offline.ts,Tracker.tsx,MePage.tsx,access.ts}`,
 `src/features/shell/stale.ts`, `src/components/{Layout.tsx,RouteError.tsx,NotFound.tsx,ui.tsx}`, `src/components/shell/*`, `src/features/home/Home.tsx`,
@@ -42,6 +43,7 @@ Shared results used: `S/agents/A11/smoke-all/` (home and not-found screenshots; 
 - The service worker is active in a production build and controls the first visit; a saved book reads offline from its first to its last text; every text opened before opens again offline; "Remove from this device" works.
 - Home page: every figure equals the data files (six counters, eleven tiles, verse of the day, "Most discussed", knowledge figures); all 32 links land on a page; no sideways scroll and nothing behind the tab bar at three widths in three themes; no console error, no failed request; layout shift 0 at reader speed.
 - Breadcrumb links all lead to a page and each has a 44 px touch area on a phone; the progress line runs on every page change.
+- The time-lens panel opens inside the screen at 1440 and 375 px, takes focus, closes on Esc and returns focus to its chip; on the newest build it no longer scrolls on into empty space (A9a-36, fixed).
 
 ## (b) Design rules R1–R12 in my area (docs/DESIGN_RULES.md)
 
@@ -57,7 +59,7 @@ Shared results used: `S/agents/A11/smoke-all/` (home and not-found screenshots; 
 | R9 measure | pass | No display-face text beyond two lines on home (375 and 1440 px) or on the 404 page (375 px); verse of the day is Source Serif 17 px on a phone, 20 px on a desktop (`rules.json`). |
 | R10 stat tiles | **fail** (home) | No `<Stat>` in `Home.tsx`: the six hero counters are a hand-made list (in ink), the eleven tiles draw their figure in the collection colour or the accent (`Home.tsx:370,407`; `rules.json`) — A9a-35. |
 | R11 charts | pass, one note | "The pulse of the corpus": title, 14 columns, text alternative ("Talks and letters per year …"), 11 px ticks. "Where the words are" is a four-part bar (the rule asks for five marks) beside its own list. |
-| R12 phones | **fail** | Shell: Close menu 36 px, six catalogue chips 36 px, time-lens chip 42 px, tab labels 11 px — A9a-05 (the logo link is 44 px since release 12). Home: 15 controls under 44 px; footer on every page: 38 site-map links 16–17 px high; hero pill 11 px — A9a-29. Breadcrumb links pass (44 px touch area). |
+| R12 phones | **fail** | Shell: Close menu 36 px, six catalogue chips 36 px, time-lens chip 42 px, tab labels 11 px — A9a-05 (the logo link is 44 px since release 12). Home: 15 controls under 44 px; footer on every page: 38 site-map links 16–17 px high; hero pill 11 px — A9a-29. Time-lens panel: 31 year buttons 27×24 px with 11 px figures, six period chips 28 px — A9a-37. Breadcrumb links pass (44 px touch area). |
 | Names (nav label = page h1) | **fail** | 17 of 38 menu entries differ from the h1 of their page, 14 without a ruling — A9a-02; 16 breadcrumb labels differ from the h1 of their target (`crumbs.json`); the manifest shortcut says "My reading" for "My Atlas" — A9a-24. |
 
 ## (c) Accessibility notes
@@ -71,14 +73,14 @@ Shared results used: `S/agents/A11/smoke-all/` (home and not-found screenshots; 
 - **Targets and text on phones.** See R12 above (A9a-05, A9a-29). Zoom is not blocked (viewport without a zoom limit in `index.html` and in the published head).
 - **Reading size.** The control reaches only part of the reading text (verse page 57 %, song 54 %, concept page 2 %, Q&A 0 % of the characters) (A9a-06).
 - **Theme.** A first visit ignores the device's light / dark setting (A9a-04). The search hint shows the Mac key "⌘K" on every platform (A9a-25).
-- **Decorative parts**: the progress line and the menu's icons are `aria-hidden`; the glow marks of the current item are empty elements. The home screenshots were taken with reduced motion; the scroll fault was not tried with reduced motion.
+- **Decorative parts**: the progress line and the menu's icons are `aria-hidden`; the glow marks of the current item are empty elements. The home screenshots were taken with reduced motion. Readers with "reduce motion" on do not meet the scroll fault (3 of 3 trials at the top).
 - Not judged here: contrast pairs, screen-reader speech, forced colours (other reviewers).
 
 ## (d) Figures
 
 - Menu: 5 groups, 32 entries + 6 catalogue links = 38 links, the same in header, phone menu and footer (the tracker says 35). 17 of 38 labels differ from the page's h1.
 - 64 addresses: current section marked rightly in all. 21 widths: no sideways scroll. 34 menu checks: all pass.
-- New page after a scrolled page, share of trials that start at the top — reviewed build: Talks tab 0 of 2 (landed at 291,541 and 291,460 px), menu → Letters 1 of 2, phone menu → Letters 1 of 2, menu → People 0 of 2, control `/read` 2 of 2 (first run: `scroll2.json`). Newest build: Talks tab 3 of 3, menu → Letters 0 of 3 (844 / 688 / 844 px), phone menu → Letters 1 of 3, menu → People 2 of 3, control 3 of 3.
+- New page after a scrolled page, share of trials that start at the top — reviewed build: Talks tab 0 of 2 (landed at 291,541 and 291,460 px), menu → Letters 1 of 2, phone menu → Letters 1 of 2, menu → People 0 of 2, control `/read` 2 of 2 (first run: `scroll2.json`). Newest build: Talks tab 3 of 3, menu → Letters 0 of 3 (844 / 688 / 844 px), phone menu → Letters 1 of 3, menu → People 2 of 3, control 3 of 3. With the device's "reduce motion" on (smooth scrolling is then off, `src/index.css:412`) menu → Letters starts at the top in 3 of 3 trials, without it at 844 px in 2 of 2 (`scroll_rm.json`): the smooth scroll is the cause.
 - Reading size, share of a page's characters that change size (reviewed build, `display2.json`): prose chapter 98 %, talk 97 %, chapter 90 %, letter 89 %, verse page 57 % (the 18 px reading text scales, the 12–16 px parts around it do not), song 54 %, knowledge concept 2 %, Q&A 0 %; the verse drawer is fixed at 0.92. Newest build: talk 97 %, letter 86 %, Q&A 0 %.
 - 34 unknown addresses: 5 reach the "not in the corpus" page; unknown ids are answered in six ways, ten kinds of page with a raw "404 /corpus/…json" line.
 - Error cards: 58 `<ErrorState>` in `src`, 12 with "Try again".
@@ -87,6 +89,7 @@ Shared results used: `S/agents/A11/smoke-all/` (home and not-found screenshots; 
 - Offline: 25 of 31 addresses open; 6 fail (knowledge hub, concept page, a verse, a chapter and a talk never opened, Q&A). First visit then offline: an empty page in 2 of 2 fresh contexts; after two visits the home page opens.
 - Home (newest build): six counters = manifest (20,301 verses, 3,854 talks, 6,582 letters, 402 book chapters, 19.3 M words, 112 places); 11 tiles; 32 distinct links, all good; 4 of 4 Surprise draws on real texts; "Continue reading" follows 5 of 8 kinds of page tried (not song, dictionary word, concept). Page height 4,799 / 7,574 / 7,924 px at 1440 / 768 / 375 px. Layout shift on a phone: 0 at 600 px/s (twice), 0.23 when flung at 1,600 px/s; desktop 0.011.
 - Breadcrumbs: 27 of 30 kinds of page; 33 links, all good; touch area 44 px.
+- Time-lens panel: scroll height 1,279 px for a 504 px panel on the reviewed build, 504 / 504 on the newest; on a phone 37 of 42 buttons under 44 px (31 years 27×24 px, 6 period chips 28 px high); 41 texts under 12 px.
 
 ## (e) Not checked, and why
 
@@ -95,7 +98,7 @@ Shared results used: `S/agents/A11/smoke-all/` (home and not-found screenshots; 
 - **The published site** — no live requests from me. Not checked there: the service worker on the Lovable hosting (a server renders the page first; the worker would keep the last navigated HTML as its shell), the first-visit-offline case with a real HTTP cache (the review server sends `no-store`), the hosting's own "Page not found" and "This page didn't load" components (`lovable/overlay/src/routes/__root.tsx:25-84`), and what the link-preview picture shows that the hosting adds to the page head (`S/shared/live/head_r14.txt`: `og:image` on a public storage host).
 - **An update with a real second deployment** — the update path was read in the code (`skipWaiting`, `clients.claim`, network-first navigations, one reload for a stale tab); there is no "new version" notice.
 - **Cache growth over days**, eviction once the app passes 250 code files (the cap drops the oldest entry first, which would be the entry files) — by code only.
-- **The scroll fault with reduced motion**, and at tablet width.
+- **The scroll fault at tablet width.**
 - **Light and sepia by eye for all 82 smoke pages** — only shell, home, 404 and error screens were looked at in three themes.
 - **The About page** beyond following its link; **README wording** (row 11.8's to-do) — documents are another reviewer's.
 - **Contrast, print, high contrast, forced colours** — not repeated (other reviewers; the project's flow `1.6-display` passes in the shared results).
