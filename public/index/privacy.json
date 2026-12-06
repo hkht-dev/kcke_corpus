@@ -1,0 +1,1081 @@
+{
+ "schema": 1,
+ "about": "Written by the sync (scripts/mirror_tool.py): where the mirrored files hold personal or private data. Never the values — only file, key and kind. The files stay mirrored unchanged (CLAUDE.md rule 1); screens hide every key listed under 'hide' (and every key named in 'hideKeys').",
+ "kinds": {
+  "email": {
+   "class": "personal",
+   "label": "e-mail address"
+  },
+  "path-user": {
+   "class": "personal",
+   "label": "local file path that names a user account"
+  },
+  "token": {
+   "class": "secret",
+   "label": "key or access token"
+  },
+  "url-credentials": {
+   "class": "secret",
+   "label": "user name and password inside an address"
+  },
+  "storage": {
+   "class": "infrastructure",
+   "label": "address of a storage bucket"
+  },
+  "path": {
+   "class": "infrastructure",
+   "label": "local file path"
+  }
+ },
+ "stages": {
+  "stage3": {
+   "commit": "b25a86038f61dd39fcaf863aee6669802757463c",
+   "commitDate": "2026-12-05T17:15:01Z",
+   "checkedAt": "2026-12-06T07:52:16Z",
+   "files": 32705,
+   "lastFullScan": {
+    "filesScanned": 32705,
+    "filesWithFindings": 0,
+    "byKind": {},
+    "distinctValues": {},
+    "hide": [],
+    "byKey": {},
+    "byFolder": {},
+    "files": {},
+    "at": "2026-12-06T07:52:16Z"
+   },
+   "hide": [],
+   "hideKeys": []
+  },
+  "stage4": {
+   "commit": "3026e50e40f060823df32514713e27226aa57309",
+   "commitDate": "2026-12-06T04:43:33Z",
+   "checkedAt": "2026-12-06T08:03:38Z",
+   "files": 50977,
+   "lastFullScan": {
+    "filesScanned": 50977,
+    "filesWithFindings": 28327,
+    "byKind": {
+     "email": 378,
+     "path-user": 7727,
+     "storage": 20301
+    },
+    "distinctValues": {
+     "email": 2,
+     "path-user": 1
+    },
+    "hide": [
+     "extraction_metadata.extraction_cli_version",
+     "source_record.input_file_trace.input_file_supplied_by"
+    ],
+    "byKey": {
+     "extraction_metadata.extraction_cli_version": {
+      "path-user": {
+       "files": 7727,
+       "hits": 7727,
+       "distinct": 1
+      }
+     },
+     "source_record.input_file_trace.input_file_supplied_by": {
+      "email": {
+       "files": 378,
+       "hits": 378,
+       "distinct": 2
+      },
+      "storage": {
+       "files": 15499,
+       "hits": 15499
+      }
+     },
+     "source_record.raw_text_ref": {
+      "storage": {
+       "files": 20289,
+       "hits": 20289
+      }
+     },
+     "source_record.source_path_or_reference": {
+      "storage": {
+       "files": 20301,
+       "hits": 20301
+      }
+     },
+     "evidence_records[].raw_text_pointer": {
+      "storage": {
+       "files": 11305,
+       "hits": 18330
+      }
+     },
+     "source_hierarchy.purport_ref": {
+      "storage": {
+       "files": 9,
+       "hits": 9
+      }
+     },
+     "emergent_discoveries.emergent_observations[].evidence_span_or_pointer": {
+      "storage": {
+       "files": 634,
+       "hits": 714
+      }
+     },
+     "claim_nodes[].input_file_trace.input_file_supplied_by": {
+      "storage": {
+       "files": 182,
+       "hits": 2040
+      }
+     },
+     "concept_nodes[].input_file_trace.input_file_supplied_by": {
+      "storage": {
+       "files": 184,
+       "hits": 3842
+      }
+     },
+     "evidence_records[].input_file_trace.input_file_supplied_by": {
+      "storage": {
+       "files": 183,
+       "hits": 905
+      }
+     },
+     "instructions[].input_file_trace.input_file_supplied_by": {
+      "storage": {
+       "files": 171,
+       "hits": 649
+      }
+     },
+     "process_chains[].input_file_trace.input_file_supplied_by": {
+      "storage": {
+       "files": 171,
+       "hits": 344
+      }
+     },
+     "refuted_views[].input_file_trace.input_file_supplied_by": {
+      "storage": {
+       "files": 83,
+       "hits": 142
+      }
+     },
+     "relationship_records[].input_file_trace.input_file_supplied_by": {
+      "storage": {
+       "files": 182,
+       "hits": 6079
+      }
+     },
+     "sanskrit_terms[].input_file_trace.input_file_supplied_by": {
+      "storage": {
+       "files": 184,
+       "hits": 3031
+      }
+     },
+     "scriptural_source_nodes[].input_file_trace.input_file_supplied_by": {
+      "storage": {
+       "files": 63,
+       "hits": 117
+      }
+     },
+     "semantic_chunks[].input_file_trace.input_file_supplied_by": {
+      "storage": {
+       "files": 187,
+       "hits": 1607
+      }
+     },
+     "source_hierarchy.paragraphs[].input_file_trace.input_file_supplied_by": {
+      "storage": {
+       "files": 164,
+       "hits": 214
+      }
+     },
+     "source_structure_nodes[].input_file_trace.input_file_supplied_by": {
+      "storage": {
+       "files": 192,
+       "hits": 1904
+      }
+     },
+     "stories_or_events[].input_file_trace.input_file_supplied_by": {
+      "storage": {
+       "files": 172,
+       "hits": 317
+      }
+     },
+     "emergent_discoveries.proposed_relationship_types[].evidence_span_or_pointer": {
+      "storage": {
+       "files": 351,
+       "hits": 528
+      }
+     },
+     "analogies[].input_file_trace.input_file_supplied_by": {
+      "storage": {
+       "files": 58,
+       "hits": 93
+      }
+     },
+     "scriptural_source_nodes[].citation_text_or_pointer": {
+      "storage": {
+       "files": 37,
+       "hits": 56
+      }
+     },
+     "emergent_discoveries.proposed_chunk_or_claim_types[].evidence_span_or_pointer": {
+      "storage": {
+       "files": 36,
+       "hits": 39
+      }
+     },
+     "emergent_discoveries.proposed_node_types[].evidence_span_or_pointer": {
+      "storage": {
+       "files": 15,
+       "hits": 15
+      }
+     },
+     "concept_nodes_supplemental[].input_file_trace.input_file_supplied_by": {
+      "storage": {
+       "files": 1,
+       "hits": 1
+      }
+     },
+     "claim_nodes[].input_file_trace.input_file_name": {
+      "storage": {
+       "files": 3,
+       "hits": 17
+      }
+     },
+     "concept_nodes[].input_file_trace.input_file_name": {
+      "storage": {
+       "files": 3,
+       "hits": 32
+      }
+     },
+     "evidence_records[].input_file_trace.input_file_name": {
+      "storage": {
+       "files": 3,
+       "hits": 7
+      }
+     },
+     "instructions[].input_file_trace.input_file_name": {
+      "storage": {
+       "files": 2,
+       "hits": 3
+      }
+     },
+     "relationship_records[].input_file_trace.input_file_name": {
+      "storage": {
+       "files": 3,
+       "hits": 44
+      }
+     },
+     "sanskrit_terms[].input_file_trace.input_file_name": {
+      "storage": {
+       "files": 3,
+       "hits": 54
+      }
+     },
+     "semantic_chunks[].input_file_trace.input_file_name": {
+      "storage": {
+       "files": 3,
+       "hits": 10
+      }
+     },
+     "source_record.input_file_trace.input_file_name": {
+      "storage": {
+       "files": 3,
+       "hits": 3
+      }
+     },
+     "source_structure_nodes[].input_file_trace.input_file_name": {
+      "storage": {
+       "files": 3,
+       "hits": 23
+      }
+     },
+     "stories_or_events[].input_file_trace.input_file_name": {
+      "storage": {
+       "files": 3,
+       "hits": 3
+      }
+     },
+     "claim_nodes[].input_file_trace.book_source_ref": {
+      "storage": {
+       "files": 20,
+       "hits": 160
+      }
+     },
+     "claim_nodes[].input_file_trace.verse_source_ref": {
+      "storage": {
+       "files": 21,
+       "hits": 168
+      }
+     },
+     "concept_nodes[].input_file_trace.book_source_ref": {
+      "storage": {
+       "files": 20,
+       "hits": 336
+      }
+     },
+     "concept_nodes[].input_file_trace.verse_source_ref": {
+      "storage": {
+       "files": 21,
+       "hits": 346
+      }
+     },
+     "evidence_records[].input_file_trace.book_source_ref": {
+      "storage": {
+       "files": 20,
+       "hits": 73
+      }
+     },
+     "evidence_records[].input_file_trace.verse_source_ref": {
+      "storage": {
+       "files": 21,
+       "hits": 75
+      }
+     },
+     "process_chains[].input_file_trace.book_source_ref": {
+      "storage": {
+       "files": 17,
+       "hits": 27
+      }
+     },
+     "process_chains[].input_file_trace.verse_source_ref": {
+      "storage": {
+       "files": 18,
+       "hits": 28
+      }
+     },
+     "relationship_records[].input_file_trace.book_source_ref": {
+      "storage": {
+       "files": 20,
+       "hits": 491
+      }
+     },
+     "relationship_records[].input_file_trace.verse_source_ref": {
+      "storage": {
+       "files": 21,
+       "hits": 504
+      }
+     },
+     "sanskrit_terms[].input_file_trace.book_source_ref": {
+      "storage": {
+       "files": 21,
+       "hits": 331
+      }
+     },
+     "sanskrit_terms[].input_file_trace.verse_source_ref": {
+      "storage": {
+       "files": 22,
+       "hits": 343
+      }
+     },
+     "semantic_chunks[].input_file_trace.book_source_ref": {
+      "storage": {
+       "files": 22,
+       "hits": 122
+      }
+     },
+     "semantic_chunks[].input_file_trace.verse_source_ref": {
+      "storage": {
+       "files": 22,
+       "hits": 122
+      }
+     },
+     "source_record.input_file_trace.book_source_ref": {
+      "storage": {
+       "files": 17,
+       "hits": 17
+      }
+     },
+     "source_record.input_file_trace.verse_source_ref": {
+      "storage": {
+       "files": 16,
+       "hits": 16
+      }
+     },
+     "source_structure_nodes[].input_file_trace.book_source_ref": {
+      "storage": {
+       "files": 22,
+       "hits": 226
+      }
+     },
+     "source_structure_nodes[].input_file_trace.verse_source_ref": {
+      "storage": {
+       "files": 22,
+       "hits": 226
+      }
+     },
+     "stories_or_events[].input_file_trace.book_source_ref": {
+      "storage": {
+       "files": 20,
+       "hits": 29
+      }
+     },
+     "stories_or_events[].input_file_trace.verse_source_ref": {
+      "storage": {
+       "files": 21,
+       "hits": 30
+      }
+     },
+     "instructions[].input_file_trace.book_source_ref": {
+      "storage": {
+       "files": 15,
+       "hits": 44
+      }
+     },
+     "instructions[].input_file_trace.verse_source_ref": {
+      "storage": {
+       "files": 16,
+       "hits": 45
+      }
+     },
+     "scriptural_source_nodes[].input_file_trace.book_source_ref": {
+      "storage": {
+       "files": 2,
+       "hits": 2
+      }
+     },
+     "scriptural_source_nodes[].input_file_trace.verse_source_ref": {
+      "storage": {
+       "files": 2,
+       "hits": 2
+      }
+     },
+     "source_hierarchy.paragraphs[].input_file_trace.book_source_ref": {
+      "storage": {
+       "files": 8,
+       "hits": 11
+      }
+     },
+     "source_hierarchy.paragraphs[].input_file_trace.verse_source_ref": {
+      "storage": {
+       "files": 8,
+       "hits": 11
+      }
+     },
+     "analogies[].input_file_trace.book_source_ref": {
+      "storage": {
+       "files": 7,
+       "hits": 7
+      }
+     },
+     "analogies[].input_file_trace.verse_source_ref": {
+      "storage": {
+       "files": 8,
+       "hits": 8
+      }
+     },
+     "source_gap_report[].action_required": {
+      "storage": {
+       "files": 1,
+       "hits": 1
+      }
+     },
+     "refuted_views[].input_file_trace.book_source_ref": {
+      "storage": {
+       "files": 3,
+       "hits": 3
+      }
+     },
+     "refuted_views[].input_file_trace.verse_source_ref": {
+      "storage": {
+       "files": 3,
+       "hits": 3
+      }
+     },
+     "emergent_discoveries.proposed_domains[].evidence_span_or_pointer": {
+      "storage": {
+       "files": 3,
+       "hits": 3
+      }
+     },
+     "source_gap_report[].description": {
+      "storage": {
+       "files": 1,
+       "hits": 1
+      }
+     },
+     "validation_warnings[].issue": {
+      "storage": {
+       "files": 1,
+       "hits": 1
+      }
+     },
+     "source_gap_report[].action": {
+      "storage": {
+       "files": 1,
+       "hits": 1
+      }
+     },
+     "quality_report.warnings[]": {
+      "storage": {
+       "files": 2,
+       "hits": 2
+      }
+     },
+     "source_gap_report[].source_reference": {
+      "storage": {
+       "files": 1,
+       "hits": 1
+      }
+     },
+     "process_chains[].input_file_trace.input_file_name": {
+      "storage": {
+       "files": 2,
+       "hits": 2
+      }
+     },
+     "refuted_views[].input_file_trace.input_file_name": {
+      "storage": {
+       "files": 1,
+       "hits": 1
+      }
+     },
+     "scriptural_source_nodes[].input_file_trace.input_file_name": {
+      "storage": {
+       "files": 1,
+       "hits": 1
+      }
+     },
+     "source_hierarchy.paragraphs[].input_file_trace.input_file_name": {
+      "storage": {
+       "files": 1,
+       "hits": 1
+      }
+     }
+    },
+    "byFolder": {
+     "kg_extracted_v10_letters": {
+      "email": 18,
+      "path-user": 6582
+     },
+     "kg_extracted_v10_prose": {
+      "email": 30,
+      "path-user": 1145
+     },
+     "kg_extracted_v8": {
+      "email": 31,
+      "storage": 20301
+     },
+     "kg_extracted_v9_lectures": {
+      "email": 299
+     }
+    },
+    "files": {
+     "email": {
+      "count": 378,
+      "list": [
+       "kg_extracted_v10_letters/LTR_19490327_PUJYAPADA_KESAVA_MAHARAJ_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19550101_BROTHERS_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670407_K_RTAN_NANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670601_SRI_KRISHNA_PANDIT_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19680225_MARIO_WINDISCH_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19681202_K_RTAN_NANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19690309_SIVANANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19690922_BHAGAVAN_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19700220_JAGANNATHAM_PRABHU_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19700228_MANAGER_OF_PUNJAB_NATION_002_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19700314_LABANGALATIKA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19711127_ABHIRAMA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19720326_LILAVATI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19720715_AMOGHA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19731213_BEHARILAL_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19740112_KAUSALYA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19741103_RADHAVALLABHA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19750216_DR_SANTOSH_KUMAR_001_kg_v10_claude.json",
+       "kg_extracted_v10_prose/BBD_CH01_IC_001_kg_v10_claude.json",
+       "kg_extracted_v10_prose/BG_INTRO_SP_IC_002_kg_v10_claude.json",
+       "kg_extracted_v10_prose/BG_INTRO_SP_IC_006_kg_v10_claude.json",
+       "kg_extracted_v10_prose/EKC_CH02_IC_001_kg_v10_claude.json",
+       "kg_extracted_v10_prose/KRSNA_CH08_IC_003_kg_v10_claude.json",
+       "kg_extracted_v10_prose/KRSNA_CH13_IC_002_kg_v10_claude.json",
+       "kg_extracted_v10_prose/KRSNA_CH23_IC_001_kg_v10_claude.json",
+       "kg_extracted_v10_prose/KRSNA_CH25_IC_001_kg_v10_claude.json",
+       "kg_extracted_v10_prose/KRSNA_CH72_IC_002_kg_v10_claude.json",
+       "kg_extracted_v10_prose/KRSNA_CH81_IC_003_kg_v10_claude.json",
+       "kg_extracted_v10_prose/KRSNA_CH86_IC_003_kg_v10_claude.json",
+       "kg_extracted_v10_prose/KRSNA_CH86_IC_004_kg_v10_claude.json",
+       "kg_extracted_v10_prose/KRSNA_WORDS_FROM_APPLE_IC_001_kg_v10_claude.json",
+       "kg_extracted_v10_prose/LB_TEXT_20_IC_001_kg_v10_claude.json",
+       "kg_extracted_v10_prose/LB_TEXT_32_IC_001_kg_v10_claude.json",
+       "kg_extracted_v10_prose/NOD_CH38_IC_001_kg_v10_claude.json",
+       "kg_extracted_v10_prose/NOD_CH43_IC_001_kg_v10_claude.json",
+       "kg_extracted_v10_prose/POP_CH01_IC_001_kg_v10_claude.json",
+       "kg_extracted_v10_prose/POP_CH04_IC_001_kg_v10_claude.json",
+       "kg_extracted_v10_prose/POY_CH02_IC_001_kg_v10_claude.json",
+       "kg_extracted_v10_prose/PQPA_CH02_IC_002_kg_v10_claude.json",
+       "kg_extracted_v10_prose/RV_CH05_IC_001_kg_v10_claude.json",
+       "kg_extracted_v10_prose/RV_CH06_IC_003_kg_v10_claude.json",
+       "kg_extracted_v10_prose/SSR_CH02_IC_006_kg_v10_claude.json",
+       "kg_extracted_v10_prose/SSR_CH06_IC_002_kg_v10_claude.json",
+       "kg_extracted_v10_prose/SSR_CH06_IC_003_kg_v10_claude.json",
+       "kg_extracted_v10_prose/TLC_CH11_IC_003_kg_v10_claude.json",
+       "kg_extracted_v10_prose/TLC_CH28_IC_001_kg_v10_claude.json",
+       "kg_extracted_v10_prose/TLC_INTRODUCTION_IC_001_kg_v10_claude.json",
+       "kg_extracted_v10_prose/TQK_CH18_IC_001_kg_v10_claude.json",
+       "kg_extracted_v8/CC_ADI_02_012_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_02_121_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_03_060_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_03_077_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_03_096_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_03_105_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_04_092_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_04_106_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_04_110_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_04_126_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_04_140_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_04_172_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_04_185_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_04_229_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_04_241_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_04_251_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_04_253_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_04_256_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_04_263_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_04_270_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_14_088_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_16_027_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_16_035_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_16_043_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_16_047_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_16_051_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_16_053_kg_v8_claude.json",
+       "kg_extracted_v8/CC_ADI_16_079_kg_v8_claude.json",
+       "kg_extracted_v8/NOI_05_kg_v8_claude.json",
+       "kg_extracted_v8/SB_10_13_043_kg_v8_claude.json",
+       "kg_extracted_v8/SB_2_10_024_kg_v8_claude.json",
+       "kg_extracted_v9_lectures/660328_BG_2_46_NEW_YORK_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/660328_BG_2_46_NEW_YORK_S08_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/660520_BG_3_8_NEW_YORK_S08_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/660520_BG_3_8_NEW_YORK_S12_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/660718_BG_4_7_NEW_YORK_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/660805_BG_4_19_NEW_YORK_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/660826_BG_5_7_NEW_YORK_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/660826_BG_5_7_NEW_YORK_S08_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/660826_BG_5_7_NEW_YORK_S09_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/660909_CONV_NEW_YORK_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/660909_CONV_NEW_YORK_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/660909_CONV_NEW_YORK_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/660919_BG_6_40_NEW_YORK_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661031_BG_8_15_NEW_YORK_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661127_CC_MADHYA_20_66_NEW_YORK_S01_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661127_CC_MADHYA_20_66_NEW_YORK_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661127_CC_MADHYA_20_66_NEW_YORK_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661127_CC_MADHYA_20_66_NEW_YORK_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661127_CC_MADHYA_20_66_NEW_YORK_S07_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661130_CC_MADHYA_20_100_NEW_YORK_S02_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661130_CC_MADHYA_20_100_NEW_YORK_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661130_CC_MADHYA_20_100_NEW_YORK_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661205_CC_MADHYA_20_125_NEW_YORK_S02_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661205_CC_MADHYA_20_125_NEW_YORK_S07_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661205_CC_MADHYA_20_125_NEW_YORK_S08_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661205_CC_MADHYA_20_125_NEW_YORK_S09_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661209_BG_9_22_NEW_YORK_S01_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661209_BG_9_22_NEW_YORK_S08_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661213_CC_MADHYA_20_156_NEW_YORK_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661223_CC_MADHYA_20_318_NEW_YORK_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661227_CC_MADHYA_20_353_NEW_YORK_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661227_CC_MADHYA_20_353_NEW_YORK_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661227_CC_MADHYA_20_353_NEW_YORK_S06_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661230_BG_10_1_UNKNOWN_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661230_BG_10_1_UNKNOWN_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661231_CC_MADHYA_20_367_NEW_YORK_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/661231_CC_MADHYA_20_367_NEW_YORK_S06_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/670327_SB_1_2_14_SAN_FRANCISCO_S01_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/670415_CC_ADI_7_108_SAN_FRANCISCO_S01_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/670415_CC_ADI_7_108_SAN_FRANCISCO_S02_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/670415_CC_ADI_7_108_SAN_FRANCISCO_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/670415_CC_ADI_7_108_SAN_FRANCISCO_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680309_CONV_SAN_FRANCISCO_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680603_BG_7_3_MONTREAL_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680611_CONV_MONTREAL_S01_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680611_CONV_MONTREAL_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680611_CONV_MONTREAL_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680611_CONV_MONTREAL_S06_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680626_CONV_MONTREAL_S02_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680626_CONV_MONTREAL_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680626_CONV_MONTREAL_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680626_CONV_MONTREAL_S06_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680626_CONV_MONTREAL_S09_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680629_CONV_MONTREAL_S02_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680717_CONV_MONTREAL_S02_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680718_CONV_MONTREAL_S01_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680722_CONV_MONTREAL_S01_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680722_CONV_MONTREAL_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680802_SB_1_2_5_MONTREAL_S08_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680819_SB_7_9_12_MONTREAL_S01_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680819_SB_7_9_12_MONTREAL_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680819_SB_7_9_12_MONTREAL_S07_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680830_CONV_MONTREAL_S01_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680830_CONV_MONTREAL_S02_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680830_CONV_MONTREAL_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680830_CONV_MONTREAL_S09_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680905_CONV_NEW_YORK_S01_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680905_CONV_NEW_YORK_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680911_BG_7_2_SAN_FRANCISCO_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680911_BG_7_2_SAN_FRANCISCO_S07_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680914_CONV_SAN_FRANCISCO_S01_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680925_CONV_SEATTLE_S01_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680925_CONV_SEATTLE_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680925_CONV_SEATTLE_S08_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680925_CONV_SEATTLE_S09_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/680925_CONV_SEATTLE_S12_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/681018_CONV_SEATTLE_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/681118_CONV_LOS_ANGELES_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/681201_CONV_LOS_ANGELES_S02_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/681201_CONV_LOS_ANGELES_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/681201_CONV_LOS_ANGELES_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/681206_BG_2_26_LOS_ANGELES_S01_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/681206_BG_2_26_LOS_ANGELES_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/681206_BG_2_26_LOS_ANGELES_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/681206_BG_2_26_LOS_ANGELES_S06_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/681206_BG_2_26_LOS_ANGELES_S08_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/681221_CONV_LOS_ANGELES_S02_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/681227_BG_3_11_LOS_ANGELES_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/681227_BG_3_11_LOS_ANGELES_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/690112_BG_4_34_LOS_ANGELES_S08_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/690131_CONV_LOS_ANGELES_S02_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/690215_BG_6_6_LOS_ANGELES_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/690215_BG_6_6_LOS_ANGELES_S10_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/690215_BG_6_6_LOS_ANGELES_S12_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/690416_SB_UNKNOWN_NEW_YORK_S08_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/690510_RC1_COLOMBUS_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/690511_RC1_COLOMBUS_S10_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/690512_RC1_COLOMBUS_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/690514_RC1_COLOMBUS_S02_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/690613_SB_1_5_13_NEW_VRINDAVAN_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/690618_SB_1_5_14_NEW_VRINDAVAN_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/690618_SB_1_5_14_NEW_VRINDAVAN_S11_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/690907_SB_7_9_19_HAMBURG_S01_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/690913_SB_5_5_1_LONDON_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/690913_SB_5_5_1_LONDON_S07_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/690926_CONV_LONDON_S07_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/691226_CONV_BOSTON_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/701214_RC1_INDORE_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/701214_RC1_INDORE_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/701214_RC1_INDORE_S08_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/701219_SB_6_1_34_SURAT_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/710106_SB_6_2_1_CALCUTTA_S06_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/710214_SB_6_3_20_GORAKPHUR_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/710214_SB_6_3_20_GORAKPHUR_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/710217_SB_11_3_27_GORAKPHUR_S03_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/710222_SB_6_3_30_GORAKHPUR_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/710222_SB_6_3_30_GORAKHPUR_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/710324_CC_MADHYA_20_137_BOMBAY_S02_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/710324_CC_MADHYA_20_137_BOMBAY_S04_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/710324_CC_MADHYA_20_137_BOMBAY_S05_kg_v9_claude.json",
+       "kg_extracted_v9_lectures/710326_CONV_BOMBAY_S06_kg_v9_claude.json"
+      ]
+     },
+     "path-user": {
+      "count": 7727,
+      "list": [
+       "kg_extracted_v10_letters/LTR_19470712_MAHATMA_GANDHI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19470713_RAJA_MOHENDRA_PRATAP_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19471021_ASKA_DISTILLERY_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19490000_SIR_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19490228_SARDAR_PATEL_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19490314_JUGGANNATH_BABU_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19490327_PUJYAPADA_KESAVA_MAHARAJ_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19490705_GANDHI_MEMORIAL_FUND_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19490901_GITA_MANDIR_TRUST_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19501212_FATHER_RAMAKRISHNA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19510622_R_PRAKASH_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19510914_MR_BAILEY_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19511002_MR_BAILEY_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19520120_JAWAHARLAL_NEHRU_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19520926_RAMAKRISHNA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19530707_MR_BAILEY_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19550000_BROTHER_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19550101_BROTHERS_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19550204_REGISTRAR_OF_JOINT_STOCK_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19550916_GOSVAMI_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19550916_GOVINDA_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19550919_GOSVAMI_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19551005_GOSVAMI_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19551213_R_N_AGGARWAL_M_A_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19551225_SIRS_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19561121_DR_RAJENDRA_PRASAD_PRESI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19561225_SRI_BISWAMBHAR_GOSWAMI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19570218_SRI_MUNSHIJI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19570220_CHIEF_JUSTICE_SRI_M_C_CH_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19570221_K_M_MUNSHI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19570507_SRI_PADAMPAT_SINGHANIA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19580000_BROTHER_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19580707_VED_PRAKASH_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19580724_SETH_MANGUMAL_AMARSINGH_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19580728_MR_BANERJEE_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19580728_VED_PRAKASH_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19580802_HARBANSLAL_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19580804_JAWAHARLAL_NEHRU_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19580805_RATANSHI_MORARJI_KHATAU_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19580814_ANAND_PRAKASH_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19580814_DARSHANACHARYA_DR_B_L_AT_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19580826_JUGALKISHORE_BIRLA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19600328_DR_Y_G_NAIK_M_SC_PH_D_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19600918_VISITORS_BOOK_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19610320_MINISTRY_FOR_SCIENTIFIC_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19610329_DOCTOR_RADHAKRISHNAN_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19610331_BRIJRATANJI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19610331_M_M_MALHOTRA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19610331_SCINDIA_STEAM_NAVIGATION_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19610401_MR_TOSHIHIRO_NAKANO_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19610415_MR_GENXO_ABE_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19610418_MR_NAKANO_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19610420_MR_NAKANO_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19611105_PRAMATHA_NATHA_ROY_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19620601_SRI_PURI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19630709_DR_S_RADHAKRISHNAN_PRESI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19640000_SHASTRYJI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19640000_SIR_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19640229_MANGALA_NAND_GOUTAM_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19640313_APPEAL_TO_VAISNAVA_SECT_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19640412_MANGALANAND_GOUTAM_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19640523_MATHURA_PRASAD_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19650728_BURO_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19650731_GOSAINJI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19651004_SRIPAD_NARAYANA_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19651027_SUMATI_MORARJEE_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19651106_SALLY_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19651108_TIRTHA_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19651110_SUMATI_MORARJEE_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19651113_SALLY_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19651119_SALLY_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19651123_TIRTHA_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660114_MR_A_B_HARTMAN_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660120_BON_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660120_SIR_PADAMPAT_SINGHANIA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660204_TIRTHA_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660216_MR_DHARWARKAR_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660216_TIRTHA_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660305_SALVATION_ARMY_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660317_UNKNOWN_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660318_SIR_PADAMPAT_SINGHANIA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660318_SUMATI_MORARJEE_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660427_SUMATI_MORARJEE_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660430_RESERVE_BANK_OF_INDIA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660516_MANGALANILOY_BRAHMACARI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660528_INDIAN_EMBASSY_IN_AMERIC_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660528_MINISTRY_OF_FINANCE_INDI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660611_MANGALANILOY_BRAHMACARI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660611_MR_I_N_WANKAWALA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660623_MANGALANILOY_BRAHMACARI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660716_MANGALANILOY_BRAHMACARI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660716_MR_PRAKASH_SHAH_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660801_MADHAVA_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660803_BANK_OF_BARODA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660803_FIRST_NATIONAL_CITY_BANK_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660821_SRIPAD_NARAYANA_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19660928_SRIPAD_NARAYANA_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19661003_MR_K_B_MEHTA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19661011_PANCHU_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19661026_SRIPAD_NARAYANA_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19661029_JANIS_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19661113_SUMATI_MORARJEE_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19661119_SRIPAD_NARAYANA_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19661126_MR_DHARWADKAR_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19661126_SUMATI_MORARJEE_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19661210_JANIS_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19661215_NRIPEN_BABU_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19661215_SRIPAD_NARAYANA_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19661230_SRIPAD_NARAYANA_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670000_SATSVARUPA_HANSADUTTA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670119_BRAHMANANDA_HAYAGRIVA_K_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670122_JANARDANA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670125_BRAHMANANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670130_ACYUTANANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670130_BRAHMANANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670130_GARGAMUNI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670130_JADURANI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670130_RAYARAMA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670130_SATSVARUPA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670203_GARGAMUNI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670210_BRAHMANANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670210_GARGAMUNI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670210_JADURANI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670210_K_RTAN_NANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670210_RAYARAMA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670210_SATSVARUPA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670211_GARGAMUNI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670211_JADURANI_RAYARAMA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670211_K_RTAN_NANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670211_RUPANUGA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670214_BRAHMANANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670215_K_RTAN_NANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670215_SATSVARUPA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670217_BRAHMANANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670217_CARL_E_MAXWELL_PAYNE_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670218_BRAHMANANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670221_BRAHMANANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670221_GARGAMUNI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670221_RAYARAMA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670223_BRAHMANANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670224_BRAHMANANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670224_GARGAMUNI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670224_RAYARAMA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670224_SATSVARUPA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670225_BRAHMANANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670228_RAYARAMA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670304_BRAHMANANDA_SATSVARUPA_R_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670304_SATSVARUPA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670307_RAYARAMA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670311_RAMANANDA_BHAKTISINDHU_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670311_SAR_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670314_BRAHMANANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670314_BRAHMANANDA_002_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670315_JADURANI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670315_JANARDANA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670315_K_RTAN_NANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670316_RAYARAMA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670316_SATSVARUPA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670318_NRIPEN_BABU_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670321_SATSVARUPA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670325_SRI_KRISHNAJI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670328_BRAHMANANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670328_BRAHMANANDA_SATSVARUPA_R_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670330_DEVOTEES_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670330_RAYARAMA_SATSVARUPA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670403_MR_FULTON_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670407_K_RTAN_NANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670410_JANAKI_HARIDASA_MUKUNDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670412_JANARDANA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670412_MR_DAMBERGS_SENIOR_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670412_MUKUNDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670413_K_RTAN_NANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670414_JANARDANA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670414_K_RTAN_NANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670414_SRIPAD_NARAYANA_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670415_SRI_KRISHNA_PANDITJI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670418_SUMATI_MORARJEE_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670422_BALLABHI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670422_HARSARANI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670422_SUBALA_KRSNA_DEVI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670427_K_RTAN_NANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670427_PRADYUMNA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670427_SRIPADA_NRIPEN_BABU_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670501_JANARDANA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670504_MALATI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670504_SYAMASUNDARA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670504_UPENDRA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670505_BALLABHI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670505_GURUDASA_YAMUNA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670505_K_RTAN_NANDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670505_MUKUNDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670506_HAYAGRIVA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670506_UPENDRA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670510_BANK_OF_BARODA_DELHI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670510_HAYAGRIVA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670513_MUKUNDA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670517_SRIPAD_NARAYANA_MAHARAJA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670521_HAYAGRIVA_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670521_MUKUNDA_JANAKI_001_kg_v10_claude.json",
+       "kg_extracted_v10_letters/LTR_19670521_RAVINDRA_SVARUPA_001_kg_v10_claude.json"
+      ]
+     }
+    },
+    "at": "2026-12-06T08:03:21Z"
+   },
+   "arrivals": [
+    {
+     "filesScanned": 44,
+     "filesWithFindings": 44,
+     "byKind": {
+      "path-user": 44
+     },
+     "distinctValues": {
+      "path-user": 1
+     },
+     "hide": [
+      "extraction_metadata.extraction_cli_version"
+     ],
+     "byKey": {
+      "extraction_metadata.extraction_cli_version": {
+       "path-user": {
+        "files": 44,
+        "hits": 44,
+        "distinct": 1
+       }
+      }
+     },
+     "byFolder": {
+      "kg_extracted_v10_letters": {
+       "path-user": 44
+      }
+     },
+     "files": {
+      "path-user": {
+       "count": 44,
+       "list": [
+        "kg_extracted_v10_letters/LTR_19741126_ATTORNEY_GENERAL_S_DEPAR_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741128_GOPALA_KRSNA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741128_JAYATIRTHA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741202_JAYADVAITA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741202_SUDAMA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741203_MADHAVANANDA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741203_RAMESVARA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741204_MADHUDVISA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741204_MADHUDVISA_002_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741208_AMEYATMA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741208_HANSADUTTA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741208_RADHAVALLABHA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741210_NAVAYOGENDRA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741212_GOPIJANAVALLABHA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741212_SAURABHA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741215_BHAKTA_MARK_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741216_BHAKTA_LANCE_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741216_RSABHADEVA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741216_S_K_ROY_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741217_SRI_MOHAN_MAZUMDAR_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741219_VIPINI_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741221_HRDAYANANDA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741223_DR_GHOSH_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741223_SRI_RAGHAVA_CHARYULU_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741225_YADUBARA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741227_HRDAYANANDA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741227_PARVATI_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741228_JAGADISA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741228_UDDHVARETA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741229_MANDAKINI_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741230_AGENT_OF_CENTRAL_BANK_OF_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741231_GURUKRPA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19741231_PANCADRAVIDA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19750101_MR_S_T_ASNANI_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19750502_MAHAMSA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19750504_AKSAYANANDA_DHANANJAYA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19750507_DR_CHANNA_REDDY_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19750509_PAVANADEVA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19750510_AKSAYANANDA_DHANANJAYA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19750510_PRANAVA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19750511_DINESH_CANDRA_SARKAR_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19750511_JAMUNA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19750511_MR_PUNJA_001_kg_v10_claude.json",
+        "kg_extracted_v10_letters/LTR_19750511_SWAMI_SACHCHIDANAND_BHAR_001_kg_v10_claude.json"
+       ]
+      }
+     },
+     "new": {
+      "files": 44
+     },
+     "newValues": [
+      {
+       "key": "extraction_metadata.extraction_cli_version",
+       "kind": "path-user",
+       "new": 0,
+       "distinctWithArrivals": 1,
+       "accepted": 1
+      }
+     ],
+     "unaccepted": 0,
+     "syncedAt": "2026-12-06T08:03:38Z",
+     "commit": "3026e50e40f060823df32514713e27226aa57309"
+    }
+   ],
+   "hide": [
+    "extraction_metadata.extraction_cli_version",
+    "source_record.input_file_trace.input_file_supplied_by"
+   ],
+   "hideKeys": [
+    "extraction_cli_version",
+    "input_file_supplied_by"
+   ]
+  }
+ },
+ "hideKeys": [
+  "extraction_cli_version",
+  "input_file_supplied_by"
+ ]
+}
