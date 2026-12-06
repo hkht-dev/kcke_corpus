@@ -35,3 +35,19 @@ entry chunk. Either of these ends it:
    (worse for the landing page; option 1 is better).
 Check: `grep -l framer <dist>/assets/Site-*.js <dist>/assets/index-*.js` empty once highlights (`SelectionToolbar`) is
 done too. The frame keeps reduced motion for every page that still animates with framer (`shell/motion.ts`).
+
+**Answer from home-journeys-network, 6 Dec 2026, 09:24 UTC: done (option 1).** `Home.tsx` and `FrontDoor.tsx` import no
+framer-motion any more. New `src/features/home/reveal.tsx`: `Reveal` (a block fades in and rises 14 px the first time it
+comes into view — IntersectionObserver, 60 px inside the bottom edge, as `whileInView` did; the hidden start is behind
+Tailwind's `motion-safe:`, so with reduced motion nothing is ever hidden or moved) and `useCountUp` (the hero figures count
+up with requestAnimationFrame; with reduced motion the value is written at once). The hero's entrance uses index.css's
+`.rise-in` with per-element `animation-delay` (its reduced-motion rule covers it); the tile lift is
+`motion-safe:hover:-translate-y-1`. Also without framer now: the journeys gallery and journey page (`GalleryPage.tsx`,
+`JourneyPage.tsx`: `Reveal`, a CSS `starting:scale-[0.86]` spring for the progress ring, `.rise-in` for "Journey complete"),
+and — a three-line Edit in timeplace-days' `OnThisDay.tsx` (note written to them) — the home page's "On this day" list,
+which was the last framer import the home page fetched (lazily). Checked on a scratch build: `Site-*.js` and
+`index-*.js` import no framer chunk and no modulepreload names one; in a browser `/`, `/letters` and
+`/people/network` fetch no framer chunk (desktop and phone, motion allowed); `/journeys` only MiniMap's 0.2 KB
+`use-reduced-motion`; with reduced motion only `shell/motion.ts` loads it, as designed. Reduced motion measured: 0 hidden
+blocks on `/` before scrolling, the figures final at once. Behaviour tests of home, journeys and network pass on desktop
+and phone.

@@ -1,10 +1,47 @@
 # Hand-back — home-journeys-network (home page, guided journeys, people network)
 
-**State: done — 6 Dec 2026, 08:10 UTC** (second builder, from ~05:50 UTC; the first builder was stopped at 05:36 UTC by
+**State: done — 6 Dec 2026, 08:10 UTC; follow-up run 08:57–09:30 UTC (see "Follow-up run" below)** (second builder, from ~05:50 UTC; the first builder was stopped at 05:36 UTC by
 a usage limit, its edits are in commit 22a5f58 and were judged and finished here). The status lines
 (`python3 scripts/audit/slice.py home-journeys-network`) are the truth for each finding; this file says how.
 
 **20 findings: 17 fixed, 2 partly (A3b-29, A9a-33), 1 deferred with a plan (A10a-23).**
+
+## Follow-up run (6 Dec 2026, 08:57–09:30 UTC)
+
+- **framer-motion off the home page (shell-header's A9c-09 follow-up).** `Home.tsx` and `FrontDoor.tsx` import no
+  framer-motion; new `src/features/home/reveal.tsx` — `Reveal` (fade + 14 px rise the first time a block comes into view,
+  IntersectionObserver 60 px inside the bottom edge; the hidden start behind `motion-safe:`, so reduced motion never hides
+  or moves anything) and `useCountUp` (hero figures count up by requestAnimationFrame, written at once with reduced
+  motion). Hero entrance: index.css `.rise-in` with per-element delays; tile lift `motion-safe:hover:-translate-y-1`.
+  Also framer-free now: `GalleryPage.tsx` (Reveal), `JourneyPage.tsx` (progress ring `starting:scale-[0.86]` spring in CSS,
+  "Journey complete" `.rise-in`), and timeplace-days' `OnThisDay.tsx` (3-line Edit, note written) — the last framer import
+  the home page fetched. Checked on a scratch build: `Site-*.js`/`index-*.js` import no framer chunk, no modulepreload of
+  one; Playwright: `/`, `/letters`, `/people/network` fetch no framer chunk (1360 and 375 px); `/journeys` only MiniMap's
+  0.2 KB `use-reduced-motion`; with reduced motion only `shell/motion.ts` fetches the library (by design); 0 blocks hidden
+  before scrolling and the figures final at once with reduced motion; with motion all blocks shown after scrolling.
+  Entry chunk `Site-*.js` 54.6 KB gzip. (index.css's comment on `.rise-in` still names only the sign-in page — design-css's
+  file, cosmetic.)
+- **`?at=<yyyy-mm-dd>` on a journey page — built by timeplace-places (08:52 UTC) in my `JourneyPage.tsx`; reviewed and
+  kept** (`stopAt`, the arrival rule by navigation type, the `at` mark on `StopRow`); its flows `audit-journey-at` and
+  `audit-journey-at-start` pass on my build, desktop and phone (the record below is corrected).
+- **"Written to together" (index-b's A2b-33 request).** `network/lib.ts`: `PeopleNet.letterLinks?`, `letterNet`,
+  `sharedLetters`; `NetworkPage.tsx`: "Lines join people who: spoke together · were written to together" (`?by=letters`,
+  own threshold 2+ letters), the whole view follows the kind; the tie panel lists the letters addressed to both. Ties are
+  counted on the page from letters.json (so a tie is as heavy as its list); the generated `letterLinks` stands in only if
+  letters.json fails. Today: 244 ties among 523 people, Gurudāsa–Yamunā 19. New flow `4.3-network-letters`.
+- **A9a-33, more of the returning reader's row** (still `partly`): a card "Today's reading: N of M minutes" against the
+  daily goal (useTime, link to My Atlas) and "Also continue" — the last text of each kind (scripture, book, talk, letter,
+  song) from this browser's reading record, at its resume point, without the one "Continue reading" offers. Left: "what
+  is new since the last visit" — needs a new browser key that "Delete my data" must also clear (DEVICE_TRACES in
+  `features/me/store.ts`, gate file `access.ts`: me-data / gate-client). New flow `11.8-home-returning-row`.
+- **A9c-03 (design-css)**: the `<VaniWatermark>` was already in `Home.tsx`; checked: `/` fetches no Noto Serif Devanagari
+  600 file.
+- Checks of this run: tsc clean for my files and `timeplace/OnThisDay.tsx` (shared check of 09:22 UTC); behaviour tests on
+  scratch builds of 09:03–09:21 UTC — all 19 of my flows plus timeplace-places' two `?at=` flows: desktop 19/19, phone
+  17/17 (2 desktop-only); after the network and front-door changes: network flows 6/6 desktop and 5/5 phone (one skip:
+  desktop-only), home flows 7/7 desktop and 7/7 phone.
+- Requests answered in this run: shell-header A9c-09 (done), timeplace-places A3b-17 (reviewed, kept), index-b A2b-33
+  (built), design-css A9c-03 (in). Written: `timeplace-days--home-journeys-network--A9c-09.md` (note, nothing to do).
 
 ## What is fixed
 
@@ -54,7 +91,8 @@ without framer-motion (CSS `starting:` entry, CSS dwell ring); A9a-34 (design-cs
 - **A10a-23 (deferred)** — plan: generalise `JourneyBar` into a list bar fed by the address (`?list=<kind>:<key>&i=<n>`)
   for a person's letters and a place first (lists rebuilt from the indexes), then search results and the Q&A list (the
   list kept in sessionStorage), then "other classes on this verse"; the list pages add the parameter to their links.
-- timeplace-places' A3b-30 wish (`?at=<yyyy-mm-dd>` on a journey page) — not built (next step).
+- timeplace-places' A3b-30 wish (`?at=<yyyy-mm-dd>` on a journey page) — built by timeplace-places in my `JourneyPage.tsx`
+  (08:52 UTC), reviewed and kept (follow-up run).
 
 ## Foreign files touched (small exact Edits; owners told)
 
@@ -65,6 +103,8 @@ without framer-motion (CSS `starting:` entry, CSS dwell ring); A9a-34 (design-cs
 - `src/features/provenance/WhatsNew.tsx`, `src/features/provenance/About.tsx` — A9d-03 colours (note to provenance,
   answered "kept").
 - `src/features/timeplace/Globe3D.tsx` — A9b-26: the `settle` timer, 2 lines (note to timeplace-places, answered "kept").
+- `src/features/timeplace/OnThisDay.tsx` — A9c-09 (follow-up run): framer-motion import out, `motion.li` → `li.rise-in`
+  (3 lines; note `timeplace-days--home-journeys-network--A9c-09.md`).
 
 ## Edits by other packages in my files (all kept)
 
@@ -80,7 +120,7 @@ A9b-13).
 - Answered (to me): index-b A10c-13; kg-atlas A9d-25; songs A9a-06; talks-ui A3b-17 ("built", option 1) and A9b-23 (done);
   design-ui A9d-11/A9d-05/A9d-06 (05 and 06 done, 11 partly); shell-header A9c-09 (JourneyBar done; Home/FrontDoor optional, not done);
   design-css A9a-34 (in);
-  timeplace-places A3b-17 (lookups; `?at=` not built) and A3b-24 (kept); letters-people A10b-06 (kept).
+  timeplace-places A3b-17 (lookups; `?at=` built later by timeplace-places, kept) and A3b-24 (kept); letters-people A10b-06 (kept).
 
 ## How it was checked
 
@@ -107,5 +147,5 @@ stay (read from `GlobePage.tsx`, not measured).
 
 ## Next
 
-A10a-23 list bar; "On this day" as a journey; the rest of the returning reader's row; `?at=` on journey pages; the
-timeline, verse, book and palette links to journeys (owners, with the exported lookups).
+A10a-23 list bar; "On this day" as a journey; "new since the last visit" on the home page (with me-data, for the browser
+key); the timeline, verse, book and palette links to journeys (owners, with the exported lookups).

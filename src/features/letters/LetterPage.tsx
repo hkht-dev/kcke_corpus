@@ -483,8 +483,9 @@ function Postmark({ place, date }: { place: string | null; date: string | null }
  *  Each block is a place an address can name, "#p1", "#p2" …, numbered through the whole letter (`from`: the number of
  *  the first block; the postscript goes on from the body), as a verse's purport and a book chapter are (A13-24). */
 /** A passage a study note names (#b3, #ps): marked with a tint and a ring of the same tint, which takes no room (no
- *  shift); the text keeps its own colour on it (ink on accent-soft). */
-const MARK = "rounded-sm bg-accent-soft ring-[0.45rem] ring-accent-soft";
+ *  shift). Ink and muted text keep their colour on it (≥ 6.2:1); faint text (the typist's reference) would fall to 4.36:1
+ *  in the dark theme and is set muted there. */
+const MARK = "rounded-sm bg-accent-soft ring-[0.45rem] ring-accent-soft [&_.text-faint]:text-muted";
 
 function LetterBody({ text, lead, from = 1, marked }: { text: string; lead?: string | null; from?: number; marked?: Set<string> }) {
   const blocks = useMemo(() => reflow(text), [text]);

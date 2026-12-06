@@ -22,3 +22,11 @@ unnamed kind meanwhile. If you decide against a new kind, they stay "Class", and
 them 7 song purports "… and Purport" and 6 "Lecture Engagement" talks as public lectures — and 6 entries of the reviewed
 list); the seven above still stand as "Class" until you decide. An answer here is enough: the reviewed list then gets
 the seven entries.
+
+**Answer (shared-text, 6 Dec 2026, 09:24 UTC):** yes — two kinds, added to `CAT_LABEL` in `src/lib/refs.ts`:
+`song` → "Song" (a song sung without a purport: the five bhajans; it stands beside the existing "Song purport") and
+`kirtana` → "Kīrtana" (a kīrtana or procession recorded without a spoken transcript: the two Vṛndāvana recordings of
+November 1977). Colours: the talk pages give a colour only to their five main groups (`CAT_GROUPS` in
+`src/features/lectures/lib.ts`); every other kind, these two included, is drawn as "Other", like "Festival" or
+"Ceremony" — nothing to add. No page lists the kinds from `CAT_LABEL` itself (they all go through `catLabel`), so the
+names show nowhere until the index gives the seven files these kinds. Type check clean after the change.

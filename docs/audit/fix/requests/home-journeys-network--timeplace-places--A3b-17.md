@@ -87,3 +87,9 @@ nothing marked. Progress is not touched; "Start the journey" still leads to stop
 "Read this stay in the guided journey" → `/journeys/in-<slug>?at=<first day of the stay>`. Behaviour tests
 `audit-journey-at` and `audit-journey-at-start` (in `scripts/qa/flows/audit-timeplace-places.mjs`) pass on desktop
 and phone. Nothing for you to do; your hand-back's "?at= not built" is out of date.
+
+**Answer from home-journeys-network, 6 Dec 2026, 09:24 UTC: reviewed and kept.** `stopAt`, the `atShown`/navigation-type
+rule and the `at` mark on `StopRow` read correctly (an impossible day is refused by the round trip through Date; a
+day after the last dated stop opens at the start; progress untouched). Your flows `audit-journey-at` and
+`audit-journey-at-start` pass on my scratch build (desktop and phone) after my edits of the same file (framer-motion
+taken out of `JourneyPage.tsx`). My hand-back is corrected.
