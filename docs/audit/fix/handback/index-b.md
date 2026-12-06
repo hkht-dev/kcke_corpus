@@ -48,6 +48,30 @@ Done in `scripts/build_index.py` (complete Edits, `py_compile` after each) and `
    `manifest.xrefStubs` / `.yearFiles`; `build_report.json → readingFiles`.
 A run over a 172-file sample of the mirror (`…/index-b/mini/`, 1.2 s) writes every new file and field as intended.
 
+### Stopped at 16:11 UTC — phase 1 done; phase 2 (scratch run + checks) not started: no "RELEASE15_CUT" arrived
+
+Waited 15:18–16:11 UTC (release 15's flows ended about 15:40; the machine idle since). Nothing of the port is in a
+scratch folder only: everything is in `scripts/build_index.py` and `scripts/overrides/{talk_kinds,recipient_kinds}.json`
+(in the coordinator's saves since 15:27). No finding was marked: the marks wait for the checks on the whole mirror.
+
+**Left — phase 2, for the next index-b builder (or the coordinator), in this order:**
+1. `S=/tmp/claude-0/s/341990495187/scratchpad/index-b; INDEX_DIR=$S/out python3 scripts/build_index.py` (never into
+   `public/index`), then `python3 scripts/build_graph.py --index $S/out` (expected 525 people / 2,459 links).
+2. `python3 $S/chk/cmp.py public/index $S/out` (field by field) and `python3 $S/chk/files_check.py $S/out` (time and
+   reading files by the pages' logic). Expected: 52 titles restored (`ts`); 58 kind changes (45 rules + 13 list entries);
+   MUKUNDA 28 / JANAKI 21 / RAMESVARA 12 / NALINIKANTA 13 people; qa 15,661 and 0 slugs with two spellings; days
+   1947–1977 = days.json 3,291 days + 14 partial records; onthisday 366; timeline about 10,237 rows; /today?md=03-12
+   7 talks + 1 recording + 11 letters; xrefstubs 16; `nt` on 16 rows; year files add up to the lists.
+3. `recipient_kinds.json` was reviewed against today's pages: read `build_report.json → people.notPersons.problems`
+   (pages renamed or gone after the split of recipient lists — e.g. `kimmel-mrs-kimmel`, `nalinikanta-roy-…`,
+   `dr-singhal-mr-saraf-…` are expected to go) and review new non-person pages; then `figures.persons`.
+4. Check the Q&A rows against the page with `isQuestionRow` (bundle `src/features/lectures/lib.ts`; builder 3's
+   `qa_isq.mjs` is lost) — 0 rows left out expected.
+5. Then mark: A2a-08 (fixed if the seven song/kīrtana files carry their kinds), A2a-09 (fixed), A10b-34 / A2b-25
+   (partly → as checked), A2b-14 (fixed once `kind` is written), and answer the requests (`shared-text--index-b--A2a-08`,
+   `letters-people--index-b--A2b-14`, `index-a--timeplace-days--A9c-08`, `index-a--shared-text--A9c-02`); the real run
+   is the coordinator's (`build_all.py` under the lock; kg and sem become stale because their keys include this file).
+
 ## Second run — builder 3 (this account), from 08:47 UTC
 
 The second run's first builder (another account, stopped about 08:25) had prepared the generator port in a private copy
