@@ -24,3 +24,6 @@ page is your decision, and the transcript is being rewritten at this moment.
 
 - 05:23 — asked. The part of A9d-09 in sem's own page (/meaning passages, 134 → about 71 characters) and the snippets of
   /search (two class names, `measure`) are done; A9d-09 stays `partly` until this and the About lede are decided.
+- 06:40 — sem: seen in the tree (`LecturePage.tsx`: the transcript column is `measure mx-auto`) and measured in a
+  browser on a build of the tree (`/lectures/750513_RC1_PERTH`, 768 and 1440 px): transcript paragraphs 656 px, mean
+  74 characters a line, at most 85 (were 77–81, up to 90). Thank you — A9d-09 is marked fixed; nothing more is needed.

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# The lock in a real browser: 58 checks with the pass cookie, 7 in a browser that drops it.
+# The lock in a real browser: 58 checks with the pass cookie, 7 in a browser that drops it, and ten core behaviour
+# flows as an approved reader behind the lock (scripts/qa/flows.mjs --signin approved).
 #
 #   LOVABLE_DIR=<clone of the Lovable repository> scripts/release/locktest.sh
 #   LOVABLE_DIR=<clone> npm run test:lock                       the same through package.json
@@ -107,6 +108,17 @@ count() { printf '%s\n' "$1" | sed -n 's/^\([0-9][0-9]*\) passed.*/\1/p'; }
 stage "browser suite" "the lock with the pass cookie (e2e_lock.cjs)"
 suite "browser suite" "$LOGS/e2e_lock.log" "$HERE/e2e_lock.cjs" "http://127.0.0.1:$PORT_HARNESS"
 A_OK=$SUITE_OK; A_LINE=$SUITE_LINE
+# Core behaviour behind the lock (finding A11-12, runner by qa-flows): ten flows as the approved reader, through the
+# pass-protected data route of the same harness and mock. The runner refuses a build that is not locked.
+stage "flows behind the lock" "core behaviour tests as the approved reader (scripts/qa/flows.mjs --signin approved)"
+rc=0
+run_fg "$LOGS/flows-locked.log" node "$REPO/scripts/qa/flows.mjs" --base "http://127.0.0.1:$PORT_HARNESS" \
+  --signin approved --mock "$MOCK_URL" --out "$WORK_DIR/flows-locked" --concurrency 2 \
+  --only 2.1-hub,11.5-talks,11.6-letters,11.7-library,13.2-browse,14.4-concept,14.5-catalogue,3.2-lens,6.1-search,6.4-meaning || rc=$?
+C_LINE=$(grep -E '^[0-9]+/[0-9]+ flows passed' "$LOGS/flows-locked.log" | tail -n 1 || true)
+C_LINE="${C_LINE:-no result (exit $rc)}"
+if [ "$rc" = 0 ]; then C_OK=1; else C_OK=0; { sed -n '/^Failures:/,$p' "$LOGS/flows-locked.log" | head -n 14 | sed 's/^/    /'; } || true; fi
+say "flows behind the lock — $C_LINE"
 # Each suite gets a mock login backend that nothing has touched: the first suite changes people in it (it approves
 # the waiting reader), and what it leaves behind must never decide the second one.
 stop_pid "$MOCK_PID"
@@ -119,9 +131,9 @@ suite "browser suite without the pass cookie" "$LOGS/e2e_lock_nocookie.log" "$HE
 B_OK=$SUITE_OK; B_LINE=$SUITE_LINE
 
 STAGE="result"
-if [ "$A_OK" = 1 ] && [ "$B_OK" = 1 ]; then
+if [ "$A_OK" = 1 ] && [ "$B_OK" = 1 ] && [ "$C_OK" = 1 ]; then
   a=$(count "$A_LINE"); b=$(count "$B_LINE")
-  result "$((a + b)) passed, 0 failed — browser suite $a, without the pass cookie $b (screenshots: $SHOTS)"
+  result "$((a + b)) passed, 0 failed — browser suite $a, without the pass cookie $b; flows behind the lock: $C_LINE (screenshots: $SHOTS)"
 else
-  die "browser suite: $A_LINE; without the pass cookie: $B_LINE (logs: $LOGS/e2e_lock.log, $LOGS/e2e_lock_nocookie.log; screenshots: $SHOTS)"
+  die "browser suite: $A_LINE; without the pass cookie: $B_LINE; flows behind the lock: $C_LINE (logs: $LOGS/e2e_lock.log, $LOGS/e2e_lock_nocookie.log, $LOGS/flows-locked.log; screenshots: $SHOTS)"
 fi

@@ -3,7 +3,7 @@
  *
  *   node scripts/qa/smoke.mjs --base http://127.0.0.1:4173 [--out DIR] [--only /a,=/,name] [--themes dark,light,sepia]
  *                             [--views desktop,mobile | --mobile] [--shots] [--concurrency 2] [--expect N] [--ready-ms 30000]
- *                             [--locked URL] [--src DIR] [--list]
+ *                             [--locked URL] [--src DIR] [--data DIR] [--list]
  *   node scripts/qa/smoke.mjs --help
  *
  * The address list holds one address (at least) for every route pattern of the app, every kind inside a pattern that
@@ -50,9 +50,10 @@ const HELP = `Page test of Vāṇī Atlas: every route in a real browser.
   --locked URL       test through the lock: plant the session of the made-up approved reader of the release harness
                      (the mock login backend at URL, as scripts/release/e2e_lock.cjs does) before every page; the
                      sign-in page or an access screen in place of a page is then a failure
-  --src DIR          the source tree whose route tables are read (default this repository; a release passes its export
-                     so that the patterns of the commit it tests are covered); the indexes always come from this
-                     repository's public/
+  --src DIR          the source tree whose route tables (and journey definitions) are read — default the tree this
+                     script is in; a release can pass its export, so that the patterns of the commit it tests are covered
+  --data DIR         the checkout whose public/ holds the generated indexes the samples come from — default the tree
+                     this script is in (give it when the script runs from an export without the data folders)
   --list             print the addresses (first column) and the route patterns they cover, open nothing`;
 
 const argv = process.argv.slice(2);
@@ -69,6 +70,7 @@ const READY_MS = Math.max(3000, Number(args["ready-ms"] || 30000));
 const LOCKED = typeof args.locked === "string" ? args.locked.replace(/\/$/, "") : null;
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const SRC = typeof args.src === "string" ? path.resolve(args.src) : ROOT;
+const DATA = typeof args.data === "string" ? path.resolve(args.data) : ROOT;
 const bail = (msg) => { console.error(`smoke: ${msg}`); process.exit(2); };
 if (!fs.existsSync(path.join(SRC, "src/components/Site.tsx"))) bail(`--src ${SRC}: no src/components/Site.tsx there`);
 const VIEW_SIZES = { desktop: { name: "desktop", width: 1360, height: 900 }, mobile: { name: "mobile", width: 375, height: 760 } };
@@ -79,11 +81,11 @@ if (args.locked && !LOCKED) bail("--locked needs the address of the mock login b
 /* ---------------------------------------------------------------- samples from the generated indexes */
 // A sample that cannot be found is recorded here and fails the run: the list never shrinks silently.
 const MISSING = [];
-const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+const read = (rel) => JSON.parse(fs.readFileSync(path.join(DATA, rel), "utf8"));
 const need = (what, fn) => {
   try { const v = fn(); if (v === undefined || v === null || v === "" || v === false) throw new Error("not found"); return v; } catch (e) { MISSING.push(`${what}: ${String(e?.message || e).split("\n")[0].slice(0, 160)}`); return null; }
 };
-const has = (rel) => fs.existsSync(path.join(ROOT, rel));
+const has = (rel) => fs.existsSync(path.join(DATA, rel));
 const enc = encodeURIComponent;
 
 const lectures = need("public/index/lectures.json", () => read("public/index/lectures.json")) || [];
@@ -105,10 +107,10 @@ const mood = need("a mood (public/index/songs/moods.json)", () => read("public/i
 const concept = need("a concept (public/kg/concepts/top.json)", () => { const c = read("public/kg/concepts/top.json"); return (Array.isArray(c) ? c : c.items || c.concepts)[0]; });
 const domains = need("the subject areas (public/kg/manifest.json)", () => read("public/kg/manifest.json").domains.map((d) => d.slug)) || [];
 const shard = (name) => need(`a subject area of the ${name} catalogue`, () => domains.find((d) => has(`public/kg/catalog/${name}/${d}.json`)));
-const unitT = need("a letter with a knowledge file", () => (let_ && has(`public/kg/unit/t/${let_.id}.json`) ? let_.id : fs.readdirSync(path.join(ROOT, "public/kg/unit/t")).sort()[0].replace(/\.json$/, "")));
-const unitB = need("a prose chapter with a knowledge file", () => (chapter && has(`public/kg/unit/b/${chapter.stem}.json`) ? chapter.stem : fs.readdirSync(path.join(ROOT, "public/kg/unit/b")).sort()[0].replace(/\.json$/, "")));
+const unitT = need("a letter with a knowledge file", () => (let_ && has(`public/kg/unit/t/${let_.id}.json`) ? let_.id : fs.readdirSync(path.join(DATA, "public/kg/unit/t")).sort()[0].replace(/\.json$/, "")));
+const unitB = need("a prose chapter with a knowledge file", () => (chapter && has(`public/kg/unit/b/${chapter.stem}.json`) ? chapter.stem : fs.readdirSync(path.join(DATA, "public/kg/unit/b")).sort()[0].replace(/\.json$/, "")));
 // guided journeys are defined in code, not in an index: a fixed one, checked against the definitions
-const journey = need("the journey first-year-in-new-york (src/features/journeys/definitions.ts)", () => fs.readFileSync(path.join(ROOT, "src/features/journeys/definitions.ts"), "utf8").includes('"first-year-in-new-york"') && "first-year-in-new-york");
+const journey = need("the journey first-year-in-new-york (src/features/journeys/definitions.ts)", () => fs.readFileSync(path.join(SRC, "src/features/journeys/definitions.ts"), "utf8").includes('"first-year-in-new-york"') && "first-year-in-new-york");
 const semData = need("the search-by-meaning data (public/index/sem/manifest.json)", () => has("public/index/sem/manifest.json"));
 const semMap = need("the meaning map (public/index/sem/map.bin)", () => has("public/index/sem/map.bin"));
 const songId = song && (song.id || song[0]);

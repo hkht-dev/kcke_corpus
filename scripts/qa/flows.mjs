@@ -88,6 +88,10 @@ answers itself (page.route) is not counted, nor a 404 for a file the app asks fo
 knowledge layer of one item: public/kg/unit/…). FLOWS_CONSOLE=note in the environment turns console errors and failed
 requests back into notes that do not fail a flow (say so in the release notes when you use it).
 
+A flow (one file per section in scripts/qa/flows/, or audit-<package>.mjs): { id, rows, title, run(t) } and, as needed,
+desktop (needs a keyboard or a mouse), chromium (needs the DevTools protocol), permissions, timeout (seconds, for a
+flow that walks many pages), allowConsole, allowFailed. Helpers in scripts/qa/flows/lib.mjs.
+
 Ids (verses, talks, letters, people, days, songs, concepts) are taken from public/index and public/kg, never written
 into the flows. Exit code: 0 all flows passed (skips allowed; flaky ones too, unless --fail-on-flaky), 1 a flow failed,
 2 the suite could not run.`;

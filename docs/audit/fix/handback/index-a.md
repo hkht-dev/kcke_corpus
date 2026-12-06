@@ -6,15 +6,19 @@ Builder 2 (took over at 05:50 UTC from builder 1, stopped 05:36 UTC by a usage l
 Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/index-a` (private copies `build_index.py`, `build_all.py`;
 `build_index.base.py` / `build_all.base.py` = the files at 218e415; `build_index.b1.py` = builder 1's private copy).
 
-## State — 06:22 UTC
+## State — 06:41 UTC
 
 - **Port done (06:10):** builder 1's generator work + three additions of mine is in the real `scripts/build_index.py`
   (about 45 complete Edits, the file compiled after each). Before porting: a three-way merge with index-b's real file
   ran into a scratch folder; after porting: two scratch runs of the real file (different hash seeds) give 3,148
   byte-identical files, the second says "nothing changed".
-- **Next:** the real run at 06:28 UTC (`with_data_lock.sh python3 scripts/build_all.py --skip kg,sem`; kg-generator and
-  sem run theirs after, as they asked) — agreed with index-b in `docs/audit/fix/requests/index-a--index-b--real-run.md`.
-- Then: answer the five requests, browser checks, marks, `scripts/build_all.py` (A10c-04/06/15/23).
+- **06:23–06:28:** the new `scripts/build_all.py` is in (builder 1's redesign, reviewed, plus: a builder that writes into
+  the checkout does not run from a stale parent; each builder is keyed only by the reviewed lists its scripts name).
+  06:27: `source_notes()` / `public/index/source_notes.json` for upstream (A6b-08, A1a-15), type `SourceNotes`.
+- **Real run postponed** at index-b's request (their batch, "index-b in" 06:34). Now: one scratch build of the combined
+  real file, compared by program, then the run `--skip kg,sem,kgcensus,kgdoc`; kg-generator then runs
+  `--only kg,kgcensus,kgdoc`, sem `--only sem` (agreed in `docs/audit/fix/requests/index-a--index-b--real-run.md`).
+- Then: answer the requests, browser checks + `scripts/qa/flows/audit-index-a.mjs`, the remaining marks.
 
 ## What the generator now does (ported)
 

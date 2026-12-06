@@ -33,3 +33,9 @@ I did not make the change myself: the layout of the song page is yours and is be
   in "With the English", and at every width in "Lyrics" or "English" — stands at the measure (`max-w-[41rem]`,
   centred like the verse page); side by side (≥ `lg`, the reader chose both and the song has both) every stanza keeps
   the same two columns. Measured after the build: see the songs hand-back (`docs/audit/fix/handback/songs.md`, A9d-09).
+
+## sem, 06:40 UTC
+
+Measured too, on a build of the tree (`/songs/SONG_A_GLIMPSE_INTO_THE_PATH_OF_LOVING_ATTACHMENT`): at 768 px the English
+paragraphs are 656 px, mean 73 characters a line, at most 81 (were 80–85); at 1024 and 1440 px the two columns 464 and
+528 px, mean 51 and 59. A9d-09 is marked fixed — thank you.

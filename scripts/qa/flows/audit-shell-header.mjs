@@ -8,6 +8,8 @@ const NAV = "src/components/shell/nav.ts", MOBILE_NAV = "src/components/shell/Mo
   SITE = "src/components/Site.tsx", AWAY = "src/components/shell/away.ts", KEYS = "src/components/shell/keys.tsx",
   DISPLAY = "src/components/shell/DisplayMenu.tsx";
 
+/** The page the frame is tried on: a plain page of the site (the flows are about the frame around it). */
+const START = "/read";
 const phoneOnly = (t) => { if (!t.mobile) throw new SkipFlow("a phone layout: run with --mobile"); };
 const scrollY = (page) => page.evaluate(() => Math.round(window.scrollY));
 /** The tab bar's lit tab(s): the addresses of the links marked as the current page. */
@@ -20,14 +22,14 @@ const small = (page, scope) => page.evaluate((scope) => [...document.querySelect
 
 export default [
   {
-    id: "11.3-shell-tab-every-page", rows: ["11.3"], title: "Phone tab bar: every page of the menu lights its tab (places, days, the knowledge layer, About, Data files) and the labels are 12 px",
+    id: "11.3-shell-tab-every-page", rows: ["11.3"], title: "Phone tab bar: every page of the menu lights its tab (places, days, the knowledge layer, What\u2019s new, Highlights) and the labels are 12 px",
     async run(t) {
       phoneOnly(t);
       const { page } = t;
       const place = (t.index("public/index/places.json") ?? [])[0]?.slug;
       const concept = t.ids.concept?.id;
       const pages = [
-        ["/", "/"], [`/verse/${t.need("verse").id}`, "/read"], ["/timeline", "/lectures"], ["/knowledge", "/search"], ["/about", "/me"], ["/open-data", "/me"],
+        ["/", "/"], [`/verse/${t.need("verse").id}`, "/read"], ["/timeline", "/lectures"], ["/knowledge", "/search"], ["/whats-new", "/me"], ["/me/highlights", "/me"],
         ...(place ? [[`/places/${place}`, "/lectures"]] : []),
         [`/day/${t.need("day").date}`, "/lectures"],
         ...(concept ? [[`/knowledge/concept/${encodeURIComponent(concept)}`, "/search"]] : []),
@@ -37,10 +39,7 @@ export default [
         const on = await until(async () => { const l = await lit(page); return l.length ? l : null; }, `a lit tab on ${route}`, { timeout: 8000 }).catch(() => []);
         t.expect(on.length === 1 && on[0] === tab, `${route}: one lit tab, ${tab}`, JSON.stringify(on), route.startsWith("/knowledge") || route.startsWith("/places") || route.startsWith("/day") ? NAV : MOBILE_NAV);
       }
-      const sizes = await page.evaluate(() => [...document.querySelectorAll('nav[data-shell="tabbar"] a')].map((a) => {
-        const label = [...a.querySelectorAll("span")].find((s) => s.textContent.trim() && !s.querySelector("svg"));
-        return label ? parseFloat(getComputedStyle(label).fontSize) : 0;
-      }));
+      const sizes = await page.evaluate(() => [...document.querySelectorAll('nav[data-shell="tabbar"] a')].map((a) => parseFloat(getComputedStyle(a).fontSize)));
       t.expect(sizes.length === 5 && sizes.every((s) => s >= 12), "five tab labels of at least 12 px", sizes.join(" "), MOBILE_NAV);
     },
   },
@@ -49,7 +48,7 @@ export default [
     async run(t) {
       phoneOnly(t);
       const { page } = t;
-      await t.go("/about");
+      await t.go(START);
       const sheet = page.getByRole("dialog", { name: "Site menu" });
       t.step("open the menu");
       await page.getByRole("button", { name: "Open menu" }).click();
@@ -58,7 +57,7 @@ export default [
       await page.goBack();
       await sheet.waitFor({ state: "hidden", timeout: 5000 }).catch(() => {});
       t.expect(!(await sheet.isVisible()), "the menu closed by Back", "still open", MOBILE_NAV);
-      t.expect(here(page) === "/about", "still on /about after Back", here(page), MOBILE_NAV);
+      t.expect(here(page) === START, `still on ${START} after Back`, here(page), MOBILE_NAV);
       t.step("open the menu again and choose Talks");
       await page.getByRole("button", { name: "Open menu" }).click();
       await sheet.waitFor();
@@ -67,8 +66,8 @@ export default [
       t.expect(!(await sheet.isVisible()), "the menu closed after choosing a page", "still open", MOBILE_NAV);
       t.step("Back");
       await page.goBack();
-      await until(async () => here(page) === "/about", "back on /about", { timeout: 8000 }).catch(() => {});
-      t.expect(here(page) === "/about", "one Back returns to /about", here(page), MOBILE_NAV);
+      await until(async () => here(page) === START, `back on ${START}`, { timeout: 8000 }).catch(() => {});
+      t.expect(here(page) === START, `one Back returns to ${START}`, here(page), MOBILE_NAV);
       await sleep(400);
       t.expect(!(await sheet.isVisible()), "the menu stays closed", "open", MOBILE_NAV);
     },
@@ -80,7 +79,7 @@ export default [
       const { page } = t;
       for (const width of [375, 320]) {
         await page.setViewportSize({ width, height: 760 });
-        await t.go("/about");
+        await t.go(START);
         const over = await page.evaluate(() => { const row = document.querySelector('[data-shell="header"] > div'); return row ? row.scrollWidth - row.clientWidth : -1; });
         t.expect(over <= 1, `${width} px: the header row fits (no hidden overflow)`, `${over} px over`, LAYOUT);
         const hdr = await small(page, '[data-shell="header"]');
@@ -108,7 +107,7 @@ export default [
     async run(t) {
       phoneOnly(t);
       const { page } = t;
-      await t.go("/about");
+      await t.go(START);
       const before = await page.evaluate(() => ["light", "sepia", "dark"].find((c) => document.documentElement.classList.contains(c)));
       t.step("tap the Display button in the header");
       await page.locator('[data-shell="header"] button[aria-label^="Display settings"]').click();
@@ -132,7 +131,7 @@ export default [
     id: "11.3-shell-mega-keyboard", rows: ["11.3", "10.3"], desktop: true, title: "Desktop menu: Tab past a panel's last link closes it; Escape closes a panel opened by hovering, wherever focus is",
     async run(t) {
       const { page } = t;
-      await t.go("/about");
+      await t.go(START);
       const trigger = page.locator('[data-trigger="read"]');
       t.step("focus the Read button, Enter");
       await trigger.focus();
@@ -162,7 +161,7 @@ export default [
     id: "11.3-shell-search-key", rows: ["11.3"], desktop: true, title: "The search hint names the key of this platform (Ctrl K off Apple devices) and the key opens the palette",
     async run(t) {
       const { page } = t;
-      await t.go("/about");
+      await t.go(START);
       const apple = await page.evaluate(() => /mac|iphone|ipad|ipod/i.test(navigator.userAgentData?.platform || navigator.platform || ""));
       const want = apple ? "⌘K" : "Ctrl K";
       const hints = await page.evaluate(() => [...document.querySelectorAll("header kbd, footer kbd")].filter((k) => k.getBoundingClientRect().width > 0).map((k) => k.textContent.trim()));
@@ -259,7 +258,7 @@ export default [
     async run(t) {
       const { page } = t;
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await t.go("/about");
+      await t.go(START);
       await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
       await sleep(400);
       t.step("footer: Top");

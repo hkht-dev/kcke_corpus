@@ -30,7 +30,8 @@ select t.ok((select count(*) from pg_policies where schemaname = 'public' and pe
             'eight restrictive "approved readers" policies');
 select t.ok((select count(*) from public.saved_items where char_length(note) > 20000) = 1,
             'a row stored before the limits is kept (NOT VALID)');
-select t.ok(pg_get_constraintdef('public.reading_time_section_check'::regclass::oid) is null or true, 'placeholder');
+select t.ok((select pg_get_constraintdef(oid) from pg_constraint where conname = 'reading_time_section_check') like '%songs%knowledge%',
+            'reading time takes the sections songs and knowledge');
 
 -- ── a person who is waiting (pending-c)
 select t.act_as('pending-c');
@@ -49,8 +50,8 @@ reset role;
 select t.act_as('blocked-d');
 set role authenticated;
 select t.refused($$insert into public.saved_items (kind, item_id) values ('verse', 'BG_1_2')$$, '42501', 'blocked: cannot add a bookmark');
-select t.refused($$update public.saved_items set note = 'x' where item_id = 'BG_2_13' returning 1$$, 'P0002', 'blocked: changing a bookmark changes nothing')
-  where false;
+select t.runs($$update public.saved_items set note = 'x' where item_id = 'BG_2_13'$$, 'blocked: an update runs');
+select t.ok((select count(*) from public.saved_items where note = 'x') = 0, 'blocked: ... and changes nothing');
 select t.ok((select count(*) from (select 1 from public.saved_items) s) = 1, 'blocked: can still read the own bookmark');
 select t.runs($$select public.delete_my_data()$$, 'blocked: "Delete my data" works');
 select t.ok(t.count_sql(format('select count(*) from public.saved_items where user_id = %L', t.id('blocked-d'))) = 0

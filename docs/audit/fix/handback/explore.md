@@ -34,6 +34,14 @@ Checked by the second builder in Chromium on the scratch build (port 5324) and m
 - Probes (scratch `probe/`): `b1.cjs` desktop (A4b-03/04/07/09/14/15/17, A10c-09), `b2.cjs` + `b2b.cjs` phone
   (A4b-06/08/16, A9d-23), `b3.cjs` ring + source row, `b4/b5.cjs` home under a lens, `b6.cjs` meaning summary.
 
+06:35–06:45 UTC:
+- **fixed** A4b-27 (map by meaning): no second map — sem owns the data and built `/meaning/map` (request below). The hub
+  has a seventh card "Map by meaning" and the Explore sub-navigation a seventh tab (`EXPLORE` in `viz.tsx`); the card's
+  small picture is the 100 regions of `index/sem/clusters.json` (sem's `loadClusters`, imported dynamically), the fact
+  line ("51,723 passages in 100 regions") summed from the same file. Probe `b7.cjs` (1440 dark/light, 375 sepia).
+- **fixed** A4b-30 (picture state as a link): built by the first builder; checked here on all four pictures — the
+  copied link opened in a fresh browser shows the same choices and heading. Probe `b8.cjs` (1440, 375).
+
 ## Foreign files touched
 
 By the first builder (small Edits): `src/features/lectures/LecturesPage.tsx`, `src/features/lectures/QaPage.tsx`,
@@ -49,6 +57,7 @@ max-sm:py-3`), `src/features/timeplace/OnThisDay.tsx` (7 lines: filter the group
 ## Requests
 
 - In: `requests/explore--sem--A10b-01.md` (sem builds `/meaning/map`; explore to add a hub tile instead of a second map).
+  Answered in the file (06:25): done as asked.
 
 ## Not checked
 
