@@ -134,9 +134,13 @@ export default function LetterPage() {
   const sameDayTalks = today?.L ?? [];
   const title = `Letter to ${shown}, ${niceDate(date)}`;
   // The rail's cards under "Verses cited" (recipients and thread, from the recipients' own records; the same day and its
-  // talks; the neighbours) are drawn together once what they list is in — or 1.5 s after the page, if something is slow —
-  // in their final size, instead of growing and pushing one another down (layout shifts in the rail at 1440 px).
-  const railReady = useBothIn(id, ready, (!stub || recipients.settled) && !days.isLoading && (sameDayTalks.length === 0 || !!lectures.data));
+  // talks; the neighbours) are drawn together once what they list is in, in their final size, instead of growing and
+  // pushing one another down. Nothing stands below them in the rail, so drawing them late moves nothing; drawing them
+  // early did: on a slow line the letter index came after the 1.5 s the page itself waits, and the recipient's card then
+  // came in above "Same day" and pushed it 300 px down (CLS 0.057 at 1440 px on fast 4G, kg-panel's note). So the rail
+  // waits for the letter index too (or its failure), and for no more than 20 s in all.
+  const indexIn = !!index.data || index.isError;
+  const railReady = useBothIn(id, ready, indexIn && (!stub || recipients.settled) && !days.isLoading && (sameDayTalks.length === 0 || !!lectures.data || lectures.isError), 20_000);
 
   // placeholders as wide as the page and as tall as the screen; the Embed button is fetched meanwhile (see Holding)
   const embed = <EmbedButton kind="letter" id={id} />;

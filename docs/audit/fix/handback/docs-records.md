@@ -157,3 +157,19 @@ State at 08:56: first pass done.
 
 Still to fold (running at 08:53): timeplace-days (third run), design-css, upstream, qa-flows, ask, plans; index-b and
 lock-server are "running" in the register but their hand-backs say finished.
+
+Later in this run (to 09:00):
+- shell-features second session (A13-25, the lens in a link) → rows 3.2 and STATUS 3.2; shell-header second session
+  ("Talks & Letters", framer-motion out of the frame) → 11.3; lock-server second run (188 server checks, 119 database
+  checks, 61 failures without 0005, public head on every address, edge-cache version) → 16.1, 16.4, 17.7, STATUS
+  access-lock row; timeplace-places second run (journeys open at `?at=`, A3b-30 fixed) → 3.4, 6.3; upstream final run →
+  17.6 (`check_source_errata.py` at 09:00: every listed place still in the mirror); 17.6's stale KG_PIPELINE sentence
+  corrected.
+- Pastime corpus figures (upstream's answer of 08:57, checked in the source clone at `de5f924fa`, lines 5, 216, 227):
+  16,564 chapter files in 108 books, 25,518 episodes — tracker open decision 18, HANDOFF §7 item 5, §8 item 18.
+- Row 17.5 had an unescaped `|` (`approved|admin`) that split the table: escaped.
+- **Stopped at 09:00** on the coordinator's call for the report, before the 60 minutes of watching: not yet folded —
+  the second runs of talks-ui, letters-people, reader-books, home-journeys-network, search, palette, me-page,
+  highlights, design-ui, shared-text, shared-build, index-b (restarted about 08:58), and timeplace-days (third run),
+  design-css, qa-flows (8.1-time flake fixed, 08:52), ask, plans (in progress). Release 15 was being run at 08:45: when
+  it is published, "in the tree, not yet released" in the rows means "live in release 15" for what its cut holds.
