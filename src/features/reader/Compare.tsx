@@ -13,7 +13,7 @@ import { catLabel, fmtDate, rawPath, to, verseBook, verseLabel } from "@/lib/ref
 import { ErrorState, nf, Page, PageHeader } from "@/components/ui";
 import { Inline, RichText, VerseRef } from "@/components/RichText";
 import { RefContext, TurnView } from "@/features/lectures/Transcript";
-import { VERSE_CHIP, makeResolver, nameKey, parseTalk, readTime, voicesOf, type Turn, type Voice } from "@/features/lectures/lib";
+import { VERSE_CHIP, makeResolver, nameKey, parseTalk, readTime, showsName, voiceOfTurn, voicesOf, type Turn, type Voice } from "@/features/lectures/lib";
 import { cn } from "@/lib/cn";
 import { btn, Segmented, SourceLink } from "./bits";
 import { BodySkeleton, TextSkeleton } from "./skeleton";
@@ -179,11 +179,9 @@ function Passage({ turns, voices, dialogue }: { turns: Turn[]; voices: Map<strin
     <>
       {turns.map((t) => {
         const key = nameKey(t.speaker);
-        const voice = voices.get(key);
-        if (!voice) return null;
-        const showName = t.isP ? dialogue && prev !== key : prev !== key;
+        const showName = showsName(t, prev, dialogue); // words without a speaker mark have no voice and are shown too
         prev = key;
-        return <TurnView key={t.key} turn={t} voice={voice} showName={showName} dim={false} />;
+        return <TurnView key={t.key} turn={t} voice={voiceOfTurn(voices, t)} showName={showName} dim={false} />;
       })}
     </>
   );

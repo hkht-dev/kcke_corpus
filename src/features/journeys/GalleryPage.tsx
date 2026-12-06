@@ -36,7 +36,7 @@ export default function GalleryPage() {
 
   return (
     <Page wide>
-      <PageHeader eyebrow="Reading paths" title="Guided journeys"
+      <PageHeader eyebrow="Guided reading paths" title="Journeys"
         lede="Paths through the corpus, generated from its indexes: by period, by place, by book and by occasion. Every stop is a talk, a letter, a verse or a chapter as it stands in the source. Your progress is kept in this browser." />
 
       {pending ? <Loading label="Loading the indexes…" /> : error ? <ErrorState error={error} /> : (

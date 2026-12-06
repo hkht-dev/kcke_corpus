@@ -6,7 +6,7 @@ import { CITE_RE, citeToId, verseLabel } from "@/lib/refs";
 import { cn } from "@/lib/cn";
 import { nf } from "@/components/ui";
 import type { RawSegment } from "@/lib/types";
-import { UNMARKED_VOICE, VERSE_CHIP, nameKey, readTime, segAnchor, stemRef, type Block, type RefResolver, type Turn, type Voice } from "./lib";
+import { VERSE_CHIP, nameKey, readTime, segAnchor, showsName, stemRef, voiceOfTurn, type Block, type RefResolver, type Turn, type Voice } from "./lib";
 
 /** Pill styling for a <VerseRef> (its own base utilities would otherwise win over the `.chip` component class). */
 export { VERSE_CHIP };
@@ -165,19 +165,23 @@ export function NameChip({ voice, href, className }: { voice: Voice; href?: stri
   return href ? <Link to={href} title={`${voice.name} — letters and talks`} className="inline-flex max-w-full rounded-full underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-accent [&>span]:hover:text-ink">{chip}</Link> : chip;
 }
 
-/** One turn of a talk (exported for pages that show passages of several talks side by side, such as /compare/:id). */
+/** One turn of a talk (exported for pages that show passages of several talks side by side, such as /compare/:id).
+ *  Śrīla Prabhupāda's words and words the transcript marks for no one are running text; the others' words are replies.
+ *  `data-voice` (P · other · none) says under whom the words stand; scripts/qa/fidelity/talks.mjs reads it. */
 export const TurnView = memo(function TurnView({ turn, voice, showName, href, dim }: { turn: Turn; voice: Voice; showName: boolean; href?: string; dim: boolean }) {
   const blocks = turn.blocks.map((b, i) => <BlockView key={i} b={b} />);
-  if (turn.isP) {
+  if (turn.isP || !turn.speaker) {
     return (
-      <div className={cn("transition-opacity duration-300", dim && "opacity-30")}>
-        {showName && <div className="mb-1 mt-5 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-accent sm:text-[11px]">{P_NAME}</div>}
+      <div data-voice={turn.isP ? "P" : "none"} className={cn("transition-opacity duration-300", dim && "opacity-30")}>
+        {showName && (turn.isP
+          ? <div className="mb-1 mt-5 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-accent sm:text-[11px]">{P_NAME}</div>
+          : <div data-nofind className="mb-1 mt-5 font-sans text-xs italic text-muted">Speaker not marked in the transcript</div>)}
         <div className="prose-reading text-ink [&>p:last-child]:mb-3">{blocks}</div>
       </div>
     );
   }
   return (
-    <div className={cn("ml-4 transition-opacity duration-300 sm:ml-10", showName ? "mt-4" : "mt-1.5", "mb-3", dim && "opacity-30")}>
+    <div data-voice="other" className={cn("ml-4 transition-opacity duration-300 sm:ml-10", showName ? "mt-4" : "mt-1.5", "mb-3", dim && "opacity-30")}>
       {showName && <div className="mb-1 pl-1"><NameChip voice={voice} href={href} /></div>}
       <div className="w-fit max-w-full rounded-2xl rounded-tl-md border border-line bg-raised/50 px-4 py-2.5 font-serif leading-[1.6] text-ink/90 [&_p]:mb-2 [&_p:last-child]:mb-0"
         style={{ fontSize: "calc(1rem * var(--reading-scale, 1))" }}>
@@ -202,21 +206,21 @@ export const SegmentView = memo(function SegmentView({ seg, turns, refs, voices,
     void navigator.clipboard?.writeText(url).catch(() => undefined);
     setCopied(true); window.setTimeout(() => setCopied(false), 1600);
   };
-  let prev = "";
-  let hidden = 0;
+  let prev: string | null = null;
+  let hidden = 0, hiddenUnmarked = 0;
   const out: ReactNode[] = [];
   const flushHidden = (key: string) => {
-    if (!hidden) return;
-    out.push(<div key={key} data-nofind className="my-2 ml-4 flex items-center gap-2 font-sans text-xs text-faint sm:ml-10"><MessageCircle className="size-3" />{hidden} {hidden === 1 ? "reply" : "replies"} from others hidden</div>);
-    hidden = 0;
+    if (!hidden && !hiddenUnmarked) return;
+    const what = [hidden ? `${hidden} ${hidden === 1 ? "reply" : "replies"} from others` : "",
+      hiddenUnmarked ? `${hiddenUnmarked} ${hiddenUnmarked === 1 ? "passage" : "passages"} without a speaker mark` : ""].filter(Boolean).join(" and ");
+    out.push(<div key={key} data-nofind className="my-2 ml-4 flex items-center gap-2 font-sans text-xs text-faint sm:ml-10"><MessageCircle className="size-3" aria-hidden />{what} hidden</div>);
+    hidden = 0; hiddenUnmarked = 0;
   };
   for (const t of turns) {
     const key = nameKey(t.speaker);
-    if (onlyP && !t.isP) { hidden++; prev = key; continue; }
+    if (onlyP && !t.isP) { if (t.speaker) hidden++; else hiddenUnmarked++; prev = key; continue; }
     flushHidden(`h${t.key}`);
-    const voice = voices.get(key);
-    if (!voice) continue;
-    out.push(<TurnView key={t.key} turn={t} voice={voice} href={links.get(key)} showName={t.isP ? dialogue && prev !== key : prev !== key} dim={!!focus && focus !== key} />);
+    out.push(<TurnView key={t.key} turn={t} voice={voiceOfTurn(voices, t)} href={t.speaker ? links.get(key) : undefined} showName={showsName(t, prev, dialogue)} dim={!!focus && focus !== key} />);
     prev = key;
   }
   flushHidden("hend");

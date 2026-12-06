@@ -546,6 +546,17 @@ export function voicesOf(parsed: Turn[][]): Voice[] {
 }
 /** The voice of words that stand without a speaker's mark (for pages that look a turn's voice up by its key). */
 export const UNMARKED_VOICE: Voice = { name: "", key: "", isP: false, hue: "var(--faint)", turns: 0, words: 0 };
+/** The voice a turn is shown with: its speaker's, or UNMARKED_VOICE for words without a mark. Never undefined, so a
+ *  page that renders turns through it never leaves a turn out. */
+export function voiceOfTurn(voices: Map<string, Voice>, t: Turn): Voice {
+  if (!t.speaker) return UNMARKED_VOICE;
+  const key = nameKey(t.speaker);
+  return voices.get(key) ?? { ...UNMARKED_VOICE, name: t.speaker, key, isP: t.isP };
+}
+/** Does a turn open with a name? Another speaker's name stands wherever the speaker changes; Śrīla Prabhupāda's heading
+ *  and the note on words without a mark only in a talk with more than one voice. `prev`: the key of the turn before. */
+export const showsName = (t: Turn, prev: string | null, dialogue: boolean) =>
+  t.isP || !t.speaker ? dialogue && prev !== nameKey(t.speaker) : prev !== nameKey(t.speaker);
 /** How the words of a talk divide by the transcript's own marks. */
 export function wordShares(parsed: Turn[][]): { total: number; his: number; others: number; unmarked: number } {
   const s = { total: 0, his: 0, others: 0, unmarked: 0 };

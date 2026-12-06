@@ -430,7 +430,7 @@ const SECTION_DEFS = (c) => [
     desc: `Thousands of questions put to Śrīla Prabhupāda in classes, on morning walks and in conversations — each with the start of his answer and a link to the full talk.` },
   { path: "/timeline", h1: "Master timeline", image: "explore",
     desc: `Thirty-one years of letters, classes, morning walks and conversations on one axis — zoom from decades down to single days and see where Śrīla Prabhupāda was.` },
-  { path: "/globe", h1: "The journey on a globe", image: "explore",
+  { path: "/globe", h1: "Globe", image: "explore",
     desc: `Follow Śrīla Prabhupāda's travels around the world month by month, and open any place to see what was spoken and written there.` },
   { path: "/people", h1: "People", image: "explore",
     desc: `The people in the record — the recipients of Śrīla Prabhupāda's letters and the voices heard in his conversations, each linked to their letters and talks.` },

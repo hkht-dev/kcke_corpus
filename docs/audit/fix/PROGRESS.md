@@ -1,6 +1,6 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 05:36 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 05:53 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
 **730 findings: 33 fixed, 4 partly, 0 need the owner, 0 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 693 open (33 closed, 4 %).**
 
@@ -20,32 +20,32 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 
 | Package | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open | Builder |
 |---|---|---|---|---|---|---|---|---|---|---|
-| talks-text | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 04:42 |
-| talks-ui | 19 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 04:42 |
-| letters-people | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 04:42 |
-| reader-verse | 25 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | at work since 06 Dec 04:42 |
-| reader-books | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | at work since 06 Dec 04:42 |
-| language | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 04:42 |
-| timeplace-days | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 | at work since 06 Dec 04:42 |
-| timeplace-places | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | at work since 06 Dec 04:42 |
-| home-journeys-network | 20 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 04:42 |
-| search | 28 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 26 | at work since 06 Dec 04:42 |
-| palette | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 04:42 |
-| sem | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 04:42 |
-| explore | 22 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | at work since 06 Dec 04:42 |
-| kg-panel | 8 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 7 | at work since 06 Dec 04:42 |
-| kg-atlas | 25 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | at work since 06 Dec 04:42 |
-| kg-catalogs | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | at work since 06 Dec 04:42 |
-| kg-generator | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | at work since 06 Dec 04:42 |
-| index-a | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | at work since 06 Dec 04:42 |
-| index-b | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 30 | at work since 06 Dec 04:42 |
-| songs | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 31 | at work since 06 Dec 04:42 |
+| talks-text | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
+| talks-ui | 19 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 05:52 |
+| letters-people | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 05:52 |
+| reader-verse | 25 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | at work since 06 Dec 05:52 |
+| reader-books | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | at work since 06 Dec 05:52 |
+| language | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
+| timeplace-days | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 | at work since 06 Dec 05:52 |
+| timeplace-places | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | at work since 06 Dec 05:52 |
+| home-journeys-network | 20 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:52 |
+| search | 28 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 26 | at work since 06 Dec 05:52 |
+| palette | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
+| sem | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 05:52 |
+| explore | 22 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | at work since 06 Dec 05:52 |
+| kg-panel | 8 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 7 | at work since 06 Dec 05:52 |
+| kg-atlas | 25 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | at work since 06 Dec 05:52 |
+| kg-catalogs | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | at work since 06 Dec 05:52 |
+| kg-generator | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | at work since 06 Dec 05:52 |
+| index-a | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | at work since 06 Dec 05:52 |
+| index-b | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 30 | at work since 06 Dec 05:52 |
+| songs | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 31 | at work since 06 Dec 05:52 |
 | me-page | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | waiting for a free place |
 | me-data | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | waiting for a free place |
 | gate-client | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 31 | waiting for a free place |
-| lock-server | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | waiting for a free place |
+| lock-server | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | at work since 06 Dec 05:52 |
 | highlights | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | waiting for a free place |
-| pipeline | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | waiting for a free place |
+| pipeline | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | at work since 06 Dec 05:52 |
 | provenance | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | waiting for a free place |
 | shell-header | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | waiting for a free place |
 | shell-features | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | waiting for a free place |
@@ -61,6 +61,29 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | docs-guides | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | waiting for a free place |
 | upstream | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | waiting for a free place |
 | fidelity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | waiting for a free place |
+
+## What the builders left for the coordinator
+
+- **talks-text** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **talks-ui** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **letters-people** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **reader-verse** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **reader-books** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **language** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **timeplace-days** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **timeplace-places** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **home-journeys-network** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **search** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **palette** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **sem** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **explore** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **kg-panel** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **kg-atlas** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **kg-catalogs** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **kg-generator** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **index-a** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **index-b** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **songs** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
 
 ## Critical and high findings
 
