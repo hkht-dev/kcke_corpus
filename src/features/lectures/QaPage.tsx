@@ -19,6 +19,8 @@ import { QuestionSwitch } from "./QuestionSwitch";
 import { repair, yearOfTalkId } from "./questions";
 
 const TITLE = "Questions people asked Śrīla Prabhupāda";
+/** One name for this page everywhere (menu, shortcuts, My Atlas, the buttons that lead here): "Questions people asked". */
+const EYEBROW = "In the exact words of the talks · 1966–1977";
 const PAGE = 30;
 const hayCache = new WeakMap<QaItem, string>();
 const hayOf = (it: QaItem) => {
@@ -314,7 +316,7 @@ export default function QaPage() {
 
   if (index.isLoading) return <Holding label="Gathering the questions…" />;
   if (index.isError || !index.data) {
-    return <Page wide><PageHeader eyebrow="Q&A" title={TITLE} /><ErrorState error={index.error ?? "The Q&A index is not available yet."} /></Page>;
+    return <Page wide><PageHeader eyebrow={EYEBROW} title={TITLE} /><ErrorState error={index.error ?? "The Q&A index is not available yet."} /></Page>;
   }
   // the names are ranked by their number of questions, which is only final once every year is read: until then the
   // row waits, so that no chip changes place under the reader's hand
@@ -330,7 +332,7 @@ export default function QaPage() {
   return (
     <Page wide>
       <PageHeader
-        eyebrow="Q&A"
+        eyebrow={EYEBROW}
         title={TITLE}
         lede={<>Reporters, professors, parents, sceptics and disciples: the questions put to him between 1966 and 1977, each with the start of his answer and a way back into the conversation it came from.</>}
         actions={

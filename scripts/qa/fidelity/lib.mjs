@@ -1,0 +1,282 @@
+/* Shared helpers of the fidelity checks (scripts/qa/fidelity/*.mjs) — roadmap U16: every text on the page exactly as in
+   the source, checked by a program at every release.
+
+   A check never carries a parser of its own. It asks the application for its text code — the very modules the pages
+   are built from (`appModule` bundles them with the project's Vite, the same way the site is built) — renders what a
+   page prints with react-dom/server, and compares the words of that with the words of the stage 3 file, read here in
+   one stated way (`readSource`). Everything a check reports is a difference between those two.
+
+   The stated reading of a source text (the same for every kind; each check names what it adds):
+     · Unicode NFC; a run of white space is one space (line breaks and blank lines are layout, not words);
+     · a long or short dash ("—", "–") is a word of its own: spaces around it are layout;
+     · link code of the source's conversion, `[[target|label]]`, reads as its label (the app shows the label);
+     · `*`/`**` around a passage mark emphasis: the page sets it in italics or bold, so the marks are not words.
+   Nothing else is changed: a character the page adds, drops or re-types is a difference.
+
+   Known faults of the SOURCE (and only those) are listed in ./known.json, each with its reason; a difference listed
+   there does not fail the check. Everything else does (exit code 1). */
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+export const STAGE3 = path.join(ROOT, "public/corpus/stage3");
+export const INDEX = path.join(ROOT, "public/index");
+
+/* ------------------------------------------------------------------ command line */
+/** --only=ID,ID (ids or file stems) · --limit=N · --out=report.json · --show=N (differences printed, default 30) · --quiet */
+export function cli(argv = process.argv.slice(2)) {
+  const o = { only: null, limit: 0, out: null, show: 30, quiet: false, verbose: false };
+  for (const a of argv) {
+    const [k, v = ""] = a.replace(/^--/, "").split("=");
+    if (k === "only") o.only = new Set(v.split(",").filter(Boolean));
+    else if (k === "limit") o.limit = parseInt(v, 10) || 0;
+    else if (k === "out") o.out = v;
+    else if (k === "show") o.show = parseInt(v, 10) || 0;
+    else if (k === "quiet") o.quiet = true;
+    else if (k === "verbose") o.verbose = true;
+    else if (k === "help" || k === "h") { console.log("options: --only=ID,ID --limit=N --out=report.json --show=N --quiet --verbose"); process.exit(0); }
+  }
+  return o;
+}
+
+/* ------------------------------------------------------------------ the application's own code */
+/** Bundle the given module source (ES exports of the app's modules, "@/…" imports allowed) with the project's Vite into a
+ *  server-side module and import it. The bundle lives in node_modules/.cache (so that its imports of react, react-dom …
+ *  resolve to the project's own copies) and is deleted again when the process ends. */
+export async function appModule(name, source) {
+  const { build } = await import(pathToFileURL(path.join(ROOT, "node_modules/vite/dist/node/index.js")).href);
+  const react = (await import(pathToFileURL(path.join(ROOT, "node_modules/@vitejs/plugin-react/dist/index.js")).href)).default;
+  const dir = path.join(ROOT, "node_modules/.cache/vani-fidelity", `${name}-${process.pid}-${Date.now().toString(36)}`);
+  fs.mkdirSync(dir, { recursive: true });
+  const entry = path.join(dir, "entry.tsx");
+  fs.writeFileSync(entry, source);
+  process.on("exit", () => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* gone */ } });
+  await build({
+    configFile: false, envFile: false, root: ROOT, publicDir: false, logLevel: "error", mode: "production",
+    plugins: [react()],
+    resolve: { alias: { "@": path.join(ROOT, "src") } },
+    build: { ssr: entry, outDir: path.join(dir, "dist"), emptyOutDir: true, minify: false, sourcemap: false, copyPublicDir: false, reportCompressedSize: false,
+      rollupOptions: { output: { format: "esm", entryFileNames: "app.mjs" } } },
+  });
+  return import(pathToFileURL(path.join(dir, "dist/app.mjs")).href);
+}
+/** The exports every check needs besides its own components. */
+export const REACT_EXPORTS = `
+export { createElement, Fragment } from "react";
+export { renderToStaticMarkup } from "react-dom/server";
+export { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+export { MemoryRouter, Routes, Route } from "react-router-dom";
+`;
+
+/* ------------------------------------------------------------------ files */
+export const readJSON = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+/** Every *.json under a folder, sorted (path relative to the folder). */
+export function jsonFiles(dir) {
+  const out = [];
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (e.name.endsWith(".json")) out.push(p); } };
+  walk(dir);
+  return out.sort();
+}
+export const stemOf = (p) => path.basename(p, ".json");
+
+/* ------------------------------------------------------------------ HTML → tree (the markup react-dom/server writes) */
+const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+const decode = (s) => (s.includes("&") ? s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => (e[0] === "#" ? String.fromCodePoint(e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)) : ENT[e] ?? m)) : s);
+const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
+/** Parse markup into { tag, attrs, children } nodes; text nodes are strings. */
+export function parseHtml(html) {
+  const root = { tag: "#root", attrs: {}, children: [] };
+  const stack = [root];
+  let i = 0;
+  const n = html.length;
+  while (i < n) {
+    const lt = html.indexOf("<", i);
+    if (lt < 0) { stack[stack.length - 1].children.push(decode(html.slice(i))); break; }
+    if (lt > i) stack[stack.length - 1].children.push(decode(html.slice(i, lt)));
+    if (html.startsWith("<!--", lt)) { const e = html.indexOf("-->", lt + 4); i = e < 0 ? n : e + 3; continue; }
+    const gt = html.indexOf(">", lt);
+    if (gt < 0) throw new Error(`unclosed tag at ${lt}`);
+    const raw = html.slice(lt + 1, gt);
+    i = gt + 1;
+    if (raw[0] === "/") {
+      const tag = raw.slice(1).trim().toLowerCase();
+      for (let k = stack.length - 1; k > 0; k--) if (stack[k].tag === tag) { stack.length = k; break; }
+      continue;
+    }
+    const self = raw.endsWith("/");
+    const body = self ? raw.slice(0, -1) : raw;
+    const sp = body.search(/\s/);
+    const tag = (sp < 0 ? body : body.slice(0, sp)).toLowerCase();
+    const attrs = {};
+    if (sp >= 0) for (const m of body.slice(sp).matchAll(/([^\s=]+)(?:="([^"]*)")?/g)) attrs[m[1]] = m[2] === undefined ? "" : decode(m[2]);
+    const node = { tag, attrs, children: [] };
+    stack[stack.length - 1].children.push(node);
+    if (!self && !VOID.has(tag)) stack.push(node);
+  }
+  return root;
+}
+export const hasClass = (node, c) => typeof node === "object" && (` ${node.attrs.class ?? ""} `).includes(` ${c} `);
+/** Depth-first search for the nodes that pass `test` (not looking inside a node that passed). */
+export function findAll(node, test, out = []) {
+  if (typeof node !== "object") return out;
+  for (const c of node.children) {
+    if (typeof c !== "object") continue;
+    if (test(c)) out.push(c); else findAll(c, test, out);
+  }
+  return out;
+}
+export const find = (node, test) => findAll(node, test)[0] ?? null;
+const BLOCK = new Set(["address", "article", "aside", "blockquote", "br", "dd", "details", "div", "dl", "dt", "figcaption", "figure", "footer", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "li", "main", "nav", "ol", "p", "pre", "section", "summary", "table", "tbody", "td", "th", "thead", "tr", "ul"]);
+/** What is never text of a page: hidden elements, text for screen readers only, pictures. */
+export const invisible = (n) => n.attrs["aria-hidden"] === "true" || "hidden" in n.attrs || hasClass(n, "sr-only") || n.tag === "svg" || n.tag === "style" || n.tag === "script";
+/** The text a node prints: blocks are separated by a line break, inline elements run on. `skip(node)` leaves a node out. */
+export function textOf(node, skip = invisible) {
+  let out = "";
+  const walk = (x) => {
+    if (typeof x === "string") { out += x; return; }
+    if (skip(x)) return;
+    const block = BLOCK.has(x.tag);
+    if (block) out += "\n";
+    for (const c of x.children) walk(c);
+    if (block) out += "\n";
+  };
+  if (typeof node === "string") return node;
+  for (const c of node.children) walk(c);
+  return out;
+}
+
+/* ------------------------------------------------------------------ words */
+/** The words of a text: NFC, white space collapsed, a dash a word of its own. */
+export function words(s) {
+  return s.normalize("NFC").replace(/\s*([—–])\s*/g, " $1 ").split(/[\s    ]+/).filter(Boolean);
+}
+/** Link code `[[target|label]]` → label (a label may hold [...] or (...) of its own; inner code first). */
+const LINK = /\[\[([^[\]|\n]*)\|((?:[^[\]\n]|\[[^[\]\n]*\])*)\]\]/g;
+export function unlink(s) {
+  for (let k = 0; k < 4 && s.includes("[["); k++) { const t = s.replace(LINK, (_, _t, label) => label.trim()); if (t === s) break; s = t; }
+  return s;
+}
+/** The stated reading of a source text (see the head of this file). `stars: false` keeps asterisks (a text that does
+ *  not use them as marks). */
+export function readSource(s, { stars = true } = {}) {
+  let t = unlink(String(s ?? ""));
+  if (stars) t = t.replace(/\*+/g, "");
+  return words(t);
+}
+/** Words of a page text in the same reading (the page's own asterisks, if any, are kept: a raw "*" is a difference). */
+export const readPage = (s) => words(s);
+
+/* ------------------------------------------------------------------ differences */
+/** Myers' diff of two word lists → hunks { at (index in a), del: [...], ins: [...] }. null when they are too far apart. */
+export function diffWords(a, b, maxD = 1500) {
+  let lo = 0;
+  while (lo < a.length && lo < b.length && a[lo] === b[lo]) lo++;
+  let ea = a.length, eb = b.length;
+  while (ea > lo && eb > lo && a[ea - 1] === b[eb - 1]) { ea--; eb--; }
+  const A = a.slice(lo, ea), B = b.slice(lo, eb);
+  const N = A.length, M = B.length, max = Math.min(N + M, maxD), off = max + 1;
+  const V = new Int32Array(2 * max + 3); const trace = [];
+  let found = N === 0 && M === 0 ? 0 : -1;
+  for (let d = 0; d <= max && found < 0; d++) {
+    trace.push(V.slice());
+    for (let k = -d; k <= d; k += 2) {
+      let x = k === -d || (k !== d && V[off + k - 1] < V[off + k + 1]) ? V[off + k + 1] : V[off + k - 1] + 1;
+      let y = x - k;
+      while (x < N && y < M && A[x] === B[y]) { x++; y++; }
+      V[off + k] = x;
+      if (x >= N && y >= M) { found = d; break; }
+    }
+  }
+  if (found < 0) return null;
+  // walk back from the end: each step is one word added (down) or dropped (right), after a run of equal words
+  const edits = []; let x = N, y = M;
+  for (let d = found; d > 0; d--) {
+    const Vd = trace[d]; const k = x - y;
+    const down = k === -d || (k !== d && Vd[off + k - 1] < Vd[off + k + 1]);
+    const prevK = down ? k + 1 : k - 1;
+    const px = Vd[off + prevK], py = px - prevK;
+    const mx = down ? px : px + 1, my = down ? py + 1 : py;
+    while (x > mx && y > my) { x--; y--; }
+    edits.push(down ? { op: "+", ai: px, w: B[py] } : { op: "-", ai: px, w: A[px] });
+    x = px; y = py;
+  }
+  edits.reverse();
+  const hunks = [];
+  for (const e of edits) {
+    const at = lo + e.ai, last = hunks[hunks.length - 1];
+    const h = last && last.end >= at ? last : (hunks.push({ at, end: at, del: [], ins: [] }), hunks[hunks.length - 1]);
+    if (e.op === "-") { h.del.push(e.w); h.end = at + 1; } else h.ins.push(e.w);
+  }
+  return hunks.map(({ at, del, ins }) => ({ at, del, ins }));
+}
+/** A hunk in one line: …context [-dropped-] {+added+} context… */
+export function showHunk(a, h, ctx = 4) {
+  const before = a.slice(Math.max(0, h.at - ctx), h.at).join(" ");
+  const after = a.slice(h.at + h.del.length, h.at + h.del.length + ctx).join(" ");
+  const cut = (ws) => { const s = ws.join(" "); return s.length > 160 ? `${s.slice(0, 100)} … ${s.slice(-50)} (${ws.length} words)` : s; };
+  return `…${before} ${h.del.length ? `[-${cut(h.del)}-]` : ""}${h.ins.length ? `{+${cut(h.ins)}+}` : ""} ${after}…`.replace(/\s+/g, " ");
+}
+
+/* ------------------------------------------------------------------ known faults of the source */
+const KNOWN_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), "known.json");
+/** The reviewed list for one kind: [{ id, field, del, ins, reason }] — `del`/`ins` are the words of one hunk, exactly. */
+export function knownFor(kind) {
+  if (!fs.existsSync(KNOWN_FILE)) return [];
+  const all = readJSON(KNOWN_FILE);
+  return (all[kind] ?? []).map((k) => ({ ...k, used: 0 }));
+}
+const sameWords = (x = [], y = []) => x.length === y.length && x.every((w, i) => w === y[i]);
+/** Is this hunk a known fault of the source? (marks the entry as used) */
+export function isKnown(known, id, field, h) {
+  const k = known.find((e) => e.id === id && e.field === field && sameWords(e.del, h.del) && sameWords(e.ins, h.ins));
+  if (k) k.used++;
+  return !!k;
+}
+
+/* ------------------------------------------------------------------ the report */
+export class Report {
+  constructor(kind, opts) { this.kind = kind; this.opts = opts; this.t0 = Date.now(); this.items = 0; this.fields = 0; this.same = 0; this.diffs = []; this.knownHits = 0; this.errors = []; this.notes = []; this.known = knownFor(kind); }
+  /** compare one field of one item: `src` and `page` are word lists */
+  compare(id, field, src, page) {
+    this.fields++;
+    if (src.length === page.length && src.every((w, i) => w === page[i])) { this.same++; return true; }
+    const hunks = diffWords(src, page);
+    if (!hunks) { this.diffs.push({ id, field, hunks: null, line: `too different to list (${src.length} words in the file, ${page.length} on the page)` }); return false; }
+    const open = hunks.filter((h) => !isKnown(this.known, id, field, h));
+    this.knownHits += hunks.length - open.length;
+    if (!open.length) { this.same++; return true; }
+    this.diffs.push({ id, field, hunks: open.map((h) => ({ at: h.at, del: h.del, ins: h.ins, show: showHunk(src, h) })) });
+    return false;
+  }
+  error(id, msg) { this.errors.push({ id, msg }); }
+  note(msg) { this.notes.push(msg); }
+  /** print the differences (up to --show), one summary line; write --out; exit 1 on any open difference or error */
+  finish(what) {
+    const o = this.opts, secs = ((Date.now() - this.t0) / 1000).toFixed(1);
+    const nHunks = this.diffs.reduce((s, d) => s + (d.hunks ? d.hunks.length : 1), 0);
+    const items = new Set(this.diffs.map((d) => d.id)).size;
+    const stale = this.known.filter((k) => !k.used);
+    if (!o.quiet) {
+      let shown = 0;
+      for (const d of this.diffs) {
+        if (shown >= o.show) break;
+        for (const h of d.hunks ?? [{ show: d.line }]) { if (shown++ >= o.show) break; console.log(`  ${d.id} · ${d.field}: ${h.show}`); }
+      }
+      if (nHunks > o.show) console.log(`  … ${nHunks - o.show} more${o.out ? ` (all in ${o.out})` : " (--out=report.json lists all)"}`);
+      for (const e of this.errors.slice(0, o.show)) console.log(`  ${e.id}: ERROR ${e.msg}`);
+      for (const n of this.notes) console.log(`  note: ${n}`);
+      if (stale.length) console.log(`  note: ${stale.length} entr${stale.length === 1 ? "y" : "ies"} of known.json for ${this.kind} no longer occur${stale.length === 1 ? "s" : ""} — remove ${stale.length === 1 ? "it" : "them"}: ${stale.slice(0, 5).map((k) => `${k.id} ${k.field}`).join(", ")}${stale.length > 5 ? " …" : ""}`);
+    }
+    if (o.out) fs.writeFileSync(o.out, JSON.stringify({ kind: this.kind, what, items: this.items, fields: this.fields, same: this.same, known: this.knownHits, differences: this.diffs, errors: this.errors, notes: this.notes, staleKnown: stale.map(({ used, ...k }) => k) }, null, 1));
+    const ok = this.diffs.length === 0 && this.errors.length === 0;
+    const nf = (n) => n.toLocaleString("en-US");
+    console.log(`fidelity ${this.kind}: ${ok ? "PASS" : "FAIL"} — ${nf(this.items)} ${what}, ${nf(this.fields)} texts compared word for word with the stage 3 files; ${nf(items)} with a difference (${nf(nHunks)} places)${this.knownHits ? `, ${nf(this.knownHits)} known source faults` : ""}${this.errors.length ? `, ${nf(this.errors.length)} errors` : ""} (${secs} s)`);
+    process.exitCode = ok ? 0 : 1;
+    return ok;
+  }
+}
+/** Keep the event loop free now and then (a long synchronous loop starves nothing else here, but logs stay readable). */
+export const tick = () => new Promise((r) => setImmediate(r));
+export const tmpdir = () => fs.mkdtempSync(path.join(os.tmpdir(), "vani-fidelity-"));

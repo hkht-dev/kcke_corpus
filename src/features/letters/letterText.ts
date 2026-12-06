@@ -90,7 +90,7 @@ export function parseLetter(raw: RawLetter): ParsedLetter {
       if (i > 0 && i < 500 && body[i - 1] === "\n") {
         address = body.slice(0, i).split("\n").map((l) => l.trim()).filter(Boolean);
         body = body.slice(i + salutation.length).trim();
-      }
+      } else salutation = null;     // not where a salutation stands (or not in the text at all): the text stays as it is
     }
   }
 
@@ -109,7 +109,8 @@ export function parseLetter(raw: RawLetter): ParsedLetter {
   let split = false;
   if (closing) {
     const found = body.lastIndexOf(closing);
-    if (found >= 0) {
+    if (found < 0) closing = null;    // the page prints only what the text holds: a closing that is not in it is not shown
+    else {
       const end = found + closing.length;
       const i = closingStart(body, found, end);
       if (i !== null && takeTail(body.slice(end))) { closing = body.slice(i, end).trim(); body = body.slice(0, i).trim(); split = true; }

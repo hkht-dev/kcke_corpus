@@ -206,10 +206,19 @@
 
 /* ─────────────────────────────── Base ─────────────────────────────── */
 @layer base {
+  /* scroll-behavior stays "auto" (never smooth) on the window: the router's scroll to the top of a new page, its return to
+     the place left on Back, the long lists' measurement corrections and the pages' own jumps to an anchor are all plain
+     window.scrollTo / scrollIntoView calls without a behaviour of their own, so a smooth root animated every one of them —
+     a new page opened at the foot of the previous page's offset and glided up, or was overtaken by the list and stayed
+     there (audit A9a-01, A13-01, A13-02, A1a-21). A jump that should glide asks for it: scrollTo({ behavior: "smooth" }). */
   html {
-    scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+    scroll-behavior: auto; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
     scrollbar-color: var(--scroll-thumb) transparent; -webkit-tap-highlight-color: transparent;
   }
+  /* The site footer is never the place the window holds on to while a page above it loads: when a talk's transcript
+     arrives under its placeholder, the window stays where it is instead of being carried down to the end of the
+     transcript with the footer (scroll anchoring, audit A13-02). */
+  [data-shell="footer"] { overflow-anchor: none; }
   body {
     background: var(--bg); color: var(--ink); font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;

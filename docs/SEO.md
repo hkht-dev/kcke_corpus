@@ -86,13 +86,14 @@ Canonical URLs, `og:url`, `og:image`, JSON-LD and the sitemap must be absolute. 
 `SITE_URL` (default `https://vani-atlas.lovable.app`, no trailing slash needed):
 
 ```bash
-SITE_URL=https://vaniatlas.org npx vite build         # with the plugin
-SITE_URL=https://vaniatlas.org node scripts/prerender.mjs
+SITE_URL=https://example.org npx vite build         # with the plugin — put the domain you actually hold in place of example.org
+SITE_URL=https://example.org node scripts/prerender.mjs
 ```
 
-Set it in the host's build environment when a custom domain is attached, then rebuild — otherwise previews and canonicals keep
-pointing at the lovable.app address. (`public/robots.txt` carries the default origin only as a fallback; the prerender rewrites
-the `Sitemap:` line.)
+No custom domain is attached today (open decision 9 in `HANDOFF.md`), so leave `SITE_URL` unset: the default is the published
+address. Set it in the host's build environment only once a domain the project holds is attached, then rebuild — otherwise
+previews and canonicals keep pointing at the lovable.app address. (The prerender drops any `Sitemap:` line of
+`public/robots.txt` and appends `Sitemap: <SITE_URL>/sitemap.xml`.)
 
 ## Preview images
 
@@ -123,7 +124,11 @@ Routes that are **not** prerendered (`/people/{slug}`, `/places/{slug}`, `/day/{
 
 ### `index.html`
 
-- Default description, Open Graph and Twitter tags pointing to `/og/default.png` (the prerender makes the URLs absolute).
+- Plain defaults: the title "Vāṇī Atlas", the description "A private library, by invitation.", the same in `og:title` /
+  `og:description`, `twitter:card = summary`, and **no** preview picture — by the owner's decision (6 Dec 2026) the public
+  face of the private library says nothing about what is inside, and `public/og/*.png` name the collections. An open build's
+  prerender writes its own title, description and `og:image` (`/og/<kind>.png`, absolute) into every page it writes,
+  `/` included; the shell served for other routes keeps the plain defaults.
 - **No static canonical.** The same file is served for every route without a prerendered page; a fixed canonical would tell
   search engines that all of those are duplicates of the home page. Instead a small inline script sets a self-referencing
   canonical, and keeps canonical + `og:url` in step with in-app navigation (browsers' share sheets use the canonical URL —
@@ -131,15 +136,18 @@ Routes that are **not** prerendered (`/people/{slug}`, `/places/{slug}`, `/day/{
   origin of the static canonical (= `SITE_URL`) is kept.
 - `<html class="dark">` + `<meta name="color-scheme" content="dark light">`: dark is the app's default whatever the OS setting,
   so the first paint is dark instead of flashing the light tokens. The same script applies the saved theme (`vani-prefs` in
-  localStorage) before React mounts and sets `theme-color` to match: `#faf6ee` light, `#f1e7d0` sepia, the declared value in dark.
+  localStorage) before React mounts and sets `theme-color` to match: `#fbf8f1` light, `#f3e9d2` sepia, the declared value
+  (`#0a0b14`) in dark.
   (Media-query `theme-color` tags would follow the OS, not the app's own theme switch, and would be wrong for a dark app on a light phone.)
 - `<noscript>` note under the excerpt.
 
 ### `robots.txt` and sitemaps
 
-Everything is crawlable except `/source/` (raw JSON viewer), `/embed/`, `/me`, `/login` and `/search`.
-**Never disallow `/corpus/` or `/index/`:** the pages fetch those JSON files in the browser, and Google must be able to fetch
-them too in order to render the pages. `sitemap.xml` is an index of `sitemaps/sections.xml`, `verses-1.xml`, `verses-2.xml`,
+**Today `public/robots.txt` is the private library's**: it disallows the data folders (`/index/`, `/corpus/`, `/kg/`,
+`/pagefind/`) and `/api/`, `/admin/`, `/embed/`, `/me`, `/login`, `/search`, and its comment says what to restore before the
+library is opened. The prerender copies that file and only replaces its `Sitemap:` line, so an open build made today would
+still ship the private rules. For an open site: **never disallow `/corpus/` or `/index/`** — the pages fetch those JSON files
+in the browser, and Google must be able to fetch them too in order to render the pages. `sitemap.xml` is an index of `sitemaps/sections.xml`, `verses-1.xml`, `verses-2.xml`,
 `lectures.xml`, `letters.xml`, `books.xml`; every URL has `lastmod` = the corpus sync date from `index/manifest.json`
 (`source.commitDate`, else `generatedAt`, else today). Submit `https://<site>/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 

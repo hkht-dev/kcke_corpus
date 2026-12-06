@@ -337,7 +337,7 @@ function Areas({ manifest }: { manifest: T.Manifest | undefined }) {
       blurb: "The prose books, chapter by chapter, with every scripture citation linked." },
     { title: "Talks", href: to.lectures(), tone: "lectures", Icon: Mic, figure: n(c?.lectures), unit: "lectures & conversations",
       blurb: "Classes, morning walks, room conversations and interviews — filter by year, place and kind." },
-    { title: "Q&A", href: to.qa(), tone: "accent", Icon: MessageCircleQuestion, figure: n(c?.qa), unit: "questions answered",
+    { title: "Questions people asked", href: to.qa(), tone: "accent", Icon: MessageCircleQuestion, figure: n(c?.qa), unit: "questions answered",
       blurb: "Questions put to Śrīla Prabhupāda, each with the opening of his answer." },
     { title: "Letters", href: to.letters(), tone: "letters", Icon: Mail, figure: n(c?.letters), unit: "letters",
       blurb: "Three decades of correspondence, by recipient, place and date." },

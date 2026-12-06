@@ -31,6 +31,8 @@ function excerpt(s: string, n: number) { const t = s.replace(/\s+/g, " ").trim()
 /** "one letter", "3 letters" — and with a capital at the start of a sentence. */
 const count = (n: number, one: string, many = `${one}s`) => (n === 1 ? `one ${one}` : `${nf(n)} ${many}`);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** "an 8-day stay", "an 11-day stay", "a 26-day stay": the article that goes with a number as it is spoken. */
+const an = (n: number) => (/^(8|11|18|8\d|8\d\d)$/.test(String(n)) ? "an" : "a");
 const listed = (parts: string[]) => (parts.length < 2 ? parts.join("") : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`);
 const cardLink = "inline-flex items-center gap-1 font-medium text-accent hover:underline max-sm:min-h-11";
 const quietLink = "inline-flex items-center gap-1.5 text-xs text-faint hover:text-accent max-sm:min-h-11";
@@ -257,17 +259,19 @@ export default function DayPage() {
   } else if (!total) {
     lede = keys.length && date < keys[0] ? `The dated records of this collection begin on ${fmtDate(keys[0])}. Nothing is dated to this day.` : "No dated talk or letter survives from this day.";
   } else {
-    const did = [spoken.length > 0 && `He spoke ${spoken.length === 1 ? "once" : `${spoken.length} times`}`, letters.length > 0 && `${spoken.length ? "wrote" : "He wrote"} ${letters.length} letter${letters.length === 1 ? "" : "s"}`].filter(Boolean).join(" and ");
-    const more = !silent.length ? "" : did
-      ? `${cap(count(silent.length, "more recording"))} of this day ${silent.length === 1 ? "has" : "have"} no transcript.`
-      : `${cap(count(silent.length, "recording"))} ${silent.length === 1 ? "is" : "are"} dated this day; the source holds no transcript of ${silent.length === 1 ? "it" : "them"}.`;
+    const did = [spoken.length > 0 && `He spoke ${spoken.length === 1 ? "once" : spoken.length === 2 ? "twice" : `${nf(spoken.length)} times`}`, letters.length > 0 && `${spoken.length ? "wrote" : "He wrote"} ${count(letters.length, "letter")}`].filter(Boolean).join(" and ");
+    const it = silent.length === 1 ? "it" : "them";
+    const more = !silent.length ? ""
+      : spoken.length ? `${cap(count(silent.length, "more recording"))} of this day ${silent.length === 1 ? "has" : "have"} no transcript.`
+      : `${cap(count(silent.length, "recording"))} ${silent.length === 1 ? "is" : "are"}${did ? " also" : ""} dated this day; the source holds no transcript of ${it}.`;
+    // a record headed with another place: the source's heading is reported as the source's, and Śrīla Prabhupāda is not moved
     const other = elsewhere.flatMap((e) => [
       e.letters > 0 && (total === 1 ? `The letter is headed ${e.name}.` : `${cap(count(e.letters, "letter"))} of this day ${e.letters === 1 ? "is" : "are"} headed ${e.name}.`),
-      e.talks > 0 && (total === 1 ? `The talk is placed in ${e.name}.` : `${cap(count(e.talks, "talk"))} of this day ${e.talks === 1 ? "is" : "are"} placed in ${e.name}.`),
-      e.recordings > 0 && (total === 1 ? `The recording is placed in ${e.name}.` : `${cap(count(e.recordings, "recording"))} of this day ${e.recordings === 1 ? "is" : "are"} placed in ${e.name}.`),
+      e.talks > 0 && (total === 1 ? `The source places the talk in ${e.name}.` : `The source places ${count(e.talks, "talk")} of this day in ${e.name}.`),
+      e.recordings > 0 && (total === 1 ? `The source places the recording in ${e.name}.` : `The source places ${count(e.recordings, "recording")} of this day in ${e.name}.`),
     ].filter((s): s is string => !!s));
     lede = <>
-      {placeName && <>Śrīla Prabhupāda was in {place ? <Link to={to.place(place.slug)} className="text-ink underline decoration-accent/50 underline-offset-4 hover:text-accent">{placeName}</Link> : <span className="text-ink">{placeName}</span>}{stay && stayLen > 1 ? ` (day ${nf(stayDay)} of a ${nf(stayLen)}-day stay)` : ""}. </>}
+      {placeName && <>Śrīla Prabhupāda was in {place ? <Link to={to.place(place.slug)} className="text-ink underline decoration-accent/50 underline-offset-4 hover:text-accent">{placeName}</Link> : <span className="text-ink">{placeName}</span>}{stay && stayLen > 1 ? ` (day ${nf(stayDay)} of ${an(stayLen)} ${nf(stayLen)}-day stay)` : ""}. </>}
       {[did && `${did}.`, more, ...other].filter(Boolean).join(" ")}
     </>;
   }

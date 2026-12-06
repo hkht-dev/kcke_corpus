@@ -21,8 +21,9 @@ workflow / multi-agent orchestration for it), then merge their findings yourself
 ## 0. Ground rules (read before anything else)
 1. Read, in this order: `CLAUDE.md`, `HANDOFF.md` (all of it), `docs/STATUS_REPORT.md`, `docs/FEATURE_TRACKER.md`,
    `docs/DESIGN_RULES.md`, `docs/RELEASING.md`, `docs/BUILD_BRIEF.md`. The rules in `CLAUDE.md` bind you too.
-2. **Another session is the coordinator** and keeps building and releasing until about 02:30 UTC on 6 Dec 2026
-   (`HANDOFF.md` §6 and the session log §11 say what is running). You are not a second coordinator:
+2. **Another session may be the coordinator and still at work.** Before you start, read `HANDOFF.md` §6 ("work in
+   progress") and the end of its session log (§11), and run `git log -5 --format='%ci %s'`: a commit in the last hour
+   means a session is still building and releasing. Either way you are not a second coordinator:
    - no commits or pushes to `claude/kind-dirac-nvp8a3` or `main`, no pull requests;
    - no releases (`scripts/release/release.sh` only with `PUSH=0`, on your own clone), no Lovable publishing, no
      changes in Lovable or Supabase, no `scripts/ops/sync_source.sh`;
@@ -48,9 +49,11 @@ workflow / multi-agent orchestration for it), then merge their findings yourself
   visible): `BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build --outDir <scratch>/dist --emptyOutDir`, then
   `node scripts/qa/serve.mjs --dist <scratch>/dist --port <port>` (one port per agent). Never use `vite dev`.
 - Existing tests you can reuse: `node scripts/qa/smoke.mjs --base <url> [--mobile] [--themes dark,light,sepia]`
-  (every address), `node scripts/qa/flows.mjs --base <url> [--mobile]` (49 click-through tests over 48 tracker
-  rows), `scripts/qa/phone_overflow.cjs`, `scripts/qa/liveprobe.cjs` (the live site, signed out),
-  `scripts/ops/verify_live.sh` (headers and 401s of the live site), and the two lock suites through
+  (every address), `node scripts/qa/flows.mjs --base <url> [--mobile]` (the click-through tests; `--list` prints
+  each one with the tracker row it covers), `scripts/qa/phone_overflow.cjs`, `scripts/qa/liveprobe.cjs` (the live
+  site, signed out), `bash scripts/ops/verify_live.sh <deployment id> [base url]` (headers and 401s of the live site;
+  the deployment id is compulsory — it is the value the site sends now in its `x-deployment-id` header, read it with
+  `curl -sI https://vani-atlas.lovable.app/ | grep -i x-deployment-id` and pass it or a unique part of it), and the two lock suites through
   `LOVABLE_DIR=<your v-atlas clone> PUSH=0 bash scripts/release/release.sh` (never `PUSH=1`).
 - Network: GitHub, npm and PyPI; `vani-atlas.lovable.app` only for the signed-out checks.
 

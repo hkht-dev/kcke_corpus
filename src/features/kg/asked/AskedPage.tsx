@@ -144,7 +144,7 @@ export default function AskedPage() {
         lede={index.data
           ? <>The questions put to Śrīla Prabhupāda in the recorded talks, {yearSpan(index.data)}: {nf(index.data.total)} questions from {nf(index.data.talks)} talks, as the knowledge layer lists them. The wording of each question and the points of each answer are notes, not quotations, and the list also holds some questions he himself put to those present — use the charts to narrow the list, then read the exchange itself in the talk.</>
           : <>The questions put to Śrīla Prabhupāda in the recorded talks, as the knowledge layer lists them. The wording of each question and the points of each answer are notes, not quotations.</>}
-        actions={<Link to={to.qa()} className="btn max-sm:h-11"><MessageCircleQuestion aria-hidden className="size-4" />Q&A in the speakers’ words</Link>} />
+        actions={<Link to={to.qa()} className="btn max-sm:h-11"><MessageCircleQuestion aria-hidden className="size-4" />Questions people asked</Link>} />
       <KgNotice className="mb-6" />
       {/* the three lists of questions, told apart; year, kind of talk, person and search words go along (talks-ui, A10b-16) */}
       <QuestionSwitch here="atlas" carry={{ y: filters.y, q: filters.q, cat: filters.cat, who: filters.who }} className="mb-6" />
@@ -299,7 +299,7 @@ function Atlas({ ix, counts, filters, facets, lensOn, toggle, desktop, chart, se
   /* on a phone the columns of the year chart are narrower than a finger: the same choice as a 44 px control (design rule R12) */
   const pickYear = (v: string) => { if (v) toggle("y", v, null); else if (filters.y != null) toggle("y", String(filters.y), String(filters.y)); };
   const yearSelect = desktop ? undefined : (
-    <label className="flex h-11 items-center rounded-full border border-line bg-surface px-3 text-sm text-ink">
+    <label className="flex h-11 items-center rounded-full border border-line bg-surface px-3 text-sm text-ink focus-within:border-accent has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring">
       <span className="sr-only">Show only the questions of one year</span>
       <select value={filters.y ?? ""} onChange={(e) => pickYear(e.target.value)} className="h-full bg-transparent text-sm text-ink focus:outline-none">
         <option value="" className="bg-surface text-ink">All years</option>

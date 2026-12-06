@@ -33,7 +33,7 @@ export const NAV_GROUPS: NavGroup[] = [
     id: "listen", label: "Listen & Letters", short: "Listen", blurb: "The spoken and written word: classes, walks, conversations and correspondence, dated and placed.",
     items: [
       { to: to.lectures(), label: "Talks", desc: "Lectures, morning walks and room conversations", icon: MicVocal, tone: "lectures" },
-      { to: to.qa(), label: "Q&A", desc: "Questions asked, and how they were answered", icon: MessageCircleQuestion, tone: "accent" },
+      { to: to.qa(), label: "Questions people asked", desc: "Each question and his answer, in the exact words of the talks", icon: MessageCircleQuestion, tone: "accent" },
       { to: to.letters(), label: "Letters", desc: "Three decades of correspondence", icon: Mail, tone: "letters" },
       { to: to.people(), label: "People", desc: "Disciples, guests and correspondents", icon: Users, tone: "accent" },
       { to: to.network(), label: "Network", desc: "Who spoke in the same talks, and who received letters", icon: Waypoints, tone: "accent" },
@@ -67,7 +67,7 @@ export const NAV_GROUPS: NavGroup[] = [
           { to: kgTo.catalog("chains"), label: "Processes" }, { to: kgTo.catalog("instructions"), label: "Instructions" }, { to: kgTo.catalog("stories"), label: "Stories" },
         ],
       },
-      { to: "/knowledge/asked", label: "Question atlas", desc: "16,901 questions put to Śrīla Prabhupāda, by year, kind and asker", icon: MessageCircleQuestion, tone: "accent" },
+      { to: "/knowledge/asked", label: "Question atlas", desc: "The questions of the talks, mapped by year, kind, theme and asker", icon: MessageCircleQuestion, tone: "accent" },
       { to: "/knowledge/time", label: "Themes over time", desc: "How subject areas and concepts rise and fall across the years", icon: TrendingUp, tone: "accent" },
       { to: kgTo.review(), label: "Review status", desc: "What a person has checked, and what is still pending", icon: ClipboardCheck, tone: "accent" },
     ],

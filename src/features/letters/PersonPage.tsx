@@ -2,7 +2,7 @@ import { memo, useMemo, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import * as d3 from "d3";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, FileJson, MapPin, Mic, Waypoints } from "lucide-react";
+import { ArrowLeft, ArrowRight, FileJson, MapPin, Mic, Sparkles, Waypoints } from "lucide-react";
 import { getJSON, indexUrl, useLectureMap, useLectures, useLetterMap, useLetters, usePerson } from "@/lib/data";
 import { kgTo, kgUrl } from "@/lib/kg";
 import { catLabel, to, verseLabel } from "@/lib/refs";
@@ -244,6 +244,13 @@ export default function PersonPage() {
               {nf(tab.T + tab.L)} of {nf(total.T + total.L)} {total.T + total.L === 1 ? "item" : "items"}
               {month ? <> · {monthLabel} · <button type="button" onClick={() => setParams({ m: null })} className="text-accent hover:underline">show every month</button></> : null}
               {lens.active ? <> · within the time lens ({lens.label})</> : null}
+            </p>
+          )}
+          {/* the key of the sparkle on the letter cards (kg feature, KnowledgeBadge): its figure is a count of the AI-extracted layer (review finding A5b-24) */}
+          {tab.T > 0 && type !== "talks" && (
+            <p className="-mt-2 mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+              <span><Sparkles aria-hidden className="mr-1 inline size-3 align-[-2px] text-accent" /><span className="sr-only">The sparkle </span>with a number counts the key points in a letter's knowledge layer</span>
+              <KgNotice compact className="!px-2.5 !py-1" />
             </p>
           )}
           {feed.length === 0

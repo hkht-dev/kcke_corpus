@@ -10,7 +10,7 @@ export function VerseRef({ id, children, className }: { id: string; children?: R
   const open = useUi((s) => s.openVerse);
   const go = (e: SyntheticEvent) => { e.preventDefault(); e.stopPropagation(); open(id); };
   return (
-    <span role="button" tabIndex={0} onClick={go} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") go(e); }}
+    <span role="button" tabIndex={0} data-verse={id} onClick={go} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") go(e); }}
       className={cn("cursor-pointer rounded px-0.5 text-accent underline decoration-accent/40 decoration-dotted underline-offset-4 hover:decoration-solid focus-visible:outline-2 focus-visible:outline-accent", className)}>
       {children}
     </span>
@@ -40,12 +40,15 @@ function citeId(m: RegExpMatchArray): string {
   if (m[7]) return `SB_${parseInt(m[7], 10)}_${pad(m[8], 2)}_${pad(m[9], 3)}`;
   return `CC_${fold(m[11]).toUpperCase()}_${pad(m[12], 2)}_${pad(m[13], 3)}`;
 }
+/** How a piece of plain text is put on the page: as it is, or with the links of the source that stand in it (Inline). */
+type Plain = (s: string, key: string) => ReactNode;
+const asIs: Plain = (s) => s;
 /** Push one citation (and the character before it) to `out`; returns where the citation ends in `s`. */
-function pushCite(out: ReactNode[], s: string, m: RegExpMatchArray, key: string): number {
+function pushCite(out: ReactNode[], s: string, m: RegExpMatchArray, key: string, plain: Plain = asIs): number {
   const from = m.index! + m[1].length;
   let end = m.index! + m[0].length;
   if (m[3] ?? m[6] ?? m[10]) { const c = CLOSE.exec(s.slice(end)); if (c) end += c[0].length; }
-  if (m[1]) out.push(m[1]);
+  if (m[1]) out.push(plain(m[1], `${key}b`));
   const text = s.slice(from, end); const stars = m[2];
   let body: ReactNode = text;
   if (stars) {
@@ -55,34 +58,109 @@ function pushCite(out: ReactNode[], s: string, m: RegExpMatchArray, key: string)
   out.push(<VerseRef key={key} id={citeId(m)}>{body}</VerseRef>);
   return end;
 }
-function linkCites(s: string, key: string): ReactNode[] {
+function linkCites(s: string, key: string, plain: Plain = asIs): ReactNode[] {
   const out: ReactNode[] = []; let last = 0; let i = 0;
   for (const m of s.matchAll(CITE_ONLY)) {
     if (m.index! < last) continue;
-    if (m.index! > last) out.push(s.slice(last, m.index));
-    last = pushCite(out, s, m, `${key}c${i++}`);
+    if (m.index! > last) out.push(plain(s.slice(last, m.index), `${key}s${i}`));
+    last = pushCite(out, s, m, `${key}c${i++}`, plain);
   }
-  if (last < s.length) out.push(s.slice(last));
+  if (last < s.length) out.push(plain(s.slice(last), `${key}e`));
   return out;
 }
-/** Wiki-link markup left in the source text by its conversion: "[[bg/11/39|(Bg. 11.39)]]" (1,687 times in 1,127 verse
- *  and prose files). Only its label is shown; the citation in the label is then linked like any other. */
-const WIKI = /\[\[[^\]|]*\|([^\][]*)\]\]/g;
-/** Inline markdown-ish: **bold**, *italic*, and auto-linked scripture citations. */
+
+/* ---------- the link code of the source ---------- */
+/** Link code that the source's conversion left in the text: 3,211 links in 1,553 verse files and 89 prose chapters
+ *  (counted over the stage 3 mirror, 6 Dec 2026) — "[[bg/11/39|(Bg. 11.39)]]" and, with the label in square brackets,
+ *  "[[sb/2/3/19|[SB 2.3.19] ]]". The page shows the label and links it to the verse the path names (wikiTarget).
+ *  Read exactly as the search index reads it (scripts/build_search.mjs, WIKI and plain()): a path has no space in it,
+ *  so the "[[Someone may say …" of 18 talk passages — words of the transcript — is left alone; a closing "]" that a
+ *  label carries once too often ("[[sb/7/5/23|SB 7.5.23] ]]", "[Cc. Ādi 17.31] ] ]]") is not shown. */
+const WIKI = /\[\[([^\s\][|]+)\|\s*((?:[^\][]|\[[^\][]*\])*?)\]*\s*\]\]/g;
+/** What is left of a link whose other end the source lost: the opening of a link written around another link
+ *  ("[[bg/2/13|[[bg/2/13|(Bg. 2.13)]]] ]]", once) and a closing "]]" right after a label ("(Bg. 15.15)]]", twice). */
+const WIKI_OPEN = /\[\[[^\s\][|]+\|/g;
+const WIKI_CLOSE = /(\([^()\n]{2,40}\)|\[[^\][\n]{2,40}\])\s?\]\](?!\])/g;
+const hasWiki = (s: string) => s.includes("[[") || s.includes("]]");
+const num = (s: string | undefined) => (s && /^\d/.test(s) ? parseInt(s, 10) : NaN);
+const p2 = (n: number) => String(n).padStart(2, "0");
+const p3 = (n: number) => String(n).padStart(3, "0");
+/** The verse a link's path names, as a file stem: "bg/4/9" → BG_4_09; "sb/7/5/23-24" → SB_7_05_023 (a group of verses
+ *  lives in the file of its first; the drawer finds the group of any verse in it); "cc/madhya/22/31" →
+ *  CC_MADHYA_22_031; "iso/1" → ISO_01; "iso/0b", the Invocation → ISO_00; "noi/2" → NOI_02; "Bhāg./2/3/10" →
+ *  SB_2_03_010. Anything else → null, and the label is read like any other text.
+ *  The path is the target, not the number in the label: in 19 of the 3,211 links the label carries a slip of the source
+ *  and the path names the verse that is quoted — "[Bg. 9.59]" (nine times; the Gītā's ninth chapter has 34 verses) for
+ *  Bg. 2.59, "[Cc. Antya 20.29, Śikṣāṣṭaka 5]" (nine) for Antya 20.32 ("ayi nanda-tanuja"), "(Bg. 6.28)" for Bg. 6.27
+ *  ("praśānta-manasaṁ"). Every one of the 3,211 paths names a verse of the library. */
+export function wikiTarget(path: string): string | null {
+  const [head, ...rest] = path.split("/");
+  const book = fold(head ?? "").replace(/\.$/, "");
+  if (book === "cc") {
+    const lila = fold(rest[0] ?? ""), c = num(rest[1]), v = num(rest[2]);
+    return rest.length === 3 && /^(adi|madhya|antya)$/.test(lila) && c >= 0 && v >= 0 ? `CC_${lila.toUpperCase()}_${p2(c)}_${p3(v)}` : null;
+  }
+  const n = rest.map(num);
+  if (!n.length || n.some(Number.isNaN)) return null;
+  if (book === "bg" && n.length === 2) return `BG_${n[0]}_${p2(n[1])}`;
+  if ((book === "sb" || book === "bhag") && n.length === 3) return `SB_${n[0]}_${p2(n[1])}_${p3(n[2])}`;
+  if ((book === "iso" || book === "noi") && n.length === 1) return `${book.toUpperCase()}_${p2(n[0])}`;
+  return null;
+}
+/** The text as it reads, every link reduced to its label — for measuring a line, and for places that show the text
+ *  plain (an excerpt, a list). The same words as the search index's plain() gives, as far as link code goes. */
+export function unwiki(text: string): string {
+  if (!hasWiki(text)) return text;
+  return text.replace(WIKI, (_all, _path: string, label: string) => label.trim()).replace(WIKI_OPEN, "").replace(WIKI_CLOSE, "$1");
+}
+interface Wiki { id: string | null; label: string }
+/** While a line is read, the character PH + i stands for its link i — a character of Unicode's private use area, which
+ *  no text of the collection uses (checked over stage 3, stage 4 and the indexes), so that a link inside an *italic*
+ *  run (nine places in the prose books: "*mayādhyakṣeṇa prakṛtiḥ … [Bg. 9.10]*") stays inside it. */
+const PH = 0xe000, PH_LAST = 0xf8ff;
+const PH_ANY = /[\ue000-\uf8ff]/, PH_ALL = /[\ue000-\uf8ff]/g;
+/** A link of the source: its label as the file writes it, opening the verse its path names. Brackets around the label
+ *  stay outside the link, as they do around every other reference: "(Bg. 10.14)", "[SB 7.5.23]". */
+function wikiRef(w: Wiki, key: string): ReactNode {
+  const pair = /^\(([^()]+)\)$|^\[([^\][]+)\]$/.exec(w.label);
+  const inner = pair ? (pair[1] ?? pair[2]) : w.label;
+  if (!w.id || !inner.trim()) return <Fragment key={key}>{linkCites(w.label, key)}</Fragment>;
+  return <Fragment key={key}>{pair && w.label[0]}<VerseRef id={w.id}>{inner}</VerseRef>{pair && w.label[w.label.length - 1]}</Fragment>;
+}
+/** Inline markdown-ish: **bold**, *italic*, auto-linked scripture citations, and the links of the source shown as their
+ *  labels. Nothing of the text is dropped but the link code itself. */
 export function Inline({ text: raw }: { text: string }) {
-  const text = raw.includes("[[") ? raw.replace(WIKI, "$1") : raw;
+  const links: Wiki[] = [];
+  const text = !hasWiki(raw) ? raw : raw.replace(WIKI, (_all, path: string, label: string) => {
+    if (PH + links.length > PH_LAST) return label.trim();
+    links.push({ id: wikiTarget(path), label: label.trim() });
+    return String.fromCharCode(PH + links.length - 1);
+  }).replace(WIKI_OPEN, "").replace(WIKI_CLOSE, "$1");
+  const plain: Plain = !links.length ? asIs : (s, key) => {
+    if (!PH_ANY.test(s)) return s;
+    const out: ReactNode[] = []; let last = 0; let i = 0;
+    for (const m of s.matchAll(PH_ALL)) {
+      const w = links[m[0].charCodeAt(0) - PH];
+      if (!w) continue;
+      if (m.index! > last) out.push(s.slice(last, m.index));
+      out.push(wikiRef(w, `${key}w${i++}`));
+      last = m.index! + 1;
+    }
+    if (last < s.length) out.push(s.slice(last));
+    return <Fragment key={key}>{out}</Fragment>;
+  };
   const out: ReactNode[] = []; let last = 0; let i = 0;
   for (const m of text.matchAll(TOKENS)) {
     if (m.index! < last) continue;
-    if (m.index! > last) out.push(text.slice(last, m.index));
+    if (m.index! > last) out.push(plain(text.slice(last, m.index), `s${i}`));
     const em = m[14]; const key = `t${i++}`;
-    if (!em) { last = pushCite(out, text, m, key); continue; }
+    if (!em) { last = pushCite(out, text, m, key, plain); continue; }
     out.push(em.startsWith("**")
-      ? <strong key={key}>{linkCites(em.slice(2, -2), key)}</strong>
-      : <em key={key}>{linkCites(em.slice(1, -1), key)}</em>);
+      ? <strong key={key}>{linkCites(em.slice(2, -2), key, plain)}</strong>
+      : <em key={key}>{linkCites(em.slice(1, -1), key, plain)}</em>);
     last = m.index! + em.length;
   }
-  if (last < text.length) out.push(text.slice(last));
+  if (last < text.length) out.push(plain(text.slice(last), "end"));
   return <>{out}</>;
 }
 /** Block text from the corpus: blank-line separated paragraphs; short multi-line blocks render as verse quotes. */
@@ -92,7 +170,7 @@ export function RichText({ text, className }: { text: string; className?: string
     <div className={cn("prose-reading", className)}>
       {blocks.map((b, i) => {
         const lines = b.split("\n");
-        const isVerse = lines.length >= 2 && lines.every((l) => l.length < 70);
+        const isVerse = lines.length >= 2 && lines.every((l) => unwiki(l).length < 70);   // measured as the line reads
         return isVerse
           ? <blockquote key={i} className="my-4 border-l-2 border-accent/60 pl-4 italic text-ink/90">{lines.map((l, j) => <div key={j}><Inline text={l} /></div>)}</blockquote>
           : <p key={i}>{lines.map((l, j) => <Fragment key={j}>{j > 0 && <br />}<Inline text={l} /></Fragment>)}</p>;

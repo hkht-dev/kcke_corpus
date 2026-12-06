@@ -1,6 +1,6 @@
 import { useCallback, useDeferredValue, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { CalendarDays, MapPin, UserRound, Users } from "lucide-react";
+import { CalendarDays, MapPin, Sparkles, UserRound, Users } from "lucide-react";
 import { useLetters, usePeople, usePerson } from "@/lib/data";
 import { fold, to } from "@/lib/refs";
 import type { LetterStub } from "@/lib/types";
@@ -214,6 +214,8 @@ export default function LettersExplorer() {
               {s4c.complete === s4c.stage3Files ? <>All {nf(s4c.stage3Files)} letters have a knowledge layer</> : <>{nf(s4c.complete)} of {nf(s4c.stage3Files)} letters have a knowledge layer</>}
             </Link>
             <KgNotice compact className="!px-2.5 !py-1" />
+            {/* the key of the sparkle on the cards (kg feature, KnowledgeBadge): its figure is a count of that layer (review finding A5b-24) */}
+            <span><Sparkles aria-hidden className="mr-1 inline size-3 align-[-2px] text-accent" /><span className="sr-only">The sparkle </span>with a number counts the key points in a letter's layer</span>
             {s4c.none > 0 && <span><span aria-hidden className="mr-1 inline-block size-2.5 rounded-full border border-danger align-[-1px]" />marks the {nf(s4c.none)} whose layer has not been extracted yet</span>}
           </>
         )}

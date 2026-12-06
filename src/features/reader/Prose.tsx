@@ -402,7 +402,11 @@ export function ProseChapter() {
     if (own) return <Navigate replace to={to.proseChapter(own.code, s) + loc.search + loc.hash} />;
     return <NotInBooks what="chapter" crumb={stem} book={book ?? books.data.find((b) => b.code === code.toUpperCase())} />;
   }
-  if (books.isPending && !/^[A-Z0-9_]+\/[A-Z0-9_]+$/.test(`${code}/${stem}`)) return <PageSkeleton label="Opening the chapter…" reading />;      // not an address of a file as it stands: wait for the index
+  /* The file is asked for at once, beside the index, only where the address has the form of a file of that book
+     ("POP/POP_CH03"); any other address waits for the index, which sends it on or says it is not there — so no file
+     that does not exist is asked for (the three texts before the Gītā's chapters, "BG_FRONT_MATTER/BG_INTRO_SP", wait too). */
+  const early = /^[A-Z0-9_]+$/.test(code) && /^[A-Z0-9_]+$/.test(stem) && stem.startsWith(`${code}_`);
+  if (books.isPending && !early) return <PageSkeleton label="Opening the chapter…" reading />;
   return <ChapterView key={`${code}/${stem}`} code={code} stem={stem} book={book} entry={entry} pending={books.isPending} />;
 }
 

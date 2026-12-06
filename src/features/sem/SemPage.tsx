@@ -56,12 +56,25 @@ type Run =
   | { status: "ready"; res: SearchResult; core: SearchCore }
   | { status: "error"; error: unknown };
 
+/** The searches of this visit (at most RECENT, the oldest goes first), with how many of their passages were shown.
+ *  Coming back to a list (Back) draws it from here in the first render, as tall as it was, so the browser returns to
+ *  the place the reader left; a search run again would leave the page short for a moment and that place would be lost. */
+const RECENT = 12;
+const recent = new Map<string, { res: SearchResult; core: SearchCore; shown: number }>();
+function remember(key: string, res: SearchResult, core: SearchCore) {
+  const shown = recent.get(key)?.shown ?? STEP;
+  recent.delete(key);
+  recent.set(key, { res, core, shown });
+  while (recent.size > RECENT) recent.delete(recent.keys().next().value as string);
+}
+
 /** The search for the thought in the address; the last finished one stays on screen while the next one runs. */
 function useMeaning(q: string, kinds: SemKind[], warm: boolean) {
   const [run, setRun] = useState<Run>({ status: "idle" });
   const [core, setCore] = useState<SearchCore | null>(null);
   const [attempt, setAttempt] = useState(0);
   const kindKey = kinds.join(",");
+  const key = `${q}|${kindKey}`;
   // the files are fetched from the reader's first keystroke (or with the thought an address carries), so they are
   // usually here by the time a thought has been typed — a reader who only looks at the page downloads nothing
   useEffect(() => {
@@ -72,16 +85,21 @@ function useMeaning(q: string, kinds: SemKind[], warm: boolean) {
   }, [attempt, warm]);
   useEffect(() => {
     if (!q) { setRun({ status: "idle" }); return; }
+    const kept = recent.get(key);
+    if (kept) { setCore(kept.core); setRun({ status: "ready", res: kept.res, core: kept.core }); return; }
     let live = true;
     setRun((r) => (r.status === "ready" ? r : { status: "loading" }));
     Promise.all([search(q, { kinds: kindKey ? (kindKey.split(",") as SemKind[]) : undefined, k: MAX }), loadSearch()]).then(
-      ([res, c]) => { if (live) { setCore(c); setRun({ status: "ready", res, core: c }); } },
+      ([res, c]) => { if (live) { remember(key, res, c); setCore(c); setRun({ status: "ready", res, core: c }); } },
       (error: unknown) => { if (live) setRun({ status: "error", error }); },
     );
     return () => { live = false; };
-  }, [q, kindKey, attempt]);
-  const busy = !!q && !(run.status === "ready" && run.res.query === q && run.res.kinds === kindKey) && run.status !== "error";
-  return { run, core, busy, retry: () => setAttempt((a) => a + 1) };
+  }, [q, kindKey, key, attempt]);
+  // a search of this visit is drawn in the same render as the address that asks for it (see `recent`)
+  const kept = q ? recent.get(key) : undefined;
+  const now: Run = (run.status === "ready" && run.res.query === q && run.res.kinds === kindKey) || !kept ? run : { status: "ready", res: kept.res, core: kept.core };
+  const busy = !!q && !(now.status === "ready" && now.res.query === q && now.res.kinds === kindKey) && now.status !== "error";
+  return { run: now, core: core ?? kept?.core ?? null, busy, retry: () => setAttempt((a) => a + 1) };
 }
 
 export default function SemPage() {
@@ -90,7 +108,6 @@ export default function SemPage() {
   const kinds = useMemo(() => readKinds(sp), [sp]);
   const like = useMemo(() => readLike(sp.get("like")), [sp]);
   const [text, setText] = useState(urlQ);
-  const [shown, setShown] = useState(STEP);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const { run, core, busy, retry } = useMeaning(urlQ, kinds, !!urlQ || !!text.trim());
@@ -99,10 +116,19 @@ export default function SemPage() {
 
   usePageTitle(urlQ && `“${urlQ}”`, "Search by meaning");
 
-  // address → box (back / forward); a new thought or another choice of collections starts at the top of the list
+  // address → box (back / forward); a new thought or another choice of collections starts at the top of the list, one
+  // of this visit (Back) with as many passages shown as when the reader left it
   const kindKey = kinds.join(",");
+  const listKey = `${urlQ}|${kindKey}`;
+  const [shownBy, setShownBy] = useState<Record<string, number>>({});
+  const shown = shownBy[listKey] ?? recent.get(listKey)?.shown ?? STEP;
+  const showMore = () => {
+    const n = shown + STEP;
+    setShownBy((m) => ({ ...m, [listKey]: n }));
+    const r = recent.get(listKey);
+    if (r) r.shown = n;
+  };
   useEffect(() => { setText(urlQ); }, [urlQ]);
-  useEffect(() => { setShown(STEP); }, [urlQ, kindKey]);
   useEffect(() => { inputRef.current?.focus({ preventScroll: true }); }, []);
   // "/" focuses the box from anywhere on the page
   useEffect(() => {
@@ -146,7 +172,7 @@ export default function SemPage() {
     if (e.key === "ArrowDown") {
       e.preventDefault();
       // at the last passage shown: show the next ten and move on once they are drawn
-      if (i === items.length - 1 && run.status === "ready" && shown < run.res.hits.length) { setShown((s) => s + STEP); setTimeout(() => focusItem(i + 1), 0); }
+      if (i === items.length - 1 && run.status === "ready" && shown < run.res.hits.length) { showMore(); setTimeout(() => focusItem(i + 1), 0); }
       else focusItem(i + 1);
     }
     else if (e.key === "ArrowUp") { e.preventDefault(); focusItem(i - 1); }
@@ -229,7 +255,7 @@ export default function SemPage() {
 
         {urlQ && run.status === "error" && <div data-sem-error><ErrorState error={run.error} title="Search by meaning could not run." onRetry={retry} /></div>}
 
-        {urlQ && ready && <Results key={`${ready.res.query}|${ready.res.kinds}`} res={ready.res} core={ready.core} shown={shown} more={() => setShown((s) => s + STEP)} listRef={listRef} onListKey={onListKey} stale={busy} />}
+        {urlQ && ready && <Results key={`${ready.res.query}|${ready.res.kinds}`} res={ready.res} core={ready.core} shown={shown} more={showMore} listRef={listRef} onListKey={onListKey} stale={busy} />}
       </section>
     </Page>
   );
@@ -296,7 +322,7 @@ function HowItWorks({ man, open }: { man?: Manifest; open?: boolean }) {
   const p = ev?.paraphrase, qn = ev?.question;
   return (
     <details className="card p-4 text-sm text-muted sm:p-5" open={open} data-sem-how>
-      <summary className="cursor-pointer font-medium text-ink">How this works</summary>
+      <summary className="cursor-pointer font-medium text-ink max-sm:-my-3 max-sm:py-3">How this works</summary>
       <div className="measure mt-3 space-y-2.5">
         <p>
           Each passage gets two scores. The first counts the words of your thought that it uses, or words of the same

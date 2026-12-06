@@ -6,8 +6,9 @@
 #   COMMIT_TRAILER  optional lines appended to the message (the session's attribution lines)
 #   ALLOW_MIRROR=1  only for the save that follows a source sync: lets changes under the two mirrors into the commit
 #   LOCK_DIR        where the two lock files live (default: ${TMPDIR:-/tmp}); use the same one for every script
-# Never force-pushes. Prints "committed <sha>" or "nothing to commit", then "pushed <branch>", then the number of files
-# still uncommitted (builders may have written more in the meantime).
+# Never force-pushes. Prints "committed <sha>" or "nothing to commit", then "pushed <branch>" (or "NOT PUSHED: …"),
+# then the number of files still uncommitted (builders may have written more in the meantime). Exit code 0 only when
+# the save is committed (or there was nothing to commit) AND pushed; 1 when the commit or every push attempt failed.
 set -uo pipefail
 C="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$C" || exit 1
 L="${LOCK_DIR:-${TMPDIR:-/tmp}}"
@@ -28,14 +29,30 @@ BRANCH=$(git rev-parse --abbrev-ref HEAD)
     fi
   fi
   if git diff --cached --quiet; then echo "nothing to commit"; else
-    if [ -n "${COMMIT_TRAILER:-}" ]; then MSG="$MSG
+    # "Type-check: clean | N errors" when the shared type check (scripts/ops/tsc_loop.sh, same LOCK_DIR) covers the
+    # tree as saved — no .ts/.tsx file changed after that check started — so that the commits that can be released
+    # again are named in the history: git log --format='%h %(trailers:key=Type-check,valueonly)'
+    TC=""
+    if [ -s "$L/tsc-latest.txt" ] && [ -e "$L/tsc-stamp" ] && [ -z "$(find src lovable/overlay/src -newer "$L/tsc-stamp" \( -name '*.ts' -o -name '*.tsx' \) -print -quit 2>/dev/null)" ]; then
+      TC=$(head -n 1 "$L/tsc-latest.txt" | sed -nE 's/^# type check of the whole tree, started ([0-9:]+ UTC), took [0-9]+ s: ([0-9]+) errors \(exit ([0-9]+)\)$/\2 \3 \1/p')
+      case "$TC" in "0 0 "*) TC="clean (shared check started ${TC#0 0 })" ;; [1-9]*) TC="${TC%% *} errors (shared check started ${TC#* * })" ;; *) TC="" ;; esac
+    fi
+    TRAILERS="${TC:+Type-check: $TC}"
+    if [ -n "${COMMIT_TRAILER:-}" ]; then TRAILERS="${TRAILERS:+$TRAILERS
+}$COMMIT_TRAILER"; fi
+    if [ -n "$TRAILERS" ]; then MSG="$MSG
 
-$COMMIT_TRAILER"; fi
-    git commit -q -m "$MSG" && echo "committed $(git rev-parse --short HEAD)"
+$TRAILERS"; fi
+    if git commit -q -m "$MSG"; then echo "committed $(git rev-parse --short HEAD)"; else echo "NOT COMMITTED: git commit failed (see above)"; exit 1; fi
   fi
 ) 9>"$L/repo.lock"
+SAVED=$?
+PUSHED=0
 for i in 1 2 3 4; do
-  if flock "$L/push.lock" git push -q -u origin "$BRANCH" 2>&1 | tail -2; [ "${PIPESTATUS[0]}" = 0 ]; then echo "pushed $BRANCH"; break; fi
-  sleep $((2**i))
+  if flock "$L/push.lock" git push -q -u origin "$BRANCH" 2>&1 | tail -2; [ "${PIPESTATUS[0]}" = 0 ]; then echo "pushed $BRANCH"; PUSHED=1; break; fi
+  [ "$i" = 4 ] || sleep $((2**i))
 done
+[ "$PUSHED" = 1 ] || echo "NOT PUSHED: 4 attempts to push $BRANCH to origin failed (see above) — the save exists only on this machine; run this script again"
 git status --porcelain | wc -l
+# exit code: 0 = saved (or nothing to save) and pushed; 1 = the commit or the push failed
+[ "$SAVED" = 0 ] && [ "$PUSHED" = 1 ] || exit 1

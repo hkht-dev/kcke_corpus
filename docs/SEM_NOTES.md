@@ -4,10 +4,13 @@ Everything needed to rebuild, check and continue the meaning search lives in the
 tests in `scripts/sem/`, the browser code in `src/features/sem/`, the generated files in `public/index/sem/` (made only
 by the generator), and this file. Scratch folders are not needed for anything.
 
-**Status (5 December 2026).** Done and checked in a real browser: generator, validator, tests, tokenizer twin test,
+**Status (6 December 2026).** Done and checked in a real browser: generator, validator, tests, tokenizer twin test,
 the data in `public/index/sem/` (written by the generator through `build_all.py`), the browser engine, the `/meaning`
-page (route registered in `src/components/Site.tsx`) and the `<CloseInMeaning/>` rail (exported, not mounted on any
-reading page). Not done: a menu entry, the rail on reading pages, a map page, a behaviour flow — see §12.
+page (route registered in `src/components/Site.tsx`; in the menu under **Explore** — `src/components/shell/nav.ts` —
+and on phones under the Search tab), the `<CloseInMeaning/>` rail at the end of verse pages, prose chapters, talks and
+letters, and the behaviour flow `6.4-meaning`. Live since release 11 (6 Dec, 00:14 UTC; the rail on talks and letters
+since release 13). The audit build (from 6 Dec, 05:00 UTC) is changing this feature — a map page at `/meaning/map`
+among other things; its record is `docs/audit/fix/handback/sem.md` until it hands back. What is left: §12.
 
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -397,15 +400,16 @@ test: 508 passages (500 random + 8 hard strings), 175,073 tokens, identical.
   device from the texts themselves — a statistical ranking, not an interpretation; complements word search (link to
   `/search?q=…`), which is better for exact words, names and phrases.
 - `/meaning?like=verse:BG_2_13` (also `talk:<id>`, `talk:<id>#3`, `letter:<id>`, `book:<chapter stem>`): the rail on the
-  page, for one text, with a link to it — shows the rail in a real browser before it is mounted anywhere, and loads only
-  what the rail loads.
+  page, for one text, with a link to it — it was the way to see the rail in a real browser before the rail was mounted
+  on the reading pages, and it loads only what the rail loads.
 - `<CloseInMeaning kind id [seg] [limit] />` (exported from `src/features/sem/index.ts`, lazily loaded): 6–8 passages
   from other works, nearest first, at least one other collection when one is close enough; titles with the collection
   dot, sub-line (book / kind of talk and part / date / place). Loads nothing until it is within 600 px of the window;
   then the manifest, `labels.json` and exactly one neighbour file. Hides itself when the text is not in the index or the
-  index is missing. **Not mounted on reading pages** (the coordinator decides where). Suggested props per page: verse
-  page `kind="verse" id={verseId}`; talk page `kind="talk" id={lectureId}` (whole talk); letter page `kind="letter"
-  id={letterId}`; prose chapter `kind="book" id={chapterStem}`.
+  index is missing. **Mounted** (by the coordinator, 6 Dec) at the end of four reading pages, each with the whole text:
+  `src/features/reader/VersePage.tsx` (`kind="verse" id={id}`), `src/features/reader/Prose.tsx` (`kind="book"
+  id={stem}`), `src/features/lectures/LecturePage.tsx` (`kind="talk" id={id}`, the whole talk) and
+  `src/features/letters/LetterPage.tsx` (`kind="letter" id={id}`).
 
 ## 12. Status, weak spots, next
 
@@ -431,12 +435,11 @@ Weak spots known now:
 
 Next, in order of value:
 
-1. Mount `<CloseInMeaning/>` on the reading pages (`VersePage`, `LecturePage`, `LetterPage`, `ProseChapter`, with the
-   props of §11) and add `/meaning` to the menus (coordinator; the menu only once a release carries the data). A
-   suggestion for `src/components/shell/nav.ts`: in the "Explore" group (not "Knowledge": its "AI-extracted" note does
-   not apply, the results are the texts themselves) `{ to: "/meaning", label: "Search by meaning", desc: "A thought in
-   your own words; passages close in meaning", icon: TextSearch, tone: "accent" }`, and the Search tab's `match`
-   widened to `/^\/(search|meaning)(\/|$)/`.
+1. ~~Mount `<CloseInMeaning/>` on the reading pages and add `/meaning` to the menus~~ — done by the coordinator on
+   6 Dec: the rail on verse pages and prose chapters (release 11) and on talks and letters (release 13), with the props
+   of §11; `/meaning` in the "Explore" group of `src/components/shell/nav.ts` (not "Knowledge": its "AI-extracted" note
+   does not apply, the results are the texts themselves), and the phone tab bar's Search tab also lights up on
+   `/meaning` (`match: /^\/(search|meaning)(\/|$)/`).
 2. Widen the flow `6.4-meaning` to the rest of §9's list (keyboard ↑/↓, unknown words, empty states, the rail).
 3. A map page from `map.bin` / `cluster.bin` / `clusters.json` (data ready; labels to be shown as "frequent words").
 4. Letters: let the page lean on the word half when the query holds a name or a date, or fuse per collection.

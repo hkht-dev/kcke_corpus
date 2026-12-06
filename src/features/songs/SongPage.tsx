@@ -101,8 +101,10 @@ export default function SongPage() {
 
   const moods = (p.mood_categories ?? []).map((m) => splitBilingual(m));
   const moodId = (name: string) => moodList.data?.find((m) => m.name === name)?.id ?? null;
-  const raga = p.raga ? splitBilingual(p.raga).name : null;
-  const ragaRow = raga ? ragaList.data?.find((r) => r.name === raga) : undefined;
+  // the rāga as the file writes it; the index has one spelling per rāga (and reads it from the subtitle where the file
+  // has no rāga field: 379 songs), which is what the rāga page is found by
+  const raga = p.raga ? splitBilingual(p.raga).name : stub?.raga ?? null;
+  const ragaRow = stub?.raga ? ragaList.data?.find((r) => r.name === stub.raga) : undefined;
   const subtitle = cleanSubtitle(p.subtitle, title);
   const aka = (p.also_known_as ?? []).filter((a) => a && a !== title);
   const lp = d.lyric_authority_profile ?? {};

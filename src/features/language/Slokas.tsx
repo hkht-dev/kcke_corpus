@@ -82,7 +82,9 @@ export default function Slokas() {
       <SearchBox value={q} onChange={setQ} label="Find a verse by its first line" placeholder="sarva-dharman parityajya, karmany evadhikaras te, vande gurun…" />
       <TranslitNote query={query} />
       <div className="mt-4">
-        <LetterTabs value={letter} onChange={pickTab} counts={counts} label="First letter of the verse" noun={["first line", "first lines"]} panelId={PANEL} />
+        {/* counting: the line of counts under the letters is kept from the first paint while the manifest is on its way,
+            so that the row does not grow when the counts arrive (it goes only if the manifest has none) */}
+        <LetterTabs value={letter} onChange={pickTab} counts={counts} counting={!settled || !!counts} label="First letter of the verse" noun={["first line", "first lines"]} panelId={PANEL} />
       </div>
 
       {/* one row: on a phone the count and the book filter scroll sideways instead of wrapping into three rows.

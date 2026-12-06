@@ -14,7 +14,7 @@ export const SECTION_META: Record<Section, { label: string; color: string; to: s
   books: { label: "Books", color: "var(--c-books)", to: "/books" },
   talks: { label: "Talks", color: "var(--c-lectures)", to: "/lectures" },
   letters: { label: "Letters", color: "var(--c-letters)", to: "/letters" },
-  qa: { label: "Questions", color: NEUTRAL, to: "/qa" },
+  qa: { label: "Questions people asked", color: NEUTRAL, to: "/qa" },
   explore: { label: "Explore", color: NEUTRAL, to: "/explore" },
   other: { label: "Other pages", color: NEUTRAL, to: "/" },
 };

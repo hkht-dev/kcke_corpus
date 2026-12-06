@@ -29,7 +29,7 @@ This guide has two readers:
 
 | Who | What they see | What they can do |
 |---|---|---|
-| **Visitor** — not signed in | The landing page, on every address of the site: the name of the library, six key numbers about the corpus, what members find, how to get in. Nothing of the library itself is loaded — no page, no text file. | Sign in with **Continue with Google** or **Email me a sign-in link**. That is also the request for access. |
+| **Visitor** — not signed in | The sign-in page, on every address of the site: the name of the library, the sign-in card and three steps under "How you get in". By the owner's decision (6 December 2026) it says nothing about what is inside — no description, no figures, no list of what members find; the page title, the description and the link preview are just as plain. Nothing of the library itself is loaded — no page, no text file. | Sign in with **Continue with Google** or **Email me a sign-in link**. That is also the request for access. |
 | **Waiting person** — signed in, nobody has decided yet | "**Your request has been received**", the address they signed in with, and when the page last checked. It asks again by itself every half minute and opens the library the moment someone approves. | **Check again**, or **Sign out** to use another address. |
 | **Approved reader** | The whole library. *My Atlas* (`/me`) shows "Member" beside the name. | Read. Reading time, bookmarks, notes, highlights and progress follow them across devices. **Sign out** is on `/me`. |
 | **Administrator** | Everything a reader sees, plus a shield in the header with the number of people waiting, and the page **Access** (`/admin/access`). `/me` shows "Administrator" and **Manage access**. | Approve, block, pre-approve addresses, appoint other administrators (section 3). |
@@ -76,9 +76,17 @@ administrator is removed later.
   list can take the seat. Everybody else waits like any newcomer.
 - The History tab records it as "… became the first administrator".
 
-**State on 5 December 2026:** nobody has signed in on the live site yet — no users, no administrator. The seat is free.
+**State since 5 December 2026, 19:34 UTC: the seat is taken by the owner.** The owner signed in on the published site
+with Google and became the first administrator and an approved reader. At 20:07 the live database held exactly that one
+account (Google sign-in, confirmed, approved, administrator); no request was waiting and the pre-approved list was empty
+(the coordinator's reading of the live database, recorded in `HANDOFF.md` §1 and tracker row 16.1 without the address).
+The rule has fired and will not fire again by itself. To see the state at any time: `/admin/access` shows the number of
+**Administrators**, and the last statement under "Check a database against the files" (section 8) counts them.
 
-**What to do on day one** — one of these two:
+**Next:** appoint a second administrator (section 3, **Make admin**). An administrator cannot change their own role or
+access, so while there is only one, the role cannot be handed over without the database (blocks B and C below).
+
+**On a database where the seat is free** — a new project, or after block C below has re-armed the rule — one of these two:
 
 1. Sign in on the published site yourself **before** the address is given to anyone else. You should land inside the
    library, see the shield in the header, and `/admin/access` should show *Administrators 1*.
@@ -92,9 +100,6 @@ administrator is removed later.
    ```
 
    From then on a stranger who signs in first simply waits.
-
-It is wise to appoint a second administrator soon (section 3): an administrator cannot change their own role or access,
-so one administrator alone cannot hand the role over without the database.
 
 ### If the wrong account got there first
 
@@ -384,8 +389,9 @@ What stays true even then:
   public when the original turns private). Look at the fork list before step 4.
 - Everyone with access to the repository on GitHub can read the files there; the site's approvals do not apply to GitHub.
 - An approved reader can keep what they read. The lock decides who may read, not what a reader does afterwards.
-- The app's own code — scripts, styles, icons, six generic share pictures — is sent to every visitor, because the
-  landing page needs it. It contains book names and menu labels, not the texts.
+- The app's own code — scripts, styles, icons — is sent to every visitor, because the sign-in page needs it. It
+  contains book names and menu labels, not the texts. (The six share pictures of an open build, `public/og/`, name the
+  collections and are not copied to the published site: `lovable/apply_overlay.mjs` skips that folder.)
 - Any other public copy of the site that was built without the lock (section 10) stays open until it is taken down.
 - A person who is waiting or blocked still has a login. They can store their own reading record in their own account
   rows, and read nothing of the library.
@@ -541,13 +547,24 @@ Tested, all on 5 December 2026:
 - The database rules of `0003` and the SQL of section 2 on a scratch PostgreSQL 16 database. `0003` was also
   scenario-tested on the live database when it was applied.
 
+Tested on the real service, 5 and 6 December 2026:
+
+- **The published site from outside, signed out** — after every release since the build machines were allowed to
+  reach the published address (5 December, 19:56): `scripts/ops/verify_live.sh` (the `noindex, nofollow` header on `/`
+  and on a deep link; the health check answering `enforced: true, ready: true, valid: false`; `401` for every data
+  folder, the meaning data included; only `/pagefind/pagefind.js` answers, by design) and `scripts/qa/liveprobe.cjs` in
+  a real browser (Chromium, 1440 and 375 px: `/`, `/verse/CC_ADI_01_001` and `/knowledge/asked` all show the sign-in
+  page, with no data request and no console error). Last run on 6 December at 05:57 and 06:01 UTC: "live and locked",
+  0 data requests. Points 2 and 3 of section 11 are therefore checked; the others need a signed-in person.
+- **A real sign-in with Google** through Lovable's managed sign-in: the owner's, on 5 December at 19:34 — and with it
+  **the first-administrator rule**: the owner's account became administrator and approved reader (section 2).
+
 **Not yet verified against the real backend:**
 
-1. **Nothing has been opened on the published site from outside.** The build machines could not reach the published
-   address. Section 11 has never been walked through on the live site.
-2. **Real sign-in.** Google through Lovable's managed sign-in (that code path has never run in a browser), the
-   `VITE_GOOGLE_AUTH=1` variant, and a real emailed link from sending to landing back on the site.
-3. **The first-administrator rule and the pre-approved list with real people signing in.**
+1. **Section 11 points 1 and 4–8 on the live site**: they need an administrator, or a second person, signed in.
+2. **The rest of real sign-in**: the `VITE_GOOGLE_AUTH=1` variant, and a real emailed link from sending to landing
+   back on the site (delivery included).
+3. **The pre-approved list, and a second real person** waiting, being approved and being blocked.
 4. **The Lovable settings of section 4** were not inspected: that email confirmation is on, anonymous users are off,
    sign-up is open, the redirect addresses are complete. The hourly email limit was not measured.
 5. **Returning to a deep link** after a sign-in round trip that lands on `/`.

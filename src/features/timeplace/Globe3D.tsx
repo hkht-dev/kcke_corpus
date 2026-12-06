@@ -5,7 +5,9 @@
    later one. The selected place always wears its name. The globe's own layers (canvas, labels, hover label) are one
    stacking context: the hover label lies above the place names, and the texts the page lays over the stage above both. */
 import { useEffect, useRef } from "react";
-import Globe, { type GlobeInstance } from "globe.gl";
+// globe.gl without the WebGPU renderer, TSL and the h3 hexagon library, none of which this globe uses (finding A9c-07):
+// about half of the globe's script. Made by scripts/vendor/globe_gl.mjs; run it again when globe.gl is upgraded.
+import Globe, { type GlobeInstance } from "./vendor/globe-gl.js";
 import { MeshBasicMaterial, MeshPhongMaterial } from "three";
 import { interpolateRgb } from "d3";
 import { alpha, canRender3D, type ThemeColors, type World } from "./shared";

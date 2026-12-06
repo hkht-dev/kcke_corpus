@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight, Braces } from "lucide-react";
@@ -9,20 +9,75 @@ import { VerseRef } from "@/components/RichText";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { hasDevanagari } from "@/features/search/deva";
 import { cn } from "@/lib/cn";
-import type { DictIndex, DictShard } from "@/lib/types";
+import type { DictEntry, DictIndex, DictWordFile } from "@/lib/types";
 import { BOOK_BG, BOOK_TEXT, Gloss, hasEntries, letterName, readQuery, ROMAN_INITIALS, shardOf, squash } from "./shared";
 
 const BOOK_ORDER = ["BG", "SB", "CC", "ISO", "NOI"];
-/** One word of the index. n = the verses whose word-for-word gives the word (a word given twice in one verse counts
- *  once); m = its meanings with the number of verses that give each (the 12 most frequent); v = verses listed.
- *  `b` — the verses per book, over ALL verses of the word — is written by newer builds of the index
- *  (scripts/build_index.py); without it the page can count books only among the verses listed. */
-type Entry = DictShard[string] & { b?: Record<string, number> };
-/** The index keeps the 12 most frequent meanings of a word (scripts/build_index.py: most_common(12)). */
+/* An entry of the index (src/lib/types.ts DictEntry) comes in one of two shapes, and the page reads both:
+ *  · from a build that writes `b` (scripts/build_index.py, audit build A1b-03): n verses; `u` the times the word is
+ *    given, when a verse gives it more than once; meanings counted in uses, `mn` how many there are when more than the
+ *    12 listed; `b` the verses of every book; `v` up to 60 verses chosen across the books, and for a word with more
+ *    `f`, the file index/dict/w/{f}.json with all of them;
+ *  · from an older build, without `b`: n verses, meanings counted in verses (the 12 most frequent, without saying how
+ *    many there are), `v` the first 60 verses in the order of the books — books can then be counted only in those. */
+/** An older build keeps the 12 most frequent meanings of a word (most_common(12)) without saying how many there are. */
 const MEANINGS_KEPT = 12;
+/** Of the complete list of a word's verses, so many of each book are shown at first; the rest on request. */
+const BOOK_PAGE = 120;
 const versesWord = (n: number) => (n === 1 ? "verse" : "verses");
+const timesWord = (n: number) => (n === 1 ? "time" : "times");
 /** A share for a reader: "23%", "<1%" for something that is there but rounds to nothing. */
 const pct = (part: number, whole: number) => { const p = (part / Math.max(1, whole)) * 100; return p > 0 && p < 0.5 ? "<1%" : `${Math.round(p)}%`; };
+
+/** A verse as a chip: the reference opens the side panel, the arrow the verse page. On a phone both halves are 44 px targets. */
+function VerseChip({ id }: { id: string }) {
+  return (
+    <li className="inline-flex items-center rounded-full border border-line bg-surface text-sm">
+      <VerseRef id={id} className={cn("inline-flex items-center rounded-l-full py-0.5 pl-3 pr-1 no-underline hover:underline max-sm:min-h-11 max-sm:min-w-11", BOOK_TEXT[verseBook(id)])}>{verseLabel(id)}</VerseRef>
+      <Link to={to.verse(id)} aria-label={`Open ${verseLabel(id)}`} className="grid size-7 place-items-center rounded-full text-faint hover:bg-raised hover:text-accent max-sm:size-11"><ArrowUpRight aria-hidden className="size-3.5" /></Link>
+    </li>
+  );
+}
+
+/** The verses of one book in the complete list: the first BOOK_PAGE, then the rest on request (and the focus goes to
+ *  the first verse that was added, so that a keyboard reader goes on where the button was). */
+function BookVerses({ book, ids }: { book: string; ids: string[] }) {
+  const [open, setOpen] = useState(ids.length <= BOOK_PAGE);
+  const list = useRef<HTMLUListElement>(null);
+  const opened = useRef(false);
+  useEffect(() => {
+    if (!open || !opened.current) return;
+    list.current?.querySelectorAll<HTMLElement>('[role="button"]')[BOOK_PAGE]?.focus();
+  }, [open]);
+  const title = BOOK_TITLES[book] ?? book;
+  return (
+    <div>
+      <h3 className="font-sans text-base font-semibold text-ink">{title} <span className="text-sm font-normal tabular-nums text-muted">· {nf(ids.length)} {versesWord(ids.length)}</span></h3>
+      <ul ref={list} className="mt-3 flex flex-wrap gap-2">
+        {(open ? ids : ids.slice(0, BOOK_PAGE)).map((id) => <VerseChip key={id} id={id} />)}
+      </ul>
+      {!open && (
+        <button type="button" className="btn btn-sm mt-3 max-sm:h-11" onClick={() => { opened.current = true; setOpen(true); }}>
+          Show the other {nf(ids.length - BOOK_PAGE)} {versesWord(ids.length - BOOK_PAGE)} of {title}
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** Every verse of a word (index/dict/w/{f}.json), book by book, in the order of the books. */
+function AllVerses({ file }: { file: DictWordFile }) {
+  const groups = useMemo(() => {
+    const by: Record<string, string[]> = {};
+    for (const id of file.v) (by[verseBook(id)] ??= []).push(id);
+    return [...BOOK_ORDER, ...Object.keys(by).filter((b) => !BOOK_ORDER.includes(b))].filter((b) => by[b]?.length).map((b) => ({ book: b, ids: by[b] }));
+  }, [file]);
+  return (
+    <div className="mt-5 space-y-6">
+      {groups.map((g) => <BookVerses key={g.book} book={g.book} ids={g.ids} />)}
+    </div>
+  );
+}
 
 export default function WordPage() {
   const { word: raw = "" } = useParams();
@@ -44,7 +99,7 @@ export default function WordPage() {
   // exact key first; then the most frequent entry that matches when diacritics are folded (so /dictionary/krsna works);
   // then one that matches when hyphens and spaces are dropped as well (dharmaksetre → dharma-kṣetre)
   const hit = useMemo(() => {
-    const d = shard.data as Record<string, Entry> | undefined;
+    const d = shard.data as Record<string, DictEntry> | undefined;
     if (!d) return undefined;
     if (Object.prototype.hasOwnProperty.call(d, word)) return { w: word, e: d[word] };
     const f = fold(word); let best: string | undefined;
@@ -83,6 +138,22 @@ export default function WordPage() {
     const rows = BOOK_ORDER.map((b) => ({ book: b, n: c[b] ?? 0 }));
     return { rows, complete: !!e.b || e.v.length >= e.n, total: rows.reduce((s, r) => s + r.n, 0) };
   }, [hit]);
+
+  // Every verse of a word that has more than its letter file lists: index/dict/w/{f}.json, loaded when the reader asks
+  // for it — and only then shown, even when it is still in the cache from an earlier visit.
+  const [wantAll, setWantAll] = useState<string | null>(null);      // the word whose complete list was asked for
+  const [seen, setSeen] = useState(raw);
+  if (seen !== raw) { setSeen(raw); setWantAll(null); }              // another word: its list is closed again
+  const fileName = hit?.e.f;
+  const asking = !!fileName && !!hit && wantAll === hit.w;
+  const all = useQuery({
+    queryKey: ["index", `dict/w/${fileName}.json`], queryFn: () => getJSON<DictWordFile>(indexUrl(`dict/w/${fileName}.json`)),
+    enabled: asking, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1,
+  });
+  const full = asking && all.data?.w === hit?.w ? all.data : undefined; // the complete list, once it is here
+  // when it arrives, the focus goes to the line above it, where the button was (a removed button would drop it)
+  const caption = useRef<HTMLParagraphElement>(null);
+  useEffect(() => { if (full) caption.current?.focus(); }, [!!full]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { document.title = `${hit?.w ?? raw} — Sanskrit dictionary — Vāṇī Atlas`; }, [hit, raw]);
 
@@ -126,9 +197,16 @@ export default function WordPage() {
   if (hit.w !== raw) return <Navigate replace to={to.word(hit.w)} state={{ asked: raw }} />;
 
   const { w, e } = hit;
-  const rest = Math.max(0, e.n - e.m.reduce((s, m) => s + m[1], 0));   // verses whose meaning is not among those listed
-  const cut = e.m.length >= MEANINGS_KEPT;                             // …because the index keeps only the most frequent
-  const partial = e.v.length < e.n;                                    // not every verse of the word is listed
+  const fresh = !!e.b;                                                  // an entry of a build that writes b, u, mn, f
+  // What the meanings are counted in: uses, where a verse gives the word more than once (u); else verses, one each.
+  const uses = e.u ?? e.n;
+  const counted = (n: number) => (e.u ? `${nf(n)} ${timesWord(n)}` : `${nf(n)} ${versesWord(n)}`);
+  const ofAll = (n: number) => (e.u ? `${nf(n)} of ${nf(uses)} uses` : `${nf(n)} of ${nf(e.n)} ${versesWord(e.n)}`);
+  const kinds = e.mn ?? e.m.length;                                    // how many meanings there are
+  const cut = fresh ? kinds > e.m.length : e.m.length >= MEANINGS_KEPT; // more meanings than are listed
+  const rest = Math.max(0, uses - e.m.reduce((s, m) => s + m[1], 0));  // uses (verses) whose meaning is not listed
+  const shown = full ? full.v.length : e.v.length;
+  const partial = shown < e.n;                                         // not every verse of the word is listed
   const inBooks = books.rows.filter((b) => b.n > 0);
   const codes = inBooks.map((b) => b.book).join(" · ");
 
@@ -145,9 +223,12 @@ export default function WordPage() {
       )}
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Verses" value={nf(e.n)} sub="whose word-for-word gives this word" />
-        <Stat label="Meanings" value={nf(e.m.length)} sub={rest > 0 && cut ? `the most frequent; others in ${nf(rest)} ${versesWord(rest)}` : "distinct renderings"} />
-        <Stat label="Verses listed" value={nf(e.v.length)} sub={!partial ? "all of them" : e.b ? `of ${nf(e.n)}` : `of ${nf(e.n)}: the first in the order of the books`} />
+        <Stat label="Verses" value={nf(e.n)} sub={e.u ? <>whose word-for-word gives this word — {nf(e.u)} times in all</> : "whose word-for-word gives this word"} />
+        <Stat label="Meanings" value={nf(kinds)}
+          sub={fresh ? (cut ? `the ${nf(e.m.length)} most frequent are listed` : "distinct renderings")
+            : rest > 0 && cut ? `the most frequent; others in ${nf(rest)} ${versesWord(rest)}` : "distinct renderings"} />
+        <Stat label="Verses listed" value={nf(shown)}
+          sub={!partial ? "all of them" : fresh ? `of ${nf(e.n)}, chosen across the books` : `of ${nf(e.n)}: the first in the order of the books`} />
         <Stat label="Books" value={books.complete ? nf(inBooks.length) : <>{nf(inBooks.length)}<span className="text-xl text-muted"> or more</span></>}
           sub={books.complete ? codes || "—" : `${codes} — counted in the ${nf(e.v.length)} verses listed`} />
       </div>
@@ -155,30 +236,33 @@ export default function WordPage() {
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <section className="card p-5 sm:p-6" aria-labelledby="meanings">
           <h2 id="meanings" className="h-section">Meanings</h2>
-          <p className="mt-1 text-sm text-muted">How the word-for-word renders this word, and in how many of its {nf(e.n)} {versesWord(e.n)}.</p>
+          <p className="mt-1 text-sm text-muted">
+            {e.u ? <>How the word-for-word renders this word, and how often: {nf(e.u)} times in its {nf(e.n)} {versesWord(e.n)} (some verses give it more than once).</>
+              : <>How the word-for-word renders this word, and in how many of its {nf(e.n)} {versesWord(e.n)}.</>}
+          </p>
           {e.m.length === 0 ? <p className="mt-4 text-sm text-muted">No meanings recorded.</p> : (
             <ol className="mt-5 space-y-3">
               {e.m.map(([m, n], i) => (
                 <li key={`${m}-${i}`}>
                   <div className="flex items-baseline justify-between gap-3">
                     <span className="font-serif text-lg text-ink"><Gloss text={m} /></span>
-                    <span className="shrink-0 text-sm tabular-nums text-muted">{nf(n)}<span className="ml-1.5 text-xs text-faint">{pct(n, e.n)}</span></span>
+                    <span className="shrink-0 text-sm tabular-nums text-muted" title={counted(n)}>{nf(n)}<span className="ml-1.5 text-xs text-faint">{pct(n, uses)}</span></span>
                   </div>
-                  {/* the bar is the share of all verses of the word (the same figure as the percentage) */}
-                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-raised" role="img" aria-label={`${nf(n)} of ${nf(e.n)} ${versesWord(e.n)}`}>
-                    <div className={cn("h-full rounded-full", i === 0 ? "bg-accent" : "bg-accent/55")} style={{ width: `max(2px, ${(n / Math.max(1, e.n)) * 100}%)` }} />
+                  {/* the bar is the share of all uses (verses) of the word: the same figure as the percentage */}
+                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-raised" role="img" aria-label={ofAll(n)}>
+                    <div className={cn("h-full rounded-full", i === 0 ? "bg-accent" : "bg-accent/55")} style={{ width: `max(2px, ${(n / Math.max(1, uses)) * 100}%)` }} />
                   </div>
                 </li>
               ))}
               {rest > 0 && (
                 <li data-rest>
                   <div className="flex items-baseline justify-between gap-3">
-                    {/* fewer than the index keeps and still a remainder: verses whose word-for-word gives the word without a meaning */}
-                    <span className="text-sm text-muted">{cut ? "Other meanings, not listed here" : "No meaning given"}</span>
-                    <span className="shrink-0 text-sm tabular-nums text-muted">{nf(rest)}<span className="ml-1.5 text-xs text-faint">{pct(rest, e.n)}</span></span>
+                    {/* nothing cut and still a remainder: uses (verses) whose word-for-word gives the word without a meaning */}
+                    <span className="text-sm text-muted">{cut ? `Other meanings${fresh ? ` (${nf(kinds - e.m.length)})` : ""}, not listed here` : "No meaning given"}</span>
+                    <span className="shrink-0 text-sm tabular-nums text-muted" title={counted(rest)}>{nf(rest)}<span className="ml-1.5 text-xs text-faint">{pct(rest, uses)}</span></span>
                   </div>
-                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-raised" role="img" aria-label={`${nf(rest)} of ${nf(e.n)} ${versesWord(e.n)}`}>
-                    <div className="h-full rounded-full bg-line-strong" style={{ width: `max(2px, ${(rest / Math.max(1, e.n)) * 100}%)` }} />
+                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-raised" role="img" aria-label={ofAll(rest)}>
+                    <div className="h-full rounded-full bg-line-strong" style={{ width: `max(2px, ${(rest / Math.max(1, uses)) * 100}%)` }} />
                   </div>
                 </li>
               )}
@@ -224,20 +308,29 @@ export default function WordPage() {
 
       <section className="mt-8" aria-labelledby="verses">
         <h2 id="verses" className="h-section">Verses with this word</h2>
-        <p className="mt-1 text-sm text-muted">
-          {partial ? <>{nf(e.v.length)} of {nf(e.n)} verses are listed{e.b ? "" : " — the first in the order of the books"}. </> : null}
+        <p ref={caption} tabIndex={full ? -1 : undefined} className="mt-1 text-sm text-muted">
+          {full ? <>All {nf(full.v.length)} {versesWord(full.v.length)}, book by book. </>
+            : partial ? <>{nf(e.v.length)} of {nf(e.n)} verses are listed{fresh ? ", chosen across the books" : " — the first in the order of the books"}. </> : null}
           Select a reference to preview the verse in the side panel, or the arrow to open its page.
         </p>
-        {e.v.length === 0 ? <p className="mt-4 text-sm text-muted">No verses listed.</p> : (
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {e.v.map((id) => (
-              <li key={id} className="inline-flex items-center rounded-full border border-line bg-surface text-sm">
-                {/* on a phone both halves of the chip are 44 px targets: the reference (side panel) and the arrow (verse page) */}
-                <VerseRef id={id} className={cn("inline-flex items-center rounded-l-full py-0.5 pl-3 pr-1 no-underline hover:underline max-sm:min-h-11 max-sm:min-w-11", BOOK_TEXT[verseBook(id)])}>{verseLabel(id)}</VerseRef>
-                <Link to={to.verse(id)} aria-label={`Open ${verseLabel(id)}`} className="grid size-7 place-items-center rounded-full text-faint hover:bg-raised hover:text-accent max-sm:size-11"><ArrowUpRight aria-hidden className="size-3.5" /></Link>
-              </li>
-            ))}
-          </ul>
+        {full ? <AllVerses file={full} /> : (
+          <>
+            {e.v.length === 0 ? <p className="mt-4 text-sm text-muted">No verses listed.</p> : (
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {e.v.map((id) => <VerseChip key={id} id={id} />)}
+              </ul>
+            )}
+            {fileName && partial && (
+              <div className="mt-4">
+                {/* not disabled while it loads: a disabled button would drop the keyboard focus */}
+                <button type="button" className="btn btn-sm max-sm:h-11" aria-busy={all.isFetching}
+                  onClick={() => { if (asking) void all.refetch(); else setWantAll(w); }}>
+                  {all.isFetching ? "Loading every verse…" : `Show all ${nf(e.n)} verses`}
+                </button>
+                {(all.isError || (asking && !!all.data && !full)) && !all.isFetching && <p role="alert" className="mt-2 text-sm text-muted">The complete list could not be loaded. Press the button to try again.</p>}
+              </div>
+            )}
+          </>
         )}
       </section>
 

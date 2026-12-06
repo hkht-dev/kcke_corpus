@@ -13,7 +13,9 @@ C="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$C" || exit 1
 OUT="${TMPDIR:-/tmp}/vani-wait-and-release.log"
 for i in $(seq 1 45); do
   if npx tsc --noEmit -p . > "$OUT.tsc" 2>&1; then
-    bash scripts/ops/savepoint.sh "$1" | grep -E "committed|nothing" | tail -1
+    src=0; bash scripts/ops/savepoint.sh "$1" > "$OUT.save" 2>&1 || src=$?
+    grep -E "^(committed|nothing to commit|pushed|NOT |WARNING)" "$OUT.save"
+    if [ "$src" != 0 ]; then echo "the save failed (exit $src): nothing released — read $OUT.save, repair, run again"; exit 1; fi
     H=$(git rev-parse HEAD)
     echo "try $i ($(date -u +%H:%M:%S) UTC): the tree type-checks; releasing ${H:0:7} (log: $OUT)"
     bash scripts/release/release.sh "$2" "$H" > "$OUT" 2>&1; rc=$?

@@ -126,15 +126,19 @@ function useEgo(kind: Kind, id: string): EgoData {
       // per recording: the passages of whichever of its files has the most
       const recs = new Map<string, number>();
       for (const [lid, n] of segs) { const r = recOf(lid); recs.set(r, Math.max(recs.get(r) ?? 0, n)); }
-      const chapterInfo = new Map<string, { code: string; book: string; title: string }>();
-      for (const b of books.data ?? []) for (const c of b.chapters) chapterInfo.set(c.id, { code: b.code, book: b.title, title: c.title || (c.n ? `Chapter ${c.n}` : c.id) });
+      // a chapter kept in several files says which part it is ("part 2 of 4"): the parts share one title
+      const chapterInfo = new Map<string, { code: string; book: string; title: string; part?: string }>();
+      for (const b of books.data ?? []) for (const c of b.chapters) {
+        const k = chapterPart(c.id), stem = c.id.replace(/_P\d+$/, "_P"), of = k ? b.chapters.filter((x) => x.id.startsWith(stem)).length : 0;
+        chapterInfo.set(c.id, { code: b.code, book: b.title, title: c.title || (c.n ? `Chapter ${c.n}` : c.id), part: of > 1 ? `part ${k} of ${of}` : undefined });
+      }
       const dateKey = (lid: string) => { const l = lectures.get(lid); return (l && talkLooseDate(l)) ?? "9999"; };
       const talks = [...recs.entries()].sort((x, y) => y[1] - x[1] || dateKey(x[0]).localeCompare(dateKey(y[0])));
       const groups: Group[] = [
         { key: "talks", title: "Talks that cite it", hint: "most passages first", items: talks.map(([lid, n]) => talkItem(lid, n, n > 1 ? `${n} passages` : undefined)) },
         { key: "related", title: "Often quoted together", hint: "strongest first", items: (related.data ?? []).map(([v, score, n]) => verseItem(v, score, `together in ${n} places`)) },
         { key: "letters", title: "Letters that cite it", items: [...new Set(lettersCiting)].map((t) => letterItem(t)) },
-        { key: "chapters", title: "Book chapters that cite it", items: [...new Set(chapters)].map((c) => { const i = chapterInfo.get(c); return { kind: "chapter" as const, id: c, label: i?.title ?? c, sub: i?.book, w: 1, href: i ? to.proseChapter(i.code, c) : undefined }; }) },
+        { key: "chapters", title: "Book chapters that cite it", items: [...new Set(chapters)].map((c) => { const i = chapterInfo.get(c); return { kind: "chapter" as const, id: c, label: i?.title ?? c, sub: join(i?.book, i?.part), w: 1, href: i ? to.proseChapter(i.code, c) : undefined }; }) },
         { key: "purports", title: "Purports that cite it", items: [...new Set(purports)].map((v) => verseItem(v, 1, "cited in its purport")) },
       ];
       const missing = !stub && !entries.length && !chapter.isLoading;
@@ -244,12 +248,18 @@ function pictureLabels(items: Item[]): Map<string, string> {
     const same = alike.get(s); if (same) same.push(it); else alike.set(s, [it]);
   }
   for (const same of alike.values()) if (same.length > 1) for (const it of same) out.set(nid(it.kind, it.id), text(it, niceDate(it.date, true)));
+  // a long chapter is kept in parts under one title (SSR_CH06_P1 … P4): where two parts stand on the picture, each says which
+  const titles = new Map<string, Item[]>();
+  for (const it of items) if (it.kind === "chapter") { const same = titles.get(it.label); if (same) same.push(it); else titles.set(it.label, [it]); }
+  for (const same of titles.values()) if (same.length > 1) for (const it of same) { const k = chapterPart(it.id); if (k) out.set(nid(it.kind, it.id), text(it, `part ${k}`)); }
   return out;
 }
+/** The part of a chapter that is kept in several files ("SSR_CH06_P2" → 2), or null. */
+const chapterPart = (id: string) => { const m = /_P(\d+)$/.exec(id); return m ? Number(m[1]) : null; };
 
 /** Each group gets a wedge of the circle (wider for bigger groups); its nodes fill rings outwards, most important nearest the centre. */
 function wedgeLayout(sizes: number[], spacing = 30, r0 = 98) {
-  const out = sizes.map(() => ({ pts: [] as [number, number][], note: [0, 0] as [number, number] }));
+  const out = sizes.map(() => ({ pts: [] as [number, number][], note: [0, 0] as [number, number], align: undefined as FGNote["align"] }));
   const live = sizes.map((n, i) => ({ n, i })).filter((g) => g.n > 0);
   if (!live.length) return out;
   const gap = live.length > 1 ? 0.18 : 0;
@@ -269,8 +279,12 @@ function wedgeLayout(sizes: number[], spacing = 30, r0 = 98) {
       }
       left -= m; rOut = r; ring++;
     }
-    const mid = a0 + span / 2;
-    out[g.i].note = [Math.cos(mid) * (rOut + 36), Math.sin(mid) * (rOut + 30)];
+    const mid = a0 + span / 2, c = Math.cos(mid);
+    // a heading to the left or right of the circle runs away from its group, not back across the group's outer marks
+    // (the "+N more" ring stands there)
+    const side = c > 0.35 ? "start" : c < -0.35 ? "end" : undefined;
+    out[g.i].note = side ? [c * (rOut + 28), Math.sin(mid) * (rOut + 28)] : [c * (rOut + 36), Math.sin(mid) * (rOut + 30)];
+    out[g.i].align = side;
     a0 += span + gap;
   });
   return out;
@@ -455,7 +469,7 @@ function Ego({ kind, id, landing }: { kind: Kind; id: string; landing: boolean }
       });
       const hidden = g.items.length - vis.length;
       if (hidden > 0) { const [tx, ty] = lay[gi].pts[vis.length]; nodes.push({ id: `more:${g.key}`, label: `+${hidden > 999 ? `${Math.round(hidden / 100) / 10}k` : hidden}`, sub: `Show more of “${g.title}”`, r: 13, color: "--muted", more: true, tx, ty }); }
-      notes.push({ x: lay[gi].note[0], y: lay[gi].note[1], text: hidden > 0 ? `${g.title} · ${vis.length} of ${nf(g.items.length)}` : `${g.title} · ${g.items.length}` });
+      notes.push({ x: lay[gi].note[0], y: lay[gi].note[1], align: lay[gi].align, text: hidden > 0 ? `${g.title} · ${vis.length} of ${nf(g.items.length)}` : `${g.title} · ${g.items.length}` });
     });
     return { cid, groups, counts, nodes, links, notes, dates, byNid, capped: total >= MAX_NODES };
   }, [ego, caps, kind, id, cid]);

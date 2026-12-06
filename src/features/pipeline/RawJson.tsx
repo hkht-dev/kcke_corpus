@@ -1,21 +1,49 @@
-/** Lazy viewer for one raw stage 4 file: fetched only when opened, shown as a collapsible tree, with copy and download. */
+/**
+ * Lazy viewer for one raw stage 4 file: fetched only when opened, shown as a collapsible tree, with copy and download.
+ * E-mail addresses in a file are withheld on screen, in Copy and in Download (./redact.ts, audit A8b-02); the mirror is unchanged.
+ */
 import { memo, useId, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Check, ChevronRight, Copy, Download, FileX } from "lucide-react";
+import { Check, ChevronRight, Copy, Download, EyeOff, FileX } from "lucide-react";
 import { Spinner } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { s4Bytes, type S4File } from "@/lib/stage4";
 import { SELECT } from "./parts";
+import { s4Redact, type S4Withheld } from "./redact";
 
 const PAGE = 100;   // children shown per step in a big array / object
 const LONG = 300;   // longer strings are clipped until asked for
 
-async function fetchRaw(url: string): Promise<{ text: string; value: unknown }> {
+/** The file as the viewer hands it out: e-mail addresses withheld from the tree, the copied text and the download. */
+async function fetchRaw(url: string): Promise<{ text: string; value: unknown; withheld: S4Withheld[] }> {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const text = await r.text();
   // A static host may answer an unknown path with the app's own HTML: anything that is not JSON counts as "not served here".
-  try { return { text, value: JSON.parse(text) }; } catch { throw new Error("not JSON"); }
+  try { return s4Redact(text); } catch { throw new Error("not JSON"); }
+}
+
+/** Save a text as a file (used when something was withheld: the download then comes from memory, never from the raw file). */
+function saveText(text: string, name: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = name; a.hidden = true;
+  document.body.appendChild(a); a.click(); a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
+}
+
+function WithheldNote({ withheld }: { withheld: S4Withheld[] }) {
+  const n = withheld.length;
+  const fields = [...new Set(withheld.map((w) => w.key).filter(Boolean))];
+  return (
+    <p role="note" className="mb-2 flex items-start gap-1.5 text-xs text-muted">
+      <EyeOff aria-hidden className="mt-px size-3.5 shrink-0 text-faint" />
+      <span>
+        {n === 1 ? "An e-mail address in this file is" : `${n.toLocaleString("en-US")} e-mail addresses in this file are`} withheld here, in Copy and in Download
+        {fields.length > 0 && <> (field{fields.length === 1 ? "" : "s"} {fields.map((f, i) => <span key={f}>{i > 0 && ", "}<code className="font-mono">{f}</code></span>)})</>}.
+      </span>
+    </p>
+  );
 }
 
 function Scalar({ v }: { v: unknown }) {
@@ -105,7 +133,9 @@ export function RawJson({ file, defaultOpen = false, className }: { file: S4File
         {open && q.data && (
           <>
             <CopyButton text={q.data.text} label="Copy JSON" />
-            <a href={file.url} download={file.name} className="btn btn-sm max-sm:h-11"><Download aria-hidden className="size-3.5" /> Download</a>
+            {q.data.withheld.length > 0
+              ? <button type="button" onClick={() => saveText(q.data!.text, file.name)} className="btn btn-sm max-sm:h-11"><Download aria-hidden className="size-3.5" /> Download</button>
+              : <a href={file.url} download={file.name} className="btn btn-sm max-sm:h-11"><Download aria-hidden className="size-3.5" /> Download</a>}
             <label className="ml-auto inline-flex items-center gap-1.5 text-xs text-muted">Expand
               <select value={depth} onChange={(e) => setDepth(Number(e.target.value))} className={SELECT}>
                 <option value={1}>1 level</option><option value={2}>2 levels</option><option value={3}>3 levels</option>
@@ -127,6 +157,7 @@ export function RawJson({ file, defaultOpen = false, className }: { file: S4File
             </div>
           </div>
         )}
+        {open && q.data && q.data.withheld.length > 0 && <WithheldNote withheld={q.data.withheld} />}
         {open && q.data && (
           <div className="scrollbar-thin max-h-[34rem] overflow-auto rounded-xl border border-line bg-surface p-3 font-mono text-[13px] leading-6 text-ink">
             <Node key={depth} v={q.data.value} level={0} depth={depth} comma={false} />

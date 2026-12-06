@@ -139,10 +139,13 @@ function Treemap({ focus, width, pal, metric, pick, tipFor, show, hide, idOf, to
 
 /* ------------------------------------------------------------------ sunburst (three rings below the focus) */
 /** An arc that has the keyboard focus is drawn in full colour inside a ring of the focus colour (the browser's own
-    outline would be the rectangle around the arc, which marks nothing). */
+    outline would be the rectangle around the arc, which marks nothing). The ring is drawn once more above every arc,
+    between two bands of the card's colour: the arcs that follow would otherwise cover half of it, and on an arc of
+    nearly the ring's own colour (the verses in the light theme) it would not show. */
 const ARC_FOCUS = "outline-none transition-[fill-opacity] duration-150 hover:[fill-opacity:1] focus-visible:[fill-opacity:1] focus-visible:[stroke:var(--ring)] focus-visible:[stroke-width:2.5]";
 function Sunburst({ focus, width, pal, pick, up, tipFor, show, hide, idOf }: ViewProps) {
   const size = Math.min(width, 660), R = size / 2 - 2;
+  const [ringed, setRinged] = useState<string | null>(null);      // the arc that has the keyboard focus
   const { nodes, r } = useMemo(() => {
     const root = d3.partition<HN>().size([2 * Math.PI, 1])(sub(focus, 3));
     const rr = d3.scaleLinear().domain([root.y1, 1]).range([R * 0.27, R]);
@@ -162,11 +165,21 @@ function Sunburst({ focus, width, pal, pick, up, tipFor, show, hide, idOf }: Vie
             <g key={idOf(o)}>
               <path d={arc(n) ?? ""} fill={color} fillOpacity={n.depth === 1 ? 0.78 : n.depth === 2 ? 0.5 : 0.3} tabIndex={0} role="button" aria-label={`${trail(o)}, ${nf(o.value)}${o.children ? ", zoom in" : o.data.href ? ", open" : ""}`}
                 className={cn("cursor-pointer", ARC_FOCUS)}
-                onClick={() => pick(o)} onKeyDown={onKey(o)} onPointerMove={(e) => show(e, tipFor(o))} onPointerLeave={hide} />
+                onClick={() => pick(o)} onKeyDown={onKey(o)} onPointerMove={(e) => show(e, tipFor(o))} onPointerLeave={hide}
+                onFocus={(e) => setRinged(e.currentTarget.matches(":focus-visible") ? idOf(o) : null)} onBlur={() => setRinged(null)} />
               {text && <text className="pointer-events-none" transform={`rotate(${deg - 90}) translate(${rad},0) rotate(${deg < 180 ? 0 : 180})`} textAnchor="middle" dy="0.35em" fontSize={11} fill={pal.ink}>{text}</text>}
             </g>
           );
         })}
+        {(() => {
+          const n = ringed ? nodes.find((x) => idOf(x.data) === ringed) : undefined, d = n ? arc(n) : null;
+          return d ? (
+            <g aria-hidden className="pointer-events-none" fill="none" strokeLinejoin="round" data-arc-ring>
+              <path d={d} stroke={pal.surface} strokeWidth={6.5} />
+              <path d={d} stroke="var(--ring)" strokeWidth={2.5} />
+            </g>
+          ) : null;
+        })()}
         <circle r={R * 0.27 - 4} fill={pal.raised} className={focus.parent ? cn("cursor-pointer", ARC_FOCUS) : undefined} tabIndex={focus.parent ? 0 : -1} role={focus.parent ? "button" : undefined} aria-label={focus.parent ? `Zoom out to ${focus.parent.data.name}` : undefined}
           onClick={() => focus.parent && up()} onKeyDown={(e) => { if (focus.parent && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); up(); } }} />
         <g className="pointer-events-none" textAnchor="middle">

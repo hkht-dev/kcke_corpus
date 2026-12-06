@@ -5,6 +5,7 @@ import { SkipFlow, heading, here, nf, num, storage, until } from "./lib.mjs";
 const DEFS = "src/features/journeys/definitions.ts";
 const BAR = "src/features/journeys/JourneyBar.tsx";
 const PAGE = "src/features/journeys/JourneyPage.tsx";
+const NET = "src/features/network/NetworkPage.tsx";
 
 /** The cards of the gallery: slug → { title, text, stops, talks[], letters[] } (every number the card shows for a kind). */
 async function galleryCards(t) {
@@ -23,6 +24,15 @@ const oncePerRecording = (files) => { const ids = new Set(files.map((l) => l.id)
 const yearOf = (x) => (x.d ?? x.dp ?? "").slice(0, 4);
 const barOf = (page) => page.getByRole("navigation", { name: /^Guided journey:/ });
 const barText = async (bar) => ((await bar.textContent().catch(() => "")) ?? "").replace(/\s+/g, " ");
+/** The network index (public/index/network/people.json), or a skip. */
+function peopleNet(t) {
+  const net = t.index("public/index/network/people.json");
+  if (!net?.nodes?.length || !net?.links?.length) throw new SkipFlow("no people network in this index");
+  return net;
+}
+/** The name in the head of the network's panel, once it is `want`. */
+const panelHead = (page, want, what) => until(async () => ((await page.locator("main aside h2").first().innerText().catch(() => "")).trim() === want), what ?? `the panel of ${want}`, { timeout: 20_000 });
+const periodShown = (page) => page.evaluate(() => [...document.querySelectorAll("main .label")].find((el) => el.textContent?.trim() === "Period")?.nextElementSibling?.textContent?.trim() ?? "");
 
 export default [
   {
@@ -220,6 +230,136 @@ export default [
       await page.keyboard.press("Shift+Tab");
       const ring = await first.evaluate((el) => { const s = getComputedStyle(el); return { on: el.matches(":focus-visible"), style: s.outlineStyle, width: parseFloat(s.outlineWidth) }; });
       t.expect(ring.on && ring.style !== "none" && ring.width >= 2, "an outline of at least 2 px on the focused bar", JSON.stringify(ring), "src/features/journeys/parts.tsx");
+    },
+  },
+  {
+    id: "4.3-network-address", rows: ["4.3"], title: "Network: the chosen person, the period, the threshold and the order of the table live in the address — a reload, a shared link and Back from a person's page show the same view",
+    async run(t) {
+      const { page } = t;
+      const net = peopleNet(t);
+      const years = [...new Set(net.links.flatMap((l) => Object.keys(l.years ?? {})))].map(Number).sort((a, b) => a - b);
+      if (years.length < 4) throw new SkipFlow("fewer than four years in the network");
+      const from = years.at(-3), to = years.at(-1), period = `${from}–${String(to).slice(2)}`;
+      const who = [...net.nodes].sort((a, b) => b.talks - a.talks)[0];
+      const url = `/people/network?p=${encodeURIComponent(who.id)}&w=10&from=${from}&to=${to}&sort=first`;
+      await t.go(url, { wait: "main aside h2", timeout: 30_000 });
+      await panelHead(page, who.name);
+      const check = async (w, when) => {
+        t.expect((await page.locator("#net-w").inputValue()) === w, `the threshold “${w}+ talks” ${when}`, await page.locator("#net-w").inputValue(), NET);
+        t.expect((await periodShown(page)) === period, `the period ${period} ${when}`, await periodShown(page), NET);
+        t.expect((await page.getByRole("button", { name: "First letter" }).getAttribute("aria-pressed")) === "true", `the recipients in the order of the first letter ${when}`, "another order", NET);
+      };
+      await check("10", "from the address");
+      t.step("choose the threshold 6+ talks");
+      const steps = await page.evaluate(() => history.length);
+      await page.locator("#net-w").selectOption("6");
+      await until(() => /[?&]w=6(&|$)/.test(page.url()), "w=6 in the address");
+      t.expect((await page.evaluate(() => history.length)) === steps, "the address replaced, not a new step of the browser's history", `${await page.evaluate(() => history.length)} steps (were ${steps})`, NET);
+      t.step("reload");
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await panelHead(page, who.name, `${who.name} still chosen after a reload`);
+      await check("6", "after a reload");
+      t.step("open the person's page from the panel, then Back");
+      const before = here(page);
+      await page.locator("main aside").getByRole("link", { name: /^Open page/ }).click();
+      await page.waitForURL((u) => new URL(u).pathname === `/people/${who.id}`);
+      await page.goBack();
+      await panelHead(page, who.name, `${who.name} still chosen after Back`);
+      t.expect(here(page) === before, `the same address after Back (${before})`, here(page), NET);
+      await check("6", "after Back");
+    },
+  },
+  {
+    id: "4.3-network-list", rows: ["4.3", "10.3"], desktop: true, title: "Network without a pointer: every person of the graph in a list that sorts and chooses; the keyboard follows the panel; the search field and the threshold show the focus ring",
+    async run(t) {
+      const { page } = t;
+      peopleNet(t);
+      await t.go("/people/network", { wait: "main details summary", timeout: 30_000 });
+      const summary = page.locator("main details summary");
+      const n = num(((await summary.innerText()).match(/All ([\d,]+) people/) ?? [])[1]);
+      t.expect(n > 12, "a list “All N people” under the graph", (await summary.innerText()).slice(0, 80), NET);
+      const graph = (await page.locator("main canvas[role=img]").first().getAttribute("aria-label")) ?? "";
+      t.expect(graph.startsWith(`Network of ${n} people`), `the graph's description counts the same ${nf(n)} people`, graph.slice(0, 60), NET);
+      t.step("open the list with the keyboard");
+      await summary.focus(); await page.keyboard.press("Enter");
+      const rows = page.locator("main details table tbody tr");
+      await rows.first().waitFor();
+      t.expect((await rows.count()) === n, `${nf(n)} rows in the list`, await rows.count(), NET);
+      t.step("sort by Talks");
+      await page.locator("main details thead").getByRole("button", { name: "Talks" }).click();
+      const col = await rows.evaluateAll((trs) => trs.map((tr) => Number(tr.cells[2].innerText.replace(/\D/g, ""))));
+      t.expect(col.every((v, i) => i === 0 || col[i - 1] >= v), "the list in the order of talks, most first", col.slice(0, 5).join(", "), NET);
+      t.step("choose the third name with the keyboard");
+      const third = rows.nth(2).locator("th button"); const name = (await third.innerText()).trim();
+      await third.focus(); await page.keyboard.press("Enter");
+      await panelHead(page, name);
+      t.expect(/[?&]p=/.test(page.url()), "the chosen person in the address", here(page), NET);
+      t.expect(await page.evaluate(() => !!document.activeElement?.closest("main aside")), "the keyboard in the person's panel", await page.evaluate(() => document.activeElement?.tagName), NET);
+      t.step("the number beside the first partner, with the keyboard");
+      await page.locator("main aside li button[aria-label^='List the']").first().focus(); await page.keyboard.press("Enter");
+      await until(async () => (await page.locator("main aside h2").first().innerText()).includes(" and "), "the talks the two share");
+      t.expect(await page.evaluate(() => !!document.activeElement?.closest("main aside")), "the keyboard still in the panel (the pressed button is gone)", await page.evaluate(() => document.activeElement?.tagName), NET);
+      for (const [sel, what] of [["#net-q", "the search field"], ["#net-w", "the threshold"]]) {
+        t.step(`move the keyboard to ${what}`);
+        await page.locator(sel).focus(); await page.keyboard.press("Shift+Tab"); await page.keyboard.press("Tab");
+        const ring = await page.evaluate((sel) => { const el = document.querySelector(sel); return getComputedStyle(sel === "#net-q" ? el.parentElement : el).boxShadow; }, sel);
+        t.expect(/ 3px(,|$)/.test(ring), `the 3 px focus ring of every text field on ${what}`, ring.slice(0, 120), NET);
+      }
+    },
+  },
+  {
+    id: "4.3-network-tie", rows: ["4.3"], title: "Person page and network joined: “See in the network” chooses the person; the number beside a partner lists the talks the two share, each recording once",
+    async run(t) {
+      const { page } = t;
+      const net = peopleNet(t);
+      const lectures = t.index("public/index/lectures.json") ?? [];
+      if (!lectures.length) throw new SkipFlow("no lectures.json");
+      const who = [...net.nodes].sort((a, b) => b.talks - a.talks)[0];
+      await t.go(`/people/${encodeURIComponent(who.id)}`, { wait: "main h1", timeout: 30_000 });
+      t.step("See in the network");
+      await page.locator("main").getByRole("link", { name: /in the network$/i }).first().click({ timeout: 20_000 });
+      await page.waitForURL((u) => new URL(u).pathname === "/people/network" && new URL(u).searchParams.get("p") === who.id);
+      await panelHead(page, who.name, `${who.name} chosen in the network`);
+      t.step("the number beside the first partner");
+      const count = page.locator("main aside li button[aria-label^='List the']").first();
+      const label = (await count.getAttribute("aria-label")) ?? "";
+      const m = label.match(/^List the ([\d,]+) talks? with (.+)$/);
+      t.expect(!!m, "a button “List the N talks with …” beside a partner", label, NET);
+      const n = num(m[1]), other = m[2];
+      await count.click();
+      await until(async () => (await page.locator("main aside h2").first().innerText()).includes(" and "), "the talks the two share");
+      const withId = new URL(page.url()).searchParams.get("with");
+      t.expect(!!withId, "the second person in the address", here(page), NET);
+      const ids = await page.locator("main aside ul a[href^='/lectures/']").evaluateAll((as) => as.map((a) => decodeURIComponent((a.getAttribute("href") ?? "").split("/")[2]?.split(/[?#]/)[0] ?? "")));
+      t.expect(ids.length === n, `${nf(n)} talks listed, as the number said`, ids.length, NET);
+      t.expect(new Set(ids).size === ids.length, "no talk listed twice", `${ids.length - new Set(ids).size} repeated`, NET);
+      // each listed talk is a first file, and one of the files of that recording names both people
+      const speakers = new Map();
+      for (const l of lectures) { const k = l.dupOf ?? l.id; const s = speakers.get(k) ?? new Set(); for (const x of l.sp ?? []) s.add(x); speakers.set(k, s); }
+      const second = new Set(lectures.filter((l) => l.dupOf).map((l) => l.id));
+      const bad = ids.filter((id) => second.has(id) || !(speakers.get(id)?.has(who.id) && speakers.get(id)?.has(withId)));
+      t.expect(bad.length === 0, `every talk a recording (its first file) in which both ${who.id} and ${withId} speak`, bad.slice(0, 3).join(", "), "src/features/network/lib.ts");
+      t.step(`See ${other} in the network`);
+      await page.locator("main aside").getByRole("button", { name: `See ${other} in the network` }).click();
+      await panelHead(page, other);
+      t.expect(!new URL(page.url()).searchParams.has("with"), "no second person in the address any more", here(page), NET);
+    },
+  },
+  {
+    id: "4.3-network-names", rows: ["4.3"], title: "One name, “Network”, for the page (heading, tab, breadcrumb, constellation button); names cut in the table of recipients end in an ellipsis",
+    async run(t) {
+      const { page } = t;
+      peopleNet(t);
+      await t.go("/people/network", { wait: "#corr-h", timeout: 30_000 });
+      await heading(page, (s) => s === "Network", "the heading “Network”");
+      t.expect(/^Network\b/.test(await page.title()), "a tab title that begins with “Network”", await page.title(), NET);
+      const crumbs = (await page.locator('nav[aria-label="Breadcrumb"]').first().innerText().catch(() => "")).replace(/\s+/g, " ");
+      t.expect(/Letters.*People.*Network/.test(crumbs), "the breadcrumb Letters › People › Network", crumbs, NET);
+      const cut = await page.evaluate(() => [...(document.querySelector("#corr-h")?.closest("section")?.querySelectorAll("tbody th a > span") ?? [])]
+        .filter((s) => s.scrollWidth > s.clientWidth + 1 && getComputedStyle(s).textOverflow !== "ellipsis").map((s) => s.textContent));
+      t.expect(cut.length === 0, "every recipient's name that does not fit ends in an ellipsis", cut.slice(0, 4).join(", "), NET);
+      await t.go("/constellation", { wait: "main h1", timeout: 30_000 });
+      t.expect((await page.locator("main").getByRole("link", { name: /^Network$/ }).count()) === 1, "the constellation's button to the network called “Network”", await page.locator("main header a, main a.btn").allInnerTexts().then((a) => a.join(" | ")), "src/features/network/ConstellationPage.tsx");
     },
   },
 ];

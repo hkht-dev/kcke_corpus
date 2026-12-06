@@ -245,7 +245,8 @@ function FileView({ path }: { path: string }) {
       <PageHeader crumbs={crumbsFor(path)} eyebrow="Source file · shown unaltered" title={<span className="break-all font-mono text-2xl sm:text-3xl">{name}</span>}
         actions={page ? <Link to={page} className="btn btn-primary"><ExternalLink className="size-4" />Open rendered page</Link> : undefined} />
 
-      <div className="flex flex-wrap gap-2">
+      {/* on a phone the four actions are one row that scrolls sideways (design rule R12: a toolbar takes one row) */}
+      <div className="flex flex-wrap gap-2 max-sm:-mx-4 max-sm:-my-1 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4 max-sm:py-1 max-sm:[scrollbar-width:none] max-sm:*:shrink-0 max-sm:[&::-webkit-scrollbar]:hidden">
         <a href={url} download={name} className={btn}><Download className="size-4" />Download original</a>
         <CopyButton text={path} className={btn}>Copy path</CopyButton>
         <a href={url} target="_blank" rel="noreferrer" className={btn}><ExternalLink className="size-4" />Raw URL</a>

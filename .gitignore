@@ -9,3 +9,12 @@ tsconfig.tsbuildinfo
 *.tsbuildinfo
 # search by meaning: the generator's temporary folder (renamed to public/index/sem/ when complete)
 public/index/sem.tmp/
+# knowledge digest: built beside public/kg/ and swapped in only when complete (scripts/build_kg.py); never part of a save
+public/kg.tmp/
+public/kg.old/
+# word search: scripts/build_search.mjs writes here and swaps the folder in at the end
+public/pagefind.tmp/
+# default output folders of the page test and the live probe when they are run from the top folder without --out /
+# an out dir (scripts/qa/smoke.mjs, scripts/qa/liveprobe.cjs): test output, never part of a save
+/qa-report/
+/liveprobe-out/

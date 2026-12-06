@@ -237,12 +237,19 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
     return f.length < 2 ? [] : net.nodes.filter((n) => fold(n.name).includes(f)).slice(0, 8);
   }, [q, net]);
   const choose = (id: string) => { setParams({ p: id, with: null }); setQ(""); graph.current?.focus(id); };
-  // chosen from the list under the graph: bring the person's panel into view and put the keyboard there
-  const chooseFromList = (id: string) => { choose(id); setReveal((n) => n + 1); };
+  // An action that replaces what the panel shows (a name in it, the talks behind a tie, back, close, or a name chosen in
+  // the list under the graph or in the search's list) takes the panel into view and the keyboard to it: the control that
+  // was pressed is gone. Enter in the search field keeps the keyboard there; the line read out below says who was chosen.
+  const toPanel = () => setReveal((n) => n + 1);
+  const chooseAndShow = (id: string) => { choose(id); toPanel(); };
+  const setAndShow = (patch: Record<string, string | null>) => { setParams(patch); toPanel(); };
   useEffect(() => {
-    if (!reveal) return;
-    panel.current?.scrollIntoView({ block: "start" });
-    panel.current?.focus({ preventScroll: true });
+    const el = panel.current;
+    if (!reveal || !el) return;
+    // the page moves only when the panel's head is out of sight (under the sticky header, or below the screen)
+    const top = el.getBoundingClientRect().top;
+    if (top < 72 || top > window.innerHeight - 160) el.scrollIntoView({ block: "start" });
+    el.focus({ preventScroll: true });
   }, [reveal]);
 
   const person = sel ? byId.get(sel) : undefined;
@@ -266,6 +273,9 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
   const tie = useMemo(() => (sel && other && lectures ? sharedTalks(lectures, sel, other) : null), [sel, other, lectures]);
   const tieIn = tie?.filter((x) => full || (x.year != null && x.year >= lo && x.year <= hi)) ?? [];
   const tieOut = tie && !full ? tie.filter((x) => !(x.year != null && x.year >= lo && x.year <= hi)) : [];
+  // what a screen reader hears when the panel changes (the panel itself is not a live region)
+  const status = !person ? "" : second && tie ? `${person.name} and ${second.name}: ${talks(tie.length)} in which both speak.`
+    : `${person.name}: ${nf(person.letters)} letters received, ${talks(person.talks)} spoken in.`;
   const talkRow = ({ talk }: { talk: LectureStub }) => (
     <li key={talk.id}>
       <Link to={to.lecture(talk.id)} className="group block rounded-lg px-2 py-1.5 hover:bg-raised max-sm:flex max-sm:min-h-11 max-sm:flex-col max-sm:justify-center">
@@ -293,7 +303,7 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
               {matches.length === 0 && <li className="px-3 py-2 text-sm text-muted">No one by that name in the network.</li>}
               {matches.map((n) => (
                 <li key={n.id}>
-                  <button type="button" onClick={() => choose(n.id)} className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-1.5 text-left text-sm hover:bg-surface max-sm:min-h-11">
+                  <button type="button" onClick={() => chooseAndShow(n.id)} className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-1.5 text-left text-sm hover:bg-surface max-sm:min-h-11">
                     <span className="truncate text-ink">{n.name}</span><span className="shrink-0 text-xs tabular-nums text-faint">{nf(n.letters)} letters · {nf(n.talks)} talks</span>
                   </button>
                 </li>
@@ -335,15 +345,15 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
         </div>
 
         {/* beside the graph the panel is exactly as tall as the graph (the same three heights), so neither card ends in an empty band */}
-        <aside ref={panel} tabIndex={-1} className="card flex max-h-[70vh] min-h-0 scroll-mt-20 flex-col overflow-hidden lg:h-[70vh] lg:min-h-[420px] lg:max-h-[780px]" aria-live="polite">
+        <aside ref={panel} tabIndex={-1} aria-label={person ? `${person.name} in the network` : "The network"} className="card flex max-h-[70vh] min-h-0 scroll-mt-20 flex-col overflow-hidden lg:h-[70vh] lg:min-h-[420px] lg:max-h-[780px]">
           {person && second && tie ? (
             <div className="flex min-h-0 flex-1 flex-col">
               <div className="border-b border-line p-4">
                 <div className="flex items-start justify-between gap-2">
-                  <button type="button" onClick={() => setParams({ with: null })} className="-ml-1 inline-flex min-w-0 items-center gap-1 rounded-md px-1 text-sm text-muted hover:text-accent max-sm:min-h-11">
+                  <button type="button" onClick={() => setAndShow({ with: null })} className="-ml-1 inline-flex min-w-0 items-center gap-1 rounded-md px-1 text-sm text-muted hover:text-accent max-sm:min-h-11">
                     <ArrowLeft className="size-4 shrink-0" aria-hidden /><span className="truncate">{person.name}</span>
                   </button>
-                  <button type="button" aria-label="Close person panel" onClick={() => setParams({ p: null, with: null })} className="grid size-8 shrink-0 place-items-center rounded-full text-faint hover:bg-raised hover:text-ink max-sm:size-11"><X className="size-4" /></button>
+                  <button type="button" aria-label="Close person panel" onClick={() => setAndShow({ p: null, with: null })} className="grid size-8 shrink-0 place-items-center rounded-full text-faint hover:bg-raised hover:text-ink max-sm:size-11"><X className="size-4" /></button>
                 </div>
                 <div className="label mt-2">In the same talks</div>
                 <h2 className="h-card mt-0.5 text-balance">{person.name} and {second.name}</h2>
@@ -352,7 +362,7 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
                     : <>{talks(tie.length)} in which both speak{full ? "" : `; ${nf(tieIn.length)} of them in ${periodLabel}`}. Each recording stands once, the oldest first.</>}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <button type="button" onClick={() => choose(second.id)} className="btn btn-sm max-sm:h-11">See {second.name} in the network</button>
+                  <button type="button" onClick={() => chooseAndShow(second.id)} className="btn btn-sm max-sm:h-11">See {second.name} in the network</button>
                 </div>
               </div>
               <div className="scrollbar-thin min-h-0 flex-1 overflow-auto p-2">
@@ -370,7 +380,7 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
                     <div className="label">Person</div>
                     <h2 className="h-card mt-0.5 truncate">{person.name}</h2>
                   </div>
-                  <button type="button" aria-label="Close person panel" onClick={() => setParams({ p: null, with: null })} className="grid size-8 shrink-0 place-items-center rounded-full text-faint hover:bg-raised hover:text-ink max-sm:size-11"><X className="size-4" /></button>
+                  <button type="button" aria-label="Close person panel" onClick={() => setAndShow({ p: null, with: null })} className="grid size-8 shrink-0 place-items-center rounded-full text-faint hover:bg-raised hover:text-ink max-sm:size-11"><X className="size-4" /></button>
                 </div>
                 <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
                   <div className="rounded-xl bg-raised/50 p-3"><dt className="text-xs text-muted">Letters received</dt><dd className="mt-0.5 font-display text-2xl font-semibold leading-none tabular-nums text-ink">{nf(person.letters)}</dd></div>
@@ -391,8 +401,8 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
                       <ul>
                         {shown.map((p) => {
                           const n = full ? p.all : p.inPeriod;
-                          return <PersonRow key={p.n.id} name={p.n.name} value={n} max={full ? shown[0].all : shown[0].inPeriod} color={colorOf(p.n)} sub="talks" onClick={() => choose(p.n.id)}
-                            onCount={lectures ? () => setParams({ with: p.n.id }) : undefined} countLabel={`List the ${talks(n)} with ${p.n.name}`} />;
+                          return <PersonRow key={p.n.id} name={p.n.name} value={n} max={full ? shown[0].all : shown[0].inPeriod} color={colorOf(p.n)} sub="talks" onClick={() => chooseAndShow(p.n.id)}
+                            onCount={lectures ? () => setAndShow({ with: p.n.id }) : undefined} countLabel={`List the ${talks(n)} with ${p.n.name}`} />;
                         })}
                       </ul>
                       {lectures && <p className="px-2 pb-1 pt-2 text-xs text-faint">A name chooses that person; the number lists the talks the two share.</p>}
@@ -419,13 +429,14 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
               <p className="mt-2 text-sm text-muted">Select a circle for that person’s details. To zoom, use the buttons, pinch, or hold Ctrl (⌘ on a Mac) while scrolling; drag the background to move the picture and a circle to pull the web. On a touch screen, two fingers move and zoom.</p>
               <h3 className="label mb-1 mt-5 px-2">Most connected · {periodLabel}</h3>
               {hubs.length === 0 ? <p className="px-2 text-sm text-muted">No shared conversations in this period.</p>
-                : <ul>{hubs.map((h) => <PersonRow key={h.n.id} name={h.n.name} value={h.d} max={hubs[0].d} color={colorOf(h.n)} sub="shared" onClick={() => choose(h.n.id)} />)}</ul>}
+                : <ul>{hubs.map((h) => <PersonRow key={h.n.id} name={h.n.name} value={h.d} max={hubs[0].d} color={colorOf(h.n)} sub="shared" onClick={() => chooseAndShow(h.n.id)} />)}</ul>}
             </div>
           )}
         </aside>
       </div>
 
-      <AllPeople nodes={net.nodes} ties={ties} minW={minW} sel={sel} onChoose={chooseFromList} />
+      <p className="sr-only" aria-live="polite">{status}</p>
+      <AllPeople nodes={net.nodes} ties={ties} minW={minW} sel={sel} onChoose={chooseAndShow} />
     </>
   );
 }
@@ -525,7 +536,14 @@ function CorrespondenceStrip({ rows }: { rows: CorrRow[] }) {
           <thead>
             <tr className="text-xs text-faint">
               <th scope="col" className="w-[36%] pb-1 text-left font-normal sm:w-56">Recipient</th>
-              {years.map((y) => <th key={y} scope="col" className="pb-1 text-center font-normal tabular-nums"><span className="sm:hidden">{String(y).slice(2)}</span><span className="hidden sm:inline">{y}</span></th>)}
+              {/* a phone has room for every other year ('67 '69 …): two-digit years side by side ran together */}
+              {years.map((y) => (
+                <th key={y} scope="col" className="pb-1 text-center font-normal tabular-nums">
+                  <span className="sr-only">{y}</span>
+                  <span aria-hidden className={cn("sm:hidden", (y - years[0]) % 2 === 1 && "invisible")}>{`’${String(y).slice(2)}`}</span>
+                  <span aria-hidden className="hidden sm:inline">{y}</span>
+                </th>
+              ))}
               <th scope="col" className="w-11 pb-1 text-right font-normal">Total</th>
             </tr>
           </thead>

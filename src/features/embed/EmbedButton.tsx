@@ -1,9 +1,11 @@
 /** "Embed" action for an item page: opens a dialog with a live preview, options and copyable snippets.
- *  Stable export: EmbedButton({ kind, id, className? }) with kind: verse | letter | talk. */
+ *  Stable export: EmbedButton({ kind, id, className? }) with kind: verse | letter | talk.
+ *  While the library is private (the access gate is on) it renders nothing: see ./paused. */
 import { Component, lazy, Suspense, useState, type ReactNode } from "react";
 import { Code2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { canonVerseId, type EmbedTarget } from "./lib";
+import { embedsPaused } from "./paused";
 
 const loadDialog = () => import("./EmbedDialog");
 const EmbedDialog = lazy(loadDialog);
@@ -34,7 +36,7 @@ export function EmbedButton({ kind, id, seg, className }: { kind: EmbedButtonKin
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false); // the dialog chunk is fetched on first use and then kept for its exit animation
   const target = toTarget(kind, id, seg);
-  if (!target) return null;
+  if (!target || embedsPaused) return null;
   const warm = () => { void loadDialog().catch(() => {}); };
   return (
     <>

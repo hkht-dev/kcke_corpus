@@ -3,12 +3,17 @@ import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, BookText, History } from "lucide-react";
-import { useManifest } from "@/lib/data";
+import { useBooks, useManifest } from "@/lib/data";
 import type { Manifest, VerseBook } from "@/lib/types";
 import { BOOK_TITLES, divisionLabel, to, verseLabel } from "@/lib/refs";
 import { Loading, Page, PageHeader, compact, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { loadPositions, useDocTitle } from "./lib";
+import { censusOf, followedBy } from "./proseText";
+
+/** A chapter of the verse books as the position store keys it ("BG_2", "SB_1_02", "CC_ADI_01", "ISO"); the prose
+ *  chapters keep their places in the same store under "b:<code>/<stem>" — those are offered on /books. */
+const VERSE_CHAPTER = /^(?:BG|SB|CC|ISO|NOI)(?:_[A-Z0-9]+)*$/;
 
 /** Native-script titles and one-line descriptions of the works themselves (not corpus data). */
 const BOOK_ART: Record<VerseBook, { script: string; blurb: string; unit: string }> = {
@@ -25,8 +30,16 @@ export default function Library() {
   useDocTitle("Scriptures");
   const books: Manifest["verseBooks"] = m.data?.verseBooks?.length ? m.data.verseBooks
     : ORDER.map((book) => ({ book, title: BOOK_TITLES[book], verses: 0, divisions: 0, words: 0 }));
-  const recent = useMemo(() => Object.entries(loadPositions()).sort((a, b) => b[1].t - a[1].t).slice(0, 3), []);
+  const recent = useMemo(() => Object.entries(loadPositions())
+    .filter(([key, p]) => VERSE_CHAPTER.test(key) && p && typeof p.id === "string")
+    .sort((a, b) => (b[1].t || 0) - (a[1].t || 0)).slice(0, 3), []);
   const prose = m.data?.proseBooks ?? [];
+  /* the prose books counted as /books counts them (./proseText: census): "chapters" are the numbered chapters, a
+     chapter stored in parts once — not the 402 files. The manifest carries the figure once the index writes it. */
+  const proseIndex = useBooks();
+  const proseChapters = m.data?.prose?.chapters ?? (proseIndex.data ? censusOf(proseIndex.data).chapters : null);
+  /* four books by length, named as examples (the texts before the Gītā's chapters are not a book of their own) */
+  const named = [...prose].filter((p) => !followedBy(p.code)).sort((a, b) => b.words - a.words).slice(0, 4).map((p) => p.title);
   const totalVerses = books.reduce((s, b) => s + b.verses, 0);
 
   return (
@@ -87,7 +100,7 @@ export default function Library() {
           <span className="min-w-0 flex-1">
             <span className="block font-display text-xl font-semibold text-ink sm:text-2xl">The prose books</span>
             <span className="mt-1 block text-muted">
-              {prose.length ? <><span className="tabular-nums text-ink">{prose.length}</span> books and <span className="tabular-nums text-ink">{nf(prose.reduce((s, p) => s + p.chapters, 0))}</span> chapters — {prose.slice(0, 4).map((p) => p.title).join(", ")} and more.</> : "Kṛṣṇa book, The Nectar of Devotion, Teachings of Lord Caitanya and the other prose works."}
+              {prose.length ? <><span className="tabular-nums text-ink">{prose.length}</span> books{proseChapters != null && <> and <span className="tabular-nums text-ink">{nf(proseChapters)}</span> chapters</>} — {named.join("; ")} and more.</> : "Kṛṣṇa book, The Nectar of Devotion, Teachings of Lord Caitanya and the other prose works."}
             </span>
           </span>
           <span className="inline-flex items-center gap-1 text-sm text-books">Browse books<ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>

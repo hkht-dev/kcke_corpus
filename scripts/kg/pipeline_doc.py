@@ -350,7 +350,7 @@ def main():
     w("python3 scripts/build_all.py --only kg      # what the pipeline runs: the builder below with the repository's paths; the run is recorded in public/index/build_state.json")
     w("python3 scripts/build_kg.py                 # the same build by hand: data/stage4 -> public/kg (pure stdlib, 4 worker processes)")
     w("python3 scripts/build_kg.py --limit 200     # quick test: 200 units per kind, evenly spread")
-    w("python3 scripts/build_kg.py --src DIR --out DIR --index DIR --corpus DIR --jobs 4 --budget-mb 228 --extra-mb 32 --budget-mode disk|bytes")
+    w("python3 scripts/build_kg.py --src DIR --out DIR --index DIR --corpus DIR --overrides DIR --jobs 4 [--allow FAMILY=MiB] --budget-mode disk|bytes")
     w("python3 scripts/kg/validate_kg.py [--full]  # contract + link-integrity check, exit 1 on any error")
     w("python3 scripts/kg/raw_census.py            # optional, ~1 min: what the raw files hold that the digest leaves out -> scripts/kg/raw_census.json")
     w("python3 scripts/kg/pipeline_doc.py          # rewrite this file from the build report")
@@ -482,7 +482,31 @@ def main():
     w("## Size budget and how it is enforced")
     w("")
     b = R["budget"]
-    if "total_budget_bytes" in b:
+    if "allowances" in b:
+        al, us = b["allowances"], b.get("used", {})
+        names = {"unit_v": "unit files of the verses", "unit_l": "unit files of the talks", "unit_t": "unit files of the letters",
+                 "unit_b": "unit files of the book chapters", "concepts": "concept records, search, top, links, redirects",
+                 "catalog": "the six catalogues", "extra": "`asked/` and `timeline.json`", "rest": "domains, manifest, review files, report"}
+        w("Every family of files has an **allowance of its own** (`ALLOW_MB` in `scripts/build_kg.py`; MiB as `du -sh` counts them). The")
+        w("unit files of a collection are sized by that collection's own rule (blocks per file, bytes per part), never by what the other")
+        w("families leave over, so a new collection brings its own rule and allowance and takes nothing from the others. The folder may")
+        w("take the sum: **%s**. This build uses **%s**." % (mib(b["total_allowed"]), mib(b.get("total_used", out["disk_bytes"]))))
+        w("A run that needs more than the sum does not replace the digest: it stops with an error and leaves `public/kg/` as it was —")
+        w("the limit is then a decision to review (raise the allowance of the family that grew, or lower its rule).")
+        w("")
+        w("| family | allowance | used |")
+        w("|---|---:|---:|")
+        for k in al:
+            w("| %s | %s | %s |" % (names.get(k, k), mib(al[k]), mib(us[k]) if k in us else "—"))
+        w("")
+        ur = b.get("unit_rules", {})
+        w("Unit rules of this build: a verse or letter file takes as many 4 KB blocks as its part needs whole, up to %s; a talk segment" % (
+            ", ".join("%s %s" % (k, v) for k, v in sorted(ur.get("blocks_per_file", {}).items())) or "—"))
+        w("gets %s bytes, a book-chapter chunk %s. The build is written beside the output (`public/kg.tmp/`) and swapped in at the end." % (
+            nf(ur.get("bytes_per_part", {}).get("l", 0)), nf(ur.get("bytes_per_part", {}).get("b", 0))))
+        w("")
+        w("The allowances are counted in mode `%s`. `disk` counts what `du -sh public/kg` shows: every file" % b["mode"])
+    elif "total_budget_bytes" in b:
         w("The folder may take **%s** as `du -sh public/kg` prints it. That is two budgets: **%s for the core families** (`--budget-mb`:" % (mib(b["total_budget_bytes"]), mib(b["budget_bytes"])))
         w("units, concepts, catalogues, domains and the small top-level files — everything described in steps 1–4) and an **allowance of")
         w("%s** (`--extra-mb`) for the two families added later, `asked/` and `timeline.json`. They are kept apart on purpose: the core" % mib(b["extra_budget_bytes"]))
@@ -505,7 +529,7 @@ def main():
     w("   8 questions, 6 flags; levels 1–11 shorten every list and text a little; levels 12–18 (small budgets) drop whole families")
     w("   instead of cutting texts down to fragments (first chains, then story texts, analogy texts, instructions, stories, refuted")
     w("   views), keep whole chain-step labels, and give a refuted view its label, holder and reply rather than a truncated summary.")
-    w("   Lecture segments get %s bytes per part, prose chunks %s." % (nf(2300), nf(3900)))
+    w("   Lecture segments get %s bytes per part, prose chunks %s." % tuple(nf(b.get("unit_rules", {}).get("bytes_per_part", {}).get(k, d_)) for k, d_ in (("l", 2300), ("b", 3900))))
     w("   Inside a list the items are ordered by confidence (concepts: by centrality), so trimming drops the weakest first.")
     w("   Every field of `KgPart` is always present (empty array / string), so the UI needs no null checks.")
     w("2. **Concept records** get 60 % of what is left (clamped to 18–40 MiB). Caps on `claims` / `sources` / `related` / `desc` /")

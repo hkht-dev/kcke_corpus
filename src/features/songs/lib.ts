@@ -139,6 +139,8 @@ export const FAMILY_ORDER = ["PRABHUPADA", "GAUDIYA_ACHARYA", "SCRIPTURE", "OTHE
 const SITE_NAME: Record<string, string> = { AUTH_A_C_BHAKTIVEDANTA_SWAMI_PRABHUPADA: "Śrīla Prabhupāda" };
 export const authorName = (aid: string | null | undefined, asFound: string) => (aid && SITE_NAME[aid]) || asFound;
 export const hasSiteName = (aid: string | null | undefined) => !!aid && aid in SITE_NAME;
+/** The author of a song as the lists name him: the site's name where it has one, else the name as the source has it. */
+export const authorLabel = (s: SongStub) => (s.aid ? `${authorName(s.aid, s.a)}${s.att ? " (attributed)" : ""}` : "Author not named");
 
 /** The grades of the source's authority profiles, in plain words (the code itself stays in the badge beside them).
  *  A grade that is not in these tables is shown as the source writes it, underscores as blanks. */

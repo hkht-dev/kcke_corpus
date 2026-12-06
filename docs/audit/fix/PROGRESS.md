@@ -1,17 +1,17 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 05:53 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 06:03 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 33 fixed, 4 partly, 0 need the owner, 0 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 693 open (33 closed, 4 %).**
+**730 findings: 56 fixed, 4 partly, 0 need the owner, 0 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 670 open (56 closed, 7 %).**
 
 ## By severity
 
 | Severity | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open |
 |---|---|---|---|---|---|---|---|---|---|
 | critical | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
-| high | 19 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 16 |
-| medium | 243 | 19 | 1 | 0 | 0 | 0 | 0 | 0 | 223 |
-| low | 318 | 11 | 2 | 0 | 0 | 0 | 0 | 0 | 305 |
+| high | 19 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 14 |
+| medium | 243 | 31 | 1 | 0 | 0 | 0 | 0 | 0 | 211 |
+| low | 318 | 20 | 2 | 0 | 0 | 0 | 0 | 0 | 296 |
 | upgrade ideas | 144 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 143 |
 
 ## By package
@@ -21,46 +21,46 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | Package | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open | Builder |
 |---|---|---|---|---|---|---|---|---|---|---|
 | talks-text | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
-| talks-ui | 19 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 05:52 |
+| talks-ui | 19 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | at work since 06 Dec 05:52 |
 | letters-people | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 05:52 |
 | reader-verse | 25 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | at work since 06 Dec 05:52 |
-| reader-books | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | at work since 06 Dec 05:52 |
+| reader-books | 8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | at work since 06 Dec 05:52 |
 | language | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
-| timeplace-days | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 | at work since 06 Dec 05:52 |
+| timeplace-days | 25 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | at work since 06 Dec 05:52 |
 | timeplace-places | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | at work since 06 Dec 05:52 |
 | home-journeys-network | 20 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:52 |
 | search | 28 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 26 | at work since 06 Dec 05:52 |
 | palette | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
 | sem | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 05:52 |
-| explore | 22 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | at work since 06 Dec 05:52 |
-| kg-panel | 8 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 7 | at work since 06 Dec 05:52 |
+| explore | 22 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
+| kg-panel | 8 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
 | kg-atlas | 25 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | at work since 06 Dec 05:52 |
 | kg-catalogs | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | at work since 06 Dec 05:52 |
 | kg-generator | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | at work since 06 Dec 05:52 |
 | index-a | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | at work since 06 Dec 05:52 |
 | index-b | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 30 | at work since 06 Dec 05:52 |
-| songs | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 31 | at work since 06 Dec 05:52 |
-| me-page | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | waiting for a free place |
-| me-data | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | waiting for a free place |
-| gate-client | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 31 | waiting for a free place |
+| songs | 31 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 29 | at work since 06 Dec 05:52 |
+| me-page | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | at work since 06 Dec 05:53 |
+| me-data | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | at work since 06 Dec 05:53 |
+| gate-client | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 31 | at work since 06 Dec 05:53 |
 | lock-server | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | at work since 06 Dec 05:52 |
-| highlights | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | waiting for a free place |
+| highlights | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | at work since 06 Dec 05:53 |
 | pipeline | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | at work since 06 Dec 05:52 |
-| provenance | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | waiting for a free place |
-| shell-header | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | waiting for a free place |
-| shell-features | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | waiting for a free place |
-| design-css | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | waiting for a free place |
-| design-ui | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | waiting for a free place |
-| shared-text | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | waiting for a free place |
-| shared-build | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | waiting for a free place |
-| qa-smoke | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | waiting for a free place |
-| qa-flows | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | waiting for a free place |
-| release-ops | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 19 | waiting for a free place |
-| sync | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | waiting for a free place |
-| docs-records | 41 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 41 | waiting for a free place |
-| docs-guides | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | waiting for a free place |
-| upstream | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | waiting for a free place |
-| fidelity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | waiting for a free place |
+| provenance | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | at work since 06 Dec 05:53 |
+| shell-header | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | at work since 06 Dec 05:53 |
+| shell-features | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | at work since 06 Dec 05:53 |
+| design-css | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
+| design-ui | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | at work since 06 Dec 05:53 |
+| shared-text | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
+| shared-build | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
+| qa-smoke | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
+| qa-flows | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | at work since 06 Dec 05:53 |
+| release-ops | 19 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | at work since 06 Dec 05:53 |
+| sync | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 05:53 |
+| docs-records | 41 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 41 | at work since 06 Dec 05:53 |
+| docs-guides | 9 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | at work since 06 Dec 05:53 |
+| upstream | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | at work since 06 Dec 05:53 |
+| fidelity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:53 |
 
 ## What the builders left for the coordinator
 
@@ -102,9 +102,9 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | A6b-08 | high | upstream | open | In the source (stage 3) the `translation` field of ten verses holds more than the translation — the whole purport (Cc. Madhya 23.51), a chapter colophon (7 Śrīmad-Bhāgavatam verses), markup residue, a sentence twice — and about 17 more carry scanning errors; the mirror is faithful, so the verse page |
 | A1a-15 | high | upstream | open | Sanskrit verses in 'Beyond Birth and Death', chapter 1, are shown with garbled words (source file) |
 | A5a-34 | high | index-a | open | 13 chapters of Śrīmad-Bhāgavatam and Śrī Caitanya-caritāmṛta are shown under a chapter title that is not the book's own — 1,008 verses — for example SB 5.18 as 'The Śrī Śuka and Other Cultural Paraphernalia of the Different Islands', SB 9.7 under the title of 9.17, Cc. Madhya 2 under the title of Ma |
-| A7a-01 | high | songs | open | Translations shown from the verse files (the Bhaktivedanta Book Trust edition, Śrīla Prabhupāda's own) stand under the page statement “not by Śrīla Prabhupāda” — 916 stanzas, 15 songs wholly, 40 more in part |
+| A7a-01 | high | songs | fixed | Whose English each stanza shows is now decided per stanza and stated where it is true. The songs generator writes index/songs/verse_authority.json from each linked verse file's own authority_profile (1,144 verses, all P0A SRILA_PRABHUPADA_PRIMARY; nothing inferred); the page (src/features/songs/pars |
 | A2a-26 | high | index-b | open | Śrīla Prabhupāda's own words are shown as questions asked by devotees ("Jagadīśa", "Brahmānanda", readers of purports) |
-| A3b-01 | high | timeplace-days | open | The day page of 15 November 1977 says “Śrīla Prabhupāda was in Vṛndāvana … He spoke once” — the day after his disappearance; 14 November says the same of the kīrtana recording |
+| A3b-01 | high | timeplace-days | fixed | A rule for every day, not a typed-in case. shared.tsx: LAST_DAY = 1977-11-14 (the key date 'Disappearance in Vṛndāvana', from the standard biography) bounds every sentence these pages write; lifeStays() ends the last stay on that day; transcriptNote()/useTranscriptNotes() read the talk files short e |
 | A9a-01 | high | design-css | open | A new page does not start at the top when the reader comes from a scrolled page — on a phone the Talks tab opens at the foot of the page — and Back from a talk does not return to the place left in the list |
 | A5a-05 | high | kg-panel | partly | Counted by program over all 30,957 unit files and 272 concept shards: 43,089 of 295,587 chips (v 20,287 · l 9,906 · t 11,728 · b 1,168; 19,753 units) point to a concept without a record — the review's figures exactly; each of the 43,089 ids stands on exactly one chip; no record is in a wrong shard.  |
 | A4b-10 | high | index-b | open | The citation pictures undercount the Bhagavad-gītā about five-fold: the talk transcripts carry 21,154 Gītā references in their text, the reference fields the index reads hold 4,016 (outside Gītā classes 389 of 16,297) |
@@ -130,6 +130,8 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | U8 | coordinator | deferred | Roadmap U8 (other languages), four parts. 1, finding a word in any spelling: with the one search of U4 (search). 2, the language marked on every passage for screen readers (A9b-34): reader-verse, this build. 3, the interface in other languages: an owner decision (which languages) and a large change  |
 | U9 | coordinator | deferred | Roadmap U9 (reading plans; the same place on every device). Part 1 is in this build as findings: local notes and highlights tied to the account that made them (A7b-11, highlights), a highlight knows whether its text is a passage or an AI note (A7b-01, A1b-22, highlights), the mock keeps rows per mad |
 | U9a | coordinator | needs-owner | Roadmap U9a (roles: reader, reviewer, administrator). Needs the owner's decision 2 (who administers and who reviews) and a database change that only the owner can apply in the Lovable project; the findings on the administrators' page that need no database change (A8a-19, A8a-20, A8a-21) are with gat |
+| docs-guides-x1 | docs-guides | fixed | docs/SEO.md said three more untrue things, checked against the code: (1) index.html 'default description, Open Graph and Twitter tags pointing to /og/default.png' — index.html carries the plain title/description 'A private library, by invitation.', twitter:card summary and no og:image (owner's decis |
+| docs-guides-x2 | docs-guides | fixed | docs/LOVABLE_SUPABASE.md §1 said a visitor sees 'six key numbers about the corpus, what members find' and §6 that 'six generic share pictures' are sent to every visitor — both untrue since the owner's decision of 6 Dec: Landing.tsx shows only the name, the sign-in card and 'How you get in' (3 steps) |
 
 ## Needs the owner
 

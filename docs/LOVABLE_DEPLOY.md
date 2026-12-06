@@ -172,10 +172,15 @@ Safety rules built into the script:
 - **`index.html`, `src/main.tsx` and `vite.config.ts` of this repository are not used on Lovable.** The entry is
   `src/vani/VaniApp.tsx` (the same providers as `main.tsx` — add a provider there too when one is added to
   `main.tsx`), and the document head comes from `src/routes/__root.tsx` and `src/routes/index.tsx` in the overlay.
-  Not mirrored today: the inline boot script of `index.html` (it paints the saved theme before React mounts, so
-  light / sepia readers see a dark flash on a hard load; it also keeps the canonical link and `og:url` on the
-  current route), the `robots` and `color-scheme` metas, the default `og:image`, the `<noscript>` text, and the pages
-  written by the prerender plugin. Port head changes into `lovable/overlay/src/routes/__root.tsx` by hand.
+  Mirrored there: the plain title and description ("A private library, by invitation."), the `robots`
+  (`noindex, nofollow`) and `color-scheme` metas, and the theme boot script (`THEME_BOOT`: it puts the saved theme on
+  `<html>` before the stylesheet paints, so a light / sepia reader sees no dark flash on a hard load, keeps
+  `theme-color` in step and makes embed frames transparent); on top, every page the server renders carries the header
+  `X-Robots-Tag: noindex, nofollow`. All of this is on the published page (checked from outside, 6 Dec 2026).
+  Not mirrored: the part of `index.html`'s boot script that keeps the canonical link and `og:url` on the current route,
+  the `<noscript>` text, and the pages written by the prerender plugin (a locked build has none anyway). The overlay
+  sets no `og:image` on purpose (`__root.tsx` explains why); on `/` Lovable's hosting adds the project's own preview
+  picture by itself. Port head changes into `lovable/overlay/src/routes/__root.tsx` by hand.
 - **SEO head per page** (title / description / og tags for `/verse/:id`, `/letters/:id`, … rendered on the server)
   is not implemented yet: every page is served with the site-wide head and the app sets `document.title` in the
   browser. The hook for it is a `loader` + `head()` on `src/routes/$.tsx` that reads through `proxyData`.

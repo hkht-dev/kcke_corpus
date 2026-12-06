@@ -26,9 +26,16 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 MIRROR = os.environ.get("MIRROR_DIR") or os.path.join(ROOT, "public", "corpus", "stage3")
 OUT = os.environ.get("INDEX_DIR") or os.path.join(ROOT, "public", "index")
 SOURCE_JSON = os.environ.get("SOURCE_JSON") or os.path.join(os.path.dirname(MIRROR), "SOURCE.json")
+# Reviewed lists that put right what a source file says wrongly (who wrote a foreword, the title of a chapter). They are
+# read here and checked against the mirror at every build; the mirror itself is never changed.
+OVERRIDES = os.environ.get("OVERRIDES_DIR") or os.path.join(ROOT, "scripts", "overrides")
 DEFAULT_REPO = "zelarhq/kkce-kg-poc"
 DEFAULT_PATH = "data/stage3"
 OWNED_DIRS = ["verses", "xref", "people", "qa", "dict", "slokas", "files"]
+# The collections of the mirror, by top-level folder. A file in any other folder is not read, not counted and not listed
+# in the source browser, and the build says so loudly: a new kind of text enters the library only when somebody adds its
+# folder here on purpose (and says how it is labelled) — never because it turned up in a sync.
+KNOWN_FOLDERS = ("verses", "lectures", "letters", "other_texts", "songs")
 
 BOOK_ORDER = ["BG", "SB", "CC", "ISO", "NOI"]
 BOOK_TITLES = {
@@ -40,10 +47,22 @@ BOOK_PLAIN = {"BG": "Bhagavad-gītā", "SB": "Śrīmad-Bhāgavatam", "CC": "Śr�
 LILAS = ["ADI", "MADHYA", "ANTYA"]
 LILA_LABEL = {"ADI": "Ādi", "MADHYA": "Madhya", "ANTYA": "Antya"}
 LECTURE_COLS = ["BG", "SB", "CC", "CONV"]
+# Chapters of each book as printed (Śrīmad-Bhāgavatam: its twelve cantos, 335 chapters) — only to say why a reference
+# finds no text: "that canto is not in the library yet" is one thing, "the book has no such chapter" another.
+BOOK_CHAPTERS = {("BG",): 18, ("CC", "ADI"): 17, ("CC", "MADHYA"): 25, ("CC", "ANTYA"): 20}
+BOOK_CHAPTERS.update({("SB", c): n for c, n in enumerate((19, 10, 33, 31, 26, 19, 15, 24, 24, 90, 31, 13), 1)})
+UNRESOLVED_REASONS = {
+    "canto": "The canto is not in the library yet (the source holds Śrīmad-Bhāgavatam up to canto %d, chapter %d).",  # filled in at the build
+    "chapter": "The chapter is not in the library yet.",
+    "verse": "The chapter is in the library but has no text with this number — a slip of the reference in the source, or a numbering that differs between editions.",
+    "book": "The book has no such canto or chapter — a slip of the reference in the source.",
+}
 COL_LABEL = {"BG": "Bhagavad-gītā lectures", "SB": "Śrīmad-Bhāgavatam lectures",
              "CC": "Caitanya-caritāmṛta lectures", "CONV": "Conversations & other talks"}
 
 Q_MAX, A_MAX, SNIPPET_MAX = 500, 700, 160
+DICT_LISTED = 60    # dictionary: verses listed in a letter file for one word (a word with more has its own file, with all)
+DICT_MEANINGS = 12  # … and renderings listed for one word
 Q_MIN = 12          # questions shorter than this ("What?", "Hmm?") are noise
 RANGE_CAP = 30      # a cited range wider than this only counts its first verse
 STAY_GAP_DAYS = 45  # journey: a stay ends when no record places Prabhupāda there for longer than this
@@ -83,6 +102,88 @@ def wc(s):
 
 def squash(s):
     return _WS.sub(" ", s or "").strip()
+
+
+# ---- word-for-word: the same cut as the verse page makes (src/features/reader/wordforword.ts, ported line by line).
+# Compared by program on 6 Dec 2026 over every verse file of the mirror: the page links 242,778 terms to the dictionary
+# and every one is a headword here. A change to the page's parser has to be made here as well.
+# JavaScript's white space (what its \s and trim() take) is not Python's, so it is spelled out.
+_JS_WS = "\t\n\x0b\x0c\r \xa0%s%s-%s%s" % (chr(0x1680), chr(0x2000), chr(0x200A), "".join(map(chr, (0x2028, 0x2029, 0x202F, 0x205F, 0x3000, 0xFEFF))))
+_JS_TRIM = re.compile("^[%s]+|[%s]+$" % (_JS_WS, _JS_WS))
+_JS_RUN = re.compile("[%s]+" % _JS_WS)
+_SYN_DASH = re.compile("[%s]*(?:—|–|--)+[%s]*" % (_JS_WS, _JS_WS))
+_SYN_MARKED = re.compile(r"(\*[^*]+\*)([%s]*(?:—|–|--)+[%s]*)" % (_JS_WS, _JS_WS))
+_SYN_SEP = re.compile(";[%s]*" % _JS_WS)
+_SYN_ETC = re.compile(r"\betc\.$", re.ASCII)
+
+
+def js_trim(s):
+    return _JS_TRIM.sub("", s)
+
+
+def plain_term(s):
+    """plainTerm(): a term without its emphasis marks, single-spaced — "*ātman* (*ātmani*)" → "ātman (ātmani)"."""
+    return js_trim(_JS_RUN.sub(" ", s.replace("*", "")))
+
+
+def split_synonyms(text, known=()):
+    """splitSynonyms(): `synonyms_text` cut into its pairs → [[term, dash, gloss, end], …]. Nothing is dropped, added
+    or moved: the pieces joined again are the text. `known`: the terms the file's own list of pairs names."""
+    t = js_trim(text)
+    out = []
+
+    def place(part, end):
+        last = out[-1] if out else None
+        if not part:
+            if last:
+                last[3] += end
+            elif end:
+                out.append(["", "", "", end])
+            return
+        m = _SYN_MARKED.match(part)
+        if m:
+            out.append([m.group(1), m.group(2), part[m.end():], end])
+            return
+        d = _SYN_DASH.search(part)
+        if d and (not last or plain_term(part[:d.start()]) in known):
+            out.append([part[:d.start()], d.group(0), part[d.end():], end])
+            return
+        if last:
+            last[2] += last[3] + part
+            last[3] = end
+        else:
+            out.append(["", "", part, end])
+
+    at = 0
+    while True:
+        m = _SYN_SEP.search(t, at)
+        place(t[at:m.start() if m else len(t)], m.group(0) if m else "")
+        if not m:
+            break
+        at = m.end()
+    last = out[-1] if out else None
+    if last and not last[3] and last[2].endswith(".") and not _SYN_ETC.search(last[2]):
+        last[2] = last[2][:-1]
+        last[3] = "."
+    return out
+
+
+def synonym_pairs(d):
+    """The word-for-word pairs of a verse file as the verse page sets them (parseSynonyms()) → [[word, gloss], …]:
+    `word` is what the page's "Dictionary" link asks for (plainTerm of the term), so every such link finds its entry;
+    the gloss is the file's, with the marks of emphasis taken off (a dictionary line is set in one face) and nothing else."""
+    text = js_trim(d.get("synonyms_text") or "")
+    syn = d.get("synonyms") if isinstance(d.get("synonyms"), dict) else {}
+    if text:
+        pieces = split_synonyms(text, {plain_term(str(k)) for k in syn})
+    else:
+        pieces = [[k if "*" in str(k) else "*%s*" % k, "—", "" if g is None else str(g), ""] for k, g in syn.items()]
+    out = []
+    for term, _, gloss, _ in pieces:
+        w = plain_term(str(term))
+        if w:
+            out.append([w, squash(gloss.replace("*", ""))])
+    return out
 
 
 def trim(s, n):
@@ -673,6 +774,159 @@ def authority(d):
     return ap.get("authority_code") or "unknown", ap.get("verification_status") or "unknown"
 
 
+def read_override(name):
+    """One reviewed list of scripts/overrides/ as a dict ({} when the file is not there or cannot be read)."""
+    try:
+        with open(os.path.join(OVERRIDES, name), encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def prose_text_of(d):
+    return d.get("full_chapter_text") or d.get("full_text") or "\n\n".join((c.get("text") or "") for c in (d.get("chunks") or []))
+
+
+def prose_unit_text(code, stem):
+    """The text of one prose unit, read again from the mirror ("" when the file is not there)."""
+    try:
+        with open(os.path.join(MIRROR, "other_texts", code, stem + ".json"), encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return ""
+    return prose_text_of(d) if isinstance(d, dict) else ""
+
+
+EVIDENCE_END, EVIDENCE_START = 600, 300   # "at": "end" / "start" — how far from the end / the start a signature may stand
+
+
+def authorship(prose):
+    """scripts/overrides/authorship.json: pieces printed in a book of Śrīla Prabhupāda's that somebody else wrote (a
+    foreword signed by the publishers, a newspaper article, a prologue by Bhaktivinoda Ṭhākura), while the source file
+    carries his authorship and the first authority code for the whole book.  →  ({unit id: entry to apply}, report)
+
+    Every entry is checked against the mirror at every build:
+      · the unit exists, and the entry names an author and a tier;
+      · the file still carries the code the entry corrects (`filed`) — when the source has been put right the entry
+        is not applied any more (the file's own code rules again) and is listed under noLongerNeeded;
+      · every piece of evidence — the signature at the end of the text, a heading at its start, a sentence of the
+        editors anywhere in it (or in the unit named) — is still found where the entry says. A piece that is not
+        found is listed under problems; the entry stays applied (it was reviewed by a person), the build warns."""
+    table = read_override("authorship.json")
+    by_id = {r["id"]: r for r in prose}
+    apply = {}
+    report = {"list": "scripts/overrides/authorship.json", "entries": len(table), "applied": 0, "words": 0, "byTier": {},
+              "noLongerNeeded": [], "problems": []}
+    texts = {}
+
+    def text_of(uid):
+        if uid not in texts:
+            r = by_id.get(uid)
+            texts[uid] = prose_unit_text(r["code"], uid).strip() if r else None
+        return texts[uid]
+
+    for uid in sorted(table):
+        e = table[uid]
+        if not isinstance(e, dict) or not squash(str(e.get("author") or "")) or not squash(str(e.get("tier") or "")):
+            report["problems"].append({"unit": uid, "problem": "the entry names no author or no tier — not applied"})
+            continue
+        r = by_id.get(uid)
+        if not r:
+            report["problems"].append({"unit": uid, "problem": "no such prose unit in the mirror — not applied"})
+            continue
+        filed = e.get("filed")
+        if filed and r["au"] != filed:
+            report["noLongerNeeded"].append({"unit": uid, "corrects": filed, "fileSaysNow": r["au"]})
+            continue
+        evidence = e.get("evidence") if isinstance(e.get("evidence"), list) else []
+        if not evidence:
+            report["problems"].append({"unit": uid, "problem": "the entry gives no evidence from the text"})
+        for ev in evidence:
+            src = ev.get("unit") or uid
+            want = ev.get("text") or ""
+            t = text_of(src)
+            if t is None:
+                report["problems"].append({"unit": uid, "problem": "evidence names a unit that is not in the mirror: %s" % src})
+                continue
+            at = ev.get("at") or "any"
+            where = t[-EVIDENCE_END:] if at == "end" else t[:EVIDENCE_START] if at == "start" else t
+            if not want or want not in where:
+                report["problems"].append({"unit": uid, "problem": "evidence not found %s of %s: %s" % (
+                    {"end": "at the end", "start": "at the start"}.get(at, "in the text"), src, trim(want, 80))})
+        apply[uid] = {"by": squash(str(e["author"])), "tier": squash(str(e["tier"])), "byNote": squash(str(e.get("note") or "")),
+                      "filed": r["au"]}
+        report["applied"] += 1
+        report["words"] += r["wc"]
+        report["byTier"][apply[uid]["tier"]] = report["byTier"].get(apply[uid]["tier"], 0) + 1
+    return apply, report
+
+
+# The line that closes a chapter, in the purport to its last text:
+#   Thus end the Bhaktivedanta purports of the Ninth Canto, Seventh Chapter, of the Śrīmad-Bhāgavatam, entitled "The
+#   Descendants of King Māndhātā."                                   (Śrīmad-Bhāgavatam: the chapter's title)
+#   Thus end the Bhaktivedanta purports to Śrī Caitanya-caritāmṛta, Antya-līlā, Third Chapter, describing the glories of
+#   Śrīla Haridāsa Ṭhākura.                                          (Caitanya-caritāmṛta: what the chapter describes)
+_CLOSING = re.compile(r"Thus ends?\s+the\s+Bhaktivedanta\s+[Pp]urports?\b[^\n]{0,600}")
+_CLOSING_TITLE = re.compile(r"[\"“*]+\s*([^\"“”*]+?)\s*[.,]?\s*[\"”*]+")
+_CLOSING_TITLE_END = re.compile(r"[\"“]\s*([^\"“”]+?)\s*[.,]?\s*[\"”]\s*$")
+
+
+def closing_title(line):
+    """The title a closing line states ('entitled "…"', or a quoted title that ends the line), "" when it states none."""
+    at = line.find("entitled")
+    m = _CLOSING_TITLE.search(line, at) if at >= 0 else _CLOSING_TITLE_END.search(line)
+    return squash(m.group(1)) if m else ""
+
+
+def title_words(t):
+    return re.sub(r"[^a-z0-9 ]+", " ", fold(t).replace("'", "").replace("’", "")).split()
+
+
+def chapter_titles(divisions, verse_by_id):
+    """scripts/overrides/chapter_titles.json: chapters whose source files carry a title that is not the chapter's own
+    (another chapter's, or one that has nothing to do with it).  →  ({division key: entry to apply}, report)
+
+    Every entry is checked against the mirror at every build: the chapter exists; its files still carry the title the
+    entry corrects (`filed`) — when the source has been put right the entry is not applied any more and is listed
+    under noLongerNeeded; the evidence (the chapter's own closing line) still stands in the purport of the verse named.
+    An entry gives the title to show, or "" with `describes` (the closing line's own words) where the title is not
+    stated anywhere in the source: no title is then shown rather than a wrong one."""
+    table = read_override("chapter_titles.json")
+    apply = {}
+    report = {"list": "scripts/overrides/chapter_titles.json", "entries": len(table), "applied": 0, "verseFiles": 0,
+              "noLongerNeeded": [], "problems": []}
+    for dk in sorted(table):
+        e = table[dk]
+        dv = divisions.get(dk)
+        if not isinstance(e, dict) or not isinstance(e.get("title"), str):
+            report["problems"].append({"chapter": dk, "problem": "the entry gives no title (\"\" for none) — not applied"})
+            continue
+        if not dv:
+            report["problems"].append({"chapter": dk, "problem": "no such chapter in the mirror — not applied"})
+            continue
+        if not squash(e["title"]) and not squash(str(e.get("describes") or "")):
+            report["problems"].append({"chapter": dk, "problem": "the entry gives neither a title nor what the chapter describes — not applied"})
+            continue
+        if e.get("filed") is not None and dv["title"] != squash(e["filed"]):
+            report["noLongerNeeded"].append({"chapter": dk, "corrects": e["filed"], "filesSayNow": dv["title"]})
+            continue
+        evidence = e.get("evidence") if isinstance(e.get("evidence"), list) else []
+        if not evidence:
+            report["problems"].append({"chapter": dk, "problem": "the entry gives no evidence from the text"})
+        for ev in evidence:
+            v = verse_by_id.get(ev.get("unit") or "")
+            want = squash(ev.get("text") or "")
+            if not v or division_key(v["id"]) != dk:
+                report["problems"].append({"chapter": dk, "problem": "evidence names a verse that is not of this chapter: %s" % ev.get("unit")})
+            elif not want or want not in v["end"]:
+                report["problems"].append({"chapter": dk, "problem": "evidence not found in the closing line of %s: %s" % (v["id"], trim(want, 80))})
+        apply[dk] = {"title": squash(e["title"]), "describes": squash(str(e.get("describes") or "")), "filed": dv["title"]}
+        report["applied"] += 1
+        report["verseFiles"] += len(dv["verses"])
+    return apply, report
+
+
 def parse_verse(d, parts):
     stem = parts[-1][:-5]
     book = parts[1]
@@ -687,13 +941,7 @@ def parse_verse(d, parts):
     iast = (d.get("verse_text_iast") or d.get("verse_text") or "").strip()
     tr = (d.get("translation") or "").strip()
     purport = d.get("purport_full") or "\n\n".join((p.get("text") or "") for p in (d.get("purport_paragraphs") or []))
-    syn = d.get("synonyms")
-    pairs = []
-    if isinstance(syn, dict):
-        for k, v in syn.items():
-            k = squash(str(k)).strip("*")
-            if k:
-                pairs.append([k, squash(str(v)) if v is not None else ""])
+    pairs = synonym_pairs(d)
     # first line of every stanza (range files hold several verses separated by blank lines)
     firsts = []
     stanzas = re.split(r"\n\s*\n", iast) if v2 > v1 else [iast]
@@ -702,10 +950,14 @@ def parse_verse(d, parts):
         if line and line not in firsts:
             firsts.append(line[:140])
     au, ve = authority(d)
+    end = None
+    for end in _CLOSING.finditer(purport):   # the last one, should a purport hold two
+        pass
     return {
         "k": "V", "id": stem, "book": book, "v1": v1, "v2": v2, "ct": squash(d.get("chapter_title") or ""),
         "iast": iast, "tr": tr, "w": wc(iast) + wc(d.get("synonyms_text") or "") + wc(tr) + wc(purport),
         "syn": pairs, "cites": find_cites(purport, cc_ctx=(book == "CC")), "first": firsts, "au": au, "ve": ve,
+        "end": squash(end.group(0)) if end else "",
     }
 
 
@@ -841,7 +1093,7 @@ def parse_letter(d, parts):
 def parse_prose(d, parts):
     stem = parts[-1][:-5]
     code = parts[1]
-    text = d.get("full_chapter_text") or d.get("full_text") or "\n\n".join((c.get("text") or "") for c in (d.get("chunks") or []))
+    text = prose_text_of(d)
     n = d.get("chapter_number")
     if not isinstance(n, int) or isinstance(n, bool) or n <= 0:
         m = re.search(r"_(?:CH|TEXT_?|CHAPTER_?)(\d+)", stem)
@@ -856,6 +1108,22 @@ def parse_prose(d, parts):
     return {
         "k": "B", "id": stem, "code": code, "bt": squash(d.get("book_title") or code), "n": n, "title": title,
         "wc": w if isinstance(w, int) else wc(text), "cites": find_cites(text), "au": au, "ve": ve,
+    }
+
+
+def parse_song(d, parts):
+    """A song file, for the totals only (the song pages have their own index: scripts/build_songs.py)."""
+    stem = parts[-1][:-5]
+    au, ve = authority(d)
+    sp = d.get("song_profile") if isinstance(d.get("song_profile"), dict) else {}
+    lp = d.get("lyric_authority_profile") if isinstance(d.get("lyric_authority_profile"), dict) else {}
+    w = d.get("word_count")
+    books = [m.get("work_id") for m in (sp.get("book_memberships") or []) if isinstance(m, dict) and m.get("work_id")]
+    return {
+        "k": "S", "id": stem, "wc": w if isinstance(w, int) else wc(d.get("full_chapter_text") or ""), "au": au, "ve": ve,
+        "lyric": lp.get("authority_code") or "unknown", "ext": d.get("extraction_status") or "unknown",
+        "n": len(d.get("stanza_index") or []), "aid": sp.get("author_id") or lp.get("author_id") or "",
+        "books": books or ([d["book_code"]] if d.get("book_code") else []),
     }
 
 
@@ -879,6 +1147,8 @@ def parse_file(rel):
                 rec = parse_letter(d, parts)
             elif top == "other_texts" and len(parts) == 3:
                 rec = parse_prose(d, parts)
+            elif top == "songs" and len(parts) == 2:
+                rec = parse_song(d, parts)
         except Exception as e:  # noqa: BLE001 - a broken file must not stop the build
             rec = {"k": "ERR", "id": rel, "err": "%s: %s" % (type(e).__name__, e)}
     return rel, sha, len(raw), rec
@@ -1040,6 +1310,14 @@ PLACES = [
 JUNK_PLACES = {"", "unknown", "unknownplace", "unknownlocation", "na", "none", "null", "from", "camp", "newsletter", "iskcon",
                "iskconinc", "themacmillancompany", "railwaycircularroad", "iskconfort", "tbd", "undated"}
 
+# Names that say only in which country, state or district a talk was given or a letter written — no town. The record says
+# no more, so each stays a "place" with its talks and letters; but it is not a point on the map (the middle of India or of
+# Australia is not where anything happened): places.json gives it `region: true`, its `kind` and no coordinates. On the
+# journey a day known only so belongs to the stay around it when a town of that country stands before or after it
+# (Māyāpur · "West Bengal" · Māyāpur is one stay in Māyāpur, not two journeys); it is a stop of its own only where no
+# such town is near (Melbourne · "Fiji" · Honolulu). Hong Kong and Mauritius are one town and one small island: points.
+REGION_PLACES = {**{c: "country" for c in ("India", "Germany", "England", "Australia", "France", "Japan", "Kenya", "Malaysia", "Fiji")},
+                 "Orissa": "state", "West Bengal": "state", "Nadia": "district"}
 _PLACE_BY_ALIAS = {}
 _PREFIX_ALIASES = []
 for _row in PLACES:

@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useWindowVirtualizer, type VirtualItem } from "@tanstack/react-virtual";
-import { ChevronRight, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { authorName, songTo, type SongStub } from "./lib";
+import { authorLabel, songTo, type SongStub } from "./lib";
 
 /* The colour of this collection is --c-songs (violet): the lotus, the ornaments, the line above a title, list headings
    and counts carry it (docs/DESIGN_RULES.md, R2). The accent stays what it is everywhere: links, focus, the selected
@@ -31,35 +31,6 @@ export function Ornament({ className, label }: { className?: string; label?: Rea
   );
 }
 
-/** Breadcrumb of the first songs pages; the pages themselves now use the trail of the shared PageHeader. */
-export function Crumbs({ items, className }: { items: { label: string; to?: string }[]; className?: string }) {
-  return (
-    <nav aria-label="Breadcrumb" className={cn("flex flex-wrap items-center gap-1 text-sm text-muted", className)}>
-      {items.map((c, i) => (
-        <span key={i} className="flex min-w-0 items-center gap-1">
-          {i > 0 && <ChevronRight className="size-3.5 shrink-0 text-faint" />}
-          {c.to ? <Link to={c.to} className="min-w-0 hover:text-accent"><span className="block truncate">{c.label}</span></Link> : <span className="truncate text-ink">{c.label}</span>}
-        </span>
-      ))}
-    </nav>
-  );
-}
-
-/** Radio-style segmented control of the first songs pages; the pages now use the shared one (src/components/ui.tsx). */
-export function Segmented<V extends string>({ value, onChange, options, label, className }: { value: V; onChange: (v: V) => void; options: { value: V; label: ReactNode; title?: string }[]; label: string; className?: string }) {
-  return (
-    <div role="radiogroup" aria-label={label} className={cn("inline-flex rounded-full border border-line bg-surface p-0.5 text-sm", className)}>
-      {options.map((o) => (
-        <button key={o.value} type="button" role="radio" aria-checked={value === o.value} title={o.title} onClick={() => onChange(o.value)}
-          className={cn("flex items-center gap-1.5 rounded-full px-3 py-1.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent",
-            value === o.value ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink")}>
-          {o.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 /** True on a phone-width window (below 640 px, the site's `sm` step). */
 const PHONE = "(max-width: 639.98px)";
 export function usePhone() {
@@ -79,9 +50,6 @@ export function FilterBox({ value, onChange, label, className }: { value: string
     </label>
   );
 }
-
-/** The author of a song as the lists name him: the site's name where it has one, else the name as the source has it. */
-export const authorLabel = (s: SongStub) => (s.aid ? `${authorName(s.aid, s.a)}${s.att ? " (attributed)" : ""}` : "Author not named");
 
 /** One song in a list. Titles, first lines and names wrap: nothing is cut off with "…". `lead="first"`: the list is in
  *  the order of the first lines, so the first line leads and the title stands under it. */

@@ -12,6 +12,7 @@ import type { LectureStub, LetterStub } from "@/lib/types";
 import { catLabel, to } from "@/lib/refs";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { lensLabel, useLensFilter } from "@/features/shell/TimeLens";
 import { KeyDateNote, LANES, LAST_DAY, LaneIcon, MONTHS, dayTally, foldRecordings, isIso, keyDatesOn, laneOfCat, pad2, stayOn, useStays, useTranscriptNotes } from "./shared";
 
 export interface DayGroup {
@@ -75,7 +76,11 @@ function pickItems(groups: DayGroup[], notes: Map<string, string>, limit: number
 /** Teaser card: what happened on today's date across the years. */
 export function OnThisDay({ limit = 4, md, className }: { limit?: number; md?: string; className?: string }) {
   const key = md ?? todayMd();
-  const { groups, notes, isLoading, error } = useOnThisDay(key);
+  const { groups: everyYear, notes, isLoading, error } = useOnThisDay(key);
+  // the site-wide time lens keeps only the years inside its period, as on /today, and the card says so (finding A3a-06)
+  const lens = useLensFilter();
+  const groups = useMemo(() => everyYear.filter((g) => lens.test(g.date)), [everyYear, lens]);
+  const hidden = lens.active && everyYear.length > groups.length;
   const picks = useMemo(() => pickItems(groups, notes, Math.max(1, limit)), [groups, notes, limit]);
   const total = groups.reduce((a, g) => a + g.nL + g.nT, 0);
   return (
@@ -87,13 +92,14 @@ export function OnThisDay({ limit = 4, md, className }: { limit?: number; md?: s
         </div>
         {!isLoading && groups.length > 0 && <div className="text-right text-xs tabular-nums text-muted"><div><span className="font-semibold text-ink">{groups.length}</span> year{groups.length === 1 ? "" : "s"}</div><div>{nf(total)} record{total === 1 ? "" : "s"}</div></div>}
       </div>
+      {lens.active && <p data-lens-line className="mt-1 text-xs text-faint">Within the time lens ({lensLabel(lens.from, lens.to, true)})</p>}
       {keyDatesOn(key).map((k) => <KeyDateNote key={k.date} k={k} year link className="mt-3 text-xs" />)}
       {error ? (
         <p className="mt-4 text-sm text-muted">The day index could not be loaded.</p>
       ) : isLoading ? (
         <ul className="mt-4 space-y-2" aria-hidden>{Array.from({ length: Math.min(limit, 4) }, (_, i) => <li key={i} className="h-12 animate-pulse rounded-xl bg-raised" />)}</ul>
       ) : picks.length === 0 ? (
-        <p className="mt-4 text-sm text-muted">No dated talks or letters fall on this day. <Link to={to.today()} className="text-accent underline">Pick another day</Link></p>
+        <p className="mt-4 text-sm text-muted">No dated talks or letters fall on this day{hidden ? " within the time lens" : ""}. <Link to={to.today()} className="text-accent underline">Pick another day</Link></p>
       ) : (
         <ul className="mt-4 space-y-1">
           {picks.map((p, i) => (

@@ -51,7 +51,7 @@ type ActionId = (typeof ACTIONS)[number]["id"];
 const go = (key: string, label: string, href: string): Shortcut => ({ id: `go-${key}`, keys: ["g", key], label, group: "Go to", href });
 const GO: Shortcut[] = [
   go("h", "Home", to.home()), go("r", "Scriptures", to.library()), go("b", "Books", to.proseBooks()), go("t", "Talks", to.lectures()),
-  go("q", "Questions & answers", to.qa()), go("l", "Letters", to.letters()), go("i", "Timeline", to.timeline()), go("g", "Globe", to.globe()),
+  go("q", "Questions people asked", to.qa()), go("l", "Letters", to.letters()), go("i", "Timeline", to.timeline()), go("g", "Globe", to.globe()),
   go("p", "People", to.people()), go("d", "Sanskrit dictionary", to.dictionary()), go("s", "Śloka index", to.slokas()),
   go("j", "Journeys", to.journeys()),
   go("e", "Explore", to.explore()), go("o", "On this day", to.today()), go("m", "My dashboard", to.me()),

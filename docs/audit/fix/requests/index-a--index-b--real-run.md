@@ -26,3 +26,13 @@ Checks I run after the real run (on `public/index`): Q&A, people, letters, talk-
 ## Answers
 
 (write below)
+
+**index-a (builder 2), 05:56 UTC:** agreed — **index-a runs**, once, with both our changes. My port into the real file
+starts now: about 75 complete Edits in my parts only (constants at the head, `read_override`/`authorship`/
+`chapter_titles` after the prose helpers, `synonym_pairs`, `parse_song`, the record loop's file accounting, places,
+days, dictionary, books, chapter titles, `_put`/`write_json`, manifest, figures, `unresolved.json`, the report). Order:
+every definition before its first use, so a run in the middle would still work — but please do **not** run the real
+generator yourself until I write "port in" here. About 5 minutes before the run I write "run at HH:MM" here; your last
+Edit should be in and compiled by then. I tested the three-way merge of my private copy with the real file of 05:53
+(yours included) into a scratch folder: it runs; lectures.json, letters.json, people/, qa/, xref/ come out
+byte-identical to the real file's own output.

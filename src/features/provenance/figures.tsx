@@ -1,0 +1,53 @@
+/* The figures of the provenance pages (About, What's new, source browser, Data files): every number is read from the
+ * generated indexes or the coverage tables — none is typed in — and is drawn through <Fig>, which states what it counts
+ * (`data-fig`) and its exact value (`data-value`). scripts/qa/flows/audit-provenance.mjs reads those marks and checks
+ * each figure against the files on disk (review finding A10c-02: the About page had counted every person and every
+ * place for the letters). */
+import type { ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { getJSON, indexUrl } from "@/lib/data";
+import type { Figures, SyncEntry } from "@/lib/types";
+import { compact, nf } from "@/components/ui";
+import { cn } from "@/lib/cn";
+
+/** One figure from the data. `k` names what it counts (the check script knows every name); while the data loads a dash
+ *  stands in its place — never a 0. `fmt` "compact" writes 1.8M (the exact value stays in data-value). */
+export function Fig({ k, v, fmt = "n", className, title }: { k: string; v: number | null | undefined; fmt?: "n" | "compact"; className?: string; title?: string }) {
+  if (v == null || !Number.isFinite(v)) return <span className={className} data-fig={k} data-pending="">—</span>;
+  return <span className={cn("tabular-nums", className)} data-fig={k} data-value={v} title={title}>{fmt === "compact" ? compact(v) : nf(v)}</span>;
+}
+
+/** "1 file" · "2 files" with the number drawn as a figure. */
+export function FigN({ k, v, one, many, className }: { k: string; v: number | null | undefined; one: string; many: string; className?: string }): ReactNode {
+  return <><Fig k={k} v={v} className={className} /> {v === 1 ? one : many}</>;
+}
+
+/** An index file that may not exist yet (a generator that is not run everywhere): null on 404 or HTML fallback. */
+async function optionalJSON<R>(path: string): Promise<R | null> {
+  const r = await fetch(indexUrl(path));
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`${r.status} ${indexUrl(path)}`);
+  if ((r.headers.get("content-type") ?? "").includes("text/html")) return null;   // an SPA host answers unknown paths with the app
+  return (await r.json()) as R;
+}
+const useOptional = <R,>(path: string, enabled = true) =>
+  useQuery({ queryKey: ["index-optional", path], queryFn: () => optionalJSON<R>(path), enabled, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1 });
+
+/** index/figures.json — every headline number with what it counts (written by scripts/build_index.py once that step is
+ *  in the tree; until then the pages compute the same figures from the other indexes). */
+export const useFiguresFile = () => useOptional<Figures>("figures.json");
+/** index/changelog_stage4.json — the syncs of the knowledge files (same shape as changelog.json). */
+export const useChangelogStage4 = () => useOptional<SyncEntry[]>("changelog_stage4.json");
+/** index/build_state.json — when each generated layer was last built, and from which inputs. */
+export interface BuildState { [layer: string]: { at?: string; key?: string; seconds?: number; marked?: boolean } }
+export const useBuildState = (enabled = true) => useOptional<BuildState>("build_state.json", enabled);
+/** kg/SOURCE.json — the stage 4 commit the knowledge digest was built from. */
+export const useKgSource = (enabled = true) =>
+  useQuery({ queryKey: ["kg-source"], enabled, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1,
+    queryFn: async () => { try { return await getJSON<{ repo: string; commit: string; path: string; generatedAt: string }>("/kg/SOURCE.json"); } catch { return null; } } });
+
+/** The value of a figure of figures.json, when that file is there. */
+export function figureOf(f: Figures | null | undefined, key: string): number | undefined {
+  const v = f?.figures?.[key]?.value;
+  return typeof v === "number" && Number.isFinite(v) ? v : undefined;
+}

@@ -27,8 +27,15 @@ ports 5304 (the build of the tree) and 5305 (`dist0`, the build of 218e415, for 
 
 ## In progress
 
-Step 1: re-check what the first builder left (whole-corpus parser check on the real `letterText.ts`, a fresh build,
-the letter page in Chromium).
+Step 1 (05:50–): re-check what the first builder left.
+- Done: whole-corpus parser check on the real `letterText.ts` (scratch `fid/check.mjs`): 6,582 of 6,582 letters
+  identical, 8,882,705 characters. Two guards added to `parseLetter` (a salutation or closing that the text does not
+  hold at its place is no longer printed from the metadata; 0 letters concerned today, re-checked: identical).
+- Done: niceDate old vs new over all 2,300 distinct letter dates: 0 differences; 487 ms → 9.5 ms (Node).
+- Done: fresh build `dist` (05:52), served on 5304.
+- Running: page-level check of 369 letter pages (the 54 of the review, 132 whose parse changed, 120 random):
+  `br2/pagetext.mjs` → `br2/sample_run.log`.
+- Drafted (not yet in the repository): the behaviour flows `flow/audit-letters-people.mjs` in the scratch folder.
 
 ## Requests written (by the first builder, 05:05–05:20 UTC)
 

@@ -7,13 +7,16 @@ Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/docs-guides`.
 
 ## State — started 2026-12-06
 
-- In progress: reading the 9 findings (A10d-03, A4b-13, A6b-01, A8b-08, A10d-19, A10d-22, A8b-29, A9a-26, A6b-16).
-- No finding marked yet.
+- In progress (06:00 UTC): A10d-03 — docs/LOVABLE_SUPABASE.md §1 (landing description), §2 (seat state), §12.
 
 ## Done
 
-(none yet)
+- A10d-22 fixed — docs/AUDIT_PROMPT.md (clock-time sentence; verify_live.sh argument; flow count → `--list`).
+- A8b-29 fixed — docs/SEO.md example domain → example.org; docs-guides-x1 fixed — SEO.md index.html defaults, theme
+  colours, robots rules.
+- A9a-26 fixed — docs/LOVABLE_DEPLOY.md "not mirrored" sentence; index.html noscript sentence (shared-build's file,
+  one-line Edit).
 
 ## Left
 
-All 9 findings; then a read of the first-read guides against the code (ids docs-guides-x1 …).
+A10d-03, A4b-13, A6b-01, A10d-19, A8b-08, A6b-16; then the first-read guides against the code (docs-guides-x2 …).
