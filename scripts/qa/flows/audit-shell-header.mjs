@@ -63,6 +63,8 @@ export default [
       await sheet.waitFor();
       await sheet.locator('a[href="/lectures"]').first().click();
       await heading(page, /^Talks$/, "the Talks page");
+      // the sheet stays drawn for its way out (ui.tsx usePresence, 320 ms) before it leaves the page
+      await sheet.waitFor({ state: "hidden", timeout: 2000 }).catch(() => {});
       t.expect(!(await sheet.isVisible()), "the menu closed after choosing a page", "still open", MOBILE_NAV);
       t.step("Back");
       await page.goBack();

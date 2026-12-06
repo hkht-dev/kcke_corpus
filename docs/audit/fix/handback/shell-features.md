@@ -1,13 +1,32 @@
 # Hand-back — package `shell-features` (running record)
 
 Owner of: `src/features/shell/**`, `src/components/{RouteError,NotFound,Guarded}.tsx`, `src/App.tsx`, `src/main.tsx`.
-Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/shell-features` (probes `probe_lens.cjs`, `probe_touch.cjs`,
-`probe_keys.cjs`, `probe_focus.cjs`, `probe_stays.cjs`, `shots_nf*.cjs`; `snapbuild.sh`). Ports 5356 / 5357.
+Scratch (first session, ended ~08:25 UTC): `/tmp/claude-0/s/770239987828/scratchpad/w5/shell-features` (probes
+`probe_lens.cjs`, `probe_touch.cjs`, `probe_keys.cjs`, `probe_focus.cjs`, `probe_stays.cjs`, `shots_nf*.cjs`;
+`snapbuild.sh`), ports 5356 / 5357. Second session (from 08:47 UTC): `/tmp/claude-0/s/494554464780/scratchpad/b/shell-features`
+(`shots.cjs`), ports 5512 / 5513.
 
-## State (07:47 UTC, finished)
-All 22 findings marked: **20 fixed, 1 partly (A13-25), 1 deferred (A9c-12)**. Behaviour tests:
-`scripts/qa/flows/audit-shell-features.mjs`, 11 flows, all pass. Six requests to this package answered (below); two
-written to others. My test server is stopped.
+## State (08:54 UTC, finished)
+All 22 findings marked: **21 fixed, 1 deferred (A9c-12)**. A13-25 went from partly to fixed in the second session
+(the lens in a link, below). Behaviour tests: `scripts/qa/flows/audit-shell-features.mjs`, 12 flows, all pass. Six
+requests to this package answered; three written to others. My test server is stopped.
+
+## Second session (08:47–08:54 UTC)
+- Took up from the record above: nothing was in progress; the only open finding was A13-25 (partly). Requests to
+  this package: no new ones; sem has answered `sem--shell-features--A13-25.md` (/meaning declines the lens in one
+  plain line); the palette still has no setter for its words (A10a-22 point 2 waits).
+- Coordinator follow-up "Reset settings" (A7b-08): already in `RouteError.tsx` since 07:41; re-checked on today's tree
+  (flow `audit-A7b-08-reset-settings` passes). me-data can close A7b-08.
+- **A13-25 → fixed**: the lens travels in a link (`TimeLens.tsx`). `<LensBanner/>` has "Copy link with this period"
+  ("Copy link" on phones; the page's address with `?lens=1968..1969`, months `1968-03..1969-08`, days, open ends
+  `1970..` / `..1969`, one year `1968`). Opening such an address sets the lens, takes the parameter out of the address
+  (replace), and a note under the header says "The link set the time lens to 1968 – 1969." with Undo (earlier lens or
+  all years) and ×; an unreadable value is said and changes nothing. Pages' own addresses are not rewritten. Back
+  undoing a change of period and a tab-only lens stay with A3a-19 (shared-text) — note
+  `requests/shared-text--shell-features--A3a-19.md`.
+- Checked: production build in the scratch folder on :5512; flow `audit-A13-25-lens-in-link` (desktop and
+  `--mobile`), all 12 flows of the file pass (08:51 UTC); screenshots at 1440, 375 and 320 px (note and banner
+  controls 44 px on phones); `npx tsc --noEmit -p .` 0 errors (08:51 UTC).
 
 ## Done
 - **Time lens** (`src/features/shell/TimeLens.tsx`), all fixed:
@@ -54,8 +73,8 @@ written to others. My test server is stopped.
   eyebrow and heading), "Did you mean Bg. 2.13?" for an address that reads as a reference (search's `parseRef` /
   `resolveRef` against `vani-refs.json`), Go home, Search the corpus (⌘K hint kept), four ways to start from. The
   unused `ComingUp` is gone.
-- **A13-25 partly**: two taps and stays done here; `/search` already honours the lens (A3a-05, search). Left: the
-  address (A3a-19, shared-text) and `/meaning` (request to sem).
+- **A13-25 fixed** (second session): two taps and stays; the lens in a link (Copy link / opening sets it, Undo);
+  `/search` honours the lens (A3a-05, search); `/meaning` declines it in one line (sem).
 - **A9c-12 deferred**: nothing in this package's files. Plan: fonts → A9c-03 (design-css); chunk group and a sign-in
   stylesheet → v-atlas's `vite.config.ts` (A15-01, owner's yes needed); the second router and the Supabase client are
   gate files (owner).
@@ -83,7 +102,8 @@ written to others. My test server is stopped.
     LetterPage from `App.tsx` grows the chunk list 221 → 242 (21 shared chunks split off `Site.js`, 625 → 390 KB; all
     JS +15 KB), which fails the request's own check. `App.tsx` is unchanged. It can go in as written with A15-01's chunk
     groups (owner's yes), or start the page from the top of `src/components/Site.tsx` without a chunk change.
-- Written: `sem--shell-features--A13-25.md` (/meaning and the time lens).
+- Written: `sem--shell-features--A13-25.md` (/meaning and the time lens; answered: declined and said);
+  `shared-text--shell-features--A3a-19.md` (the lens in a link is in; Back-undo and a tab-only lens left to them).
 - Used by others already: `SelectionToolbar.tsx` (highlights) imports `usePageKeys` and `useShortcutPrefs`.
 
 ## Checks
@@ -103,6 +123,6 @@ written to others. My test server is stopped.
   question names nothing inside on the standalone screen.
 
 ## Ideas for later
-- Carry the lens in the address once A3a-19 settles the store; a "Copy link with this period" in the lens banner.
+- Back undoing a change of period (Apply pushing a history entry) with A3a-19 (store.ts).
 - The palette opening with words (A10a-22 point 2), and the same "Did you mean" on the verse page's own not-found.
 - A9c-22 together with A15-01's chunk groups.
