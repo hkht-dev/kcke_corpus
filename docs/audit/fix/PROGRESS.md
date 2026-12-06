@@ -1,6 +1,6 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 10:38 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 15:17 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
 **730 findings: 574 fixed, 72 partly, 27 need the owner, 14 upstream, 43 deferred, 0 left as they are, 0 not reproduced, 0 open (658 closed, 90 %).**
 
@@ -59,7 +59,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | sync | 12 | 7 | 4 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:13 |
 | docs-records | 41 | 39 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 09:00 |
 | docs-guides | 9 | 7 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | handed back 06 Dec 08:51 |
-| upstream | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | handed back 06 Dec 09:00 |
+| upstream | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | handed back 06 Dec 15:13 |
 | fidelity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 06:37 |
 | ask | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:07 |
 | plans | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:12 |
@@ -105,7 +105,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **sync** — 7 fixed, 4 partly (A10e-04 waits kg-atlas gone.json and upstream id maps; A8b-24 pipeline hideKeys + owner confirms two accepted privacy cases; A10c-08 owner's SOURCE_REPO_TOKEN + SYNC_SCHEDULE=on; A6b-04 next sync rewrites both SOURCE records), 1 deferred (A10e-14); docs/DATA_PIPELINE.md request to docs-guides open
 - **docs-records** — second run: hand-backs of 15 packages folded into tracker and status report, figures checked in data; rows 4.2/10.5/13.x/15.2 and SEM_NOTES verified; stopped on call before 60 min, later second runs not yet folded
 - **docs-guides** — second run: SEM_NOTES.md brought to sem's audit build and checked against public/index/sem of 08:25 (x11 fixed); A10c-16 answered by the generated KG_PIPELINE.md; kg-generator request on pipeline_doc.py wording routed to the coordinator; 18 fixed, 2 needs-owner
-- **upstream** — Final run done: docs/UPSTREAM_REPORT.md folds in all 13 upstream-marked findings (§8 table) and the source part of 5 requests and ~25 other findings (§§6.6-6.13, §7 pastime figures 16,564/108 at de5f924fa); A8b-03 re-marked (7,727 local paths after the 08:03 stage-4 sync). scripts/overrides edits prepared in scratch b/upstream/overrides (RELEASE15_CUT never appeared): see hand-back.
+- **upstream** — Third run: §§ 6.8-6.9 added to source_errata.json (127 units, 167 places, exit 0); checker gains link-code scan (--scan 78 hits, 0 not listed) and --status --missing (0); report intro, § 7 U16, § 9 updated; A12-06 (now upstream) folded into § 6.4 and § 8 (14 findings)
 - **fidelity** — U16 partly: four source-fidelity checks in scripts/qa/fidelity/ (verses, prose pass; letters fail — 680 'P.S.' labels run into the next word, request to letters-people; songs fail — 1 stanza, request to songs); release-ops to run them as a release stage; 4 source faults for docs/UPSTREAM_REPORT.md
 - **ask** — Ask page /ask built (U3): answers only with his passages (books, talks, letters) and questions put to him; secretary letters, other speakers in conversation books and editors' paragraphs left out (his.ts, counted over all letters and chapters); question never stored or sent; flow audit-ask passes desktop+phone twice; Site.tsx, nav.ts, smoke.mjs one-line edits
 - **plans** — U9 parts 2-3 built: /plans (continue where you stopped on every device; reading plans with a pace; next unread), card on /me; synced via existing saved_items rows of kind 'continue', no database change; two-device check against the mock (21 checks) and flows audit-plans (3) pass desktop+phone

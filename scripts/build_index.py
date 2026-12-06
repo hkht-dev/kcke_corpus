@@ -1678,15 +1678,38 @@ _PARENS = re.compile(r"\s*\([^)]*\)?")
 _FILLER = {"others", "other", "etc", "all others", "other trustees", "friends", "boys", "girls", "all", "company", "associates"}
 
 
+# a title before a name ("Mr. Kimmel, Mrs. Kimmel" is a list of two people); a title alone, or the letters after a name
+# ("Mr.", "M.A.", "Ph.D."), is no name
+_LIST_TITLE = re.compile(r"^(?:mr|mrs|ms|miss|dr|prof|sri|srimati|sriman|smt)\.?\s+(?=\S)")
+_LETTERS_ONLY = re.compile(r"^(?:[a-z]{1,3}\.){1,3}$|^(?:mr|mrs|ms|miss|dr|prof|sri|srimati|sriman|smt|esq|jr|sr)\.?$")
+
+
 def _name_like(p):
-    return (1 <= len(p.split()) <= 3 and len(p) >= 3 and not re.search(r"\d|\.\.\.", p)
-            and not (set(re.findall(r"[a-z]+", fold(p))) & _ORG_WORDS))
+    f = fold(p).strip()
+    if _LETTERS_ONLY.match(f) or re.fullmatch(r"(?:[A-Z]{1,5}\.?\s*)+", p.strip()):
+        return False
+    f = _LIST_TITLE.sub("", f)
+    return (1 <= len(p.split()) <= 3 and len(p) >= 3 and not re.search(r"\d|\.\.\.|…", p)
+            and not (set(re.findall(r"[a-z]+", f)) & _ORG_WORDS))
+
+
+def _cut_tail(raw):
+    """(the recipient string is cut by "...", the cut last name without the dots or "" when the cut fell inside its
+    brackets or after a comma) — the source cuts recipient_name at 242 characters."""
+    s = squash(raw or "").rstrip()
+    if not (s.endswith("...") or s.endswith("…")):
+        return False, ""
+    last = re.split(r"\s*(?:,|\band\b|&)\s*", s)[-1]
+    if "(" in last:
+        return True, ""                  # "Lilasakti (Linda Forkas...": the name stands whole before the brackets
+    return True, last.rstrip(".… ").strip()
 
 
 def person_parts(raw, known=None):
     """Split a recipient string into individual names when it is clearly a list of people. With `known` (identity keys
     of people named elsewhere): a line that also holds an office, a group or an address ("ISKCON Calcutta, Subala,
-    Madhudvisa, …", "Name, 1234 Street, Los Angeles") gives the names of the people it lists, if any."""
+    Madhudvisa, …", "Name, 1234 Street, Los Angeles") gives the names of the people it lists, if any. A list cut by
+    "..." is read without the cut last name (cut_list_more() completes it from the address)."""
     s = squash(raw or "")
     s = re.split(r"\s+[—–]\s+", s)[0].strip(" ,;")
     if not s:
@@ -1694,6 +1717,8 @@ def person_parts(raw, known=None):
     plain = squash(_PARENS.sub(" ", s)).strip(" ,;")
     if plain and re.search(r",|\band\b|&", plain):
         parts = [p.strip() for p in re.split(r"\s*(?:,|\band\b|&)\s*", plain) if p.strip()]
+        if _cut_tail(s)[0] and len(parts) > 2 and re.search(r"(?:\.\.\.|…)$", parts[-1]):
+            parts = parts[:-1]
         names = [p for p in parts if fold(p).strip(". ") not in _FILLER]
         if names and len(parts) >= 2 and all(_name_like(p) for p in names):
             return names
@@ -1704,6 +1729,54 @@ def person_parts(raw, known=None):
             if _name_like(parts[0]) and any(re.search(r"\d", p) for p in parts[1:]):
                 return [parts[0]]                  # a name, then the address
     return [s]
+
+
+_ADDR_TITLE = re.compile(r"^(?:(?:sri|srimati|sriman|prabhu|mr|mrs|dr)\.?\s+)+", re.I)
+
+
+def cut_list_more(raw, addr, parts, known):
+    """The names of a recipient list cut by "..." that go on in the address (A2b-25): the cut name completed from it
+    ("Dhru..." → Dhruvananda, "Debaki Dulal ..." → Debaki Dulal Datta); where the address repeats the list after
+    "TO:", the names after the cut one; in a list of "Name (legal name)", the names before the brackets that go on at
+    the head of the address; else the names of the address known elsewhere (`known`)."""
+    cut, tail = _cut_tail(raw)
+    if not cut or not addr:
+        return []
+    have = {compact(person_base(p)) for p in parts}
+    more = []
+
+    def add(nm):
+        nm = squash(_ADDR_TITLE.sub("", nm.strip(" ,;:")))
+        k = compact(person_base(nm))
+        if nm and k and k not in have and _name_like(nm):
+            have.add(k)
+            more.append(nm)
+    head, again = (re.split(r"\bTO\b:?", addr, maxsplit=1) + [""])[:2]
+    again_parts = [squash(x) for x in re.split(r"\s*,\s*", squash(_PARENS.sub(" ", again))) if squash(x)]
+    pieces = [squash(_ADDR_TITLE.sub("", x)) for x in re.split(r"\s*,\s*", squash(_PARENS.sub(" ", addr))) if squash(x)]
+    done = False
+    if len(tail) >= 3:
+        ft = fold(tail)
+        hit = next((j for j, x in enumerate(again_parts) if fold(x).startswith(ft) and len(x) > len(tail)), None)
+        if hit is not None and again_parts and compact(person_base(again_parts[0])) == compact(person_base(parts[0])):
+            for x in again_parts[hit:]:          # the address repeats the list: the cut name and those after it
+                add(x)
+            done = True
+        else:
+            m = re.search(r"(?<![\w-])%s[\w-]*(?:\s+[A-Z][\w-]*)?" % re.escape(tail), addr)
+            if m and len(m.group(0).rstrip()) > len(tail):
+                add(m.group(0))                  # the cut name, completed
+    if not done and "(" in raw:
+        named = re.findall(r"([A-Z][\w-]*(?:\s+[A-Z][\w-]*)?)\s*\(", head)
+        if named:
+            for nm in named:                     # "Santanandi (Stephani Swartz), Vikramini (…)": the names before the brackets
+                add(nm)
+            done = True
+    if not done:
+        for x in pieces:
+            if _name_like(x) and compact(person_base(x)) in known:
+                add(x)
+    return more
 
 
 def person_base(name):
@@ -1831,6 +1904,137 @@ def list_mirror():
             files.append(rel)
     files.sort()
     return files
+
+
+# --------------------------------------------------------------------------- small files for the time and reading pages
+FIRST_YEAR, LAST_YEAR = 1947, 1977      # a file for every year of the collection (dayData.ts FIRST_YEAR / LAST_YEAR)
+_CONVO_LANE = {"room_conversation", "interview", "general_conversation", "discussion", "press_conference"}
+_PARTIAL = re.compile(r"^\d{4}(-\d{2})?$")
+
+
+def lane_of_cat(cat):
+    """laneOfCat() of src/features/timeplace/shared.tsx: 1 classes, 2 morning walks, 3 conversations, 4 other talks."""
+    if cat == "regular_class":
+        return 1
+    if cat == "morning_walk":
+        return 2
+    return 3 if cat in _CONVO_LANE else 4
+
+
+def partial_of(row):
+    """partialDate() of src/features/timeplace/shared.tsx: "yyyy" / "yyyy-mm" of a record dated so far only, else None."""
+    dp = row.get("dp")
+    return dp if not row.get("d") and isinstance(dp, str) and _PARTIAL.match(dp) else None
+
+
+def time_files(lecture_rows, letter_rows, days_out):
+    """A9c-08 (shapes agreed in docs/audit/fix/requests/index-a--timeplace-days--A9c-08.md; read by
+    src/features/timeplace/dayData.ts when manifest.json says timeFiles: 1): days/<yyyy>.json, onthisday/<mm-dd>.json,
+    counts.json and timeline.json. Every record in them is its row of lectures.json / letters.json exactly."""
+    lrow = {r["id"]: r for r in lecture_rows}
+    trow = {r["id"]: r for r in letter_rows}
+    years = {str(y): {} for y in range(FIRST_YEAR, LAST_YEAR + 1)}
+    by_md = defaultdict(dict)
+    by_day, by_md_n, by_year = {}, defaultdict(lambda: [0, 0]), {y: [0, 0, 0, 0, 0] for y in years}
+    for d, e in days_out.items():                  # every full date, in order
+        o = {}
+        if e.get("L"):
+            o["L"] = [lrow[i] for i in e["L"]]
+        if e.get("T"):
+            o["T"] = [trow[i] for i in e["T"]]
+        if e.get("place"):
+            o["place"] = e["place"]
+        years.setdefault(d[:4], {})[d] = o
+        by_md[d[5:]][d[:4]] = o
+        ids = set(e.get("L") or [])
+        talks = sum(1 for i in e.get("L") or [] if lrow[i].get("dupOf") not in ids)   # a second file of a recording listed the same day: once
+        by_day[d] = [talks, len(e.get("T") or [])]
+        c = by_md_n[d[5:]]
+        c[0] += talks + by_day[d][1]
+        c[1] += 1
+    partial = defaultdict(lambda: {"L": [], "T": []})
+    for kind, rows in (("L", lecture_rows), ("T", letter_rows)):
+        for r in rows:
+            p = partial_of(r)
+            if p:
+                partial[p][kind].append(r)
+    for p in sorted(partial):
+        o = {k: sorted(v, key=lambda r: r["id"]) for k, v in partial[p].items() if v}
+        years.setdefault(p[:4], {})[p] = o
+    # the timeline: one row per letter and recording (no second file of a recording) with a full date of the years of
+    # the collection, or a date of a month or a year only; byYear counts the full dates by lane
+    timeline, undated = [], [0, 0]
+    for kind, rows in (("L", lecture_rows), ("T", letter_rows)):
+        for r in rows:
+            if kind == "L" and r.get("dupOf"):
+                continue
+            date = r["d"] or partial_of(r)
+            if not date:
+                if not r.get("dp"):
+                    undated[0 if kind == "L" else 1] += 1
+                continue
+            if not (FIRST_YEAR <= int(date[:4]) <= LAST_YEAR):
+                continue
+            lane = 0 if kind == "T" else lane_of_cat(r["cat"])
+            if r["d"]:
+                by_year[date[:4]][lane] += 1
+            row = [r["id"], date, lane, r["to"] if kind == "T" else r["t"], r["loc"]]
+            if kind == "L" and r.get("nt") is not None:
+                row.append(r["nt"])
+            timeline.append(row)
+    timeline.sort(key=lambda x: (x[1], x[2], x[0]))
+    for y in sorted(years):
+        write_json("days/%s.json" % y, years[y])
+    md_all = [d.strftime("%m-%d") for d in (datetime.date(2000, 1, 1) + datetime.timedelta(days=i) for i in range(366))]
+    for md in md_all:
+        write_json("onthisday/%s.json" % md, {y: by_md[md][y] for y in sorted(by_md.get(md, {}))})
+    write_json("counts.json", {"byDay": by_day, "byMonthDay": {md: by_md_n[md] for md in sorted(by_md_n)},
+                               "byYear": {y: by_year[y] for y in sorted(by_year)}, "undated": undated})
+    write_json("timeline.json", timeline)
+    return {"yearFiles": len(years), "onThisDayFiles": len(md_all), "days": len(by_day),
+            "datedToAMonthOrAYearOnly": sum(len(v["L"]) + len(v["T"]) for v in partial.values()),
+            "timelineRows": len(timeline), "undated": undated,
+            "withoutATranscript": sum(1 for r in lecture_rows if r.get("nt") is not None)}
+
+
+_STUB_L = ("t", "d", "dp", "loc", "cat", "dupOf")
+_STUB_T = ("to", "d", "dp", "loc", "sn")
+
+
+def reading_files(lecture_rows, letter_rows, shards):
+    """A9c-02 (docs/audit/fix/requests/index-a--shared-text--A9c-02.md): xrefstubs/<shard>.json beside every xref shard —
+    the talks and letters it cites, once, with the fields a citation shows, copied from their rows (a field the row
+    lacks is absent) — and lectures/y/<yyyy>.json, letters/y/<yyyy>.json (+ undated.json): the rows of one year exactly
+    as in the lists, in their order. The year is that of `d`, else `dp`; it is the year the id begins with (any record
+    where it is not is reported)."""
+    lrow = {r["id"]: r for r in lecture_rows}
+    trow = {r["id"]: r for r in letter_rows}
+    for name in sorted(shards):
+        cited = {"L": set(), "T": set()}
+        for es in shards[name].values():
+            for e in es:
+                if e[0] in cited:
+                    cited[e[0]].add(e[1])
+        write_json("xrefstubs/%s.json" % name, {
+            "L": {i: {k: lrow[i][k] for k in _STUB_L if k in lrow[i]} for i in sorted(cited["L"]) if i in lrow},
+            "T": {i: {k: trow[i][k] for k in _STUB_T if k in trow[i]} for i in sorted(cited["T"]) if i in trow}})
+    report = {"xrefStubFiles": len(shards)}
+    for kind, rows, folder in (("lectures", lecture_rows, "lectures/y"), ("letters", letter_rows, "letters/y")):
+        files = {str(y): [] for y in range(FIRST_YEAR, LAST_YEAR + 1)}
+        files["undated"] = []
+        off = []
+        for r in rows:
+            when = r["d"] or r.get("dp") or ""
+            y = when[:4] if re.match(r"^\d{4}", when) else "undated"
+            files.setdefault(y, []).append(r)
+            m = re.match(r"^(\d{2})\d{4}", r["id"]) if kind == "lectures" else re.match(r"^LTR_(\d{4})", r["id"])
+            id_year = (("19" + m.group(1)) if kind == "lectures" else m.group(1)) if m else "undated"
+            if id_year != y:
+                off.append([r["id"], y, id_year])
+        for y in sorted(files):
+            write_json("%s/%s.json" % (folder, y), files[y])
+        report[kind] = {"files": len(files), "yearNotTheIdsYear": off}
+    return report
 
 
 def main():
@@ -2341,10 +2545,9 @@ def main():
         refs.sort(key=order_key)
         raw_to = r["to"] if isinstance(r["to"], str) else ""
         parts = person_parts(raw_to, raw_names)
-        if raw_to.rstrip().endswith("...") and len(parts) > 1:
+        if _cut_tail(raw_to)[0] and len(parts) > 1:
             # the source cuts recipient_name at 242 characters: the names that go on in the address are read from there
-            more = [x.strip() for x in re.split(r"\s*,\s*", squash(_PARENS.sub(" ", r["addr"]))) if x.strip()]
-            parts += [x for x in more if _name_like(x) and compact(person_base(x)) in raw_names and x not in parts]
+            parts += cut_list_more(raw_to, r["addr"], parts, raw_names)
             letters_cut.append(r["id"])
         keys = [person_add(nm, "T", r["id"], d) for nm in parts]
         to_disp = squash(re.split(r"\s+[—–]\s+", raw_to)[0]) or "Unknown"
@@ -2493,6 +2696,22 @@ def main():
         q["whoSlug"] = key_slug.get(k) if k else None
     lecture_date = {r["id"]: r["d"] for r in lecture_rows}
     letter_date = {r["id"]: r["d"] for r in letter_rows}
+    # pages that are not one person's (A2b-14): the reviewed list scripts/overrides/recipient_kinds.json, applied only
+    # while the page still has the name it was reviewed under
+    page_kinds = read_override("recipient_kinds.json").get("pages") or {}
+    page_names = {p["slug"]: p["name"] for p in people.values()}
+    not_persons = {"entries": len(page_kinds), "applied": Counter(), "problems": []}
+    kind_of_page = {}
+    for slug, e in sorted(page_kinds.items()):
+        problem = ("no such page" if slug not in page_names else "not a dict with kind and name" if not isinstance(e, dict)
+                   else "kind not one of office, group, document, unknown: %s" % e.get("kind")
+                   if e.get("kind") not in ("office", "group", "document", "unknown")
+                   else "the page is now “%s”" % page_names[slug] if e.get("name") != page_names[slug] else None)
+        if problem:
+            not_persons["problems"].append({"page": slug, "problem": problem})
+            continue
+        kind_of_page[slug] = e["kind"]
+        not_persons["applied"][e["kind"]] += 1
     people_rows = []
     for key, p in people.items():
         p["T"].sort(key=lambda i: (letter_date.get(i) or "9999", i))
@@ -2500,6 +2719,8 @@ def main():
         # talks are recordings: the second file of a recording the source holds twice (dupOf) is not counted again
         stub = {"slug": p["slug"], "name": p["name"], "letters": len(p["T"]), "talks": len({dup_of.get(i, i) for i in p["L"]}),
                 "first": p["first"], "last": p["last"]}
+        if p["slug"] in kind_of_page:
+            stub["kind"] = kind_of_page[p["slug"]]
         people_rows.append(stub)
         detail = dict(stub)
         detail.update({"letterIds": p["T"], "lectureIds": p["L"],
@@ -2771,6 +2992,9 @@ def main():
         if pick:
             seq.append((d, pick, e["_p"][pick]))
     write_json("days.json", days_out)
+    time_report = time_files(lecture_rows, letter_rows, days_out)
+    reading_report = reading_files(lecture_rows, letter_rows,
+                                   {n: shards.get(n, {}) for n in {xref_shard(v["id"]) for v in verses} | set(shards)})
 
     # A stay = consecutive days with records at one place. It ends when the next record is somewhere else — or when
     # nothing at all is recorded for more than STAY_GAP_DAYS (sparse early years would otherwise look like one long stay).
@@ -2864,6 +3088,20 @@ def main():
         seen_ids[q["id"]] += 1
         if seen_ids[q["id"]] > 1:
             q["id"] = "%s@%s" % (q["id"], q["lec"])
+    # an asker with a person page stands under one spelling in every row: the one the transcripts use most for that
+    # person (with diacritics before without, then the first in order) — not the page name, which for some is taken
+    # from a letter's address without diacritics (letters-people, A10b-07)
+    spellings = defaultdict(Counter)
+    for q in qa_all:
+        if q["whoSlug"]:
+            spellings[q["whoSlug"]][q["who"]] += 1
+    one_who = {k: min(c.items(), key=lambda kv: (-kv[1], not any(ord(ch) > 127 for ch in kv[0]), kv[0]))[0]
+               for k, c in spellings.items()}
+    who_unified = 0
+    for q in qa_all:
+        if q["whoSlug"] and q["who"] != one_who[q["whoSlug"]]:
+            q["who"] = one_who[q["whoSlug"]]
+            who_unified += 1
     qa_by_year = defaultdict(list)
     for q in qa_all:
         qa_by_year[q["d"][:4] if q["d"] else (q["_y"] or "unknown")].append(
@@ -3069,6 +3307,7 @@ def main():
         "letterRecipients": fig(sum(1 for r in people_rows if r["letters"]), "people and bodies to whom at least one letter is addressed"),
         "letterPlaces": fig(sum(1 for r in place_rows if r["letters"]), "places from which at least one letter is headed"),
         "people": fig(len(people_rows), "everyone with a page: recipients of letters and speakers in talks; who is both is counted once"),
+        "persons": fig(sum(1 for r in people_rows if not r.get("kind")), "pages of persons: the people pages less those of offices and firms, groups addressed together, documents and recipients not recorded (reviewed list)"),
         "speakers": fig(sum(1 for r in people_rows if r["talks"]), "people who speak in at least one talk (transcript files)"),
         "books": fig(len(book_rows), "prose books"),
         "bookFiles": fig(prose_totals["files"], "files of the prose books = chapter files + other sections + files that hold only a heading"),
@@ -3125,6 +3364,9 @@ def main():
         # that shows one verse (side panel, verse page, card) reads the file's title unless the chapter stands here
         "chapterTitles": {dk: retitled[dk]["title"] for dk in div_keys if dk in retitled},
         "years": [int(min(all_dates)[:4]), int(max(all_dates)[:4])] if all_dates else [0, 0],
+        # the small files of the time pages (A9c-08) and of the reading pages (A9c-02): the pages read them only when
+        # these say so, and the complete lists before
+        "timeFiles": 1, "xrefStubs": 1, "yearFiles": 1,
     }
     # generatedAt says when the index last CHANGED. The fingerprint covers every file written above and the manifest
     # itself; when it is the one of the previous run, the previous time stands — so a rebuild from unchanged sources
@@ -3167,8 +3409,10 @@ def main():
         "people": {"total": len(people_rows), "recipients": sum(1 for r in people_rows if r["letters"]),
                    "speakers": sum(1 for r in people_rows if r["talks"]), "both": sum(1 for r in people_rows if r["letters"] and r["talks"]),
                    "lettersUnderSeveralPeople": sum(1 for r in letter_rows if r.get("toSlugs")),
-                   "recipientListCutInSource": letters_cut},
+                   "recipientListCutInSource": letters_cut,
+                   "notPersons": dict(not_persons, applied=dict(sorted(not_persons["applied"].items())))},
         "qa": {"total": len(qa_all), "withPersonPage": sum(1 for q in qa_all if q["whoSlug"]), "duplicatesDropped": qa_dupes,
+               "askerSpellingUnified": who_unified,
                "talksWithQa": sum(1 for r in lecture_rows if r["qa"]),
                "endingWithQuestionMark": sum(1 for q in qa_all if q["q"].rstrip(" \"'”’)").endswith("?")),
                "readFrom": "segments[].text: a turn runs from one speaker mark of the transcript to the next",
@@ -3197,6 +3441,7 @@ def main():
         "speakers": {"distinctLabels": len(sp_class), "generic": sum(1 for c in sp_class.values() if c == "generic"),
                      "namedOnceWithoutAPage": {"distinct": len(junk_speakers), "turns": sum(junk_speakers.values()),
                                                "top": junk_speakers.most_common(25)}},
+        "timeFiles": time_report, "readingFiles": reading_report,
         "slokas": sloka_total, "dictWords": len(dic),
         "unresolvedByReason": by_reason,
         # every file of the mirror: the five collections add up to the files shown; nothing is left over
@@ -3305,6 +3550,8 @@ def main():
     for pr in authorship_report["noLongerNeeded"]:
         print("NOTE: authorship list, %s: the file now carries %s (the entry corrected %s) — entry not applied, remove it" % (
             pr["unit"], pr["fileSaysNow"], pr["corrects"]), file=sys.stderr)
+    for pr in not_persons["problems"]:
+        print("WARNING: recipient kinds list, %s: %s — entry not applied" % (pr["page"], pr["problem"]), file=sys.stderr)
     for pr in kinds_report["problems"]:
         print("WARNING: talk kinds list, %s: %s — entry not applied" % (pr["file"], pr["problem"]), file=sys.stderr)
     if errors:
