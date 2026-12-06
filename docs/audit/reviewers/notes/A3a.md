@@ -2,7 +2,9 @@
 
 Reviewed commit `4274632bd` (own server, port 4905). Every time-lens finding was tried once more on the build of
 `c2ee82182` (port 4932) and carries a `recheck` field; row 3.2 is judged against its new text. The timeline code and
-row 3.1 are the same in both commits. Scratch folder `S/agents/A3a/` = `/tmp/claude-0/s/691897617006/scratchpad/audit/agents/A3a/`
+row 3.1 are the same in both commits. Release 14 (`1814c1f3c`) changes only the sign-in page, the page head and the
+manifest (`S/shared/delta/code_r14.diff`: five files, none in this area); rows 3.1 and 3.2 are identical in
+`S/docs-r14/docs/FEATURE_TRACKER.md` (lines 115–116), so everything below also holds for release 14. Scratch folder `S/agents/A3a/` = `/tmp/claude-0/s/691897617006/scratchpad/audit/agents/A3a/`
 (scripts `*.cjs`, results `out/*.json`, screenshots `shots/`, newest build under `shots/new/` and `out/*_new*.json`).
 33 findings: 11 medium, 17 low, 5 ideas; none high or critical.
 

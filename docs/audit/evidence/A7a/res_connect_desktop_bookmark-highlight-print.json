@@ -1,0 +1,165 @@
+{
+ "suite": "connect_desktop_bookmark-highlight-print",
+ "checks": [
+  {
+   "ok": true,
+   "what": "Save marks the song as saved",
+   "got": {
+    "pressed": "true",
+    "label": "Remove bookmark: Gurudeva Krpa Bindu Diya",
+    "text": "Saved",
+    "store": [
+     "vani-prefs",
+     "vani-saved"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "what": "/me lists the saved song with the label “Song” and a link back",
+   "got": {
+    "text": "Gurudeva Krpa Bindu Diya Song · saved 6 Dec 2026",
+    "color": 0,
+    "chips": [
+     "Songs 1"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "what": "the saved item opens the song",
+   "got": "/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA"
+  },
+  {
+   "ok": true,
+   "what": "selecting translation text on a song brings up the highlight toolbar",
+   "got": {
+    "selected": "O lord and master! Please invest me with the power to honor all living beings pr",
+    "toolbar": [
+     "Highlight in saffron",
+     "Highlight in teal",
+     "Highlight in indigo",
+     "Highlight in rose",
+     "Highlight and add a private note",
+     "Copy with citation",
+     "Share as a quote card",
+     "Search the corpus for this"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "what": "the copied citation names the song and the stanza address",
+   "got": "ly then will I sing the holy name in great ecstasy, free of offenses.” — Gurudeva Krpa Bindu Diya, stanzas · http://127.0.0.1:4913/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA#st2"
+  },
+  {
+   "ok": false,
+   "what": "the copied citation says the translation is by an unnamed translator / for reference",
+   "got": "all living beings properly. Only then will I sing the holy name in great ecstasy, free of offenses.” — Gurudeva Krpa Bindu Diya, stanzas · http://127.0.0.1:4913/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA#st2"
+  },
+  {
+   "ok": false,
+   "what": "the highlight is saved (kept on this device)",
+   "got": null
+  },
+  {
+   "ok": false,
+   "what": "after a reload the highlight is painted again on the song page",
+   "got": {
+    "marks": 0,
+    "css": 0
+   }
+  },
+  {
+   "ok": false,
+   "what": "/highlights lists the passage under the song's title",
+   "got": "404 This page is not in the corpus Nothing lives at /highlights. The reference may be mistyped, or the page may have moved. Go home Search the corpus ⌘K OR START FROM Scriptures Talks Letters Explore"
+  },
+  {
+   "ok": true,
+   "what": "print: the stanzas stay, the site frame, the view switch and the stage 4 marker go",
+   "got": {
+    "shell": 0,
+    "toolbar": false,
+    "actions": [
+     "Save",
+     "Sing along",
+     "View source JSON"
+    ],
+    "s4": false,
+    "provenance": true,
+    "provLine": true,
+    "stanzas": 4,
+    "prevNext": true,
+    "crumbs": true,
+    "footer": "\"Texts © The Bhaktivedanta Book Trust International, Inc. Source files are shown unaltered. — Vāṇī Atlas\"",
+    "bg": "rgb(255, 255, 255)",
+    "lyricColor": "rgb(0, 0, 0)"
+   }
+  },
+  {
+   "ok": true,
+   "what": "print: the note about the translation (reference, translator unnamed) is on the printed page",
+   "got": {
+    "line": true,
+    "card": true
+   }
+  },
+  {
+   "ok": false,
+   "what": "print: the footer of a printed SONG does not claim “Texts © The Bhaktivedanta Book Trust International”",
+   "got": "\"Texts © The Bhaktivedanta Book Trust International, Inc. Source files are shown unaltered. — Vāṇī Atlas\""
+  },
+  {
+   "ok": false,
+   "what": "print: the buttons (Save, Sing along, View source JSON) are not printed",
+   "got": [
+    "Save",
+    "Sing along",
+    "View source JSON"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "what": "bookmark button size",
+   "got": {
+    "w": 78,
+    "h": 34
+   }
+  },
+  {
+   "what": "songs violet (rgb 196,163,255) used in the saved row on /me",
+   "got": 0
+  },
+  {
+   "what": "“Copy with citation” puts this on the clipboard",
+   "got": "“O lord and master! Please invest me with the power to honor all living beings properly. Only then will I sing the holy name in great ecstasy, free of offenses.” — Gurudeva Krpa Bindu Diya, stanzas · http://127.0.0.1:4913/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA#st2"
+  },
+  {
+   "what": "how /highlights describes the song passage",
+   "got": ""
+  },
+  {
+   "what": "print view of a song",
+   "got": {
+    "shell": 0,
+    "toolbar": false,
+    "actions": [
+     "Save",
+     "Sing along",
+     "View source JSON"
+    ],
+    "s4": false,
+    "provenance": true,
+    "provLine": true,
+    "stanzas": 4,
+    "prevNext": true,
+    "crumbs": true,
+    "footer": "\"Texts © The Bhaktivedanta Book Trust International, Inc. Source files are shown unaltered. — Vāṇī Atlas\"",
+    "bg": "rgb(255, 255, 255)",
+    "lyricColor": "rgb(0, 0, 0)"
+   }
+  }
+ ]
+}

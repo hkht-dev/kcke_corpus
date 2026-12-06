@@ -1,0 +1,373 @@
+{
+ "suite": "library_desktop",
+ "checks": [
+  {
+   "ok": true,
+   "what": "lede shows 1,566 songs · 10,918 stanzas · 26 songbooks · 93 named authors",
+   "got": "THE VAIṢṆAVA SONGBOOK Songs of the ācāryas Random song 1,566 songs, prayers and praṇāma-mantras in 10,918 stanzas, gathered from 26 songbooks by 93 named authors — the lyrics in transliteration, with a reference translation beside them."
+  },
+  {
+   "ok": true,
+   "what": "three tabs with counts 26 / 93 / 1,566",
+   "got": "Songbooks 26 | Ācāryas 93 | A–Z 1,566"
+  },
+  {
+   "ok": true,
+   "what": "every tab lies inside the screen width",
+   "got": "Songbooks 26: 173–331 of 1440 | Ācāryas 93: 335–472 of 1440 | A–Z 1,566: 476–602 of 1440"
+  },
+  {
+   "ok": true,
+   "what": "songbook cards = 26",
+   "got": 26
+  },
+  {
+   "ok": true,
+   "what": "each songbook card: title and number of songs equal books.json",
+   "got": []
+  },
+  {
+   "ok": true,
+   "what": "Ācāryas tab sets ?by=authors",
+   "got": "http://127.0.0.1:4913/songs?by=authors"
+  },
+  {
+   "ok": true,
+   "what": "author cards = 94 (93 named + “Author not named”)",
+   "got": 94
+  },
+  {
+   "ok": true,
+   "what": "each author card: number of songs equals authors.json",
+   "got": []
+  },
+  {
+   "ok": true,
+   "what": "the group counts add up to 1,566",
+   "got": "ŚRĪLA PRABHUPĀDA · 53 SONGS | GAUḌĪYA ĀCĀRYAS · 1,093 SONGS | SCRIPTURE AND ITS SPEAKERS · 70 SONGS | ĀCĀRYAS OF OTHER SAMPRADĀYAS · 18 SONGS | DEVOTIONAL POETS · 11 SONGS | MODERN DEVOTEES · 2 SONGS | NAMED, NOT YET IDENTIFIED · 5 SONGS | AUTHOR NOT NAMED · 314 SONGS"
+  },
+  {
+   "ok": true,
+   "what": "deep link /songs?by=authors opens the Ācāryas tab",
+   "got": "Ācāryas 93"
+  },
+  {
+   "ok": true,
+   "what": "ArrowRight on the tab list moves to A–Z",
+   "got": {
+    "sel": "A–Z 1,566",
+    "focus": "A–Z 1,566",
+    "url": "?by=az"
+   }
+  },
+  {
+   "ok": true,
+   "what": "A–Z shows “1,566 songs”",
+   "got": "1,566 songs"
+  },
+  {
+   "ok": true,
+   "what": "letter counts equal the index (by title)",
+   "got": []
+  },
+  {
+   "ok": true,
+   "what": "letter K → ?letter=k and “102 songs”",
+   "got": "http://127.0.0.1:4913/songs?by=az&letter=k · 102 songs"
+  },
+  {
+   "ok": true,
+   "what": "mood chip sets ?mood=separation",
+   "got": "http://127.0.0.1:4913/songs?by=az&letter=k&mood=separation"
+  },
+  {
+   "ok": true,
+   "what": "Clear filters restores 1,566 songs",
+   "got": "1,566 songs http://127.0.0.1:4913/songs?by=az"
+  },
+  {
+   "ok": true,
+   "what": "rāga list has 86 rāgas + Any",
+   "got": 87
+  },
+  {
+   "ok": true,
+   "what": "rāga Dhānaśī → 61 songs",
+   "got": "61 songs http://127.0.0.1:4913/songs?by=az&raga=Dhānaśī-rāga"
+  },
+  {
+   "ok": true,
+   "what": "reload keeps the rāga filter (deep link)",
+   "got": "61 songs"
+  },
+  {
+   "ok": true,
+   "what": "By first line sets ?sort=first",
+   "got": "http://127.0.0.1:4913/songs?by=az&sort=first"
+  },
+  {
+   "ok": true,
+   "what": "typing in the search box switches to A–Z and finds “Gurudeva Krpa Bindu Diya” first",
+   "got": {
+    "count": "2 songs",
+    "first": [
+     "Gurudeva Krpa Bindu Diya gurudev! Bhaktivinoda Thakura 4 st.",
+     "Gurudeva! Boro Krpa Kori gurudev! Bhaktivinoda Thakura 4 st."
+    ],
+    "empty": false,
+    "url": "/songs?by=az"
+   }
+  },
+  {
+   "ok": true,
+   "what": "“kṛṣṇa” and “krsna” find the same songs",
+   "got": "197 songs / 197 songs"
+  },
+  {
+   "ok": true,
+   "what": "no result → “No song matches …” message",
+   "got": "No song matches “zzzqqq”. Diacritics are optional — try “krsna” or “gauranga”."
+  },
+  {
+   "ok": true,
+   "what": "<script> input is shown as text, nothing runs",
+   "got": "No song matches “<script>alert(1)</script>”."
+  },
+  {
+   "ok": true,
+   "what": "600-character query: empty state, no error",
+   "got": "0 songs"
+  },
+  {
+   "ok": true,
+   "what": "no sideways scroll with a 600-character query in the empty state",
+   "got": 0
+  },
+  {
+   "ok": true,
+   "what": "a Clear button appears in the search box"
+  },
+  {
+   "ok": true,
+   "what": "Clear empties the box and restores the list",
+   "got": "1,566 songs"
+  },
+  {
+   "ok": false,
+   "what": "the search survives a reload (query in the address)",
+   "got": "http://127.0.0.1:4913/songs?by=az → box “”, 1,566 songs"
+  },
+  {
+   "ok": true,
+   "what": "a row opens its song",
+   "got": "http://127.0.0.1:4913/songs/SONG_NACE_GORA_GUNA_MANI_KEBALA_PREMERA_KHANI"
+  },
+  {
+   "ok": false,
+   "what": "Back returns to the filtered list near the same scroll position",
+   "got": "url http://127.0.0.1:4913/songs?by=az&letter=n · scroll 2400 → 1652"
+  },
+  {
+   "ok": false,
+   "what": "scrolling the A–Z list to its end passes all 1,566 songs",
+   "got": 16
+  },
+  {
+   "ok": true,
+   "what": "Random song opens a song",
+   "got": "http://127.0.0.1:4913/songs/SONG_TUWA_PADE_E_MINOTI_MOR"
+  },
+  {
+   "ok": true,
+   "what": "Back from the random song returns to /songs",
+   "got": "http://127.0.0.1:4913/songs"
+  },
+  {
+   "ok": true,
+   "what": "no console or page errors during the whole pass",
+   "got": []
+  }
+ ],
+ "notes": [
+  {
+   "what": "tabs",
+   "got": [
+    {
+     "text": "Songbooks 26",
+     "sel": "true",
+     "tabindex": "0",
+     "x": 173,
+     "r": 331,
+     "w": 1440
+    },
+    {
+     "text": "Ācāryas 93",
+     "sel": "false",
+     "tabindex": "-1",
+     "x": 335,
+     "r": 472,
+     "w": 1440
+    },
+    {
+     "text": "A–Z 1,566",
+     "sel": "false",
+     "tabindex": "-1",
+     "x": 476,
+     "r": 602,
+     "w": 1440
+    }
+   ]
+  },
+  {
+   "what": "sum of the songbook cards",
+   "got": 1678
+  },
+  {
+   "what": "author names cut off (truncate) at this width",
+   "got": [
+    "A.C. Bhaktivedanta Swami Prabhupada",
+    "Visvanatha Cakravarti Thakura",
+    "Bhaktisiddhanta Sarasvati Thakura",
+    "Lord Sri Caitanya Mahaprabhu"
+   ]
+  },
+  {
+   "what": "author groups",
+   "got": [
+    "ŚRĪLA PRABHUPĀDA · 53 SONGS",
+    "GAUḌĪYA ĀCĀRYAS · 1,093 SONGS",
+    "SCRIPTURE AND ITS SPEAKERS · 70 SONGS",
+    "ĀCĀRYAS OF OTHER SAMPRADĀYAS · 18 SONGS",
+    "DEVOTIONAL POETS · 11 SONGS",
+    "MODERN DEVOTEES · 2 SONGS",
+    "NAMED, NOT YET IDENTIFIED · 5 SONGS",
+    "AUTHOR NOT NAMED · 314 SONGS"
+   ]
+  },
+  {
+   "what": "songs per family in authors.json",
+   "got": {
+    "GAUDIYA_ACHARYA": 1093,
+    "SCRIPTURE": 70,
+    "PRABHUPADA": 53,
+    "OTHER_SAMPRADAYA": 18,
+    "DEVOTIONAL_POET": 11,
+    "MODERN_DEVOTEE": 2,
+    "UNIDENTIFIED": 5,
+    "UNKNOWN": 314
+   }
+  },
+  {
+   "what": "after Back from ?by=authors (tab change uses replace)",
+   "got": "about:blank"
+  },
+  {
+   "what": "letter buttons size",
+   "got": [
+    {
+     "t": "All",
+     "label": null,
+     "dis": false,
+     "h": 32,
+     "w": 42
+    },
+    {
+     "t": "A",
+     "label": "A: 147 songs",
+     "dis": false,
+     "h": 32,
+     "w": 32
+    },
+    {
+     "t": "B",
+     "label": "B: 86 songs",
+     "dis": false,
+     "h": 32,
+     "w": 32
+    }
+   ]
+  },
+  {
+   "what": "letters sum",
+   "got": 1566
+  },
+  {
+   "what": "count with letter K + mood Separation (index says 0)",
+   "got": "0 songs"
+  },
+  {
+   "what": "letters enabled under mood=separation",
+   "got": "AllDIPT"
+  },
+  {
+   "what": "count by first line (2 songs have no first line in the index)",
+   "got": "1,564 songs"
+  },
+  {
+   "what": "first rows by first line",
+   "got": [
+    "A 159",
+    "ā-ota pirīti mūrati-maya sāgara Ā Ota Pirīti Mūrati Maya Sāgara Nayanānanda dāsa (attr.) 4",
+    "abanīka mājhe dekha dona bhā-i Abanika Majhe Dekha Dona Bhai Vrndavana Dasa Thakura 4 st.",
+    "abatāra kaila baḍa baḍa Abatara Kaila Bada Bada Vasudeva Ghosa (attr.) 5 st.",
+    "ābeśe abaśa aṅga dhīre dhīre cale Ābeśe Abaśa Aṅga Dhīre Dhīre Cale Author not named 7 st.",
+    "abhinna madana Abhinna Madana Lakṣmīkānta dāsa (attr.) 4 st.",
+    "ābhīra-pallī-pati-putra-kāntā- Abhista Sucanam Raghunatha Dasa Goswami 13 st.",
+    "abhiṣeke gauracandera ānanda apāra Abhiṣeke Gauracandera Ānanda Apāra Kṛṣṇa dāsa (attr.) 5",
+    "acyutaṃ keśavaṃ rāmanārāyaṇaṃ Achyutastakam Adi Sankaracarya 9 st.",
+    "adatta-pūrva-svapadābja-sauhṛda- Obeisance 17 Sanatana Goswami 7 st.",
+    "ādha ādha aṅga milala rādhā kānu Adha Adha Anga Milala Govinda Dasa Kaviraja 4 st.",
+    "adharaṁ madhuraṁ vadanaṁ madhuraṁ Sri Sri Madhurastakam Vallabhacarya 8 st.",
+    "adhibāsa niśi pohā-ile Adhibāsa Niśi Pohā Ile Narahari dāsa (attr.) 6 st.",
+    "adi-puruṣa iva vaibhava-śalīanucara-varṇita-vīrya-samunnatir ayam udayati vana-malī Adi Pu"
+   ]
+  },
+  {
+   "what": "rows under H by first line: how many read exactly “hari he”",
+   "got": {
+    "shown": 16,
+    "hariHe": 0,
+    "sample": [
+     "hā hā ! prabhu lokanātha rākha pāda-dvandve",
+     "hā hā kabe gaura-nitāi",
+     "hā hā morā gaura-kiśora",
+     "hā hā prabhu ! kara dayā karuṇā tomāra",
+     "haha mora ki chāra adṛṣṭa",
+     "hantāyam adrir abalā hari-dāsa-varyo",
+     "haraye namah krsna yadavaya namah",
+     "hare hare gobinda hare"
+    ]
+   }
+  },
+  {
+   "what": "is the query kept in the address (shareable)?",
+   "got": "http://127.0.0.1:4913/songs?by=az"
+  },
+  {
+   "what": "Devanagari query “भजहू”",
+   "got": {
+    "count": "1 song",
+    "first": [
+     "Bhaja Hu Re Mana bhajahū re mana śrī-nanda-nandana Govinda Dasa Kavira"
+    ],
+    "empty": false,
+    "url": "/songs?by=az"
+   }
+  },
+  {
+   "what": "author query “bhaktivinoda” (index: 318 songs)",
+   "got": "319 songs"
+  },
+  {
+   "what": "deep link /songs?by=az&q=nitai",
+   "got": {
+    "box": "nitai",
+    "count": "19 songs"
+   }
+  },
+  {
+   "what": "failed requests",
+   "got": []
+  }
+ ]
+}

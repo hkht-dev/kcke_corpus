@@ -1,0 +1,251 @@
+{
+ "started": "2026-12-06T01:04:51.320Z",
+ "steps": [
+  {
+   "name": "media: coarse pointer?",
+   "result": {
+    "coarse": true,
+    "hover": false,
+    "w": 375,
+    "h": 812
+   },
+   "ok": true
+  },
+  {
+   "name": "touch selection in the translation → toolbar placement",
+   "result": {
+    "selected": "As the embodied soul continually passes, in this body, from boyhood to",
+    "toolbar": {
+     "x": 14,
+     "y": 444,
+     "w": 280,
+     "h": 44,
+     "side": "below",
+     "vw": 375,
+     "vh": 812
+    },
+    "selection": {
+     "top": 306,
+     "bottom": 403
+    },
+    "tabbarTop": 751,
+    "insideViewport": true,
+    "overlapsSelection": false,
+    "buttons": [
+     "Highlight in saffron [31x35]",
+     "Highlight in teal [31x35]",
+     "Highlight in indigo [31x35]",
+     "Highlight in rose [31x35]",
+     "Highlight and add a private note [35x35]",
+     "Copy with citation [35x35]",
+     "Share as a quote card [35x35]",
+     "Search the corpus for this [35x35]"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "tap a colour (touch) → saved and painted",
+   "result": {
+    "stored": 1,
+    "color": 2,
+    "painted": 1,
+    "barGone": true
+   },
+   "ok": true
+  },
+  {
+   "name": "touch selection low on the screen (near the tab bar) → toolbar placement",
+   "result": {
+    "selection": {
+     "top": 626,
+     "bottom": 745,
+     "text": "Any man who has perfect knowledge of the"
+    },
+    "toolbar": {
+     "x": 42,
+     "y": 553,
+     "w": 282,
+     "h": 45,
+     "side": "above",
+     "vw": 375,
+     "vh": 812
+    },
+    "tabbarTop": 751,
+    "hiddenBehindTabbar": false,
+    "overlapsSelection": false
+   },
+   "ok": true
+  },
+  {
+   "name": "note via touch → popover fits the screen",
+   "result": {
+    "box": {
+     "x": 24,
+     "y": 442,
+     "width": 320,
+     "height": 173.125
+    },
+    "tabbarTop": 751,
+    "fits": true,
+    "controls": [
+     "Saffron highlight [32x36]",
+     "Teal highlight [32x36]",
+     "Indigo highlight [32x36]",
+     "Rose highlight [32x36]",
+     "Copy with citation [36x36]",
+     "Share as a quote card [36x36]",
+     "Delete this highlight [36x36]",
+     "Close [36x36]",
+     "All highlights [90x16]"
+    ],
+    "status": "Saved · private to you",
+    "note": "Phone note",
+    "closedByTapOutside": true,
+    "markers": [
+     "[22x22] x=352 right=374"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "tap a painted highlight → popover",
+   "result": {
+    "open": 0
+   },
+   "ok": true
+  },
+  {
+   "name": "reload → still painted",
+   "result": {
+    "painted": 2,
+    "stored": 2
+   },
+   "ok": true
+  },
+  {
+   "name": "quote card on the phone",
+   "result": {
+    "panel": {
+     "x": 0,
+     "y": 269.875,
+     "width": 375,
+     "height": 542.125
+    },
+    "controls": [
+     "Close share card [36x36] bottom=436",
+     "Folio [56x44] bottom=569",
+     "Aurora [69x44] bottom=569",
+     "Ink [44x44] bottom=569",
+     "1:1 [40x44] bottom=651",
+     "4:5 [46x44] bottom=651",
+     "9:16 [52x44] bottom=651",
+     "Download PNG [333x44] bottom=716",
+     "Copy image [333x44] bottom=768"
+    ],
+    "download": {
+     "suggested": "bg-2-13-purport.png",
+     "bytes": 497259,
+     "file": "/tmp/claude-0/s/691897617006/scratchpad/audit/agents/A1b/downloads/quote-phone-light.png"
+    },
+    "nativeShareButton": 0,
+    "overflow": 0
+   },
+   "ok": true
+  },
+  {
+   "name": "verse share card on the phone",
+   "result": {
+    "menuItems": [
+     "Copy with citation [210x44] left=133 right=343",
+     "Share card [210x44] left=133 right=343",
+     "Embed [210x44] left=133 right=343"
+    ],
+    "controls": [
+     "Close share card [36x36] bottom=428",
+     "Dawn [62x44] bottom=523",
+     "Folio [56x44] bottom=523",
+     "Night [60x44] bottom=523",
+     "4:5 [46x44] bottom=611",
+     "1:1 [40x44] bottom=611",
+     "9:16 [52x44] bottom=611",
+     "checkbox [16x16] bottom=648",
+     "Download PNG [333x44] bottom=718",
+     "Copy image [333x42] bottom=768"
+    ],
+    "previewScale": 0.536,
+    "download": {
+     "suggested": "BG_2_13.png",
+     "bytes": 732449,
+     "file": "/tmp/claude-0/s/691897617006/scratchpad/audit/agents/A1b/downloads/verse-phone-light.png"
+    }
+   },
+   "ok": true
+  },
+  {
+   "name": "/me/highlights at 375: overflow, targets, text sizes",
+   "result": {
+    "overflowPx": 0,
+    "cls": 0,
+    "small": [
+     "All 2 55x32",
+     "Saffron highlights (0) 48x32",
+     "Teal highlights (2) 48x32",
+     "Indigo highlights (0) 48x32",
+     "Rose highlights (0) 48x32",
+     "With notes 1 125x32",
+     "Bg. 2.13 86x29",
+     "Open in context 117x32",
+     "Add note 91x32",
+     "Copy with citation 34x32",
+     "Delete this highlight 34x32",
+     "Open in context#p2 143x32",
+     "Edit 61x32",
+     "Copy with citation 34x32",
+     "Delete this highlight 34x32",
+     "Delete all highlights 147x24"
+    ],
+    "tiny": [],
+    "h1": [
+     "Highlights & notes"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "/me/highlights at 375: edit, delete+undo by touch",
+   "result": {
+    "editOpens": 1,
+    "before": 2,
+    "afterDelete": 1,
+    "afterUndo": 2,
+    "toastBox": {
+     "x": 0,
+     "y": 690,
+     "width": 375,
+     "height": 42
+    },
+    "tabbarTop": 751,
+    "toastAboveTabbar": true
+   },
+   "ok": true
+  },
+  {
+   "name": "Open in context on the phone",
+   "result": {
+    "url": "/verse/BG_2_13#p2",
+    "found": true,
+    "pos": {
+     "top": 243,
+     "bottom": 362,
+     "vh": 812
+    },
+    "inViewport": true
+   },
+   "ok": true
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failed": []
+}

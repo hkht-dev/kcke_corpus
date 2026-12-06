@@ -1,4 +1,4 @@
-crawl records 1500 · summary yes · supplementary records 187
+crawl records 1500 · summary yes · supplementary records 213
 summary: {"summary": true, "pages": 1500, "queueLeft": 7805, "minutes": 59, "notFollowedBecauseOfCap": {"/lectures/:id": 1160, "/verse/:id": 838, "/people/:slug": 82, "/letters/:id": 677, "/dictionary/:word": 229, "/day/:date": 645, "/songs/books/:id": 1, "/knowledge/domain/:slug": 9, "/knowledge/concept/:id": 682, "/places/:slug": 87, "/journeys/:slug": 46, "/source/*": 112, "/pipeline/:collection": 11, "/read/:book/:divKey": 270, "/stage4/:kind/:id": 80, "/constellation/:kind/:id": 8, "/books/:code/:stem": 362, "/songs/:id": 376}, "patternsNeverReached": ["/explore/constellation", "/explore/constellation/:id", "/login", "/admin/access", "/embed/verse/:id", "/embed/letter/:id", "/embed/talk/:id", "/embed/today", "/embed/daily-verse", "/songs/authors/:id"]}
 
 == route patterns: visits in the crawl, least click depth from /, linked from (main area of which page types)
@@ -6,26 +6,26 @@ summary: {"summary": true, "pages": 1500, "queueLeft": 7805, "minutes": 59, "not
 /read                                visits    1  depth 1     shell  page-links from  9 page types: /verse/:id, /read/:book/:divKey, /compare/:id, (no route), /read/:book, /, /me, /books, /me/highlights
 /read/:book                          visits    5  depth 2            page-links from  7 page types: /verse/:id, /read/:book/:divKey, /dictionary/:word, /knowledge/concept/:id, /about, /me, /read
 /read/:book/:divKey                  visits   25  depth 2            page-links from  4 page types: /verse/:id, /read/:book/:divKey, /read/:book, /explore/heat
-/verse/:id                           visits   25  depth 1            page-links from 34 page types: /verse/:id, /lectures/:id, /read/:book/:divKey, /dictionary/:word, /knowledge/concept/:id, /knowledge/analogies/:shard, /knowledge/questions/:shard, /knowledge/chains/:shard, /compare/:id, /knowledge/instructions/:shard, /knowledge/refuted/:shard, /knowledge/stories/:shard …
+/verse/:id                           visits   25  depth 1            page-links from 36 page types: /lectures/:id, /verse/:id, /read/:book/:divKey, /dictionary/:word, /knowledge/concept/:id, /knowledge/analogies/:shard, /knowledge/questions/:shard, /knowledge/chains/:shard, /compare/:id, /knowledge/instructions/:shard, /knowledge/refuted/:shard, /knowledge/stories/:shard …
 /compare/:id                         visits   18  depth 2            page-links from  1 page types: /verse/:id
 /books                               visits    1  depth 1     shell  page-links from  5 page types: /books/:code/:stem, /books/:code, /, /me, /read
 /books/:code                         visits   18  depth 2            page-links from  4 page types: /books/:code/:stem, /knowledge/concept/:id, /about, /books
-/books/:code/:stem                   visits   25  depth 2            page-links from 23 page types: /books/:code/:stem, /knowledge/domain/:slug, /knowledge/concept/:id, /knowledge/analogies/:shard, /books/:code, /knowledge/chains/:shard, /knowledge/stories/:shard, /knowledge/refuted/:shard, /verse/:id, /constellation/:kind/:id, /knowledge/instructions/:shard, /constellation …
+/books/:code/:stem                   visits   25  depth 2            page-links from 24 page types: /books/:code/:stem, /knowledge/domain/:slug, /knowledge/concept/:id, /knowledge/analogies/:shard, /books/:code, /knowledge/chains/:shard, /knowledge/stories/:shard, /knowledge/refuted/:shard, /verse/:id, /constellation/:kind/:id, /knowledge/instructions/:shard, /constellation …
 /lectures                            visits  289  depth 1     shell  page-links from  7 page types: /lectures/:id, /places/:slug, (no route), /about, /, /me, /explore/trends
 /lectures/:id                        visits   25  depth 2            page-links from 37 page types: /lectures, /timeline, /lectures/:id, /verse/:id, /people/:slug, /knowledge/domain/:slug, /knowledge/concept/:id, /knowledge/analogies/:shard, /knowledge/instructions/:shard, /knowledge/stories/:shard, /places/:slug, /knowledge/questions/:shard …
 /qa                                  visits    1  depth 1     shell  page-links from  3 page types: /lectures, /, /knowledge/asked
 /letters                             visits  242  depth 1     shell  page-links from 10 page types: /timeline, /letters/:id, /people/:slug, /places/:slug, (no route), /about, /, /me, /people, /explore/trends
-/letters/:id                         visits   25  depth 2            page-links from 31 page types: /letters, /timeline, /letters/:id, /knowledge/domain/:slug, /knowledge/concept/:id, /journeys/:slug, /day/:date, /today, /places/:slug, /people/:slug, /lectures/:id, /knowledge/refuted/:shard …
+/letters/:id                         visits   25  depth 2            page-links from 31 page types: /letters, /timeline, /letters/:id, /knowledge/domain/:slug, /knowledge/concept/:id, /journeys/:slug, /day/:date, /lectures/:id, /today, /places/:slug, /people/:slug, /knowledge/refuted/:shard …
 /people                              visits    1  depth 1     shell  page-links from  4 page types: /letters, /people/:slug, /, /people/network
-/people/:slug                        visits   25  depth 2            page-links from  9 page types: /letters, /letters/:id, /day/:date, /lectures/:id, /constellation/:kind/:id, /qa, /people, /people/network, /knowledge/asked
+/people/:slug                        visits   25  depth 2            page-links from  9 page types: /letters, /letters/:id, /lectures/:id, /day/:date, /constellation/:kind/:id, /qa, /people, /people/network, /knowledge/asked
 /people/network                      visits    1  depth 1     shell  page-links from  4 page types: /constellation/:kind/:id, /constellation, /explore/constellation, /explore/constellation/:id
 /constellation                       visits    1  depth 1     shell  page-links from  7 page types: /explore, /people/network, /explore/atlas, /explore/heat, /explore/trends, /explore/flows, /explore/words
 /constellation/:kind/:id             visits   25  depth 2            page-links from  3 page types: /verse/:id, /constellation, /explore/constellation
 /timeline                            visits  194  depth 1     shell  page-links from  5 page types: /globe, /day/:date, /places/:slug, /, /explore/trends
 /globe                               visits   40  depth 1     shell  page-links from  5 page types: /lectures, /day/:date, /places/:slug, /, /places
 /places                              visits    1  depth 1     shell  page-links from  2 page types: /places/:slug, /globe
-/places/:slug                        visits   25  depth 2            page-links from 12 page types: /letters, /lectures/:id, /people/:slug, /places/:slug, /journeys/:slug, /day/:date, /letters/:id, /today, /globe, /constellation/:kind/:id, /places, /knowledge/asked
-/day/:date                           visits   25  depth 2            page-links from 10 page types: /letters, /lectures/:id, /people/:slug, /day/:date, /places/:slug, /letters/:id, /today, /globe, /embed/today, /
+/places/:slug                        visits   25  depth 2            page-links from 12 page types: /letters, /lectures/:id, /letters/:id, /people/:slug, /places/:slug, /journeys/:slug, /day/:date, /today, /globe, /constellation/:kind/:id, /places, /knowledge/asked
+/day/:date                           visits   25  depth 2            page-links from 10 page types: /letters, /lectures/:id, /letters/:id, /people/:slug, /day/:date, /places/:slug, /today, /globe, /embed/today, /
 /today                               visits   19  depth 1     shell  page-links from  3 page types: /day/:date, /, /embed/today
 /explore                             visits    1  depth 1     shell  page-links from  7 page types: (no route), /, /explore/atlas, /explore/heat, /explore/trends, /explore/flows, /explore/words
 /explore/atlas                       visits    1  depth 2            page-links from  6 page types: /explore, /explore/atlas, /explore/heat, /explore/trends, /explore/flows, /explore/words
@@ -41,10 +41,10 @@ summary: {"summary": true, "pages": 1500, "queueLeft": 7805, "minutes": 59, "not
 /search                              visits    1  depth 1     shell  page-links from  1 page types: /meaning
 /meaning                             visits    1  depth 1     shell  page-links from  2 page types: /verse/:id, /books/:code/:stem
 /source                              visits    1  depth 1     shell  page-links from  4 page types: /source/*, /about, /whats-new, /open-data
-/source/*                            visits   25  depth 2            page-links from 12 page types: /verse/:id, /lectures/:id, /songs/:id, /source/*, /letters/:id, /books/:code/:stem, /day/:date, /stage4/:kind/:id, /compare/:id, /source, /about, /whats-new
+/source/*                            visits   25  depth 2            page-links from 12 page types: /lectures/:id, /songs/:id, /verse/:id, /letters/:id, /stage4/:kind/:id, /source/*, /books/:code/:stem, /day/:date, /compare/:id, /source, /about, /whats-new
 /whats-new                           visits    1  depth 1     shell  page-links from  3 page types: /about, /, /open-data
 /open-data                           visits    1  depth 1     shell  page-links from  3 page types: /dictionary/:word, /about, /explore/trends
-/about                               visits    1  depth 1     shell  page-links from  5 page types: /verse/:id, /lectures/:id, /letters/:id, /books/:code/:stem, /explore/trends
+/about                               visits    1  depth 1     shell  page-links from  5 page types: /lectures/:id, /verse/:id, /letters/:id, /books/:code/:stem, /explore/trends
 /me                                  visits    1  depth 1     shell  page-links from  1 page types: /login
 /me/highlights                       visits    1  depth 1     shell  page-links from  0 page types: 
 /login                               visits    0  depth None         page-links from  0 page types: 
@@ -60,8 +60,8 @@ summary: {"summary": true, "pages": 1500, "queueLeft": 7805, "minutes": 59, "not
 /knowledge                           visits    1  depth 1     shell  page-links from 21 page types: /knowledge/atlas, /knowledge/domain/:slug, /knowledge/concept/:id, /knowledge/analogies/:shard, /knowledge/questions/:shard, /knowledge/refuted/:shard, /knowledge/chains/:shard, /knowledge/instructions/:shard, /knowledge/stories/:shard, /knowledge/unit/:kind/:id, /, /knowledge/browse …
 /knowledge/atlas                     visits   26  depth 1     shell  page-links from  3 page types: /knowledge/concept/:id, /, /knowledge
 /knowledge/concept/:id               visits   25  depth 2            page-links from 19 page types: /knowledge/domain/:slug, /knowledge/concept/:id, /knowledge/analogies/:shard, /knowledge/questions/:shard, /knowledge/refuted/:shard, /knowledge/instructions/:shard, /knowledge/stories/:shard, /knowledge/atlas, /knowledge/chains/:shard, /knowledge/unit/:kind/:id, /knowledge, /knowledge/questions …
-/knowledge/domain/:slug              visits   25  depth 2            page-links from  7 page types: /knowledge/domain/:slug, /knowledge/concept/:id, /knowledge/atlas, /knowledge/unit/:kind/:id, /knowledge, /knowledge/time, /letters/:id
-/knowledge/review                    visits    1  depth 1     shell  page-links from  2 page types: /knowledge, /pipeline
+/knowledge/domain/:slug              visits   25  depth 2            page-links from  7 page types: /knowledge/domain/:slug, /knowledge/concept/:id, /knowledge/atlas, /knowledge/unit/:kind/:id, /letters/:id, /knowledge, /knowledge/time
+/knowledge/review                    visits    1  depth 1     shell  page-links from  3 page types: /knowledge, /pipeline, /pipeline/:collection
 /knowledge/browse                    visits    1  depth 1     shell  page-links from 12 page types: /knowledge/analogies/:shard, /knowledge/questions/:shard, /knowledge/refuted/:shard, /knowledge/chains/:shard, /knowledge/instructions/:shard, /knowledge/stories/:shard, /knowledge/questions, /knowledge/analogies, /knowledge/refuted, /knowledge/chains, /knowledge/instructions, /knowledge/stories
 /knowledge/asked                     visits    1  depth 1     shell  page-links from  1 page types: /knowledge
 /knowledge/time                      visits    1  depth 1     shell  page-links from  1 page types: /knowledge
@@ -78,13 +78,13 @@ summary: {"summary": true, "pages": 1500, "queueLeft": 7805, "minutes": 59, "not
 /knowledge/instructions/:shard       visits   25  depth 2            page-links from  4 page types: /knowledge/domain/:slug, /knowledge/instructions/:shard, /knowledge/browse, /knowledge/instructions
 /knowledge/stories                   visits    1  depth 1     shell  page-links from  4 page types: /knowledge/stories/:shard, /knowledge, /knowledge/browse, /knowledge/stories
 /knowledge/stories/:shard            visits   25  depth 2            page-links from  4 page types: /knowledge/domain/:slug, /knowledge/stories/:shard, /knowledge/browse, /knowledge/stories
-/songs                               visits    2  depth 1     shell  page-links from  4 page types: /songs/:id, /songs/books/:id, /, /songs/authors/:id
+/songs                               visits    2  depth 1     shell  page-links from  4 page types: /songs/:id, /songs/books/:id, /songs/authors/:id, /
 /songs/books/:id                     visits   25  depth 2            page-links from  2 page types: /songs/:id, /songs
-/songs/authors/:id                   visits    0  depth None         page-links from  1 page types: /songs/:id
-/songs/:id                           visits   25  depth 3            page-links from  6 page types: /songs/:id, /songs/books/:id, /pipeline/:collection, /songs/authors/:id, /, /search
-/pipeline                            visits    1  depth 1     shell  page-links from  4 page types: /pipeline/:collection, /stage4/:kind/:id, /knowledge/review, /
+/songs/authors/:id                   visits    0  depth None         page-links from  2 page types: /songs/:id, /songs
+/songs/:id                           visits   25  depth 3            page-links from  8 page types: /songs/:id, /songs/books/:id, /pipeline/:collection, /songs/authors/:id, /, /search, /songs, /stage4/:kind/:id
+/pipeline                            visits    1  depth 1     shell  page-links from  4 page types: /stage4/:kind/:id, /pipeline/:collection, /knowledge/review, /
 /pipeline/:collection                visits   25  depth 2            page-links from  6 page types: /lectures, /letters, /stage4/:kind/:id, /pipeline/:collection, /people/:slug, /pipeline
-/stage4/:kind/:id                    visits   25  depth 2            page-links from  8 page types: /songs/:id, /verse/:id, /lectures/:id, /source/*, /books/:code/:stem, /letters/:id, /pipeline/:collection, /knowledge/unit/:kind/:id
+/stage4/:kind/:id                    visits   25  depth 2            page-links from  9 page types: /lectures/:id, /songs/:id, /verse/:id, /letters/:id, /source/*, /pipeline/:collection, /books/:code/:stem, /knowledge/unit/:kind/:id, /pipeline
 (no route)                           visits    0  depth None         page-links from  0 page types: 
 
 == pages to re-load before they count as broken: 9
@@ -111,7 +111,7 @@ summary: {"summary": true, "pages": 1500, "queueLeft": 7805, "minutes": 59, "not
 == failed requests: 0, 0 kinds
 
 == external links: 1 hosts
-   nandgramdham.org                            47 links on 1 page types · target {'_blank': 47} · rel {'noopener noreferrer': 47}
+   nandgramdham.org                            50 links on 1 page types · target {'_blank': 50} · rel {'noopener noreferrer': 50}
          ['/songs/SONG_SACIRA_NANDANA_JAGA_JIBANA_SARA?book=SONGBK_SONGS_OF_THE_GAUDIYA_VAISHNAVA_ACARYAS', 'https://nandgramdham.org/songs/sacira-nandana-jaga-jibana-sara/', 'Original page at nandgramdham.org']
          ['/songs/SONG_NITA_I_CAITANYA_DU_I_BHA_I_DAYARA_ABADHI?book=SONGBK_SONGS_OF_THE_GAUDIYA_VAISHNAVA_ACARYAS', 'https://nandgramdham.org/songs/nita-i-caitanya-du-i-bha-i-dayara-abadhi/', 'Original page at nandgramdham.org']
    hrefs that are neither /…, #… nor http(s): {}

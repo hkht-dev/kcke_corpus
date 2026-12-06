@@ -3,8 +3,13 @@
 Reviewed commit `4274632bd` (my server, port 4903). Every finding was tried again on the newest commit `c2ee82182`
 (port 4931) and carries a `recheck` field. Evidence root: `S/agents/A2a/`. Folders whose name ends in `-new`
 (`cls-new`, `list-new`, `talk-new`, `qa-new`, `final-new`) and `cim/` were measured on the new build.
-Result files: `S/findings/A2a.jsonl` (32 lines: 27 findings, 5 ideas), `S/matrix/A2a.jsonl` (rows 11.5, 4.2),
-`S/connections/A2a.jsonl` (3 routes). They are written by `S/agents/A2a/scripts/write_results.py`.
+Release 14 (`1814c1f3c`) changed only the sign-in page and documents: tracker rows 11.5, 4.2 and 2.3 are word for
+word the same in `S/docs-r14/`; the one finding it touches (A2a-10, the figure "3,854 Talks" on the sign-in page) is
+marked "changed at 1814c1f3c".
+Result files: `S/findings/A2a.jsonl` (32 lines: 27 findings, 5 ideas), `S/matrix/A2a.jsonl` (9 lines: my rows 11.5
+and 4.2, and seven lines marked "PARTIAL LINE" for rows of other reviewers of which I checked the talk-page or Q&A
+part: 2.3, 9.3, 14.8, 15.5, 6.4, 3.2, 6.2), `S/connections/A2a.jsonl` (3 routes). They are written by
+`S/agents/A2a/scripts/write_results.py`.
 
 ## (a) What I checked
 
@@ -50,7 +55,7 @@ that show the data faults, phone pages, the new block).
   dialog that keeps the focus inside and returns it on Esc; find-in-talk announces "2 of 41"; no unnamed control
   and no unlabelled field on 99 loads; no sideways scroll at 375 px, also with an 82-character compound.
 - Faults: the sort menus (and the place menu) show no keyboard focus, the Save button only a faint tint (A2a-30);
-  about 75 Tab stops before the first talk (A2a-11); small targets and small chart text on phones (A2a-32).
+  74 Tab presses before the first talk on the new build, 63 after "Skip to content" (A2a-11); small targets and small chart text on phones (A2a-32).
 - Not tested: a screen reader, forced colours, 200 % zoom.
 
 ## (d) Figures measured
@@ -83,8 +88,13 @@ that show the data faults, phone pages, the new block).
 - Every interactive state in light and sepia by eye (the three themes were seen on first paint only).
 - Whether each of the 687 "Class" conversations is a class or not (judged by title only).
 - The person pages, day and place pages beyond "the link opens the right page" (other agents' areas).
-- The meaning index behind "Close in meaning" (only what the block shows on 5 talks).
+- The meaning index behind "Close in meaning" and the page `/meaning` (only what the block shows on 6 talks, 7 loads).
 - Audio: the data has none.
+- The release 14 copy behind the lock (port 4874): not opened; release 14 changed nothing on talk or Q&A pages.
+- Speed as time: I measured layout shift, not loading times (one figure for the longest talk, taken on an idle
+  machine); for times use `S/shared/perf/quiet_new.json`.
+- Tablet width (768 px) was covered by the 99 first-paint loads and the layout-shift runs, not by the behaviour
+  scripts (those ran at 1440 and 375 px).
 
 ## (f) Five upgrade ideas (also in the findings file as `idea`)
 

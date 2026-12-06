@@ -1,0 +1,71 @@
+{
+ "suite": "library2_desktop",
+ "checks": [
+  {
+   "ok": false,
+   "what": "[round 1] search “nitai” (19 songs) → open /songs/SONG_NITAI_GAURA_NAMA → Back: the search is still there",
+   "got": "address while searching /songs?by=az · after Back /songs?by=az · box “” · 1,566 songs"
+  },
+  {
+   "ok": false,
+   "what": "[round 1] Back from a song returns to the same place in the A–Z list",
+   "got": "scrollY 9000 → 1158; the row that was opened (/songs/SONG_ARE_MORA_ARE_MORA_GAURANGA_GOSANI) was at 95px, is now not rendered (outside the window)"
+  },
+  {
+   "ok": true,
+   "what": "scrolling the A–Z list to its end passes all 1,566 songs",
+   "got": 1566
+  },
+  {
+   "ok": true,
+   "what": "[round 1] no console errors",
+   "got": []
+  },
+  {
+   "ok": false,
+   "what": "[round 2] search “nitai” (19 songs) → open /songs/SONG_NITAI_GAURA_NAMA → Back: the search is still there",
+   "got": "address while searching /songs?by=az · after Back /songs?by=az · box “” · 1,566 songs"
+  },
+  {
+   "ok": true,
+   "what": "[round 2] Back from a song returns to the same place in the A–Z list",
+   "got": "scrollY 9000 → 9000; the row that was opened (/songs/SONG_ARE_MORA_ARE_MORA_GAURANGA_GOSANI) was at 95px, is now at 95px"
+  },
+  {
+   "ok": true,
+   "what": "[round 2] no console errors",
+   "got": []
+  }
+ ],
+ "notes": [
+  {
+   "what": "height of the A–Z page in px",
+   "got": 118594
+  },
+  {
+   "what": "“By first line”, letter H: rows that share one first line",
+   "got": [
+    [
+     "hari he",
+     27
+    ],
+    [
+     "hari he!",
+     8
+    ],
+    [
+     "hari hari! āra ki emana daśā haba",
+     3
+    ],
+    [
+     "hari he doyāl mor jaya rādhā-nāth",
+     2
+    ],
+    [
+     "he govinda he gopāla",
+     2
+    ]
+   ]
+  }
+ ]
+}

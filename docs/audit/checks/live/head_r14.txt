@@ -1,0 +1,58 @@
+# Signed-out look at the published page, release 14 — derived facts only (the raw page is not kept: it carries the hosting's statistics token)
+fetched: 2026-12-06 02:25:56 UTC
+status: HTTP/2 200 
+deployment id (first 8 characters): 1e32b151
+header x-robots-tag: noindex, nofollow
+header strict-transport-security: max-age=31536000; includeSubDomains
+header referrer-policy: strict-origin-when-cross-origin
+header x-content-type-options: nosniff
+header cache-control: no-cache, must-revalidate, max-age=0
+header content-security-policy: (absent)
+header x-frame-options: (absent)
+header permissions-policy: (absent)
+header cross-origin-opener-policy: (absent)
+title: Vāṇī Atlas
+meta robots: noindex, nofollow
+meta apple-mobile-web-app-title: Vāṇī Atlas
+meta og:site_name: Vāṇī Atlas
+meta description: A private library, by invitation.
+meta og:title: Vāṇī Atlas
+meta og:description: A private library, by invitation.
+meta og:type: website
+meta twitter:card: summary_large_image
+meta twitter:title: Vāṇī Atlas
+meta twitter:description: A private library, by invitation.
+meta og:image: https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/<project>/<file>.png  (a picture on a public storage host, added by the hosting, not by the application)
+meta twitter:image: https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/<project>/<file>.png  (a picture on a public storage host, added by the hosting, not by the application)
+statistics script of the hosting present: yes — src /__l5e/events.<hash>.js, data-autocapture="1", data-consent="1", carries the published commit id and a context token (not copied)
+hosting badge 'Edit with Lovable' with a link to the project page: yes
+text a visitor's browser gets before any script runs: "Vāṇī Atlas Vāṇī Atlas Loading… Edit with"
+words about the contents in the served HTML: {}
+manifest: {"name": "Vāṇī Atlas", "short_name": "Vāṇī Atlas", "description": "A private library, by invitation.", "categories": ["books", "education", "reference"], "shortcuts": [{"name": "My reading", "url": "/me"}, {"name": "Scriptures", "url": "/read"}]}
+robots.txt (743 bytes):
+    # Vāṇī Atlas — robots.txt
+    # A private library: reading requires sign-in and approval by an administrator.
+    # Every page carries <meta name="robots" content="noindex, nofollow">; crawlers may fetch a page to read that
+    # instruction, and will find only the sign-in page. The data files are not served without an access pass.
+    # (If the library is ever opened to the public: restore "Allow: /" and remove the Disallow lines for the data
+    #  folders — search engines need them to render the pages. scripts/prerender.mjs adds the Sitemap line of an open build.)
+    
+    User-agent: *
+    Disallow: /index/
+    Disallow: /corpus/
+    Disallow: /kg/
+    Disallow: /pagefind/
+    Disallow: /api/
+    Disallow: /admin/
+    Disallow: /embed/
+    Disallow: /me
+    Disallow: /login
+    Disallow: /search
+/og/default.png → 200 text/html; charset=utf-8 14622 bytes
+/og/verse.png → 200 text/html; charset=utf-8 14620 bytes
+/sitemap.xml → 200 text/html; charset=utf-8 14619 bytes
+/index/manifest.json → 401 application/json; charset=utf-8 27 bytes
+/corpus/stage3/manifest.json → 401 application/json; charset=utf-8 27 bytes
+/index/sem/manifest.json → 401 application/json; charset=utf-8 27 bytes
+/kg/manifest.json → 401 application/json; charset=utf-8 27 bytes
+/pagefind/pagefind.js → 200 text/javascript; charset=utf-8 47228 bytes

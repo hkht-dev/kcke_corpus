@@ -1,6 +1,6 @@
 # Reviewer A9a — not finished (latest progress messages)
 
-*Last activity 2026-12-06 02:24:16 UTC. This reviewer had not handed back a closing report when this file was written; its saved findings are in `docs/audit/reviewers/findings/A9a.jsonl`.*
+*Last activity 2026-12-06 02:28:03 UTC. This reviewer had not handed back a closing report when this file was written; its saved findings are in `docs/audit/reviewers/findings/A9a.jsonl`.*
 
 **2026-12-06 01:04:22** — Now the error/not-found sweep (service workers blocked).
 

@@ -1,0 +1,563 @@
+{
+ "suite": "sing_phone",
+ "checks": [
+  {
+   "ok": true,
+   "what": "“Sing along” opens the dialog",
+   "got": "/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA?sing=1"
+  },
+  {
+   "ok": true,
+   "what": "the address gets ?sing=1",
+   "got": "/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA?sing=1"
+  },
+  {
+   "ok": true,
+   "what": "focus moves to the Close button",
+   "got": "Close the sing-along view"
+  },
+  {
+   "ok": true,
+   "what": "the page behind does not scroll",
+   "got": "hidden"
+  },
+  {
+   "ok": false,
+   "what": "sing-along controls are at least 44 px at phone width",
+   "got": [
+    {
+     "label": "Smaller text",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "label": "Larger text",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "label": "Close the sing-along view",
+     "w": 96,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "ok": true,
+   "what": "“Larger text” grows the lyrics in steps up to 1.8×",
+   "got": [
+    23.2,
+    25.5,
+    27.8,
+    30.2,
+    32.5,
+    34.8,
+    37.1,
+    39.4,
+    41.8,
+    41.8,
+    41.8
+   ]
+  },
+  {
+   "ok": true,
+   "what": "at 1.8× no lyric line runs past the screen edge (the dialog cuts sideways overflow off)",
+   "got": {
+    "vw": 375,
+    "clipped": [],
+    "n": 0,
+    "dlgScrollW": 375,
+    "dlgClientW": 375,
+    "overflowX": "hidden"
+   }
+  },
+  {
+   "ok": true,
+   "what": "“Smaller text” stops at 0.7×",
+   "got": "16.2 px"
+  },
+  {
+   "ok": true,
+   "what": "three steps up from the smallest returns to the starting size",
+   "got": 23.2
+  },
+  {
+   "ok": true,
+   "what": "PageDown / ArrowDown scroll the lyrics from the keyboard",
+   "got": {
+    "afterPageDown": 368,
+    "afterArrowDown": 368
+   }
+  },
+  {
+   "ok": false,
+   "what": "Tab stays inside the sing-along dialog (aria-modal)",
+   "got": [
+    "in: Close the sing-along view",
+    "OUTSIDE: Vāṇī Atlas — home",
+    "OUTSIDE: Search ⌘K",
+    "OUTSIDE: What’s new",
+    "OUTSIDE: Scriptures",
+    "OUTSIDE: Books",
+    "OUTSIDE: Songs"
+   ]
+  },
+  {
+   "ok": true,
+   "what": "Esc closes the view and removes ?sing=1",
+   "got": {
+    "dlg": false,
+    "url": "/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA",
+    "focus": "Songs",
+    "bodyOverflow": "",
+    "wl": {
+     "req": 1,
+     "rel": 0,
+     "has": true,
+     "rejected": "NotAllowedError: Wake Lock permission request denied"
+    },
+    "hist": 4
+   }
+  },
+  {
+   "ok": false,
+   "what": "after closing, focus returns to the “Sing along” button",
+   "got": "Songs"
+  },
+  {
+   "ok": true,
+   "what": "the page scrolls again after closing",
+   "got": ""
+  },
+  {
+   "ok": false,
+   "what": "after open → Esc, one press of Back leaves the song (returns to the list it was opened from)",
+   "got": {
+    "url": "/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA",
+    "dlg": false
+   }
+  },
+  {
+   "ok": true,
+   "what": "Back while the view is open closes it and stays on the song",
+   "got": {
+    "url": "/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA",
+    "dlg": false
+   }
+  },
+  {
+   "ok": true,
+   "what": "Forward opens it again",
+   "got": "/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA?sing=1"
+  },
+  {
+   "ok": true,
+   "what": "a reload of …?sing=1 opens the view at the chosen size",
+   "got": 25.52
+  },
+  {
+   "ok": true,
+   "what": "the Close button closes it",
+   "got": "/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA"
+  },
+  {
+   "ok": true,
+   "what": "no console or page errors",
+   "got": []
+  },
+  {
+   "ok": true,
+   "what": "[reduced motion] “Sing along” opens the dialog",
+   "got": "/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA?sing=1"
+  },
+  {
+   "ok": true,
+   "what": "[reduced motion] the address gets ?sing=1",
+   "got": "/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA?sing=1"
+  },
+  {
+   "ok": true,
+   "what": "[reduced motion] focus moves to the Close button",
+   "got": "Close the sing-along view"
+  },
+  {
+   "ok": true,
+   "what": "[reduced motion] the page behind does not scroll",
+   "got": "hidden"
+  },
+  {
+   "ok": false,
+   "what": "[reduced motion] sing-along controls are at least 44 px at phone width",
+   "got": [
+    {
+     "label": "Smaller text",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "label": "Larger text",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "label": "Close the sing-along view",
+     "w": 96,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "ok": true,
+   "what": "[reduced motion] “Larger text” grows the lyrics in steps up to 1.8×",
+   "got": [
+    23.2,
+    25.5,
+    27.8,
+    30.2,
+    32.5,
+    34.8,
+    37.1,
+    39.4,
+    41.8,
+    41.8,
+    41.8
+   ]
+  },
+  {
+   "ok": true,
+   "what": "[reduced motion] at 1.8× no lyric line runs past the screen edge (the dialog cuts sideways overflow off)",
+   "got": {
+    "vw": 375,
+    "clipped": [],
+    "n": 0,
+    "dlgScrollW": 375,
+    "dlgClientW": 375,
+    "overflowX": "hidden"
+   }
+  },
+  {
+   "ok": true,
+   "what": "[reduced motion] “Smaller text” stops at 0.7×",
+   "got": "16.2 px"
+  },
+  {
+   "ok": true,
+   "what": "[reduced motion] three steps up from the smallest returns to the starting size",
+   "got": 23.2
+  },
+  {
+   "ok": true,
+   "what": "[reduced motion] PageDown / ArrowDown scroll the lyrics from the keyboard",
+   "got": {
+    "afterPageDown": 368,
+    "afterArrowDown": 368
+   }
+  },
+  {
+   "ok": false,
+   "what": "[reduced motion] Tab stays inside the sing-along dialog (aria-modal)",
+   "got": [
+    "in: Close the sing-along view",
+    "OUTSIDE: Vāṇī Atlas — home",
+    "OUTSIDE: Search ⌘K",
+    "OUTSIDE: What’s new",
+    "OUTSIDE: Scriptures",
+    "OUTSIDE: Books",
+    "OUTSIDE: Songs"
+   ]
+  },
+  {
+   "ok": true,
+   "what": "[reduced motion] Esc closes the view and removes ?sing=1",
+   "got": {
+    "dlg": false,
+    "url": "/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA",
+    "focus": "Songs",
+    "bodyOverflow": "",
+    "wl": {
+     "req": 1,
+     "rel": 0,
+     "has": true,
+     "rejected": "NotAllowedError: Wake Lock permission request denied"
+    },
+    "hist": 4
+   }
+  },
+  {
+   "ok": false,
+   "what": "[reduced motion] after closing, focus returns to the “Sing along” button",
+   "got": "Songs"
+  },
+  {
+   "ok": true,
+   "what": "[reduced motion] the page scrolls again after closing",
+   "got": ""
+  },
+  {
+   "ok": false,
+   "what": "[reduced motion] after open → Esc, one press of Back leaves the song (returns to the list it was opened from)",
+   "got": {
+    "url": "/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA",
+    "dlg": false
+   }
+  },
+  {
+   "ok": true,
+   "what": "[reduced motion] Back while the view is open closes it and stays on the song",
+   "got": {
+    "url": "/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA",
+    "dlg": false
+   }
+  },
+  {
+   "ok": true,
+   "what": "[reduced motion] Forward opens it again",
+   "got": "/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA?sing=1"
+  },
+  {
+   "ok": true,
+   "what": "[reduced motion] a reload of …?sing=1 opens the view at the chosen size",
+   "got": 25.52
+  },
+  {
+   "ok": true,
+   "what": "[reduced motion] the Close button closes it",
+   "got": "/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA"
+  },
+  {
+   "ok": true,
+   "what": "[reduced motion] no console or page errors",
+   "got": []
+  },
+  {
+   "ok": false,
+   "what": "sing-along at 1.8× (phone): no lyric is cut off at the screen edge — SONG_VILAPA_KUSUMANJALI",
+   "got": {
+    "vw": 375,
+    "clipped": 6,
+    "examples": [
+     {
+      "text": "diśi vidiśi bhayenodghūrṇitābhyāṁ vanāni",
+      "left": -47,
+      "right": 422
+     },
+     {
+      "text": "subhaga-mṛgamadenākhaṇḍa-śubhrāṁśu-vat te",
+      "left": -12,
+      "right": 387
+     },
+     {
+      "text": "kṛṣṇa-vaktrāmbujocchiṣṭaṁ",
+      "left": -11,
+      "right": 386
+     },
+     {
+      "text": "nirmañchayiṣyatitarāṁ lalitā pramodāt",
+      "left": -33,
+      "right": 408
+     }
+    ],
+    "sections": 104,
+    "notes": [],
+    "refrain": 0,
+    "title": "Vilapa Kusumanjali",
+    "titleCut": true
+   }
+  },
+  {
+   "ok": true,
+   "what": "sing-along at 1.8× (phone): no lyric is cut off at the screen edge — SONG_ADI_PURUSA_IVA_VAIBHAVA_SALIANUCARA_VARNITA_VIRYA_SAMUNNATIR_AYAM_UDAYATI_VANA_MALI",
+   "got": {
+    "vw": 375,
+    "clipped": 0,
+    "examples": [],
+    "sections": 3,
+    "notes": [],
+    "refrain": 0,
+    "title": "Adi Puruṣa Iva Vaibhava Śalīanucara Varnita Vīrya Samunnatir Ayam Udayati Vana Malī",
+    "titleCut": true
+   }
+  },
+  {
+   "ok": true,
+   "what": "sing-along at 1.8× (phone): no lyric is cut off at the screen edge — SONG_ABIBEKA_RUPA_GHANA_TAHE_DHIK_ACCHADANA",
+   "got": {
+    "vw": 375,
+    "clipped": 0,
+    "examples": [],
+    "sections": 3,
+    "notes": [],
+    "refrain": 0,
+    "title": "Aviveka Rūpa Ghana Tāhe Dhik Ācchādana",
+    "titleCut": true
+   }
+  },
+  {
+   "ok": true,
+   "what": "sing-along at 1.8× (phone): no lyric is cut off at the screen edge — SONG_ABARA_BALI_YE_SUNA_PARAMA_VACANA",
+   "got": {
+    "vw": 375,
+    "clipped": 0,
+    "examples": [],
+    "sections": 40,
+    "notes": [
+     {
+      "px": 18.792,
+      "text": "The lyric of this stanza is not carried in the corpus file; it is pres"
+     },
+     {
+      "px": 18.792,
+      "text": "The lyric of this stanza is not carried in the corpus file; it is pres"
+     }
+    ],
+    "refrain": 0,
+    "title": "Abara Bali Ye Suna Parama Vacana",
+    "titleCut": true
+   }
+  },
+  {
+   "ok": true,
+   "what": "sing-along at 1.8× (phone): no lyric is cut off at the screen edge — SONG_JAYA_JAYA_GORACANDER_AROTIK",
+   "got": {
+    "vw": 375,
+    "clipped": 0,
+    "examples": [],
+    "sections": 7,
+    "notes": [],
+    "refrain": 4,
+    "title": "Jaya Jaya Goracander Arotik",
+    "titleCut": true
+   }
+  }
+ ],
+ "notes": [
+  {
+   "what": "“Sing along” button size",
+   "got": {
+    "w": 129,
+    "h": 44
+   }
+  },
+  {
+   "what": "dialog facts (font px, colours, controls, wake lock)",
+   "got": {
+    "focus": "Close the sing-along view",
+    "bodyOverflow": "hidden",
+    "modal": "true",
+    "bg": "rgb(10, 11, 20)",
+    "ink": "rgb(243, 239, 230)",
+    "font": 23.2,
+    "z": "80",
+    "wl": {
+     "req": 1,
+     "rel": 0,
+     "has": true,
+     "rejected": "NotAllowedError: Wake Lock permission request denied"
+    },
+    "controls": [
+     {
+      "label": "Smaller text",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Larger text",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Close the sing-along view",
+      "w": 96,
+      "h": 44
+     }
+    ],
+    "stanzaNumPx": 11.6,
+    "title": "Gurudeva Krpa Bindu Diya",
+    "titleCut": true,
+    "anims": 2,
+    "tabbar": {
+     "visible": true,
+     "covered": true
+    }
+   }
+  },
+  {
+   "what": "at the largest size: does “Larger text” say it is at its limit (disabled)?",
+   "got": {
+    "disabled": false,
+    "ariaDisabled": null
+   }
+  },
+  {
+   "what": "smallest lyric size and its stanza number size (px)",
+   "got": {
+    "lyric": 16.24,
+    "stanzaNumber": 8.12
+   }
+  },
+  {
+   "what": "[reduced motion] “Sing along” button size",
+   "got": {
+    "w": 129,
+    "h": 44
+   }
+  },
+  {
+   "what": "[reduced motion] dialog facts (font px, colours, controls, wake lock)",
+   "got": {
+    "focus": "Close the sing-along view",
+    "bodyOverflow": "hidden",
+    "modal": "true",
+    "bg": "rgb(10, 11, 20)",
+    "ink": "rgb(243, 239, 230)",
+    "font": 23.2,
+    "z": "80",
+    "wl": {
+     "req": 1,
+     "rel": 0,
+     "has": true,
+     "rejected": "NotAllowedError: Wake Lock permission request denied"
+    },
+    "controls": [
+     {
+      "label": "Smaller text",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Larger text",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Close the sing-along view",
+      "w": 96,
+      "h": 44
+     }
+    ],
+    "stanzaNumPx": 11.6,
+    "title": "Gurudeva Krpa Bindu Diya",
+    "titleCut": true,
+    "anims": 1,
+    "tabbar": {
+     "visible": true,
+     "covered": true
+    }
+   }
+  },
+  {
+   "what": "[reduced motion] at the largest size: does “Larger text” say it is at its limit (disabled)?",
+   "got": {
+    "disabled": false,
+    "ariaDisabled": null
+   }
+  },
+  {
+   "what": "[reduced motion] smallest lyric size and its stanza number size (px)",
+   "got": {
+    "lyric": 16.24,
+    "stanzaNumber": 8.12
+   }
+  }
+ ]
+}

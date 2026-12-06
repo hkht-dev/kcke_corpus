@@ -1,0 +1,19 @@
+// Lists the emphasis spans the app makes in letters (to tell real italics from a pair of footnote asterisks read as markup).
+const fs = require('fs'), path = require('path');
+const S = require('./sim.cjs'); const D = require('./difflib.cjs');
+const ROOT = '/home/user/kcke_corpus/public/corpus/stage3/letters';
+let files = 0, withAst = 0;
+for (const f of fs.readdirSync(ROOT).sort()) {
+  const raw = JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')); files++;
+  const all = `${raw.body_text ?? ''}\n\n${raw.postscript ?? ''}`;
+  if (!all.includes('*')) continue; withAst++;
+  const p = S.parseLetter(raw);
+  for (const [name, text] of [['body', p.body], ['postscript', p.postscript ?? '']]) {
+    for (const b of S.reflow(text)) for (const l of b.lines) {
+      const m = S.inline(l);
+      for (const x of m.matchAll(/([\s\S]*?)/g)) console.log(`${f.slice(0, -5)}\t${name}\tEM[${x[1].length}]\t${D.unmark(x[1]).slice(0, 140)}`);
+      for (const x of m.matchAll(/([\s\S]*?)/g)) console.log(`${f.slice(0, -5)}\t${name}\tSTRONG[${x[1].length}]\t${D.unmark(x[1]).slice(0, 140)}`);
+    }
+  }
+}
+console.log('files', files, 'with asterisks', withAst);

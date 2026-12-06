@@ -1,0 +1,15 @@
+Release 14 (builders' commit 1814c1f3c, published code 4c23cd2, deployment 1e32b151) — the reviewer's own checks, 02:24–02:28 UTC, 6 Dec 2026
+
+Published site, signed out (no account used):
+- scripts/ops/verify_live.sh 1e32b151            → RESULT: live and locked            (verify_live_r14.txt)
+- scripts/qa/liveprobe.cjs                       → signed-out visitor sees only the sign-in page, no data requested, no errors (liveprobe_r14.txt)
+- page head, manifest, robots.txt, data folders  → head_r14.txt (title "Vāṇī Atlas", description "A private library, by invitation.",
+                                                   data folders 401; still there: preview picture added by the hosting, statistics script of the
+                                                   hosting, no Content-Security-Policy / frame header, manifest categories and shortcuts — finding O-07)
+- sign-in page at 375×812 and 1440×900           → name, sign-in card, "How you get in", nothing about the contents; the hosting's badge no longer
+                                                   covers the e-mail button at 375×812
+
+Local copy of the published code at 4c23cd2, built against the mock login (made-up users only), port 4874:
+- scripts/release/test_server_lock.sh            → RESULT: 56 passed, 0 failed       (server_lock_r14.log)
+- scripts/release/e2e_lock.cjs                   → RESULT: 35 passed, 0 failed       (e2e_lock_r14.log)
+  (the seven checks "without the pass cookie" were run at release 13: 7 passed; not repeated at release 14)
