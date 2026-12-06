@@ -697,3 +697,23 @@ The tracker's "Open decisions" section has the details; the short list:
   `npm ci`, `bun install`, sem's Python packages, lock folder, trailer file); the tree type-checks (0 errors); the
   14.5-catalogues fix is in (qa-flows, 08:28). Release 15 run again from this session; builders restarted for every
   package STATE.md marks at work.
+- **08:55–09:39** — Second account's session, audit build continued. Restarted 14 builders (the 13 STATE.md marked at
+  work + docs-guides' second run) and, as they handed back, a follow-up wave of 11 packages with open requests
+  (highlights, home-journeys-network, palette, design-ui, reader-books, search, letters-people, me-page, shared-text,
+  shared-build, talks-ui), then palette (axe faults) and gate-client (gate files, both lock suites) — 20 at once at the
+  peak. Handed back since 08:50: docs-guides, provenance, timeplace-places, shell-features, shell-header, upstream,
+  docs-records, me-page, palette (twice), highlights, ask (U3: `/ask`, answers only with passages of his books, talks
+  and letters and questions put to him; nothing generated; the question is never stored), plans (U9 2–3: `/plans`,
+  continue where you stopped on every device and reading plans, no database change), lock-server (second run: server
+  188/188, db 119/119, browser 67/67 + 7/7), timeplace-days, qa-flows (8.1-time steadied; 10.3-axe; 16.6-quiet; flows
+  cover 80 of 108 rows), shared-build (offline helper keeps no data after sign-out — four gaps closed), design-ui,
+  home-journeys-network, shared-text, design-css, reader-books, letters-people, gate-client (sign-out tells the
+  offline helper to lock; SVG watermark on the sign-in page; server 188/188, browser 69/69 + 7/7), talks-ui, search.
+  Coordinator: A7b-08, A10b-02 ("Talks & Letters"), A1b-08 closed; the not-found page opens the palette with the
+  address's words (A10a-22 point 2); `docs/RELEASING.md` count corrected (doclint 0); the study-notes flow waits for
+  the fading toolbar. Audit totals at 09:39: 730 findings — 574 fixed, 72 partly, 27 need the owner, 14 upstream,
+  43 deferred, 0 open (90 % closed). **Release 15** run 1 (`db5b37f`, 08:45) stopped by the coordinator in the flows
+  stage (two provenance flows already fixed in the tree); run 2 (`dec79a7`, 09:13) failed one flow (the lens Back flow,
+  then mid-change) — every other stage passed; run 3 (`f80e2e4`, 09:37) running. Source watch restarted (420 s).
+  Held back until the cut (index-b's generator port, upstream's errata list, kg-generator's pipeline_doc sentences)
+  and other coordinator follow-ups: the session's scratch file, now also in §6's list once the cut is made.
