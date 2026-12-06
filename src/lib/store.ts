@@ -122,8 +122,9 @@ function takeStep() {
   const p = pending;
   if (!p) return;
   const st = entry();
-  if (routerKey == null || keyOf(st) !== p.key) { pending = null; return; }     // another page now: no step
-  if (LAYER in st || keyOf(st) !== routerKey) {        // a layer's entry still on top, or the router not there yet
+  // another page now (or the router on its way to one): no step
+  if (routerKey == null || keyOf(st) !== p.key || keyOf(st) !== routerKey) { pending = null; return; }
+  if (LAYER in st) {                                   // a layer's own entry still on top: wait until it has gone
     if (++p.tries > 60) { pending = null; return; }    // (3 s: a layer that stays open keeps the change without a step)
     p.timer = window.setTimeout(takeStep, 50);
     return;
@@ -142,7 +143,9 @@ function takeStep() {
 if (typeof window !== "undefined") {
   useTimeLens.subscribe((s, was) => {
     if (quiet || routerKey == null || (s.from === was.from && s.to === was.to)) return;
-    if (new URLSearchParams(window.location.search).has("lens")) return;     // a shared link's period (TimeLens.tsx)
+    // a change made as the address changes — a shared link's period (TimeLens.tsx replaces the address, then sets the
+    // lens), or a page that moves on and sets the lens — is part of that move, not a step of its own
+    if (keyOf(entry()) !== routerKey || new URLSearchParams(window.location.search).has("lens")) return;
     // several changes in one moment make one step, from the period before the first to the period after the last
     if (pending) window.clearTimeout(pending.timer);
     else pending = { prev: { from: was.from, to: was.to }, next: { from: s.from, to: s.to }, key: keyOf(entry()), tries: 0, timer: 0 };

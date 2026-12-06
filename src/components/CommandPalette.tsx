@@ -54,6 +54,9 @@ type IconKey = "nav" | "verse" | "chapter" | "day" | "person" | "place" | "book"
 type Icon = ComponentType<{ className?: string }>;
 const ICONS: Record<IconKey, Icon> = { nav: ArrowRight, verse: BookOpen, chapter: Library, day: CalendarDays, person: User, place: MapPin, book: BookMarked, talk: MicVocal, letter: Mail, song: Music, search: TextSearch, concept: Lightbulb, journey: Route };
 const KIND_ICON: Record<Kind, IconKey> = { Verse: "verse", Talk: "talk", Letter: "letter", Book: "book", Song: "song" };
+/** A text hit's kind badge stands on the panel's own colour (the chosen row's tint would darken it) with a lighter tint than
+ *  the search page's /15: the verse saffron on that tint is 4.4:1 in the light theme, under 4.5:1 (A11-24). */
+const HIT_TINT: Record<Kind, string> = { Verse: "bg-verses/10", Talk: "bg-lectures/10", Letter: "bg-letters/10", Book: "bg-books/10", Song: "bg-songs/10" };
 const nf = (n: number) => n.toLocaleString("en-US");
 const plural = (n: number, one: string, many: string) => `${nf(n)} ${n === 1 ? one : many}`;
 
@@ -763,8 +766,9 @@ function PaletteDialog() {
           <Command.Input ref={inputRef} value={q} onValueChange={setQ} autoFocus placeholder={phone ? PLACEHOLDER_PHONE : PLACEHOLDER} enterKeyHint="go" autoCapitalize="none"
             className="h-14 w-full min-w-0 bg-transparent text-base text-ink outline-none placeholder:text-faint" />
           <button type="button" onClick={() => setOpen(false)} onKeyDown={ownKeys}
-            // named as it shows: "Esc" beside the word on a wide screen, the cross alone on a phone (WCAG 2.5.3, A11-24)
-            aria-label={phone ? "Close" : "Close (Esc)"} title={phone ? "Close" : "Close (Esc)"}
+            // the name holds what it shows, "Esc" on a wide screen (outside brackets: axe reads a bracketed word as not
+            // part of the name), the cross alone on a phone (WCAG 2.5.3, A11-24)
+            aria-label={phone ? "Close" : "Close, Esc"} title={phone ? "Close" : "Close (Esc)"}
             className="btn btn-ghost btn-icon shrink-0 sm:h-8 sm:w-auto sm:rounded-lg sm:px-1.5">
             <X className="size-5 sm:hidden" aria-hidden />
             <kbd className="kbd hidden sm:inline-flex" aria-hidden>Esc</kbd>
@@ -838,7 +842,7 @@ function PaletteDialog() {
               const sub = [d.meta.date ? fmtDate(d.meta.date, { year: "numeric", month: "short", day: "numeric" }) : "", d.meta.place ?? "", kind === "Verse" || kind === "Book" ? d.meta.sub ?? "" : "", kind === "Song" ? songAuthor(d.meta.author) : ""].filter(Boolean).join(" · ");
               return (
                 <Item key={`hit:${href}:${i}`} value={`hit:${href}:${i}`} onSelect={() => go({ label: d.meta.title || href, sub: sub || KIND_META[kind].label, href, icon: KIND_ICON[kind] })} className={ITEM}>
-                  <span className={cn("mt-0.5 w-[4.25rem] shrink-0 rounded-full border px-1.5 py-0.5 text-center text-xs font-semibold uppercase tracking-wide sm:w-[3.6rem] sm:text-[10px] sm:tracking-wider", KIND_META[kind].badge)}>{KIND_META[kind].label}</span>
+                  <span className="mt-0.5 shrink-0 rounded-full bg-surface"><span className={cn("block w-[4.25rem] rounded-full border px-1.5 py-0.5 text-center text-xs font-semibold uppercase tracking-wide sm:w-[3.6rem] sm:text-[10px] sm:tracking-wider", KIND_META[kind].badge, HIT_TINT[kind])}>{KIND_META[kind].label}</span></span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline gap-2">
                       <span className="truncate font-medium text-ink">{d.meta.title}</span>

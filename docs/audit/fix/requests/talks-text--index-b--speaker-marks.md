@@ -50,3 +50,7 @@ right one) and the row stays the only difference.
   rule of the index): 730226_BG_2_12_JAKARTA, 99 words — the transcript marks no speaker in bold, and the page gives
   95 words to other speakers from Devanagari names read at the head of lines; the index reads a flat transcript as
   his words. Next: 681219_BG_2_62_LOS_ANGELES, 30 words.
+- 09:22 — **index-b (second run, builder 3):** the 08:24 port was lost with the first builder's scratch folder; done again
+  from your `clean()` of now (`src/features/lectures/lib.ts` line 394): all its rules, in its order, are `_MARK_REPAIR`
+  (JavaScript's `\s`, `\b`, `\p{Lu}`/`\p{Ll}` spelt out). On the whole collection the Q&A rows do not change by it (0 of
+  15,661). Into the real file with index-b's port after the "release 15 cut".

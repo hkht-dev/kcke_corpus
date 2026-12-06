@@ -19,6 +19,7 @@ import { format, formatDistanceToNowStrict } from "date-fns";
 import { Ban, Check, Copy, Hourglass, Inbox, MailPlus, RefreshCw, Search, ShieldCheck, ShieldMinus, ShieldPlus, Trash2, TriangleAlert, Undo2, X } from "lucide-react";
 import { Badge, Button, Dialog, Empty, ErrorState, Loading, Page, PageHeader, Segmented, Stat, TabPanel, Tabs, nf, type TabItem } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { to } from "@/lib/refs";
 import { accessRequired, checkAccess, useAccess } from "./access";
 import { serverLock } from "./pass";
 import {
@@ -66,12 +67,12 @@ export default function AdminAccessPage() {
   const qc = useQueryClient();
   // nothing an administrator saw stays in memory once the role is gone
   useEffect(() => { if (!isAdmin) qc.removeQueries({ queryKey: [IDS] }); }, [isAdmin, qc]);
-  const crumbs = [{ label: "My Atlas", to: "/me" }, { label: "Access" }];
+  const crumbs = [{ label: "My Atlas", to: to.me() }, { label: "Access" }];
   if (!accessRequired || !isAdmin) {
     return (
       <Page>
         <PageHeader eyebrow="Administration" title="Access" crumbs={crumbs} />
-        <Empty icon={<ShieldCheck />} title={accessRequired ? "Administrators only" : "Access control is switched off"} action={<Button to="/" variant="primary">Back to the atlas</Button>}>
+        <Empty icon={<ShieldCheck />} title={accessRequired ? "Administrators only" : "Access control is switched off"} action={<Button to={to.home()} variant="primary">Back to the atlas</Button>}>
           {accessRequired
             ? "This page is for the people who look after access to Vāṇī Atlas. Your account is not one of them."
             : "This copy of the site runs without sign-in, so there is nobody to approve."}

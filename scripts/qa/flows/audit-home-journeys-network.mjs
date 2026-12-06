@@ -608,4 +608,29 @@ export default [
       }
     },
   },
+  {
+    id: "11.8-home-returning-row", rows: ["11.8-home"], title: "Home page for a returning reader: after reading a talk and then a letter, “Continue reading” offers the letter, “Also continue” the talk, and a card shows today’s reading against the daily goal",
+    async run(t) {
+      const { page } = t;
+      const talk = t.need("talk"), letter = t.need("letter");
+      // read as a reader does: the tracker counts time while the page is visible and the reader active
+      const read = async (path) => {
+        await t.go(path, { wait: "main h1", timeout: 30_000 });
+        for (let i = 0; i < 14; i++) { await page.mouse.move(120 + i * 9, 320 + (i % 3) * 25); await page.mouse.wheel(0, 40); await page.waitForTimeout(1000); }
+      };
+      t.step("read a talk, then a letter");
+      await read(`/lectures/${encodeURIComponent(talk.id)}`);
+      await read(`/letters/${encodeURIComponent(letter.id)}`);
+      await t.go("/", { wait: "main h1" });
+      const row = page.getByRole("navigation", { name: "Continue each kind of reading" });
+      await row.waitFor({ timeout: 20_000 });
+      const hrefs = (await row.locator("a").evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""))).map((h) => decodeURIComponent(h.split(/[?#]/)[0]));
+      t.expect(hrefs.includes(`/lectures/${talk.id}`), "the talk under “Also continue”", hrefs.join(" | "), DOOR);
+      t.expect(!hrefs.includes(`/letters/${letter.id}`), "not the letter, which “Continue reading” already offers", hrefs.join(" | "), DOOR);
+      const cont = (await page.locator("main a").filter({ hasText: "Continue reading" }).first().getAttribute("href")) ?? "";
+      t.expect(decodeURIComponent(cont.split(/[?#]/)[0]) === `/letters/${letter.id}`, "“Continue reading” opens the letter", cont, DOOR);
+      const today = (await page.locator("main a[href='/me']").filter({ hasText: "Today’s reading" }).first().getAttribute("aria-label")) ?? "";
+      t.expect(/^Today: [\d,]+ of [\d,]+ minutes read/.test(today), "a card “Today’s reading” with the minutes read and the goal", today, DOOR);
+    },
+  },
 ];

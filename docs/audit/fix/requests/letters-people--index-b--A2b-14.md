@@ -21,3 +21,10 @@ no field is removed or renamed, no page address changes.
 own or with a neutral eyebrow on their card and page ("Office or firm", "Addressed together", "Document", "Recipient
 not recorded" for `unknown`), as the finding suggests; the A–Z strip and search may keep them. `PersonPage` can show the
 same eyebrow instead of "Person". Until the page reads it, nothing changes on screen.
+
+**index-b (second run, builder 3), 09:22 UTC — the figures changed:** the first builder's list was lost with its scratch
+folder; the list was reviewed again (`scripts/overrides/recipient_kinds.json`, 147 pages): `office` 86, `group` 54
+(a couple addressed together — "Mr. and Mrs. Renovich" — counts as a group), `document` 4 (a visitors' book besides the
+three), `unknown` 3; `figures.persons` 2,208 of 2,355 pages (index-b's split of recipient lists adds person pages). A
+person named together with an office ("Dr. S. Radhakrishnan, President of India", "Manager of Bank of Baroda, M. M. De")
+stays a person. Everything else as written above.

@@ -3,7 +3,7 @@
  * the keyboard inside it (A9b-01), and a reference to a verse the library does not hold says why (A1a-10); a letter's
  * asterisks are note signs (A12-10); controls are named by the words they show and the authority profile opens by
  * keyboard (A9b-12, A6a-26); a name from the address is looked up only when plain (A2b-30); the stored lens is checked
- * (A3a-21) and shared by every tab (A3a-12).
+ * (A3a-21) and shared by every tab (A3a-12), and Back undoes a change of its period on the same page (A3a-19).
  * Every id is taken from the indexes and the files on disk (verses/toc, verses/ch, books.json, stage 3, the runner's
  * ids), never written in here. */
 import { SkipFlow, until } from "./lib.mjs";
@@ -389,6 +389,13 @@ export default [
       await page.locator("main h1").first().waitFor();
       const s3 = await stored();
       t.expect(!s3?.from && !s3?.to, "all years kept on leaving", JSON.stringify(s3), STORE);
+      t.step("a shared link's period makes no step: Back leaves the page the link opened");
+      await t.go("/lectures?lens=1968..1969");
+      await page.locator("[data-lens-link]").waitFor({ timeout: 15_000 });
+      await page.waitForTimeout(600);
+      t.expect(await page.evaluate(() => history.state?.vaniLens === undefined), "no step for the link's period", JSON.stringify(await page.evaluate(() => history.state)), STORE);
+      await page.goBack({ waitUntil: "domcontentloaded" });
+      await until(() => new URL(page.url()).pathname === "/", "Back from the link's page to the page before").catch(() => t.expect(false, "the page before (/) after Back", page.url(), STORE));
     },
   },
 ];

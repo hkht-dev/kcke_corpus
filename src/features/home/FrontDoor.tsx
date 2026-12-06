@@ -77,7 +77,7 @@ export function FrontDoor({ manifest }: { manifest: T.Manifest | undefined }) {
             <span key={k.group} className="inline-flex min-w-0 max-w-full items-baseline">
               {i > 0 && <span aria-hidden className="mr-1 text-faint">·</span>}
               <Link to={k.href} className="min-w-0 rounded px-1 text-muted [overflow-wrap:anywhere] hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
-                <span className="text-faint">{k.label}:</span> {k.title}
+                <span className="mr-1 shrink-0 text-faint">{k.label}:</span><span className="min-w-0">{k.title}</span>
               </Link>
             </span>
           ))}

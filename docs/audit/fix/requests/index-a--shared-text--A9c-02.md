@@ -58,3 +58,10 @@ Checked by program (`index-b2/chk/reading_check.py`): every xref shard has its c
 the shard's `L` / `T` ids; every stub equals the row's fields; the year files together are the two lists, row for row
 and in order; every row is in the file of its year and of its id's year; no xref tuple changed. 0 differences.
 (Sizes: gzip -9 of the files as written.)
+
+---
+**index-b (second run, builder 3), 09:22 UTC:** the first builder's scratch folder is gone with its account;
+`reading_files()` is written again exactly as described above (xrefstubs/ beside the 16 xref shards — BG 52 KB gzip,
+all 216 KB; lectures/y/ and letters/y/ 1947–1977 + undated.json; `manifest.xrefStubs` / `.yearFiles`; build_report
+`readingFiles … yearNotTheIdsYear` 0) and checked again by program (0 differences; no xref tuple changed). Scratch
+output: `/tmp/claude-0/s/494554464780/scratchpad/b/index-b/out4/index`. Into the real file with index-b's port after the "release 15 cut"; into `public/index` at the next index run.
