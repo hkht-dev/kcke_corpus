@@ -42,7 +42,7 @@
    "Server lock on — data files are refused without a pass"
   ],
   "requests": [
-   "<address of pending> Asked 16 hours ago · 5 Dec 2026, 10:00 Approve Block"
+   "<address> Asked 16 hours ago · 5 Dec 2026, 10:00 Approve Block"
   ],
   "primaryButtons": [
    "Approve <address>"
@@ -51,10 +51,10 @@
  },
  "people": {
   "rows": [
-   "<address of approved> Approved Asked 5 Dec 2026 · Approved 5 Dec 2026 by <address of admin> Make admin Block",
-   "<address of admin> Approved Administrator You Asked 5 Dec 2026 · Approved 5 Dec 2026 by <address of admin>",
-   "<address of pending> Waiting Asked 5 Dec 2026 Approve Block",
-   "<address of blocked> Blocked Asked 5 Dec 2026 · Blocked 5 Dec 2026 by <address of admin> Restore access"
+   "<address> Approved Asked 5 Dec 2026 · Approved 5 Dec 2026 by <address> Make admin Block",
+   "<address> Approved Administrator You Asked 5 Dec 2026 · Approved 5 Dec 2026 by <address>",
+   "<address> Waiting Asked 5 Dec 2026 Approve Block",
+   "<address> Blocked Asked 5 Dec 2026 · Blocked 5 Dec 2026 by <address> Restore access"
   ],
   "count": "4 of 4 people",
   "selfRowButtons": 0,
@@ -102,7 +102,7 @@
   "afterMake": {
    "notice": {
     "role": "status",
-    "text": "<address of approved> is now an administrator."
+    "text": "<address> is now an administrator."
    },
    "stats": [
     "WAITING 1 to decide",
@@ -110,13 +110,13 @@
     "BLOCKED 1 kept out",
     "ADMINISTRATORS 2 can decide"
    ],
-   "row": "<address of approved> Approved Administrator Asked 5 Dec 2026 · Approved 5 Dec 2026 by <address of admin> Remove admin Block"
+   "row": "<address> Approved Administrator Asked 5 Dec 2026 · Approved 5 Dec 2026 by <address> Remove admin Block"
   },
   "removeDialog": "Remove the administrator role? <address> They keep reading the atlas but can no longer decide who else may. Cancel Remove role",
   "afterRemove": {
    "notice": {
     "role": "status",
-    "text": "<address of approved> is no longer an administrator."
+    "text": "<address> is no longer an administrator."
    },
    "stats": [
     "WAITING 1 to decide",
@@ -142,7 +142,7 @@
   "after": {
    "notice": {
     "role": "status",
-    "text": "<address of approved> is blocked."
+    "text": "<address> is blocked."
    },
    "stats": [
     "WAITING 1 to decide",
@@ -150,7 +150,7 @@
     "BLOCKED 2 kept out",
     "ADMINISTRATORS 1 can decide"
    ],
-   "row": "<address of approved> Blocked Asked 5 Dec 2026 · Blocked 5 Dec 2026 by <address of admin> Restore access",
+   "row": "<address> Blocked Asked 5 Dec 2026 · Blocked 5 Dec 2026 by <address> Restore access",
    "sent": {
     "fn": "admin_set_access",
     "body": {
@@ -161,14 +161,14 @@
    }
   },
   "history": [
-   "<address of admin> blocked <address of approved> 6 Dec 2026, 02:07 · 2 seconds ago",
-   "<address of admin> became the first administrator 6 Dec 2026, 02:07 · 32 seconds ago"
+   "<address> blocked <address> 6 Dec 2026, 02:07 · 2 seconds ago",
+   "<address> became the first administrator 6 Dec 2026, 02:07 · 32 seconds ago"
   ],
   "restore": {
    "dialogShown": 0,
    "notice": {
     "role": "status",
-    "text": "<address of approved> can now read the atlas."
+    "text": "<address> can now read the atlas."
    },
    "stats": [
     "WAITING 1 to decide",
@@ -184,7 +184,7 @@
      "p_note": null
     }
    },
-   "row": "<address of approved> Approved Asked 5 Dec 2026 · Approved 5 Dec 2026 by <address of admin> Make admin Block"
+   "row": "<address> Approved Asked 5 Dec 2026 · Approved 5 Dec 2026 by <address> Make admin Block"
   }
  },
  "requests": {
@@ -196,7 +196,7 @@
    ],
    "notice": {
     "role": "status",
-    "text": "<address of pending> is blocked."
+    "text": "<address> is blocked."
    },
    "requestsNow": "Nobody is waiting New requests appear here by themselves. To let someone in before they ask, add their address under Emails. Vāṇī Atlas The complete teaching",
    "stats": [
@@ -207,13 +207,13 @@
    ],
    "undoOffered": false
   },
-  "rowAfterBlock": "<address of pending> Blocked Asked 5 Dec 2026 · Blocked 5 Dec 2026 by <address of admin> Restore access",
+  "rowAfterBlock": "<address> Blocked Asked 5 Dec 2026 · Blocked 5 Dec 2026 by <address> Restore access",
   "restoreMakes": {
    "notice": {
     "role": "status",
-    "text": "<address of pending> can now read the atlas."
+    "text": "<address> can now read the atlas."
    },
-   "row": "<address of pending> Approved Asked 5 Dec 2026 · Approved 5 Dec 2026 by <address of admin> Make admin Block",
+   "row": "<address> Approved Asked 5 Dec 2026 · Approved 5 Dec 2026 by <address> Make admin Block",
    "stats": [
     "WAITING 0 nobody waiting",
     "APPROVED 3 can read",
@@ -225,7 +225,7 @@
  "emails": {
   "first": {
    "rows": [
-    "<address of friend> Added 6 Dec 2026 · invited Remove"
+    "<address> Added 6 Dec 2026 · invited Remove"
    ],
    "h": [
     "Pre-approve addresses"
@@ -269,7 +269,7 @@
    "dialogShown": 0,
    "notice": {
     "role": "status",
-    "text": "<address of invitetwo> was taken off the pre-approved list."
+    "text": "<address> was taken off the pre-approved list."
    },
    "rowsBefore": 7,
    "rowsAfter": 6
@@ -277,11 +277,11 @@
  },
  "history": {
   "rows": [
-   "<address of admin> approved <address of pending> 6 Dec 2026, 02:08 · 15 seconds ago",
-   "<address of admin> blocked <address of pending> 6 Dec 2026, 02:08 · 18 seconds ago",
-   "<address of admin> approved <address of approved> 6 Dec 2026, 02:08 · 22 seconds ago",
-   "<address of admin> blocked <address of approved> 6 Dec 2026, 02:07 · 26 seconds ago",
-   "<address of admin> became the first administrator 6 Dec 2026, 02:07 · 56 seconds ago"
+   "<address> approved <address> 6 Dec 2026, 02:08 · 15 seconds ago",
+   "<address> blocked <address> 6 Dec 2026, 02:08 · 18 seconds ago",
+   "<address> approved <address> 6 Dec 2026, 02:08 · 22 seconds ago",
+   "<address> blocked <address> 6 Dec 2026, 02:07 · 26 seconds ago",
+   "<address> became the first administrator 6 Dec 2026, 02:07 · 56 seconds ago"
   ],
   "actionsDone": {
    "admin_list_users": 11,
