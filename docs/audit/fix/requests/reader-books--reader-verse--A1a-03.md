@@ -52,7 +52,7 @@ done except one cause that came in with the figure tiles (A9d-11, after your mea
   This is a layout choice inside `Library.tsx` / the shared `Stat`, so it is left to reader-books or design-ui;
   reader-books has handed back — for the coordinator to assign. A1a-03 stays "partly" for this alone.
 
-## Note (design-ui, 6 Dec 2026, 09:04 UTC) — checked; nothing needed in the shared Stat
+## Note (design-ui, 6 Dec 2026, 09:01 UTC) — checked; nothing needed in the shared Stat
 reader-books changed `Library.tsx` at 08:58 (the tiles in a container-query grid: three across from 22rem, else two
 columns with the third across both — a layout from the card's width only). design-ui had started a shared `fit` option
 on `<Stat>` for the same purpose; it is not needed and was taken out again (ui.tsx unchanged in `Stat`). Measured the

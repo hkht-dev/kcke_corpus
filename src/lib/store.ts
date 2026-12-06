@@ -1,3 +1,5 @@
+import { useLayoutEffect, useRef } from "react";
+import { useLocation, useNavigationType } from "react-router-dom";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -72,10 +74,94 @@ export const useTimeLens = create<TimeLens>()(persist((set) => ({
 function shareAcrossTabs(p: { getOptions: () => { name?: string }; rehydrate: () => Promise<void> | void }) {
   if (typeof window === "undefined") return;
   const name = p.getOptions().name;
-  window.addEventListener("storage", (e) => { if (name && e.key === name) void p.rehydrate(); });
+  window.addEventListener("storage", (e) => {
+    if (!name || e.key !== name) return;
+    quiet++;                                    // another tab's change is not a step of this tab's history (below)
+    void Promise.resolve(p.rehydrate()).finally(() => { quiet--; });
+  });
 }
 shareAcrossTabs(usePrefs.persist);
 shareAcrossTabs(useTimeLens.persist);
+
+/*
+ * Back undoes a change of period (A3a-19). A change of the lens made in this tab — the panel's Apply, Clear, "Move the
+ * lens here", the palette — adds a step to the tab's history: the entry the reader is on keeps the period it had, and a
+ * new entry with the same address (and the same router key, so the page, its scroll place and its title are untouched)
+ * holds the new one. Back returns to the earlier period on the same page; Forward brings the later one again; one more
+ * Back leaves the page as before. The router never sees the new entry being made (no page change, no scroll to the top);
+ * a Back or Forward between two entries of the same page reaches it as an ordinary return to that page, and
+ * useLensSteps (mounted once, in Layout) then puts that entry's period back.
+ * No step is made for a change this tab did not ask for (another tab's, taken up through 'storage'; Back's own), for a
+ * shared link's period (`?lens=` still in the address: Back leaves the page the link opened, the link's note has Undo),
+ * or when the reader has gone to another page before the step could be written. While a layer of the phone layout (the
+ * lens panel, the palette: components/ui.tsx "Back closes a layer") still has its own entry on top, the step waits until
+ * that entry has gone, so that Back closes a layer first and undoes the period after. The lens is still one for every
+ * tab (A3a-12): Back in one tab changes it for all, as any other change does.
+ */
+const STEP = "vaniLens";                 // the period of a history entry, in its state
+const LAYER = "vaniLayer";               // a layer's own entry (components/ui.tsx, LAYER)
+type Period = { from: string | null; to: string | null };
+let quiet = 0;                           // > 0: the change under way is not the reader's own step in this tab
+let routerKey: string | null = null;     // the router's key of the page shown (useLensSteps); null: not mounted
+let pending: { prev: Period; next: Period; key: unknown; tries: number; timer: number } | null = null;
+const entry = (): Record<string, unknown> => asObject(typeof window === "undefined" ? null : window.history.state);
+/** the key the router gives an entry: its own, or "default" for the first entry of a tab (react-router) */
+const keyOf = (st: Record<string, unknown>) => (typeof st.key === "string" ? st.key : "default");
+const periodOf = (x: unknown): Period | null => {
+  const s = asObject(x), from = endOf(s.from), to = endOf(s.to);
+  if (from === undefined || to === undefined || (from && to && from > to)) return null;
+  return everyYear(from, to) ? { from: null, to: null } : { from, to };
+};
+function takeStep() {
+  const p = pending;
+  if (!p) return;
+  const st = entry();
+  if (routerKey == null || keyOf(st) !== p.key) { pending = null; return; }     // another page now: no step
+  if (LAYER in st || keyOf(st) !== routerKey) {        // a layer's entry still on top, or the router not there yet
+    if (++p.tries > 60) { pending = null; return; }    // (3 s: a layer that stays open keeps the change without a step)
+    p.timer = window.setTimeout(takeStep, 50);
+    return;
+  }
+  pending = null;
+  if (p.prev.from === p.next.from && p.prev.to === p.next.to) return;
+  const base = { ...st };
+  delete base[LAYER];
+  const idx = typeof st.idx === "number" ? st.idx : 0;
+  try {
+    window.history.replaceState({ ...base, [STEP]: p.prev }, "");
+    window.history.pushState({ ...base, idx: idx + 1, [STEP]: p.next }, "");
+  } catch { /* the history cannot be written: the change stands, without a step */ }
+}
+if (typeof window !== "undefined") {
+  useTimeLens.subscribe((s, was) => {
+    if (quiet || routerKey == null || (s.from === was.from && s.to === was.to)) return;
+    if (new URLSearchParams(window.location.search).has("lens")) return;     // a shared link's period (TimeLens.tsx)
+    // several changes in one moment make one step, from the period before the first to the period after the last
+    if (pending) window.clearTimeout(pending.timer);
+    else pending = { prev: { from: was.from, to: was.to }, next: { from: s.from, to: s.to }, key: keyOf(entry()), tries: 0, timer: 0 };
+    pending.next = { from: s.from, to: s.to };
+    pending.timer = window.setTimeout(takeStep, 0);
+  });
+}
+/** Mounted once, in the site's Layout: knows the page shown, and after Back or Forward between two entries of the same
+ *  page puts back the period that entry holds. */
+export function useLensSteps(): void {
+  const loc = useLocation(), how = useNavigationType();
+  const shown = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    const left = shown.current;
+    shown.current = routerKey = loc.key;
+    if (how !== "POP" || left !== loc.key) return;
+    const st = entry();
+    if (!(STEP in st)) return;
+    const p = periodOf(st[STEP]), lens = useTimeLens.getState();
+    if (!p || (p.from === lens.from && p.to === lens.to)) return;
+    if (pending) { window.clearTimeout(pending.timer); pending = null; }
+    quiet++;
+    try { lens.setLens(p.from, p.to); } finally { quiet--; }
+  }, [loc, how]);
+  useLayoutEffect(() => () => { routerKey = null; }, []);
+}
 /** True when a date falls inside the active lens (undated items pass only when no lens is set). */
 export function inLens(d: string | null | undefined, lens: { from: string | null; to: string | null }) {
   if (!lens.from && !lens.to) return true;

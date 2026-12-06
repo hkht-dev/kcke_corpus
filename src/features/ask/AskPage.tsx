@@ -203,11 +203,13 @@ function Opening() {
 function EmptyQuestion({ why }: { why: Empty }) {
   return (
     <div className="card p-6 text-center sm:p-8" data-ask-empty={why}>
-      <p className="font-display text-xl text-ink">{why === "frame" ? "Ask about something" : "Type a question"}</p>
+      <p className="font-display text-xl text-ink">{why === "nothing" ? "Type a question" : "Ask about something"}</p>
       <p className="mx-auto mt-2 max-w-md text-sm text-muted">
         {why === "frame"
           ? "The question has only words that name Śrīla Prabhupāda or frame the question. Every passage shown here is his already; say what you would like to know."
-          : "The question has no words that can be matched. Write it with letters (diacritics are optional)."}
+          : why === "asking"
+            ? "The question has no subject yet: say what you would like to know, for example “What is the purpose of human life?”"
+            : "The question has no words that can be matched. Write it with letters (diacritics are optional)."}
       </p>
     </div>
   );

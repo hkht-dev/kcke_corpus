@@ -28,9 +28,11 @@ const parse = (s: string | null): unknown => { try { return s ? JSON.parse(s) : 
 interface DeviceRow { user_id: string; kind: string; item_id: string; title: string; href: string; note: string; saved_at: string }
 /** This device's places as the account stores them, the newest first, cut to what the row may hold. */
 function deviceRow(uid: string): { row: DeviceRow; sig: string } | null {
+  // nothing read here yet (or the record was just deleted): no row, until there is a place to tell
   const d = useDevice.getState();
   if (!d.kept) return null;
   const places = localPlaces(useTime.getState().items);
+  if (!places.length && useAccountPlaces.getState().sentSig === null) return null;
   let rows = places.map(toRow);
   let note = JSON.stringify({ v: 1, chosen: !!d.chosen, places: rows });
   while (note.length > NOTE_MAX && rows.length) { rows = rows.slice(0, Math.max(0, Math.floor(rows.length * 0.8))); note = JSON.stringify({ v: 1, chosen: !!d.chosen, places: rows }); }

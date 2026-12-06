@@ -113,7 +113,11 @@ function pagefindWords(text: string): string[] {
   return text.toLocaleLowerCase().replace(/[\p{Pd}\p{Pe}\p{Pf}\p{Pi}\p{Po}\p{Ps}]/gu, "").split(/\s+/)
     .map((w) => w.normalize("NFD").replace(/(?![゙゚])\p{M}/gu, "")).filter(Boolean);
 }
-/** a stem whose words fill more index chunks than this is too short to be extended in full ("the", "be" of "being") */
+/**
+ * A stem whose words fill more index chunks than this is too short to be extended in full: "the", "be" of "being",
+ * "go", "in", "an", "a", "i" (10–73 chunks; about 0.3–1.1 MB more each). Pagefind extends a stem of any length,
+ * two letters too ("us" → use, usual: 9,907 results fresh, 16,083 with its 3 chunks), so the span alone decides.
+ */
 const MAX_SPAN = 8;
 /**
  * Pagefind searches a word by its stem ("devotional" → "devot", ./stem.ts) and finds every word of the index that
@@ -134,7 +138,7 @@ function extensionProbes(text: string, starts: string[]): string[] {
   const out = new Set<string>();
   for (const w of pagefindWords(text)) {
     for (const p of new Set([w, stemEnglish(w)])) {
-      if (p.length < 3) continue;
+      if (!p) continue;
       const first = chunkOf(p), last = chunkOf(`${p}\uffff`);
       if (last - first + 1 > MAX_SPAN) continue;
       for (let j = first + 1; j <= last; j++) out.add(starts[j]);     // Pagefind loads chunk `first` itself

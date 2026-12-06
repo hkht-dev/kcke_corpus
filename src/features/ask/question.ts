@@ -17,6 +17,16 @@ export const FRAME_WORDS = new Set([
   "acbsp", "say", "says", "said", "saying", "according",
 ]);
 
+/** Words that only make a sentence a question ("what does … say", "how is it"): a question of these words alone (and
+ *  of his names) asks about nothing yet. Folded forms. They are still matched in a question that has a subject. */
+export const ASKING_WORDS = new Set([
+  "what", "which", "who", "whom", "whose", "why", "how", "when", "where", "does", "do", "did", "done", "is", "are", "was",
+  "were", "be", "been", "can", "could", "should", "would", "will", "shall", "may", "might", "must", "the", "an", "of",
+  "to", "in", "on", "about", "it", "this", "that", "there", "me", "my", "we", "us", "our", "you", "your", "he", "his",
+  "him", "tell", "teach", "teaches", "taught", "think", "thinks", "explain", "explains", "mean", "means", "meaning",
+  "speak", "speaks", "spoke", "write", "writes", "wrote", "view", "opinion", "please",
+]);
+
 /** At most this many characters of a question are read (a question, not a document). */
 export const MAX_QUESTION = 400;
 
@@ -31,6 +41,8 @@ export interface Prepared {
   typed: Record<string, string>;
   /** the words set aside, as typed (each once) */
   setAside: string[];
+  /** every word left only makes a sentence a question (ASKING_WORDS): there is no subject to match */
+  onlyAsking: boolean;
   /** the question was typed in Devanagari and is read as IAST */
   transliterated: boolean;
 }
@@ -58,5 +70,5 @@ export function prepare(question: string): Prepared {
     const ew = e ? words(e)[0] : undefined;
     if (ew && ew !== t) alt[t] = ew;
   }
-  return { words: out, alt, query: [...out, ...Object.values(alt)].join(" "), typed: typedAs, setAside, transliterated: plan.transliterated };
+  return { words: out, alt, query: [...out, ...Object.values(alt)].join(" "), typed: typedAs, setAside, onlyAsking: out.length > 0 && out.every((w) => ASKING_WORDS.has(w)), transliterated: plan.transliterated };
 }

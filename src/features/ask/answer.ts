@@ -281,8 +281,9 @@ function cardsOf(res: SearchResult, core: SearchCore, terms: Term[], unknown: nu
     .filter((units) => units.length > 0);
 }
 
-/** Why there is nothing to match, before any search: no word left, or every word too common or unknown. */
-export type Empty = "nothing" | "frame";
+/** Why there is nothing to match, before any search: no word left ("nothing"); only his names and words that frame a
+ *  question ("frame"); only words that make a sentence a question ("asking"). */
+export type Empty = "nothing" | "frame" | "asking";
 
 /**
  * Ask: the three searches, then the first passages of each group. `onSearched` is called as soon as the searches are
@@ -290,7 +291,7 @@ export type Empty = "nothing" | "frame";
  */
 export async function ask(question: string, deps: AskDeps, onSearched?: (a: Answer) => void): Promise<Answer | Empty> {
   const prep = prepare(question);
-  if (!prep.words.length) return prep.setAside.length ? "frame" : "nothing";
+  if (!prep.words.length || prep.onlyAsking) return prep.setAside.length ? "frame" : prep.words.length ? "asking" : "nothing";
   const core = await loadSearch();
   const res = await Promise.all(GROUPS.map((g) => search(prep.query, { kinds: g.kinds, k: K })));
   const weight = (s: number) => Math.max(...res.map((r) => r.weight(s)));

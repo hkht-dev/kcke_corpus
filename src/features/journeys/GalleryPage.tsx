@@ -1,7 +1,6 @@
 /* /journeys — the gallery of guided journeys, grouped by the way they cross the corpus. */
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CalendarDays, Clock, Footprints, Play, Search, X } from "lucide-react";
 import { Empty, ErrorState, Loading, Page, PageHeader, Stat } from "@/components/ui";
 import { fold, to } from "@/lib/refs";
@@ -10,6 +9,7 @@ import { fmtDuration, fmtSpan, nf, pl, sparkOf, withJourney, type Journey } from
 import { progressOf, useProgress } from "./progress";
 import { useJourneys } from "./useJourneys";
 import { GROUPS, KindLegend, ProgressRing, Spark } from "./parts";
+import { Reveal } from "@/features/home/reveal";
 
 type Prog = ReturnType<typeof progressOf> & { t: number };
 /** The history entries whose anchor has been honoured: Back to one of them keeps the place the browser restores. */
@@ -144,15 +144,14 @@ export default function GalleryPage() {
 }
 
 function Card({ j, p, i }: { j: Journey; p?: Prog; i: number }) {
-  const reduce = useReducedMotion();
   const spark = sparkOf(j);
   const span = fmtSpan(j.first, j.last);
   const complete = !!p && p.done >= p.total;
   return (
-    <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "120px" }}
-      transition={{ duration: 0.35, delay: Math.min(i, 7) * 0.03 }} whileHover={reduce ? undefined : { y: -3 }} className="h-full">
+    // enters as it comes near (CSS, reveal.tsx) and lifts on hover; neither with reduced motion — no framer-motion here (A9c-09)
+    <Reveal margin="120px" delay={Math.min(i, 7) * 0.03} className="h-full">
       <Link to={to.journey(j.slug)}
-        className={cn("card group flex h-full flex-col p-5 outline-none transition-[border-color,box-shadow] hover:border-accent/60 hover:shadow-lg focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/40", complete && "border-accent/50")}>
+        className={cn("card group flex h-full flex-col p-5 outline-none transition-[border-color,box-shadow,translate] motion-safe:hover:-translate-y-0.75 hover:border-accent/60 hover:shadow-lg focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/40", complete && "border-accent/50")}>
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1">
             <h3 className="h-card leading-snug transition-colors group-hover:text-accent">{j.title}</h3>
@@ -172,6 +171,6 @@ function Card({ j, p, i }: { j: Journey; p?: Prog; i: number }) {
           </div>
         </div>
       </Link>
-    </motion.div>
+    </Reveal>
   );
 }

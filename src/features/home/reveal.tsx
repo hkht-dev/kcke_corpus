@@ -18,6 +18,8 @@ interface RevealProps {
   as?: Tag;
   /** seconds before the block starts to appear once in view (a short stagger in a grid) */
   delay?: number;
+  /** IntersectionObserver rootMargin: where "in view" begins (default 60 px inside the bottom edge) */
+  margin?: string;
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;
@@ -25,7 +27,7 @@ interface RevealProps {
   "aria-label"?: string;
 }
 
-export function Reveal({ as: As = "div", delay = 0, className, style, children, ...aria }: RevealProps) {
+export function Reveal({ as: As = "div", delay = 0, margin = "0px 0px -60px 0px", className, style, children, ...aria }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
   const [shown, setShown] = useState(false);
   useEffect(() => {
@@ -33,10 +35,10 @@ export function Reveal({ as: As = "div", delay = 0, className, style, children, 
     if (!el || typeof IntersectionObserver === "undefined") { setShown(true); return; }
     const io = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) { setShown(true); io.disconnect(); }
-    }, { rootMargin: "0px 0px -60px 0px" });
+    }, { rootMargin: margin });
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [margin]);
   return (
     <As
       ref={(el: HTMLElement | null) => { ref.current = el; }}

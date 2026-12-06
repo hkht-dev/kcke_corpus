@@ -155,4 +155,31 @@ export default [
       t.expect((await main.getByRole("button", { name: /With notes/ }).getAttribute("aria-pressed")) === "true" && !(await main.innerText()).includes("flow passage 2"), "the list is filtered as it was left", page.url(), LIST);
     },
   },
+  {
+    id: "audit-hl-A9b-31-quote-card", rows: ["8.5", "1.5"], title: "A9b-31, A9c-09 — the toolbar comes in without an animation library and is fully shown; its share card is a true modal: focus inside and kept there, page behind out of reach, Esc closes",
+    async run(t) {
+      const { page } = t; const v = t.need("verse");
+      await t.go(`/verse/${v.id}`);
+      t.step("Select a sentence of the translation");
+      let tr = null;
+      await until(async () => !!(tr = await select(page, "main section[aria-label='Translation']", { minLen: 30, len: 40 })), "text in the translation", { timeout: 15_000, every: 300 });
+      const bar = page.getByRole("toolbar", { name: "Selected text" });
+      await bar.waitFor({ timeout: 6000 });
+      await until(() => page.evaluate(() => { const d = document.querySelector("[role=toolbar] > div"); return !!d && getComputedStyle(d).opacity === "1" && d.parentElement.style.visibility === "visible"; }), "the toolbar fully shown");
+      t.step("Share as a quote card");
+      await bar.getByRole("button", { name: "Share as a quote card" }).click();
+      const card = page.getByRole("dialog", { name: /Share card/ });
+      await card.waitFor({ timeout: 8000 });
+      t.expect((await card.getAttribute("aria-modal")) === "true", "the share card is a modal dialog", await card.getAttribute("aria-modal"), "src/features/highlights/QuoteCard.tsx");
+      await until(async () => (await page.evaluate(() => document.activeElement?.getAttribute("aria-label"))) === "Close share card", "the focus on “Close share card”");
+      t.step("Tab round the card");
+      for (let i = 0; i < 14; i++) await page.keyboard.press("Tab");
+      t.expect(await page.evaluate(() => !!document.activeElement?.closest("[role=dialog][aria-modal=true]")), "Tab stays inside the card", await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 120)), "src/features/highlights/QuoteCard.tsx");
+      t.expect(await page.evaluate(() => !!document.querySelector("main")?.closest("[inert]")), "the page behind cannot be reached", "main not inert", "src/features/highlights/QuoteCard.tsx");
+      t.step("Esc");
+      await page.keyboard.press("Escape");
+      await card.waitFor({ state: "detached", timeout: 4000 });
+      t.expect(await page.evaluate(() => !document.querySelector("[inert]")) && new URL(page.url()).pathname === `/verse/${v.id}`, "closed, the page usable again, still on the verse", page.url(), "src/features/highlights/QuoteCard.tsx");
+    },
+  },
 ];

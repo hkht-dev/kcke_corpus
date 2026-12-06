@@ -155,7 +155,7 @@ export default [
   },
   {
     id: "13.5-palette-author", rows: ["13.5", "1.3"],
-    title: "Palette: a song of Śrīla Prabhupāda names him so, not as the song file spells it (A1b-28)",
+    title: "Palette: a song of Śrīla Prabhupāda names him so, not as the song file spells it, beside its own first line (A1b-28)",
     async run(t) {
       const { page } = t;
       const songs = t.index("public/index/songs/index.json")?.songs ?? [];
@@ -169,6 +169,8 @@ export default [
       await row.waitFor({ timeout: 25_000 });
       const text = await row.innerText();
       t.expect(text.includes("Śrīla Prabhupāda") && !/Bhaktivedanta Swami/i.test(text), "“Śrīla Prabhupāda” as the author", text.replace(/\s+/g, " "), PAL);
+      // the first line beside it is the one the songs pages show (short openings joined to the next: "ei / sthāne …")
+      if (s.first) t.expect(text.includes(s.first), `the songs' own first line “${s.first}”`, text.replace(/\s+/g, " "), "scripts/build_search.mjs (vani-songs.json)");
     },
   },
   {

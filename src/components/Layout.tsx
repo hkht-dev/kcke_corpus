@@ -2,7 +2,7 @@ import { Suspense, useEffect, useState } from "react";
 import { Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 import { Menu, Search, WifiOff } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { usePrefs, useUi } from "@/lib/store";
+import { useLensSteps, usePrefs, useUi } from "@/lib/store";
 import { VerseDrawer } from "./VerseDrawer";
 import { Loading } from "./ui";
 import { CommandPalette } from "./CommandPalette";
@@ -51,6 +51,8 @@ export function Layout() {
   // Back and Forward return to the row or paragraph that was left, also after a reload (shell/place). Focus moves to a
   // new page's h1, and Back / Forward say the page's name, in features/shell/title (useTabTitle above).
   useKeepPlace();
+  // Back undoes a change of the time lens's period, Forward brings it again (lib/store, A3a-19).
+  useLensSteps();
   // Phones, reading pages: the header and the tab bar make way while the reader scrolls down (shell/away).
   useChromeAway(loc.pathname);
   useEffect(() => {
