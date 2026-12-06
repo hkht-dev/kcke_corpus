@@ -19,7 +19,7 @@ echo "--- session (no pass)"; S=$(curl -s --max-time 15 "$U/api/access/session")
 bad=0
 echo "$S" | grep -q '"enforced":true' || { echo "  !! the lock is not enforced"; bad=1; }
 echo "--- data without a pass (want 401)"
-for p in /index/manifest.json /index/stage4/summary.json /kg/manifest.json /kg/timeline.json /corpus/stage3/verses/BG/BG_2_13.json /corpus/stage4/verses/BG_2_13.json /pagefind/pagefind-entry.json; do
+for p in /index/manifest.json /index/stage4/summary.json /index/sem/manifest.json /kg/manifest.json /kg/timeline.json /corpus/stage3/verses/BG/BG_2_13.json /corpus/stage4/verses/BG_2_13.json /pagefind/pagefind-entry.json; do
   c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$U$p"); printf "%s → %s\n" "$p" "$c"; [ "$c" = 401 ] || bad=1
 done
 printf "/pagefind/pagefind.js → %s (library code, served by design)\n" "$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$U/pagefind/pagefind.js")"
