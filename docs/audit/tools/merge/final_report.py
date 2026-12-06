@@ -321,6 +321,14 @@ def canon(text, cm=None):
     if not cm:
         return text
     text = ID_RE.sub(lambda m: cm.get(m.group(1), m.group(1)), text)
+    text = re.sub(r"\b((?:A\d{1,2}[a-e]?|O)-\d{1,2})\b = \1\b", r"\1", text)      # "A5a-05 = A5a-05" → "A5a-05"
+    def uniq_cell(m):                         # a table cell that holds only ids: every id once, order kept
+        seen, out = set(), []
+        for x in m.group(1).split(", "):
+            if x not in seen:
+                seen.add(x); out.append(x)
+        return "| " + ", ".join(out) + " |"
+    text = re.sub(r"\| ((?:(?:A\d{1,2}[a-e]?|O)-\d{1,2}b?)(?:, (?:A\d{1,2}[a-e]?|O)-\d{1,2}b?)+) \|(?=\s*$)", uniq_cell, text, flags=re.M)
     prev = None
     while prev != text:                       # "A12-02, A12-02" → "A12-02"; also `A12-02`, `A12-02`
         prev = text

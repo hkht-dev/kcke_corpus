@@ -45,7 +45,7 @@ def link(a, b):
             cur.append(y)
 gone = {x for v in d["merge"].values() for x in v}
 for a, b in (("A9a-08", "A13-04"), ("A15-08", "A11-04"), ("A10b-01", "A4b-27"), ("O-09", "A9a-26"), ("O-09", "O-03"),
-             ("A14-04", "A7b-11"), ("A9a-01", "A13-01"), ("A9a-01", "A13-02")):
+             ("A14-04", "A7b-11"), ("A9a-01", "A13-01"), ("A9a-01", "A13-02"), ("A14-22", "A8a-21"), ("A13-18", "A7b-22")):
     if a not in gone and b not in gone:
         link(a, b)
 json.dump(d, open(dp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
