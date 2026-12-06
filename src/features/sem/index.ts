@@ -2,7 +2,8 @@
  * Search by meaning — what other features may use.
  *
  *   <CloseInMeaning kind id [seg] [limit] />   a quiet rail of 6–8 passages close in meaning (loaded lazily: the rail's
- *                                              code and data arrive only when it is rendered and comes near the window)
+ *                                              code arrives when it is rendered, its one small data file once the page
+ *                                              is idle; nothing is drawn until the passages are known, nothing if none)
  *
  * The page is /meaning (routes.tsx). The engine (search, neighbours, embed, the map data) is in ./engine — import it
  * directly where needed; it is not re-exported here, so that importing the rail never pulls the engine into a page.

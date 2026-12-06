@@ -326,7 +326,7 @@ function Like({ like }: { like: { kind: SemKind; id: string; seg: number | null 
           ? <Link to={src.href} className="font-medium text-accent underline-offset-4 hover:underline">{src.title}{like.kind === "talk" && like.seg ? ` (part ${like.seg})` : ""}</Link>
           : <span className="skeleton inline-block h-3.5 w-40 align-middle" />}
       </p>
-      <CloseInMeaning kind={like.kind} id={like.id} seg={like.seg} limit={8} />
+      <CloseInMeaning kind={like.kind} id={like.id} seg={like.seg} limit={8} standalone />
     </div>
   );
 }

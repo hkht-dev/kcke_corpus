@@ -31,10 +31,19 @@ R1–R12). Whoever adds or changes a page follows these; a rule is changed here 
     getComputedStyle first.
   - Any other category: `--chart-1…8` in a declared order, or one hue. UI state (selected, active): `--accent` only.
   - People who ask or speak are not collections: neutral chips (`bg-raised text-muted`), no cycling collection hues.
+  - **The accent and the verses share one amber** (decided 6 Dec 2026, audit A9a-34): dark `#f6b94c` for both; light
+    `#a65206` / `#a25503`; sepia `#8e4504` / `#914b03`. The amber is the brand (the mark's gradient) and the verses are
+    the heart of the site, so it stays — and it may therefore mean only two things: *the verses*, and *UI state*
+    (selected, active, focus, the one primary button). A figure, icon or heading that belongs to no collection is drawn
+    in ink (R10), never in the accent: on the home page the tiles Q&A, Timeline, Globe, People, Sanskrit dictionary,
+    Explore and On this day show their figure in ink; the Q&A tile (exchanges from the talks) takes `--c-lectures`.
 - **R3 / R4 headings and labels.** h1 through `PageHeader`. Section heading `.h-section`; card title `.h-card`; list item
   `font-sans text-base font-semibold`. `.eyebrow` only above a page or section title; everything else small-and-uppercase
   is `.label`.
 - **R5 cards.** `.card` with `p-4` (item, stat) / `p-5` (default) / `p-6` (feature, chart). Shadows only `shadow-e1/e2/e3`.
+  Tailwind's own steps are mapped onto them in `src/index.css` (`shadow-xs/sm` = e1, `md/lg` = e2, `xl/2xl` = e3, 6 Dec
+  2026, audit A9d-07), so a stray `shadow-xl` follows the theme — but write the token. A list of many short rows is one
+  card with `divide-y` rows, not a card per row; a feature card does not grow past `p-6` at wider screens.
 - **R6 buttons.** `.btn` (+ `btn-sm`, `btn-lg`). The primary action is `btn btn-primary` — ONE per view. Hand-made
   `bg-accent …` buttons go (list in D6). A row of equal actions ("Try it" ×28) is `btn btn-sm`, not primary.
 - **R7 selected state.** One look for "this option among its peers": the `.tab` look (accent text on `--accent-soft`).

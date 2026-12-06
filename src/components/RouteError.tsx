@@ -19,7 +19,7 @@ import { BrandMark } from "./shell/Brand";
 import { LoadingLine } from "./shell/Splash";
 import { applyTheme } from "./shell/theme";
 
-/** Soft observatory backdrop shared by the full-page states (here and in NotFound.tsx). */
+/** Soft observatory backdrop of the error and updating screens. */
 export function Backdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute -inset-x-[min(18vw,14rem)] top-0 -z-10 h-[30rem] [mask-image:radial-gradient(ellipse_50%_100%_at_50%_0%,#000_12%,transparent_100%)]">
@@ -105,7 +105,8 @@ export function ErrorScreen({ error, standalone }: { error: unknown; standalone?
       <div className="mx-auto max-w-xl py-20 text-center sm:py-24" data-error={offline ? "offline" : stale ? "stale" : "error"}>
         {standalone && <BrandMark className="mx-auto mb-8 size-12 rounded-[14px] shadow-e2" />}
         <div className="eyebrow">{words.eyebrow}</div>
-        <h1 ref={heading} tabIndex={-1} className="mt-3 font-display text-4xl font-semibold tracking-tight text-ink outline-none">{words.h1}</h1>
+        {/* PageHeader's h1 (components/ui.tsx), written out (R3; see the note at the top), with its own focus */}
+        <h1 ref={heading} tabIndex={-1} className="mt-3 font-display text-3xl font-semibold tracking-tight text-balance text-ink outline-none sm:text-5xl">{words.h1}</h1>
         <p className="mx-auto mt-4 max-w-xl text-pretty text-muted">{words.text}</p>
         <div className="mt-7 flex flex-wrap justify-center gap-2.5">
           {offline ? (

@@ -98,6 +98,10 @@ export function Spark({ data, height = 36, onPick, className, legend = true }: {
   const first = data.buckets[0], last = data.buckets[data.buckets.length - 1];
   const what = `${data.mode === "words" ? "Words" : "Stops"} per ${data.unit}`;
   const kinds = KIND_ORDER.filter((k) => data.buckets.some((bk) => bk.parts.some(([kind]) => kind === k)));
+  // the ends of the axis: a bar per stop of a reading plan is named by its place ("Day 1 … Day 18"), not by the stop's
+  // title, which would be cut (WCAG 1.4.12); the title shows when the bar is pointed at
+  const byStop = data.mode === "words" && !/^\d/.test(data.unit);
+  const end = (i: number) => (byStop ? `${data.unit[0].toUpperCase()}${data.unit.slice(1)} ${nf(i + 1)}` : data.buckets[i].label);
   return (
     <figure className={cn("m-0 min-w-0", className)}>
       <div role={onPick ? "group" : "img"} aria-label={`${what}, from ${first.label} to ${last.label}. Highest: ${nf(data.max)}.`}
@@ -116,8 +120,8 @@ export function Spark({ data, height = 36, onPick, className, legend = true }: {
       </div>
       <figcaption className="mt-1 text-xs tabular-nums text-faint">
         <span className="flex justify-between gap-2">
-          <span className="min-w-0 truncate">{b ? b.label : first.label}</span>
-          <span className={cn("min-w-0 truncate text-right", b ? "shrink-0 text-muted" : "max-w-[48%]")}>{b ? bucketValue(b, data.mode) : last.label}</span>
+          <span className={cn("min-w-0", b ? "truncate" : "[overflow-wrap:anywhere]")}>{b ? b.label : end(0)}</span>
+          <span className={cn("min-w-0 text-right", b ? "shrink-0 text-muted" : "max-w-[48%] [overflow-wrap:anywhere]")}>{b ? bucketValue(b, data.mode) : end(data.buckets.length - 1)}</span>
         </span>
         <span className="mt-0.5 flex flex-wrap items-center justify-between gap-x-3">
           <span>{legend ? `${what.toLowerCase()} · ` : ""}highest {data.mode === "words" ? `${nf(data.max)} words` : nf(data.max)}</span>

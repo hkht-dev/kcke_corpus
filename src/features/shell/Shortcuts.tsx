@@ -91,7 +91,11 @@ const THEMES: Theme[] = ["light", "sepia", "dark"];
 /** Single-character shortcuts on (the default) or off; kept on this device. */
 export const useShortcutPrefs = create<{ singleKeys: boolean; setSingleKeys: (on: boolean) => void }>()(persist((set) => ({
   singleKeys: true, setSingleKeys: (singleKeys) => set({ singleKeys }),
-}), { name: "vani-shortcuts" }));
+}), {
+  name: "vani-shortcuts",
+  // read back with care (as A7b-08 asks of every stored value): only a stored `false` turns them off
+  merge: (stored, cur) => ({ ...cur, singleKeys: (stored as { singleKeys?: unknown } | null)?.singleKeys !== false }),
+}));
 /** A letter, figure, sign or punctuation mark typed without Ctrl, ⌘ or Alt — what the switch turns off. Space is not one. */
 const isCharacterKey = (e: KeyboardEvent) => e.key.length === 1 && e.key !== " " && !e.ctrlKey && !e.metaKey && !e.altKey;
 const keysOff = () => !useShortcutPrefs.getState().singleKeys;

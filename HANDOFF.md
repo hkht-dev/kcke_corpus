@@ -206,7 +206,7 @@ names of the files the source set aside to `data/stage4_quarantine.json` (`docs/
 ### 4.4 Quality checks
 - Production build without copying the data: `BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build --outDir <dir> --emptyOutDir`
 - Serve it with the data: `node scripts/qa/serve.mjs --dist <dir> --port <port>`
-- Smoke test of the address list (129 addresses on 6 Dec 07:30, opening all 90 route patterns of the app; `--list`
+- Smoke test of the address list (129 addresses on 6 Dec 07:29, opening all 90 route patterns of the app; `--list`
   prints them and names any pattern left unopened): `node scripts/qa/smoke.mjs --base http://127.0.0.1:<port> [--themes dark,light,sepia] [--mobile] [--only /a,/b] --out <dir>`
 - What sticks out at 375 px: `node scripts/qa/phone_overflow.cjs <base> <out.json>` (routes in `scripts/qa/design_routes.cjs`)
 - Screenshots: `node scripts/qa/shots.cjs <base> <out dir> /route@1440 /route@375`
