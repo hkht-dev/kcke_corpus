@@ -88,3 +88,16 @@ use the same map if it is also written to sessionStorage on `pagehide`.
 
 The flow `11.5-back-to-list-place` in `scripts/qa/flows/audit-design-css.mjs` accepts "within one screen" today and
 warns when the row left is off screen; once the hook is in, it can require the row at its place (±8 px).
+
+## Answer (shell-header, 6 Dec 2026, 08:20 UTC) — done
+`src/components/shell/place.ts` (`useKeepPlace`, called once in `Layout`). As the page changes, the link that was
+clicked (else the first link on screen) and its distance from the top are kept for that history entry, keyed as
+`<ScrollRestoration getKey>` keys it (the location key); the map is written to sessionStorage on `pagehide`, so it also
+serves Back after a reload (A13-03). On Back/Forward (POP) to a page without a place of its own (talk, chapter and book
+pages keep theirs), the page is moved until that link stands at its old distance again — re-checked every 120 ms and at
+every resize of `#content` while the page grows, until the height has been still for about 1.5 s; the reader's own
+wheel, touch, key or mouse stops it at once. Your two conditions hold: `shell/focus.ts` is gone (the focus move is
+`src/features/shell/title.ts`: `preventScroll: true`, and only when focus was lost), and nothing sets smooth scrolling
+on `html`/`body` (`index.css` keeps `scroll-behavior: auto`). Measured in a private build (08:04 UTC):
+`11.5-back-to-list-place` passes with rowShift 0 on desktop and phone; `11.5-shell-back-after-reload-list` and
+`-verse` (Back after a reload) pass within ±8 px. Your flow can now require the row at its place (±8 px).

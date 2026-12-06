@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The server lock, checked with curl against a built Lovable server bundle (about 130 checks, 20–40 seconds).
+# The server lock, checked with curl against a built Lovable server bundle (about 190 checks, 40–90 seconds).
 #
 #   LOVABLE_DIR=<Lovable clone> scripts/release/test_server_lock.sh     tests <Lovable clone>/.output
 #   scripts/release/test_server_lock.sh <path to .output>               tests that bundle
@@ -14,14 +14,19 @@
 # (scripts/qa/serve.mjs) over this repository's public/ and data/stage4 — and stops exactly those processes when
 # it ends. It does not build anything: build the clone first (bunx vite build).
 #
-# The groups: pages stay reachable · data is refused without a pass (also to a person who opens the address: a
-# page, not JSON) · opening a session (also: refused attempts from one address are slowed down) · data with a pass
-# (the header or the cookie, either is enough) · forged and broken passes · sign-out and other methods — then the
-# same bundle started again, one start per state, on the same port:
+# The groups: pages stay reachable (and what any page's head shows a visitor and a link preview: the name, one
+# sentence, the app icon — the home page, a deep link, an unknown address) · data is refused without a pass (also to a
+# person who opens the address: a page, not JSON, with the same head) · opening a session (also: sign-in tokens the
+# database refused, from one address or one IPv6 /64, are slowed down) · data with a pass (the header or the cookie,
+# either is enough) · forged and broken passes · sign-out and other methods — then the same bundle started again,
+# one start per state, on the same port:
 #   · a missing or blank setting: the lock stays on and refuses (fail closed) — every combination of the three
 #     database settings, a blank value, the switch, the off switch with and without a data token;
+#   · the signing secret: a dedicated VANI_ACCESS_SECRET replaces the derived key; a short one is not used (logged);
 #   · the data source: what a visitor without a pass can make the server fetch (only the two Pagefind library
 #     files), and when the server stops asking a source that refuses (three refusals in a row, per source);
+#   · the edge cache (imitated by harness.mjs): a kept copy needs a pass like any other; copies an older release kept
+#     under its own key are never served (the key carries the proxy's version); stage 4 stays withheld on a hit;
 #   · a private data repository read with GITHUB_DATA_TOKEN: GitHub's raw file host imitated by the mock
 #     (harness.mjs GITHUB_RAW_STANDIN) — the token goes there and nowhere else; a wrong token shows as missing files
 #     and the server log says why.
@@ -365,6 +370,40 @@ if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bu
   t "…the answer says when to try again" "retry-after: 30" "$(hdr -H "X-Vani-Pass: $P2" $B/index/manifest.json | grep -i '^retry-after')"
   t "…and the server log says why" yes "$(grep -q 'not asked again for 30 s' "$VLOG" && echo yes || echo no)"
   t "…the session is not affected" '{"ok":true,"enforced":true,"ready":true,"valid":true' "$(body -H "X-Vani-Pass: $P2" $B/api/access/session | cut -c1-52)"
+fi
+
+echo "--- the edge cache (the host keeps data answers in caches.default; imitated by the harness): a kept copy needs a pass like any other, and copies kept by an older proxy are never served"
+if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bundle again" 9; else
+  variant "an edge cache (harness.mjs EDGE_CACHE_STANDIN)" "$U" "$K" "$S" "EDGE_CACHE_STANDIN=1"
+  P5=$(open_pass)
+  edge_keys() { body "$B/__harness/edge-cache" | json 'd.keys.join("\n")'; }
+  kept() { local i=0; while [ "$i" -lt 50 ]; do if edge_keys | grep -q -- "$1\$"; then return 0; fi; sleep 0.1; i=$((i + 1)); done; return 0; }  # the copy is stored after the answer went out
+  t "with a pass: the first answer comes from the source" "x-data-cache: MISS" "$(hdr -H "X-Vani-Pass: $P5" $B/index/books.json | grep -i '^x-data-cache')"
+  kept /index/books.json
+  hdr -H "X-Vani-Pass: $P5" $B/index/books.json > "$TMP/hit.hdr"
+  t "…the next one from the edge cache, still private to the reader's browser" "x-data-cache: HIT|cache-control: private, max-age=300" "$(grep -i '^x-data-cache' "$TMP/hit.hdr")|$(grep -i '^cache-control' "$TMP/hit.hdr")"
+  t "…with the bytes of the source" "$(lcurl -f "$DATA_ORIGIN/index/books.json" | sha16 || echo "the data origin did not answer")" "$(body -H "X-Vani-Pass: $P5" $B/index/books.json | sha16)"
+  t "a kept copy without a pass: refused like any other, page or JSON" "401 401" "$(code $B/index/books.json) $(code "${NAV[@]}" $B/index/books.json)"
+  # A copy an older release kept under its own key (the key of release 14, which had no version in it) — for example a
+  # stage 4 file from before the e-mail addresses were withheld — must never be served by this one.
+  OLDKEY=$(node -e 'console.log(process.argv[1]+"/__vani-data/"+encodeURIComponent(process.argv[2])+"/index/stats.json")' "$B" "$DATA_ORIGIN")
+  seed() { lcurl -o /dev/null -X POST -H 'Content-Type: application/json' --data "$(node -e 'console.log(JSON.stringify({url:process.argv[1],body:process.argv[2],headers:{"content-type":"application/json; charset=utf-8","cache-control":"public, max-age=300, s-maxage=2592000","x-data-cache":"MISS"}}))' "$1" "$2")" "$B/__harness/edge-cache"; }
+  seed "$OLDKEY" '{"kept":"vani-test-older-copy"}'
+  t "a copy kept under an older release's key is not served (the answer comes from the source)" "x-data-cache: MISS 0" "$(hdr -H "X-Vani-Pass: $P5" $B/index/stats.json | grep -i '^x-data-cache') $(body -H "X-Vani-Pass: $P5" $B/index/stats.json | grep -c 'vani-test-older-copy' || true)"
+  kept /index/stats.json
+  NEWKEY=$(edge_keys | grep '/index/stats\.json$' | grep -vxF "$OLDKEY" | head -n 1 || true)
+  t "…this proxy keeps its copy under a key of its own (with its version)" yes "$([ -n "$NEWKEY" ] && [ "$NEWKEY" != "$OLDKEY" ] && echo yes || echo "no ($NEWKEY)")"
+  seed "${NEWKEY:-none}" '{"kept":"vani-test-current-copy"}'
+  t "…and what is kept under that key IS served (so the older copy would have been, under the same key)" "x-data-cache: HIT 1" "$(hdr -H "X-Vani-Pass: $P5" $B/index/stats.json | grep -i '^x-data-cache') $(body -H "X-Vani-Pass: $P5" $B/index/stats.json | grep -c 'vani-test-current-copy' || true)"
+  if [ -n "$SAMPLE" ]; then
+    body -H "X-Vani-Pass: $P5" "$B$S4" > /dev/null
+    kept "/corpus/stage4/${SAMPLE#data/stage4/}"
+    hdr -H "X-Vani-Pass: $P5" "$B$S4" > "$TMP/s4hit.hdr"; body -H "X-Vani-Pass: $P5" "$B$S4" > "$TMP/s4hit.json"
+    t "stage 4 from the edge cache: still no e-mail address" "x-data-cache: HIT 0" "$(grep -i '^x-data-cache' "$TMP/s4hit.hdr") $(grep -cE '[^[:space:]"]@[^[:space:]"]+[.][A-Za-z]' "$TMP/s4hit.json" || true)"
+    t "…and the answer still says so" "x-data-withheld: e-mail" "$(grep -i '^x-data-withheld' "$TMP/s4hit.hdr")"
+  else
+    skip "stage 4 from the edge cache: no file with a supplier's address found in data/stage4" 2
+  fi
 fi
 
 echo "--- a private data repository read with GITHUB_DATA_TOKEN (GitHub's raw file host imitated by the mock)"

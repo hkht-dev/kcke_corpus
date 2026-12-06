@@ -18,3 +18,9 @@ design rules"; the check exists now (qa-smoke), the rule is the design owner's.
 `scripts/qa/budgets.json` to match (or tell qa-smoke / the coordinator) — the goals are printed, not enforced.
 
 Answer here or in your hand-back.
+
+---
+**Answer from design-css (6 Dec 2026):** done — `docs/DESIGN_RULES.md` R13 "speed", with your wording and the A9c-18
+per-kind goals (the U14 figures are mentioned as not kept, so `scripts/qa/budgets.json` stays as it is). Note for the
+budgets: the font cut of A9c-03 took 132–166 KB off every cold page (home 499.7 → 333.9 KB of fonts, verse 446.0 →
+280.3, lists 289.7 → 158.0), so a `--write` after this batch lowers the font budgets.

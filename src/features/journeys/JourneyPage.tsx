@@ -1,7 +1,7 @@
 /* /journeys/:slug — one guided journey: what it covers, where it goes on the map, and the itinerary as a winding
    path of stops. The itinerary is virtualised against the window, so a journey of thousands of stops stays light. */
 import { Component, Suspense, lazy, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigationType, useParams, useSearchParams } from "react-router-dom";
 import { useWindowVirtualizer, type VirtualItem } from "@tanstack/react-virtual";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Check, Clock, LocateFixed, MapPin, Play, RotateCcw, Undo2 } from "lucide-react";
@@ -21,6 +21,18 @@ const UNDO_MS = 9000;
     position the router restores is the stop the reader left from (with estimated heights alone it was several stops off). */
 const measuredRows = new Map<string, { width: number; items: VirtualItem[] }>();
 const NO_ROWS: VirtualItem[] = [];
+/** History entries whose ?at= stop the page has brought into view: Back and Forward to them keep the reader's own place. */
+const atShown = new Set<string>();
+/** ?at=<yyyy-mm-dd>: the stop of that day, else the first one after it (the earliest later date; on a tie the first in the
+    itinerary). -1 for anything that is not a real day, or a day after the last dated stop: the page opens at its start. */
+function stopAt(j: Journey, day: string | null): number {
+  if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return -1;
+  const [y, m, d] = day.split("-").map(Number);
+  if (!new Date(Date.UTC(y, m - 1, d)).toISOString().startsWith(day)) return -1;
+  let at = -1;
+  j.stops.forEach((s, i) => { if (s.date && s.date >= day && (at < 0 || s.date < j.stops[at].date!)) at = i; });
+  return at;
+}
 
 /* ---------- the shared 2D map, owned by another feature: loaded lazily and optional ---------- */
 interface MapPlace { lat: number; lng: number; weight: number; label?: string; slug?: string }
@@ -125,6 +137,29 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
   useEffect(() => () => { measuredRows.set(j.slug, { width: window.innerWidth, items: virt.takeSnapshot() }); }, [j.slug, virt]);
   const scrollToRow = useCallback((row: number) => virt.scrollToIndex(row, { align: "start" }), [virt]);
   const onToggle = useCallback((id: string) => toggle(j.slug, id), [toggle, j.slug]);
+
+  /* ---------- ?at=<yyyy-mm-dd>: the stop of that day (or the first after it) is marked as the current step and brought
+     into view when the reader arrives by a link — not on Back, Forward or a reload, which return to the reader's own
+     place. Until the reader scrolls, taps or presses a key it is kept in view while the parts above the list load. ---------- */
+  const [sp] = useSearchParams(); const loc = useLocation(); const how = useNavigationType();
+  const atDay = sp.get("at");
+  const atStop = useMemo(() => stopAt(j, atDay), [j, atDay]);
+  const arrival = useRef<{ key: string; live: boolean } | null>(null);
+  useEffect(() => {
+    if (atStop < 0) return;
+    if (arrival.current?.key !== loc.key) {
+      const opened = (performance.getEntriesByType?.("navigation")[0] as PerformanceNavigationTiming | undefined)?.type;
+      arrival.current = { key: loc.key, live: how !== "POP" || (!atShown.has(loc.key) && (opened === undefined || opened === "navigate")) };
+      atShown.add(loc.key);
+    }
+    if (arrival.current.live) scrollToRow(rowOfStop[atStop]);
+  }, [atStop, margin, loc.key, how, rowOfStop, scrollToRow]);
+  useEffect(() => {
+    const own = () => { if (arrival.current) arrival.current.live = false; };
+    const by = ["wheel", "touchstart", "keydown", "mousedown"] as const;
+    for (const e of by) window.addEventListener(e, own, { passive: true });
+    return () => { for (const e of by) window.removeEventListener(e, own); };
+  }, []);
 
   /* ---------- map: places of the stops, and the route between consecutive places on dated paths ---------- */
   const map = useMemo(() => {
@@ -273,7 +308,7 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
               {row.t === "h"
                 ? <SectionRow sec={j.sections[row.si]} stats={sectionStats[row.si]} first={v.index === 0} lit={visited.has(j.stops[j.sections[row.si].start].id)} />
                 : <StopRow stop={j.stops[row.i]} n={row.i + 1} slug={j.slug} label={row.label} visited={visited.has(j.stops[row.i].id)} isNext={row.i === next && !complete}
-                    first={v.index === 0} last={v.index === rows.length - 1} onToggle={onToggle} />}
+                    first={v.index === 0} last={v.index === rows.length - 1} onToggle={onToggle} at={row.i === atStop && atDay ? atDay : undefined} />}
             </div>
           );
         })}
@@ -351,8 +386,9 @@ function SectionRow({ sec, stats, first, lit }: { sec: Section; stats: { done: n
   );
 }
 
-const StopRow = memo(function StopRow({ stop, n, slug, label, visited, isNext, first, last, onToggle }: {
+const StopRow = memo(function StopRow({ stop, n, slug, label, visited, isNext, first, last, onToggle, at }: {
   stop: Stop; n: number; slug: string; label?: string; visited: boolean; isNext: boolean; first: boolean; last: boolean; onToggle: (id: string) => void;
+  /** the day of ?at=, on the stop the page was opened at */ at?: string;
 }) {
   const x = n % 2 ? 21 : 43;                     // the path swings left and right of the centre line (32)
   const k = KIND[stop.kind];
@@ -376,16 +412,17 @@ const StopRow = memo(function StopRow({ stop, n, slug, label, visited, isNext, f
       </div>
       <div className="min-w-0 flex-1 pb-3">
         <article className={cn("card group relative p-4 transition-[border-color,box-shadow,background-color] hover:border-accent/60 hover:shadow-md sm:px-5",
-          visited && "bg-raised/50", isNext && !visited && "border-accent/60 ring-4 ring-accent-soft")}>
+          visited && "bg-raised/50", isNext && !visited && "border-accent/60 ring-4 ring-accent-soft", at && "border-accent bg-accent-soft/30")}>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <KindBadge stop={stop} />
             {label && <span className="label">{label}</span>}
+            {at && <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent"><LocateFixed aria-hidden className="size-3" />From {fmtDay(at)}</span>}
             {isNext && !visited && <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">Next stop</span>}
             {visited && <span className="inline-flex items-center gap-1 text-xs font-medium text-muted"><Check aria-hidden className="size-3 text-accent" strokeWidth={3} />Visited</span>}
             <span className="ml-auto text-xs tabular-nums text-faint" aria-hidden>{nf(n)}</span>
           </div>
           <h4 className="mt-1.5 font-sans text-base font-semibold leading-snug text-ink">
-            <Link to={withJourney(stop.href, slug, n)} className="outline-none after:absolute after:inset-0 after:rounded-2xl group-hover:text-accent focus-visible:after:ring-2 focus-visible:after:ring-accent/60">{stop.title}</Link>
+            <Link to={withJourney(stop.href, slug, n)} aria-current={at ? "step" : undefined} className="outline-none after:absolute after:inset-0 after:rounded-2xl group-hover:text-accent focus-visible:after:ring-2 focus-visible:after:ring-accent/60">{stop.title}</Link>
           </h4>
           {stop.snippet && <p className="mt-1 line-clamp-2 font-serif text-[15px] leading-relaxed text-muted">{stop.snippet.replace(/\*+/g, "")}</p>}
           {(stop.date || stop.datePart || stop.place || stop.words) && (

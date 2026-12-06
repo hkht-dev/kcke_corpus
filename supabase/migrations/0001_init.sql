@@ -115,7 +115,8 @@ create trigger on_auth_user_created
   for each row execute function public.handle_new_user();
 
 -- ───────────────────────────────────────────────────────────── RPCs (run as the caller, so RLS still applies)
--- Monotonic upsert: a device can only ever raise a day's seconds, so two devices never lose time.
+-- Monotonic upsert: a device can only ever raise a day's seconds. The same reading is never counted twice; what two
+-- devices read at the same time, before either has synced, counts once (the larger figure).
 create or replace function public.upsert_reading_time(p_day date, p_section text, p_seconds integer)
 returns void
 language sql

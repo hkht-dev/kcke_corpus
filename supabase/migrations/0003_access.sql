@@ -1,6 +1,14 @@
 -- Vāṇī Atlas — locked site: only people an administrator has approved may enter.
--- Idempotent (safe to re-run). Users can READ their own state but never change it; every write goes through
--- the security-definer functions below. Anonymous visitors get nothing. Existing tables are untouched.
+-- Idempotent (safe to re-run — but read the order rule below). Users can READ their own state but never change it;
+-- every write goes through the security-definer functions below. Anonymous visitors get nothing. Existing tables are
+-- untouched.
+--
+-- ORDER RULE: the files apply in order, 0001 to the newest. A later file replaces functions of this one — 0005
+-- (prepared in docs/owner/0005_lock_rules.sql) replaces has_role, admin_set_access and admin_set_admin — so running
+-- THIS file again after it puts back the older ones: has_role then tells any signed-in person who is an administrator
+-- (audit A8a-12), and two administrators acting at the same moment can again leave the library without one (A8a-07).
+-- After re-running this file, run every later file again, in order (0004, 0005, …). Tested by
+-- supabase/tests/test_rules.sh (section 5c).
 --
 -- BOOTSTRAP — read before running: while no administrator has ever existed, the FIRST person who signs in with
 -- a confirmed email becomes administrator + approved (once only). Sign in yourself right after running this.

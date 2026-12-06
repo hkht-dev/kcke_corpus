@@ -11,17 +11,16 @@
    The run that writes them marks them in index/manifest.json ("timeFiles": 1). Until then the pages read the complete
    lists, exactly as before, and ask for no file that is not there (a 404 would be an error in the console). Once marked,
    they read the small files; should one of them still fail, they fall back to the lists. So the pages say the same
-   before and after the files arrive, and are only lighter after. */
+   before and after the files arrive, and are only lighter after. The files' types: DayRecords … TimeCounts in
+   src/lib/types.ts. */
 import { useMemo } from "react";
 import { useQueries, useQuery, type UseQueryResult } from "@tanstack/react-query";
 import { getJSON, indexUrl, useManifest } from "@/lib/data";
-import type { Days, LectureStub, LetterStub } from "@/lib/types";
+import type { DayRecords, Days, LectureStub, LetterStub, OnThisDayFile, TimeCounts, YearDays } from "@/lib/types";
 import { isIso, partialDate } from "./shared";
 
 /** The records under one key (a date; a month or a year for records dated only so far). */
 export interface Recs { L: LectureStub[]; T: LetterStub[]; place: string | null }
-type FileRecs = { L?: LectureStub[]; T?: LetterStub[]; place?: string | null };
-interface CountsFile { byDay?: Record<string, number[]> }
 /** The years the collection's records fall in; a year file exists for each of them (`{}` for a year without records). */
 export const FIRST_YEAR = 1947, LAST_YEAR = 1977;
 /** Where the records came from: the small files, or the complete lists (before the files are generated). */
@@ -33,7 +32,7 @@ const KEEP = { staleTime: Infinity, gcTime: 30 * 60_000 } as const;
 function useHasFiles(): boolean | undefined {
   const m = useManifest();
   if (m.error) return false;
-  return m.data ? (m.data as { timeFiles?: unknown }).timeFiles === 1 : undefined;
+  return m.data ? m.data.timeFiles === 1 : undefined;
 }
 /** A small file is asked for once, and only when the manifest names the small files: any failure then means "read the lists". */
 const smallFile = <R,>(p: string, on: boolean) => ({ queryKey: ["index", p], queryFn: () => getJSON<R>(indexUrl(p)), enabled: on, retry: false, ...KEEP });
@@ -52,7 +51,7 @@ function useLists(on: boolean): Lists {
   const error = (days.error ?? lec.error ?? let_.error ?? null) as Error | null;
   return { days: days.data, lm: lm.data, tm: tm.data, talks: lec.data, letters: let_.data, ready: !!(days.data && lm.data && tm.data), error };
 }
-const fromFile = (r: FileRecs | undefined): Recs => ({ L: r?.L ?? [], T: r?.T ?? [], place: r?.place ?? null });
+const fromFile = (r: DayRecords | undefined): Recs => ({ L: r?.L ?? [], T: r?.T ?? [], place: r?.place ?? null });
 const fromLists = (e: Days[string] | undefined, lm: Map<string, LectureStub>, tm: Map<string, LetterStub>): Recs => ({
   L: (e?.L ?? []).map((id) => lm.get(id)).filter((x): x is LectureStub => !!x),
   T: (e?.T ?? []).map((id) => tm.get(id)).filter((x): x is LetterStub => !!x),
@@ -70,7 +69,7 @@ export interface DayCounts {
 /** How many records each day holds — the previous and next day with records, the calendar of the year. */
 export function useDayCounts(): DayCounts {
   const has = useHasFiles();
-  const small = useQuery(smallFile<CountsFile>("counts.json", has === true));
+  const small = useQuery(smallFile<Partial<TimeCounts>>("counts.json", has === true));
   const failed = has === false || small.isError || (!!small.data && !small.data.byDay);
   const lists = useLists(failed);
   const counts = useMemo(() => {
@@ -97,13 +96,13 @@ export interface YearRecs {
   map: Map<string, Recs> | null;
   error: Error | null; from: Source | null;
 }
-const yearsCombine = (rs: UseQueryResult<Record<string, FileRecs>>[]) => ({ failed: rs.some((r) => r.isError), files: rs.every((r) => r.data) ? rs.map((r) => r.data!) : null });
+const yearsCombine = (rs: UseQueryResult<YearDays>[]) => ({ failed: rs.some((r) => r.isError), files: rs.every((r) => r.data) ? rs.map((r) => r.data!) : null });
 /** The records of the given years (years outside FIRST_YEAR–LAST_YEAR hold none), by key. */
 export function useYearRecords(years: number[]): YearRecs {
   const key = [...new Set(years.filter((y) => Number.isInteger(y) && y >= FIRST_YEAR && y <= LAST_YEAR))].sort().join(",");
   const ys = useMemo(() => (key ? key.split(",") : []), [key]);
   const has = useHasFiles();
-  const q = useQueries({ queries: ys.map((y) => smallFile<Record<string, FileRecs>>(`days/${y}.json`, has === true)), combine: yearsCombine });
+  const q = useQueries({ queries: ys.map((y) => smallFile<YearDays>(`days/${y}.json`, has === true)), combine: yearsCombine });
   const failed = has === false || q.failed;
   const files = has === true ? q.files : null;
   const lists = useLists(failed);
@@ -140,7 +139,7 @@ export interface MonthDayRecs {
 export function useMonthDayRecords(md: string): MonthDayRecs {
   const ok = /^\d{2}-\d{2}$/.test(md);
   const has = useHasFiles();
-  const small = useQuery(smallFile<Record<string, FileRecs>>(`onthisday/${md}.json`, ok && has === true));
+  const small = useQuery(smallFile<OnThisDayFile>(`onthisday/${md}.json`, ok && has === true));
   const failed = has === false || small.isError;
   const lists = useLists(ok && failed);
   const days = useMemo<[string, Recs][] | null>(() => {

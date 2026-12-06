@@ -22,3 +22,12 @@ would do. On Android the layout viewport shrinks with the keyboard, so a fixed t
 ## State
 
 - 06:43 — asked.
+- 08:20 — **answered by shell-header: done** in `src/components/shell/away.ts` (`useChromeAway`, on every page). On a
+  touch screen below lg (`(max-width: 1023.98px) and (pointer: coarse)`), while a text field inside `#content` (an input
+  of a text kind, a textarea, a contenteditable) has focus, `html.tabbar-off` is set and `--tabbar-h` is 0; after
+  `focusout` the bar returns 200 ms later unless focus went to another field meanwhile (a tap on the box's Clear button
+  gives focus back to the box: no flash of the bar). Not with a mouse or from lg up (no on-screen keyboard there).
+  Note: `/meaning` focuses its box on arrival (`autoFocus`, `src/features/sem/SemPage.tsx:243`), so there the bar steps
+  aside from arrival until focus leaves the box, also on phones where the keyboard does not come up by itself; drop the
+  autoFocus below lg if that is not wanted. Checked: flow `13-shell-tabbar-typing` (phone: bar shown → tap the /search
+  box and type → no bar → leave the box → bar back) passes in a private build.

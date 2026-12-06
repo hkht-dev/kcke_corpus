@@ -188,9 +188,10 @@ function StayStrip({ stays, color, name, open, onPick }: { stays: StayRow[]; col
 /** One stay told from the records: how long, what was spoken, whom the letters went to, where the journey came from and
     went on to, and then every talk and letter of the stay in date order. Everything is counted from the records of this
     place dated inside the stay; nothing is said that they do not hold. */
-function StayPanel({ s, nth, total, place, talks, lets, also, personName, placeName, setRef, onClose }: {
+function StayPanel({ s, nth, total, place, talks, lets, also, personName, placeName, setRef, onClose, journey }: {
   s: StayRow; nth: number; total: number; place: Place; talks: LectureStub[]; lets: LetterStub[]; also: (id: string) => number | undefined;
   personName: (slug: string, fallback: string) => string; placeName: (slug: string) => string; setRef: (el: HTMLElement | null) => void; onClose: () => void;
+  /** the slug of the place's guided journey, when it has one */ journey?: string | null;
 }) {
   const d = useMemo(() => {
     const within = (l: { d: string | null }) => !!l.d && l.d >= s.from && l.d <= s.to;
@@ -240,6 +241,8 @@ function StayPanel({ s, nth, total, place, talks, lets, also, personName, placeN
         {place.lat != null && place.lng != null
           ? <Link to={`${to.globe()}?stay=${s.from}`} className="btn btn-sm max-sm:h-11">This stay on the globe<ArrowRight aria-hidden className="size-3.5" /></Link>
           : <Link to={`${to.globe()}?m=${s.from.slice(0, 7)}&place=${place.slug}`} className="btn btn-sm max-sm:h-11">On the globe, {fmtDate(`${s.from.slice(0, 7)}-01`, { month: "long", year: "numeric" })}<ArrowRight aria-hidden className="size-3.5" /></Link>}
+        {/* the stay as a reading path: the place's journey opens at the stay's first day (?at=), that stop marked */}
+        {journey && <Link to={`${to.journey(journey)}?at=${s.from}`} className="btn btn-sm max-sm:h-11">Read this stay in the guided journey<span className="sr-only">: Śrīla Prabhupāda in {place.name}</span><ArrowRight aria-hidden className="size-3.5" /></Link>}
       </div>
       {d.items.length > 0 && (
         <>
@@ -456,7 +459,7 @@ export default function PlacePage() {
                       {isOpen && (
                         <li className="col-span-full">
                           <StayPanel s={s} nth={i + 1} total={stay.rows.length} place={place} talks={allTalks} lets={allLets} also={(id) => rec.second?.get(id)?.length}
-                            personName={(sl, fb) => names.get(sl) ?? fb} placeName={placeName} setRef={(el) => { panel.current = el; }} onClose={() => pickStay(null)} />
+                            personName={(sl, fb) => names.get(sl) ?? fb} placeName={placeName} setRef={(el) => { panel.current = el; }} onClose={() => pickStay(null)} journey={journey} />
                         </li>
                       )}
                     </Fragment>

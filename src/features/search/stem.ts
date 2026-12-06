@@ -62,7 +62,7 @@ function regionAfter(s: string, from: number): number {
 
 /** the stem of one word (lower case, as Pagefind reads it) */
 export function stemEnglish(word: string): string {
-  if (Object.hasOwn(WHOLE, word)) return WHOLE[word];
+  if (Object.hasOwn(WHOLE, word)) return WHOLE[word] ?? word;
   if (word.length < 3) return word;
   // a y that is a consonant (at the start, or after a vowel) is written Y while the rules run
   const chars = [...(word.startsWith("'") ? word.slice(1) : word)];

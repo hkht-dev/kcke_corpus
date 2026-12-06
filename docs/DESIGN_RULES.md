@@ -58,9 +58,10 @@ R1–R12). Whoever adds or changes a page follows these; a rule is changed here 
 - **R7a controls and links.** The edge that shows where a form control is (text field, select pill, checkbox box,
   switch track) is `--control` (`border-control`, ≥ 3:1 on every surface, WCAG 1.4.11, audit A9b-27); `--line` is for
   dividers and cards only. Inside an `input`, `select`, `textarea`, a `[role=checkbox|switch|combobox|searchbox]` or a
-  `<label>` that wraps a field or select, `border-line` / `bg-line` already resolve to `--control`. A link inside a
-  sentence (`p`, `dd`, `figcaption`, `blockquote`) is underlined (WCAG 1.4.1, audit A9b-16); links styled as `.btn`,
-  `.chip` or `.tab` keep their look, and `no-underline` opts out where a link is not in running text.
+  `<label>` or `<div>` that directly wraps a field or select (a search box), `border-line` / `bg-line` already resolve to
+  `--control`. A link inside a sentence (`p`, `dd`, `figcaption`, `blockquote`) is underlined (WCAG 1.4.1, audit
+  A9b-16); links styled as `.btn`, `.chip` or `.tab` keep their look, and `no-underline` opts out where a link is not in
+  running text.
 - **R8 AI notice.** Only `<KgNotice/>` (full sentence, or compact: "AI-extracted, pending review"). No other wording.
 - **R9 measure.** Purport and prose chapter text: `.measure`. Quoted passages in cards: serif 16–17 px; the display face
   never runs beyond two lines.

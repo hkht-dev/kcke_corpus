@@ -1,5 +1,6 @@
 /* Audit build, package design-css — the global styles (src/index.css): where a new page starts, where Back and an
- * in-app link to an anchor land. The suite runs with "reduce motion" on; these flows switch it off again, because the
+ * in-app link to an anchor land; and two guards: the selected option's ring (R7) and the diacritic cut faces (no
+ * latin-ext font file on a verse page). The suite runs with "reduce motion" on; the scroll flows switch it off again, because the
  * faults showed only with the default setting (the window's scroll-behavior was smooth, so the router's own scrolls were
  * animated and lost against the long lists). Ids come from the index (t.need), never from this file. */
 import { FlowError, SkipFlow, heading, sleep, until } from "./lib.mjs";
@@ -190,6 +191,36 @@ export default [
       const top = await page.evaluate((s) => Math.round(document.getElementById(s).getBoundingClientRect().top), seg);
       const vh = await page.evaluate(() => innerHeight);
       t.expect(top >= 0 && top <= vh / 2, `${seg} in the upper half of the screen`, `${top} px`, "src/features/lectures/LecturePage.tsx");
+    },
+  },
+  {
+    id: "10.3-selected-not-by-colour", rows: ["10.3"], title: "The selected option of a tab group carries a ring besides its colour (R7; audit A9b-28)",
+    async run(t) {
+      const { page } = t; const v = t.need("verse");
+      await t.go(`/verse/${v.id}`, { wait: "main article" });
+      const group = page.locator('main [role="radiogroup"]').filter({ has: page.locator('[role="radio"][aria-checked="true"]') }).first();
+      await group.waitFor({ timeout: 20_000 });
+      const r = await group.evaluate((g) => {
+        const on = g.querySelector('[role="radio"][aria-checked="true"]'), off = g.querySelector('[role="radio"][aria-checked="false"]');
+        const ring = (e) => { const pill = e?.querySelector(":scope > .bg-accent-soft"); const bs = getComputedStyle(pill || e).boxShadow; return /inset/.test(bs) ? bs : null; };
+        return { label: g.getAttribute("aria-label"), on: ring(on), off: off ? ring(off) : "none" };
+      });
+      t.expect(!!r.on && !r.off, `${r.label}: a ring on the selected option, none on its neighbour`, JSON.stringify(r), CSS);
+    },
+  },
+  {
+    id: "10.2-iast-without-latin-ext", rows: ["10.2"], title: "A verse page draws its diacritics from the small cut faces: no Latin-Extended font file is fetched (audit A9c-03)",
+    async run(t) {
+      const { page } = t; const v = t.need("verse");
+      const fonts = [];
+      page.on("request", (q) => { if (/\.woff2(\?|$)/.test(q.url())) fonts.push(q.url().split("/").pop()); });
+      await t.go(`/verse/${v.id}`, { wait: "main article" });
+      await page.evaluate(() => document.fonts.ready);
+      await sleep(1500);
+      const ext = fonts.filter((f) => /latin-ext/.test(f));
+      t.metric("fonts", fonts.length);
+      if (!fonts.some((f) => /vani-diacritics/.test(f))) t.warn(`no cut face fetched (cached? ${fonts.length} font requests)`);
+      t.expect(ext.length === 0, "no latin-ext font file fetched", ext.join(", ") || "none", "src/index.css");
     },
   },
 ];

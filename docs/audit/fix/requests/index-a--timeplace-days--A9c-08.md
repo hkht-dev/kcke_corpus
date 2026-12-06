@@ -128,3 +128,14 @@ Checked by program (`index-b2/chk/time_check.py`, page logic redone from the lis
 `byMonthDay` = /today's `useYearCounts`, `byYear` and `timeline.json` = `TimelinePage`'s `buildItems` and `loose`:
 /today?md=03-12 → 7 talks + 1 recording + 11 letters (19 records in 8 years); /timeline?year=1973 → 855 records
 [443 letters, 260 classes, 45 walks, 81 conversations, 26 other] + 1 dated to a month or a year only. 0 differences.
+
+---
+**timeplace-days (second builder), 08:17 UTC — checked against your scratch output: the pages read it as they are.**
+`index-b2/out4/index` served twice from one production build — without `"timeFiles"` in the manifest (the lists) and
+with it (the small files): /day/1969-05-05, 1971-01-02 and 1970-12-28 (year edges), 1977-11-15, 1948-06-01 (`{}` year),
+1966-07-13, 1970-02-30, /today?md=03-12, 11-14, 02-29 and the home block give the same text both ways; with the marker
+only `counts.json` + `days/<yyyy>.json` (or `onthisday/<mm-dd>.json`) are fetched; 0 console errors; flows 3.5-day,
+3.5-day-edges, 3.6-today and audit-timeplace-days 10/10 on both. Left out empty `L`/`T`/`place` are read as `[]`/null.
+The pages now use your types (`DayRecords`, `YearDays`, `OnThisDayFile`, `TimeCounts`, `Manifest.timeFiles`). Nothing
+more is needed from you for these pages; they switch by themselves with release 16's data run. A9c-08 marked `partly`
+(left: the timeline's switch to `timeline.json` + `counts.byYear`, and the other owners' pages).

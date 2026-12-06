@@ -1,8 +1,8 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 08:13 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 08:18 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 542 fixed, 103 partly, 25 need the owner, 13 upstream, 47 deferred, 0 left as they are, 0 not reproduced, 0 open (627 closed, 85 %).**
+**730 findings: 542 fixed, 104 partly, 25 need the owner, 13 upstream, 46 deferred, 0 left as they are, 0 not reproduced, 0 open (626 closed, 85 %).**
 
 ## By severity
 
@@ -11,7 +11,7 @@ Written by `scripts/audit/progress.py` at 2026-12-06 08:13 UTC. Source: `docs/au
 | critical | 6 | 3 | 0 | 0 | 0 | 1 | 2 | 0 | 0 |
 | high | 19 | 15 | 1 | 0 | 0 | 0 | 3 | 0 | 0 |
 | medium | 243 | 191 | 37 | 0 | 0 | 8 | 3 | 4 | 0 |
-| low | 318 | 267 | 30 | 0 | 0 | 9 | 4 | 8 | 0 |
+| low | 318 | 267 | 31 | 0 | 0 | 9 | 4 | 7 | 0 |
 | upgrade ideas | 144 | 66 | 35 | 0 | 0 | 7 | 1 | 35 | 0 |
 
 ## By package
@@ -26,7 +26,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | reader-verse | 25 | 19 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
 | reader-books | 8 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:59 |
 | language | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:26 |
-| timeplace-days | 25 | 20 | 3 | 0 | 0 | 0 | 0 | 2 | 0 | at work since 06 Dec 07:46 |
+| timeplace-days | 25 | 20 | 4 | 0 | 0 | 0 | 0 | 1 | 0 | at work since 06 Dec 07:46 |
 | timeplace-places | 12 | 11 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:07 |
 | home-journeys-network | 20 | 17 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:06 |
 | search | 28 | 23 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
@@ -54,7 +54,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | shared-text | 16 | 9 | 0 | 0 | 0 | 1 | 2 | 4 | 0 | handed back 06 Dec 08:13 |
 | shared-build | 16 | 9 | 5 | 0 | 0 | 1 | 1 | 0 | 0 | handed back 06 Dec 07:54 |
 | qa-smoke | 16 | 12 | 3 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 07:54 |
-| qa-flows | 13 | 11 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:54 |
+| qa-flows | 13 | 11 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:17 |
 | release-ops | 19 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:53 |
 | sync | 12 | 7 | 4 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:13 |
 | docs-records | 41 | 36 | 3 | 0 | 0 | 1 | 0 | 1 | 0 | at work since 06 Dec 07:55 |

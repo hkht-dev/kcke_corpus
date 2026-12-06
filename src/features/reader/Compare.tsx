@@ -118,14 +118,14 @@ function CompareVerse({ id }: { id: string }) {
   if (missing) {
     const chKey = r.error instanceof VerseNotFound ? r.error.chapterKey : null;
     return (
-      <Page className={PAGE_FILL}>
+      <Page wide className={PAGE_FILL}>{/* as wide as the page it replaces: nothing moves sideways (A1a-03) */}
         <NotFoundState thing="Verse" id={id} crumbs={[{ label: "Scriptures", to: to.library() }, { label: id }]} back={{ label: "Browse the scriptures", to: to.library() }}>
           {chKey && <Link to={to.chapter(chKey)} className={btn}><BookOpen className="size-4" aria-hidden />Open {divisionLabel(chKey)}</Link>}
         </NotFoundState>
       </Page>
     );
   }
-  if (r.isError) return <Page className={PAGE_FILL}><PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: id }]} title={`Talks on ${label}`} /><ErrorState error={r.error} title="This verse could not be loaded." /></Page>;
+  if (r.isError) return <Page wide className={PAGE_FILL}><PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: id }]} title={`Talks on ${label}`} /><ErrorState error={r.error} title="This verse could not be loaded." /></Page>;
   const col = Math.min(mobile, n - 1);
   return (
     <Page wide>

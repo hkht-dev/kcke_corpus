@@ -285,9 +285,10 @@
   ::placeholder { color: var(--faint); opacity: 1; }
   hr { border-color: var(--line); }
   /* A form control's edge is --control (see Themes): the line utilities inside a field, a select pill, a checkbox or a
-     switch draw with it — the box of a hand-made checkbox, a switch's track, the rim of a <label> that wraps a select. */
+     switch draw with it — the box of a hand-made checkbox, a switch's track, the rim of a <label> or <div> that directly
+     wraps a field or a select (a search box, a select pill). */
   :is(input:not([type="hidden"], [type="range"], [type="color"]), select, textarea, [role="checkbox"], [role="switch"], [role="combobox"], [role="searchbox"]),
-  label:has(> :is(input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="range"]), select, textarea)) { --color-line: var(--control); }
+  :is(label, div):has(> :is(input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="range"]), select, textarea)) { --color-line: var(--control); }
   /* Links inside a sentence are underlined, not marked by colour alone (WCAG 1.4.1, audit A9b-16). A link styled as a
      button, chip or tab keeps its own look; `no-underline` on a link opts out. */
   :is(p, dd, figcaption, blockquote) a:not(.btn, .chip, .tab, [role="button"], [role="tab"]) {

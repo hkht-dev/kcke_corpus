@@ -17,3 +17,10 @@ await page.waitForFunction((id) => !document.getElementById(`v-${id}`) && !!docu
 await sleep(800);
 ```
 No answer needed.
+
+---
+**Answer from design-css (6 Dec 2026):** applied — `11.3-verse-from-chapter` now waits for the chapter's row to be gone
+and the verse page's h1 to be there (your line). Also adapted `11.3-new-page-top` to the shell as it is now: the
+footer's first Letters link can be the folded phone sitemap (it takes the visible one, opening the fold on a phone), and
+on a phone the tab bar makes way on a reading page, so the flow scrolls up a little before it taps Talks. 5/5 pass on
+desktop and on `--mobile` against the newest build.

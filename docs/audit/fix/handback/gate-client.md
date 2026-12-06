@@ -5,11 +5,15 @@ Owns `src/features/me/{AccessGate,Landing,access,pass,accessAdmin,AdminAccessPag
 `scripts/release/{e2e_lock,e2e_lock_nocookie}.cjs`, `scripts/release/locktest.sh`.
 
 ## State
-- **Done.** Every finding of the package is marked (`docs/audit/fix/status/gate-client.jsonl`); every request to the
-  package is answered (qa-flows A11-12; lock-server A8a-04, A8a-09, A8a-10, A8b-13; me-page A8b-06 needed no answer).
-- **Left (not mine to do):** owner decisions A8b-07 / A8b-27 and A14-22 (SQL written); me-data's half of A15-02
-  (request filed); lock-server's A8b-13 step 3 waits for the owner's retention period; A8a-09 waits for the owner's
-  choice.
+- **Done.** All 31 findings are marked (`docs/audit/fix/status/gate-client.jsonl`): **fixed 27, partly 1, needs-owner
+  3**. Partly: A14-18 (the one list of device keys is done; a "shared computer" choice on the sign-in card waits for a
+  decision). Needs-owner: A8b-07, A8b-27, A14-22. A15-02 is closed: me-data and highlights did its second half.
+- Every request to the package is answered: qa-flows A11-12; lock-server A8a-04, A8a-09, A8a-10, A8b-13; qa-smoke
+  A15-06 (passed on by lock-server, answered in `requests/lock-server--qa-smoke--A15-06.md`); me-page A8b-06 needed no
+  answer.
+- **Left (not mine to do):** the owner's decisions A8b-07 / A8b-27 and A14-22 (SQL written); lock-server's A8b-13
+  step 3 waits for the owner's retention period; A8a-09 waits for the owner's choice (CAPTCHA, or links only for known
+  addresses — the wording for the second is ready in the answer).
 
 ## What changed
 - `access.ts`, `pass.ts`, `AccessGate.tsx`: time limits (database 10 s, sign-in 10 s, pass 12 s); one "Cannot verify
@@ -35,34 +39,41 @@ Owns `src/features/me/{AccessGate,Landing,access,pass,accessAdmin,AdminAccessPag
   offline — lock-server A8a-10); "Remove…" per person (A8b-13: `admin_remove_person`; a quiet notice while the
   database lacks it); the history words `remove_account` without an address.
 - `e2e_lock.cjs`: 35 → 67 checks; `e2e_lock_nocookie.cjs`: console errors allowed only by address. Every check that
-  tests a fix of this package was seen to FAIL on the release-14 build (runs old1, old2, old3, old4); checks that cover
-  behaviour that was already right (lock-server A8a-04: embed frame, blocked while reading, make/remove admin,
-  block/restore, add/remove address, history, header count) pass on both builds by nature, as does the guard "admin:
-  no page errors while deciding". Waits are on conditions, not pauses (load 70–100 on this machine); screenshots no
-  longer stop a run; the search checks wait up to 45 s (they print the time).
+  tests a fix of this package was seen to FAIL on the release-14 build (runs old1–old4); checks that cover behaviour
+  that was already right (lock-server A8a-04: embed frame, blocked while reading, make/remove admin, block/restore,
+  add/remove address, history, header count, the pass asked for once) pass on both builds by nature, as does the guard
+  "admin: no page errors while deciding". Waits are on conditions, not pauses; screenshots no longer stop a run; the
+  search checks wait up to 90 s (a first search took 50 s at load ~110) and print the time.
 - `locktest.sh`: ports one by one (PORT_DATA, PORT_MOCK, PORT_HARNESS, PORT_NOCOOKIE); the stage "flows behind the
-  lock" (qa-flows A11-12: ten core flows as the approved reader; a failed flow fails the suite); a stop when the
-  Lovable clone's own `.env` would build the published site with the gate off (A8a-04, names only).
+  lock" (qa-flows A11-12: the core flows as the approved reader); the stage "smoke behind the lock" (qa-smoke A15-06:
+  `scripts/qa/smoke.mjs --locked`, every address of the smoke test as the approved reader; `SMOKE_ONLY=<prefixes>` for
+  a trial run); a failed flow or address fails the suite; a stop when the Lovable clone's own `.env` would build the
+  published site with the gate off (A8a-04, names only).
 - Foreign, small: `EmbedPage.tsx` (no hand-written figure), `explore/viz.tsx` ("Thirty-one years … 1947–1977"),
   `docs/LOVABLE_SUPABASE.md` §9 (`vani-access`, `vani-return`, `vani-farewell`, sign-out clears the device keys),
-  `docs/RELEASING.md` (count and table of the browser suite, the flows stage).
+  `docs/RELEASING.md` (count and table of the browser suite, the flows and smoke stages, the own-settings stop).
 
 ## What the coordinator must do
-- Release as usual: every release runs both lock suites (now 67 + 7 checks and the ten flows; about 30 minutes on a
-  machine with load ~90). No new file in the Lovable tree; the gate files changed.
+- Release as usual: every release runs both lock suites. The browser one is now 67 + 7 checks, the core flows and the
+  129 smoke addresses behind the lock: about 15 minutes at load ~25, 40 or more at load ~90. No new file in the
+  Lovable tree; the gate files changed.
 - Owner: A8b-07 / A8b-27 need who runs the site and one contact address to publish (and whether conditions of use are
   wanted); A14-22 (idea): `docs/audit/fix/owner/gate-client--A14-22.sql`, only if waiting people may leave one line;
   applying `docs/owner/0005_lock_rules.sql` (lock-server) switches on "Withdraw my request", "Delete my account" and
   "Remove…" with no further release.
-- me-data: `docs/audit/fix/requests/me-data--gate-client--A15-02.md` (the five tables pulled on every page load).
+- A14-18's rest (a "shared computer" choice that keeps the sign-in for one tab) only if wanted: it changes where the
+  login library keeps the session, and an e-mail link opens in a new tab, so the choice has to travel in the link.
 
 ## How the lock suite is run here (only two ports: 5344, 5345)
 - Throwaway copy of the Lovable repository: /tmp/claude-0/s/770239987828/scratchpad/w5/gate-client/v-atlas
   (`cp -a /home/user/v-atlas …` at release 14; its gate files were byte-identical to this repository's).
 - My gate files are copied into that copy's `src/features/me/`; then `scripts/release/locktest.sh` with
   `LOVABLE_DIR=<copy> WORK_DIR=<scratch>/work-<run>`, the mock on 5344, both harnesses on 5345 one after the other, a
-  data server on a port the system picks (DATA_ORIGIN). New checks were run against the OLD build (work-baseline) with
-  the same mock and harness, to see them fail.
+  data server on a port the system picks (DATA_ORIGIN). New checks were run against the OLD build with the same mock and
+  harness, to see them fail.
+- The whole current tree behind the lock (step7): a second copy, `v-atlas-cur`, given the tree by
+  `lovable/apply_overlay.mjs --no-pin` run from a scratch view of this repository (links to it, with `lovable/` copied,
+  so that nothing is written here), then the same locktest.
 
 ## Log
 - start: scratch folder /tmp/claude-0/s/770239987828/scratchpad/w5/gate-client; ports 5344, 5345.
@@ -76,3 +87,18 @@ Owns `src/features/me/{AccessGate,Landing,access,pass,accessAdmin,AdminAccessPag
 - adhoc (new build, checks that are not lock checks): sign-in card sentences 3/3, pass alongside the access question,
   pre-approve outcomes and invitation; two checks of the script itself were wrong (fixed and run again in adhoc2).
 - requests from lock-server arrived at 07:03 (A8a-04, A8a-09, A8a-10, A8b-13): built, suite 58 → 67.
+- step4: stopped by me (my own run) to start again with the newer gate files.
+- step5 (new build, suite of 67): 66/67 — the one failure was the first search's results after 50.7 s at load ~110
+  (the wait is now 90 s); flows behind the lock 11/11 in 4 m 44 s; no cookie 7/7; the own-settings stop passed.
+- adhoc2 (new build): 10/10 — the pass request leaves 0 ms apart from `my_access`; `my_access` asked once on a first
+  load and once on a reload; the tab panel's ring; Undo keeps the focus.
+- adhoc5 (mock with `MOCK_MIGRATION_0005=1`, the database after the owner's update): 5/5 — withdraw and delete sign
+  out with their sentence, said once; the focus on "Keep …"; "Remove…" removes, the history line has no address.
+- old4 (release-14 build, suite of 67): 43 passed, 24 failed — every check of a fix of this package fails there; the
+  checks that pass are the coverage checks of A8a-04.
+- A15-02 marked fixed after me-data's answer (07:40): the five tables are no longer read on every page load.
+- step6 (new gate files on the release-14 copy, full locktest with the smoke stage, load ~25): 67/67, no cookie 7/7,
+  flows 11/11 in 1 m 46 s; smoke behind the lock 122/129 — the seven are addresses this old copy cannot have
+  (`/meaning/map`, `/songs/ragas`, `/songs/ragas/:id`, `/songs/moods/:id`, `/stage4`, `/stage4/:kind` are routes
+  added after release 14; `/places/no-such-place` got its not-found screen since), not the lock or the stand-in.
+- step7 (the current tree behind the lock): running.

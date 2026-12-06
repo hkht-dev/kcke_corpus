@@ -329,6 +329,8 @@ when lock-server's second run has handed back (same folder; the lock-suite check
   headers on test-only SQL; the service worker's kept copies (request to shared-build). Both lock suites at the end.
 - *docs-records, second run* (started 07:55): folds every hand-back into `docs/FEATURE_TRACKER.md` and
   `docs/STATUS_REPORT.md` (each figure checked against the code or the data), package by package as they hand back.
+- *qa-flows, second run* (started 08:17): flows for the tracker rows still without one (A11-11: 76 of 108 covered) and
+  the flaky `8.1-time`; new flows go into the tree only when they pass (every release runs every flow).
 - *upstream, final run* (started 08:10; it looks again for new marks before it hands back): fold in every `upstream` mark made since 07:05 (talks-text's transcript
   faults, index-a's A10e-01 and A5a-34, the pastime figures of §6 of the report).
 
@@ -358,7 +360,13 @@ when lock-server's second run has handed back (same folder; the lock-suite check
    (A13-24); design-ui — `useModal(…, { back: false })` (A9b-31); kg-atlas — `kg-atlas--songs--A9a-06.md`; search —
    the same address gives 176 results after typing and 97 after a reload (A11-10, flow 6.1 FLAKY) and `lang` on
    excerpts (A9b-19); qa-flows — why `8.1-time` is flaky; a flow for the 32 tracker rows without one (A11-11).
-7. Coordinator's decision on talks-ui's A10b-02: the menu group "Listen & Letters" becomes "Talks & Letters" (short
+7. shared-text's and sync's follow-ups (hand-backs 08:13): the crumb `'/me'` → `to.me()` in
+   `src/features/me/AdminAccessPage.tsx:69` (a gate file: gate-client, or the coordinator with both lock suites);
+   shared-text's scratch check `routes_check.mjs` into `scripts/qa/` (A10a-19); framer-motion still
+   loaded on every page by `Layout.tsx` (shell-header) and `highlights/SelectionToolbar.tsx` (highlights); sync's
+   A8b-24 needs `hideKeys` blanked in pipeline's `RawJson.tsx` and the owner's word on the two accepted privacy
+   cases (§8 item 14).
+8. Coordinator's decision on talks-ui's A10b-02: the menu group "Listen & Letters" becomes "Talks & Letters" (short
    "Talks") — nothing on the site plays a recording (the talk page names the recording in the archive). Change
    `src/components/shell/nav.ts:33` (shell-header) and the flow `scripts/qa/flows/audit-design-css.mjs:52–53`
    (`/Listen/`) together, once shell-header and design-css have handed back; the owner may reverse it when the
@@ -486,6 +494,11 @@ The tracker's "Open decisions" section has the details; the short list:
 21. **Three build questions** (shared-build): may build options be added to Lovable's own `vite.config.ts`
     (A15-01 — measure first: chunk groups made this repository's build worse); may the service worker keep search-index
     files it fetched with only the pass cookie, on the locked site (A9c-21); and decision 7 (may any embed be public).
+22. **The theme on a first visit** (finding A9a-04, shared-text): should a reader's first visit follow the device's
+    light or dark setting, or open dark as now? Until you say otherwise it stays dark; the three changes for "follow
+    the device" are in shared-text's status line (`docs/audit/fix/status/shared-text.jsonl`).
+23. **"Listen & Letters" → "Talks & Letters"** (finding A10b-02, talks-ui): decided by the coordinator, since
+    nothing on the site plays a recording (§6, list item 8). Say if you prefer to keep "Listen".
 
 ## 9. Known faults and traps
 
