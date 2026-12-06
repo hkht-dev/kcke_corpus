@@ -57,9 +57,10 @@ export default [
       await page.clock.install();
       await t.go(`/verse/${v.id}`);
       t.step("Save the verse, read 12 seconds");
-      await page.getByRole("button", { name: /^Bookmark:/ }).first().click();
+      // the button's name begins with the word it shows: "Save: <title>", once saved "Saved: <title>" (A9b-12)
+      await page.locator('main button[aria-pressed="false"][aria-label^="Save: "]').first().click();
       await read(page, 12);
-      await page.getByRole("button", { name: /^Remove bookmark:/ }).first().waitFor();
+      await page.locator('main button[aria-pressed="true"][aria-label^="Saved: "]').first().waitFor();
       // the runner fails the flow on any uncaught page error ("The quota has been exceeded." before the fix)
     },
   },

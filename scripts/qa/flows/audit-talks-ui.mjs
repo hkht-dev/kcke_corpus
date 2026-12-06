@@ -21,7 +21,9 @@ function talkWithQuestions(t) {
   const stubs = new Map(stubsOf(t).map((l) => [l.id, l]));
   const n = new Map();
   for (const r of qaRows(t, year)) n.set(r.lec, (n.get(r.lec) ?? 0) + 1);
-  const pick = [...n].filter(([id, k]) => k >= 8 && k <= 40 && stubs.get(id) && !stubs.get(id).dupOf && !stubs.has(`${id}_B`)).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0];
+  // not a recording the archive files twice: the page counts the questions of both files together
+  const twinned = new Set(stubsOf(t).flatMap((l) => (l.dupOf ? [l.id, l.dupOf] : [])));
+  const pick = [...n].filter(([id, k]) => k >= 8 && k <= 40 && stubs.get(id) && !twinned.has(id)).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0];
   if (!pick) throw new SkipFlow(`no talk of ${year} with 8 to 40 questions`);
   return { id: pick[0], rows: pick[1], stub: stubs.get(pick[0]) };
 }
@@ -39,7 +41,7 @@ export default [
       await card.getByText("Questions asked in this talk").first().waitFor({ timeout: 15_000 });
       const links = card.locator("ol li a");
       await links.first().waitFor({ timeout: 15_000 });
-      const shown = Number((await card.locator("h2, h3, [class*=label]").first().evaluate((el) => el.parentElement?.textContent ?? "")).match(/(\d[\d,]*)\s*$/)?.[1]?.replace(/,/g, "") ?? NaN);
+      const shown = Number(((await card.textContent()) ?? "").match(/Questions asked in this talk\s*([\d,]+)/)?.[1]?.replace(/,/g, "") ?? NaN);
       t.expect(shown >= q.rows - 2 && shown <= q.rows, `the card to count the talk's ${nf(q.rows)} rows of the Q&A index (the few that are not questions left out)`, shown, QUESTIONS);
       const href = await links.nth(Math.min(1, (await links.count()) - 1)).getAttribute("href");
       t.step(`choose the question that leads to ${href}`);
@@ -83,7 +85,7 @@ export default [
       await t.go(`/lectures/${talk.id}#S04`, { wait: "main section#S04", state: "attached" });
       t.step("More about this talk");
       await page.locator('button[aria-label^="More about this talk"]:visible').first().click();
-      const dlg = page.getByRole("dialog", { name: "About this talk" });
+      const dlg = page.getByRole("dialog", { name: /^About this talk/ });
       await dlg.waitFor();
       t.expect(await dlg.getByRole("button", { name: /Save|Saved|Bookmark/ }).count() > 0, "Save in the sheet", "none", MORE);
       t.expect(await dlg.getByRole("button", { name: /Find in this talk/ }).count() === 1, "Find in this talk in the sheet", "none", MORE);
@@ -124,9 +126,9 @@ export default [
     id: "audit-talk-unknown", rows: ["11.5"], title: "An unknown talk: “Talk not found”, the file asked for once",
     async run(t) {
       const { page } = t; const id = `${t.need("talk").id}_NOT_A_TALK`;
-      t.allow(new RegExp(id));
+      t.allow(new RegExp(id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
       const asked = [];
-      page.on("request", (r) => { if (r.url().includes(`${id}.json`)) asked.push(r.url()); });
+      page.on("request", (r) => { let u = r.url(); try { u = decodeURIComponent(u); } catch { /* as it is */ } if (u.includes(`${id}.json`)) asked.push(u); });
       await t.go(`/lectures/${id}`, { wait: null });
       await page.getByRole("heading", { name: "Talk not found" }).waitFor({ timeout: 15_000 });
       await page.waitForTimeout(1500);

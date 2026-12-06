@@ -145,13 +145,16 @@ LOVABLE_DIR=../v-atlas bash scripts/ops/wait_and_release.sh "<message here>" "<m
 ```
 Waits for a moment when the tree type-checks, commits + pushes it, and runs `scripts/release/release.sh` on exactly
 that commit, with the tests of that commit (`TESTS_FROM=commit`): sync guard (`scripts/changelog.py check`) → export
-→ type-check (and the globe module check) → build → links (every reference in the data, `scripts/qa/links.py`) →
+→ type-check (and the globe module check) → build → data check (`scripts/build_all.py --check` on the data commit's
+files: it stops when shipped data is older than its generator, reviewed list or mirror — regenerate, save and push
+first) → links (every reference in the data, `scripts/qa/links.py`) →
 fidelity (`scripts/qa/fidelity/`) → database rules (a throwaway PostgreSQL 16; `DB_RULES=0` where it is missing) →
 smoke test (every address of the list in `scripts/qa/smoke.mjs`, dark, desktop) → looks (the reading pages and lists in
 light and sepia, desktop and phone) → behaviour tests (desktop and phone) → sync onto the Lovable clone pinned to the
 data commit → Lovable build + type-check → server lock tests → browser lock tests → commit + push v-atlas (its record:
 `WORK_DIR/release.json`). It stops at the first failure and pushes nothing. Rehearsal: `PUSH=0`. Switches (say why in
-the notes): `FIDELITY_SKIP="letters songs"` while a known page fault the fidelity checks find is being fixed; a flow
+the notes): `DATA_CHECK=0` (`DATA_VERIFY=1` instead also rebuilds and compares file by file, about ten minutes);
+`FIDELITY_SKIP="letters songs"` while a known page fault the fidelity checks find is being fixed; a flow
 that passes on its retry does not stop a release unless `FLOWS_FAIL_ON_FLAKY=1`; `EXTRA_CHECKS` (design, strict,
 phone, budgets, a11y) once their baselines are regenerated after the audit build. Full guide: `docs/RELEASING.md`
 (going back to an earlier release: its §5a). If the tree is quiet, `LOVABLE_DIR=../v-atlas bash scripts/release/release.sh "<message>"` does
@@ -159,7 +162,8 @@ the same for the head of the pushed branch.
 
 **Going back** to an earlier release: release its app commit again — `LOVABLE_DIR=../v-atlas bash
 scripts/release/release.sh "revert: back to release <n>" <its app commit>` (the commit is in `releases/<n>.json`, in
-§5, or in the "Synced from" lines of the Lovable repository). It runs with that commit's own tests and data pin and adds
+§5, or in the "Synced from" lines of the Lovable repository). It runs with that commit's own tests, both lock suites
+included, on the data that commit ships (a data folder that differs here is exported into `WORK_DIR/tests`), and adds
 a new commit in the Lovable repository; then publish and check as usual. The database and the readers' own data do not
 go back; Lovable's own version history is untried for this (`docs/RELEASING.md` §5a).
 
@@ -170,7 +174,9 @@ Then **publish** (Lovable connector):
 3. `bash scripts/ops/verify_live.sh <deployment_id>` — waits until the site sends that id in `x-deployment-id`, then
    fails unless: every page says noindex; the session endpoint answers exactly "enforced, ready, not valid" without a
    pass; every data folder answers 401; the public head (title, description, link preview) and the install manifest
-   say only "Vāṇī Atlas" / "A private library, by invitation." (§1 item 9). It also notes whether the data repository
+   say only "Vāṇī Atlas" / "A private library, by invitation." (§1 item 9). With an id it also requires the lock's
+   headers of the audit build — `/pagefind/pagefind-ui.js` 401, the frame-ancestors and permissions policies, the
+   fixed preview picture (`EXPECT_HEADERS=0` for a release without them; with `-` they are only noted). It also notes whether the data repository
    answers an anonymous request (public today; `PRIVATE_REPO=1` makes that a failure once it is private). After a
    publication by hand there is no id to give: `bash scripts/ops/verify_live.sh -` checks what is live and prints its id.
 4. `node scripts/qa/liveprobe.cjs <out dir>` — a real browser, signed out: only the sign-in page, no data request,
@@ -348,8 +354,9 @@ The full comparison with the feature list is `docs/STATUS_REPORT.md`. In short, 
 2. Search by meaning is built (release 11; in the menu; "Close in meaning" on verses and prose chapters, and on talks
    and letters since release 13). Next for it: a link from `/search`, the corpus map by meaning (data generated),
    meaning inside the main search (`docs/SEM_NOTES.md`).
-3. Behaviour tests: done (48 flows, a release stage since release 9; 49 with search by meaning). Next: a phone run in
-   every release (`FLOWS_MOBILE=1`), and flows for the rows still without one.
+3. Behaviour tests: done (a release stage since release 9; 49 flows in releases 11–14; in the tree of 06:59 on 6 Dec,
+   189 over 69 rows, and the release runs them at phone width too by default — `FLOWS_MOBILE=0` skips). Next: flows
+   for the rows still without one.
 4. With the owner (§8): a second real reader approved on the live site; e-mail sign-in tried; a real phone; Safari
    and Firefox.
 5. Songs have no knowledge layer yet and are not in the corpus atlas. Upstream it is planned: the song model is
@@ -389,7 +396,9 @@ The full comparison with the feature list is `docs/STATUS_REPORT.md`. In short, 
 
 The tracker's "Open decisions" section has the details; the short list:
 1. **A real content lock**: make `hkht-dev/kcke_corpus` private again and add a read-only `GITHUB_DATA_TOKEN` in
-   Lovable — today every file can be read on GitHub whatever the site does.
+   Lovable — today every file can be read on GitHub whatever the site does. It would also hide the working details a
+   public repository shows (finding A8b-16): the Lovable project id in §2 (a new session needs it to publish), the
+   session link in every commit message, two stray screenshots in old history (never rewritten: CLAUDE.md rule 5).
    **Step by step for the owner, with the other lock steps the audit build prepared** (apply the database update
    `docs/owner/0005_lock_rules.sql` through Lovable — tested 100/100 by `supabase/tests/test_rules.sh`; how long
    unanswered access requests are kept; protecting the e-mail sign-in form; a look at the link-preview picture; two

@@ -39,7 +39,9 @@ function stripComments(src, css) {
   let out = "", i = 0, q = null;
   while (i < src.length) {
     const c = src[i], n = src[i + 1];
-    if (q) { out += c; if (c === "\\" && q !== "jsx") { out += n ?? ""; i += 2; continue; } if (c === q) q = null; i++; continue; }
+    // a quote or a regular expression the scanner misreads (an apostrophe in JSX text, /["']/) must not hide the comments
+    // of the following lines: '…' and "…" end at the line's end, only `…` spans lines
+    if (q) { out += c; if (c === "\\" && q !== "jsx") { out += n ?? ""; i += 2; continue; } if (c === q || (c === "\n" && q !== "`")) q = null; i++; continue; }
     if (c === "/" && n === "*") { const end = src.indexOf("*/", i + 2); const chunk = src.slice(i, end < 0 ? src.length : end + 2); out += chunk.replace(/[^\n]/g, " "); i += chunk.length; continue; }
     if (!css && c === "/" && n === "/" && src[i - 1] !== ":" ) { const end = src.indexOf("\n", i); const chunk = src.slice(i, end < 0 ? src.length : end); out += " ".repeat(chunk.length); i += chunk.length; continue; }
     if (c === '"' || c === "'" || c === "`") q = c;

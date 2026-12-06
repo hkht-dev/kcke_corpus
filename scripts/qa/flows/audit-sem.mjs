@@ -2,8 +2,9 @@
  * meaning" on the reading pages. One flow per fault a reader would notice coming back:
  *   A4b-21 no "nothing close" state · A4b-22 excerpt of scattered sentences · A4b-23/-31 a result opens the top of the
  *   page · A4b-26 one work fills the first places · A4b-35 the rail downloads the whole label table · A10b-11 the rail
- *   offers the other file of the same recording · A2a-27 a rail on a talk without a transcript · A2b-39 an empty second
- *   line for an undated letter · A4b-38 a file name as the error text · A10b-01 the map is drawn nowhere.
+ *   offers the other file of the same recording · A2a-27/A2a-05 a rail on a talk without a transcript, or one drawn and
+ *   taken away again · A2b-39 an empty second line for an undated letter · A4b-38 a file name as the error text ·
+ *   A10b-01 the map is drawn nowhere.
  * Ids are taken from the generated index (t.index, t.need), never written here; the thoughts are the review's own. */
 import { fold, SkipFlow, until } from "./lib.mjs";
 
@@ -122,7 +123,7 @@ export default [
     },
   },
   {
-    id: "audit-sem-rail", rows: ["11.5", "11.6", "6.4"], title: "Close in meaning: one small file per page; never the other file of the same recording; none on a talk without a transcript; “Undated” for a letter without a date (A4b-35, A10b-11, A2a-27, A2b-39)",
+    id: "audit-sem-rail", rows: ["11.5", "11.6", "6.4"], title: "Close in meaning: one small file per page; never the other file of the same recording; none on a talk without a transcript, not even for a moment; “Undated” for a letter without a date (A4b-35, A10b-11, A2a-27, A2a-05, A2b-39)",
     async run(t) {
       const { page } = t; skipWithout(t);
       const man = t.index(MANIFEST);
@@ -130,7 +131,7 @@ export default [
       const RAIL = "main [data-close-in-meaning]";
       const sem = [];
       page.on("response", (r) => { const u = new URL(r.url()); if (u.pathname.includes("/index/sem/")) sem.push({ path: u.pathname.replace(/^.*\/index\/sem\//, ""), status: r.status(), bytes: Number(r.headers()["content-length"] ?? 0) }); });
-      // the rail loads nothing until it comes near the window, and the page above it may still be growing: go to it
+      // the rail reads its file once the page is idle and is drawn only when its passages are known; go to it
       const toRail = () => page.evaluate((sel) => document.querySelector(sel)?.scrollIntoView({ block: "center" }), RAIL);
       const openRail = async (route) => {
         sem.length = 0;
@@ -162,10 +163,19 @@ export default [
       if (bare) {
         t.step(`a talk that holds no transcript (${bare.id})`);
         sem.length = 0;
-        await t.go(`/lectures/${encodeURIComponent(bare.id)}`);
-        // the block is there (a placeholder) until it has come near the window and found that it has nothing to show
-        await until(async () => { await toRail(); return (await page.locator(RAIL).count()) === 0; },
-          "no “Close in meaning” block on a talk without a transcript", { timeout: 20_000, every: 300 });
+        const route = `/lectures/${encodeURIComponent(bare.id)}`;
+        // decided first, drawn once (A2a-05): the block must never be drawn on this page, not even for a moment
+        await page.addInitScript((path) => {
+          if (location.pathname !== path) return;
+          new MutationObserver((_, mo) => { if (document.querySelector("[data-close-in-meaning]")) { globalThis.__semRailDrawn = true; mo.disconnect(); } })
+            .observe(document, { childList: true, subtree: true });
+        }, route);
+        await t.go(route);
+        // the page reads the talk's rail file once it is idle, finds nothing for this talk, and draws nothing
+        await until(() => sem.some((x) => /^rail\/t\//.test(x.path)), "the talk's rail file read", { timeout: 20_000, every: 250 });
+        await page.waitForTimeout(800);
+        t.expect((await page.locator(RAIL).count()) === 0, "no “Close in meaning” block on a talk without a transcript", await page.locator(RAIL).count(), "src/features/sem/CloseInMeaning.tsx");
+        t.expect(!(await page.evaluate(() => globalThis.__semRailDrawn === true)), "the block never drawn and taken away again (A2a-05)", "drawn, then removed", "src/features/sem/CloseInMeaning.tsx");
         t.expect(sem.length === 1 && sem[0].status === 200 && /^rail\/t\//.test(sem[0].path), "one request, the talk's rail file, and it is there (no failed request)", sem.map((x) => `${x.status} ${x.path}`).join(" "), "scripts/sem/build_sem.py");
       } else t.warn("every talk has a rail: the talk without a transcript was not checked");
 

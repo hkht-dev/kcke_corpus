@@ -85,7 +85,7 @@ export default function WordsPage() {
                   {leaves.map((l, i) => {
                     const w = l.data.w ?? "", fs = Math.min(22, l.r * 0.8, (l.r * 2 - 8) / (Math.max(2, [...w].length) * 0.56)), fits = fs >= 11;
                     return (
-                      <Link key={w} to={to.word(w)} ref={(el) => { marks.current[i] = el; }} tabIndex={i === at ? 0 : -1} aria-label={`${w}, ${nf(l.data.n)} occurrences, ${i + 1} of ${nf(leaves.length)}`} className="group/w outline-none"
+                      <Link key={w} to={to.word(w)} ref={(el) => { marks.current[i] = el; }} tabIndex={i === at ? 0 : -1} aria-label={`${w}, ${nf(l.data.n)} occurrences`} className="group/w outline-none"
                         onPointerMove={(e) => { setHot(w); show(e, tipOf(w, l.data.n)); }} onPointerLeave={() => { setHot(null); hide(); }}
                         onFocus={(e) => { setCur(i); setHot(w); if (!fits) show(focusPoint(e.currentTarget), tipOf(w, l.data.n)); }} onBlur={() => { setHot(null); hide(); }}>
                         {/* the circle that has the keyboard focus wears a ring of the focus colour, not only a deeper tint */}

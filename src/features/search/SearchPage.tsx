@@ -541,11 +541,15 @@ export default function SearchPage() {
   usePageTitle(urlQ && `“${urlQ}”`, "Search");
   usePageKeys(PAGE_KEYS);
   useEffect(() => {
-    loadPagefind().catch(() => {});
+    // the instance for typing; a list without words has its own and starts this one once its first rows are drawn
+    // (below), so that a slow line does not fetch the index twice before them (review finding A9c-05)
+    if (urlQ || !anyFilter) loadPagefind().catch(() => {});
     // Back to the page puts the reader where they were: the box does not take focus then (it would move the page)
     if (navType !== "POP" || !readView(location.key)) inputRef.current?.focus({ preventScroll: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  const drawn = rows.length > 0;
+  useEffect(() => { if (drawn) loadPagefind().catch(() => {}); }, [drawn]);
   // "/" focuses the box from anywhere on the page
   useEffect(() => {
     const h = (e: KeyboardEvent) => {

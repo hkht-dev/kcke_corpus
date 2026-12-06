@@ -13,13 +13,16 @@ import { planQuery } from "./deva";
  */
 function warmUp() {
   loadTable().catch(() => {});
-  loadPagefind().catch(() => {});
   const sp = new URLSearchParams(window.location.search);
   const text = planQuery(sp.get("q") ?? "").primary.trim();
   if (text) { searchWords(text).catch(() => {}); return; }
   if (FACETS.some((f) => (sp.get(f) ?? "").trim())) {
+    // a list without words has an instance of its own; the one for typing waits until the list is drawn (SearchPage),
+    // so that the index is not fetched twice before the first rows (review finding A9c-05)
     for (const k of (sp.get("kind") ?? "").split(",").map(asKind)) if (k) recordsOfKind(k).catch(() => {});
+    return;
   }
+  loadPagefind().catch(() => {});
 }
 
 const SearchPage = lazy(() => {

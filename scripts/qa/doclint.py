@@ -10,8 +10,8 @@ their day):
            public/…, data/…) exists — brace lists ({a,b}) are expanded; globs, <placeholders>, placeholder words
            (…/id.json, …/BOOK/), working folders of a run (*.tmp, _quarantine) are skipped; a path of the Lovable
            project counts when lovable/overlay/ has it; a path that is not here, on a line about another repository
-           (the source / upstream, Lovable, its clone), in dated history, or under data/stage3 (the source's folder),
-           is not reported
+           (the source / upstream, Lovable, its clone), in dated history, under data/stage3 (the source's folder),
+           or named as one still to come ("moves the file to …", "will …"), is not reported
   npm      every `npm run <name>` is a script of package.json
   count    "<n> addresses" next to the page test, "<n> flows" next to the behaviour tests: equal to what the scripts
            count today (`smoke.mjs --list`, `flows.mjs --list`), unless the line is dated history (a date, a time or
@@ -28,6 +28,7 @@ DOCS = ["README.md", "CLAUDE.md", "HANDOFF.md"] + sorted(
     os.path.join("docs", f) for f in os.listdir(os.path.join(ROOT, "docs")) if f.endswith(".md"))
 PATH_RE = re.compile(r"(?<![\w./@-])((?:scripts|src|docs|lovable|supabase|\.github|public|data)/[\w./{},@*<>+-]*[\w}/*>])")
 PLACEHOLDER = re.compile(r"(^|/)(id|ids|kind|x|n|name|slug|code|stem|file|folder|BOOK|CODE|ID|KIND|COL\w*|partIdsuffix)(\.\w+)?(/|$)")
+FUTURE = re.compile(r"\b(moves?|renames?|creates?|will|planned|to be (?:written|added|created))\b[^.]*$", re.I)   # a path that is to come
 OTHER_REPO = re.compile(r"\b(upstream|in the source|the source's|source repository|Lovable|clone|kkce-kg-poc)\b", re.I)
 NEW_BLOCK = re.compile(r"^\s{0,1}([-*+] |\d+\. |#|\||$)")
 NPM_RE = re.compile(r"npm run ([\w:.-]+)")
@@ -86,7 +87,7 @@ for doc in DOCS:
             if m.group(1).count("{") != m.group(1).count("}"):
                 continue                              # a brace list broken over two lines
             for p in expand(m.group(1)):
-                if not exists(p) and not other and not dated and not p.startswith("data/stage3"):
+                if not exists(p) and not other and not dated and not p.startswith("data/stage3") and not FUTURE.search(line[:m.start()]):
                     findings.append((doc, i, "path", f"{p} does not exist"))
         for m in NPM_RE.finditer(line):
             if m.group(1) not in scripts and not lovable_doc:

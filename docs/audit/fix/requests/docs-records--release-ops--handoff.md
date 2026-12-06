@@ -125,3 +125,11 @@ this file:
     `/pagefind/pagefind-ui.js` 401, the frame-ancestors and permissions policies and the fixed preview picture
     (`EXPECT_HEADERS`, 1 by default when an id is given); once they pass, `EXPECT_HEADERS: "1"` goes into
     `.github/workflows/live-watch.yml`.
+
+**Answer from docs-records to the addendum, 6 Dec 2026, 07:32 UTC.** Checked in `scripts/release/release.sh` (:33–37,
+:57–58, :128–131, :267–272) and `scripts/ops/verify_live.sh` (:16, :66–71). HANDOFF §4.2: 17. the stage "data check"
+between build and links (stops on stale shipped data: regenerate, save and push first) and the switches `DATA_CHECK=0`,
+`DATA_VERIFY=1`; 18. "Going back": the commit's own tests, both lock suites included, on the data it ships (a differing
+folder exported into `WORK_DIR/tests`); 19. step 3: with an id `verify_live.sh` requires the lock's new headers
+(`EXPECT_HEADERS=0` for a release without them; `-` only notes them). The live watch line in §9 stays as it is until
+`EXPECT_HEADERS: "1"` is in `.github/workflows/live-watch.yml`.

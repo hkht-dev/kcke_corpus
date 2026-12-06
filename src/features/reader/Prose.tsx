@@ -39,7 +39,9 @@ const readable = (book: ProseBook): Entry[] => book.chapters.filter((c) => !head
 /** A known fault of the chapter's source file — index/source_notes.json, unit id → one plain sentence (A1a-15: the
  *  garbled Sanskrit of BBD_CH01). Asked for only when the index was written by the generator that writes that file
  *  (hasFiguresFile, as the Data files page does): an older index has none, and a 404 counts as a fault. `ready` once
- *  the answer is in, or is not to be had: the page waits for it, so the note never pushes the text down after a jump. */
+ *  the answer is in, or is not to be had: the jump to a place (#p12, a remembered paragraph) waits for it, so the note
+ *  never pushes the text down after the jump. The text itself does not wait (it is drawn whole without the list —
+ *  scripts/qa/fidelity/prose.mjs draws it so). */
 function useSourceNote(id: string): { note: string | null; ready: boolean } {
   const m = useManifest();
   const on = hasFiguresFile(m.data);
@@ -496,12 +498,13 @@ function ChapterView({ code, stem, book, entry, pending }: { code: string; stem:
 
   const text = useRef<HTMLDivElement>(null);
   const source = useSourceNote(stem);
+  /* "shown" for the place logic: the text is drawn, and nothing above it is still to come (the note on the source file) */
   const shown = !!d && fontsReady && source.ready && !bare && blocks.length > 0;
   const chunks = d?.chunks;
   const resolve = useCallback((hash: string) => placeOf(hash, blocks, (k) => passageStart(rawText, chunks, k)), [blocks, rawText, chunks]);
   const place = usePlace({ shown, blocks, resolve, text, storeKey: prosePosKey(code, stem), label: where, title: n != null ? `${title} — ${bookTitle}` : bookTitle });
 
-  if (q.isLoading || !fontsReady || !source.ready) return <PageSkeleton label="Opening the chapter…" reading />;
+  if (q.isLoading || !fontsReady) return <PageSkeleton label="Opening the chapter…" reading />;
   if (q.error || !d) return <Page><PageHeader crumbs={crumbs} title={entry ? entryTitle(entry) : "Chapter"} /><ErrorState error={q.error ?? "Missing chapter"} /></Page>;
   const actions = (
     <span className="no-print contents">{/* on paper: the text, not the controls (index.css, print) */}

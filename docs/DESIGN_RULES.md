@@ -50,6 +50,17 @@ R1–R12). Whoever adds or changes a page follows these; a rule is changed here 
   Solid accent is for the primary button only. `Tabs` and `Segmented` (ui.tsx) carry it. The one other pattern is
   show/hide of a legend ("many of many": timeline lanes, chart series): `<LegendToggle>` — a colour dot and the name;
   hidden = faded dot and struck-through name.
+  The state is never told by colour alone (6 Dec 2026, audit A9b-28 / A9b-18): the selected look also draws a 1.5 px
+  ring of the accent inside the option's edge, and in forced colours (Windows contrast themes) a Highlight outline.
+  `src/index.css` gives both to `.tab` (`aria-selected` / `aria-checked` / `aria-current="page"` / `.is-active`), to a
+  `.chip` with `aria-pressed="true"` (CHIP_ON), to any pressed or checked option drawn on `bg-accent-soft`, and to the
+  sliding pill of `Segmented`. A new selectable control uses one of these, with its ARIA state set.
+- **R7a controls and links.** The edge that shows where a form control is (text field, select pill, checkbox box,
+  switch track) is `--control` (`border-control`, ≥ 3:1 on every surface, WCAG 1.4.11, audit A9b-27); `--line` is for
+  dividers and cards only. Inside an `input`, `select`, `textarea`, a `[role=checkbox|switch|combobox|searchbox]` or a
+  `<label>` that wraps a field or select, `border-line` / `bg-line` already resolve to `--control`. A link inside a
+  sentence (`p`, `dd`, `figcaption`, `blockquote`) is underlined (WCAG 1.4.1, audit A9b-16); links styled as `.btn`,
+  `.chip` or `.tab` keep their look, and `no-underline` opts out where a link is not in running text.
 - **R8 AI notice.** Only `<KgNotice/>` (full sentence, or compact: "AI-extracted, pending review"). No other wording.
 - **R9 measure.** Purport and prose chapter text: `.measure`. Quoted passages in cards: serif 16–17 px; the display face
   never runs beyond two lines.
@@ -58,6 +69,22 @@ R1–R12). Whoever adds or changes a page follows these; a rule is changed here 
 - **R11 charts.** Title, unit and legend; lengths on a linear scale (log only for colour, with labelled steps); no chart
   with fewer than 5 marks; no chart that only repeats the list beside it. A chart opens on its most telling state.
 - **R12 phones.** Standalone controls at least 44 px; text at least 12 px (chart ticks may be 11); toolbars take one row.
+- **R13 speed.** A page's first visit may not grow: `scripts/qa/budgets.json` holds, per route, today's weight (all
+  files, gzip), script, CSS, fonts, data, requests, layout shift at 1440 and 375 px and the time to the heading, plus a
+  margin; `node scripts/qa/budgets.mjs` (`npm run test:budgets`) fails when a route is over. The goals beside them
+  (audit A9c-18): reading page 700 KB with 100 KB of data, list 900/200, picture 1,000/300 (globe 1,300), knowledge
+  catalogue 1,000/500, home 600, first search result 800 KB and 25 requests, layout shift 0.05 at both widths, shell
+  script 250 KB, CSS 35 KB, fonts 150 KB. A change that makes a page heavier says why in its commit and raises the
+  budget with `--write`. (Roadmap U14 proposed 600 KB / 1 MB / 1.5 MB and fonts 250 KB; the per-kind figures of A9c-18
+  are the ones kept.)
+- **R14 focus and scroll.** The window never scrolls smoothly by itself (`html { scroll-behavior: auto }`): a jump that
+  should glide asks for it (`scrollTo({ behavior: "smooth" })`). A control reached with the keyboard is scrolled clear of
+  the sticky header, of a page's own sticky bar and of the phone tab bar (scroll margins on `:focus-visible`, WCAG
+  2.4.11); a page that pins a bar of its own taller than about 7 rem gives its controls a larger `scroll-mt-*`. Audit
+  A9a-01, A13-01/02, A1a-21, A9b-04/05.
+- **R15 print.** On paper the shell, `.no-print` and fixed layers are left out; a full-screen reading layer that is the
+  text (verse focus and recitation modes) carries `.print-sheet` and prints in place; a page whose text is not from the
+  BBT books names its own source with a `.print-credit` element (it replaces the closing BBT line). Audit A1a-19, A7a-14.
 
 ## Two rulings that differ from the review
 1. **D32 — the stage 4 marker stays on every reading page.** The owner asked that every text shows whether its stage 4

@@ -23,3 +23,15 @@ tracking-wider …`, lines 919 and 958) where the rules want `.label`.
 will fail on it. Until it is fixed, `scripts/qa/design_routes.cjs` lists it as known (`phoneKnown` of "search": the
 check reports it as known, and says so when it is gone) — please answer here when done (qa-smoke or the coordinator
 then takes the note out).
+
+**Answer (search, 6 Dec 2026, 07:33 UTC) — done, as suggested.** `src/features/search/SearchPage.tsx`: "Pages that
+match" is `grid grid-cols-1 gap-1 sm:grid-cols-2`; the toggle "Show the other N passages of this talk with your words"
+wraps (`h-auto min-h-8 max-w-full justify-start whitespace-normal py-1.5 text-left leading-snug`, 44 px at least on a
+phone); the two hand-made small caps ("Part 3 of 12" in the unfolded passages, the speaker in a meaning card) are
+`.label`. Also: the four empty-state cards are `card p-6` (rule c, 4 → 0). Checked on a scratch build at 375 × 812
+(`/search?q=surrender`, `Los Angeles`, `Krishna`, the first talk's passages unfolded): nothing past the screen's edge
+(scrollWidth 375), the toggles 50 px high ending at 332 px inside their cards (359 px), the "Pages that match" links
+ending at 346 px inside their box (359 px); `node scripts/qa/phone_overflow.cjs … search` result below.
+`node scripts/qa/phone_overflow.cjs http://127.0.0.1:5318 out.json search --themes dark` (07:34): "0 with something past
+the screen's right edge, 0 with a control past its box" and "the known fault (request search--qa-smoke--A11-15) is no
+longer seen: take phoneKnown out of scripts/qa/design_routes.cjs" — yours or the coordinator's to take out, as you said.

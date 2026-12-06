@@ -247,4 +247,42 @@ export default [
     },
     tolerateErrors: true,
   },
+  {
+    id: "audit-A7b-08-reset-settings", rows: ["11.3"],
+    title: "A7b-08 — “Reset settings” on the error screen clears the site's other values in this browser, keeps the reading record, and the site opens",
+    async run(t) {
+      const { page } = t;
+      t.allow(/is not a function|caught the following error|lectures\.json/i);
+      t.step("stored: a sepia look, single-key shortcuts off, a daily goal of 37 minutes (written from a plain file, so no page writes over them)");
+      await page.goto(`${t.base}/robots.txt`);
+      await page.evaluate(() => {
+        localStorage.setItem("vani-prefs", JSON.stringify({ state: { theme: "sepia" }, version: 0 }));
+        localStorage.setItem("vani-shortcuts", JSON.stringify({ state: { singleKeys: false }, version: 0 }));
+        localStorage.setItem("vani-time", JSON.stringify({ state: { goalMinutes: 37 }, version: 1 }));
+      });
+      const broken = /\/index\/lectures\.json/;
+      await page.route(broken, (r) => r.fulfill({ status: 200, contentType: "application/json", body: '{"oops":true}' }));
+      await t.go("/lectures", { wait: "[data-error]" });
+      const kind = await page.locator("[data-error]").getAttribute("data-error");
+      t.expect(kind === "error", "the “Something went wrong” screen", kind, ERROR);
+      await page.unroute(broken);
+      const reset = page.getByRole("button", { name: "Reset settings" });
+      t.step("Reset settings, Cancel: nothing changes");
+      page.once("dialog", (d) => void d.dismiss());
+      await reset.click();
+      await sleep(400);
+      t.expect((await storage(page, "vani-prefs"))?.state?.theme === "sepia" && !!(await page.locator("[data-error]").count()), "the look kept and the screen still up after Cancel", JSON.stringify(await storage(page, "vani-prefs")), ERROR);
+      t.step("Reset settings, OK");
+      let asked = "";
+      page.once("dialog", (d) => { asked = d.message(); void d.accept(); });
+      await reset.click();
+      await page.waitForFunction(() => !document.querySelector("[data-error]") && !!document.querySelector("main h1"), null, { timeout: 20_000 });
+      t.expect(/reading time, bookmarks, notes/.test(asked), "the question names what is kept", asked, ERROR);
+      const after = { theme: await themeOf(page), prefs: await storage(page, "vani-prefs"), keys: await storage(page, "vani-shortcuts"), time: await storage(page, "vani-time") };
+      t.expect(after.theme !== "sepia" && after.prefs?.state?.theme !== "sepia", "the look reset", JSON.stringify(after), ERROR);
+      t.expect(after.keys === null, "the shortcut switch reset (vani-shortcuts gone)", JSON.stringify(after.keys), ERROR);
+      t.expect(after.time?.state?.goalMinutes === 37, "the reading record kept (goal 37)", JSON.stringify(after.time), ERROR);
+    },
+    tolerateErrors: true,
+  },
 ];

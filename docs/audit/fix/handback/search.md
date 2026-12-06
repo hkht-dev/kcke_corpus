@@ -60,10 +60,23 @@ Builder 1 worked until 05:36 UTC (stopped by a usage limit); builder 2 took over
 - 07:12 — marked fixed: A4a-01, A4a-22, A3a-28, A4a-23, A4a-04, A11-02, A4a-21, A3a-05, A10b-12, A4a-10, A4a-33;
   partly: A1b-19, A4a-36.
 
+- 07:21 — checked on the scratch build (`chk6.cjs`, `chk4.cjs`): the undated empty state and its button (A4a-02), the
+  palette without the index says no "npm" (A4a-09), brindaban → 4,070 and nabadwip → 391 with "also searched as
+  vrndavana / navadvipa", recent searches listed and cleared (A4a-36); a cold `/search?q=surrender` loads Pagefind
+  once (22 Pagefind requests before the first result, nothing fetched twice but the 26 kB places index); palette
+  "See all N" = page for surrender (2,452) and Krishna (16,273).
+- 07:23–07:28 — requests to search done: qa-smoke A11-15 (Names grid `grid-cols-1`, the passages toggle wraps,
+  two hand-made small caps → `.label`), songs A9a-06 (excerpts and the verse card's translation follow the reading
+  size), talks-text A9b-19 (`lang` on excerpts mostly in Devanagari or Bengali: `scriptLang()`), design rule c (the four
+  empty-state cards `p-6`, was `p-6 sm:p-8`: 4 → 0 hits); palette A1b-28 in the generator (song first lines from the
+  songs index, "Song_" subtitles cleaned; tested on a scratch copy, installed, sha256 2bcaca51…; reaches
+  `public/pagefind` at the coordinator's build_all run). index-a's stale note answered.
+- 07:31 — marked fixed: A4a-02, A4a-09, A4a-34.
+
 ## In progress
 
-- 07:20 — last scratch build; checks of A4a-02 (empty state), A4a-09 (palette), A4a-35, A4a-36 (recent), A9c-05
-  (requests and bytes), then the behaviour flows (desktop and --mobile), then the remaining marks.
+- 07:32 — checks on the 07:29 scratch build: the requests (`chk8.cjs`), qa-smoke's phone check for /search, A4a-31
+  and spellings (`chk7.cjs`), then the flows (desktop and --mobile), then the remaining marks and this hand-back.
 
 ## Left
 

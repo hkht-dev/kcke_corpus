@@ -1,6 +1,7 @@
 # Vāṇī Atlas — status report
 
-**As of 6 December 2026, 01:58 UTC** (first written 22:45; updated at each release). What is done, what is not, and what can be done next — measured against the
+**As of 6 December 2026, 01:58 UTC** (first written 22:45; updated at each release; what the audit build of 6 Dec has
+changed since 04:34 is added with its own times). What is done, what is not, and what can be done next — measured against the
 original ten-section feature list and everything added since. Details per feature: `docs/FEATURE_TRACKER.md`.
 How to continue the work: `HANDOFF.md`. This report is rewritten at the end of every working session.
 
