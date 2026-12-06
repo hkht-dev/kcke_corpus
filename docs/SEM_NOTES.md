@@ -12,8 +12,9 @@ pages, prose chapters, talks and letters, and the behaviour flow `6.4-meaning`. 
 UTC; the rail on talks and letters since release 13).
 
 The audit build of 6 Dec (package `sem`, handed back 07:58 UTC, 14 findings fixed; record
-`docs/audit/fix/handback/sem.md`) changed the feature in the tree — **not yet in a release**; its data is written by the
-coordinator's run for release 15: the trained model is kept in the repository (§3.3); talks without a transcript, title
+`docs/audit/fix/handback/sem.md`) changed the feature in the tree — **not yet in a release**; its data was written by the
+coordinator's data run for release 15 (6 Dec, 08:19–08:25 UTC; `validate_sem.py --current` passed): the trained model
+is kept in the repository (§3.3); talks without a transcript, title
 pages and the compiled letter digest are nobody's neighbour, and the two files of one recording are one work (§4.6);
 every reading page gets its "Close in meaning" from one small rail file, read once the page is idle (§4.6, §8, §11);
 links carry the passage's words and the reading page opens at them, marked (`?hl=`, §11); `/meaning` shows one card
@@ -34,8 +35,9 @@ The ranking is a statistical one, made from the texts; it is not an interpretati
 (`/search`), it does not replace it.
 
 What the measurements say, in one line: **it helps most with paraphrased questions (+2.8 points P@10 over word search,
-95% interval +1.0 to +4.7, 18 thoughts better, 4 worse) and is about level with word search otherwise (+1.8 points R@10
-on the question test, interval +0.7 to +2.9; MRR level).** It is weaker than word search on letters (§6.2).
+95% interval +1.0 to +4.7, 18 thoughts better, 4 worse) and is level with word search otherwise (+1.0 points R@10 on
+the question test, interval −0.1 to +2.1; MRR level).** It is weaker than word search on letters (§6.2). (Set of
+6 Dec 08:25; the set of releases 11–14 measured +1.8, interval +0.7 to +2.9, on the question sample of 5 Dec — §6.)
 
 ## 2. Where everything is
 
@@ -97,7 +99,7 @@ Times on this machine (4 cores, 3 threads used, 15 GB), measured on a build from
 | Map (UMAP) + 100 regions | 40–46 s |
 | Rail files, `leads.json` (6 Dec) | 3 s |
 | Tests (question + paraphrase + citation) | 11–14 s |
-| **Whole build** | **629 s ≈ 10.5 min with training (`--retrain`); with the kept model about 3–5 min** — measured on 6 Dec: 4.2 min (05:04) and 5.0 min (05:09); 22 min (06:09) and 35 min (07:05) under the load of the audit build |
+| **Whole build** | **629 s ≈ 10.5 min with training (`--retrain`); with the kept model about 3–5 min** — measured on 6 Dec: 4.2 min (05:04) and 5.0 min (05:09); 22 min (06:09) and 35 min (07:05) under the load of the audit build; 6.6 min (08:19–08:25, the data run for release 15, `build_all.log`) |
 
 ### 3.3 The intermediate files and the model
 
@@ -125,13 +127,15 @@ hour. The manifest names the model a set was built with (`model.dense.word2vec`:
 `token_cover`, the SHA-256 of `w2v.f32`).
 
 The shipped set of release 11 and every build since use this model: `words.txt`, `wvec.bin` and `uvec.bin` are byte
-for byte the same in the sets of 5 Dec 23:57 and 6 Dec 05:23 and 07:30 (compared by the SHA-256 in their manifests).
+for byte the same in the sets of 5 Dec 23:57 and 6 Dec 05:23, 07:30 and 08:25 (compared by the SHA-256 in their
+manifests).
 
 The browser does not need the model: `wvec.bin` carries the 16,000 most frequent of its words, quantised, and
 `uvec.bin` the passage vectors. Training uses 3 worker threads; gensim is then not bit-for-bit repeatable (thread
-scheduling), so a retrained model gives slightly different vectors. Measured: the build from nothing above (a second,
-independent training) gave question R@10 38.5 (shipped 38.6), paraphrase P@10 21.0 (21.3); against word search +1.7
-[+0.6, +2.8] (won 225 / lost 165) and +2.5 [+0.8, +4.3] P@10 (won 17 / lost 4) — the same conclusions. Every build
+scheduling), so a retrained model gives slightly different vectors. Measured on 5 Dec, on that day's question
+sample (§5): the build from nothing above (a second, independent training) gave question R@10 38.5 (shipped 38.6),
+paraphrase P@10 21.0 (21.3); against word search +1.7 [+0.6, +2.8] (won 225 / lost 165) and +2.5 [+0.8, +4.3] P@10
+(won 17 / lost 4) — the same conclusions. Every build
 measures itself again and writes the numbers into `manifest.json` (`eval`). gensim documents that only a single worker
 thread makes training repeatable (`--threads 1`; slower, not tried here).
 
@@ -230,7 +234,8 @@ Exact tf-idf cosine over stems (1 + ln tf, smooth idf, dropped stems weigh 0); p
 in more than 1,000 units) and a sparse part; 64 candidates per unit, then the rules:
 
 - a candidate with cosine ≥ 0.95 is the same text elsewhere (a repeated verse, a duplicate file): skipped (1,606 skips
-  in the build of 6 Dec 07:05–07:41; 1,821 in that of 5 Dec, before the rules below);
+  in sem's build of 6 Dec 07:05–07:41, whose neighbour files the set of 08:25 repeats byte for byte; 1,821 in the
+  build of 5 Dec, before the rules below);
 - at most 1 neighbour from the unit's own work (a talk — **the two transcript files of one recording are one work**,
   `labels.json` talks' 8th field, duplicate-of, so the rail never offers the other file (finding A10b-11) —, a letter,
   a prose chapter; for a verse, its chapter);
@@ -267,8 +272,8 @@ The rails are grouped into files, named from the text's kind and id alone:
 | `rail/l/<yyyymm>.json` | letters: the first six characters of the second part of the id (`LTR_19680612_…` → `196806`) |
 | `rail/b/<n>.json` | prose chapters: FNV-1a (32 bit) of the chapter stem, modulo 8 |
 
-Characters other than A–Z a–z 0–9 _ become _. At the run of 07:05–07:41 on 6 Dec: 880 files (verses 554, talks 130,
-letters 188, books 8) for 31,085 works; median 18 kB (7 kB gzip), largest 89 kB (26 kB gzip). `manifest.json → rail`
+Characters other than A–Z a–z 0–9 _ become _. In the set of 6 Dec 08:25: 880 files (verses 554, talks 130, letters
+188, books 8) for 31,085 works, 16.1 MB; median 18 kB (7 kB gzip), largest 89 kB (26 kB gzip; `rail/t/7606.json`). `manifest.json → rail`
 holds the layout, the numbers, the bytes and one SHA-256 over all rail files (they are not listed one by one under
 `files`). Every work a page can open has its rail file; a text with nothing to compare has no record in it, and the
 page then shows no block (§11).
@@ -279,7 +284,7 @@ UMAP (umap-learn 0.6.0) on the precomputed 15-nearest tf-idf graph, random_state
 Coordinates scaled to 0…65534 on both axes by one factor (65535 = not on the map). On the map is every passage that
 may be a neighbour (flag 4 of `umeta.bin`): not the passages without a meaning vector, the second file of a recording,
 a talk segment without a transcript, a heading-only section or the compiled letter digest (§4.6) — `counts.on_map` =
-51,706 of 52,821 at the run of 07:05–07:41 on 6 Dec. Regions: k-means, k = 100, seed 0, on the map coordinates; each
+51,706 of 52,821 in the set of 6 Dec 08:25. Regions: k-means, k = 100, seed 0, on the map coordinates; each
 region is named by its three most distinctive word forms (score p·ln(p/p0) over stems in ≥ 5% of the region's units,
 p0 = the share expected from the region's mix of collections; transcript notes, fillers and initials skipped; at most
 one Sanskrit word), in their original spelling from the texts. The labels are statistical and some read oddly; they
@@ -288,17 +293,22 @@ as headings of the texts.
 
 ## 5. The tests
 
-- **Question test** (known-item search, 3,464 queries: 1,500 verse, 1,500 talk, 253 letter, 211 book; seed 7). Each
-  query is one of the AI-extracted questions in `public/kg`, and the one passage it was extracted from is the answer.
-  R@k = share of queries whose source passage is in the top k; MRR = mean reciprocal rank. The questions were written
-  from the passages, so they share their words: **this test favours word matching**; it guards against losing ground.
+- **Question test** (known-item search; seed 7): one AI-extracted question in `public/kg` from each of 1,500 random
+  verses and 1,500 random talk segments, and every question of the letters and the book chunks that have one; the one
+  passage it was extracted from is the answer (`build_testset` in `eval_sem.py`). R@k = share of queries whose source
+  passage is in the top k; MRR = mean reciprocal rank. The questions were written from the passages, so they share
+  their words: **this test favours word matching**; it guards against losing ground. **The sample follows the
+  knowledge digest**: with the digest of 6 Dec 08:12 it is 3,738 queries (1,500 verse, 1,500 talk, 291 letter, 447
+  book); with that of 5 Dec it was 3,464 (253 letter, 211 book, and other verses and segments). Figures of different
+  digests are not comparable.
 - **Paraphrase test** (`scripts/sem/paraphrase_test.json`, 60 thoughts written in plain modern English that avoid the
   key words of the passages they are about; checked after folding and stemming). A passage is relevant when its text
   satisfies the thought's rule (groups of alternatives, regexes with minimum counts) or it is listed in `ids`; 14,535
   relevant passages in all. P@10 = share of the top 10 that are relevant; S@10 = share of thoughts with at least one
   relevant passage in the top 10. Statistics are over 60 thoughts: treat differences under ±2 points as noise.
-- **Citation test** (for neighbours; seed 11): pairs from `public/index/xref` — a talk segment and the verse it cites
-  (L, 3,000), a letter and the verse it cites (T, 248), a purport and the verse it cites (V, 1,500). hit@12 = the cited
+- **Citation test** (for neighbours; seed 11): pairs from `public/index/xref` (so a new index can change the sample) —
+  a talk segment and the verse it cites (L, 3,000), a letter and the verse it cites (T, 248), a purport and the verse
+  it cites (V, 1,500). hit@12 = the cited
   verse is among the unit's 12 neighbours (chance 0.023%). In the method comparison: rank of the cited verse among all
   20,301 verses (top-10 share).
 - **Word search baseline** ("words"): BM25 over unstemmed words, k1 1.2, b 0.75, over the same units — a stand-in for
@@ -307,41 +317,51 @@ as headings of the texts.
 Differences are paired: 95% interval from 2,000 bootstrap resamples of the queries, and the counts of queries won and
 lost.
 
-## 6. Results (the shipped set)
+## 6. Results (the set in `public/index/sem`)
+
+The set built on 6 Dec at 08:25 UTC by the data run for release 15 (its `manifest.json → eval`; `validate_sem.py
+--current` passed). Its question sample is that of the knowledge digest of 08:12 (§5). The set shipped in releases
+11–14 was measured on the sample of 5 Dec: question R@10 38.6 against 36.8 for word search (+1.8, interval +0.7 …
++2.9), the paraphrase figures as below.
 
 ### 6.1 All queries
 
 | Ranker | Q R@1 | Q R@10 | Q R@50 | Q MRR | P@10 | S@10 |
 |---|---|---|---|---|---|---|
-| **meaning (shipped: 0.8 word + 0.2 meaning)** | 18.0 | **38.6** | 54.4 | .250 | **21.3** | **66.7** |
-| lexical half alone (stems, BM25) | 18.6 | 38.6 | 54.4 | .254 | 18.0 | 60.0 |
-| meaning half alone (SIF d64) | 4.7 | 13.7 | 25.6 | .078 | 19.8 | 61.7 |
-| word search baseline | 18.4 | 36.8 | 53.1 | .248 | 18.5 | 63.3 |
+| **meaning (shipped: 0.8 word + 0.2 meaning)** | 20.2 | **40.2** | **56.5** | .270 | **21.3** | **66.7** |
+| lexical half alone (stems, BM25) | 20.1 | 40.6 | 55.6 | .271 | 18.0 | 60.0 |
+| meaning half alone (SIF d64) | 4.9 | 14.4 | 25.7 | .083 | 19.8 | 61.7 |
+| word search baseline | 19.7 | 39.1 | 55.0 | .264 | 18.5 | 63.3 |
 
 | Paired difference | Δ | 95% interval | won / lost |
 |---|---|---|---|
-| meaning − words, question R@10 | +1.8 | +0.7 … +2.9 | 226 / 162 |
-| meaning − words, question MRR | +0.002 | −0.005 … +0.009 | 1,488 / 1,355 |
-| meaning − lexical, question R@10 | +0.1 | −0.5 … +0.7 | 58 / 55 |
+| meaning − words, question R@10 | +1.0 | −0.1 … +2.1 | 231 / 192 |
+| meaning − words, question MRR | +0.006 | −0.001 … +0.013 | 1,562 / 1,448 |
+| meaning − lexical, question R@10 | −0.4 | −1.0 … +0.2 | 61 / 76 |
 | meaning − words, paraphrase P@10 | **+2.8** | **+1.0 … +4.7** | **18 / 4** |
 | meaning − lexical, paraphrase P@10 | +3.3 | +1.7 … +5.2 | 19 / 4 |
 
-Neighbours, citation test hit@12: talk segment → cited verse 5.9% (n 3,000), letter → cited verse 1.6% (n 248),
-purport → cited verse 10.4% (n 1,500); chance 0.023%.
+On the question test the meaning ranking is level with word search (the interval includes 0); on the paraphrase test
+it is better. Neighbours, citation test hit@12: talk segment → cited verse 4.6% (n 3,000), letter → cited verse 1.6%
+(n 248), purport → cited verse 9.9% (n 1,500); chance 0.023%. The neighbour files of this set are byte for byte those
+of sem's scratch build of 07:30, which scored 5.0%, 1.6% and 10.4% on the sample of the index of 06:58: the difference
+comes from the sample (drawn from `public/index/xref`, rewritten at 08:05), not from the neighbours. The set of 5 Dec,
+with the neighbour rules of that day (§4.6), scored 5.9%, 1.6% and 10.4%.
 
 ### 6.2 By collection (question test, R@10)
 
 | Collection (n) | meaning | lexical | words |
 |---|---|---|---|
-| verse (1,500) | **48.8** | 47.5 | 42.7 |
-| talk (1,500) | 24.6 | 24.9 | 25.3 |
-| letter (253) | 61.7 | 65.6 | **68.0** |
-| book (211) | 38.9 | 39.8 | 39.3 |
+| verse (1,500) | **49.9** | 48.9 | 43.1 |
+| talk (1,500) | 26.6 | 27.8 | 28.5 |
+| letter (291) | 59.1 | 62.5 | **67.0** |
+| book (447) | 40.9 | 41.2 | 43.6 |
 
-The gain comes from the verses (+6.1 over words). **Letters lose 6.3 points** (stemming and the length setting b 0.9
-cost 2.4; the meaning half costs 3.9 more): letter questions are full of names and particulars that exact words find
-best. Talks and books are level within noise. A reader looking for a particular letter should use the word search; the
-page says that word search finds exact words and names better.
+The gain comes from the verses (+6.8 over words). **Letters lose 7.9 points** (stemming and the length setting b 0.9
+cost 4.5; the meaning half costs 3.4 more): letter questions are full of names and particulars that exact words find
+best. Talks (−1.9) and books (−2.7) are a little below word search on this test (no interval is computed per
+collection). A reader looking for a particular letter should use the word search; the page says that word search
+finds exact words and names better.
 
 ### 6.3 Paraphrase test, per thought
 
@@ -365,7 +385,8 @@ Meaning better than words on 18 thoughts, worse on 4, equal on 38 — of which 1
 
 ## 7. What was tried (method selection, measured on the same tests)
 
-Question test R@10 / paraphrase P@10 (S@10). "a" = weight of the word half in the fusion.
+Question test R@10 / paraphrase P@10 (S@10). "a" = weight of the word half in the fusion. Measured on 5 Dec with the
+question sample of that day (3,464 queries, §5): the rows compare with each other, not with §6.
 
 | Candidate | Q R@10 | P@10 | Note |
 |---|---|---|---|

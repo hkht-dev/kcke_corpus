@@ -216,7 +216,8 @@ export default function TodayPage() {
                     <span className="absolute -left-[26px] top-6 size-3 rounded-full border-2 border-bg bg-accent sm:-left-[38px]" aria-hidden />
                     <article className="card p-4 sm:p-5">
                       <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <h2 className="font-display text-3xl font-semibold tabular-nums"><Link to={to.day(g.date)} className="text-ink hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{g.year}</Link></h2>
+                        {/* the year is the title of its card (R3 .h-card), not a figure: no <Stat> (A9d-11) */}
+                        <h2 className="h-card tabular-nums"><Link to={to.day(g.date)} className="text-ink hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{g.year}</Link></h2>
                         <span className="text-sm text-muted">{fmtDate(g.date, { weekday: "long" })}</span>
                         {g.placeName && (g.place ? <Link to={to.place(g.place)} className="flex items-center gap-1 text-sm text-muted hover:text-accent max-sm:min-h-11"><MapPin className="size-3.5" aria-hidden />{g.placeName}</Link> : <span className="flex items-center gap-1 text-sm text-muted"><MapPin className="size-3.5" aria-hidden />{g.placeName}</span>)}
                         <span className="ml-auto text-xs tabular-nums text-faint">{dayTally(L, R, T, g.after)}</span>

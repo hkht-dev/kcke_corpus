@@ -195,7 +195,7 @@ export default [
     title: "A3a-17 — ?types= that names no kind shows every kind (and the address drops it); ?types=none keeps every kind off",
     async run(t) {
       const { page } = t;
-      const pressed = () => page.locator('main button[title^="Show or hide "]').evaluateAll((bs) => bs.map((b) => b.getAttribute("aria-pressed")));
+      const pressed = () => page.locator('main [role="group"][aria-label="Kinds of record shown"] button[aria-pressed]').evaluateAll((bs) => bs.map((b) => b.getAttribute("aria-pressed")));
       await t.go("/timeline?types=bogus", { wait: 'main canvas[aria-label^="Timeline of"]' });
       const all = await until(async () => { const p = await pressed(); return p.length >= 5 && p.every((v) => v === "true") ? p : null; }, "every kind shown for ?types=bogus", { timeout: 15_000 });
       await until(async () => !/[?&]types=/.test(here(page)), "?types=bogus dropped from the address", { timeout: 8000 });

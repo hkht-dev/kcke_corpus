@@ -492,17 +492,7 @@ export function DateJump({ value, onPick, label = "Go to a date", min = "1947-01
   );
 }
 
-/** Small pill toggle used for type filters. */
-export function Toggle({ on, onClick, children, color, title }: { on: boolean; onClick: () => void; children: ReactNode; color?: string; title?: string }) {
-  return (
-    <button type="button" aria-pressed={on} title={title} onClick={onClick}
-      className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors max-sm:min-h-11 focus-visible:outline-2 focus-visible:outline-accent",
-        on ? "border-line bg-raised text-ink" : "border-line/60 bg-transparent text-faint line-through decoration-faint/50")}>
-      {color && <span className="size-2 rounded-full" style={{ background: color, opacity: on ? 1 : 0.35 }} />}
-      {children}
-    </button>
-  );
-}
+/* (The pill that showed or hid a kind of record is gone: the timeline uses the shared <LegendToggle>, A9d-18.) */
 export const btn = "inline-flex items-center justify-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted max-sm:min-h-11 max-sm:px-4 [@media(pointer:coarse)]:min-h-11 transition-colors hover:text-ink hover:border-accent/50 disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-accent";
 /** 36 px with a mouse; a full 44 px target on a phone and on every other touch screen (design rule R12) */
 export const iconBtn = "grid size-9 max-sm:size-11 [@media(pointer:coarse)]:size-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:text-ink hover:border-accent/50 disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-accent";

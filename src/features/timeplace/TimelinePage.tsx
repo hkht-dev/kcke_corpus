@@ -12,12 +12,12 @@ import { useLetters, usePlaces } from "@/lib/data";
 import type { LectureStub, LetterStub, Stay } from "@/lib/types";
 import { catLabel, fmtDate, to } from "@/lib/refs";
 import { BookmarkButton } from "@/components/BookmarkButton";
-import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { Empty, ErrorState, LegendToggle, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { useTimeLens } from "@/lib/store";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import {
-  DAY, DateJump, KEY_DATES, LANES, LetterRow, NOTE_MAX_WORDS, REGIONS, REGION_EDGE, TOUCH, TalkRow, Toggle, VirtualList, alpha, distanceKm, fmtRange, iconBtn, isIso, isoToMs, laneOfCat, msToIso,
+  DAY, DateJump, KEY_DATES, LANES, LetterRow, NOTE_MAX_WORDS, REGIONS, REGION_EDGE, TOUCH, TalkRow, VirtualList, alpha, distanceKm, fmtRange, iconBtn, isIso, isoToMs, laneOfCat, msToIso,
   partialDate, partialSpan, readTranscriptNote, regionOf, regionPaint, useMedia, useRecordings, useSize, useStays, useThemeColors, type KeyDate as KeyDateBase,
 } from "./shared";
 import { periodPath } from "./period";
@@ -893,7 +893,7 @@ export default function TimelinePage() {
               ))}
               {!stays.length && !journey.isLoading && <div className="pointer-events-none absolute left-2 text-[11px] text-faint max-sm:text-xs" style={{ top: STRIP_TOP + 4 }}>Journey data unavailable</div>}
               <div ref={tipRef} className="pointer-events-none absolute z-10 w-max max-w-[240px] -translate-x-1/2 -translate-y-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs opacity-0 shadow-xl transition-opacity">
-                <div className="line-clamp-2 font-medium text-ink" /><div className="text-muted" /><div className="text-[11px] uppercase tracking-wider text-faint" />
+                <div className="line-clamp-2 font-medium text-ink" /><div className="text-muted" /><div className="label" />
               </div>
               <div aria-hidden className={cn("pointer-events-none absolute inset-x-0 bottom-2 mx-auto w-fit rounded-full bg-ink/90 px-3 py-1 text-xs font-medium text-bg shadow-lg transition-opacity duration-200", wheelHint && !armed ? "opacity-100" : "opacity-0")}>Click the chart, or hold Ctrl, to zoom with the wheel</div>
               {loading && <div className="absolute inset-0 grid place-items-center"><Loading label="Gathering thirty-one years…" /></div>}
@@ -966,12 +966,11 @@ export default function TimelinePage() {
           <section className="mt-8" aria-label="Items in the selected period">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <h2 className="mr-2 h-section"><span className="tabular-nums">{nf(feed.list.length)}</span> <span className="text-muted">in view</span></h2>
-              {/* on a phone the lane chips are one row that scrolls sideways (design rule R12); from sm up the wrapper makes no box and the row is as before */}
-              <div className="flex items-center gap-2 max-sm:-m-1 max-sm:w-[calc(100%+0.5rem)] max-sm:overflow-x-auto max-sm:p-1 max-sm:[scrollbar-width:none] max-sm:*:shrink-0 max-sm:*:whitespace-nowrap max-sm:[&::-webkit-scrollbar]:hidden sm:contents">
+              {/* the kinds shown, as the legend's show/hide chips (LegendToggle, A9d-18), one group; on a phone one row that
+                  scrolls sideways (design rule R12), from sm up a row that wraps */}
+              <div role="group" aria-label="Kinds of record shown" className="flex items-center gap-2 max-sm:-m-1 max-sm:w-[calc(100%+0.5rem)] max-sm:overflow-x-auto max-sm:p-1 max-sm:[scrollbar-width:none] max-sm:*:shrink-0 max-sm:*:whitespace-nowrap max-sm:[&::-webkit-scrollbar]:hidden sm:flex-wrap">
               {LANES.map((l, i) => (
-                <Toggle key={l.key} on={enabled[i]} color={`var(${l.cssVar})`} onClick={() => setEnabled((p) => p.map((v, j) => (j === i ? !v : v)))} title={`Show or hide ${l.label.toLowerCase()}`}>
-                  {l.label} <span className="tabular-nums text-faint">{nf(feed.counts[i])}</span>
-                </Toggle>
+                <LegendToggle key={l.key} on={enabled[i]} color={`var(${l.cssVar})`} onChange={() => setEnabled((p) => p.map((v, j) => (j === i ? !v : v)))} label={l.label} count={feed.counts[i]} />
               ))}
               {!enabled.every(Boolean) && <button type="button" className={cn("text-xs text-accent hover:underline max-sm:min-h-11", COARSE)} onClick={() => setEnabled(LANES.map(() => true))}>Show all</button>}
               </div>

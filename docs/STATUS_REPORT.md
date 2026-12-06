@@ -30,15 +30,16 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
   stage 4 upstream yet (specified there: `HANDOFF.md` §7 item 5). **In the tree for release 15, not yet released**
   (the coordinator's data run, part 1, saved as `fa88b43`): the 44 letters are mirrored — 50,977 stage 4 files,
   31,139 of 32,705 texts (95.2 %) covered, every letter among them; the knowledge digest rebuilt (31,541 files,
-  validator passed at 08:15); 1,405,238 references checked, none broken (08:22); and the five fidelity checks pass —
+  validator passed at 08:15); 1,405,238 references checked, none broken (08:22); the search index (52,624 records)
+  and the meaning index rebuilt in part 2 (`71a4525`; every generated step fresh at 08:29); and the five fidelity checks pass —
   every verse, talk, letter, book section and song drawn by the site's own code says word for word what its source
   file says (tracker 17.7).
 - **What "partly verified" means:** in every release each address of the smoke list loads without errors in a real
   browser, in dark at desktop width (82 addresses in releases 11–14; the review ran them in three themes at desktop and
   phone width: 491 of 492 loads passed), and since 23:31 a second suite **uses** the features the way a reader would:
   49 click-through tests over 48 tracker rows (🧪 in the tracker), all passing, and part of every release since release 9.
-  The audit build widens both for the next release: 129 addresses over every route pattern, 276 flows over 77 rows
-  (08:23),
+  The audit build widens both for the next release: 129 addresses over every route pattern, 279 flows over 77 rows
+  (08:32),
   the reading pages and lists also in light and sepia at both widths, and the flows at phone width (tracker 17.1, 17.9).
   Still not covered by any automatic test: the 3D globe, constellation and concept galaxy (pictures), offline
   reading, Safari/Firefox and real phones, and the site as a signed-in reader sees it on the live service.
@@ -47,7 +48,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
   (`/knowledge/time`, new), with the Question atlas checked figure by figure against the data.
 - **Being worked on now:** the audit build (since 04:34 UTC on 6 Dec): about forty builders correct the findings of
   the independent end-to-end review, one work package each (`docs/audit/fix/`, HANDOFF §6); what of it is live is in
-  HANDOFF §5. By 08:24, 26 packages had handed back; what they built stands in the tracker rows as "in the tree, not yet
+  HANDOFF §5. By 08:27, 28 packages had handed back; what they built stands in the tracker rows as "in the tree, not yet
   released" (release 15, the first audit batch, is being prepared) — among it: songs that say which stanzas show Śrīla
   Prabhupāda's translation, talk pages drawn word for word from the transcript, with the speakers as the transcript marks them, eighteen
   pieces by other writers no longer shown as his words, a map by meaning, a stay-by-stay globe, and many fixes for
