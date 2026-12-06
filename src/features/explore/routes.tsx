@@ -11,7 +11,9 @@ const Trends = lazy(() => import("./TrendsPage"));
 const Flows = lazy(() => import("./FlowsPage"));
 const Words = lazy(() => import("./WordsPage"));
 
-const lazyPage = (el: ReactNode) => <Suspense fallback={<Page wide><Loading label="Preparing the picture…" /></Page>}>{el}</Suspense>;
+// While a page's code loads, the placeholder is as wide as the page and as tall as the screen: the footer stays below
+// it instead of showing first and then being pushed away (the pattern of lectures/routes.tsx).
+const lazyPage = (el: ReactNode) => <Suspense fallback={<Page wide><div className="min-h-dvh"><Loading label="Preparing the picture…" /></div></Page>}>{el}</Suspense>;
 
 export const routes: RouteObject[] = [
   { path: "/explore", element: lazyPage(<Hub />) },

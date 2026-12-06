@@ -199,6 +199,13 @@ export function useTranscriptNotes(talks: LectureStub[]): { notes: Map<string, s
 /** What a talk is called in a list: its kind as the source classes it — or "Recording" when the file holds no transcript. */
 export const talkKind = (l: LectureStub, notes?: Map<string, string>) => (notes?.has(l.id) ? "Recording" : catLabel(l.cat || "talk"));
 
+/** What a day holds, in words, for a tooltip or an accessible name: "2 talks, 3 letters", "1 recording without a
+    transcript", "nothing dated". Kinds with a count of zero are left out; after the day of disappearance a talk is a "talk file". */
+export function dayTally(talks: number, recordings: number, letters: number, after = false): string {
+  const part = (n: number, one: string, many = `${one}s`) => (n > 0 ? `${nf(n)} ${n === 1 ? one : many}` : "");
+  return [part(talks, after ? "talk file" : "talk"), part(recordings, "recording without a transcript", "recordings without a transcript"), part(letters, "letter")].filter(Boolean).join(", ") || "nothing dated";
+}
+
 /** The talks of one day as recordings: a second file of a recording is folded into the first when both are listed. */
 export function foldRecordings(all: LectureStub[]) {
   const ids = new Set(all.map((l) => l.id)); const second = new Map<string, LectureStub[]>(); const talks: LectureStub[] = [];
@@ -267,8 +274,9 @@ export const DAY_ORDER = [2, 1, 3, 4];
 export function sortTalksForDay(ls: LectureStub[]) {
   return [...ls].sort((a, b) => DAY_ORDER.indexOf(laneOfCat(a.cat)) - DAY_ORDER.indexOf(laneOfCat(b.cat)) || a.id.localeCompare(b.id));
 }
+/** The icon of a lane (0 letters … 4 other talks); 5 is a recording without a transcript, which belongs to no lane of its own. */
 export function LaneIcon({ lane, className }: { lane: number; className?: string }) {
-  const I = [Mail, BookOpen, Footprints, MessageCircle, Sparkles][lane] ?? Sparkles;
+  const I = [Mail, BookOpen, Footprints, MessageCircle, Sparkles, AudioLines][lane] ?? Sparkles;
   return <I className={className} aria-hidden />;
 }
 
@@ -299,6 +307,22 @@ export function alpha(hex: string, a: number) {
   if (h.length !== 6 && h.length !== 3) return hex;
   const f = h.length === 3 ? h.split("").map((x) => x + x).join("") : h;
   return `rgba(${parseInt(f.slice(0, 2), 16)},${parseInt(f.slice(2, 4), 16)},${parseInt(f.slice(4, 6), 16)},${a})`;
+}
+
+/* ------------------------------------------------------------------ the screen */
+/** A phone: below the `sm` breakpoint of the style sheet. */
+export const PHONE = "(max-width: 639.98px)";
+/** A screen that is touched, not pointed at with a mouse. */
+export const TOUCH = "(pointer: coarse)";
+/** Does a media query hold — now, and after every change of the screen? */
+export function useMedia(query: string) {
+  const [on, setOn] = useState(() => typeof window !== "undefined" && !!window.matchMedia?.(query).matches);
+  useEffect(() => {
+    const m = window.matchMedia?.(query); if (!m) return;
+    const f = () => setOn(m.matches); f();
+    m.addEventListener("change", f); return () => m.removeEventListener("change", f);
+  }, [query]);
+  return on;
 }
 
 /* ------------------------------------------------------------------ element size */

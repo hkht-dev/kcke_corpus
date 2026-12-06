@@ -88,7 +88,7 @@ export function Gloss({ text }: { text: string }) {
  *  after a short rest (every letter is a file of its own: a run along the row must not fetch each of them).
  *  The element that shows the chosen letter carries role="tabpanel", id={panelId} and
  *  aria-labelledby={letterTabId(panelId, letter)}. */
-export function LetterTabs({ value, onChange, counts, counting, label, noun = ["entry", "entries"], panelId = "letter-panel" }: {
+export function LetterTabs({ value, onChange, counts, counting, label, noun, panelId }: {
   value: string; onChange: (l: string) => void;
   /** entries per letter, once known: shown under the letters; a letter without entries cannot be chosen */
   counts?: Record<string, number>;
@@ -96,8 +96,8 @@ export function LetterTabs({ value, onChange, counts, counting, label, noun = ["
   counting?: boolean;
   label: string;
   /** what the counts count, singular and plural: ["word", "words"] */
-  noun?: [string, string];
-  panelId?: string;
+  noun: [string, string];
+  panelId: string;
 }) {
   const strip = useRef<HTMLDivElement>(null);
   const active = useRef<HTMLButtonElement>(null);

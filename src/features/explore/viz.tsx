@@ -1,22 +1,22 @@
 /* Shared building blocks for the explore section: theme palette read from CSS variables, responsive box,
    portal tooltip, segmented toggle, legend, sub-navigation and a few data helpers. */
-import { useCallback, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { NavLink, useNavigate } from "react-router-dom";
-import { Activity, Compass, Grid3x3, LayoutGrid, Orbit, Type, Waypoints, type LucideIcon } from "lucide-react";
+import { NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { Activity, Check, Compass, Grid3x3, LayoutGrid, Link2, Orbit, Type, Waypoints, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { catLabel, to } from "@/lib/refs";
 import { useLetters } from "@/lib/data";
-import type { Stats } from "@/lib/types";
 import { CAT_GROUPS, catGroup, type CatGroup } from "@/features/lectures/lib";
 import { useRecordings, yearOfRecord } from "@/features/timeplace/shared";
+import { yearInLens } from "./LensNotice";
 
 /* ------------------------------------------------------------------ palette */
 export interface Palette {
   dark: boolean;
   bg: string; surface: string; raised: string; ink: string; muted: string; faint: string; line: string;
   accent: string; accentSoft: string;
-  verses: string; lectures: string; letters: string; books: string; convo: string;
+  verses: string; lectures: string; letters: string; books: string; convo: string; songs: string;
   /** categorical series colours in a fixed, colour-blind-checked order. Never cycle: fold the tail into "Other". */
   cat: string[];
   other: string;
@@ -35,7 +35,7 @@ function readPalette(): Palette {
     ink: v("--ink", "#efe9dc"), muted: v("--muted", "#b1a996"), faint: v("--faint", "#7a7388"), line: v("--line", "#2e2947"),
     accent: v("--accent", "#f0ab45"), accentSoft: v("--accent-soft", "#3a2c14"),
     verses: v("--c-verses", "#f0ab45"), lectures: v("--c-lectures", "#3fc7c0"), letters: v("--c-letters", "#f07a98"),
-    books: v("--c-books", "#8aa2ff"), convo: v("--c-convo", "#b794f6"),
+    books: v("--c-books", "#8aa2ff"), convo: v("--c-convo", "#b794f6"), songs: v("--c-songs", "#c4a3ff"),
     // the shared stylesheet publishes the validated categorical order as --chart-1…8; the arrays are only a fallback
     cat: (dark ? CAT_DARK : CAT_LIGHT).map((fb, i) => v(`--chart-${i + 1}`, fb)), other: v("--faint", "#7a7388"),
   };
@@ -55,11 +55,12 @@ export function usePalette(): Palette {
   return p;
 }
 
-export type CollectionKey = "verses" | "lectures" | "letters" | "books" | "convo";
+export type CollectionKey = "verses" | "lectures" | "letters" | "books" | "convo" | "songs";
 /** Map a free-form name ("Verses", "Lectures", "letter", "room_conversation", …) to a collection colour key. */
 export function collectionOf(name: string | undefined | null): CollectionKey | null {
   const s = (name ?? "").toLowerCase();
   if (!s) return null;
+  if (/^songs?\b/.test(s)) return "songs";      // a branch the index may add to the atlas: it then wears its own colour (R2)
   if (/lectur|talk|class|address|initiation|festival|speech|sannyas|wedding|dictation|arrival|departure|bhajan|purport/.test(s)) return "lectures";
   if (/convers|walk|interview|press|convo|conv\b|darshan|meeting|discussion/.test(s)) return "convo";
   if (/letter|ltr|corresp/.test(s)) return "letters";
@@ -122,13 +123,56 @@ export const TipRow = ({ color, label, value }: { color?: string; label: ReactNo
 );
 export const TipHint = ({ children }: { children: ReactNode }) => <div className="mt-1.5 text-[11px] text-faint">{children}</div>;
 
+/* ------------------------------------------------------------------ a row that scrolls sideways */
+const NO_SCROLLBAR = "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+/** One row of controls that scrolls sideways when it does not fit (design rule R12: a toolbar takes one row). The item
+    matched by `current` is brought to the middle of the row whenever `dep` changes — the row alone moves, never the page —
+    and an edge fades wherever more lies beyond it, so the reader sees that the row goes on. Spread the result on the row. */
+export function useScrollRow<T extends HTMLElement>(current: string | null, dep?: unknown) {
+  const ref = useRef<T | null>(null);
+  const first = useRef(true);
+  const [more, setMore] = useState({ left: false, right: false });
+  const measure = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    const left = el.scrollLeft > 2, right = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+    setMore((m) => (m.left === left && m.right === right ? m : { left, right }));
+  }, []);
+  useLayoutEffect(() => {
+    const el = ref.current, cur = el && current ? el.querySelector<HTMLElement>(current) : null;
+    if (el && cur && el.scrollWidth > el.clientWidth + 1) {
+      const a = el.getBoundingClientRect(), b = cur.getBoundingClientRect();
+      const smooth = !first.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollTo({ left: el.scrollLeft + b.left - a.left - (a.width - b.width) / 2, behavior: smooth ? "smooth" : "auto" });
+    }
+    first.current = false;
+    measure();
+  }, [current, dep, measure]);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [measure]);
+  const fade = "1.75rem";      // the width the knowledge panel fades its rows over
+  const mask = more.left && more.right ? `linear-gradient(to right, transparent, #000 ${fade}, #000 calc(100% - ${fade}), transparent)`
+    : more.right ? `linear-gradient(to right, #000 calc(100% - ${fade}), transparent)`
+    : more.left ? `linear-gradient(to right, transparent, #000 ${fade})` : undefined;
+  const style: CSSProperties = { maskImage: mask, WebkitMaskImage: mask };
+  return { ref, onScroll: measure, style };
+}
+
 /* ------------------------------------------------------------------ small UI */
+/** A switch between a few peers. Always one row: with many options (the ten cantos on a phone) it scrolls sideways and
+    keeps the chosen one in view. */
 export function Seg<T extends string>({ value, onChange, options, label, className }: { value: T; onChange: (v: T) => void; options: { value: T; label: ReactNode }[]; label: string; className?: string }) {
+  const row = useScrollRow<HTMLDivElement>('[aria-pressed="true"]', `${value}|${options.length}`);
   return (
-    <div role="group" aria-label={label} className={cn("inline-flex max-w-full flex-wrap rounded-full border border-line bg-surface p-0.5 text-sm", className)}>
+    <div {...row} role="group" aria-label={label} className={cn("inline-flex max-w-full scroll-px-8 overflow-x-auto rounded-full border border-line bg-surface p-0.5 text-sm", NO_SCROLLBAR, className)}>
       {options.map((o) => (
         <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)}
-          className={cn("rounded-full px-3 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-accent max-sm:min-h-11 max-sm:min-w-11", value === o.value ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}>
+          className={cn("shrink-0 whitespace-nowrap rounded-full px-3 py-1 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent max-sm:min-h-11 max-sm:min-w-11", value === o.value ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}>
           {o.label}
         </button>
       ))}
@@ -145,7 +189,7 @@ export function VizCard({ title, sub, actions, children, className, footer }: { 
             {title && <h2 className="h-card">{title}</h2>}
             {sub && <p className="mt-0.5 text-sm text-muted">{sub}</p>}
           </div>
-          {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+          {actions && <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">{actions}</div>}
         </div>
       )}
       {children}
@@ -154,19 +198,66 @@ export function VizCard({ title, sub, actions, children, className, footer }: { 
   );
 }
 
+/* ------------------------------------------------------------------ the state of a picture, kept in the address */
+/** What a picture shows (zoom, scripture, canto, view) lives in the address — `?key=value` — so that Back, a reload and a
+    copied link all give the same picture. `write` patches several keys in one step (two separate calls in one tick would
+    each start from the same address and the second would undo the first); an empty value removes the key, so the plain
+    address stays the default view. A step worth a place in the history (a zoom) is pushed, a switch replaces the entry.
+    The page keeps its scroll position either way. */
+export function useViewState() {
+  const [sp, setSp] = useSearchParams();
+  const write = useCallback((patch: Record<string, string | null | undefined>, push = false) => {
+    setSp((prev) => {
+      const next = new URLSearchParams(prev);
+      for (const [k, v] of Object.entries(patch)) { if (v == null || v === "") next.delete(k); else next.set(k, v); }
+      return next;
+    }, { replace: !push, preventScrollReset: true });
+  }, [setSp]);
+  return [sp, write] as const;
+}
+/** One of the allowed values of a key of the address, or the default. */
+export const oneOf = <T extends string>(v: string | null, allowed: readonly T[], fallback: T): T => ((allowed as readonly string[]).includes(v ?? "") ? (v as T) : fallback);
+
+/** "Copy link": the address already holds what the picture shows (see `useViewState`), so the link opens this very view. */
+export function CopyViewLink({ className }: { className?: string }) {
+  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const copy = async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(window.location.href); ok = true; } catch { ok = false; }
+    setState(ok ? "copied" : "failed");
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setState("idle"), 2600);
+  };
+  const text = state === "copied" ? "Link copied" : state === "failed" ? "Copy it from the address bar" : "Copy link";
+  return (
+    <>
+      <button type="button" onClick={copy} aria-label={state === "idle" ? "Copy link to this view" : text} title="Copy a link to this view: the address holds what the picture shows" className={cn("btn btn-sm", className)}>
+        {state === "copied" ? <Check className="size-3.5" aria-hidden /> : <Link2 className="size-3.5" aria-hidden />}
+        {text}
+      </button>
+      <span role="status" className="sr-only">{state === "copied" ? "The link to this view is on the clipboard." : state === "failed" ? "The link could not be copied. Copy it from the address bar." : ""}</span>
+    </>
+  );
+}
+
 export interface LegendItem { key: string; label: string; color: string; off?: boolean; value?: ReactNode }
-/** Legend with optional toggling. Text stays in ink tokens; only the swatch carries the series colour. */
+/** Legend with optional toggling. Text stays in ink tokens; only the swatch carries the series colour. A legend that is
+    also a row of switches is a toolbar: on a phone it stays one row and scrolls sideways (R12) instead of pushing the
+    chart down by three or four rows of 44 px buttons; a legend that is only text may wrap. */
 export function Legend({ items, onToggle, className, shape = "rect" }: { items: LegendItem[]; onToggle?: (key: string) => void; className?: string; shape?: "rect" | "line" | "dot" }) {
+  const row = useScrollRow<HTMLUListElement>(null);
   const swatch = (it: LegendItem) => (
     <span aria-hidden className={cn("shrink-0", shape === "line" ? "h-0.5 w-4 rounded-full" : shape === "dot" ? "size-2.5 rounded-full" : "size-2.5 rounded-[3px]")} style={{ background: it.off ? "transparent" : it.color, boxShadow: it.off ? `inset 0 0 0 1.5px ${it.color}` : undefined }} />
   );
   return (
-    <ul className={cn("flex flex-wrap gap-x-3 gap-y-1.5 text-xs", className)}>
+    <ul {...row} className={cn("flex gap-x-3 gap-y-1.5 text-xs", onToggle ? cn("max-sm:-mx-1 max-sm:scroll-px-8 max-sm:gap-x-2 max-sm:overflow-x-auto max-sm:p-1 sm:flex-wrap", NO_SCROLLBAR) : "flex-wrap", className)}>
       {items.map((it) => (
-        <li key={it.key}>
+        <li key={it.key} className={onToggle ? "shrink-0" : undefined}>
           {onToggle ? (
             <button type="button" aria-pressed={!it.off} onClick={() => onToggle(it.key)} title={it.off ? `Show ${it.label}` : `Hide ${it.label}`}
-              className={cn("flex items-center gap-1.5 rounded-full border border-line px-2 py-0.5 transition-colors hover:border-faint max-sm:min-h-11 max-sm:px-3 focus-visible:outline-2 focus-visible:outline-accent", it.off ? "text-faint" : "text-muted")}>
+              className={cn("flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line px-2 py-0.5 transition-colors hover:border-faint max-sm:min-h-11 max-sm:px-3 focus-visible:outline-2 focus-visible:outline-accent", it.off ? "text-faint" : "text-muted")}>
               {swatch(it)}<span>{it.label}</span>{it.value != null && <span className="tabular-nums text-faint">{it.value}</span>}
             </button>
           ) : (
@@ -189,14 +280,20 @@ export const EXPLORE: ExploreEntry[] = [
   { path: "/explore/words", title: "Sanskrit words", blurb: "The most frequent words of the word-for-word synonyms, sized by use.", icon: Type },
 ];
 
+/** The row of sections under the introduction of every Explore page. Where it is wider than the screen (a phone) it
+    scrolls sideways; the tab of the page in view is brought to the middle, so the reader always sees where he is, and
+    the fading edges show that the row goes on. */
 export function ExploreNav() {
+  const { pathname } = useLocation();
+  const row = useScrollRow<HTMLElement>('[aria-current="page"]', pathname);
+  const tab = ({ isActive }: { isActive: boolean }) => cn("flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors max-sm:min-h-11", isActive ? "border-transparent bg-accent-soft text-accent" : "border-line text-muted hover:text-ink");
   return (
-    <nav aria-label="Explore sections" className="scrollbar-thin -mx-1 mb-6 flex gap-1 overflow-x-auto px-1 pb-1">
-      <NavLink to={to.explore()} end className={({ isActive }) => cn("flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors max-sm:min-h-11", isActive ? "border-transparent bg-accent-soft text-accent" : "border-line text-muted hover:text-ink")}>
+    <nav {...row} aria-label="Explore sections" className="scrollbar-thin -mx-1 -mt-1 mb-6 flex scroll-px-8 gap-1 overflow-x-auto px-1 pb-1 pt-1">
+      <NavLink to={to.explore()} end className={tab}>
         <Compass className="size-3.5" />Overview
       </NavLink>
       {EXPLORE.map((e) => (
-        <NavLink key={e.path} to={e.path} className={({ isActive }) => cn("flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors max-sm:min-h-11", isActive ? "border-transparent bg-accent-soft text-accent" : "border-line text-muted hover:text-ink")}>
+        <NavLink key={e.path} to={e.path} className={tab}>
           <e.icon className="size-3.5" />{e.title}
         </NavLink>
       ))}
@@ -263,9 +360,18 @@ export function earlyAxis(x0: number, x1: number, until = 1977, pad = 0.24) {
   const n = until - AXIS_FROM + 1, slot = (x1 - x0) / (n + 1.5), bw = slot * (1 - pad), inset = (slot - bw) / 2;
   return { slot, bw, stubX: x0 + inset, breakX: x0 + slot * 1.25, x: (year: number) => x0 + slot * (1.5 + year - AXIS_FROM) + inset };
 }
-/** Does a year overlap the time lens? (Charts keep every year and dim the ones outside.) */
-export const yearInLens = (y: number, lens: { active: boolean; from: string | null; to: string | null }) =>
-  !lens.active || ((!lens.from || `${y}-12-31` >= lens.from) && (!lens.to || `${y}-01-01` <= lens.to));
+/** Does a year overlap the time lens? (Charts keep every year and dim the ones outside.) Defined beside the notice the
+    list pages show for such a year, so that the charts and the lists can never disagree about "outside". */
+export { yearInLens };
+/** The column that gathers 1947–1964: does any of those years overlap the lens? */
+export const earlyInLens = (lens: { active: boolean; from: string | null; to: string | null }) =>
+  !lens.active || ((!lens.from || lens.from <= `${AXIS_FROM - 1}-12-31`) && (!lens.to || lens.to >= "1947-01-01"));
+/** A column of a year axis (`year` null: the gathered early years) against the lens. */
+export const columnInLens = (year: number | null, lens: { active: boolean; from: string | null; to: string | null }) => (year == null ? earlyInLens(lens) : yearInLens(year, lens));
+/** The line a chart's tooltip adds for a column the time lens hides: the list behind the mark says the same and offers
+    the way out (`LensNotice`). Empty while the column is inside the lens, or no lens is set. */
+export const lensHint = (year: number | null, lens: { active: boolean; from: string | null; to: string | null; label: string }) =>
+  (columnInLens(year, lens) ? "" : `Outside the time lens (${lens.label}): its list stays empty until the lens is moved or cleared`);
 
 /** Deep link to a year in one of the list pages: /lectures, /letters and /timeline all read ?year=YYYY (and /lectures also ?cat=). */
 export const yearHref = (y: number | string, kind: "lectures" | "letters" | "timeline" = "timeline", cat?: string) =>
@@ -274,11 +380,15 @@ export const yearHref = (y: number | string, kind: "lectures" | "letters" | "tim
 export const earlyHref = () => `${to.timeline()}?from=1947-01-01&to=${AXIS_FROM - 1}-12-31`;
 
 /** Click handler for year marks: opens the matching list for that year. The link itself carries the year; the site-wide
-    time lens is the reader's own setting and is left alone. */
+    time lens is the reader's own setting and is left alone — where it hides the year, the list says so and offers to move
+    or clear it (`LensNotice`). */
 export function useYearJump() {
   const nav = useNavigate();
   return useCallback((y: number, kind: "lectures" | "letters" | "timeline" = "timeline", cat?: string) => nav(yearHref(y, kind, cat)), [nav]);
 }
+
+/** Where a pointer-less tooltip goes: the top middle of the mark that has the keyboard focus. */
+export const focusPoint = (el: Element) => { const b = el.getBoundingClientRect(); return { clientX: b.left + b.width / 2, clientY: b.top + Math.min(24, b.height / 2) }; };
 
 /** Moments worth marking on any year axis. */
 export const MILESTONES: { year: number; label: string; short: string }[] = [

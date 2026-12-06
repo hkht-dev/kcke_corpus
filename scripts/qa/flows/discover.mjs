@@ -104,7 +104,7 @@ export default [
     },
   },
   {
-    id: "6.3-journey", rows: ["6.3"], title: "Guided journey: start, mark a stop read, next, previous, leave; the itinerary offers to continue",
+    id: "6.3-journey", rows: ["6.3"], title: "Guided journey: start, mark a stop read, next (marks nothing), previous, leave; the itinerary offers to continue",
     async run(t) {
       const { page } = t;
       await t.go("/journeys", { wait: "main h1" });
@@ -126,10 +126,12 @@ export default [
       await bar.getByRole("button", { name: "Mark as read and continue to the next stop" }).click();
       await page.waitForURL(/[?&]stop=2\b/);
       await until(async () => (await bar.getByRole("progressbar").getAttribute("aria-valuenow")) === "1", "one stop visited on the bar");
-      t.step("Next");
+      t.step("Next (moves on without marking the stop as read)");
       await bar.getByRole("link", { name: /^Next/ }).click();
       await page.waitForURL(/[?&]stop=3\b/);
-      await until(async () => (await bar.getByRole("progressbar").getAttribute("aria-valuenow")) === "2", "two stops visited");
+      await until(async () => /Stop 3 of/i.test(await barText()), "the bar at stop 3");
+      const afterNext = await bar.getByRole("progressbar").getAttribute("aria-valuenow");
+      t.expect(afterNext === "1", "still one stop visited after “Next” (a stop is marked by the mark button, its tick, or 20 seconds on it)", afterNext, "src/features/journeys/JourneyBar.tsx");
       t.step("Previous stop");
       await bar.getByRole("link", { name: "Previous stop" }).click();
       await page.waitForURL(/[?&]stop=2\b/);
@@ -140,10 +142,10 @@ export default [
       t.step("back to the itinerary, and reload");
       await t.go(`/journeys/${slug}`, { wait: "main h1" });
       await page.reload({ waitUntil: "domcontentloaded" });
-      const cont = page.getByRole("link", { name: /^Continue at stop 3$/ });
+      const cont = page.getByRole("link", { name: /^Continue at stop 2$/ });
       await cont.waitFor({ timeout: 8000 }).catch(async () => {
         const saved = await storage(page, "vani-journeys");
-        t.expect(false, "“Continue at stop 3” after two stops read", `no such link; vani-journeys = ${JSON.stringify(saved).slice(0, 160)}`, "src/features/journeys/JourneyPage.tsx");
+        t.expect(false, "“Continue at stop 2” after one stop read and one passed with “Next”", `no such link; vani-journeys = ${JSON.stringify(saved).slice(0, 160)}`, "src/features/journeys/JourneyPage.tsx");
       });
     },
   },

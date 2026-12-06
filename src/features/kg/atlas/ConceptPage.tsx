@@ -53,10 +53,20 @@ export default function ConceptPage() {
   if (q.isLoading) return <Page wide><Loading label="Gathering what is said…" /></Page>;
   if (q.isError) return <Page wide><PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Concept" }]} title="Concept" /><KgNotice className="mb-6" /><KgPreparing what="This concept" /></Page>;
   if (!c || !id) {
+    /* No record under this id: the address is mistyped or old — or it names a concept the extraction recorded once, which
+       has no page by design (a record needs two mentions; such a concept is shown in the knowledge notes of its one text,
+       and the panel does not link it: features/kg/panel/door.ts). The digest cannot tell these apart, and nothing was
+       "merged": say only what is known, and offer the search for the name the id spells. (review finding A5a-05) */
+    const name = id && /^[A-Za-z]+_[A-Za-z0-9_]{2,60}$/.test(id) ? id.replace(/^[A-Za-z]+_/, "").replace(/_/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").trim() : "";
     return (
       <Page wide>
-        <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Concept" }]} title="Concept not found" lede="No concept with this identifier is in the knowledge layer. It may have been merged with another one." />
-        <div className="flex flex-wrap gap-2"><Link to={kgTo.atlas()} className={pill}>Open the concept galaxy</Link><Link to={kgTo.hub()} className={pill}>Knowledge hub</Link></div>
+        <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Concept" }]} title="Concept not found"
+          lede="There is no page under this address. The knowledge layer keeps a page for a concept only when it is recorded in at least two passages; a concept recorded once is shown in the knowledge notes of its text. The address may also be mistyped." />
+        <KgNotice compact className="mb-6" />
+        <div className="flex flex-wrap gap-2">
+          {name && <Link to={to.search(name)} className={pill}>Search the teachings for “{name}”</Link>}
+          <Link to={kgTo.atlas()} className={pill}>Open the concept galaxy</Link><Link to={kgTo.hub()} className={pill}>Knowledge hub</Link>
+        </div>
       </Page>
     );
   }

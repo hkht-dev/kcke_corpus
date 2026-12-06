@@ -107,7 +107,7 @@ export function Spark({ data, height = 36, onPick, className }: { data: SparkDat
           ));
           return onPick && bk.total > 0
             ? <button key={i} type="button" title={title} aria-label={title} onClick={() => onPick(bk)} onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)} onBlur={() => setHover(null)}
-                className={cn(cls, "cursor-pointer rounded-t-[3px] outline-none focus-visible:bg-accent-soft")}>{bars}</button>
+                className={cn(cls, "relative cursor-pointer rounded-t-[3px] focus-visible:z-10 focus-visible:bg-accent-soft")}>{bars}</button>
             : <div key={i} title={title} onMouseEnter={() => setHover(i)} className={cls}>{bars}</div>;
         })}
       </div>

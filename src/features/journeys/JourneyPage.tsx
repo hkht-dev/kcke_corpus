@@ -1,18 +1,21 @@
 /* /journeys/:slug — one guided journey: what it covers, where it goes on the map, and the itinerary as a winding
    path of stops. The itinerary is virtualised against the window, so a journey of thousands of stops stays light. */
-import { Component, Suspense, lazy, memo, useCallback, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
+import { Component, Suspense, lazy, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock, LocateFixed, MapPin, Play, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock, LocateFixed, MapPin, Play, RotateCcw, Undo2 } from "lucide-react";
 import { ErrorState, Loading, Page, PageHeader } from "@/components/ui";
 import { usePlaces } from "@/lib/data";
 import { to } from "@/lib/refs";
 import { cn } from "@/lib/cn";
 import { fmtDay, fmtDuration, fmtPart, fmtRange, isUnitSection, nf, pl, readMinutes, sparkOf, withJourney, type Journey, type Section, type Stop } from "./definitions";
-import { progressOf, useProgress, useVisited } from "./progress";
+import { progressOf, useProgress, useVisited, type Entry } from "./progress";
 import { useJourneys } from "./useJourneys";
 import { GROUPS, KIND, KindBadge, KindLegend, ProgressRing, Spark } from "./parts";
+
+/** How long "Undo" stays on screen after the progress of a journey was cleared. */
+const UNDO_MS = 9000;
 
 /* ---------- the shared 2D map, owned by another feature: loaded lazily and optional ---------- */
 interface MapPlace { lat: number; lng: number; weight: number; label?: string; slug?: string }
@@ -56,6 +59,11 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
   const visited = useVisited(j.slug);
   const toggle = useProgress((s) => s.toggle);
   const reset = useProgress((s) => s.reset);
+  const restore = useProgress((s) => s.restore);
+  // Reset clears at once and offers Undo for a few seconds (the pattern of the saved items), instead of the browser's own question box.
+  const [cleared, setCleared] = useState<Entry | null>(null);
+  useEffect(() => { if (!cleared) return; const t = window.setTimeout(() => setCleared(null), UNDO_MS); return () => window.clearTimeout(t); }, [cleared]);
+  const clearProgress = () => { const e = useProgress.getState().p[j.slug]; if (!e) return; reset(j.slug); setCleared(e); };
   const places = usePlaces().data;
   const { done, total, next, ratio } = useMemo(() => progressOf(j, visited), [j, visited]);
   const complete = total > 0 && done >= total;
@@ -176,12 +184,17 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
               </button>
             )}
             {done > 0 && (
-              <button type="button" onClick={() => { if (window.confirm(`Clear your progress on “${j.title}”?`)) reset(j.slug); }}
-                className="btn btn-ghost h-11 px-3">
+              <button type="button" onClick={clearProgress} title="Clear your progress on this journey (you can undo it)" className="btn btn-ghost h-11 px-3">
                 <RotateCcw aria-hidden className="size-4" />Reset
               </button>
             )}
           </div>
+          {cleared && (
+            <div role="status" className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line bg-raised/60 px-3 py-2 text-sm text-muted">
+              <span className="min-w-0 flex-1">Progress on this journey cleared ({pl(progressOf(j, cleared.v).done, "stop")}).</span>
+              <button type="button" className="btn btn-sm max-sm:h-11" onClick={() => { restore(j.slug, cleared); setCleared(null); }}><Undo2 aria-hidden className="size-4" />Undo</button>
+            </div>
+          )}
           <dl className="grid grid-cols-2 gap-x-4 gap-y-4 border-t border-line pt-5 text-sm">
             <Fact label="Stops" value={nf(total)} sub={<KindLegend j={j} />} wide />
             {j.words > 0 && <Fact label="Reading time" value={fmtDuration(j.words)} sub={`${nf(j.words)} words at 200 a minute`} />}
@@ -286,7 +299,7 @@ function Fact({ label, value, sub, wide }: { label: string; value: ReactNode; su
 
 function Neighbour({ j, dir }: { j: Journey; dir: "prev" | "next" }) {
   return (
-    <Link to={to.journey(j.slug)} className={cn("card group flex items-center gap-3 p-4 outline-none transition-colors hover:border-accent/60 focus-visible:border-accent", dir === "next" && "sm:flex-row-reverse sm:text-right")}>
+    <Link to={to.journey(j.slug)} className={cn("card group flex items-center gap-3 p-4 transition-colors hover:border-accent/60 focus-visible:border-accent", dir === "next" && "sm:flex-row-reverse sm:text-right")}>
       {dir === "prev" ? <ArrowLeft aria-hidden className="size-4 shrink-0 text-faint group-hover:text-accent" /> : <ArrowRight aria-hidden className="size-4 shrink-0 text-faint group-hover:text-accent" />}
       <span className="min-w-0">
         <span className="label block">{dir === "prev" ? "Previous" : "Next"} · {j.family}</span>

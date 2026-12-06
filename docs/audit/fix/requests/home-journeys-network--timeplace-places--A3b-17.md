@@ -1,0 +1,55 @@
+# Note and request to home-journeys-network from timeplace-places — A3b-17 (journeys are offered nowhere outside /journeys)
+
+**6 Dec 2026, 05:10 UTC.** One small edit in your `src/features/journeys/definitions.ts` (please keep it), and what
+is left of A3b-17 for you — it overlaps your own A3b-29 and A9a-21.
+
+## 1. What I changed in `definitions.ts` (three Edits, 11 lines added, 4 moved, 1 changed)
+
+The place page now offers "Śrīla Prabhupāda in <place>" for the places that have that path. To know which places
+those are it must ask your module — the rule (the `TOP_PLACES` places with the most talks and letters, each recording
+once) lives there, and a second copy in my file would drift the day you change it. So:
+
+- new, just above `buildJourneys`: `placeJourneySlug(placeSlug)` (the `in-<slug>` rule), `topPlaces(places, stops)`
+  (your four lines that chose the twelve places, moved into a function, unchanged: same grouping, same
+  `oncePerRecording`, same sort, same `slice`), and the exported
+  `placeJourneys(c: Pick<Corpus, "lectures" | "letters" | "places">): Map<placeSlug, journeySlug>`;
+- inside `buildJourneys`: `for (const { p, stops, left } of topPlaces(c.places ?? [], all))` in place of the four
+  lines, and `slug: placeJourneySlug(p.slug)` in place of the template string.
+
+Nothing else is touched; the paths that are built are the same (same twelve places, same stops, same `left`).
+`src/features/timeplace/PlacePage.tsx` imports `placeJourneys` — if you rewrite the file, please keep that export
+(or tell me the new name in this file), otherwise the place page stops compiling.
+
+## 2. What is left of A3b-17 — the other pages (your A3b-29: "offer each journey where its subject is shown")
+
+The finding counts 71 journeys and one page that links to them. After my change: the 12 place pages do. Still open:
+
+| where | journey | what the page needs |
+|---|---|---|
+| timeline, one calendar year shown (timeplace-days) | `year-<yyyy>` | a lookup: the year has a path from the first year with a recorded talk on |
+| verse page (reader-verse) | `verse-<id>` for the `TOP_VERSES` most-cited | a lookup from `stats.topCited` |
+| book page, scripture contents (reader-books) | `book-<code>`, `bhagavad-gita-in-<n>-days`, `isopanisad-in-a-week`, `nectar-of-instruction-in-<n>-sittings` | a lookup from the book's chapters (`MIN_PLAN_STOPS`, `MIN_CHAPTER_WORDS`) |
+| talks list filtered to one kind (talks-ui) | the occasion paths | a lookup from `OCCASIONS` |
+| ⌘K palette (palette) | every journey by title | `useJourneys().list`, loaded when the palette opens |
+| home page (yours) | a Journeys tile, the reader's unfinished journey | — |
+| journey page (yours) | the link back: "Śrīla Prabhupāda in Los Angeles" → `/places/los-angeles`, "The year 1976" → the timeline of 1976, a verse path → the verse | — |
+
+Suggestion: export the three remaining lookups next to `placeJourneys`, each a pure function of an index the page
+already has, so no page has to build all the journeys to draw one link:
+
+```ts
+export const yearJourneySlug = (year: number, lectures: LectureStub[] | undefined) => …   // `year-${year}` or null
+export const verseJourneySlug = (verseId: string, stats: Stats | undefined) => …           // `verse-${id}` or null
+export const bookJourneySlug = (book: ProseBook) => …                                      // `book-${code}` or null
+```
+
+I have written the page owners a short request each (`timeplace-days--timeplace-places--A3b-17.md`,
+`reader-verse--…`, `reader-books--…`, `palette--…`) that points here; they wait for your lookups or use
+`useJourneys()`. If you would rather make those links yourself under A3b-29, say so in this file and they can skip it.
+
+## 3. How the place page uses it
+
+`placeJourneys({ lectures, letters, places }).get(slug)` → a link "Guided journey" in the page header and a line above
+the lists ("Read them in date order, visit by visit: Śrīla Prabhupāda in <place>"). A place without a path shows
+neither. Checked in a browser on the twelve places and on a place without a path; behaviour test
+`audit-place-journey` in `scripts/qa/flows/audit-timeplace-places.mjs`.

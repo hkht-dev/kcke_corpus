@@ -7,7 +7,7 @@ import { ArrowRight } from "lucide-react";
 import { useCiteCounts, useDictIndex, useManifest, useStats, useVerseToc } from "@/lib/data";
 import { divisionKey, to, verseLabel } from "@/lib/refs";
 import type { AtlasNode, Stats } from "@/lib/types";
-import { Page, PageHeader, Stat, compact, nf } from "@/components/ui";
+import { Page, PageHeader, Skeleton, Stat, compact, nf } from "@/components/ui";
 import { CorpusPulse } from "./CorpusPulse";
 import { heatScale } from "@/features/reader/lib";
 import { heatRamp } from "./HeatPage";
@@ -139,22 +139,38 @@ function WordsPreview() {
   );
 }
 
+/** A figure of a headline tile: the number once its file has arrived, until then a bar of the very same height, so that
+    the tile, and with it the six cards below, stands where it will stay. */
+const figure = (v: string | null | undefined) => v ?? <Skeleton className="h-[1em] w-24 max-w-full" />;
+/** A sub-line that keeps the room of its longest wording from the first paint (`room` is laid out, unseen, in the same
+    cell): the line may then turn up, or change, without moving anything. */
+const Held = ({ room, children }: { room: string; children?: ReactNode }) => (
+  <span className="grid tabular-nums"><span aria-hidden className="invisible col-start-1 row-start-1">{room}</span><span className="col-start-1 row-start-1">{children}</span></span>
+);
+/** "verses, talks, letters and books" */
+const listed = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
+
 export default function ExploreHub() {
   const stats = useStats();
   const manifest = useManifest();
   const pal = usePalette();
   const c = manifest.data?.counts;
+  const waiting = !stats.data && !stats.error;
   const dup = stats.data?.quality?.duplicateRecordings ?? 0;      // second files of a recording: the talk is counted once
+  // words and files are taken from one and the same entry of the index — the tree the atlas draws — so that the two
+  // figures always describe the same set of files; its branches say which collections that is
+  const atlas = stats.data?.atlas;
+  const held = atlas?.children?.map((n) => (n.key === "lectures" ? "talks" : n.name.toLowerCase())) ?? [];
   const previews: Record<string, ReactNode> = {
     "/explore/atlas": <AtlasPreview stats={stats.data} pal={pal} />,
     "/explore/heat": <HeatPreview pal={pal} />,
-    "/explore/trends": <CorpusPulse height={PH} />,
+    "/explore/trends": <CorpusPulse height={PH} preview />,
     "/explore/flows": <FlowsPreview stats={stats.data} pal={pal} />,
     "/constellation": <ConstellationPreview stats={stats.data} pal={pal} />,
     "/explore/words": <WordsPreview />,
   };
   const facts: Record<string, string | undefined> = {
-    "/explore/atlas": c ? `${compact(c.words)} words in ${nf(c.files)} files` : undefined,
+    "/explore/atlas": atlas?.words != null && atlas.items != null ? `${compact(atlas.words)} words in ${nf(atlas.items)} files` : undefined,
     "/explore/heat": c ? `${nf(c.verses)} verses` : undefined,
     "/explore/trends": manifest.data ? `${manifest.data.years[0]}–${manifest.data.years[1]}` : undefined,
     "/explore/flows": stats.data ? `${nf(stats.data.flows.reduce((a, f) => a + (f.to.includes("_") ? 0 : f.n), 0) || stats.data.flows.reduce((a, f) => a + f.n, 0))} citations` : undefined,
@@ -165,15 +181,16 @@ export default function ExploreHub() {
     <Page wide>
       <PageHeader eyebrow="Explore" title="The corpus in pictures"
         lede="Six ways of seeing the teachings whole: their size, their heat, their rhythm in time, and the threads of citation that bind every talk and letter back to the verses. Every mark opens the text behind it." />
-      {c && (stats.data || stats.error) && (
-        <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          <Stat label="Verses" tone="verses" value={nf(c.verses)} sub="in five scriptures" />
-          <Stat label="Talks" tone="lectures" value={nf(c.lectures - dup)} sub={dup ? `recordings · ${nf(dup)} of them held in two files` : "lectures and conversations"} />
-          <Stat label="Letters" tone="letters" value={nf(c.letters)} />
-          <Stat label="Book chapters" tone="books" value={nf(c.bookChapters)} />
-          <Stat label="Words" value={compact(c.words)} sub="in the whole corpus" className="col-span-2 sm:col-span-1" />
-        </div>
-      )}
+      {/* the five tiles stand from the first paint; each figure fills in when its file arrives */}
+      <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" aria-busy={!c || waiting || undefined}>
+        <Stat label="Verses" tone="verses" value={figure(c && nf(c.verses))} sub="in five scriptures" />
+        <Stat label="Talks" tone="lectures" value={figure(c && !waiting ? nf(c.lectures - dup) : null)}
+          sub={<Held room="recordings · 000 of them held in two files">{waiting ? "" : dup ? `recordings · ${nf(dup)} of them held in two files` : "lectures and conversations"}</Held>} />
+        <Stat label="Letters" tone="letters" value={figure(c && nf(c.letters))} />
+        <Stat label="Book chapters" tone="books" value={figure(c && nf(c.bookChapters))} />
+        <Stat label="Words" value={figure(atlas?.words != null ? compact(atlas.words) : !waiting && c ? compact(c.words) : null)} className="col-span-2 sm:col-span-1"
+          sub={<Held room="in the verses, talks, letters and books">{held.length ? `in the ${listed(held)}` : ""}</Held>} />
+      </div>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {EXPLORE.map((e, i) => (
           <motion.div key={e.path} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.05, ease: "easeOut" }} whileHover={{ y: -3 }}>
@@ -186,7 +203,8 @@ export default function ExploreHub() {
                   <ArrowRight className="ml-auto size-4 text-faint transition-transform group-hover:translate-x-1 group-hover:text-accent" />
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{e.blurb}</p>
-                {facts[e.path] && <p className="mt-3 text-xs tabular-nums text-faint">{facts[e.path]}</p>}
+                {/* the line is there from the start (its figure comes with the index), so the card keeps its height */}
+                <p className="mt-3 min-h-4 text-xs tabular-nums text-faint">{facts[e.path] ?? ""}</p>
               </div>
             </Link>
           </motion.div>

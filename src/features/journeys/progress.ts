@@ -14,6 +14,8 @@ interface ProgressState {
   mark: (slug: string, id: string) => void;
   toggle: (slug: string, id: string) => void;
   reset: (slug: string) => void;
+  /** Put back an entry that `reset` removed (the Undo of the journey page); stops marked meanwhile are kept. */
+  restore: (slug: string, entry: Entry) => void;
 }
 export const useProgress = create<ProgressState>()(persist((set) => ({
   p: {},
@@ -33,6 +35,10 @@ export const useProgress = create<ProgressState>()(persist((set) => ({
     if (!s.p[slug]) return s;
     const p = { ...s.p }; delete p[slug];
     return { p };
+  }),
+  restore: (slug, entry) => set((s) => {
+    const now = s.p[slug]?.v ?? [];
+    return { p: { ...s.p, [slug]: { v: now.length ? [...new Set([...entry.v, ...now])] : entry.v, t: Date.now() } } };
   }),
 }), { name: STORAGE_KEY, version: 1 }));
 

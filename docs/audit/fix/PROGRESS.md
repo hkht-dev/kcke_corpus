@@ -1,16 +1,16 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 04:56 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 05:06 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 0 fixed, 0 partly, 0 need the owner, 0 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 730 open (0 closed, 0 %).**
+**730 findings: 2 fixed, 1 partly, 0 need the owner, 0 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 727 open (2 closed, 0 %).**
 
 ## By severity
 
 | Severity | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open |
 |---|---|---|---|---|---|---|---|---|---|
 | critical | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
-| high | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 19 |
-| medium | 243 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 243 |
+| high | 19 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 18 |
+| medium | 243 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 241 |
 | low | 318 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 318 |
 | upgrade ideas | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 144 |
 
@@ -21,7 +21,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | Package | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open | Builder |
 |---|---|---|---|---|---|---|---|---|---|---|
 | talks-text | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 04:42 |
-| talks-ui | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 19 | at work since 06 Dec 04:42 |
+| talks-ui | 19 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | at work since 06 Dec 04:42 |
 | letters-people | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 04:42 |
 | reader-verse | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 | at work since 06 Dec 04:42 |
 | reader-books | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | at work since 06 Dec 04:42 |
@@ -33,7 +33,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | palette | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 04:42 |
 | sem | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 04:42 |
 | explore | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | at work since 06 Dec 04:42 |
-| kg-panel | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | at work since 06 Dec 04:42 |
+| kg-panel | 8 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 7 | at work since 06 Dec 04:42 |
 | kg-atlas | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 | at work since 06 Dec 04:42 |
 | kg-catalogs | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 04:42 |
 | kg-generator | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | at work since 06 Dec 04:42 |
@@ -83,7 +83,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | A2a-26 | high | index-b | open | Śrīla Prabhupāda's own words are shown as questions asked by devotees ("Jagadīśa", "Brahmānanda", readers of purports) |
 | A3b-01 | high | timeplace-days | open | The day page of 15 November 1977 says “Śrīla Prabhupāda was in Vṛndāvana … He spoke once” — the day after his disappearance; 14 November says the same of the kīrtana recording |
 | A9a-01 | high | design-css | open | A new page does not start at the top when the reader comes from a scrolled page — on a phone the Talks tab opens at the foot of the page — and Back from a talk does not return to the place left in the list |
-| A5a-05 | high | kg-panel | open | 43,089 concept chips on reading pages and knowledge unit pages open 'Concept not found - it may have been merged with another one' (14.6 % of all chips; 19,753 of 30,957 units carry at least one) |
+| A5a-05 | high | kg-panel | partly | Counted by program over all 30,957 unit files and 272 concept shards: 43,089 of 295,587 chips (v 20,287 · l 9,906 · t 11,728 · b 1,168; 19,753 units) point to a concept without a record — the review's figures exactly; each of the 43,089 ids stands on exactly one chip; no record is in a wrong shard.  |
 | A4b-10 | high | index-b | open | The citation pictures undercount the Bhagavad-gītā about five-fold: the talk transcripts carry 21,154 Gītā references in their text, the reference fields the index reads hold 4,016 (outside Gītā classes 389 of 16,297) |
 | A8b-06 | high | gate-client | open | Readers are told 'no advertising or analytics trackers' and 'your reading time … can be read only by you', while a statistics script of the hosting reports every page opened, every click and the time spent |
 | A10e-06 | high | sync | open | The sync copies whatever folder appears upstream: the pastime corpus now being prepared there (books about Śrīla Prabhupāda by other authors, in copyright, 30 of 83 books marked permission "NO") would land in the public data repository and in the source browser at the next sync, with no decision and |

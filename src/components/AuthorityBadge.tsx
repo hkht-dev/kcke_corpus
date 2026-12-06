@@ -24,14 +24,27 @@ export const humanize = (s?: string) => (s ?? "").replace(/_/g, " ").toLowerCase
 /** Where the tiers are explained. */
 export const AUTHORITY_HREF = "/about#authority";
 
-export function AuthorityBadge({ profile, className, link = true }: {
+export function AuthorityBadge({ profile, className, link = true, corrected }: {
   profile: Record<string, unknown> | undefined | null;
   className?: string;
   /** false: a plain badge (inside another link, or on the About page itself) */
   link?: boolean;
+  /** A piece somebody else wrote inside a book whose files all carry Śrīla Prabhupāda's code (a foreword signed by the
+   *  publishers, a newspaper article …): the code to show instead and who wrote it — `tier`, `by`, `byNote` of the
+   *  chapter in index/books.json, from the reviewed list scripts/overrides/authorship.json. The badge then shows that
+   *  code and never "verified" (the file's status was given to the wrong code); the tooltip says what the file carries. */
+  corrected?: { code: string; author: string; note?: string } | null;
 }) {
   const a = authorityOf(profile);
   if (!a.code) return null;
+  if (corrected) {
+    const why = `By ${corrected.author} — not Śrīla Prabhupāda’s own words. ${corrected.note ?? ""} The source file carries ${a.code}, the code of the book as a whole.`.replace(/\s+/g, " ");
+    const chip = <><ShieldCheck aria-hidden className="size-3.5 shrink-0 text-accent" /><span>Authority</span><span className="font-semibold tabular-nums tracking-wide text-ink">{corrected.code}</span></>;
+    const c = cn("chip text-muted", link && "touch-target hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent", className);
+    return link
+      ? <Link to={AUTHORITY_HREF} title={why} aria-label={`Authority ${corrected.code}: by ${corrected.author}, not Śrīla Prabhupāda’s own words — what the authority tiers mean`} className={c}>{chip}</Link>
+      : <span title={why} className={c}>{chip}</span>;
+  }
   const verified = a.status === "verified";
   const tip = [
     a.family && humanize(a.family),

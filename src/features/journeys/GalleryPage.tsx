@@ -59,7 +59,7 @@ export default function GalleryPage() {
               <span className="sr-only">Filter journeys</span>
               <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-faint" />
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter journeys: a city, a year, a book…" type="search"
-                className="h-11 w-full rounded-full border border-line bg-surface pl-10 pr-10 text-sm text-ink outline-none placeholder:text-faint focus:border-accent [&::-webkit-search-cancel-button]:hidden" />
+                className="h-11 w-full rounded-full border border-line bg-surface pl-10 pr-10 text-sm text-ink placeholder:text-faint focus:border-accent [&::-webkit-search-cancel-button]:hidden" />
               {q && <button type="button" aria-label="Clear filter" onClick={() => setQ("")} className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink max-sm:right-0 max-sm:size-11"><X className="size-4" /></button>}
             </label>
             <nav aria-label="Groups of journeys" className="flex flex-wrap gap-1.5">

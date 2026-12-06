@@ -24,34 +24,86 @@ interface SourceInfo {
   bookCode?: string;
 }
 
-/* One small component per kind, so a verse page never downloads the talks index (and so on). */
+/* One small component per kind, so a verse page never downloads the talks index (and so on).
+   The head of the page (title, date, place) comes from the text's own index entry, which arrives after the page. It is
+   drawn ONCE, when that entry is known (`ready`): drawn earlier from the address and corrected later, the title changed
+   its height and pushed everything under it (a layout shift of 0.25–0.44, review finding A5b-18). */
+/** A date as the head shows it: the full date, else the part of it that is known ("March 1949", "1949"), else "Undated". */
+function dateLabel(d: string | null | undefined, dp?: string | null): string {
+  const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(d ?? dp ?? "");
+  if (!m || m[1] === "0000") return "Undated";
+  if (!m[2] || m[2] === "00") return m[1];
+  if (!m[3] || m[3] === "00") return fmtDate(`${m[1]}-${m[2]}-01`, { year: "numeric", month: "long" });
+  return fmtDate(`${m[1]}-${m[2]}-${m[3]}`);
+}
+/** True once `waiting` has lasted `ms` (per key). */
+function useLate(key: string, waiting: boolean, ms: number): boolean {
+  const [late, setLate] = useState<string | null>(null);
+  useEffect(() => {
+    if (!waiting) return;
+    const t = window.setTimeout(() => setLate(key), ms);
+    return () => window.clearTimeout(t);
+  }, [key, waiting, ms]);
+  return waiting && late === key;
+}
+
 function VerseUnit({ id }: { id: string }) {
   const book = verseBook(id);
-  return <UnitView kind="v" id={id} info={{
+  return <UnitView kind="v" id={id} ready info={{
     title: verseLabel(id), meta: [BOOK_TITLES[book] ?? book, BOOK_TITLES[book] ? divisionLabel(divisionKey(id)) : ""].filter(Boolean),
     href: to.verse(id), bookmark: { kind: "verse", id, href: to.verse(id) },
   }} />;
 }
 function TalkUnit({ id }: { id: string }) {
-  const l = useLectureMap().data?.get(id);
-  return <UnitView kind="l" id={id} info={{
-    title: l?.t || id.replace(/_/g, " "), meta: l ? [fmtDate(l.d), l.loc ?? "", catLabel(l.cat)].filter(Boolean) : [],
+  const index = useLectures(), map = useLectureMap();
+  const loc = useLocation();
+  const l = map.data?.get(id);
+  const ready = map.data !== undefined || index.isError;
+  /* The archive keeps 149 recordings in two transcript files; the second file (`dupOf`) has no notes of its own in the
+     digest — they are kept under the first, and the talk's own page shows that panel. So does this view: it goes on to
+     the first file's notes and says so there (it used to say "No knowledge layer for this item yet": A5b-28). */
+  const first = l?.dupOf ? map.data?.get(l.dupOf) : undefined;
+  if (first) return <Navigate replace to={`${kgTo.unit("l", first.id)}${loc.hash}`} state={{ secondFile: id }} />;
+  const cameFrom = (loc.state as { secondFile?: unknown } | null)?.secondFile;
+  const second = typeof cameFrom === "string" && cameFrom !== id ? map.data?.get(cameFrom) : undefined;
+  return <UnitView kind="l" id={id} ready={ready} info={{
+    title: l?.t || id.replace(/_/g, " "), meta: l ? [dateLabel(l.d, l.dp), l.loc ?? "", catLabel(l.cat)].filter(Boolean) : [],
     href: to.lecture(id), bookmark: { kind: "lecture", id, href: to.lecture(id) },
-  }} />;
+  }} note={second?.dupOf === id ? (
+    <p role="note" className="mb-6 flex max-w-3xl items-start gap-2.5 rounded-xl border border-dashed border-line px-3.5 py-2.5 text-sm text-muted">
+      <Copy aria-hidden className="mt-0.5 size-4 shrink-0 text-faint" />
+      <span className="min-w-0">
+        The archive keeps this recording in two files. The address you opened belongs to the second,{" "}
+        <Link to={to.lecture(second.id)} className="font-medium text-accent hover:underline">{second.t || second.id}</Link>; the study notes are kept here, under the first.
+      </span>
+    </p>
+  ) : undefined} />;
 }
 function LetterUnit({ id }: { id: string }) {
-  const l = useLetterMap().data?.get(id);
-  return <UnitView kind="t" id={id} info={{
-    title: l ? `Letter to ${l.to}` : id.replace(/_/g, " "), meta: l ? [fmtDate(l.d), l.loc ?? ""].filter(Boolean) : [],
+  const index = useLetters(), map = useLetterMap();
+  const indexIn = map.data !== undefined || index.isError;
+  /* The letters index is 2 MB. A reader who lands here directly is not kept waiting for it: after a moment the head is
+     drawn from the letter's own small file instead (as the letter page does) — and stays as drawn, so nothing moves. */
+  const slow = useLate(id, !indexIn, 1200);
+  const [own, setOwn] = useState(false);
+  useEffect(() => { if (slow) setOwn(true); }, [slow]);
+  const raw = useLetter(own ? id : undefined);
+  const l = own ? undefined : map.data?.get(id);
+  const m = own ? raw.data?.metadata : undefined;
+  const ready = own ? raw.data !== undefined || raw.isError : indexIn;
+  return <UnitView kind="t" id={id} ready={ready} info={{
+    title: l ? `Letter to ${l.to}` : m?.recipient_name ? `Letter to ${m.recipient_name}` : id.replace(/_/g, " "),
+    meta: l ? [dateLabel(l.d, l.dp), l.loc ?? ""].filter(Boolean) : m ? [dateLabel(m.date_written), m.place_written ?? ""].filter(Boolean) : [],
     href: to.letter(id), bookmark: { kind: "letter", id, href: to.letter(id) },
   }} />;
 }
 function ChapterUnit({ id }: { id: string }) {
-  const books = useBooks().data;
+  const q = useBooks();
+  const books = q.data;
   const book = books?.find((b) => b.chapters.some((c) => c.id === id));
   const ch = book?.chapters.find((c) => c.id === id);
   const code = book?.code ?? bookCodeOf(id);
-  return <UnitView kind="b" id={id} info={{
+  return <UnitView kind="b" id={id} ready={books !== undefined || q.isError} info={{
     title: ch?.title || id.replace(/_/g, " "), meta: book ? [book.title, ch?.n != null ? `Chapter ${ch.n}` : ""].filter(Boolean) : [],
     href: to.proseChapter(code, id), bookCode: code,
     bookmark: { kind: "chapter", id, href: to.proseChapter(code, id), title: ch?.title && book ? `${ch.title} — ${book.title}` : undefined },

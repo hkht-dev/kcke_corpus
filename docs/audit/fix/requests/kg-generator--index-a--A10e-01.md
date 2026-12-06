@@ -23,8 +23,8 @@ the list found eight more whose own text says they are not Śrīla Prabhupāda's
 | unit | by | tier |
 |---|---|---|
 | KRSNA_WORDS_FROM_APPLE | George Harrison | A1 |
-| SSR_DEDICATION · SSR_FOREWORD · SSR_INTRODUCTION | The Editors · Michael Grant (Mukunda dāsa) · The Publishers | D1 |
-| LCFL_FOREWORD · POP_INTRODUCTION · TQK_INTRODUCTION · LB_PREFACE | The Publishers / The Publisher | D1 |
+| SSR_DEDICATION · SSR_FOREWORD · SSR_INTRODUCTION | the editors · Michael Grant (Mukunda dāsa) · the publishers | D1 |
+| LCFL_FOREWORD · POP_INTRODUCTION · TQK_INTRODUCTION · LB_PREFACE | the publishers / the publisher | D1 |
 | PQPA_INTRODUCTION · PQPA_CH10 | Bob Cohen · Brahmatīrtha dāsa Adhikārī (Bob Cohen) | D1 |
 | TLC_PROLOGUE | Bhaktivinoda Ṭhākura (the text is headed "by BhaktivinodaThakura") | S3 |
 | SSR_EXCERPT_FROM_THE_LOS_ANGELES_TIMES_ARTICLE · SSR_HEART_SURGEON_WANTS_TO_KNOW_WHAT_A_SOUL_IS | newspaper articles reprinted in the book | A1 |

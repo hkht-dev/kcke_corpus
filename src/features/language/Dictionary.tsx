@@ -182,7 +182,7 @@ export default function Dictionary() {
         </div>
       )}
 
-      <div className="mt-4 flex min-h-9 flex-wrap items-center justify-between gap-2 text-sm text-muted max-sm:min-h-11">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
         <div aria-live="polite">
           {mode === "meaning"
             ? f.length < 2

@@ -109,6 +109,8 @@ export function ProseBookToc() {
                   <span className="block font-display text-lg leading-snug text-ink group-hover:text-accent">
                     {bareTitle(c.title) || `Section ${i + 1}`}
                     {part && <span className="ml-2 whitespace-nowrap font-sans text-xs tabular-nums text-faint">part {part.k} of {part.of}</span>}
+                    {/* a piece somebody else wrote (index/books.json `by`, from the reviewed list scripts/overrides/authorship.json) */}
+                    {c.by && <span className="ml-2 font-sans text-xs text-muted">by {c.by}</span>}
                   </span>
                   {/* linear: the longest section of the book fills the bar */}
                   <HeatBar value={c.wc / max} color="var(--c-books)" className="mt-2 max-w-56" />
@@ -215,6 +217,9 @@ export function ProseChapter() {
   const books = useBooks();
   const book: ProseBook | undefined = books.data?.find((b) => b.code === code);
   const entry = book?.chapters.find((c) => c.id === stem);
+  /* a piece somebody else wrote, although its file carries Śrīla Prabhupāda's authorship like the rest of the book:
+     the page says who, and the badge shows the corrected code (index/books.json: by, tier, byNote) */
+  const others = entry?.by && entry.tier ? { code: entry.tier, author: entry.by, note: entry.byNote } : null;
   const d = q.data;
   const rawText = d ? (d.full_chapter_text ?? (d.full_text as string | undefined) ?? d.chunks?.map((c) => c.text).join("\n\n") ?? "") : "";
   const rawTitle = d?.chapter_title ?? entry?.title ?? "";
@@ -274,7 +279,7 @@ export function ProseChapter() {
             <Link to={to.proseBook(code)} className={btn}><List className="size-4" />Contents</Link>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-xs text-muted">
-            <AuthorityBadge profile={d.authority_profile} />
+            <AuthorityBadge profile={d.authority_profile} corrected={others} />
             <SourceLink path={rawPath.prose(code, stem)} />
           </div>
           {/* stage 3 → stage 4 status of this file (pipeline feature); renders nothing until that feature exists */}
@@ -287,10 +292,11 @@ export function ProseChapter() {
   return (
     <Page>
       <motion.div aria-hidden className="fixed inset-x-0 top-14 z-30 h-0.5 origin-left bg-accent" style={{ scaleX: progress }} />
-      <PageHeader crumbs={crumbs} eyebrow={<>{bookTitle}{n != null && <> · Chapter {n}</>}{part && <> · part {part.k} of {part.of}</>}</>} title={title} actions={actions} />
+      <PageHeader crumbs={crumbs} eyebrow={<>{bookTitle}{n != null && <> · Chapter {n}</>}{part && <> · part {part.k} of {part.of}</>}</>} title={title} actions={actions}
+        lede={others ? <>By {others.author} — not Śrīla Prabhupāda’s own words.{others.note ? <> {others.note}</> : null}</> : undefined} />
       <div className="measure mx-auto mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-line py-2.5 text-xs text-muted">
         {wc > 0 && <span className="inline-flex items-center gap-1.5 tabular-nums"><Clock className="size-3.5" />{readMinutes(wc)} min · {nf(wc)} words</span>}
-        <AuthorityBadge profile={d.authority_profile} />
+        <AuthorityBadge profile={d.authority_profile} corrected={others} />
         <SourceLink path={rawPath.prose(code, stem)} className="no-print ml-auto" />
       </div>
       <motion.article initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="measure mx-auto">

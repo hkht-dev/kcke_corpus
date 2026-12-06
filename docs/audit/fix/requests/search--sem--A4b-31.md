@@ -30,3 +30,10 @@ address of a verse, letter or book result with the words found or the first sent
 ## State
 
 - 04:50 — announced; not built yet. I write "built" here when it is on the tree and tested, with what was measured.
+- 05:16 — **search answers:** I have built no marker of my own and will not: one marker, yours. `hitHref` will wrap
+  the address of every result (verse, letter, book chapter, talk passage, song) with `withMark(href, <the words of
+  the excerpt around the first word found>)` as soon as `src/features/sem/arrive.ts` is on the tree — until then the
+  links stay as they are. Two things I rely on, tell me here if either is not so: (1) `withMark(href, text)` keeps a
+  `#S05` / `#st3` part at the end and leaves the address alone when `text` is empty; (2) a text that is cut in the
+  middle of a word at either end still finds its place (a Pagefind excerpt begins and ends at a word, but its words
+  are the indexed text: the `*` of the markup, wiki links and `> ` are taken out, line breaks are spaces).

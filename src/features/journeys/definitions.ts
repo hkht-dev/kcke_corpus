@@ -245,6 +245,21 @@ const MIN_CHAPTER_WORDS = 20;
 /** A book becomes a reading plan from this many chapters on. */
 export const MIN_PLAN_STOPS = 3;
 
+/* ------------------------------------------------------------------ which places have a path
+   One rule for the "Place by place" paths below and for the pages outside the journeys that offer them (the place
+   page): the TOP_PLACES places with the most talks and letters, each recording counted once. */
+const placeJourneySlug = (placeSlug: string) => `in-${placeSlug}`;
+function topPlaces(places: Place[], stops: Stop[]) {
+  const byPlace = new Map<string, Stop[]>();
+  for (const s of stops) if (s.placeSlug) { const a = byPlace.get(s.placeSlug); if (a) a.push(s); else byPlace.set(s.placeSlug, [s]); }
+  return places.flatMap((p) => { const sel = byPlace.get(p.slug); if (!sel) return []; const kept = oncePerRecording(sel); return [{ p, stops: kept, left: sel.length - kept.length }]; })
+    .sort((a, b) => b.stops.length - a.stops.length || (a.p.name < b.p.name ? -1 : a.p.name > b.p.name ? 1 : 0)).slice(0, TOP_PLACES);
+}
+/** Place slug → slug of its path, for every place that has one. Needs the talks, letters and places indexes only. */
+export function placeJourneys(c: Pick<Corpus, "lectures" | "letters" | "places">): Map<string, string> {
+  return new Map(topPlaces(c.places ?? [], [...(c.lectures ?? []).map(talkStop), ...(c.letters ?? []).map(letterStop)]).map(({ p }) => [p.slug, placeJourneySlug(p.slug)]));
+}
+
 /* ================================================================== all journeys */
 export function buildJourneys(c: Corpus): Journey[] {
   const out: Journey[] = [];
@@ -310,11 +325,7 @@ export function buildJourneys(c: Corpus): Journey[] {
   /* ---------- 4. Through places: the most active places, visit by visit ----------
      The twelve places are chosen by what the paths themselves hold (recordings and letters), so the choice and the
      counts agree with the place pages. */
-  const byPlace = new Map<string, Stop[]>();
-  for (const s of all) if (s.placeSlug) { const a = byPlace.get(s.placeSlug); if (a) a.push(s); else byPlace.set(s.placeSlug, [s]); }
-  const top = (c.places ?? []).flatMap((p) => { const sel = byPlace.get(p.slug); return sel ? [{ p, ...path(sel) }] : []; })
-    .sort((a, b) => b.stops.length - a.stops.length || (a.p.name < b.p.name ? -1 : a.p.name > b.p.name ? 1 : 0)).slice(0, TOP_PLACES);
-  for (const { p, stops, left } of top) {
+  for (const { p, stops, left } of topPlaces(c.places ?? [], all)) {
     // visits are told apart by full dates; whatever has none (a month, a year, nothing) follows under one last heading
     const loose = stops.filter((s) => !s.date);
     const here = loose.length ? [...stops.filter((s) => s.date), ...loose] : stops;
@@ -332,7 +343,7 @@ export function buildJourneys(c: Corpus): Journey[] {
       return secs;
     };
     out.push(journey({
-      slug: `in-${p.slug}`, group: "places", family: "Place by place", title: `Śrīla Prabhupāda in ${p.name}`, unit: "visit", chrono: true,
+      slug: placeJourneySlug(p.slug), group: "places", family: "Place by place", title: `Śrīla Prabhupāda in ${p.name}`, unit: "visit", chrono: true,
       blurb: `${talksAndLetters(here)} from ${p.name}${p.country ? `, ${p.country}` : ""}, in date order across ${pl(visit, "visit")}.`,
       note: notes(`Every talk and letter whose place is ${p.name}. A gap of more than ${VISIT_GAP_DAYS} days without one starts a new visit — the place page counts stays instead, and a stay ends as soon as the records move to another place.`, onceNote(left)),
     }, here, sections));
