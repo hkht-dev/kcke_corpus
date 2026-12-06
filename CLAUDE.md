@@ -17,7 +17,9 @@ next). Builders read `docs/BUILD_BRIEF.md` and `docs/DESIGN_RULES.md`.
 3. **The site stays locked**: only readers an administrator approved may see anything; the server refuses data
    without an access pass. Never weaken the lock, the gate files (`src/features/me/{AccessGate,Landing,access,pass,
    accessAdmin,AdminAccessPage,supabaseClient}`), `lovable/overlay/src/vani/server/**` or `supabase/**` without
-   running both lock suites (`scripts/release/`, done by every release).
+   running both lock suites (`scripts/release/`, done by every release). The sign-in page, and everything a visitor
+   who is not let in can read (page title, description, link previews, install manifest), say nothing about what is
+   inside — no description, figures or lists (owner's decision, 6 Dec 2026; members see all of it once inside).
 4. **Privacy and secrets**: never commit or send an e-mail address, key, token or password. Secrets live in Lovable
    (Project Settings → Secrets) and are added by the owner, never pasted into a chat.
 5. **Git**: never force-push; never rewrite published history; no pull request unless the owner asks. This

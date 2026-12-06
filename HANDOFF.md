@@ -4,7 +4,7 @@ This file lets anyone — a person, or a Claude session on any account — pick 
 It is kept current: **append to the session log (§11) at every release and whenever work starts or stops**, and
 update §5–§7 when they change. Times are UTC.
 
-Last updated: **5 December 2026, 22:40 UTC** (release 7 live; six builders at work — §6).
+Last updated: **6 December 2026, 01:58 UTC** (release 14 live; nothing running — §6).
 
 ---
 
@@ -41,6 +41,13 @@ The owner (the Bhaktivedanta Book Trust side of the project) holds the rights to
 8. (22:1x, 5 Dec) Record everything in the repository so a new Claude account or session can continue from one
    file; record everything that is built there; compare against the feature list and build, revise, optimise;
    report what is done and what can be done.
+9. (6 Dec, after release 13) **The sign-in page tells a visitor nothing about what is inside**: "anybody who's coming
+   should not get insight into what is there inside … we're making it for exclusivity. They will come to know when
+   they get inside." Removed at the owner's request: the "Inside / What members find here" tiles, the tagline, the
+   description paragraph, all the figures, and the sentence about reading time, bookmarks and notes; kept: "How you
+   get in". The figures may live inside (they do: the home page). The coordinator applied the same rule to what a
+   link preview or a signed-out browser can read (page title, description, install manifest, preview pictures) —
+   release 14. More AI features are planned.
 
 Facts the owner set: `hkht-dev/kcke_corpus` was made **public** by the owner (this conflicts with a true content lock:
 see §8 decision 1). The owner signed in with Google on 5 Dec at 19:34 and holds the administrator's seat.
@@ -154,22 +161,22 @@ flagged changes only.
 
 ## 5. What is live now
 
-**Release 13**, published 01:01:01 UTC, 5–6 Dec 2026 — Lovable deployment `1adc8bcd-7e9c-5524-a419-9c601efe6109`.
-- v-atlas `ed32a2c` ← app `hkht-dev/kcke_corpus@4c3f0eb`, data pinned at `f35218a`.
-- Release run (`scripts/ops/wait_and_release.sh` → `scripts/release/release.sh`): type-check, build, smoke 82/82, behaviour tests 49/49, server lock 56/56, browser lock 35/35 + 7/7, 3 min 14 s (first try).
+**Release 14**, published 01:58:43 UTC, 5–6 Dec 2026 — Lovable deployment `1e32b151`.
+- v-atlas `4c23cd2` ← app `hkht-dev/kcke_corpus@58fbba3`, data pinned at `f35218a`.
+- Release run (`scripts/ops/wait_and_release.sh` → `scripts/release/release.sh`): type check, build, smoke 82/82, flows 49/49 (desktop), server lock 56/56, browser lock 42/42 (35 + 7 without the pass cookie); first try, 4 min 06 s.
 - From outside after publishing (`scripts/ops/verify_live.sh`): `x-deployment-id` matches; `x-robots-tag: noindex,
   nofollow`; session endpoint `{"ok":true,"enforced":true,"ready":true,"valid":false}`; 401 on `/index`,
   `/index/stage4`, `/kg`, stage 3 and stage 4 files and the search index; `/pagefind/pagefind.js` served (library
-  code, by design). Also 401 on the meaning data (`/index/sem/manifest.json`, `labels.json`, `nb/00.bin`, `wvec.bin`; checked by hand at 01:02 and part of `verify_live.sh` since). Real browser signed out (`scripts/qa/liveprobe.cjs`; 1440 and 375 px; home, a verse deep link, `/knowledge/asked`): sign-in page only, 0 data requests, 0 errors, no sideways scroll; 50 requests — 40 scripts ≈ 250 KiB, 7 fonts ≈ 343 KiB, CSS 37 KiB.
-- New in release 13: "Close in meaning" on talk and letter pages (8 passages from other works at the end of the main column; layout shift with it ≤ 0.0008 on 2 talks, the 1947 letter to Mahatma Gandhi, the five shortest letters, 2 verses and a prose chapter at 375 and 1440 px). The talks builder's layout fix (talk and letter pages no longer move while loading: 0.59–0.93 → 0.000) went live with release 12.
+  code, by design). Also 401 on the meaning data (`/index/sem/manifest.json`, part of `verify_live.sh`). Real browser signed out (`scripts/qa/liveprobe.cjs`; 1440 and 375 px; home, a verse and a knowledge address): only the sign-in page, 0 data requests, 0 errors, no sideways scrolling, and none of the old wording on screen. Public head checked by hand: title "Vāṇī Atlas" and description "A private library, by invitation." on the home page and on deep links; `/og/*.png` answer with the app page (the pictures are gone); the install manifest says the same; Lovable's link-preview picture (`og:image`) is its new screenshot of the new sign-in page (01:57).
+- New in release 14: the sign-in page tells a visitor nothing about what is inside (owner's decision, §1 item 9): the tagline, the description, the figures, the "What members find here" tiles and the sentence about reading time, bookmarks and notes are gone; the name, "A private library · by invitation", the sign-in card and "How you get in" remain (beside the card on wide screens). The public page head and the install manifest read "Vāṇī Atlas" / "A private library, by invitation."; the link-preview pictures are no longer on the published site. Side effect: Lovable's badge now clears the e-mail button on phones 667 px tall or more (still 15 px over its lower edge at 360×640).
 - Data: stage 3 32,705 files (source `b25a86038f61`); stage 4 50,933 files (source `4dae31fe7d87`); coverage: 31,095 of
   32,705 texts have their stage 4 file (95.1 %) — verses 20,301/20,301, talks 3,854/3,854, prose 402/402, letters
   6,538/6,582 (44 waiting upstream), songs 0/1,566 (no stage 4 exists for songs).
 - Source watched until 23:32 (watch stopped at the owner's request; the next session restarts it — §3 step 7): last
   move `e08b4597e` at 22:16 (reports and registry only — no stage 3/4 change, no sync).
-- Earlier releases: 1 (19:28), 2–4 (19:40, 19:55, 20:10), 5 (21:05, `53d3f562`), 6 (21:19, `ed184634`), 7 (22:21, `170caf69`), 8 (23:17, `28d0a658`), 9 (23:45, `bb8ce239`), 10 (23:58, `51c79dc5`), 11 (00:14, `c6866b03`), 12 (00:40, `ba527dbc`).
+- Earlier releases: 1 (19:28), 2–4 (19:40, 19:55, 20:10), 5 (21:05, `53d3f562`), 6 (21:19, `ed184634`), 7 (22:21, `170caf69`), 8 (23:17, `28d0a658`), 9 (23:45, `bb8ce239`), 10 (23:58, `51c79dc5`), 11 (00:14, `c6866b03`), 12 (00:40, `ba527dbc`), 13 (01:01, `1adc8bcd`).
 
-## 6. Work in progress (at 01:02 UTC, 6 Dec): none — every builder has finished and its work is live (release 13)
+## 6. Work in progress (at 01:58 UTC, 6 Dec): none — every builder has finished and its work is live (release 14)
 
 Nothing is running. The table below is the record of the last wave (who owned which folders, what each delivered);
 the open ends each builder left are in §7. A new wave starts from §7 and the status report's recommendations.
@@ -230,8 +237,7 @@ The full comparison with the feature list is `docs/STATUS_REPORT.md`. In short, 
    and Firefox.
 5. Songs have no knowledge layer (no stage 4 exists upstream) and are not in the corpus atlas.
 6. Per-page titles and previews on Lovable (the server sends one head for every address).
-7. Data hygiene: partial dates shown as "undated", duplicate recordings, `LANDING_FIGURES` hard-coded on the sign-in
-   page, a people-network slug undercount (`LetterStub.toSlug`), "restore access" clears the block reason.
+7. Data hygiene: partial dates shown as "undated", duplicate recordings, a people-network slug undercount (`LetterStub.toSlug`), "restore access" clears the block reason.
 8. Speed and touch targets left by the speed builder (00:20): phone layouts for the time lens year grid and the song
    toolbar; 44 px `.chip` on phones (as the breadcrumbs do it) and the embed configurator's chips; per-year counts in
    `stats.json` that count each recording once (then the lens needs no talk list); a Devanagari-only font subset
@@ -241,6 +247,12 @@ The full comparison with the feature list is `docs/STATUS_REPORT.md`. In short, 
    (0.27–0.70); the same full-height placeholder for the network, time-and-place, journeys, explore and My Atlas
    pages; a sized placeholder for the Embed button in `src/components/Guarded.tsx`; small per-item summaries in the
    data so talk and letter pages need not wait for the 1–2 MB indexes (they wait up to 1.5 s today).
+10. Reviewing behind the lock (offered to the owner between 01:26 and 01:41, 6 Dec; awaiting an answer): (a) run the smoke test and the
+   behaviour tests signed in, through the locked app, in every release (mock users from
+   `scripts/release/mock_login_backend.mjs`; about 45 minutes of work); (b) `docs/LIVE_CHECKLIST.md`, a walkthrough
+   the owner or an approved reader can follow on the live site. An independent review in another account can only
+   check the locked door from outside; behind it, use the locked app locally with mock users or a reader account on
+   the owner's own computer — never share an account or a pass with a session.
 
 ## 8. Decisions waiting for the owner
 
@@ -253,12 +265,19 @@ The tracker's "Open decisions" section has the details; the short list:
 5. May approved readers see the AI-extracted layer as it is, labelled "pending review"?
 6. Song translations are "translator unnamed, reference only" in the data: show with that label, or hide?
 7. Embeds, link previews, search-engine pages: on hold because of the lock — drop, or allow a small public surface?
-8. What the sign-in page shows everyone (collection totals), Lovable's badge (covers part of the e-mail button on
-   phones; removable only by a paid plan), Lovable's visitor statistics script.
+8. ~~What the sign-in page shows everyone~~ — **decided by the owner (6 Dec): nothing about the inside** (release 14,
+   §1 item 9). Still open: Lovable's badge (since release 14 it covers the e-mail button only on short phones — 15 px at 360×640, clear at 375×667, 390×844 and 412×915; removable only by a paid
+   plan), Lovable's visitor statistics script.
 9. A custom domain. 10. Long-term data hosting (6 GB on GitHub; a bucket/CDN?). 11. Lovable plan (free today).
 
 ## 9. Known faults and traps
 
+- The sign-in page and the public page head must say nothing about what is inside (§1 item 9): no figures,
+  description or feature list in `src/features/me/Landing.tsx`, `lovable/overlay/src/routes/__root.tsx` and
+  `index.tsx`, `index.html`, `public/manifest.webmanifest`. The link-preview pictures in `public/og/` name the books:
+  `lovable/apply_overlay.mjs` does not copy them to the published site (release 14 removed the earlier copies). The
+  preview picture of the live address is Lovable's own screenshot of the sign-in page (not under our control; it
+  follows the page).
 - Search by meaning's data is not rebuilt by the scheduled sync: the workflow installs no Python packages, so the `sem`
   step skips, exits 0, and `build_state.json` counts it as current. After new source texts arrive, rebuild by hand:
   `python3 scripts/build_all.py --only sem --force` (≈ 10–18 min; needs numpy and gensim), or add the `pip install` line
@@ -272,7 +291,7 @@ The tracker's "Open decisions" section has the details; the short list:
   measured from outside after release 10: 39 scripts ≈ 249 KiB with Lovable's own 12 KiB script); its
   7 font files (343 KiB) and the full Supabase client (≈ 57 KiB) are what is left (the latter is a gate-file decision).
 - After a publish, files of the previous deployment answer 404; an open tab reloads itself once (`src/features/shell/stale.ts`).
-- Lovable's free-plan badge covers part of "Email me a sign-in link" on a phone's first screen. Do not hide it with CSS
+- Lovable's free-plan badge covered part of "Email me a sign-in link" on a phone's first screen; since release 14 it covers the e-mail button only on short phones — 15 px at 360×640, clear at 375×667, 390×844 and 412×915 (the sign-in card moved up). Do not hide it with CSS
   (owner decision 8/11).
 - The Lovable database tool is rate-limited on the free plan; no design may depend on running SQL often.
 - Lovable does not use this repository's `index.html`, `src/main.tsx` or `vite.config.ts`; the overlay
@@ -343,3 +362,4 @@ The tracker's "Open decisions" section has the details; the short list:
 - **00:05–00:15** — Meaning builder handed back (00:10; tracker 6.4: top-10 recall 38.6 vs 36.8 for word search, thoughts in other words 21.3 vs 18.5; letters better served by word search, and the page says so). Coordinator: menu entry (Explore; the Search tab on phones), "Close in meaning" mounted on verse pages and prose chapters (talks and letters after the talks builder's fix), `public/index/sem.tmp/` git-ignored. **Release 11** (v-atlas `e901cfc` from `4274632`, data `f35218a`; smoke 82/82, flows 49/49, locks 56/56 and 42/42, first try, 3 min 22 s; deployment `c6866b03`, live 00:14; checked from outside: live and locked, signed-out browser 0 data requests, 0 errors). Release build looked at by the coordinator: `/meaning` at 375 px (the Search tab marked), the rail on BG 2.14 and on a prose chapter at 1440 and 375 px, 0 console errors.
 - **00:20–00:41** — Speed builder handed back step (b) at 00:20 (two hours early; tracker 3.2, 10.2, 11.3, 11.8, 13.2, 13.3; its R12 leftovers in §7 item 8). **Release 12** (v-atlas `ea28535` from `2a5b449`, data `f35218a`; smoke 82/82, flows 49/49, locks 56/56 and 42/42, first try, 3 min 16 s; deployment `ba527dbc`, live 00:40; checked from outside: live and locked, signed-out browser 0 data requests, 0 errors). Stale 🔨 marks cleared on rows 5.3, 10.2, 11.2, 11.4 and 13.5 (their builders had finished). Running now: only the talks builder (layout shifts while talks and letters load on phones).
 - **00:45–01:02** — Talks builder handed back (00:45; its layout fix was already in release 12: every talk and letter measured 0.000 at 375 and 1440 px — tracker 11.5, 11.6; open ends in §7 item 9). Coordinator mounted "Close in meaning" on talks and letters and measured layout shift with it (≤ 0.0008 on eleven pages, both widths). **Release 13** (v-atlas `ed32a2c` from `4c3f0eb`, data `f35218a`; smoke 82/82, flows 49/49, locks 56/56 and 42/42, first try, 3 min 14 s; deployment `1adc8bcd`, live 01:01; checked from outside: live and locked; the meaning data answers 401 without a pass — now part of `scripts/ops/verify_live.sh`). **Every builder of this wave has finished; nothing is running.**
+- **01:26–02:05** — 01:26: the owner relayed the independent review's status (live site signed out: locked, 20 data paths 401; on its copy smoke 491/492, flows 47/49) and asked how to review behind the lock; answered with three ways — the locked app run locally with mock users (`scripts/release/locktest.sh`, `mock_login_backend.mjs`), an owner walkthrough checklist, an automated run on the owner's computer with a reader account — and offered signed-in smoke/flows in every release plus `docs/LIVE_CHECKLIST.md` (awaiting the owner; §7 item 10). 01:41: the owner asked that the sign-in page give no insight into what is inside (§1 item 9). Coordinator: `Landing.tsx` (gate file), the overlay's `__root.tsx` and `index.tsx`, `index.html`, `public/manifest.webmanifest`, `lovable/apply_overlay.mjs` (skips `public/og/`); checked locally at 1440, 820 and 390 px. **Release 14** (v-atlas `4c23cd2` from `58fbba3`, data `f35218a`; smoke 82/82, flows 49/49, locks 56/56 and 42/42, first try, 4 min 06 s; deployment `1e32b151`, live 01:58:43; checked from outside: live and locked, signed-out browser 0 data requests, 0 errors, no old wording; head, preview tags, manifest and `/og/` checked by hand). Records: CLAUDE.md rule 3; §1 item 9, §5, §6, §7 items 7 and 10, §8 item 8, §9; tracker 16.2, 12.6, open decision 8; status report §1, §6.

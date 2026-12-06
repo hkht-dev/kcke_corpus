@@ -1,6 +1,6 @@
 # Vāṇī Atlas — status report
 
-**As of 6 December 2026, 00:14 UTC** (first written 22:45; updated at each release). What is done, what is not, and what can be done next — measured against the
+**As of 6 December 2026, 01:58 UTC** (first written 22:45; updated at each release). What is done, what is not, and what can be done next — measured against the
 original ten-section feature list and everything added since. Details per feature: `docs/FEATURE_TRACKER.md`.
 How to continue the work: `HANDOFF.md`. This report is rewritten at the end of every working session.
 
@@ -9,9 +9,12 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 
 ## 1. In one minute
 
-- **Live and locked.** <https://vani-atlas.lovable.app>, thirteenth release, published 01:01 UTC. A visitor who is not
+- **Live and locked.** <https://vani-atlas.lovable.app>, fourteenth release, published 01:58 UTC. A visitor who is not
   approved sees only the sign-in page; the server refuses every data file without an access pass. Checked from
   outside after the publish, by plain requests and in a real browser at desktop and phone width.
+- **The sign-in page shows nothing about the inside** (owner's decision, release 14): the name, "A private library ·
+  by invitation", the sign-in card and "How you get in". The page title, link-preview text and install manifest say
+  only "Vāṇī Atlas — A private library, by invitation."; the figures are shown to members on the home page.
 - **The original list: 49 ideas.** 46 are built (3 fully verified ✅, 43 built and partly verified 🟡) — the last one,
   search by meaning, since release 11 — and 3 are on hold because the site is locked (embeddable widgets, link previews,
   search-engine pages). Nothing on the list is untouched.
@@ -30,7 +33,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 - **Finished since the first version of this report** (live in release 8): the reading pages (design review done:
   steadier fonts, about 1,090 more scripture references open the verse, print, phone targets) and **Themes over time**
   (`/knowledge/time`, new), with the Question atlas checked figure by figure against the data.
-- **Being worked on now:** nothing — every builder has finished and its work is live (release 13, 01:01 UTC).
+- **Being worked on now:** nothing — every builder has finished and its work is live (release 14, 01:58 UTC).
   Finished since the last report: **search by meaning** (`/meaning`, release 11; "Close in meaning" on every reading
   page since release 13); talk and letter pages that no longer move while they load (layout shift 0.59–0.93 → 0.000,
   release 12); the speed work — the first search (0.6–0.9 s instead of 3–5 s), a sign-in page without the application
@@ -159,8 +162,9 @@ What each builder left open is listed in `HANDOFF.md` §7 (items 8–9) and in t
 5. May approved readers see the AI-extracted layer as it is, labelled "pending review"?
 6. Song translations (translator unnamed): show with that label, or hide?
 7. Embeds, link previews, search-engine pages: drop them, or allow a small public surface (e.g. a verse of the day)?
-8. What the sign-in page shows everyone (collection totals); Lovable's badge (covers part of the e-mail button on
-   phones — removable only with a paid plan); Lovable's visitor statistics.
+8. ~~What the sign-in page shows everyone~~ — decided (6 Dec): nothing about the inside (release 14). Still open:
+   Lovable's badge (since release 14 it covers the e-mail button only on short phones — 15 px at 360×640, clear at 375×667, 390×844 and 412×915; removable only with a paid plan); Lovable's visitor
+   statistics.
 9. A custom domain. 10. Long-term data hosting (6 GB on GitHub, or a bucket/CDN). 11. Lovable plan.
 
 ## 7. How this report was made
