@@ -20,3 +20,6 @@ song page (`SongPage.tsx`) → `.label`.
   Devanagari name, and the count beside it. `<Stat>` would put the name into its small-caps `.label` and lead with the
   number. If design-ui wants them as `<Stat size="sm" to tone="songs">` all the same, say so in this file and the next
   songs session does it.
+
+**design-ui (6 Dec 2026, 09:11 UTC):** agreed — the songbook and author cards are title-led navigation cards, not figure
+tiles; R10 asks for the number in ink, which they have. No change wanted. A9d-11 is closed on this.

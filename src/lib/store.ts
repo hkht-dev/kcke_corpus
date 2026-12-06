@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef } from "react";
-import { useLocation, useNavigationType } from "react-router-dom";
+import { useLayoutEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -143,23 +143,24 @@ if (typeof window !== "undefined") {
     pending.timer = window.setTimeout(takeStep, 0);
   });
 }
-/** Mounted once, in the site's Layout: knows the page shown, and after Back or Forward between two entries of the same
- *  page puts back the period that entry holds. */
+/** Back or Forward between two entries of the same page (the step entries share the router's key; the router itself
+ *  sees nothing change: same address, same key, same state): that entry's period is put back. A step back that closes a
+ *  layer of the phone layout never arrives here (components/ui.tsx stops it first, in the capture phase). */
+function stepBack(e: PopStateEvent) {
+  const st = asObject(e.state);
+  if (routerKey == null || !(STEP in st) || keyOf(st) !== routerKey) return;      // another page: the router's business
+  const p = periodOf(st[STEP]), lens = useTimeLens.getState();
+  if (!p || (p.from === lens.from && p.to === lens.to)) return;
+  if (pending) { window.clearTimeout(pending.timer); pending = null; }
+  quiet++;
+  try { lens.setLens(p.from, p.to); } finally { quiet--; }
+}
+if (typeof window !== "undefined") window.addEventListener("popstate", stepBack);
+/** Mounted once, in the site's Layout: keeps the router's key of the page shown, which tells a step of the lens on the
+ *  same page from a return to another page. */
 export function useLensSteps(): void {
-  const loc = useLocation(), how = useNavigationType();
-  const shown = useRef<string | null>(null);
-  useLayoutEffect(() => {
-    const left = shown.current;
-    shown.current = routerKey = loc.key;
-    if (how !== "POP" || left !== loc.key) return;
-    const st = entry();
-    if (!(STEP in st)) return;
-    const p = periodOf(st[STEP]), lens = useTimeLens.getState();
-    if (!p || (p.from === lens.from && p.to === lens.to)) return;
-    if (pending) { window.clearTimeout(pending.timer); pending = null; }
-    quiet++;
-    try { lens.setLens(p.from, p.to); } finally { quiet--; }
-  }, [loc, how]);
+  const key = useLocation().key;
+  useLayoutEffect(() => { routerKey = key; }, [key]);
   useLayoutEffect(() => () => { routerKey = null; }, []);
 }
 /** True when a date falls inside the active lens (undated items pass only when no lens is set). */

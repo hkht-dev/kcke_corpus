@@ -171,3 +171,17 @@ tree of 08:47 (`dist/`).
   `requests/search--qa-flows--A11-10.md`, 08:16: Pagefind extends a word's stem only over the index chunks already
   loaded; typing loaded more of them than a reload). The flow is right as it is (it compares the count before and
   after the reload). Check on the build of 08:47 below.
+  Checked on the build of 08:47: a fresh tab at `/search?q=devotional+service&kind=Letter` 871 and `…&year=1970` 176
+  (the counts the typed tab gave; before search's fix 492 and 97), the typed tab 6,709 in all kinds; `6.1-search`
+  with `--retries 0` passes at desktop, phone, desktop `--cpu 6` (twice) and phone `--cpu 6`.
+- **09:07 — axe-core (A11-24): a new flow `10.3-axe` (scratch, being checked).** For the coordinator to add, dev
+  only: **`axe-core` version `4.14.1`** (npm, MPL-2.0; `npm install --save-dev --save-exact axe-core@4.14.1`, i.e.
+  `"axe-core": "4.14.1"` in `devDependencies`). The same package `scripts/qa/a11y.mjs` (qa-smoke) already looks for
+  (`node_modules/axe-core/axe.min.js`), so one dependency serves both; `@axe-core/playwright` is not needed (both
+  scripts inject `axe.min.js` themselves). The flow runs axe on what only a flow reaches — the open command palette, the
+  side panel, the open knowledge panel, a note, the search filters (a sheet on a phone) — in the three themes, failing
+  on serious and critical faults; it is skipped (not failed) until axe-core is installed (or `AXE_PATH` names the file).
+  Found on the way, written as requests and listed in the flow as known (they do not fail it; an entry no longer seen
+  is named in its warnings): `requests/palette--qa-flows--A11-24.md` (a live region inside the palette's listbox —
+  critical; faint text on the chosen row, 4.36:1 in dark; Close shows “Esc” but is named “Close”) and
+  `requests/search--qa-flows--A11-24.md` (the count on the chosen kind tab, 4.36:1 in dark; also in a11y.mjs's baseline).

@@ -2,7 +2,7 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } f
 import { Link, useLocation, useNavigationType, useParams } from "react-router-dom";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { ArrowLeft, ArrowRight, BookOpenText, Braces, CalendarDays, ChevronDown, ChevronUp, Clock, Copy, Ellipsis, FileAudio, History, Mail, MapPin, Minus, Plus, Search, X } from "lucide-react";
-import { useDays, useLecture, useLectureMap, useLectures, useLetterMap, usePeople } from "@/lib/data";
+import { useDays, useLecture, useLectureMap, useLectures, useLetterMap, useLetters, usePeople } from "@/lib/data";
 import { catLabel, fmtDate, fold, rawPath, to, verseLabel } from "@/lib/refs";
 import { usePrefs } from "@/lib/store";
 import { useIdle } from "@/lib/stage4";
@@ -40,6 +40,42 @@ const BLOCK = "scroll-mt-32 rounded-2xl";
 /** The side column stands beside the transcript from this width on (lg); below it, it follows the whole transcript. */
 const SIDE_BY_SIDE = "(min-width: 1024px)";
 
+/** The faces a transcript is drawn in that the browser fetches only once a letter on screen needs them — the italic serif,
+ *  the serif diacritics, ṁ — each with a letter it holds. They are asked for as soon as a talk page opens, in parallel with
+ *  the transcript, and the text is drawn once they are in (or after FACES_WAIT at most): otherwise the transcript is drawn
+ *  in the fallback faces and re-flows a moment later, a layout shift of up to 0.07 on a fast 4G connection. */
+const TEXT_FACES: [font: string, text: string][] = [
+  ['400 1em "Source Serif 4 Variable"', "a"], ['italic 400 1em "Source Serif 4 Variable"', "a"],
+  ['400 1em "Vani Diacritics Serif"', "āṣṇ"], ['italic 400 1em "Vani Diacritics Serif"', "āṣṇ"],
+  ['400 1em "Vani IAST Serif"', "ṁ"], ['italic 400 1em "Vani IAST Serif"', "ṁ"],
+];
+const FACES_WAIT = 1200;
+let facesAsked: Promise<unknown> | null = null;
+let facesIn = false;
+function askFaces(): Promise<unknown> {
+  if (!facesAsked) {
+    const fonts = typeof document !== "undefined" ? document.fonts : undefined;
+    facesAsked = (fonts?.load ? Promise.all(TEXT_FACES.map(([f, t]) => fonts.load(f, t).catch(() => null))) : Promise.resolve()).then(() => { facesIn = true; });
+  }
+  return facesAsked;
+}
+/** true once the transcript's faces are in, or FACES_WAIT after the page opened (a slow face never holds the text back) */
+function useFacesIn(): boolean {
+  const [inn, setIn] = useState(facesIn);
+  useEffect(() => {
+    if (inn) return;
+    let live = true;
+    const t = window.setTimeout(() => live && setIn(true), FACES_WAIT);
+    void askFaces().then(() => live && setIn(true));
+    return () => { live = false; window.clearTimeout(t); };
+  }, [inn]);
+  return inn;
+}
+/** How long the transcript waits for the talk index after it has arrived itself. The index (lectures.json) is the larger
+ *  file: on a fast 4G connection it comes about 3 s after the transcript the first time (it is kept for every later talk).
+ *  Drawn before it, the page would move when it comes — the twin note, the class's verses and the side column's cards. */
+const INDEX_WAIT = 4000;
+
 const guessCol = (id: string): LectureCol => {
   const m = id.match(/^[0-9A-Za-z]+_(BG|SB|CC)(?:_|$)/);
   return (m?.[1] as LectureCol | undefined) ?? "CONV";
@@ -73,6 +109,7 @@ function TalkLink({ l, label, seg }: { l: LectureStub; label?: string; seg?: num
 
 function SameDayLetters({ ids }: { ids: string[] }) {
   const map = useLetterMap();
+  const list = useLetters();
   return (
     <>
       {ids.map((id) => {
@@ -83,7 +120,9 @@ function SameDayLetters({ ids }: { ids: string[] }) {
               <Mail className="mt-0.5 size-3.5 shrink-0 text-letters" />
               <div className="min-w-0">
                 <div className="truncate text-sm font-medium text-ink group-hover:text-accent">Letter to {l?.to ?? id.replace(/^LTR_\d+_/, "").replace(/_\d+$/, "").replace(/_/g, " ")}</div>
-                {l?.sn && <div className="line-clamp-2 text-xs text-muted">{l.sn}</div>}
+                {/* the summary's two lines are held while the letters' index loads (6,576 of 6,582 letters have one, of
+                    about 150 letters: always two lines here), so the card does not grow under the reader when it comes */}
+                {l?.sn ? <div className="line-clamp-2 text-xs text-muted">{l.sn}</div> : !map.data && !list.isError && <div className="h-8" aria-hidden />}
               </div>
             </div>
           </Link>
@@ -203,9 +242,11 @@ export default function LecturePage() {
   const { readingScale, setReadingScale } = usePrefs();
 
   // The heading, chips and topic verses come from the index once it is in: the transcript is held back until the index
-  // is there too (or 1.5 s after the transcript when the index is slow), so the page is drawn in its final layout at once
-  // and nothing above the text moves when the index arrives. Every effect below sees the transcript only from then on.
-  const ready = useBothIn(id, !!lec.data, !!map.data || lectures.isError);
+  // is there too (or INDEX_WAIT after the transcript when the index is slow), and the transcript's faces are in, so the page
+  // is drawn in its final layout at once and nothing above the text moves when the index arrives. Every effect below sees
+  // the transcript only from then on.
+  const faces = useFacesIn();
+  const ready = useBothIn(id, !!lec.data && faces, !!map.data || lectures.isError, INDEX_WAIT);
   const raw: RawLecture | undefined = ready ? lec.data : undefined;
   const segments = raw?.segments ?? EMPTY;
   const parsed = useMemo(() => parseTalk(segments), [segments]);
@@ -264,6 +305,10 @@ export default function LecturePage() {
   const day = meta.d ? days.data?.[meta.d] : undefined;
   const sameDayTalks = (day?.L ?? []).filter((x) => x !== id && x !== stub?.dupOf).map((x) => map.data?.get(x)).filter((x): x is LectureStub => !!x && !x.dupOf);
   const sameDayLetters = day?.T ?? [];
+  /** The side column's cards that need the index of days or of talks — Same day, Earlier / later, Other talks on this verse —
+   *  and the cards under them (the questions, the stage 4 marker) come in together, once both indexes are in: a card that
+   *  came in later would push the others down while they are on screen (CLS 0.014 on a fast 4G connection before). */
+  const sideIn = (!!lectures.data || lectures.isError) && (!meta.d || !!days.data || days.isError);
 
   /* ----- reading state ----- */
   const [focus, setFocus] = useState<string | null>(null);
@@ -700,7 +745,7 @@ export default function LecturePage() {
             </div>
           )}
 
-          {meta.d && (sameDayTalks.length > 0 || sameDayLetters.length > 0) && (
+          {sideIn && meta.d && (sameDayTalks.length > 0 || sameDayLetters.length > 0) && (
             <div id="talk-day" tabIndex={-1} className={BLOCK}>
             <RailCard title="Same day" aside={count(sameDayTalks.length + sameDayLetters.length)}>
               {sameDayTalks.map((l) => <TalkLink key={l.id} l={l} />)}
@@ -710,18 +755,18 @@ export default function LecturePage() {
             </div>
           )}
 
-          {(before || after) && (
+          {sideIn && (before || after) && (
             <RailCard title="Earlier / later talk">
               {before && <TalkLink l={before} label="Earlier" />}
               {after && <TalkLink l={after} label="Later" />}
             </RailCard>
           )}
 
-          {topicRefs.length > 0 && lectures.data && <div id="talk-other" tabIndex={-1} className={BLOCK}><OtherTalks key={id} verses={topicRefs} all={lectures.data} selfId={id} twinId={twin?.id} /></div>}
+          {sideIn && topicRefs.length > 0 && lectures.data && <div id="talk-other" tabIndex={-1} className={BLOCK}><OtherTalks key={id} verses={topicRefs} all={lectures.data} selfId={id} twinId={twin?.id} /></div>}
           {/* the questions of this talk in the Q&A index; at the end of the column, so that nothing above moves when they arrive */}
-          {hasQuestions && <TalkQuestionsCard key={`q-${id}`} id={id} twinId={twin?.id} atlasId={stub?.dupOf ?? id} eager={sideBySide && idle} onJump={go} />}
+          {sideIn && hasQuestions && <TalkQuestionsCard key={`q-${id}`} id={id} twinId={twin?.id} atlasId={stub?.dupOf ?? id} eager={sideBySide && idle} onJump={go} />}
           {/* stage 3 → stage 4 status of this file (pipeline feature); renders nothing until that feature exists */}
-          <Stage4Card kind="l" id={id} />
+          {sideIn && <Stage4Card kind="l" id={id} />}
         </aside>
       </div>
       <TalkMoreSheet open={moreOpen} onClose={() => setMoreOpen(false)} id={id} twinId={twin?.id} title={meta.title} hasQuestions={hasQuestions}

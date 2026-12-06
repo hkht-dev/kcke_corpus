@@ -216,4 +216,4 @@ export const tint = (cssColor: string, pct: number, base = "var(--surface)") => 
 /* ---------- the text of a letter ----------
    The parser (salutation, closing, signature, typist's reference, postscript) and the re-flow of hard line breaks live in
    ./letterText — a file without imports, so that the release check runs the very same code over every letter. */
-export { parseLetter, reflow, type Block, type ParsedLetter } from "./letterText";
+export { parseLetter, passagePlaces, reflow, type Block, type LetterPlace, type ParsedLetter } from "./letterText";

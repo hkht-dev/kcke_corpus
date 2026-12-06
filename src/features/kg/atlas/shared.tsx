@@ -472,6 +472,7 @@ export function passageWhere(kind: KgKind, part: number | null, where: string): 
 /** The address of the passage: a purport paragraph opens at itself (#p2, marked by the verse page); else the text's own link. */
 export function passageLink(info: SrcInfo, where: string): string {
   const m = info.kind === "v" ? where.match(/^p(\d+)$/) : null;
+  if (info.kind === "t" && /^(?:b[1-9]\d*|ps)$/.test(where)) return `${info.href}#${where}`;   // the letter page marks the file's paragraph / postscript (letters-people)
   return m && Number(m[1]) > 0 ? `${info.href}#p${Number(m[1])}` : info.href;
 }
 const langOfWords = (where: string, words: string) => (/[ऀ-ॿ]/.test(words) ? "sa" : /[ঀ-৿]/.test(words) ? "bn" : where === "v" ? "sa-Latn" : undefined);

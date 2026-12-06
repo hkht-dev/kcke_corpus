@@ -10,7 +10,9 @@ export type RelatedRow = [string, number, number];
 export type RelatedShard = Record<string, RelatedRow[]>;
 export interface NetNode { id: string; name: string; letters: number; talks: number; first: string | null; last: string | null }
 export interface NetLink { s: string; t: string; w: number; years: Record<string, number> }
-export interface PeopleNet { nodes: NetNode[]; links: NetLink[] }
+/** `letterLinks` (index-b's A2b-33, written by scripts/build_graph.py from release 16): two people tied when they are
+ *  recipients of the same letter, in at least two letters. The page counts them again from letters.json (letterNet). */
+export interface PeopleNet { nodes: NetNode[]; links: NetLink[]; letterLinks?: NetLink[] }
 export interface CorrRow {
   slug: string; name: string; total: number; first: string | null; last: string | null; undated: number;
   byYear: Record<string, number>; places: [string, number][];
@@ -65,6 +67,34 @@ export function sharedTalks(lectures: LectureStub[], a: string, b: string): { ta
   const when = (l: LectureStub) => l.d ?? l.dp ?? "9999";
   return out.sort((x, y) => (when(x.talk) < when(y.talk) ? -1 : when(x.talk) > when(y.talk) ? 1 : x.talk.id < y.talk.id ? -1 : 1));
 }
+/* ---------- "written to together": the second kind of tie (A2b-33) ----------
+   Two people are tied when one letter is addressed to both (LetterStub.toSlugs, else toSlug alone), in at least two
+   letters (LINK_MIN_W, the talks' rule); `years` counts those letters per year, an undated letter is in `w` only. A letter
+   is one record: nothing to fold. Counted here from letters.json so that a tie is exactly as heavy as the list of letters
+   the panel shows for it (sharedLetters); the generated `letterLinks` stands in only if letters.json cannot be had. */
+const recipientsOf = (l: LetterStub) => [...new Set(l.toSlugs?.length ? l.toSlugs : [l.toSlug])];
+export function letterNet(letters: LetterStub[], kept: Set<string>): NetLink[] {
+  const pairs = new Map<string, NetLink>();
+  for (const l of letters) {
+    const to = recipientsOf(l).filter((s) => kept.has(s)).sort();
+    if (to.length < 2) continue;
+    const y = (l.d ?? l.dp ?? "").slice(0, 4) || null;
+    for (let i = 0; i < to.length; i++) for (let j = i + 1; j < to.length; j++) {
+      const key = `${to[i]}|${to[j]}`;
+      let p = pairs.get(key); if (!p) pairs.set(key, (p = { s: to[i], t: to[j], w: 0, years: {} }));
+      p.w++; if (y) p.years[y] = (p.years[y] ?? 0) + 1;
+    }
+  }
+  return [...pairs.values()].filter((l) => l.w >= LINK_MIN_W).sort((a, b) => b.w - a.w || (a.s < b.s ? -1 : a.s > b.s ? 1 : a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
+}
+/** The letters behind a "written to together" tie: every letter addressed to both, oldest first (undated ones last). */
+export function sharedLetters(letters: LetterStub[], a: string, b: string): { letter: LetterStub; year: number | null }[] {
+  const out: { letter: LetterStub; year: number | null }[] = [];
+  for (const l of letters) { const to = recipientsOf(l); if (to.includes(a) && to.includes(b)) { const y = (l.d ?? l.dp ?? "").slice(0, 4); out.push({ letter: l, year: y ? Number(y) : null }); } }
+  const when = (l: LetterStub) => l.d ?? l.dp ?? "9999";
+  return out.sort((x, y) => (when(x.letter) < when(y.letter) ? -1 : when(x.letter) > when(y.letter) ? 1 : x.letter.id < y.letter.id ? -1 : 1));
+}
+
 export function recordingNet(net: PeopleNet, lectures: LectureStub[]): PeopleNet {
   const known = new Set(net.nodes.map((n) => n.id));
   const recs = recordingsOf(lectures, known);
@@ -82,7 +112,7 @@ export function recordingNet(net: PeopleNet, lectures: LectureStub[]): PeopleNet
     }
   }
   const links = [...pairs.values()].filter((l) => l.w >= LINK_MIN_W).sort((a, b) => b.w - a.w || (a.s < b.s ? -1 : a.s > b.s ? 1 : a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
-  return { nodes, links };
+  return { nodes, links, letterLinks: net.letterLinks?.filter((l) => kept.has(l.s) && kept.has(l.t)) };
 }
 /** The people network with every recording counted once. `perFile` is true only when the list of talks could not be
  *  loaded and the generated file (counted per transcript file) is shown as it is. */

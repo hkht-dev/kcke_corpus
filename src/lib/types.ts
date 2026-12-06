@@ -229,7 +229,8 @@ export interface QaItem {
   lec: string;           // lecture id
   seg: number;           // segment index (1-based, as in the file) of the segment the question begins in
   d: string | null; loc: string | null; cat: string;
-  who: string;           // the speaker mark as the transcript has it ("Guest (1)", "Dr. Patel")
+  who: string;           // the speaker mark as the transcript has it ("Guest (1)", "Dr. Patel"); an asker with a person page
+                         // (whoSlug) stands under one spelling in every row: the one the transcripts use most for that person
   whoSlug: string | null;
   q: string;             // question text (trimmed to ~500 chars)
   a: string;             // start of Prabhupāda's answer (~700 chars)

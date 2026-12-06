@@ -24,7 +24,8 @@ before it (the list is empty whenever the message shows, so nothing moves on the
 ## 2. `color-contrast` (serious) — faint text on the chosen row
 The chosen row has `bg-accent-soft`, and its second line and hint keep `text-faint`: in the dark theme
 #8d8aa0 on #33270f is 4.36:1, under the 4.5:1 needed for 12 px text (`entry.sub` line 936, `entry.hint` line 938;
-the same `text-faint` spans in the other row kinds, lines 741, 842, 953). Suggested, one change to `ITEM` (line 906):
+the same `text-faint` spans in the other row kinds, lines 741, 842, 953). The light theme fails as well (#6b6577 on
+#fbe7c6); sepia passes. Suggested, one change to `ITEM` (line 906):
 ```ts
 const ITEM = "… data-[selected=true]:bg-accent-soft data-[selected=true]:text-ink data-[selected=true]:[&_.text-faint]:text-muted";
 ```

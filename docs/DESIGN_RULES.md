@@ -43,7 +43,10 @@ R1–R12). Whoever adds or changes a page follows these; a rule is changed here 
 - **R5 cards.** `.card` with `p-4` (item, stat) / `p-5` (default) / `p-6` (feature, chart). Shadows only `shadow-e1/e2/e3`.
   Tailwind's own steps are mapped onto them in `src/index.css` (`shadow-xs/sm` = e1, `md/lg` = e2, `xl/2xl` = e3, 6 Dec
   2026, audit A9d-07), so a stray `shadow-xl` follows the theme — but write the token. A list of many short rows is one
-  card with `divide-y` rows, not a card per row; a feature card does not grow past `p-6` at wider screens.
+  card with `divide-y` rows, not a card per row; a feature card does not grow past `p-6` at wider screens. The rule is
+  about elevation (how far a surface stands off the page): an inset ring drawn with `box-shadow: inset 0 0 0 1px …` (a
+  hollow marker, a pipeline cell, a highlight's ring) and the small light under the menu's 2 px current-page line and
+  dot are drawing, not elevation, and stay as they are.
 - **R6 buttons.** `.btn` (+ `btn-sm`, `btn-lg`). The primary action is `btn btn-primary` — ONE per view. Hand-made
   `bg-accent …` buttons go (list in D6). A row of equal actions ("Try it" ×28) is `btn btn-sm`, not primary.
 - **R7 selected state.** One look for "this option among its peers": the `.tab` look (accent text on `--accent-soft`).

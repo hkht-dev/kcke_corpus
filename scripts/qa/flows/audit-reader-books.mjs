@@ -339,4 +339,34 @@ export default [
       t.metric("chapter", here(page));
     },
   },
+  {
+    id: "audit-library-shift", rows: ["11.7"], title: "A1a-03 — /read and a book's title page do not move when their figures come in late: the figure tiles of a card are laid out by the card's width, never by the figures; a title page waits for the index that names its next chapter",
+    async run(t) {
+      const { page } = t;
+      if (t.browser && t.browser !== "chromium") throw new SkipFlow("layout-shift entries are measured in Chromium only");
+      /* layout shifts without input, summed from the first paint (the finding's measure) */
+      await page.addInitScript(() => {
+        window.__shift = 0;
+        try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__shift += e.value; }).observe({ type: "layout-shift", buffered: true }); } catch { /* not Chromium */ }
+      });
+      const late = (re) => page.route(re, async (r) => { await sleep(700); await r.continue(); });
+      const shift = async () => { await sleep(2500); return page.evaluate(() => window.__shift); };
+      /* /read with the manifest held back: the cards are drawn with a dash per figure, then the figures come in */
+      await late(/\/index\/manifest\.json/);
+      await t.go("/read", { wait: "main h1" });
+      await until(async () => !(await page.locator("main [aria-busy]").count()), "the figures of /read", { timeout: 10000 });
+      const a = await shift();
+      t.metric("read", Math.round(a * 10000) / 10000);
+      t.expect(a < 0.02, "a layout shift under 0.02 on /read when the figures come in late", a.toFixed(4), LIB);
+      await page.unroute(/\/index\/manifest\.json/);
+      /* a title page of a prose book (a file that holds only a heading) with books.json held back */
+      const f = proseFiles(t).find((x) => headingOnly(x.c) && x.c.id.startsWith(`${x.code}_`) && x.book.chapters.some((c) => !headingOnly(c)));
+      if (!f) return;
+      await late(/\/index\/books\.json/);
+      await t.go(`/books/${f.code}/${f.c.id}`, { wait: "main h1" });   // a new document: the sum starts again at 0
+      const b = await shift();
+      t.metric("title page", `${f.code}/${f.c.id} ${Math.round(b * 10000) / 10000}`);
+      t.expect(b < 0.02, `a layout shift under 0.02 on /books/${f.code}/${f.c.id} when the index comes in late`, b.toFixed(4), PROSE);
+    },
+  },
 ];

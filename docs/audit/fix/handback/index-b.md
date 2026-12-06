@@ -12,7 +12,59 @@ check of A2b-04), `cmp_shares.py` + `page_shares.mjs` (words under each speaker,
 (published people addresses kept or moved), `moved.py` (gone addresses and the same person's page now),
 `marks_after.py` (the status lines of the checked findings).
 
-## State — 07:03 UTC: done
+## Second run — builder 3 (this account), from 08:47 UTC
+
+The second run's first builder (another account, stopped about 08:25) had prepared the generator port in a private copy
+in its own scratch folder (`/tmp/claude-0/s/770239987828/…/index-b2`); that folder is gone, so nothing of it survived
+but what its request answers say. Builder 3 rebuilt the whole port from those answers and the "Left" list below.
+
+Scratch: `/tmp/claude-0/s/494554464780/scratchpad/b/index-b/` — `build_index.orig.py` (the tree's file at 08:38, the
+base), `build_index.py` (private copy with every change), `overrides/` (the tree's lists + the two new ones), `run.sh
+<out>` (a build into `<out>/index`), outputs `out0` (the tree's generator: equal to `public/index` but the manifest
+time), `out4` (all changes; `build_graph.py` run on it too); checks `chk/cmp.py` (old/new output field by field),
+`chk/time_check.py` (A9c-08 files against the lists by the pages' own logic), `chk/reading_check.py` (A9c-02),
+`b2/qa_isq.mjs` (every Q&A row through the Q&A page's `isQuestionRow`, bundled from `src/features/lectures/lib.ts`).
+
+### State — 09:10 UTC: prepared and checked in the copy; waiting for RELEASE15_CUT to port into the tree
+
+Changes in the copy (all additive except titles/kinds/recipients, which are the findings):
+1. talks-text's `clean()` rules, all of them in its order, into `_MARK_REPAIR` (`\r`; `<br>` with its line break; colour
+   tags; wiki switches; the damaged marks incl. the Unicode "De**votees: **"; `****`; the Hindi heading set apart).
+   Q&A rows unchanged by it (0 of 15,661 fields differ).
+2. A2a-09 titles (`talk_title`): 52 titles take the restored form, the source's title kept as `ts` — the 6 raw forms of
+   the finding ("Lecture BG 02.07-11 - New York" → "Bhagavad-gītā 2.7–11", "Lecture CC Adi 03.87-88" → "Śrī
+   Caitanya-caritāmṛta, Ādi-līlā 3.87–88", "Arrival Lecture BG 02.44 - Honolulu" → "Bhagavad-gītā 2.44, Arrival
+   Address", "Lecture BG 02.12 Hindi - Jakarta" → "Bhagavad-gītā 2.12 in Hindi", "Lecture SB 10.22.35" →
+   "Śrīmad-Bhāgavatam 10.22.35", the twin's title; "Lecture SB 05.05.01 (Hindi)" → "Śrīmad-Bhāgavatam 5.5.1 in Hindi"):
+   15 file-name forms in all, and 37 "[Hindi--final proofreading pending]" placeholders → "… in Hindi (final proofreading pending)" (Bengali, "Hindi and English" alike).
+3. A2a-08 kinds: title rules after the file code (walk, car ride / tour / visit / inspection / parikramā / vigil / "Talk"
+   / "… Speak" / "GBC Meets" / letter dictation, questionnaire, engagement, temple opening, caturdaśī, "… and Purport"
+   of a song) + the reviewed list `scripts/overrides/talk_kinds.json` (6: two play discussions, spelling dictation,
+   the Sai Baba article, Nitāi-pada-kamala purport, the guild's presentation); `TALK_KINDS` = the keys of `CAT_LABEL`.
+   52 files change kind. Seven stay "Class" until shared-text names a kind for songs without purport / kīrtana
+   (request `shared-text--index-b--A2a-08`, unanswered).
+4. A10b-34 / A2b-25 recipient lists: "Title Name, Title Name" read as a list (a title alone or letters after a name are
+   no name); a list cut by "..." drops the cut name, completes it from the address ("Dhru..." → Dhruvananda, "Debaki
+   Dulal ..." → Debaki Dulal Datta), reads on after "TO:" where the address repeats the list, and takes "Name (legal
+   name)" names. MUKUNDA 14 → 28 people, JANAKI 19 → 21, RAMESVARA 9 → 12, NALINIKANTA one page → 13 people; 14
+   letters change `toSlugs`; 8 joint pages go (their people have pages now), 55 person pages are new.
+5. One `who` per `whoSlug` in the Q&A rows: the spelling the transcripts use most for that person (not the page name,
+   which for some is taken from a letter's address without diacritics — "Nityananda"); 242 rows, 0 slugs with two
+   spellings after. `isQuestionRow` leaves out 0 rows; `manifest.counts.qa` 15,661 = the page's count.
+6. A2b-14: `kind` (office 86 · group 54 · document 4 · unknown 3) on people pages from the reviewed list
+   `scripts/overrides/recipient_kinds.json` (147, applied only while the page has the reviewed name;
+   `build_report.json → people.notPersons`); `figures.json → persons` 2,208 of 2,355 pages.
+7. A9c-08 (`time_files`): `days/<yyyy>.json` 1947–1977, `onthisday/<mm-dd>.json` 366, `counts.json` (byDay,
+   byMonthDay, byYear, undated), `timeline.json` (10,237 rows); `nt` (the source's note) on the 16 talk files without a
+   transcript (`transcript_note` = `transcriptNote()`); `manifest.timeFiles` 1. Checked: 0 differences;
+   /today?md=03-12 → 7 talks + 1 recording + 11 letters (19 in 8 years); /timeline?year=1973 → 855 records + 1.
+8. A9c-02 (`reading_files`): `xrefstubs/<shard>.json` (16, BG 52 KB gzip, all 216 KB), `lectures/y/` and `letters/y/`
+   (1947–1977 + `undated.json`); `manifest.xrefStubs` / `.yearFiles` 1; `build_report.json → readingFiles` (year ≠ id
+   year: 0). Checked: 0 differences; no xref tuple changed.
+`build_graph.py` runs on the result unchanged (network 525 people, 2,459 links). Foreign file touched: `src/lib/types.ts`
+(the comment of `QaItem.who`).
+
+## First run — State — 07:03 UTC: done
 
 - All 30 findings marked: **fixed 10, partly 6, deferred 10, upstream 2, needs-owner 2**.
 - `public/index` holds index-b's changes since index-a's real run (index 06:51–06:58, graph 06:58; "run done" 07:00).

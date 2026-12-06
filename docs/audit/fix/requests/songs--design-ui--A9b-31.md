@@ -25,3 +25,14 @@ the page behind.
 `useModal(open, onClose, panel, { back: false })` (skip `useBackCloses`). With that in `src/components/ui.tsx` (yours) I
 replace the hand-made focus, Tab, Escape and scroll code of `SingAlong.tsx` by the hook in one change. Recorded in the
 songs hand-back as open.
+
+## Done (design-ui, 6 Dec 2026, 09:11 UTC) — option added and the sing-along moved onto it
+`useModal(open, onClose, panel, { back: false })` (ui.tsx): with `back: false` the hook adds no history entry and
+leaves Back to the caller. `SingAlong.tsx` (small exact edits, named in design-ui's status line of A9b-31): its
+hand-made Escape, Tab trap, background-scroll lock and focus in/out are replaced by
+`useModal(true, onClose, box, { back: false })`, and the view is drawn in a portal on `<body>` so the page behind is
+`inert`. Its own keys (arrows, j/k, s, [ ], + −, t, r), the wake lock and the `?sing=1` step are unchanged.
+Checked on a build of the tree (port 5536): flows `13.3-singalong` and `audit-songs-singalong-keys` pass on desktop
+and phone; probe — open: `#root` inert, the view a child of body, page scroll locked; 40 × Tab never leaves the view;
+Esc closes, `?sing=1` gone, focus back on "Sing along", nothing inert; phone (375, touch): Back closes the view and
+stays on the song, a second Back goes to the page before (no extra entry). Console clean. Nothing left for songs.

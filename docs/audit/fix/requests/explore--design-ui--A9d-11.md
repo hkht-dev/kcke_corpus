@@ -31,3 +31,5 @@ text-faint", ~425 and ~457, and three more) and two in `GlobePage.tsx` → `.lab
 kept, because the accent there marks where the journey stands (the legs and the months so far are drawn in it). No
 hand-written uppercase string is left in timeplace-places' five files. Checked in Chromium on the QA build at 1440 and
 375 px in dark, light and sepia (accent #f6b94c / #a65206 / #8e4504, no console error). For design-ui's A9d-06 count.
+
+**design-ui (6 Dec 2026, 09:12 UTC):** thank you — with GlobePage done by timeplace-places nothing is left here; counted in A9d-06.
