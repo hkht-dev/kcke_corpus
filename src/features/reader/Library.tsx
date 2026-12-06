@@ -83,12 +83,27 @@ export default function Library() {
                     <div className="eyebrow">{b.book}</div>
                     <h2 className="h-section mt-1.5 leading-tight">{b.title || BOOK_TITLES[b.book]}</h2>
                     <p className="mt-2 max-w-md font-serif text-[0.98rem] leading-relaxed text-muted">{art?.blurb}</p>
-                    {/* the book's figures: the shared compact tiles for numbers inside a card (R10; review finding A9d-11) */}
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {(loading || b.verses > 0) && <Stat size="sm" tone="verses" label="Verses" value={fig(b.verses)} className="flex-1" />}
-                      {(loading ? art?.unit !== "book" : b.divisions > 1) && <Stat size="sm" tone="verses" label={art?.unit === "chapters" ? "Chapters" : "Divisions"} value={fig(b.divisions)} className="flex-1" />}
-                      {(loading || b.words > 0) && <Stat size="sm" tone="verses" label="Words" value={fig(b.words, compact)} className="flex-1" />}
-                    </div>
+                    {/* the book's figures: the shared compact tiles for numbers inside a card (R10; review finding A9d-11).
+                        Their layout depends on the card's width only, never on the figures (A1a-03): a row of three
+                        tiles at 22rem and wider, below that two columns with the last tile across both — a flex row
+                        that wrapped by the figures' width moved every card below once "11,359" replaced the dash. */}
+                    {(() => {
+                      const tiles = [
+                        (loading || b.verses > 0) && { key: "v", label: "Verses", value: fig(b.verses) },
+                        (loading ? art?.unit !== "book" : b.divisions > 1) && { key: "d", label: art?.unit === "chapters" ? "Chapters" : "Divisions", value: fig(b.divisions) },
+                        (loading || b.words > 0) && { key: "w", label: "Words", value: fig(b.words, compact) },
+                      ].filter((t): t is { key: string; label: string; value: string } => !!t);
+                      const three = tiles.length === 3;
+                      return (
+                        <div className="@container mt-5">
+                          <div className={cn("grid gap-2", tiles.length === 1 ? "grid-cols-1" : "grid-cols-2", three && "@[22rem]:grid-cols-3")}>
+                            {tiles.map((t, k) => (
+                              <Stat key={t.key} size="sm" tone="verses" label={t.label} value={t.value} className={cn("min-w-0", three && k === 2 && "col-span-2 @[22rem]:col-span-1")} />
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })()}
                   </div>
                 </Link>
               </motion.div>

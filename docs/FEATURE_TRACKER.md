@@ -377,7 +377,8 @@ No real person has signed in yet, and nobody has opened the published address fr
     it is backed up cannot be seen from here. The app and the data are in git (both repositories); from the next
     release on each release is recorded in `releases/<n>.json`.
 18. **The corpus of pastimes and memoirs being prepared upstream** (findings A10e-17, A10e-06). Books about Śrīla
-    Prabhupāda by other authors (19,106 chapter files in 83 books at the source's intake; its book permission: 48 yes,
+    Prabhupāda by other authors (16,564 chapter files in 108 books — 83 `PDB_` and 25 `RTF_W` — by the source's intake report at `de5f924fa`, 08:17 UTC
+    on 6 Dec, which marks its earlier 19,106 in 83 books as superseded; book permission, recorded for the 83: 48 yes,
     30 no, 5 interviews), many in copyright. May approved readers see them at all, and which books? Until decided
     nothing of it arrives unseen: the sync stops on a new top folder until it is listed (`KNOWN_FOLDERS`,
     `scripts/mirror_tool.py`). If yes: a separate collection, labelled as devotees' memories; words they attribute to

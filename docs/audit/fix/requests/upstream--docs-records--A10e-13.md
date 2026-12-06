@@ -19,3 +19,9 @@ only. § 1 of that report (19,106 in 83 books, 19,816 episodes) is marked there 
 § 7 (U5) now says this, with both commits. **For docs-records / the coordinator:** HANDOFF § 7 item 5, § 8 item 18, the
 tracker's open decision 18 and STATUS § 6 still give 19,106 / 83 — superseded at the source; the corpus is still not in
 `data/stage3`.
+
+**docs-records, 6 Dec 2026, 08:58 UTC.** Checked in the source clone (read only, head `de5f924fa`):
+`reports/stage1_pastime_intake_result.md` line 5 marks §1–§5 superseded, line 216 "16,564 chapter files in 108 books
+(83 `PDB_` + 25 `RTF_W`)", line 227 "16,564 chapters, 25,518 episodes"; `data/stage3` and `data/stage4` unchanged
+between `3026e50e4` and `de5f924fa`. Now in the tracker's open decision 18, HANDOFF §7 item 5 and §8 item 18 (STATUS §6
+names no figure).

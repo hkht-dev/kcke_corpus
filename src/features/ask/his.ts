@@ -72,7 +72,10 @@ function readProse(raw: RawProse): ProseRead {
   let speaker: string | null = null;
   const paras = found.map((p) => {
     if (dialogue && p.mark) speaker = p.mark;
-    const his = (!dialogue || (speaker !== null && isHisName(speaker))) && !ABOUT_HIM.test(plain(full.slice(p.start, p.end))) && !NOTE_ONLY.test(full.slice(p.start, p.end));
+    const body = full.slice(p.body, p.end);
+    // a heading of the book (a short line without a sentence's end) is the editors', not his
+    const heading = !/[.?!;:"”’)…\]]\s*$/.test(body) && body.split(/\s+/).length <= 10;
+    const his = (!dialogue || (speaker !== null && isHisName(speaker))) && !heading && !ABOUT_HIM.test(plain(body)) && !NOTE_ONLY.test(body);
     return { start: dialogue ? p.body : p.start, end: p.end, his };
   });
   r = { full, paras, dialogue };

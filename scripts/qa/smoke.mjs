@@ -158,6 +158,7 @@ const RAW_ROUTES = [
   unitB && [`/stage4/b/${enc(unitB)}`, "stage4-chapter"], ["/stage4", "stage4-up"], ["/stage4/v", "stage4-kind-up"],
   ["/source", "source"], ["/source/verses/BG", "source-folder"], ["/source/verses/BG/BG_2_13.json", "source-file"], ["/whats-new", "whats-new"], ["/open-data", "open-data"], ["/about", "about"],
   ["/me", "me"], ["/me/highlights", "highlights"], ["/login", "login"], ["/admin/access", "admin-access"],
+  ["/plans", "plans"],   // audit package plans (U9 parts 2–3)
   ["/embed", "embed"], ["/embed/verse/BG_2_13", "embed-verse"], let_ && [`/embed/letter/${enc(let_.id)}`, "embed-letter"], lec && [`/embed/talk/${enc(lec.id)}`, "embed-talk"],
   ["/embed/today", "embed-today"], ["/embed/daily-verse", "embed-daily"],
   ["/this-route-does-not-exist", "not-found", { expect: "not-found" }],

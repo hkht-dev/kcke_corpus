@@ -19,6 +19,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentProps, type ComponentType, type KeyboardEvent, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import { create } from "zustand";
 import { Command } from "cmdk";
 import {
   AArrowDown, AArrowUp, Activity, ArrowDownAZ, ArrowRight, BookMarked, BookOpen, CalendarDays, CalendarRange, CalendarX, Check, CornerDownLeft, Dices, Grid3x3, House,
@@ -515,6 +516,19 @@ const usePhone = () => useSyncExternalStore(
 /** What had focus when the palette was asked to open — noted in the store's own callback, before the dialog takes focus. */
 let opener: Element | null = null;
 
+/** Words the palette is to show in its field when it opens next (null: none); taken, and cleared, by the open dialog. */
+const usePaletteWords = create<{ words: string | null }>(() => ({ words: null }));
+/**
+ * Opens the ⌘K palette with `words` already typed in its field (selected, so that typing replaces them and Enter
+ * searches for them); without words, or with blank ones, it opens empty, as ⌘K does. When the palette is already open,
+ * its field takes the words. For a page that offers "search for this", e.g. the not-found page with the address's
+ * words (A10a-22): `openPalette("bhagavad gita 2 13")`.
+ */
+export function openPalette(words?: string) {
+  usePaletteWords.setState({ words: words?.replace(/\s+/g, " ").trim() || null });
+  useUi.getState().setPaletteOpen(true);
+}
+
 export function CommandPalette() {
   const open = useUi((s) => s.paletteOpen);
   const [opened, setOpened] = useState(false);
@@ -569,6 +583,15 @@ function PaletteDialog() {
     return () => window.clearTimeout(t);
   }, [open]);
   useEffect(() => { moved.current = false; listRef.current?.scrollTo({ top: 0 }); }, [q]);
+  // words handed over by openPalette(): put in the field and selected once the dialog is open
+  const words = usePaletteWords((s) => s.words);
+  useEffect(() => {
+    if (!open || words == null) return;
+    usePaletteWords.setState({ words: null });
+    setQ(words);
+    // not cancelled on the re-render that clearing the words causes
+    requestAnimationFrame(() => inputRef.current?.select());
+  }, [open, words]);
   // On a phone the keyboard covers the lower part of the screen: the panel is kept inside what is left of it.
   useEffect(() => {
     const vv = window.visualViewport;

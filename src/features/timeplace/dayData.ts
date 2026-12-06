@@ -220,9 +220,9 @@ export async function loadFullRecords(qc: QueryClient, ls: (LectureStub | Letter
   return out;
 }
 /** The full row of one record: at once for a full row, after its year file has arrived for a stand-in (undefined until then, or when it fails). */
-export function useFullRecord(l: LectureStub | LetterStub): FullRecord | undefined {
+export function useFullRecord(l: LectureStub | LetterStub, on = true): FullRecord | undefined {
   const t = THIN.get(l);
-  const q = useQuery(yearFile(t?.year ?? "", !!t));
+  const q = useQuery(yearFile(t?.year ?? "", !!t && on));
   return useMemo(() => (!t ? { l, also: 0 } : q.data ? indexYear(q.data).get(l.id) : undefined), [t, l, q.data]);
 }
 

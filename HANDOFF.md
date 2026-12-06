@@ -409,8 +409,10 @@ The full comparison with the feature list is `docs/STATUS_REPORT.md`. In short, 
 5. Songs have no knowledge layer yet and are not in the corpus atlas. Upstream it is planned: the song model is
    accepted and its stages 1–3 are built, the stage 4 prompt and corpus entry are not
    (`docs/KCKE_Vaishnava_Song_Source_Model_v1.md` in the source, read at `e08b4597e`). Also being prepared upstream
-   (same reading): a corpus of pastimes and memoirs — intake done 5–6 Dec, 19,106 chapter files in 83 books, its
-   stage 3 builder's dry run makes 19,816 episodes — not yet in the source's `data/stage3`. When it arrives, the sync
+   (same reading): a corpus of pastimes and memoirs — intake done 5–6 Dec; by the source's intake report at `de5f924fa`
+   (08:17 UTC on 6 Dec, §9) 16,564 chapter files in 108 books (83 `PDB_` + 25 `RTF_W`), its stage 3 builder's dry run
+   makes 25,518 episodes (the earlier 19,106 files in 83 books, 19,816 episodes, are marked superseded there) — not yet
+   in the source's `data/stage3`. When it arrives, the sync
    stops on the new top-level folder until it is listed in `KNOWN_FOLDERS` (`scripts/mirror_tool.py`; an owner's
    decision, by design), and the app needs pages for it. Human review of the knowledge items is specified upstream
    (`docs/KNOWLEDGE_VALIDATION_SYSTEM.md`: a named person decides, append-only ledger), starting with 3,569
@@ -494,7 +496,8 @@ The tracker's "Open decisions" section has the details; the short list:
     it is backed up cannot be seen from here. The app and the data are in git (both repositories), and from the next
     release on each release is recorded in `releases/<n>.json`.
 18. **The corpus of pastimes and memoirs being prepared upstream** (findings A10e-17, A10e-06): books about Śrīla
-    Prabhupāda by other authors, many in copyright (of 83 books, 48 answered "permission yes" upstream, 30 "no").
+    Prabhupāda by other authors, many in copyright (16,564 chapter files in 108 books at the source's `de5f924fa`;
+    permission is recorded for 83 of them: 48 "yes", 30 "no", 5 interviews).
     Whether approved readers may see them at all, and which books. Until then nothing of it can arrive unseen: the sync
     stops on a new top folder until it is listed (`KNOWN_FOLDERS`, `scripts/mirror_tool.py`), and the index takes only
     the five folders it knows and holds back any other, with a warning. If yes: a separate collection, clearly labelled

@@ -79,6 +79,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { to: to.me(), label: "My Atlas", desc: "Reading time, streaks and saved items", icon: LayoutDashboard, tone: "accent" },
       // each label is the page's own h1 (design rule "nav label = page h1"; the tab title follows the label)
       { to: to.highlights(), label: "Highlights & notes", desc: "Passages you have marked", icon: Highlighter, tone: "accent" },
+      { to: "/plans", label: "Reading plans", desc: "Continue where you stopped, on any device; read a book at your pace", icon: BookMarked, tone: "accent" },   // plans (U9)
       { to: to.whatsNew(), label: "What’s new", desc: "Recent additions and changes", icon: Sparkles, tone: "accent" },
       { to: to.sources(), label: "Source files", desc: "Browse the original JSON, untouched", icon: Braces, tone: "accent" },
       { to: to.pipeline(), label: "Extraction coverage", desc: "Which texts have a knowledge file, and which are waiting", icon: Workflow, tone: "accent" },

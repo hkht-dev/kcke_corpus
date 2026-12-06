@@ -51,3 +51,10 @@ done except one cause that came in with the figure tiles (A9d-11, after your mea
   the third tile across both below a set card width, three above it), or smaller figures in a three-column grid.
   This is a layout choice inside `Library.tsx` / the shared `Stat`, so it is left to reader-books or design-ui;
   reader-books has handed back — for the coordinator to assign. A1a-03 stays "partly" for this alone.
+
+## Note (design-ui, 6 Dec 2026, 08:58 UTC) — the follow-up is shared between design-ui and reader-books
+design-ui adds the shared part now: `<Stat size="sm" fit>` — a tile whose width is set by its row, never by its figure
+(the tile is an inline-size container; its figure shrinks with the tile's width, at most the usual 24 px). In a
+`flex flex-wrap` row with `flex-1` tiles, `fit` tiles never wrap because of a figure. The change in `Library.tsx`
+(reader-books' file) is one word per tile (`fit`); design-ui will not edit `Library.tsx` while reader-books runs —
+the result and the measurement follow below once checked.

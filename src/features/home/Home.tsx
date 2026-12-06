@@ -22,6 +22,7 @@ import { GROUPS as JOURNEY_GROUPS } from "@/features/journeys/parts";
 import { hasFiguresFile, useFiguresFile } from "@/features/provenance/figures";
 import { CorpusPulseEmbed, OnThisDayEmbed, PipelineTeaserEmbed, SongsTeaserEmbed } from "./embeds";
 import { ShortcutKey } from "@/components/shell/keys";
+import { VaniWatermark } from "@/components/fonts/VaniWatermark";
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -109,7 +110,7 @@ function Hero({ manifest, talks, quick, failed, onRetry }: { manifest: T.Manifes
       <Constellation className="absolute inset-0 -z-10 size-full" />
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10"
         style={{ background: "radial-gradient(ellipse 75% 60% at 50% -5%, color-mix(in oklab, var(--accent) 24%, transparent), transparent 70%)" }} />
-      <div aria-hidden className="deva pointer-events-none absolute inset-x-0 top-6 -z-10 select-none text-center text-[34vw] font-semibold leading-none text-ink/[0.035] sm:top-8 sm:text-[22vw]">वाणी</div>
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-6 -z-10 select-none text-center text-[34vw] leading-none text-ink/[0.035] sm:top-8 sm:text-[22vw]"><VaniWatermark className="mx-auto -my-[0.2775em] block h-[1.555em] w-auto" /></div>
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28 bg-gradient-to-b from-transparent to-bg" />
 
       <div className="mx-auto max-w-5xl px-4 pb-12 pt-14 text-center sm:px-6 sm:pb-16 sm:pt-24">

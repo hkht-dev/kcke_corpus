@@ -966,7 +966,7 @@ export default function TimelinePage() {
               <p className="mt-1 text-xs text-muted">The axis holds records with a full date. {looseHere.length > 0 ? `Where the source gives only a month or a year, the record is listed here whenever that period is in view.` : "No record dated to a month or a year only falls in this view."}</p>
               {looseHere.length > 0 && (
                 <ul className="mt-2 grid grid-cols-1 gap-x-4 sm:grid-cols-2">
-                  {looseHere.map((p) => <li key={p.key}><RecordRow l={p.lec ?? p.let!} /></li>)}
+                  {looseHere.map((p) => <li key={p.key}><RecordRow l={p.lec ?? p.let!} lazy /></li>)}
                 </ul>
               )}
               {loose.undatedLetters + loose.undatedTalks > 0 && (
@@ -1023,9 +1023,16 @@ export default function TimelinePage() {
 /** A row of the lists under the chart. A record read from timeline.json (a stand-in, dayData.ts) is shown with its full
     row as soon as its year file has come; until then (or if that file fails) with what its row of timeline.json says —
     title, date, place —, its kind named only where the row says it exactly. */
-function RecordRow({ l, also }: { l: LectureStub | LetterStub; also?: number }) {
-  const f = useFullRecord(l);
-  if (!f) return <ThinRow l={l} />;
+function RecordRow({ l, also, lazy }: { l: LectureStub | LetterStub; also?: number; lazy?: boolean }) {
+  // `lazy`: a row below the fold (the records "Not on the axis", of many years) asks for its year file only when it comes near the screen
+  const [near, setNear] = useState(!lazy); const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (near || !ref.current || typeof IntersectionObserver !== "function") { if (!near) setNear(true); return; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) setNear(true); }, { rootMargin: "300px" });
+    io.observe(ref.current); return () => io.disconnect();
+  }, [near]);
+  const f = useFullRecord(l, near);
+  if (!f) return <div ref={ref}><ThinRow l={l} /></div>;
   return "col" in f.l ? <TalkRow l={f.l} also={also ?? (f.also || undefined)} /> : <LetterRow l={f.l} />;
 }
 function ThinRow({ l }: { l: LectureStub | LetterStub }) {

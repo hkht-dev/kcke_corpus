@@ -39,6 +39,7 @@ import { routes as songs } from "@/features/songs/routes";
 import { routes as pipeline } from "@/features/pipeline/routes";
 import { routes as sem } from "@/features/sem/routes";
 import { routes as ask } from "@/features/ask/routes";   // /ask (audit package ask, roadmap U3)
+import { routes as plans } from "@/features/plans/routes";   // /plans (audit package plans, roadmap U9 parts 2–3)
 
 /** A page that fails is replaced by the error screen inside the layout: the header and footer stay on screen. */
 function PageBoundary() {
@@ -66,7 +67,7 @@ const pages: RouteObject[] = [
   ...embedBare.map((r) => ({ ...r, element: <RouteBoundary standalone>{r.element}</RouteBoundary> })),
   {
     element: <RouteBoundary standalone><Layout /></RouteBoundary>,
-    children: [{ element: <PageBoundary />, children: [...home, ...reader, ...lectures, ...letters, ...timeplace, ...explore, ...language, ...search, ...provenance, ...me, ...journeys, ...network, ...highlights, ...embed, ...kg, ...songs, ...pipeline, ...sem, ...ask, ...upOneLevel, { path: "*", element: <NotFound /> }] }],
+    children: [{ element: <PageBoundary />, children: [...home, ...reader, ...lectures, ...letters, ...timeplace, ...explore, ...language, ...search, ...provenance, ...me, ...journeys, ...network, ...highlights, ...embed, ...kg, ...songs, ...pipeline, ...sem, ...ask, ...plans, ...upOneLevel, { path: "*", element: <NotFound /> }] }],
   },
 ];
 
