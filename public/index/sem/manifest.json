@@ -1,6 +1,6 @@
 {
  "format": 1,
- "built": "2026-12-06T05:23:23Z",
+ "built": "2026-12-06T08:25:21Z",
  "stage3": "93e699cb29cb011f91bf",
  "dims": 64,
  "kinds": [
@@ -35,12 +35,13 @@
   "book": 2165,
   "with_vector": 52664,
   "duplicate_talk_units": 890,
-  "neighbour_sources": 51723,
+  "neighbour_sources": 51706,
   "thin_units": 205,
+  "heading_units": 18,
   "not_target_units": 1,
-  "rail_works": 31103,
+  "rail_works": 31085,
   "rail_files": 880,
-  "on_map": 51723,
+  "on_map": 51706,
   "words": 78648,
   "stems": 60798,
   "dropped_stems": 21,
@@ -152,7 +153,8 @@
    "not_target": [
     "letter_digest"
    ],
-   "apart": "a talk segment with fewer than min_spoken transcribed tokens (outside [notes], (notes) and speaker marks), and every segment of a talk with fewer than min_talk in all, has no neighbours and is nobody's neighbour; letter files whose source_subtype is in not_target are nobody's neighbour",
+   "min_book": 20,
+   "apart": "a talk segment with fewer than min_spoken transcribed tokens (outside [notes], (notes) and speaker marks), and every segment of a talk with fewer than min_talk in all, has no neighbours and is nobody's neighbour; so has every passage of a prose section with fewer than min_book tokens in all (a title page); letter files whose source_subtype is in not_target are nobody's neighbour",
    "shards": [
     [
      0,
@@ -260,177 +262,177 @@
  },
  "eval": {
   "question": {
-   "n": 3464,
+   "n": 3738,
    "by_ranker": {
     "meaning": {
      "all": {
-      "n": 3464,
-      "r1": 0.1796,
-      "r10": 0.3865,
-      "r50": 0.5439,
-      "mrr": 0.2501
+      "n": 3738,
+      "r1": 0.2017,
+      "r10": 0.4018,
+      "r50": 0.5655,
+      "mrr": 0.2701
      },
      "verse": {
       "n": 1500,
-      "r1": 0.2573,
-      "r10": 0.488,
-      "r50": 0.6273,
-      "mrr": 0.3347
+      "r1": 0.2753,
+      "r10": 0.4987,
+      "r50": 0.6433,
+      "mrr": 0.3507
      },
      "talk": {
       "n": 1500,
-      "r1": 0.078,
-      "r10": 0.246,
-      "r50": 0.422,
-      "mrr": 0.1354
+      "r1": 0.1153,
+      "r10": 0.266,
+      "r50": 0.44,
+      "mrr": 0.1681
      },
      "letter": {
-      "n": 253,
-      "r1": 0.3715,
-      "r10": 0.6166,
-      "r50": 0.7628,
-      "mrr": 0.4637
+      "n": 291,
+      "r1": 0.3471,
+      "r10": 0.5911,
+      "r50": 0.7526,
+      "mrr": 0.4371
      },
      "book": {
-      "n": 211,
-      "r1": 0.1185,
-      "r10": 0.3886,
-      "r50": 0.5545,
-      "mrr": 0.2084
+      "n": 447,
+      "r1": 0.1499,
+      "r10": 0.4094,
+      "r50": 0.604,
+      "mrr": 0.2334
      }
     },
     "lexical": {
      "all": {
-      "n": 3464,
-      "r1": 0.1856,
-      "r10": 0.3857,
-      "r50": 0.5439,
-      "mrr": 0.2537
+      "n": 3738,
+      "r1": 0.2014,
+      "r10": 0.4058,
+      "r50": 0.5559,
+      "mrr": 0.2709
      },
      "verse": {
       "n": 1500,
-      "r1": 0.258,
-      "r10": 0.4753,
-      "r50": 0.618,
-      "mrr": 0.3325
+      "r1": 0.2633,
+      "r10": 0.4893,
+      "r50": 0.6207,
+      "mrr": 0.3415
      },
      "talk": {
       "n": 1500,
-      "r1": 0.086,
-      "r10": 0.2487,
-      "r50": 0.426,
-      "mrr": 0.1413
+      "r1": 0.1227,
+      "r10": 0.278,
+      "r50": 0.4353,
+      "mrr": 0.1749
      },
      "letter": {
-      "n": 253,
-      "r1": 0.4071,
-      "r10": 0.6561,
-      "r50": 0.7984,
-      "mrr": 0.4945
+      "n": 291,
+      "r1": 0.3746,
+      "r10": 0.6254,
+      "r50": 0.7904,
+      "mrr": 0.4652
      },
      "book": {
-      "n": 211,
-      "r1": 0.1137,
-      "r10": 0.3981,
-      "r50": 0.5498,
-      "mrr": 0.2041
+      "n": 447,
+      "r1": 0.1454,
+      "r10": 0.4116,
+      "r50": 0.5906,
+      "mrr": 0.2293
      }
     },
     "dense": {
      "all": {
-      "n": 3464,
-      "r1": 0.0473,
-      "r10": 0.1371,
-      "r50": 0.2555,
-      "mrr": 0.0783
+      "n": 3738,
+      "r1": 0.0492,
+      "r10": 0.1439,
+      "r50": 0.2574,
+      "mrr": 0.0828
      },
      "verse": {
       "n": 1500,
-      "r1": 0.084,
-      "r10": 0.2233,
-      "r50": 0.38,
-      "mrr": 0.1314
+      "r1": 0.0933,
+      "r10": 0.238,
+      "r50": 0.3827,
+      "mrr": 0.1443
      },
      "talk": {
       "n": 1500,
-      "r1": 0.0187,
-      "r10": 0.0687,
-      "r50": 0.1493,
-      "mrr": 0.0357
+      "r1": 0.018,
+      "r10": 0.074,
+      "r50": 0.152,
+      "mrr": 0.0376
      },
      "letter": {
-      "n": 253,
-      "r1": 0.0237,
-      "r10": 0.083,
-      "r50": 0.1621,
-      "mrr": 0.0455
+      "n": 291,
+      "r1": 0.0206,
+      "r10": 0.0756,
+      "r50": 0.1512,
+      "mrr": 0.0417
      },
      "book": {
-      "n": 211,
-      "r1": 0.019,
-      "r10": 0.0758,
-      "r50": 0.237,
-      "mrr": 0.0426
+      "n": 447,
+      "r1": 0.0246,
+      "r10": 0.1074,
+      "r50": 0.2595,
+      "mrr": 0.0548
      }
     },
     "words": {
      "all": {
-      "n": 3464,
-      "r1": 0.1839,
-      "r10": 0.3681,
-      "r50": 0.5306,
-      "mrr": 0.2481
+      "n": 3738,
+      "r1": 0.1969,
+      "r10": 0.3914,
+      "r50": 0.55,
+      "mrr": 0.2638
      },
      "verse": {
       "n": 1500,
-      "r1": 0.2233,
-      "r10": 0.4267,
-      "r50": 0.578,
-      "mrr": 0.2956
+      "r1": 0.228,
+      "r10": 0.4307,
+      "r50": 0.576,
+      "mrr": 0.2976
      },
      "talk": {
       "n": 1500,
-      "r1": 0.102,
-      "r10": 0.2533,
-      "r50": 0.4267,
-      "mrr": 0.1535
+      "r1": 0.13,
+      "r10": 0.2847,
+      "r50": 0.4467,
+      "mrr": 0.183
      },
      "letter": {
-      "n": 253,
-      "r1": 0.4585,
-      "r10": 0.6798,
-      "r50": 0.8142,
-      "mrr": 0.5381
+      "n": 291,
+      "r1": 0.4261,
+      "r10": 0.6701,
+      "r50": 0.8179,
+      "mrr": 0.5132
      },
      "book": {
-      "n": 211,
-      "r1": 0.1564,
-      "r10": 0.3934,
-      "r50": 0.5924,
-      "mrr": 0.2353
+      "n": 447,
+      "r1": 0.1678,
+      "r10": 0.4362,
+      "r50": 0.6353,
+      "mrr": 0.2596
      }
     }
    },
    "meaning_vs_words_r10": {
-    "diff": 0.0185,
-    "lo": 0.0072,
-    "hi": 0.0289,
-    "won": 226,
-    "lost": 162
+    "diff": 0.0104,
+    "lo": -0.0011,
+    "hi": 0.0209,
+    "won": 231,
+    "lost": 192
    },
    "meaning_vs_lexical_r10": {
-    "diff": 0.0009,
-    "lo": -0.0055,
-    "hi": 0.0066,
-    "won": 58,
-    "lost": 55
+    "diff": -0.004,
+    "lo": -0.0104,
+    "hi": 0.0019,
+    "won": 61,
+    "lost": 76
    },
    "meaning_vs_words_mrr": {
-    "diff": 0.0021,
-    "lo": -0.0053,
-    "hi": 0.0094,
-    "won": 1488,
-    "lost": 1355
+    "diff": 0.0062,
+    "lo": -0.0012,
+    "hi": 0.0134,
+    "won": 1562,
+    "lost": 1448
    }
   },
   "paraphrase": {
@@ -714,7 +716,7 @@
    "L": {
     "what": "talk segment → cited verse",
     "n": 3000,
-    "hit12": 0.059
+    "hit12": 0.0463
    },
    "T": {
     "what": "letter → cited verse",
@@ -724,7 +726,7 @@
    "V": {
     "what": "purport → cited verse",
     "n": 1500,
-    "hit12": 0.104
+    "hit12": 0.0993
    },
    "chance": 0.000232
   }
@@ -734,117 +736,117 @@
   "share": 0.6,
   "verse_block": 50,
   "book_shards": 8,
-  "works": 31103,
+  "works": 31085,
   "files": 880,
-  "bytes": 16070864,
-  "largest": 89050,
-  "sha256": "c4e805bb41dab8e731f9278c5113136728194252998184701721ccbeb6fea0ff",
+  "bytes": 16064473,
+  "largest": 89188,
+  "sha256": "2b904df049ff770abc4c3a8859a91e086f547cb4344f53d1c095f4e1909f43cf",
   "layout": "rail/v/<chapter>-<(verse number − 1) div verse_block>.json · rail/t/<first 4 characters of the talk id>.json · rail/l/<first 6 characters of the second part of the letter id>.json · rail/b/<FNV-1a of the chapter stem mod book_shards>.json; characters other than A–Z a–z 0–9 _ become _; sha256 = SHA-256 of the lines '<path> <SHA-256 of the file>\\n' in path order"
  },
  "files": {
   "cluster.bin": {
    "bytes": 52821,
-   "sha256": "a91a26b97e3e455e0386ec1e2e04011e1e811c71b0c6af0e2acb817b2ed51478"
+   "sha256": "18370bd74593766ea872f3ab39090561329f854932d0980387f472744f85ab6c"
   },
   "clusters.json": {
-   "bytes": 34272,
-   "sha256": "2862e74d2f3c25a9c14fa33dbd9a517722d1eaa9a34204db93b347c35acb6409"
+   "bytes": 34230,
+   "sha256": "1f6c0566c447494d8e7d82fe39a8f09cbdec5ee263aa2ec65d77d7da48eb31dc"
   },
   "labels.json": {
-   "bytes": 1298460,
-   "sha256": "bd60156e184dc4ac7be263153e45cd91556659180b708a7583e0c9e663117c81"
+   "bytes": 1299020,
+   "sha256": "64a3141fb66337ec78f3e6d1cfeb483cddb6de470cb2424a095fd7a1a4f91652"
   },
   "leads.json": {
-   "bytes": 200789,
-   "sha256": "366c950ea0125b0dd7be89704dacebbbb2d3bbc35fc21d5919ba8faf6770280e"
+   "bytes": 200792,
+   "sha256": "ad963d8494eac4b171c88fce2195399e77d70776d2d9ca0517b9bf139261d14c"
   },
   "map.bin": {
    "bytes": 211284,
-   "sha256": "d54e2dea2df0e50e4281cb73e3703378f22d7bec55dc4e590006f9ec268a4a0e"
+   "sha256": "5734aeeb94a27d1b49e7431422151811fabd57b71a16feda408f665fdb442456"
   },
   "nb/00.bin": {
    "bytes": 135054,
-   "sha256": "93ae6d385bcbcb4e378ca91d9d5959190f8cdca95deecf01636642a50b4d492e"
+   "sha256": "ceff23a31ad1556fd9b0ad2798150c40e637aa22fc95bb7b22c991b2e04cfa97"
   },
   "nb/01.bin": {
    "bytes": 136242,
-   "sha256": "b171c580568c262b0669224bc9be55765994244e91b4e43b802bba14d126f4f5"
+   "sha256": "c60df6cd7cc72f8100402930c02e6cdce83887cfe7e8f200a45f1bd346241e8c"
   },
   "nb/02.bin": {
    "bytes": 136404,
-   "sha256": "a949dcbd68e244726ace272de52019fc64f21ce9f59616625b711af9040a085a"
+   "sha256": "8e07642e8535ab860bbb2e7641ea41f1d297eba7cb201b4a67a095c3d6a8f40f"
   },
   "nb/03.bin": {
    "bytes": 137916,
-   "sha256": "aeeb0c82155054e8495c405db7c6c429be0f160b6732081c10627008169acc57"
+   "sha256": "c3af6089861801edf31d15f4f3b34f2f0ef98e05306e69dc3fb4324fb6278eab"
   },
   "nb/04.bin": {
    "bytes": 149526,
-   "sha256": "7a7e71f0b8adc3ac2f6c7f89c88e08f8aa942cd81f8cb875b4366b798a1b8245"
+   "sha256": "c9ee017ebb2e2f31aa425f31253c27d40f813064f89f67156a20c9ae4e27df5f"
   },
   "nb/05.bin": {
    "bytes": 135702,
-   "sha256": "3b2d570fb611ec2de359744956d4a24bbd92d883098e3158698586413e1d041f"
+   "sha256": "08a7c152abc7174ff3cef5c7a8c0c416273049ecef218893cfa38fa68ccd9b4f"
   },
   "nb/06.bin": {
    "bytes": 140454,
-   "sha256": "df4dfb263318602b6635531638c5a48bf6984e7197f72455a4df3a65f55972a0"
+   "sha256": "f5d8951f7fd017d974bdeaa23b78f11264ceda1703c464e7ee3954a935d4cb0f"
   },
   "nb/07.bin": {
    "bytes": 135324,
-   "sha256": "0a8eb46d9861afb2e7b076803da1334a982f753e9d0323efd43e2a054e036618"
+   "sha256": "b485d449db4ee5a6225edc20118825afe8530ec6c059d57948ee4bf49a880e0c"
   },
   "nb/08.bin": {
    "bytes": 135432,
-   "sha256": "9e6ddd66a797c5ab95ee5f556f92547b144fc9c5f0f65b1dfdce50e8ea70a050"
+   "sha256": "13a680d42e7808e4c5d0553ede319b3b40020525526090a4d46265b8333ab855"
   },
   "nb/09.bin": {
    "bytes": 135216,
-   "sha256": "174683b87cdc22b5ee07c70b23d238101efd1322b3419b23e222cb6661138e54"
+   "sha256": "c930b6531ca84078be0c99cb92bd4b68ff6cfbef2ce629d270b7f595655a5bc9"
   },
   "nb/10.bin": {
    "bytes": 135270,
-   "sha256": "1aa8fe286344ebbb1b6499c6851ab677448ea7f572c74bbb73bcdafc6f7a3a26"
+   "sha256": "9ba8cb20181332ff7095b6fd8a866ed7c4c88d128e0eddbc9a7bf59e7d1da4ef"
   },
   "nb/11.bin": {
    "bytes": 135000,
-   "sha256": "6c5dc4dedbbfd5168296d18cda025a9b6ce597a0558411f38cde48d6466b4240"
+   "sha256": "5d4b93aecb0d1578889ecced18e7aac1f434bfda21e96dc1a078d466867af803"
   },
   "nb/12.bin": {
    "bytes": 135216,
-   "sha256": "e3596e52433af3c767d29314433e5ac55698d90bb9738ef3410bf1ae00c7900d"
+   "sha256": "744409c2bcb261b1602014c4e85544699f51f88c2c877f217c9e2a5d2dbcc42a"
   },
   "nb/13.bin": {
    "bytes": 135054,
-   "sha256": "18c590dd6c975b1d507122ee1a8cd5b86c487155ae6a3682632c872c11a8a50f"
+   "sha256": "4b7a890e2fc6aab3805e47aea4cd85ac7b35c99bf437e23cf0cbdff37691fdb1"
   },
   "nb/14.bin": {
    "bytes": 135594,
-   "sha256": "823251912e4c82826aa362b57742b39cab4e81a005fb10d1e5137ee14c8d4f70"
+   "sha256": "aedd71ab12a20ee17cb3a7ae0afc323b53b1c639006a47ae494dc459db8bd3dc"
   },
   "nb/15.bin": {
    "bytes": 135108,
-   "sha256": "f2f17acfc0c6838dbfcf48b568fb66b0d139285ba13216f842c43190a90ae72b"
+   "sha256": "9d31bf2286010985628cec0bd8aa1e696f8397202faa73a7530d7b44768461b9"
   },
   "nb/16.bin": {
    "bytes": 135486,
-   "sha256": "6b42e26d9b67d88cf1546b25626442d2d0ebfa7d98dcde775a062837e755dc75"
+   "sha256": "3531655f534b2987251ce81ef17ca7c1adde9e38be10aeea10f76ebddbaa83c0"
   },
   "nb/17.bin": {
    "bytes": 135000,
-   "sha256": "d1b8a1a740aa202e1a5703b267b2cf987a3fd3a3b70da0cd60eb82e6b9a75512"
+   "sha256": "95c9b1104ccf79d750cdd0b0369155b88cb30b424a1dab35c6d1c360673af03d"
   },
   "nb/18.bin": {
    "bytes": 135000,
-   "sha256": "1cd67aeb298ef19b6de50b69d36a5985032fdca4a38dd8c4ff9fb09833da299e"
+   "sha256": "a82e523944dbb65d77db181e5dd308b3fb8404b48b17b1f5b1ace719185f04ee"
   },
   "nb/19.bin": {
    "bytes": 135000,
-   "sha256": "3f2d98b3895e5b60db521d7434dba73ae33273eb1d68a6622664f14678374a49"
+   "sha256": "98530c0cdd7a8bf0a6bf8798c036286f8a316d0423e7305e0b7859b1831f4694"
   },
   "nb/20.bin": {
    "bytes": 123336,
-   "sha256": "f833c9e8ebb9c2beadf1183657c585641e10ab40c76eaf0856c1c176dd6551c1"
+   "sha256": "abd7c55429b51c42a122466fcd484a3c70e230880b7d7dde38e295b6abed7ceb"
   },
   "post/000.bin": {
    "bytes": 42164,
@@ -1872,7 +1874,7 @@
   },
   "umeta.bin": {
    "bytes": 105642,
-   "sha256": "fa557168d01f2916057981552a1e9fcf80c6505ecafa3569f5150b7692740d88"
+   "sha256": "2eb91535d6a4238b05c18217c30e3dc389aa529179c3ec783d50293004efb3e4"
   },
   "uvec.bin": {
    "bytes": 1690272,
@@ -1896,8 +1898,8 @@
    "umeta.bin",
    "labels.json"
   ],
-  "raw": 4940425,
-  "gzip": 3010334,
+  "raw": 4940985,
+  "gzip": 3010579,
   "postings_file_median": 55329,
   "postings_file_max": 107371,
   "note": "plus manifest.json and one postings file per distinct stem of the query (stem id mod 256)"
