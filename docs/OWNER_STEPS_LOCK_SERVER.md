@@ -17,6 +17,11 @@ Release note for the next release (already in the code, nothing to do): **the se
 unless `VANI_REQUIRE_ACCESS=0` is set on purpose (and stays on even then while `GITHUB_DATA_TOKEN` is set); a missing
 or blank database setting no longer opens the data. On Lovable all three settings come from Lovable Cloud, so nothing
 changes for readers. `GET /api/access/session` must keep answering `"enforced":true,"ready":true`.
+Also in the next release (nothing to do but the look in §5): every page, not only the home page, names its own
+neutral preview picture (§5); the attempt limit counts only tokens the login service refused, and an IPv6 network
+(/64) as one address; a `VANI_ACCESS_SECRET` shorter than 32 characters is ignored and the server log says so once
+(never the value); kept copies of data files from earlier releases are no longer used (the first requests after the
+release fetch the data afresh — a moment slower, once).
 
 ---
 
@@ -63,9 +68,15 @@ The file: **`docs/owner/0005_lock_rules.sql`**. What it changes:
   person is blanked in the history and taken off the allow-list;
 - "Delete my data" also clears the name the sign-up stored in the profile.
 
-Tested: `bash supabase/tests/test_rules.sh` — every migration twice, made-up people, 100 checks on a throwaway
-PostgreSQL 16, **100 passed**; the same checks on 0001–0004 alone fail 59 times (the faults the audit found,
+Tested: `bash supabase/tests/test_rules.sh` — every migration twice, made-up people, 111 checks on a throwaway
+PostgreSQL 16, **111 passed**; the same checks on 0001–0004 alone fail 61 times (the faults the audit found,
 among them "two administrators remove each other → 0 administrators").
+
+Order rule: the files apply in order, 0001 to the newest. If an older file is ever run again (0001–0004), run every
+later file again, in order, 0005 last: 0003 run again on its own puts back its older `has_role` (any signed-in person
+could again ask who is an administrator) and its older administrator functions (the test shows both, and that 0004
+and 0005 run again restore everything exactly). The files in `supabase/tests/` are never run on the database: they
+are for a throwaway test server and stop at once anywhere else.
 
 Steps:
 
@@ -102,8 +113,8 @@ A request nobody answers stays for ever today, with the e-mail address. Decide a
 ## 4. Protect the e-mail sign-in form — A8a-09
 
 Anyone can make the sign-in form send e-mails to any address and use up the login service's hourly e-mail allowance.
-The server now slows down made-up sign-in attempts (30 a minute per address), but only the login service can protect
-the e-mail form itself. Choose one:
+The server now slows down made-up sign-in tokens (30 refused by the login service a minute per address; an IPv6
+network counts as one address), but only the login service can protect the e-mail form itself. Choose one:
 
 - **(a) CAPTCHA** in the Lovable Cloud authentication settings. Careful: once it is on, every e-mail sign-in without a
   CAPTCHA answer fails, so the sign-in page must show the CAPTCHA first (a gate-client change). Order: the change is
@@ -121,9 +132,17 @@ public address. Open the page source of the site, find `og:image`, open that add
 shows a page of the library, treat that picture as public (link previews in chats have shown it). If Lovable's
 project settings offer a social preview / share image, set a neutral one or remove it.
 
-Prepared in the code: from the next release the home page names its own preview picture — the app icon, which every
-visitor already receives — so the host has nothing to inject (`lovable/overlay/src/routes/index.tsx`; checked by the
-server lock suite). After the release the page source must show `og:image` = `/icons/icon-512.png` and nothing else.
+Prepared in the code: from the next release **every** page names its own preview picture — the app icon, which every
+visitor already receives — by its full address, with `twitter:card` = `summary`, so the host has nothing to inject.
+That matters most for deep links (members paste links to verses and talks), and it holds for the page a raw data link
+answers without a pass too. Nothing else is said: title "Vāṇī Atlas", description "A private library, by invitation."
+(`lovable/overlay/src/vani/public-head.ts`, used by `src/routes/__root.tsx`, `src/routes/index.tsx` and the server
+lock's refusal page; the server lock suite checks `/`, a verse, a letter that does not exist and an unknown address.)
+
+After the release, open the page source of the home page **and** of a deep link, for example
+`view-source:https://vani-atlas.lovable.app/verse/BG_2_13`. Each must show exactly one `og:image`, =
+`https://vani-atlas.lovable.app/icons/icon-512.png`, `twitter:card` = `summary`, the title and description above,
+and nothing about what is inside. (A chat may keep showing an old preview of a link it has seen before for a while.)
 
 ## 6. Two things only the host can change — O-04, A15-15
 

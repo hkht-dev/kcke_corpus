@@ -164,7 +164,8 @@ export default [
       }, left.href);
       t.metric("rowShift", back.top == null ? "gone" : back.top - left.top);
       t.expect(Math.abs(back.y - left.y) < back.vh, `the window within one screen of ${left.y} px`, `${back.y} px`, LAYOUT);
-      if (back.top == null || back.top < 0 || back.top > back.vh) t.warn(`the talk left (${left.href}) is ${back.top == null ? "not drawn" : `at ${back.top} px, off screen`} after Back (it was at ${left.top} px)`);
+      // the shell puts the link that was followed back where it stood (src/components/shell/place.ts, A9a-01)
+      t.expect(back.top != null && Math.abs(back.top - left.top) <= 8, `the talk left (${left.href}) at ${left.top} px again (±8)`, back.top == null ? "not drawn" : `${back.top} px`, LAYOUT);
     },
   },
   {

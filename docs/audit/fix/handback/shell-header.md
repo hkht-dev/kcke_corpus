@@ -1,28 +1,29 @@
 # Hand-back — shell-header (header, menus, phone navigation, footer, layout frame)
 
 Owns `src/components/shell/**` and `src/components/{Layout,Site}.tsx`. 24 findings: **19 fixed, 3 partly, 2 deferred**
-(each recorded in `docs/audit/fix/status/shell-header.jsonl`). Builder's last word: 6 Dec 2026, about 08:30 UTC.
+(each recorded in `docs/audit/fix/status/shell-header.jsonl`). Builder's last word: 6 Dec 2026, 08:35 UTC.
 
 ## How it was checked
 
 - **Builds**: a private copy of the tree in the scratch folder (the shared checkout was mid-edit by other builders),
-  built with `BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build`, served by `scripts/qa/serve.mjs`. Last build 08:04 UTC
+  built with `BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build`, served by `scripts/qa/serve.mjs`. Last build 08:32 UTC
   from a fresh copy of the whole `src/` (so it includes the other builders' work of that moment). Type check of the
   whole tree: 0 errors (`scripts/ops/tsc_status.sh`, 08:13 UTC).
-- **Behaviour tests**: `scripts/qa/flows/audit-shell-header.mjs`, 16 flows, run on desktop (1360 px) and phone (375 px,
-  touch); all pass, with design-css's `11.5-back-to-list-place` (rowShift 0), `11.5-verse-to-talk-segment`,
-  `11.3-verse-from-chapter`, `1.4-read-in-chapter-lands` and shell-features' `audit-A9a-17-offline-screen`. One
-  exception, not the shell's: `11.3-shell-nav-h1` (every menu name = the page's h1, 37 pages) completes with every name
-  right, but fails on two 404s (`/index/onthisday/12-06.json`, `/index/counts.json`) from data and a `dayData.ts` copy
-  that were changing while I built (the source has since asked for the day file only when the manifest names it).
+- **Behaviour tests**: `scripts/qa/flows/audit-shell-header.mjs`, 16 flows, on desktop (1360 px) and phone (375 px,
+  touch). Final run on the 08:32 build: desktop 11/11 pass (the phone-only ones skip), phone 14/14 pass, with
+  design-css's `11.5-back-to-list-place` (rowShift 0). Earlier runs also passed design-css's
+  `11.5-verse-to-talk-segment`, `11.3-verse-from-chapter`, `1.4-read-in-chapter-lands` and shell-features'
+  `audit-A9a-17-offline-screen`.
 - **Probes** (Playwright, in the scratch folder): the header row at 320–1440 px online and offline (no overflow, every
   control 44 px below lg); layout shift on 14 main routes and on a list, reading pages and the dictionary at 1440 and at
   375 with the processor slowed ×4 (0–0.044); Back after reload on a verse page and the talks list (0 px off); focus
   after a frame link; the reading mode on a talk, a scripture chapter, a letter and a book chapter; the offline sign
   looked at in dark, light and sepia.
-- **Page test**: `scripts/qa/smoke.mjs` on /, /read…, /lectures…, /letters…, /dictionary, /search, /me, /about,
-  /knowledge, /today, /places, /globe in three themes, desktop and phone (result in "Not checked" below if it did not
-  finish).
+- **Page test**: `scripts/qa/smoke.mjs` on 57 addresses (/, /read…, /lectures…, /letters…, /dictionary, /search, /me,
+  /about, /knowledge…, /today, /places, /globe) in dark, light and sepia, desktop and phone: 312/342 on the 08:04 build;
+  all 30 failures were outside the shell and already mended in the source by their owners (`/knowledge/unit/*`
+  "Stat is not defined" in UnitPage; `/today` asking for day files the data did not yet have) — on the 08:32 build
+  those pages pass (10/10).
 
 ## Fixed (19)
 
