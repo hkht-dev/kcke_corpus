@@ -1,0 +1,534 @@
+{
+ "started": "2026-12-06T00:52:37.448Z",
+ "steps": [
+  {
+   "name": "mouse drag over the translation → toolbar",
+   "result": {
+    "selection": "As the embodied soul continually passes, ",
+    "toolbar": {
+     "x": 447,
+     "y": 714,
+     "w": 307,
+     "h": 45,
+     "side": "above",
+     "vw": 1440,
+     "vh": 900
+    },
+    "buttons": [
+     "Highlight in saffron [31x35]",
+     "Highlight in teal [31x35]",
+     "Highlight in indigo [31x35]",
+     "Highlight in rose [31x35]",
+     "Highlight and add a private note [35x35]",
+     "Copy with citation [35x35]",
+     "Share as a quote card [35x35]",
+     "Search the corpus for this [35x35]"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "toolbar: Copy with citation (translation)",
+   "result": {
+    "clipboard": "“As the embodied soul continually passes,” — Bg. 2.13, translation · http://127.0.0.1:4902/verse/BG_2_13",
+    "toolbarAfter": null
+   },
+   "ok": true
+  },
+  {
+   "name": "Esc dismisses the toolbar",
+   "result": {
+    "shown": true,
+    "afterEsc": null
+   },
+   "ok": true
+  },
+  {
+   "name": "toolbar: Copy with citation (purport ¶2)",
+   "result": {
+    "selected": {
+     "text": "Any man who has perfect knowledge of the constitution of the individual soul, the Supersou",
+     "tag": "P"
+    },
+    "clipboard": "“Any man who has perfect knowledge of the constitution of the individual soul, the Supersou” — Bg. 2.13, purport · http://127.0.0.1:4902/verse/BG_2_13#p2"
+   },
+   "ok": true
+  },
+  {
+   "name": "toolbar: Copy with citation (word-for-word)",
+   "result": {
+    "selected": "dehinaḥ — of the embodied; asmin — in this; yathā — as; dehe — in the body; kaum",
+    "clipboard": "“Any man who has perfect knowledge of the constitution of the individual soul, the Supersou” — Bg. 2.13, purport · http://127.0.0.1:4902/verse/BG_2_13#p2"
+   },
+   "ok": true
+  },
+  {
+   "name": "toolbar: Copy with citation (Devanāgarī + transliteration)",
+   "ok": false,
+   "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('toolbar', { name: 'Selected text' }).getByRole('button', { name: 'Copy with citation' })\u001b[22m\n"
+  },
+  {
+   "name": "single Sanskrit word → dictionary button",
+   "result": {
+    "word": "kaumāram",
+    "names": [],
+    "url": null,
+    "h1": null
+   },
+   "ok": true
+  },
+  {
+   "name": "single English word → dictionary button leads where?",
+   "ok": false,
+   "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('toolbar', { name: 'Selected text' }).getByRole('button', { name: /Look up/ })\u001b[22m\n"
+  },
+  {
+   "name": "toolbar: Search the corpus",
+   "result": "/search?q=Since every living entity is an individu",
+   "ok": true
+  },
+  {
+   "name": "highlight in saffron",
+   "result": {
+    "selected": "y living entity is an individual soul, each is changing his body every",
+    "toolbar": true,
+    "storedCount": 1,
+    "last": {
+     "color": 1,
+     "anchor": "p1",
+     "path": "/verse/BG_2_13",
+     "title": "Bg. 2.13"
+    },
+    "painted": 1,
+    "selectionCleared": true
+   },
+   "ok": true
+  },
+  {
+   "name": "highlight in teal",
+   "result": {
+    "selected": "d a dhīra or a most sober man. Such a man is never deluded by the chan",
+    "toolbar": true,
+    "storedCount": 2,
+    "last": {
+     "color": 2,
+     "anchor": "p2",
+     "path": "/verse/BG_2_13",
+     "title": "Bg. 2.13"
+    },
+    "painted": 2,
+    "selectionCleared": true
+   },
+   "ok": true
+  },
+  {
+   "name": "highlight in indigo",
+   "result": {
+    "selected": "remains the same—fragmental. But once liberated, he lives an eternal l",
+    "toolbar": true,
+    "storedCount": 3,
+    "last": {
+     "color": 3,
+     "anchor": "p3",
+     "path": "/verse/BG_2_13",
+     "title": "Bg. 2.13"
+    },
+    "painted": 3,
+    "selectionCleared": true
+   },
+   "ok": true
+  },
+  {
+   "name": "highlight in rose",
+   "result": {
+    "selected": "terial or spiritual—there was no cause for lamentation by Arjuna on ac",
+    "toolbar": true,
+    "storedCount": 4,
+    "last": {
+     "color": 4,
+     "anchor": "p1",
+     "path": "/verse/BG_2_13",
+     "title": "Bg. 2.13"
+    },
+    "painted": 4,
+    "selectionCleared": true
+   },
+   "ok": true
+  },
+  {
+   "name": "note: highlight and add a private note",
+   "result": {
+    "selected": "As the embodied soul continually passes, in this body, from ",
+    "focused": "TEXTAREA#vani-note-",
+    "status": "Saved · private to you",
+    "note": "A note with diacritics: Kṛṣṇa — first line\nsecond line",
+    "color": 4,
+    "dialogClosed": true,
+    "marker": [
+     "Open your note: A note with diacritics: Kṛṣṇa — first line\nsecond line [22x22] @1054,388"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "reload: highlights painted again",
+   "result": {
+    "painted": 5,
+    "stored": 5,
+    "markers": 1
+   },
+   "ok": true
+  },
+  {
+   "name": "the same verse in the chapter view / drawer is NOT painted (documented fault)",
+   "result": {
+    "chapterShowsTheTranslation": true,
+    "paintedThere": 0
+   },
+   "ok": true
+  },
+  {
+   "name": "click a painted highlight → popover; recolour; copy; All highlights link",
+   "ok": false,
+   "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Your highlight' }).getByRole('button', { name: 'Rose highlight' })\u001b[22m\n"
+  },
+  {
+   "name": "keyboard: can Tab reach the toolbar when it is shown?",
+   "result": {
+    "toolbarShown": true,
+    "focusOrder": [
+     "Copy link to paragraph 3",
+     "Knowledge layer7 main concepts",
+     "File and status",
+     "Authority P0A, verified — what",
+     "Read in chapter",
+     "View source JSON"
+    ],
+    "toolbarStillShown": false
+   },
+   "ok": true
+  },
+  {
+   "name": "keyboard: markers reachable (note highlights only)",
+   "result": {
+    "markers": 1,
+    "ring": "solid 2px",
+    "opens": 1,
+    "focusAfterOpen": "OUTSIDE:Open your note: A note with diacritics: Kṛṣṇa — first line\nsecond line"
+   },
+   "ok": true
+  },
+  {
+   "name": "talk: select → toolbar → highlight → citation → reload",
+   "result": {
+    "h1": "Lecture BG 02.07-11 - New York",
+    "selected": {
+     "text": "e said: kārpaṇya-doṣopahata-svabhāvaḥ pṛcchāmi tvāṁ dharma-sammūḍha-cetāḥ yac ch",
+     "sectionId": "S02"
+    },
+    "clipboard": "“e said: kārpaṇya-doṣopahata-svabhāvaḥ pṛcchāmi tvāṁ dharma-sammūḍha-cetāḥ yac ch” — Lecture BG 02.07-11 - New York, segment 2 · http://127.0.0.1:4902/lectures/660302_BG_2_7_NEW_YORK#S02",
+    "storedHere": [
+     {
+      "anchor": "S02",
+      "title": "Lecture BG 02.07-11 - New York",
+      "path": "/lectures/660302_BG_2_7_NEW_YORK"
+     }
+    ],
+    "paintedAfterReload": 1
+   },
+   "ok": true
+  },
+  {
+   "name": "letter: select → toolbar → highlight → citation → reload",
+   "result": {
+    "h1": "To Mahatma Gandhi",
+    "selected": {
+     "text": "by the Grace of God that illusion is going to be cleared and thus your faithful ",
+     "sectionId": "content"
+    },
+    "clipboard": "“by the Grace of God that illusion is going to be cleared and thus your faithful” — To Mahatma Gandhi, letter to Mahatma Gandhi, 12 July 1947 · http://127.0.0.1:4902/letters/LTR_19470712_MAHATMA_GANDHI_001",
+    "storedHere": [
+     {
+      "anchor": null,
+      "title": "To Mahatma Gandhi",
+      "path": "/letters/LTR_19470712_MAHATMA_GANDHI_001"
+     }
+    ],
+    "paintedAfterReload": 1
+   },
+   "ok": true
+  },
+  {
+   "name": "prose: select → toolbar → highlight → citation → reload",
+   "ok": false,
+   "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('toolbar', { name: 'Selected text' }).getByRole('button', { name: 'Highlight in teal' })\u001b[22m\n"
+  },
+  {
+   "name": "KG panel: select a claim → toolbar? citation? highlight",
+   "result": {
+    "notice": true,
+    "selected": {
+     "text": "The embodied soul passes through bodily stages and at death transmigrates to another body; the self-realized s",
+     "tab": "In briefIn brief"
+    },
+    "toolbar": true,
+    "toolbarCitation": "“The embodied soul passes through bodily stages and at death transmigrates to another body; the self-realized s” — Bg. 2.13, knowledge layer — AI-extracted, pending review · http://127.0.0.1:4902/verse/BG_2_13",
+    "quoteCardDialogText": "“The embodied soul passes through bodily stages and at death transmigrates to another body; the self-realized s” BG. 2.13, KNOWLEDGE LAYER — AI-EXTRACTED, PENDING REVIEW Vāṇī Atlas 127.0.0.1:4902/verse/BG_2_13 Share card Your passage as a 2× PNG, in the theme you are reading in. The address printed on it opens for invited readers only. STYLE Folio Aurora Ink SHAPE 1:1 4:5 9:16 Download PNG Copy image Text © The Bhaktivedanta Book Trust International, Inc.",
+    "storedHighlight": {
+     "quote": "The embodied soul passes through bodily stages and at death transmigrates to ano",
+     "title": "Bg. 2.13",
+     "anchor": null,
+     "path": "/verse/BG_2_13",
+     "keys": [
+      "id",
+      "path",
+      "anchor",
+      "quote",
+      "prefix",
+      "suffix",
+      "color",
+      "note",
+      "title",
+      "createdAt",
+      "updatedAt"
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "name": "/me/highlights: lede, groups, counts",
+   "result": {
+    "stored": 8,
+    "lede": "8 passages marked on 3 pages, 1 with a note. Each one opens at its exact place.",
+    "groups": [
+     "Bg. 2.13 /verse/BG_2_13 6 highlights",
+     "To Mahatma Gandhi /letters/LTR_19470712_MAHATMA_GANDHI_001 1 highlight",
+     "Lecture BG 02.07-11 - New York /lectures/660302_BG_2_7_NEW_YORK 1 highlight"
+    ],
+    "chips": [
+     "All 8 [55x32] pressed=true",
+     "Saffron highlights (1) [48x32] pressed=false",
+     "Teal highlights (3) [48x32] pressed=false",
+     "Indigo highlights (2) [48x32] pressed=false",
+     "Rose highlights (2) [48x32] pressed=false"
+    ],
+    "syncLine": "Kept in this browser"
+   },
+   "ok": true
+  },
+  {
+   "name": "/me/highlights: the KG highlight as listed and copied",
+   "result": {
+    "text": "remains the same—fragmental. But once liberated, he lives an eternal l Open in context #p3 · 6 Dec 2026 Add note Copy Delete",
+    "clipboard": "“remains the same—fragmental. But once liberated, he lives an eternal l” — Bg. 2.13 · http://127.0.0.1:4902/verse/BG_2_13#p3",
+    "group": "Bg. 2.13"
+   },
+   "ok": true
+  },
+  {
+   "name": "filters: colour, with notes, search (diacritics folded)",
+   "result": {
+    "all": 8,
+    "rose": 2,
+    "notes": 1,
+    "searchKrsnaFindsNoteWithKṛṣṇa": 1,
+    "none": 0,
+    "emptyText": "Nothing among your highlights matches these filters.",
+    "afterClear": 8,
+    "url": "/me/highlights"
+   },
+   "ok": true
+  },
+  {
+   "name": "edit a note in the list",
+   "ok": false,
+   "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main li.card').filter({ has: getByRole('button', { name: 'Add note' }) }).first().getByRole('button', { name: 'Save' })\u001b[22m\n"
+  },
+  {
+   "name": "export Markdown",
+   "result": {
+    "name": "vani-atlas-highlights-2026-12-06.md",
+    "bytes": 1733,
+    "file": "/tmp/claude-0/s/691897617006/scratchpad/audit/agents/A1b/downloads/export-dark.md",
+    "head": "# Highlights & notes — Vāṇī Atlas\n\n_Exported 6 Dec 2026 · 8 highlights from 3 pages_\n\n## Bg. 2.13\n\n<http://127.0.0.1:4902/verse/BG_2_13>\n\n> As the embodied soul continually passes, in this body, from\n>\n> — [Bg. 2.13](http://127.0.0.1:4902/verse/BG_2_13) · rose · 6 Dec 2026\n\n**Note:** A note with diacritics: Kṛṣṇa — first line\nsecond line\n\n> The embodied soul passes through bodily stages and at death transmigrates to another body; the self-realized s\n>\n> — [Bg. 2.13](http://127.0.0.1:4902/verse/BG_2_13) · indigo · 6 Dec 2026\n\n> y living entity is an individual soul, each is changing his body every\n>\n> — [Bg. 2.13 #p1](http://127.0.0.1:4902/verse/BG_2_13#p1) · saffron · 6 Dec 2026\n\n> terial or spiritual—there was no cause for lamentation by Arjuna on ac\n>\n> — [Bg. 2.13 #p1](http://127.0.0.1:4902/verse/BG_2_13#p1) · rose · 6 Dec 2026\n\n> d a dhīra or a most sober man. Such a man is never deluded by the chan\n>\n> — [Bg. 2.13 #p2](http://127.0.0.1:4902/verse/BG_2_13#p2) · teal · 6 Dec 2026\n\n> remains the same—fragmental. But once liberated, he lives an eternal l\n>\n> — [Bg. 2.13 #p3](http://127.0.0.1:4902/verse/BG_2_13#p3) · indigo · 6 Dec 2026\n\n## To Mahatma Gandhi\n\n<http://127.0.0.1:4902/letters/LTR_19470712_MAHATMA_GANDHI_001>\n\n> by the Grace of God that illusion is going to be cleared and thus your faithful\n>\n> — [To Mahatma Gandhi](http://127.0.0.1:4902/letters/LTR_19470712_MAHATMA_GANDHI_001) · teal · 6 Dec 2026\n\n## Lecture BG 02.07-11 - New York\n\n<http://127.0.0.1:4902/lecture",
+    "mentionsAI": false,
+    "mentionsPrabhupada": false,
+    "mentionsTranslation": false
+   },
+   "ok": true
+  },
+  {
+   "name": "export JSON",
+   "result": {
+    "name": "vani-atlas-highlights-2026-12-06.json",
+    "file": "/tmp/claude-0/s/691897617006/scratchpad/audit/agents/A1b/downloads/export-dark.json",
+    "topKeys": [
+     "app",
+     "kind",
+     "version",
+     "exportedAt",
+     "origin",
+     "highlights"
+    ],
+    "n": 8,
+    "itemKeys": [
+     "id",
+     "path",
+     "anchor",
+     "quote",
+     "prefix",
+     "suffix",
+     "color",
+     "note",
+     "title",
+     "createdAt",
+     "updatedAt"
+    ],
+    "origin": "http://127.0.0.1:4902"
+   },
+   "ok": true
+  },
+  {
+   "name": "delete one → toast + Undo",
+   "result": {
+    "before": 8,
+    "afterDelete": 7,
+    "toast": "Highlight and note removed Undo",
+    "afterUndo": 8
+   },
+   "ok": true
+  },
+  {
+   "name": "Open in context → lands on the passage",
+   "result": {
+    "href": "/verse/BG_2_13#p3",
+    "url": "/verse/BG_2_13#p3",
+    "first": {
+     "top": 1616,
+     "bottom": 1673,
+     "vh": 900,
+     "on": false
+    },
+    "settled": {
+     "top": 267,
+     "bottom": 323,
+     "vh": 900,
+     "on": true,
+     "scrollY": 1707
+    },
+    "inViewport": true
+   },
+   "ok": true
+  },
+  {
+   "name": "Open in context → talk",
+   "result": {
+    "href": "/lectures/660302_BG_2_7_NEW_YORK#S02",
+    "anchor": "S02",
+    "url": "/lectures/660302_BG_2_7_NEW_YORK#S02",
+    "settled": {
+     "top": 270,
+     "bottom": 326,
+     "vh": 900,
+     "scrollY": 1820
+    },
+    "inViewport": true
+   },
+   "ok": true
+  },
+  {
+   "name": "Open in context → letter",
+   "result": {
+    "href": "/letters/LTR_19470712_MAHATMA_GANDHI_001",
+    "anchor": null,
+    "url": "/letters/LTR_19470712_MAHATMA_GANDHI_001",
+    "settled": {
+     "top": 258,
+     "bottom": 315,
+     "vh": 900,
+     "scrollY": 1127
+    },
+    "inViewport": true
+   },
+   "ok": true
+  },
+  {
+   "name": "Open in context → prose",
+   "result": {
+    "error": "no highlight stored for /books/LCFL/LCFL_CH02"
+   },
+   "ok": true
+  },
+  {
+   "name": "Open in context via a fresh load of the href (no router state)",
+   "result": {
+    "top": 257,
+    "bottom": 313,
+    "vh": 900,
+    "inViewport": true
+   },
+   "ok": true
+  },
+  {
+   "name": "passage no longer on the page (layer hidden) → Open in context",
+   "result": {
+    "url": "/verse/BG_2_13#p1",
+    "purportShown": 0,
+    "painted": 2,
+    "messages": [],
+    "scrollY": 0
+   },
+   "ok": true
+  },
+  {
+   "name": "Delete all → confirm → Undo; then import the JSON export into an empty store",
+   "result": {
+    "before": 8,
+    "confirm": "Yes, delete all 8",
+    "afterDeleteAll": 0,
+    "emptyTitle": true,
+    "afterUndo": 8,
+    "afterSecondDelete": 0,
+    "afterImport": 8,
+    "importToast": [
+     "Imported 8 new"
+    ],
+    "reImportToast": [
+     "Imported 0 new · 8 already here"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "import a bad file",
+   "result": {
+    "badToast": [
+     "Could not import: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    ],
+    "evilToast": [
+     "Imported 2 new"
+    ],
+    "evilStored": [
+     {
+      "quote": "<img src=x onerror=alert(1)>",
+      "path": "/verse/BG_2_13",
+      "color": 1
+     },
+     {
+      "quote": "ok",
+      "path": "//evil.example/x",
+      "color": 1
+     }
+    ],
+    "hrefs": [
+     "//evil.example/x"
+    ]
+   },
+   "ok": true
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failed": []
+}

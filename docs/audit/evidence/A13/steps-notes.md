@@ -32,3 +32,15 @@ run 4  All tab: before y=3360, docH 8707, 24 results, target LTR_19761229_SATISH
 run 5  Letters tab: before y=3360, docH 8426, 24 results, target LTR_19700624_UPENDRA_001 top=226 → after y=2171, 24 results, target top=1415
 In every run the search box had focus after Back (document.activeElement = INPUT).
 Keyboard up (viewport 375×450): search box at y=338–394, tab bar top 389 (covers the lower 5 px of the box), count line at y=403 and first result at y=546 — nothing of the results is visible while typing.
+
+## P10 — knowledge catalogue: arrival mid-list and Back to the wrong place (phone 375x812, build c2ee82182, port 4936)
+Path: talk /lectures/750407_MW_MĀYĀPUR -> Knowledge layer -> Concepts -> /knowledge/concept/Concept_Transmigration -> chip "Eschatology" -> /knowledge/domain/eschatology (tapped "Questions 228" at page offset 2,471) -> /knowledge/questions/eschatology
+Arrival 1: final y=578 (h1 above the screen)            shot w2p-22-catalogue-questions.png
+Arrival 2 (Back, tap again), frames "ms y path docH":
+  7 2471 domain 6726 | 45 2471 questions 6726 | 105 2471 questions 76031 | 135 2474 | 145 2486 | 200 2526 | 216 2596 | 226 2610 | 264 2627 | 296 2638 | 313 2639   -> final y=2639, h1 top = -2454   shot w2p-23-catalogue-arrival-run1.png
+Arrival 3: 0 2471 | 61 2471 questions 6726 | 112 2471 questions 76031 | 135 2474 | 185 2526 | 209 2596 | 247 2620 | 300 2638 | 314 2639 -> final y=2639, h1 top = -2454   shot w2p-24-catalogue-arrival-run2.png
+Back runs (catalogue left at y -> source -> Back):
+  left 1313 -> /lectures/740117_SB_1_16_21_HONOLULU#S07 (y 15447) -> Back: 74 15447 | 100 15449 | 122 15455 | 154 15457 -> final 15457, tapped card not rendered   shot w2p-26-back-to-catalogue.png
+  left 3000 -> /verse/SB_4_12_030 (y 0) -> Back: 52 0 | 188 233 | 327 1659 | 538 2648 | 806 2963 | 959 3000 -> final 3000, tapped link top 138 (correct, but a 0.9 s glide)   shot w2p-28-…
+  left 5200 -> /lectures/731113_SB_1_2_7_DELHI#S03 (y 7336) -> Back: 59 7336 | 96 7338 | 143 7344 | 159 7347 -> final 7347, tapped card not rendered   shot w2p-29-…
+Back from the concept page (y 3000) to the talk (left at 31,682): restored to 31,682 with the Knowledge layer panel open on "Concepts", but as a 1.5 s glide through 28,000 px of transcript (142 ms y=3000 … 474 ms 11307 … 975 ms 28787 … 1638 ms 31682).

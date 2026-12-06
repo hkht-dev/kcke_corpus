@@ -1,0 +1,82 @@
+== to (/lib/refs.ts) — 47 builders
+  to.home           uses   9  () => "/",                                                             
+  to.library        uses  24  () => "/read",                                                         
+  to.book           uses  18  (book: string) => `/read/${book}`,                                     
+  to.chapter        uses  20  (divKey: string) => `/read/${verseBook(divKey)}/${divKey}`,            
+  to.verse          uses  45  (id: string) => `/verse/${id}`,                                        
+  to.compare        uses   1  (id: string) => `/compare/${id}`,                                        ← src/features/reader/VerseHub.tsx:101
+  to.proseBooks     uses  11  () => "/books",                                                        
+  to.proseBook      uses   8  (code: string) => `/books/${code}`,                                    
+  to.proseChapter   uses  15  (code: string, stem: string) => `/books/${code}/${stem}`,              
+  to.lectures       uses  25  () => "/lectures",                                                     
+  to.lecture        uses  42  (id: string, seg?: number | null) => `/lectures/${id}${seg ? `#S${Stri 
+  to.qa             uses   6  () => "/qa",                                                           
+  to.letters        uses  20  () => "/letters",                                                      
+  to.letter         uses  34  (id: string) => `/letters/${id}`,                                      
+  to.people         uses   9  () => "/people",                                                       
+  to.person         uses  21  (slug: string) => `/people/${slug}`,                                   
+  to.timeline       uses  16  () => "/timeline",                                                     
+  to.globe          uses   8  () => "/globe",                                                        
+  to.place          uses  20  (slug: string) => `/places/${slug}`,                                   
+  to.day            uses  27  (date: string) => `/day/${date}`,                                      
+  to.today          uses  12  () => "/today",                                                        
+  to.dictionary     uses   9  () => "/dictionary",                                                   
+  to.word           uses   8  (w: string) => `/dictionary/${encodeURIComponent(w)}`,                 
+  to.slokas         uses   4  () => "/slokas",                                                       
+  to.search         uses   5  (q?: string) => `/search${q ? `?q=${encodeURIComponent(q)}` : ""}`,    
+  to.explore        uses  13  () => "/explore",                                                      
+  to.source         uses  23  (relPath = "") => (relPath ? `/source/${relPath}` : "/source"),        
+  to.sources        uses   2  () => "/source",                                                         ← src/components/shell/Footer.tsx:66, src/components/shell/nav.ts:81
+  to.whatsNew       uses   6  () => "/whats-new",                                                    
+  to.openData       uses   5  () => "/open-data",                                                    
+  to.about          uses   4  () => "/about",                                                        
+  to.me             uses   6  () => "/me",                                                           
+  to.login          uses   1  () => "/login",                                                          ← src/features/highlights/HighlightsPage.tsx:219
+  to.places         uses   5  () => "/places",                                                       
+  to.songs          uses   1  () => "/songs",                                                          ← src/components/shell/nav.ts:27
+  to.song           uses   1  (id: string) => `/songs/${id}`,                                          ← src/features/pipeline/parts.tsx:77
+  to.knowledge      uses   1  () => "/knowledge",                                                      ← src/features/home/Home.tsx:436
+  to.catalogues     uses   2  () => "/knowledge/browse",                                               ← src/components/CommandPalette.tsx:81, src/components/shell/nav.ts:63
+  to.pipeline       uses   4  () => "/pipeline",                                                     
+  to.stage4         uses   3  (kind: string, id: string) => `/stage4/${kind}/${encodeURIComponent(id   ← src/features/kg/panel/UnitPage.tsx:145, src/features/kg/panel/UnitPage.tsx:168, src/lib/kg.ts:6
+  to.journeys       uses   8  () => "/journeys",                                                     
+  to.journey        uses   4  (slug: string) => `/journeys/${slug}`,                                 
+  to.network        uses   4  () => "/people/network",                                               
+  to.constellation  uses   6  (kind?: string, id?: string) => (kind && id ? `/constellation/${kind}/ 
+  to.embed          uses   3  () => "/embed",                                                          ← src/components/CommandPalette.tsx:101, src/components/shell/Footer.tsx:65, src/components/shell/nav.ts:84
+  to.highlights     uses   3  () => "/me/highlights",                                                  ← src/components/CommandPalette.tsx:100, src/components/shell/nav.ts:79, src/features/highlights/SelectionToolbar.tsx:438
+  to.admin          uses   0  () => "/admin/access",      // the one admin page so far: who may read   ← 
+== kgTo (/lib/kg.ts) — 9 builders
+  kgTo.hub            uses  19  () => "/knowledge",                                                    
+  kgTo.atlas          uses  10  () => "/knowledge/atlas",                                              
+  kgTo.concept        uses  20  (id: string) => `/knowledge/concept/${encodeURIComponent(id)}`,        
+  kgTo.domain         uses  13  (slug: string) => `/knowledge/domain/${slug}`,                         
+  kgTo.catalog        uses  31  (name: CatalogName, shard?: string) => `/knowledge/${name}${shard ? `/ 
+  kgTo.unit           uses   5  (kind: KgKind, id: string) => `/knowledge/unit/${kind}/${id}`,         
+  kgTo.review         uses   6  () => "/knowledge/review",                                             
+  kgTo.asked          uses   1  () => "/knowledge/asked",                                                ← src/features/kg/atlas/HubPage.tsx:27
+  kgTo.time           uses   1  () => "/knowledge/time",                                                 ← src/features/kg/atlas/HubPage.tsx:28
+== songTo (/features/songs/lib.ts) — 4 builders
+  songTo.library        uses  12  (by?: "books" | "authors" | "az") => `/songs${by ? `?by=${by}` : ""}`, 
+  songTo.song           uses  10  (id: string, book?: string | null, stanza?: number | null) => `/songs/ 
+  songTo.book           uses   3  (id: string) => `/songs/books/${id}`,                                    ← src/features/songs/SongsLibrary.tsx:84, src/features/songs/SongPage.tsx:75, src/features/songs/SongPage.tsx:158
+  songTo.author         uses   3  (id: string | null) => `/songs/authors/${id ?? UNKNOWN_AUTHOR}`,         ← src/features/songs/SongsLibrary.tsx:112, src/features/songs/SongPage.tsx:86, src/features/songs/SongPage.tsx:87
+== s4To (/lib/stage4.ts) — 3 builders
+  s4To.dashboard      uses   8  () => "/pipeline",                                                     
+  s4To.collection     uses  13  (key: S4CollectionKey) => `/pipeline/${key}`,                          
+  s4To.item           uses  10  (kind: S4Kind, id: string) => `/stage4/${kind}/${encodeURIComponent(id 
+
+== hard-coded internal addresses (to="/…", href="/…", navigate("/…"), `/…${…}` templates outside the builder files)
+  /                                   6×  src/components/RouteError.tsx:63, src/components/shell/Brand.tsx:36, src/features/me/store.ts:19, src/features/me/AdminAccessPage.tsx:44, src/features/me/AccessGate.tsx:99
+  /admin/access                       3×  src/features/me/Tracker.tsx:116, src/features/me/LoginPage.tsx:58, src/features/me/MePage.tsx:209
+  /books                              1×  src/features/me/store.ts:14
+  /explore                            1×  src/features/me/store.ts:18
+  /knowledge/asked                    1×  src/components/shell/nav.ts:70
+  /knowledge/time                     1×  src/components/shell/nav.ts:71
+  /lectures                           1×  src/features/me/store.ts:15
+  /letters                            1×  src/features/me/store.ts:16
+  /login                              2×  src/features/me/Tracker.tsx:149, src/features/me/MePage.tsx:225
+  /me                                 7×  src/features/me/Tracker.tsx:138, src/features/me/Tracker.tsx:144, src/features/me/LoginPage.tsx:26, src/features/me/LoginPage.tsx:35, src/features/me/LoginPage.tsx:52
+  /meaning                            2×  src/components/shell/nav.ts:53, src/features/sem/CloseInMeaning.tsx:45
+  /qa                                 1×  src/features/me/store.ts:17
+  /read                               1×  src/features/me/store.ts:13

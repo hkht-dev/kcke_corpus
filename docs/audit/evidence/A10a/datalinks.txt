@@ -1,0 +1,71 @@
+verse files on disk 20301 · verse ids in chapter indexes 20301 · only on disk 0 · only in index 0
+lectures 3854 files 3854 · letters 6582 files 6582 · chapters 402 files 402 · people 2316 files 2316 · places 112 · songs files 1566
+index.lectures → stage 3 file: checked 3,854 · broken 0
+index.letters → stage 3 file: checked 6,582 · broken 0
+index.books chapters → stage 3 file: checked 402 · broken 0
+lectures.json ns = number of extraction_batches in the stage 3 file: checked 3,854 · broken 0
+xref keys are verse ids: checked 1,687 · broken 0
+xref targets exist (L talk / V verse / B chapter / T letter): checked 23,120 · broken 0 · L 17,752 · V 4,279 · B 841 · T 248
+xref talk segments exist in the stage 3 file: checked 17,752 · broken 0
+related: keys and ids are verse ids: checked 4,780 · broken 0 · 613 verses with related, 4,167 pairs
+talk/letter stubs: refs, tv, dupOf resolve: checked 10,607 · broken 0
+stats.topCited are verse ids: checked 200 · broken 0
+citecounts keys are verse ids: checked 1,687 · broken 0
+letters.toSlug → people.json: checked 6,582 · broken 0 · 1,624 distinct slugs; letters without toSlug: 0
+letters.toSlug → public/index/people/<slug>.json: checked 6,582 · broken 0
+lectures.sp (speakers) → people.json + file: checked 8,257 · broken 0
+people.json slugs ↔ people/ files: checked 2,316 · broken 0
+people/<slug>.json letterIds + lectureIds exist: checked 15,360 · broken 0
+people/<slug>.json counts = list lengths: checked 2,316 · broken 0
+qa items: talk and person exist: checked 14,551 · broken 0
+qa items: segment exists in the stage 3 file: checked 14,551 · broken 0
+network/people.json nodes are people, edges join nodes: checked 2,639 · broken 0
+network/correspondence.json people and places exist: checked 60 · broken 0
+network/person-place.json names are people: checked 484 · broken 0 · keys: names,people,places
+place slugs in talks and letters → places.json: checked 10,099 · broken 0 · without place: talks 2, letters 335
+journey.json stays → places.json: checked 383 · broken 0
+days.json: valid dates with items (and known place): checked 3,291 · broken 0 · keys of a day: L,T,place
+days.json: items exist and carry that date: checked 10,372 · broken 0
+   dated talks+letters 10,372 vs items in days.json 10,372
+catalogue questions: source text exists: checked 21,010 · broken 0 · 34 shards (all checked), by kind l:12,660 v:8,240 b:92 t:18
+catalogue questions: named segment / chunk exists in the stage 3 file: checked 12,752 · broken 0
+catalogue questions: related concept ids have a concept record (page): checked 39,040 · broken 0
+catalogue analogies: source text exists: checked 11,929 · broken 0 · 30 shards (all checked), by kind l:8,262 v:1,972 b:1,394 t:301
+catalogue analogies: named segment / chunk exists in the stage 3 file: checked 9,656 · broken 0
+catalogue analogies: related concept ids have a concept record (page): checked 22,569 · broken 0
+catalogue refuted: source text exists: checked 9,303 · broken 0 · 32 shards (all checked), by kind l:6,711 v:1,324 b:826 t:442
+catalogue refuted: named segment / chunk exists in the stage 3 file: checked 7,537 · broken 0
+catalogue refuted: related concept ids have a concept record (page): checked 25,320 · broken 0
+catalogue chains: source text exists: checked 4,239 · broken 0 · 34 shards (all checked), by kind l:1,818 v:1,733 t:363 b:325
+catalogue chains: named segment / chunk exists in the stage 3 file: checked 2,143 · broken 0
+catalogue chains: related concept ids have a concept record (page): checked 11,970 · broken 0
+catalogue instructions: source text exists: checked 9,590 · broken 0 · 32 shards (all checked), by kind l:4,578 v:2,432 t:2,019 b:561
+catalogue instructions: named segment / chunk exists in the stage 3 file: checked 5,139 · broken 0
+catalogue instructions: related concept ids have a concept record (page): checked 17,211 · broken 0
+catalogue stories: source text exists: checked 7,888 · broken 0 · 34 shards (all checked), by kind l:3,411 v:3,003 t:770 b:704
+catalogue stories: named segment / chunk exists in the stage 3 file: checked 4,115 · broken 0
+catalogue stories: related concept ids have a concept record (page): checked 21,976 · broken 0
+concepts/top.json → full record in concepts/shard: checked 4,000 · broken 0
+top concepts: sources + claim sources → existing text: checked 77,495 · broken 0
+top concepts: named segment / chunk exists in the stage 3 file: checked 32,099 · broken 0
+top concepts: related concept ids have a record (page): checked 42,122 · broken 0
+ALL concept records: sources + claim sources → existing text: checked 159,246 · broken 0 · 28,068 records
+ALL concept records: named segment / chunk exists: checked 64,401 · broken 0
+concepts/search.json rows → record in concepts/shard (a concept page): checked 17,251 · broken 0
+concepts/links.json ends are top concepts: checked 24,000 · broken 0
+manifest domains → domains/<slug>.json: checked 34 · broken 0
+domains: topSources → existing text (+segment): checked 1,333 · broken 0
+domains: topConcepts → concept record: checked 1,360 · broken 0
+asked: talk exists: checked 16,901 · broken 0
+asked: segment exists in the stage 3 file: checked 16,901 · broken 0
+asked: person and place slugs exist: checked 16,901 · broken 0
+asked: concept ids have a concept record (page): checked 31,951 · broken 0
+kg/unit/<kind>/<id>.json → existing text: checked 30,957 · broken 0
+kg/unit cites with an id → verse exists; talk parts → segment exists: checked 25,744 · broken 0 · 6,803 unit files read (all b and l, every 10th v and t)
+songs: author id, songbook ids, dup and stage 3 file resolve: checked 1,566 · broken 0 · songs without author id: 314
+songbooks: listed songs exist: checked 1,678 · broken 0 · 26 songbooks
+song authors: songbooks exist, song counts agree with the index: checked 284 · broken 1 · 94 authors
+     e.g. ["UNKNOWN", "songs", 314, "in index", 0]
+songs/canon.json values are verse ids: checked 1,141 · broken 0
+written /tmp/claude-0/s/691897617006/scratchpad/audit/agents/A10a/datalinks.json
+exit 0
