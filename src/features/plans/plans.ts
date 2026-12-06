@@ -199,6 +199,8 @@ function newId(): string {
 interface PlansState extends PlansDoc {
   /** changed here since the account last took the plans */
   dirty: boolean;
+  /** the account was seen to hold the plans (sent or read): a row gone from it later was deleted there */
+  held: boolean;
   add: (text: PlanText, pace: Pace, start?: string) => Plan | null;
   remove: (id: string) => void;
   /** begin again from today */
@@ -213,7 +215,7 @@ interface PlansState extends PlansDoc {
 }
 const stamp = (prev: number) => Math.max(Date.now(), prev + 1);
 export const usePlans = create<PlansState>()(persist((set, get) => ({
-  plans: [], gone: {}, dirty: false,
+  plans: [], gone: {}, dirty: false, held: false,
   add: (text, pace, start = dayKey()) => {
     const plan = cleanPlan({ id: newId(), text, pace, start, at: Date.now(), ...(text === DAYS_TEXT ? { done: [] } : {}) });
     if (!plan || get().plans.length >= MAX_PLANS) return null;
@@ -239,17 +241,17 @@ export const usePlans = create<PlansState>()(persist((set, get) => ({
     if (changed) set({ plans: merged.plans, gone: merged.gone });
     // the account must be told when the merged copy holds more than it does
     const behind = docSig(merged) !== docSig({ plans: cleanPlans(doc.plans), gone: cleanGone(doc.gone) });
-    if (behind && !s.dirty) set({ dirty: true });
+    set({ held: true, ...(behind && !s.dirty ? { dirty: true } : {}) });
     return behind;
   },
-  markSent: (sig) => { const s = get(); if (docSig({ plans: s.plans, gone: s.gone }) === sig) set({ dirty: false }); },
-  reset: () => set({ plans: [], gone: {}, dirty: false }),
+  markSent: (sig) => { const s = get(); set({ held: true, ...(docSig({ plans: s.plans, gone: s.gone }) === sig ? { dirty: false } : {}) }); },
+  reset: () => set({ plans: [], gone: {}, dirty: false, held: false }),
 }), {
   name: "vani-plans", version: 1, storage: createJSONStorage(() => safeStorage),
   migrate: (p) => p as PlansState,
   merge: (persisted, current) => {
     const p = isObj(persisted) ? persisted : {};
-    return { ...current, plans: cleanPlans(p.plans), gone: cleanGone(p.gone), dirty: p.dirty === true };
+    return { ...current, plans: cleanPlans(p.plans), gone: cleanGone(p.gone), dirty: p.dirty === true, held: p.held === true };
   },
-  partialize: (s) => ({ plans: s.plans, gone: s.gone, dirty: s.dirty }) as unknown as PlansState,
+  partialize: (s) => ({ plans: s.plans, gone: s.gone, dirty: s.dirty, held: s.held }) as unknown as PlansState,
 }));

@@ -38,8 +38,8 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
   browser, in dark at desktop width (82 addresses in releases 11–14; the review ran them in three themes at desktop and
   phone width: 491 of 492 loads passed), and since 23:31 a second suite **uses** the features the way a reader would:
   49 click-through tests over 48 tracker rows (🧪 in the tracker), all passing, and part of every release since release 9.
-  The audit build widens both for the next release: 129 addresses over every route pattern, 279 flows over 77 rows
-  (08:32),
+  The audit build widens both for the next release: 129 addresses over every route pattern, 281 flows over 77 rows
+  (08:53),
   the reading pages and lists also in light and sepia at both widths, and the flows at phone width (tracker 17.1, 17.9).
   Still not covered by any automatic test: the 3D globe, constellation and concept galaxy (pictures), offline
   reading, Safari/Firefox and real phones, and the site as a signed-in reader sees it on the live service.
@@ -48,7 +48,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
   (`/knowledge/time`, new), with the Question atlas checked figure by figure against the data.
 - **Being worked on now:** the audit build (since 04:34 UTC on 6 Dec): about forty builders correct the findings of
   the independent end-to-end review, one work package each (`docs/audit/fix/`, HANDOFF §6); what of it is live is in
-  HANDOFF §5. By 08:27, 28 packages had handed back; what they built stands in the tracker rows as "in the tree, not yet
+  HANDOFF §5. By 08:53, 33 of 43 packages had handed back (the other ten, this record's among them, were still at work); what they built stands in the tracker rows as "in the tree, not yet
   released" (release 15, the first audit batch, is being prepared) — among it: songs that say which stanzas show Śrīla
   Prabhupāda's translation, talk pages drawn word for word from the transcript, with the speakers as the transcript marks them, eighteen
   pieces by other writers no longer shown as his words, a map by meaning, a stay-by-stay globe, and many fixes for
@@ -63,32 +63,32 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 
 | # | Idea | State | What is missing or next |
 |---|---|---|---|
-| 1.1 | Layered verse page (Devanagari, IAST, word-for-word, translation, purport) | 🟡 | Bengali script font (21:19). Checked 23:05 on a production build in three themes and two widths: keys, focus mode, print (3 pages instead of 6), no reflow when fonts arrive within 2.5 s. Next: the same on the live site signed in. |
+| 1.1 | Layered verse page (Devanagari, IAST, word-for-word, translation, purport) | 🟡 | Bengali script font (21:19). Checked 23:05 on a production build in three themes and two widths: keys, focus mode, print, no reflow when fonts arrive. In the tree, not yet released (audit build, reader-verse): "Verse not found" for a cut address, "Invocation" for every verse 0, modal focus and recitation sheets, the word-for-word exactly as the file has it (all 20,301 files checked by program), quiet notes on 60 verses whose source file is faulty. Next: the same on the live site signed in; "Recite the chapter". |
 | 1.2 | Living word-for-word (tap a word: meaning and every other verse) | 🟡 | Split sandhi for the last 1.4 % of words (3,404 of 242,778); page through all verses of a word. |
 | 1.3 | Jump anywhere (⌘K: `bg 2.13`, a name, a date) | 🟡 | In the tree, not yet released: every menu section and Explore view, commands (Surprise me, time lens, zen mode, reading size, themes), holy places before people, a Close button on phones. Natural-language dates later. |
 | 1.4 | Chapter as one scroll with a minimap, position remembered | 🟡 | Keep the position in the account across devices. |
-| 1.5 | Shareable verse cards and "copy with citation" | 🟡 | Re-check on a phone. |
+| 1.5 | Shareable verse cards and "copy with citation" | 🟡 | Re-check on a phone. In the tree: the card fits the longest translation in every shape (cut at a sentence, with the reference), the shared dialog, no doubled quotation marks. Re-check on a phone. |
 | 1.6 | Light, dark, sepia; font size; keyboard | 🟡 | One pass in Safari and Firefox. |
-| 1.7 | Keyboard shortcuts with a help overlay (added) | 🟡 | Every key of the list checked by the review of 6 Dec; the overlay opens from `?`, the footer and the palette. Next: a way to switch single-key shortcuts off (WCAG 2.1.4); the keys only some pages have; a link on phones. |
-| 2.1 | Verse hub: every talk, letter and chapter that quotes the verse | 🟡 | Show the quoting sentence inline; rank by how central the verse is. |
-| 2.2 | Side-by-side lectures on the same verse | 🟡 | Take "class on this verse" from the index instead of guessing. |
+| 1.7 | Keyboard shortcuts with a help overlay (added) | 🟡 | In the tree, not yet released: a switch for single-key shortcuts (WCAG 2.1.4), the keys of each page under "On this page", the focus moved to the new heading after a link. Next: a link to the list on phones. |
+| 2.1 | Verse hub: every talk, letter and chapter that quotes the verse | 🟡 | Show the quoting sentence inline; rank by how central the verse is. In the tree: one count with names ("Cited in 621 places (858 passages)" for Bg. 2.13; references written in the transcripts now counted: 50,365 citing entries), the tab and year kept in the address, "Sung in". |
+| 2.2 | Side-by-side lectures on the same verse | 🟡 | Take "class on this verse" from the index instead of guessing. In the tree: compare finds its verse as the verse page does, prints without controls, and opens from ticked talks in the hub. |
 | 2.3 | Context drawer for any quoted verse | 🟡 | About 1,090 more references open it since release 8 (5,404 in purports and prose); mouse, Enter, Space and Esc checked; talk transcripts open the verses they quote too (release 9). |
 | 2.4 | Constellation view around a verse, person or place | 🟡 | One view since 22:13 on 5 Dec (the Explore address leads to it). Next: keyboard access to the nodes. |
 | 2.5 | Citation flows | 🟡 | Filter by year or place; drill into the talks behind a flow. |
 | 2.6 | Often quoted together (added) | 🟡 | Spot-check each book. |
-| 3.1 | Master timeline 1947–1977 | 🟡 | Keyboard focus for the dots. |
-| 3.2 | Drag a period to filter the whole site (time lens) | 🟡 | Since releases 11–12 the lens counts like the lists (each recording once; month- or year-dated items in every period that touches them) and no longer wraps or jumps on phones. Next: a phone layout for its year buttons; lens presets for known tours. |
+| 3.1 | Master timeline 1947–1977 | 🟡 | Keyboard focus for the dots. In the tree, not yet released: one keyboard control (arrows, [ ], Enter), touch at 375 and 768 px, linear year bars, month- and year-dated records named and linked. Next: lighter data files for it (A9c-08). |
+| 3.2 | Drag a period to filter the whole site (time lens) | 🟡 | Since releases 11–12 the lens counts like the lists (each recording once; month- or year-dated items in every period that touches them) and no longer wraps or jumps on phones. Next: a phone layout for its year buttons; lens presets for known tours. In the tree: the panel keeps the stored period, From / To dates, two taps make a span, "Choose a stay" (370 stays), a page per period (`/period/…`). Next: the lens in the address. |
 | 3.3 | 3D globe, travels month by month | 🟡 | In the tree, not yet released: speed, a camera that follows, and the journey stay by stay in true order with its address (`?stay=`); the globe's script 708 KB gzip instead of 967. Later: day-level scrubbing. |
 | 3.4 | City pages | 🟡 | In the tree: the twelve entries that name only a country, state or district are listed without a point (100 of 112 on the map); filter, sort and grouping by country in the address; the twelve largest places lead to their guided journey. Photos and temple history if such data appears. |
-| 3.5 | A day in the life | 🟡 | Bookmark button. |
-| 3.6 | On this day | 🟡 | — |
-| 4.1 | Person pages (letters + conversations in one timeline) | 🟡 | Alias table for spiritual vs. legal names. |
+| 3.5 | A day in the life | 🟡 | In the tree, not yet released: 14 Nov 1977 bounds every sentence; a recording without transcript is never "He spoke"; the stay decides the place; key dates, questions of the day, people of the day and a bookmark. Not built: a share card (owner rule), the morning note (owner). |
+| 3.6 | On this day | 🟡 | In the tree: a year calendar and a short reading for the day. |
+| 4.1 | Person pages (letters + conversations in one timeline) | 🟡 | Alias table for spiritual vs. legal names. In the tree: 2,308 person pages (role words and misspellings are no person; the letters naming each person equal the page — 0 of 2,308 differ); talks per person counted as recordings. Next: the alias table; the owner decides whether a letter page may say where it was sent. |
 | 4.2 | Questions people asked Śrīla Prabhupāda | 🟡 | Now also the **Question atlas** (16,901 questions by year, kind and asker; live since 22:21; every figure checked against the data at 23:15; 16,885 in the digest rebuilt for release 15, each saying whose wording it is). In the tree: one switch over the three question lists; a talk page and a person page lead to their questions. Group similar questions. |
 | 4.3 | Correspondence network | 🟡 | The network and the person pages count every recipient of a shared letter; the letters list and its recipient filter still know only the first in release 14 (row 11.6) — in the tree they know every recipient, and the network keeps its view in the address and lists all its people for the keyboard. Later: reply chains. |
 | 5.1 | Sanskrit dictionary from all word-for-word pairs | 🟡 | English → Sanskrit reverse index; lemma grouping. |
 | 5.2 | Śloka index by first line | 🟡 | Skip "uvāca" lines; search any pāda. |
 | 5.3 | Forgiving search (`krsna` = `kṛṣṇa`, Devanagari input) | 🟡 | Re-test with the faster search (live since release 9). |
-| 6.1 | Instant search with filters | 🟡 | First search fixed (live since release 9): first results in ≈ 0.6–0.9 s on a calm machine, `?kind=` links 0.8–1.4 s (it was 3–6 s); counts no longer show whole-archive numbers while loading. Next: a place filter; measure signed in on the live site. |
+| 6.1 | Instant search with filters | 🟡 | First search fixed (live since release 9): first results in ≈ 0.6–0.9 s on a calm machine. In the tree, not yet released: the page counts from its own record table (a talk is one result), place and lens filters, "Exact words · Both · Close in meaning" in one box, a result opens at the sentence; the index rebuilt for release 15 (52,624 records, 08:19). Next: measure signed in on the live site. |
 | 6.2 | Serendipity (verse of the day, surprise me) | 🟡 | "Because you read…" later. |
 | 6.3 | Guided journeys (70 journeys) | 🟡 | Release 14 counts the second file of a recording as a separate talk (412 stops); in the tree every journey holds a recording once, and the place journeys are named "Śrīla Prabhupāda in …". Walk one end to end on a phone. |
 | 6.4 | **Search by meaning** | 🟡 | **Built (release 11; on talks and letters since release 13).** Runs in the reader's browser with a model trained on the corpus (no outside service). Measured: the right passage in the top 10 for 38.6 % of 3,464 questions vs 36.8 % for word search; thoughts in other words 21.3 vs 18.5; letters are better served by word search (said on the page). "Close in meaning" on every reading page. In the tree, not yet released: "Map by meaning" (`/meaning/map`), "No close passage" when nothing holds half the thought, one continuous excerpt, a result that opens at its passage and marks it, the index loaded at the first keystroke. Next: meaning inside the main search. |
@@ -102,14 +102,14 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | 8.3 | Carry-over between device and account | 🟡 | One full test with one account on two devices. |
 | 8.4 | Reading progress, bookmarks, notes, continue reading | 🟡 | Export to PDF; study groups later. |
 | 8.5 | Highlights and notes (added) | 🟡 | Test on a phone; keyboard route for the toolbar. |
-| 9.1 | Provenance (authority, original JSON, checksum, source commit) | 🟡 | "Report an issue with this text". |
-| 9.2 | Sync history ("What's new") | 🟡 | Needs the scheduled sync on GitHub (owner decision 4). |
+| 9.1 | Provenance (authority, original JSON, checksum, source commit) | 🟡 | "Report an issue with this text". In the tree: every figure on About, What's new, the source browser and Data files drawn from the data and tested; the source browser refuses unsafe addresses. Needs the owner: where "report a difference" goes. |
+| 9.2 | Sync history ("What's new") | 🟡 | Needs the scheduled sync on GitHub (owner decision 4). In the tree: the sync guard (`scripts/changelog.py check`, a release stage) and one record of both mirrors; a record of every changed path per sync (`public/index/changes/`). Still needs the scheduled sync on GitHub (owner decision 4). |
 | 9.3 | Permanent citation links | 🟡 | "Cite this" in academic formats. |
-| 9.4 | Open data | 🟡 | Decide what open data means for a locked site. |
+| 9.4 | Open data | 🟡 | Decide what open data means for a locked site. In the tree: every family of files on disk has its card (tested against the disk). |
 | 9.5 | Embeddable widgets | ⏸ | Built, on hold: an embed would show text outside the lock (owner decision 7). |
 | 10.1 | Phone-first, installable, offline reading | 🟡 | Offline reading under the lock fixed (21:05). Test on a real Android phone and iPhone. |
-| 10.2 | Fast on slow connections | 🟡 | The sign-in page no longer downloads the application (since release 8; from outside: 40 scripts ≈ 250 KiB, 7 fonts ≈ 343 KiB). The home page fetches 29 KiB of data at first instead of 626 (release 11). Left: fonts, framer-motion in the main chunk, the full Supabase client on the sign-in page (≈ 57 KiB; a gate-file decision). |
-| 10.3 | Accessible | 🟡 | An automated audit on every address, a keyboard-only walk, a screen reader. |
+| 10.2 | Fast on slow connections | 🟡 | The sign-in page no longer downloads the application (since release 8; from outside: 40 scripts ≈ 250 KiB, 7 fonts ≈ 343 KiB). The home page fetches 29 KiB of data at first instead of 626 (release 11). Left: fonts, framer-motion in the main chunk, the full Supabase client on the sign-in page (≈ 57 KiB; a gate-file decision). In the tree: the IAST letters in one small file per face (builder: 166 KB less on a cold reading page). |
+| 10.3 | Accessible | 🟡 | An automated audit on every address, a keyboard-only walk, a screen reader. In the tree: focus never hidden under the header or the tab bar, selected options marked by more than colour (also in forced colours), links in sentences underlined, an accessibility check (`scripts/qa/a11y.mjs`). Still: a screen reader. |
 | 10.4 | Link previews | ⏸ | On hold: would reveal content of a locked site (owner decision 7). |
 | 10.5 | Search-engine pages | ⏸ | Built (31,475 pre-rendered pages), on hold for the same reason. |
 
@@ -123,9 +123,9 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | Themes over time (`/knowledge/time`) | 🟡 | New in release 8: what each year holds, subject areas rising / steady / fading, concepts that rose and fell, compare up to five concepts. 34 scripted checks in three themes and two widths. |
 | Stage 3 ↔ stage 4 coverage for every file ("Extraction coverage") | ✅ data · ✅ pages | The owner's request: every text shows whether its knowledge file exists and links to it, with summary statistics per collection. Since release 9 the marker is one quiet line from the real index ("Knowledge file: extracted · 21 concepts · File and status →"), and every number on the coverage pages was checked against the tables. |
 | Talks, letters, books library, home page, About | 🟡 | Talks, letters, people, time and place, journeys, explore and My Atlas finished against the design review (23:37, release 9); talk transcripts open the verses they quote. The home page was lightened: 29 KiB of data at first load instead of 626 (speed builder, step 2; release 11). |
-| Access lock: sign-in (Google, e-mail link), approval, administrators' page, server lock | ✅ lock · 🟡 flows | The lock is verified from outside after every release. Not yet tried live: a second person waiting/approved/blocked; e-mail sign-in. |
-| Design system and written design rules | 🟡 | Rules adopted after a full review (`docs/DESIGN_RULES.md`); being applied page by page. |
-| Release tooling, lock test suites, operations scripts | ✅ | In the repository; used for every release since release 7; since release 9 it also runs the behaviour tests. |
+| Access lock: sign-in (Google, e-mail link), approval, administrators' page, server lock | ✅ lock · 🟡 flows | The lock is verified from outside after every release. Not yet tried live: a second person waiting/approved/blocked; e-mail sign-in. In the tree, not yet released (lock-server): the server check fails closed, takes the pass from header or cookie, limits refused sign-ins, and gives a data address opened by a person a short refusal page; the server suite has 162 checks (56 before). Prepared for the owner to apply: database rules `docs/owner/0005_lock_rules.sql` (tested: 100 checks; without it 59 faults). |
+| Design system and written design rules | 🟡 | Rules adopted after a full review (`docs/DESIGN_RULES.md`); being applied page by page. In the tree: the shell (Back returns to the row left, one tab lit per page, menu name = heading, 44 px frame on phones, the reading mode that hides header and tab bar), global styles (no smooth window scroll, focus not hidden, a control colour of 3:1, underlined links in sentences, a smaller diacritics font), and design-rule, accessibility and speed checks with baselines that may only go down. |
+| Release tooling, lock test suites, operations scripts | ✅ | In the repository; used for every release since release 7; since release 9 it also runs the behaviour tests. The audit build adds the release stages sync guard, data verify, links, fidelity and database rules; a shallow-clone guard; `release.json` per run; a stricter `verify_live.sh` and a live watch on GitHub every two hours (not yet run). |
 | Hand-over records (`HANDOFF.md`, `CLAUDE.md`, this report) | 🟡 | Written so that a new session continues from the repository alone; not yet proven by any session but the one that wrote them (tracker 17.8 has the test that would prove it). |
 
 ## 4. The last wave of builders (22:20 – 00:45 UTC): all finished

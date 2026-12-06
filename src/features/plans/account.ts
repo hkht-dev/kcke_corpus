@@ -95,8 +95,12 @@ export async function syncContinue(uid: string, pull: boolean, check: () => void
       useAccountPlaces.setState({ devices });
     }
     const doc = readDoc(rows.find((r) => r.item_id === PLANS_ROW));
-    if (doc) usePlans.getState().takeRemote(doc);
-    else if (read && (usePlans.getState().plans.length || Object.keys(usePlans.getState().gone).length)) usePlans.setState({ dirty: true });
+    const p = usePlans.getState();
+    if (doc) p.takeRemote(doc);
+    // the account held the plans and holds them no more: deleted there ("Delete my data" on another device), unless
+    // they were changed here since — then they are sent again, as new
+    else if (p.held && !p.dirty) p.reset();
+    else if (p.plans.length || Object.keys(p.gone).length) usePlans.setState({ dirty: true, held: false });
   }
   // this device's places
   const mine = deviceRow(uid);

@@ -55,7 +55,7 @@ export default [
         await page.locator('nav[data-shell="tabbar"] a[href="/lectures"]').click();
       } else {
         t.step("header menu Talks & Letters → Talks");
-        await page.locator("header").getByRole("button", { name: /^Talks( & Letters)?$/ }).first().click();
+        await page.locator("header").getByRole("button", { name: /^Talks( & Letters)?\b/ }).first().click();
         await page.locator('header a[href="/lectures"]').first().click();
       }
       await heading(page, /^Talks$/, "the Talks page");

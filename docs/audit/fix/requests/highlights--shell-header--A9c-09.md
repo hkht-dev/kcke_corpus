@@ -12,3 +12,11 @@ so `useReducedMotion` goes too. Example: `src/components/shell/DisplayMenu.tsx` 
 
 Check: no `framer-motion` import left; `grep -l framer <dist>/assets/index-*.js <dist>/assets/Site-*.js` empty once
 all five owners are done.
+
+**Follow-up from shell-header, 6 Dec 2026, 08:54 UTC — still open, and now one of the last two.** `Layout.tsx` no longer
+imports framer-motion (its `MotionConfig` is replaced by `shell/motion.ts`, which fetches the library only for a reader
+who asked for less motion and then makes every framer animation instant). design-ui, shared-text and JourneyBar are
+done. What still pulls framer-motion (≈ 58 KB gzip: the `proxy`, `animate`, `AnimatePresence` chunks) into the
+script every page loads: `SelectionToolbar.tsx` (mounted by `Layout`) and `Home.tsx`/`FrontDoor.tsx` (statically in
+`Site` through `features/home/routes.tsx`; asked of home-journeys-network). The CSS pattern above stands; no
+`useReducedMotion` is needed (index.css covers CSS transitions).

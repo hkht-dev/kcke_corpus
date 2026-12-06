@@ -9,6 +9,7 @@
  * from memory and `useStorageHealth` says so, so that the page can tell the reader.
  */
 import { create } from "zustand";
+import { ACCOUNT_KIND } from "@/features/plans/kind";   // plans (U9): rows of saved_items that are not bookmarks
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 
 /* ------------------------------------------------------------------ storage that never throws */
@@ -371,7 +372,7 @@ function cleanSaved(v: unknown): SavedItem[] {
   for (const r of v) {
     if (!isObj(r)) continue;
     const kind = typeof r.kind === "string" ? r.kind.trim() : ""; const id = typeof r.id === "string" ? r.id : "";
-    if (!kind || !id || kind.length > 60 || id.length > 300) continue;
+    if (!kind || !id || kind.length > 60 || id.length > 300 || kind === ACCOUNT_KIND) continue;
     const k = savedKey(kind, id);
     if (have.has(k)) continue;
     have.add(k);
@@ -666,6 +667,8 @@ export const DEVICE_TRACES: { key: string; what: string }[] = [
   { key: "vani-talk-pos", what: "the passage you reached in each talk" },
   { key: "vani-journeys", what: "the stops you visited on guided journeys" },
   { key: "vani-palette-recent", what: "the pages you last opened from quick search" },
+  { key: "vani-continue", what: "where you stopped on your other devices, as last read from your account" },   // plans (U9)
+  { key: "vani-plans", what: "your reading plans (they are also kept in your account)" },   // plans (U9)
 ];
 
 /* ------------------------------------------------------------------ a last resort for the error screen */

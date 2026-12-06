@@ -68,8 +68,8 @@ The file: **`docs/owner/0005_lock_rules.sql`**. What it changes:
   person is blanked in the history and taken off the allow-list;
 - "Delete my data" also clears the name the sign-up stored in the profile.
 
-Tested: `bash supabase/tests/test_rules.sh` — every migration twice, made-up people, 111 checks on a throwaway
-PostgreSQL 16, **111 passed**; the same checks on 0001–0004 alone fail 61 times (the faults the audit found,
+Tested: `bash supabase/tests/test_rules.sh` — every migration twice, made-up people, 119 checks on a throwaway
+PostgreSQL 16, **119 passed** (6 Dec, 08:52 UTC); the same checks on 0001–0004 alone fail 61 times (the faults the audit found,
 among them "two administrators remove each other → 0 administrators").
 
 Order rule: the files apply in order, 0001 to the newest. If an older file is ever run again (0001–0004), run every

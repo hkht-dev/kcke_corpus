@@ -23,3 +23,15 @@ starting:opacity-0` (both bars, the stop bar and the "back to the stop" bar), an
 (scratch build): the bar's opacity 0.79 → 1 as it arrives, the ring's offset 0.997 → 0.746 after 5 s (a quarter of
 20 s); behaviour tests 6.3-journey-bar/-focus pass. `Home.tsx` and `FrontDoor.tsx` still import framer-motion (the
 optional part — not done).
+
+**Follow-up from shell-header, 6 Dec 2026, 08:54 UTC — the Home part is no longer optional.** Measured on a build of the
+present tree with `SelectionToolbar` taken out of `Layout` (scratch copy): `Site-*.js` still imports the framer-motion
+chunks statically (`proxy` 48.8 KB, `animate` 7.1 KB, `AnimatePresence` 2.4 KB gzip), and the only remaining chain is
+`features/home/routes.tsx` → `Home.tsx` (and `FrontDoor.tsx`) → framer-motion, because the landing page ships in the
+entry chunk. Either of these ends it:
+1. `Home.tsx` and `FrontDoor.tsx` without framer-motion (CSS `starting:` / `.rise-in` in index.css; the reduced-motion
+   rule there covers them), or
+2. `routes.tsx`: `const Home = lazy(() => import("./Home"))` — the home page then waits for its own chunk on first paint
+   (worse for the landing page; option 1 is better).
+Check: `grep -l framer <dist>/assets/Site-*.js <dist>/assets/index-*.js` empty once highlights (`SelectionToolbar`) is
+done too. The frame keeps reduced motion for every page that still animates with framer (`shell/motion.ts`).
