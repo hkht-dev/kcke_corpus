@@ -178,7 +178,7 @@ export default function PlacesPage() {
                     <div role="rowheader" className="min-w-0 flex-1 truncate">
                       {/* a country among others narrows the list to itself (the filter field and the address say so) */}
                       {groups.length > 1 && g.country !== NO_COUNTRY
-                        ? <button type="button" onClick={() => { setQ(g.country); writeQ(g.country); }} title={`Only the places in ${g.country}`} className="font-semibold text-ink underline-offset-4 hover:text-accent hover:underline focus-visible:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{g.country}<span className="sr-only">: show only its places</span></button>
+                        ? <button type="button" onClick={() => { setQ(g.country); writeQ(g.country); }} title={`Only the places in ${["UK", "USA", "Netherlands", "Philippines"].includes(g.country) ? "the " : ""}${g.country}`} className="font-semibold text-ink underline-offset-4 hover:text-accent hover:underline focus-visible:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{g.country}<span className="sr-only">: show only its places</span></button>
                         : <span className="font-semibold text-ink">{g.country}</span>}
                       {" "}<span className="text-xs tabular-nums text-muted">· {nf(g.rows.length)} {g.rows.length === 1 ? "place" : "places"}</span>
                     </div>

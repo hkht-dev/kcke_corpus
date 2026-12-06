@@ -80,3 +80,30 @@ finding it belongs to. Small edits; take the wording as a suggestion.
 16. **Row 17.7 / 17.8** (A10d-25, A10d-26, U17): doctor.sh, check_handoff.py, `releases/<n>.json`; row 17.1 (A10a-02,
     A10a-20): the links stage and its map; row 12.6 (A8b-23, U13): the live watch every two hours; row 12.8 (A15-17):
     the edge check script exists, the result is not recorded yet.
+
+---
+
+**Answer from docs-records, 6 Dec 2026, 07:23 UTC.** Each item checked against the scripts and workflows, not against
+this file:
+1. HANDOFF §4.2: the stages in order, without counts (sync guard … commit + push v-atlas, record `WORK_DIR/release.json`).
+2. §4.2 step 3: what `verify_live.sh` now fails on, and `verify_live.sh -` after a publication by hand.
+3. §4.2: a "Going back" paragraph (command, where the commit is found, own tests and data pin, what does not go back,
+   Lovable's history untried; RELEASING §5a).
+4. §3 step 1: the shallow-clone stop and its repair.
+5. §3: "First: `bash scripts/ops/doctor.sh`" with `check_handoff.py` (run at 07:18: all 125 names in HANDOFF exist —
+   after one repair: `public/index/privacy.json` is written only by the first sync with the check, so HANDOFF now names
+   it as `privacy.json` in `public/index/`).
+6. and 13. §4.1: NOT COMMITTED / NOT PUSHED, the merge on a refused push, the `Type-check:` line and the log command.
+7. §4.2 step 6: `"release_json"` and `releases/<n>.json`; §2 has rows for `.github/workflows/` and `releases/`.
+8. Tracker 17.9: 6.4 struck, the phone run done (default; `FLOWS_MOBILE=0` skips).
+9. and 16. Tracker 17.3 (app checks on GitHub), 17.7 (doctor, check_handoff, edge_check, links, release.json,
+   releases/, both workflows — neither had run by 07:17), 17.1 (links: run at 07:19, 865,367 references, 111 broken —
+   person links of `public/kg/asked/` (21:11, 5 Dec) to people the people index of 06:58 no longer lists; a release
+   would stop at "links" until the digest is regenerated), 12.6 (the live watch; first scheduled run ≈ 08:17), 12.8
+   (edge check, not yet run).
+10. §3 step 7 and §4.3: the watch prints what changed per folder.
+11. §4.2: `FIDELITY_SKIP`, flaky flows, `EXTRA_CHECKS`.
+12. §4.2 steps 3–5: `PRIVATE_REPO`, liveprobe daily on GitHub, edge check as step 5 (not yet run).
+14. §8: (a) is item 1; (b) new item 16 (test runner and ESLint); (c) new item 17 (back-ups) — also in the tracker's
+    open decisions and STATUS §6.
+15. §2 layout rows and a §9 bullet on what GitHub runs (and when; results on GitHub only).

@@ -119,7 +119,9 @@ Settings, all optional except the first:
 | `COMMIT_TRAILER` | none | extra lines for the end of the commit message in the Lovable repository |
 | `SMOKE_CONCURRENCY` | `3` | how many pages the smoke test opens at once |
 | `LOVABLE_BRANCH` | `main` | the branch Lovable builds; the clone must be on it |
-| `TESTS_FROM` | `commit` | `commit`: the tests (`scripts/qa`) and the lock suites (`scripts/release/test_server_lock.sh`, `locktest.sh`) of the released commit, run against this repository's data folders — an earlier commit is tested with its own address list, flows and lock checks (a commit without lock suites: those of the working folder, and the run says so). `tree`: the tests of the working folder (when an earlier commit's own tests are broken) |
+| `TESTS_FROM` | `commit` | `commit`: the tests (`scripts/qa`) and the lock suites (`scripts/release/test_server_lock.sh`, `locktest.sh`) of the released commit, run against the data the release ships (a data folder of the working folder that differs from the data commit is exported from that commit into `WORK_DIR/tests`) — an earlier commit is tested with its own address list, flows, lock checks and data (a commit without lock suites: those of the working folder, and the run says so). `tree`: the tests of the working folder (when an earlier commit's own tests are broken) |
+| `DATA_CHECK` | `1` | `0` skips the data check (say why in the release notes) |
+| `DATA_VERIFY` | `0` | `1`: the data check also rebuilds index, songs, graph and coverage beside the data and compares them file by file (`scripts/build_all.py --verify`, about ten minutes; its scratch copy goes into `WORK_DIR`). A list instead of `1` names the builders: `index,songs,graph,coverage,kg` adds the knowledge layer (about 25 minutes more) |
 | `LINKS` | `1` | `0` skips the links check (say why in the release notes) |
 | `FIDELITY` | `1` | `0` skips the fidelity checks (say why in the release notes) |
 | `DB_RULES` | `1` | `0` skips the database rules (where PostgreSQL 16 is missing; say why) |
@@ -142,7 +144,9 @@ WORK_DIR/
   src/            the exported commit, without the data folders
   dist/           its production build
   tests/          the tests of the commit (TESTS_FROM=commit): its scripts/qa and scripts/release copied, every
-                  other file of the commit linked, and this repository's data folders linked in
+                  other file of the commit linked; the data folders linked from this repository where they are as in
+                  the data commit, exported from the data commit where they differ (up to the folder's size — e.g.
+                  6 GB for data/stage4 after a source sync)
   links/          map.json: what links to what, what nothing links to, every broken reference
   fidelity/       one folder of reports per fidelity check
   smoke/          report.json of the smoke test;  smoke-looks/  the same for the looks pass
@@ -172,6 +176,7 @@ The release stops at the first stage that fails.
 | export | the commit is on the pushed branch, and everything the build needs is in it. The export is the whole commit without the five data folders, so a file that exists only in your working folder is missing here | anything about the data: it is not exported |
 | typecheck | `tsc --noEmit` passes on the export; the committed globe module (`src/features/timeplace/vendor/globe-gl.js`) is made from the installed globe packages (`scripts/vendor/globe_gl.mjs --check`) | — |
 | build | the production build of the export succeeds (`vite build`, without prerendering) | this is the plain app of this repository, not the bundle Lovable serves |
+| data check | the data that is shipped is not older than what it is made from: no generator's script, reviewed list or mirror changed since its data was made (`scripts/build_all.py --check` of the commit, on the data commit's files; a second, nothing run). With `DATA_VERIFY=1`, also that rebuilding index, songs, graph and coverage gives the committed files byte for byte (`--verify`) | without `DATA_VERIFY`, that the data is what the scripts make — only that nothing changed since it was made. kgcensus and kgdoc write nothing shipped: their staleness is a note |
 | links | every reference in the data leads to something that exists — talks, letters, verses and segments named by the indexes; the knowledge layer's sources, claims and concepts; people, places, days, songs (`scripts/qa/links.py`, about 800,000 references, no browser, under a minute). It writes the map of what links to what (`WORK_DIR/links/map.json`) | a link drawn by the app's own code (a route that does not exist); concept chips of an older digest without the `rec` mark (counted as not checked) |
 | fidelity | every check in `scripts/qa/fidelity/` passes: the text a page shows is the text of the source file, word for word (section 6) | texts no check covers yet |
 | db rules | `supabase/tests/test_rules.sh` of the commit: on a throwaway PostgreSQL 16 (its own temporary folder, a socket, no TCP port) the migrations are applied twice to a stand-in for Supabase, then what a waiting, blocked, approved, anonymous and administrator person may do is checked, including two administrators acting at the same moment (100 checks, about 50 s) | the real Supabase: its own roles, its auth service and Lovable Cloud's settings. Needs PostgreSQL 16 (`PG_BIN`); where it is missing, `DB_RULES=0` (say why) |
@@ -182,7 +187,7 @@ The release stops at the first stage that fails.
 | lovable build | the tree that will be pushed builds with `bunx vite build`, with the clone's own `.env` | Lovable's own build: Lovable builds the pushed commit again when you publish |
 | lovable typecheck | `bunx tsc --noEmit` passes in the clone (Lovable's build does not run it) | — |
 | server lock | on the server bundle of that build, the checks of `test_server_lock.sh` with `curl` (162 on 6 Dec, about a minute): pages stay reachable, data is refused without a pass, a session is opened only for an approved person, data is served with a pass, forged passes are refused (section 6) | see the limits below |
-| browser lock | in Chromium, 58 checks with the pass cookie and 7 in a browser that drops it: what a signed-out, waiting, blocked, approved and administrator reader sees and can load (section 6); and ten core behaviour flows as an approved reader behind the lock | see the limits below |
+| browser lock | in Chromium, 67 checks with the pass cookie and 7 in a browser that drops it: what a signed-out, waiting, blocked, approved and administrator reader sees and can load (section 6); and ten core behaviour flows as an approved reader behind the lock | see the limits below |
 | commit + push | the Lovable repository has the release | that the site changed: publish, then check from outside (section 5) |
 
 **Why the browser stage builds a second time.** The address of the login backend is built into the pages. A browser
@@ -273,8 +278,10 @@ When a release is wrong and the earlier one was right:
    or the Lovable repository's history — every release commit says `Synced from <owner>/kcke_corpus@<app commit>
    (data <data commit>)`: `git -C ../v-atlas log --grep 'Synced from' -5 --format='%h %ad %s%n  %b'`.
 2. **Release it again**: `LOVABLE_DIR=../v-atlas bash scripts/release/release.sh "revert: back to release <n>"
-   <app commit>`. Every stage runs with the tests of that commit (`TESTS_FROM=commit`), so addresses and flows added
-   since are not looked for. The data pin goes back with it: the newest data commit up to that app commit. The
+   <app commit>`. Every stage runs with the tests of that commit (`TESTS_FROM=commit`) — its addresses, flows, data
+   check and lock suites; checks added since are not looked for — on the data that release ships: the data pin goes
+   back with it (the newest data commit up to that app commit), and the data folders that changed since are exported
+   from that data commit for the tests (`WORK_DIR/tests`). The
    release is a new commit in the Lovable repository on top of the wrong one — history is never rewritten there.
 3. **Publish and check** as above (section 5), and record it.
 
@@ -323,20 +330,21 @@ reader's rows.
 | Forged and broken passes | 12 | another user id, a later expiry, a changed signature, a truncated, empty, random or wrong-version pass, a login token used as a pass (in the header and as `Bearer`), an expired pass, a pass signed with another secret → 401; a pass made by a second implementation of the documented format → 200 |
 | Sign-out and other methods | 3 | `DELETE` clears the cookie; `PUT` on the session and `POST` on a data file → 405 |
 
-**Browser suite** — `scripts/release/e2e_lock.cjs`, 58 checks, with the pass cookie.
+**Browser suite** — `scripts/release/e2e_lock.cjs`, 67 checks, with the pass cookie.
 
 | Group | Checks | What is checked |
 | --- | --- | --- |
-| Signed out | 8 | a deep link shows the landing page, not the verse; no data request leaves the browser; no page error; clean console; a data request made by hand is refused; the sign-in page names nothing inside and carries the privacy note; a deep link comes back with its #fragment after sign-in; words carried in a sign-in link's address are not shown |
-| Waiting | 4 | the waiting screen; no data served; no page error; no promise of approval, and whom to tell |
+| Signed out | 9 | a deep link shows the landing page, not the verse; no data request leaves the browser; no page error; clean console; a data request made by hand is refused; the sign-in page names nothing inside and carries the privacy note; a deep link comes back with its #fragment after sign-in; words carried in a sign-in link's address are not shown; inside an embed frame, one line that leads to the site — nothing inside, no data |
+| Waiting | 5 | the waiting screen; no data served; no page error; no promise of approval, and whom to tell; "Withdraw my request" asks first, then removes the request — or, while the database cannot (owner's update 0005 not applied), says so quietly, without an error |
 | Blocked | 3 | the blocked screen; no data served; no page error |
-| Approved | 13 | the app renders and loads data; requests carry the pass header; the session is opened once or twice, not for every request; no page error; clean console; the pass cookie is set and HttpOnly; the note kept for offline use holds no address and no role; a verse page renders; search returns results (it waits up to 20 seconds and prints the time); every request for the search index succeeds; the cookie alone opens data; `/me` has a sign-out control |
+| Approved | 13 | the app renders and loads data; requests carry the pass header; the pass is asked for once on a page load; no page error; clean console; the pass cookie is set and HttpOnly; the note kept for offline use holds no address and no role; a verse page renders; search returns results (it waits up to 20 seconds and prints the time); every request for the search index succeeds; the cookie alone opens data; `/me` has a sign-out control |
 | Sign-out | 5 | back at the landing page; the pass cookie is gone; data is refused again; no return address is left; reading places and recent pages are gone from the device |
 | Outages | 4 | database down while the device remembers an approval → "cannot verify", not the app; database never answers → "cannot verify" with Retry and Sign out; token refused → renewed once, then the sign-in page says the sign-in ran out; a stored sign-in that ran out → the sign-in page says so |
 | Administrator | 4 | the waiting request is listed; the people tab lists everyone; no page error; clean console |
 | Deciding | 7 | refusing a request asks first; Enter in the reason field confirms; "Move back to waiting" puts the person back and the focus stays on the page; a lost connection is told in a plain sentence; an address already listed is reported as unchanged; a role taken away closes the page; no page error |
 | Administrator layout | 2 | the Access page is as wide as My Atlas; at 375 pixels the four tabs fit, controls are 44 pixels and text 12 pixels or more |
-| Ordinary reader | 1 | the access page refuses |
+| Other decisions | 6 | "Make admin" and "Remove admin"; "Block…" says what blocking does (15 minutes; 30 days offline) and takes a reason, "Restore access" undoes it; an address pre-approved, then taken off the list; the history shows those decisions; "Remove…" is asked first and, while the database cannot remove people, says so quietly and keeps the lists; the header counts the waiting requests |
+| Ordinary reader | 2 | the access page refuses ("Administrators only" on the screen); a reader blocked while reading sees "switched off" at the page's next check, and data is refused from then on |
 | Phone | 3 | the landing page does not scroll sideways at 390 pixels; its controls are 44 pixels and its text 12 pixels or more; the e-mail card by keyboard |
 | Approving | 3 | approving empties the waiting list; no page error; the person approved a moment ago gets in |
 | Blocked, then restored | 1 | the open blocked screen lets the person in by itself once access is restored |
@@ -348,7 +356,7 @@ the cookie, as an embedded preview does when the browser refuses third-party coo
 | --- | --- | --- |
 | The app | 2 | it renders; a request without the header is refused, which shows that the cookie really is gone |
 | Search | 3 | it returns results (waits up to 20 seconds, prints the time); every request for the search index carries the header and succeeds; Pagefind did not start a worker |
-| Clean | 2 | no page error; clean console |
+| Clean | 2 | no page error; clean console — the one refusal allowed is the probe's own request without the header, by its address |
 
 **Flows behind the lock** — between the two suites, while the first harness and its mock still run, `locktest.sh`
 runs ten core behaviour flows of `scripts/qa/flows.mjs` as the approved reader (`--signin approved`: a talk at a
@@ -487,6 +495,9 @@ Look at the `RESULT:` line first, then at the log it names.
 | `the smoke test failed: N of M pages passed` | one address has an error | the lines above the result name it; `WORK_DIR/smoke/report.json` has the details. One address alone: `node scripts/qa/smoke.mjs --base <address> --only /verse` against a running copy |
 | the same, with `"notFound":true` for a page that plainly shows its own heading | seen once (`/knowledge/instructions`), not seen again in four repeats. The likely cause: the smoke test takes words such as "404" in the first lines of a page for the "not found" page, and a page that shows an entry chosen at random can contain them (talks of April 1974 have names that begin with `7404`) | run again. If it comes back, the cure belongs in `scripts/qa/smoke.mjs`: recognise the "not found" page by a mark of its own, not by words in the text |
 | `is made in … but could not be pushed` | the commit exists in the Lovable clone; the push failed four times | run the release again — it tests what is there and pushes it — or push by hand with the command in the message |
+| `the data is older than what it is made from: <builders>` | a generator's script, reviewed list or mirror changed after its data was made, and the data was not made again | `LOCK_DIR=… bash scripts/ops/with_data_lock.sh python3 scripts/build_all.py`, save, push, release again (`docs/DATA_PIPELINE.md`). Only when the stale data is known to be harmless: `DATA_CHECK=0`, with the reason in the notes |
+| `the data is not what the scripts make of the mirrors` (`DATA_VERIFY`) | a committed data file was changed by hand, or a generator is not repeatable | the log lists the files that differ; regenerate as above, or tell the owner of that generator |
+| `could not export <folder> of data commit …` | the tests needed the data commit's version of a folder and `git archive` or `tar` failed — usually a full disk (`data/stage4` is 6 GB) | free space in `WORK_DIR`'s disk, or set `WORK_DIR` elsewhere |
 | `Playwright cannot start Chromium` | Playwright or its browser is not installed where Node finds it | section 2 |
 | the rehearsal left changed files in the Lovable clone | that is what `PUSH=0` is for: you can look at them | the next release continues from there. To put them aside: `git -C ../v-atlas stash --include-untracked` |
 
@@ -507,6 +518,7 @@ Look at the `RESULT:` line first, then at the log it names.
 | `scripts/qa/links.py`, `scripts/qa/links_known.json` | the links check, and the known faults of the source it reports as known |
 | `scripts/qa/fidelity/` | the fidelity checks (section 6) |
 | `scripts/changelog.py check` | the sync guard |
+| `scripts/build_all.py --check`, `--verify` | the data check (index-a's generator runner) |
 | `scripts/vendor/globe_gl.mjs --check` | is the committed globe module made from the installed packages? |
 | `scripts/ops/verify_live.sh`, `scripts/qa/liveprobe.cjs` | the check from outside, and the signed-out real browser |
 | `scripts/ops/edge_check.js` | pasted into the browser console, signed in: what only the real host shows (section 5) |

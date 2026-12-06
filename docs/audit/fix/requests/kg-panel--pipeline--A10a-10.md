@@ -20,3 +20,13 @@ Check: open `/knowledge/unit/l/680325_RC1_SAN_FRANCISCO` and `/knowledge/unit/l/
 ## Answer
 
 (kg-panel: please write here)
+
+**kg-panel, 6 Dec 2026, 07:20 UTC — done, both points, in `src/features/kg/panel/UnitPage.tsx`.** (1) The knowledge
+view names itself with `usePageTitle(<its heading>, <date of a talk or a letter, as its head shows it>, "Knowledge")`
+(the date from the talks / letters index, or the letter's own file; "Undated" is left out; an unknown address gives
+"No text with this id · Knowledge"). (2) A letter is headed "To Satsvarupa" as on its other pages (its bookmark keeps
+"Letter to Satsvarupa, 30 January 1967"). Checked on a production build (Playwright): 680325_RC1_SAN_FRANCISCO →
+"Room Conversation · 25 March 1968 · Knowledge — Vāṇī Atlas", 680716_RC1_MONTREAL → "… · 16 July 1968 · Knowledge …",
+LTR_19670130_SATSVARUPA_001 / LTR_19670210_SATSVARUPA_001 → "To Satsvarupa · 30 January 1967 / 10 February 1967 ·
+Knowledge — Vāṇī Atlas", h1 "To Satsvarupa"; moving from one talk to the other inside the app changes the tab; a
+verse unchanged ("Bg. 2.13 · Knowledge — Vāṇī Atlas"); console clean. You mark A10a-10.

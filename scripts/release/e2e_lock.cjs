@@ -1,5 +1,5 @@
 // The locked site in a real browser: the built server bundle (lock on) under harness.mjs + the mock login backend.
-// 58 checks. Normally run by locktest.sh, which builds a copy of the Lovable tree against the mock and starts both.
+// 67 checks. Normally run by locktest.sh, which builds a copy of the Lovable tree against the mock and starts both.
 //
 //   node scripts/release/e2e_lock.cjs [base=http://127.0.0.1:4853]
 //     MOCK=<address of mock_login_backend.mjs>   default http://127.0.0.1:4852 (the build under test must point at it)
@@ -11,6 +11,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:4853';
 const MOCK = process.env.MOCK || 'http://127.0.0.1:4852';
 const OUT = process.env.SHOTS_DIR || require('path').join(require('os').tmpdir(), 'vani-release', 'shots');
 require('fs').mkdirSync(OUT, { recursive: true });
+// screenshots are for looking at, not checks: one that a busy machine cannot take in time is skipped (.catch)
 // where the login library keeps the session: "sb-<first label of the backend's host name>-auth-token" (127.0.0.1 → sb-127-auth-token)
 const STORAGE_KEY = `sb-${new URL(MOCK).hostname.split('.')[0]}-auth-token`;
 // made-up people of the mock; "down" (the database answers 500), "slow" (it never answers) and "expired" (it refuses the
@@ -75,7 +76,7 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
   // 1. signed out
   { const { ctx, page, net, errs, cons } = await open(browser, null, '/verse/BG_2_13');
     const body = await text(page);
-    await page.screenshot({ path: OUT + '/1-signed-out.png' });
+    await page.screenshot({ path: OUT + '/1-signed-out.png' }).catch(() => {});
     t('signed out: landing shown, not the verse', /sign in|continue with|request access|approved/i.test(body) && !/dehino|embodied/i.test(body), body.slice(0, 140));
     t('signed out: no data request leaves the browser', data(net).length === 0, JSON.stringify(data(net).slice(0, 4)));
     t('signed out: no page errors', errs.length === 0, errs.join(' | '));
@@ -105,21 +106,52 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     t('signed out: a sign-in link\'s own words are not shown', !/send your password/i.test(body) && !!said && !/error_description/.test(page.url()), said ?? body.slice(0, 160));
     await ctx.close(); }
 
+  // 1d. a passage embedded in someone else's page, signed out: one line that leads to the site — nothing inside, no data
+  { const { ctx, page, net, errs } = await open(browser, null, '/embed/verse/BG_2_13');
+    const w = await waitText(page, /private library/i, 15000);
+    const all = await page.evaluate(() => document.body.textContent.replace(/\s+/g, ' '));
+    const link = await page.getByRole('link', { name: /open vāṇī atlas/i }).first().getAttribute('href', { timeout: 5000 }).catch(() => null);
+    const hit = all.match(INSIDE);
+    t('signed out, in an embed frame: one line that leads to the site — nothing inside, no data', w.took >= 0 && link === '/' && !hit && data(net).length === 0 && errs.length === 0, `${(all.match(/[^.]*private library[^.]*\./i)?.[0] ?? all.slice(0, 100)).trim()} · link ${link}${hit ? ` · found "${hit[0]}"` : ''} · ${data(net).length} data requests`);
+    await ctx.close(); }
+
   // 2. pending
   { const { ctx, page, net, errs } = await open(browser, 'pending', '/');
     const body = await text(page);
-    await page.screenshot({ path: OUT + '/2-pending.png' });
+    await page.screenshot({ path: OUT + '/2-pending.png' }).catch(() => {});
     t('pending: waiting screen', /wait|approval|pending|review/i.test(body) && !/Most cited/i.test(body), body.slice(0, 160));
     t('pending: no data served', data(net).every((n) => n.s === 401) , JSON.stringify(data(net).slice(0, 4)));
     t('pending: no page errors', errs.length === 0, errs.join(' | '));
     t('pending: no promise of approval, and whom to tell', !/will approve/i.test(body) && /look at your request/i.test(body) && /person who invited you/i.test(body), body.slice(0, 200));
     await ctx.close(); }
 
+  // 2b. "Withdraw my request" (A8b-13) is asked first. The live database cannot do it until the owner applies update 0005:
+  //     then the screen says so quietly — never as an error — and offers it no more. A database that can (the mock with
+  //     MOCK_MIGRATION_0005=1) removes the request, and the person lands on the sign-in page with a sentence saying so.
+  { const { ctx, page, errs } = await open(browser, 'pending', '/');
+    const calls = async () => ((await (await fetch(MOCK + '/__log')).json().catch(() => [])) || []).filter((l) => l === 'POST /rest/v1/rpc/delete_my_account').length;
+    const opener = page.getByRole('button', { name: /^withdraw my request$/i });
+    await opener.waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
+    await opener.click({ timeout: 5000 }).catch(() => {});
+    const asked = await waitText(page, /your request and your e-mail address are removed/i, 10000);
+    const before = await calls();
+    await page.getByRole('button', { name: /^withdraw the request$/i }).click({ timeout: 5000 }).catch(() => {});
+    const end = await waitText(page, /not possible here yet|has been withdrawn/i, 20000);
+    const after = await calls();
+    const quiet = /not possible here yet/i.test(end.body);
+    const alerts = await page.locator('[role="alert"]').count();
+    const offered = await page.getByRole('button', { name: /^withdraw my request$/i }).count();
+    await page.screenshot({ path: OUT + '/2b-withdraw.png' }).catch(() => {});
+    t('pending: "Withdraw my request" asks first, then removes the request — or says quietly that it is not possible yet', asked.took >= 0 && after === before + 1 && end.took >= 0 && alerts === 0 && errs.length === 0
+      && (quiet ? offered === 0 && /your request has been received/i.test(end.body) : /continue with google|sign in/i.test(end.body)),
+      `asked ${asked.took >= 0} · sent ${after - before} · ${quiet ? 'not possible yet, no longer offered ' + (offered === 0) : 'withdrawn, signed out'} · alerts ${alerts} — ` + (end.body.match(/(Withdrawing a request is not possible here yet|Your request has been withdrawn)[^.]*\./i)?.[0] ?? end.body.slice(0, 120)).trim());
+    await ctx.close(); }
+
   // 3. blocked — its tab stays open: access is restored now, and the end of this run checks that it let them in by itself
   const blockedTab = await open(browser, 'blocked', '/letters');
   { const { page, net, errs } = blockedTab;
     const body = await text(page);
-    await page.screenshot({ path: OUT + '/3-blocked.png' });
+    await page.screenshot({ path: OUT + '/3-blocked.png' }).catch(() => {});
     t('blocked: blocked screen', /switched off|blocked|no longer|not allowed|removed/i.test(body) && !/recipients/i.test(body), body.slice(0, 160));
     t('blocked: no data served', data(net).every((n) => n.s === 401), JSON.stringify(data(net).slice(0, 4)));
     t('blocked: no page errors', errs.length === 0, errs.join(' | '));
@@ -129,12 +161,15 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
   // 4. approved
   { const { ctx, page, net, errs, cons } = await open(browser, 'approved', '/');
     const body = await text(page);
-    await page.screenshot({ path: OUT + '/4-approved-home.png' });
+    await page.screenshot({ path: OUT + '/4-approved-home.png' }).catch(() => {});
     t('approved: the app renders', /Most cited|VERSES|Verse of the day/i.test(body), body.slice(0, 120));
     const d = data(net);
     t('approved: data loads', d.length > 0 && d.every((n) => n.s === 200 || n.s === 304), JSON.stringify(d.filter((n) => n.s !== 200 && n.s !== 304).slice(0, 5)) + ` of ${d.length}`);
     t('approved: requests carry the pass header', d.length > 0 && d.every((n) => n.pass), `${d.filter((n) => n.pass).length}/${d.length}`);
-    t('approved: session opened once or twice', net.filter((n) => n.p === '/api/access/session' && n.m === 'POST').length >= 1 && net.filter((n) => n.p === '/api/access/session' && n.m === 'POST').length <= 2, String(net.filter((n) => n.p === '/api/access/session').length));
+    // one pass per page load, asked for alongside the access question: a second answered request on a fresh load would
+    // mean that a data request was refused and the pass renewed (a request cut off by its time limit has no answer)
+    const sessions = net.filter((n) => n.p === '/api/access/session' && n.m === 'POST').length;
+    t('approved: the pass is asked for once on a page load', sessions === 1, String(sessions));
     t('approved: no page errors', errs.length === 0, errs.join(' | '));
     t('approved: console clean', cons.length === 0, cons.slice(0, 3).join(' | '));
     const cookies = await ctx.cookies();
@@ -157,7 +192,7 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     for (;;) { sbody = await text(page); if ((/results/i.test(sbody) && /surrender/i.test(sbody)) || Date.now() - st0 > 20000) break; await page.waitForTimeout(250); }
     const searchMs = Date.now() - st0;
     await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(800);
-    await page.screenshot({ path: OUT + '/4-approved-search.png' });
+    await page.screenshot({ path: OUT + '/4-approved-search.png' }).catch(() => {});
     const pf = net.filter((n) => n.p.startsWith('/pagefind/'));
     t('approved: search returns results', /results/i.test(sbody) && /surrender/i.test(sbody), `${searchMs} ms to the first results${searchMs > 4000 ? ' (SLOW)' : ''} — ` + sbody.slice(0, 120));
     t('approved: search index requests all succeed', pf.length > 0 && pf.every((n) => n.s === 200 || n.s === 304), JSON.stringify(pf.filter((n) => n.s !== 200 && n.s !== 304).slice(0, 5)) + ` of ${pf.length}`);
@@ -167,7 +202,7 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     // sign out
     net.length = 0;
     await page.goto(BASE + '/me', { waitUntil: 'domcontentloaded' }); await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(1200);
-    await page.screenshot({ path: OUT + '/4-approved-me.png' });
+    await page.screenshot({ path: OUT + '/4-approved-me.png' }).catch(() => {});
     // reading places and recent pages as the reading features keep them in this browser
     await page.evaluate((keys) => { for (const k of keys) localStorage.setItem(k, JSON.stringify({ planted: 'by the lock test' })); }, TRACES);
     const out = page.getByRole('button', { name: /sign out/i }).first();
@@ -184,7 +219,7 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
       await reloaded;
       await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(800);
       const after = (await waitText(page, /private library|continue with google/i, 15000)).body;
-      await page.screenshot({ path: OUT + '/5-after-sign-out.png' });
+      await page.screenshot({ path: OUT + '/5-after-sign-out.png' }).catch(() => {});
       t('sign-out: back at the landing', /private library|continue with google/i.test(after) && !/skip to content/i.test(after), `${took} ms — ` + after.slice(0, 100));
       const cookies2 = await ctx.cookies();
       t('sign-out: pass cookie removed', !cookies2.find((x) => x.name === 'vani_pass' && x.value));
@@ -201,20 +236,20 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
   // 4b. outages: every one ends on the "cannot verify" screen (or, for a sign-in that ran out, on the sign-in page with a word)
   { const { ctx, page, net } = await open(browser, 'down', '/verse/BG_2_13', { plant: { 'vani-access': JSON.stringify({ uid: USERS.down, at: Date.now() - 3600_000 }) } });
     const w = await waitText(page, /cannot verify/i, 20000);
-    await page.screenshot({ path: OUT + '/4b-down-with-note.png' });
+    await page.screenshot({ path: OUT + '/4b-down-with-note.png' }).catch(() => {});
     const served = data(net).filter((n) => n.s === 200 || n.s === 304);
     t('database down, device remembers an approval: "cannot verify", not the app', w.took >= 0 && !/not found|not in the corpus|dehino/i.test(w.body) && served.length === 0, `${w.took} ms · ${served.length} data files served — ` + w.body.slice(0, 140));
     await ctx.close(); }
   { const { ctx, page } = await open(browser, 'slow', '/');
     const w = await waitText(page, /cannot verify/i, 25000);
     const controls = await page.getByRole('button', { name: /retry|sign out/i }).count();
-    await page.screenshot({ path: OUT + '/4b-slow.png' });
+    await page.screenshot({ path: OUT + '/4b-slow.png' }).catch(() => {});
     t('database never answers: "cannot verify" with Retry and Sign out, within 25 s', w.took >= 0 && controls >= 2, `${w.took} ms (page already open 1.5 s) — ` + w.body.slice(0, 140));
     await ctx.close(); }
   { const { ctx, page } = await open(browser, 'expired', '/verse/BG_2_13');
     const w = await waitText(page, /run out/i, 20000);
     const log = await (await fetch(MOCK + '/__log')).json().catch(() => []);
-    await page.screenshot({ path: OUT + '/4b-token-refused.png' });
+    await page.screenshot({ path: OUT + '/4b-token-refused.png' }).catch(() => {});
     t('token refused by the database: renewed once, then the sign-in page says the sign-in ran out', w.took >= 0 && /continue with google|sign in/i.test(w.body) && !/jwt/i.test(w.body) && log.includes('POST /auth/v1/token'), `${w.took} ms — ` + w.body.slice(0, 140));
     await ctx.close(); }
   { const { ctx, page } = await open(browser, 'expired', '/verse/BG_2_13', { sessionOpts: { expiresAt: Math.floor(Date.now() / 1000) - 60 } });
@@ -226,19 +261,19 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
   { const { ctx, page, net, errs, cons } = await open(browser, 'admin', '/admin/access');
     // the list arrives after the page: wait for it (at most 15 s) rather than judge a page still loading
     const body = (await waitText(page, /pending@test\.invalid/, 15000)).body;
-    await page.screenshot({ path: OUT + '/6-admin.png', fullPage: true });
+    await page.screenshot({ path: OUT + '/6-admin.png', fullPage: true }).catch(() => {});
     t('admin: waiting request is listed', /pending@test\.invalid/.test(body) && /approve/i.test(body), body.slice(0, 200));
     await page.getByRole('tab', { name: /people/i }).first().click().catch(async () => { await page.getByText(/^People/).first().click(); });
     await page.waitForTimeout(700);
     const people = await text(page);
-    await page.screenshot({ path: OUT + '/6-admin-people.png', fullPage: true });
+    await page.screenshot({ path: OUT + '/6-admin-people.png', fullPage: true }).catch(() => {});
     t('admin: people tab lists everyone', /approved@test\.invalid/.test(people) && /blocked@test\.invalid/.test(people) && /admin@test\.invalid/.test(people), people.slice(300, 520));
     await page.getByRole('tab', { name: /emails/i }).first().click().catch(async () => { await page.getByText(/^Emails/).first().click(); });
     await page.waitForTimeout(700);
-    await page.screenshot({ path: OUT + '/6-admin-emails.png', fullPage: true });
+    await page.screenshot({ path: OUT + '/6-admin-emails.png', fullPage: true }).catch(() => {});
     await page.getByRole('tab', { name: /history/i }).first().click().catch(async () => { await page.getByText(/^History/).first().click(); });
     await page.waitForTimeout(700);
-    await page.screenshot({ path: OUT + '/6-admin-history.png', fullPage: true });
+    await page.screenshot({ path: OUT + '/6-admin-history.png', fullPage: true }).catch(() => {});
     t('admin: no page errors', errs.length === 0, errs.join(' | '));
     t('admin: console clean', cons.length === 0, cons.slice(0, 3).join(' | '));
     await ctx.close(); }
@@ -296,7 +331,7 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     await setUser('admin', { is_admin: false });
     await page.getByRole('button', { name: /^refresh/i }).first().click().catch(() => {});
     const gone = await waitText(page, /administrators only/i, 30000);
-    await page.screenshot({ path: OUT + '/6-admin-role-gone.png' });
+    await page.screenshot({ path: OUT + '/6-admin-role-gone.png' }).catch(() => {});
     t('admin: when the role is taken away, the page says "Administrators only" and drops the lists', gone.took >= 0 && !/pending@test\.invalid|friend@test\.invalid/.test(gone.body), gone.body.slice(0, 160));
     await setUser('admin', { is_admin: true });
     t('admin: no page errors while deciding', errs.length === 0, errs.join(' | '));
@@ -317,24 +352,104 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
   // 5d. the admin page on a 375 px phone: the four tabs fit, filter chips and badges follow R12
   { const { ctx, page } = await open(browser, 'admin', '/admin/access?tab=people', { viewport: { width: 375, height: 812 } });
     await waitText(page, /approved@test\.invalid/, 10000);
-    await page.screenshot({ path: OUT + '/6-admin-phone-people.png', fullPage: true });
+    await page.screenshot({ path: OUT + '/6-admin-phone-people.png', fullPage: true }).catch(() => {});
     const tabs = await page.evaluate(() => { const l = document.querySelector('[role="tablist"]'); const last = [...document.querySelectorAll('[role="tab"]')].pop(); return { over: l ? l.scrollWidth - l.clientWidth : -1, right: last ? Math.round(last.getBoundingClientRect().right) : -1, vw: innerWidth }; });
     const small = await tooSmall(page, 'main');
     t('admin page on a phone: four tabs in view, every control 44 px or more, no text under 12 px', tabs.over <= 1 && tabs.right <= tabs.vw && small.length === 0, `tabs ${tabs.over} px too wide, last ends at ${tabs.right}/${tabs.vw} · ${small.slice(0, 5).join(' · ')}`);
     await ctx.close(); }
+
+  // 5e. the other decisions (A8a-04): make and remove an administrator, block with a reason and restore, pre-approve
+  //     and remove an address, the history after them, the header's count of waiting requests; and "Remove…" (A8b-13)
+  { const { ctx, page } = await open(browser, 'admin', '/admin/access?tab=people');
+    await waitText(page, /approved@test\.invalid/, 30000);
+    const press = (re) => page.getByRole('button', { name: re }).first().click({ timeout: 20000 }).then(() => true, () => false);
+    /** answers the dialog with the button `re`; returns what the dialog said */
+    const answer = async (re) => {
+      const d = page.getByRole('dialog');
+      await d.waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
+      const said = (await d.innerText().catch(() => '')).replace(/\s+/g, ' ');
+      await d.getByRole('button', { name: re }).click({ timeout: 5000 }).catch(() => {});
+      await d.waitFor({ state: 'detached', timeout: 20000 }).catch(() => {});
+      return said;
+    };
+    const allowList = () => fetch(MOCK + '/rest/v1/access_allowlist', { headers: { apikey: 'pk_test', Authorization: 'Bearer aaa.admin.zzz' } }).then((r) => r.json()).catch(() => []);
+    // make an administrator, then take the role back
+    await press(/^make approved@test\.invalid an administrator/i);
+    await answer(/^make administrator$/i);
+    const made = await until(async () => (await people()).approved?.is_admin === true, 10000);
+    await press(/^remove the administrator role from approved@/i);
+    await answer(/^remove role$/i);
+    const unmade = await until(async () => (await people()).approved?.is_admin === false, 10000);
+    t('admin: "Make admin" and "Remove admin" are asked first and change the role', made && unmade, `made ${made} · taken back ${unmade}`);
+    // block with a reason (the dialog says what blocking does — A8a-10), then restore
+    await press(/^block approved@/i);
+    await page.getByRole('dialog').waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
+    await page.keyboard.type('lock test');   // the reason field has the focus
+    const said = await answer(/^block$/i);
+    const blocked = await until(async () => (await people()).approved?.status === 'blocked', 10000);
+    await press(/^restore access for approved@/i);
+    const restored = await until(async () => (await people()).approved?.status === 'approved', 10000);
+    t('admin: "Block…" says what blocking does (15 minutes; 30 days offline) and takes a reason; "Restore access" lets them read again', /within 15 minutes/i.test(said) && /30 days/i.test(said) && blocked && restored, `${said.match(/They lose access[^.]*\./i)?.[0] ?? said.slice(0, 80)} · blocked ${blocked} · restored ${restored}`);
+    // pre-approve an address, then take it off the list
+    await page.getByRole('tab', { name: /emails/i }).first().click().catch(() => {});
+    await page.locator('#allow-emails').fill('lock-test@test.invalid').catch(() => {});
+    await press(/^pre-approve/i);
+    const listed = await until(async () => (await allowList()).some((a) => a.email === 'lock-test@test.invalid'), 15000);
+    await press(/^remove lock-test@test\.invalid from the pre-approved list/i);
+    const unlisted = listed && await until(async () => !(await allowList()).some((a) => a.email === 'lock-test@test.invalid'), 15000);
+    const told = await waitText(page, /lock-test@test\.invalid was taken off/i, 15000);
+    t('admin: an address is pre-approved, then taken off the list', listed && unlisted && told.took >= 0, `listed ${listed} · taken off ${unlisted} · told ${told.took >= 0}`);
+    // the history shows the decisions just made
+    await page.getByRole('tab', { name: /history/i }).first().click().catch(() => {});
+    const hist = await waitText(page, /blocked approved@test\.invalid/i, 20000);
+    t('admin: the history shows the decisions just made', hist.took >= 0 && /approved approved@test\.invalid/i.test(hist.body), (hist.body.match(/[^.\n]{0,40}blocked approved@test\.invalid[^.\n]{0,20}/i)?.[0] ?? hist.body.slice(0, 100)).trim());
+    // "Remove…" (A8b-13): asked first; the live database cannot remove people yet — the page then says so quietly
+    await page.getByRole('tab', { name: /people/i }).first().click().catch(() => {});
+    await press(/^remove approved@test\.invalid from the atlas/i);
+    const warned = await answer(/^remove$/i);
+    const end = await waitText(page, /not possible yet|was removed from the atlas/i, 20000);
+    const quiet = /not possible yet/i.test(end.body);
+    const alerts = await page.locator('[role="alert"]').count();
+    const offered = await page.getByRole('button', { name: /^remove .* from the atlas$/i }).count();
+    t('admin: "Remove…" is asked first; while the database cannot remove people, the page says so quietly and keeps the lists', /cannot be undone/i.test(warned) && end.took >= 0 && alerts === 0
+      && (!quiet || (offered === 0 && /approved@test\.invalid/.test(end.body) && !/administrators only/i.test(end.body))),
+      `${quiet ? 'not possible yet, no longer offered ' + (offered === 0) : 'removed'} · alerts ${alerts} — ` + (end.body.match(/[^.]*(not possible yet|was removed from the atlas)[^.]*\./i)?.[0] ?? end.body.slice(0, 100)).trim());
+    // the header's count of waiting requests (one person is waiting)
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    const badge = page.getByRole('link', { name: /requests? (is|are) waiting/i }).first();
+    const shown = await badge.waitFor({ state: 'attached', timeout: 30000 }).then(() => true, () => false);
+    const label = shown ? await badge.getAttribute('aria-label').catch(() => '') : '';
+    t('admin: the header says how many requests are waiting', /^Access: 1 request is waiting$/.test(label ?? ''), label || 'no badge');
+    await ctx.close();
+    // whatever happened above, the reader is an ordinary approved reader again
+    await setUser('approved', { status: 'approved', is_admin: false }); }
 
   // 6. a normal reader may not open the admin page
   { const { ctx, page } = await open(browser, 'approved', '/admin/access');
     // the refusal itself must be on the screen (at most 15 s), not just a page that has not loaded yet
     const w = await waitText(page, /administrators only/i, 15000);
     const body = w.body;
-    await page.screenshot({ path: OUT + '/7-admin-as-reader.png' });
+    await page.screenshot({ path: OUT + '/7-admin-as-reader.png' }).catch(() => {});
     t('reader: admin page refuses', w.took >= 0 && !/pending@test\.invalid/.test(body), body.slice(0, 160));
     await ctx.close(); }
 
+  // 6b. a reader blocked while reading (A8a-04): the open page shows the blocked screen at its next check (here: the
+  //     connection comes back) and gives the pass back — from then on a data request is refused
+  { const { ctx, page } = await open(browser, 'approved', '/letters');
+    const inside = (await waitText(page, /skip to content/i, 20000)).took >= 0;
+    await setUser('approved', { status: 'blocked' });
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    const w = await waitText(page, /switched off/i, 20000);
+    const note = await store(page, 'vani-access');
+    const direct = await page.evaluate(async () => (await fetch('/index/manifest.json')).status).catch(() => -1);
+    await page.screenshot({ path: OUT + '/7b-blocked-while-reading.png' }).catch(() => {});
+    t('approved, then blocked while reading: the open page says "switched off" at its next check, and data is refused', inside && w.took >= 0 && note === null && direct === 401, `inside first ${inside} · ${w.took} ms · offline note ${note === null ? 'gone' : 'kept'} · data ${direct}`);
+    await ctx.close();
+    await setUser('approved', { status: 'approved' }); }
+
   // 7. phone-size landing
   { const { ctx, page } = await open(browser, null, '/', { mobile: true });
-    await page.screenshot({ path: OUT + '/8-landing-mobile.png' });
+    await page.screenshot({ path: OUT + '/8-landing-mobile.png' }).catch(() => {});
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     t('landing: no sideways scroll on a phone', over <= 1, String(over));
     // design rule R12: controls at least 44 px, text at least 12 px
@@ -357,7 +472,7 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     await page.getByRole('button', { name: /^approve/i }).first().click();
     await page.waitForTimeout(2000);
     const body = await text(page);
-    await page.screenshot({ path: OUT + '/9-admin-after-approve.png', fullPage: true });
+    await page.screenshot({ path: OUT + '/9-admin-after-approve.png', fullPage: true }).catch(() => {});
     t('admin: approving empties the waiting list', !/Asked .* ago/.test(body) || !/pending@test\.invalid/.test(body.split('History')[1] || body), body.slice(300, 480));
     t('admin: no page errors after approving', errs.length === 0, errs.join(' | '));
     await ctx.close();

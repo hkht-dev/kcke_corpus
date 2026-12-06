@@ -338,9 +338,9 @@ function Surprise({ manifest }: { manifest: T.Manifest | undefined }) {
 
 const PARTS: Record<string, { label: string; tone: Tone; href: string }> = {
   lectures: { label: "Talks", tone: "lectures", href: to.lectures() },
-  verses: { label: "Verse books", tone: "verses", href: to.library() },
+  verses: { label: "Scriptures", tone: "verses", href: to.library() },
   letters: { label: "Letters", tone: "letters", href: to.letters() },
-  books: { label: "Prose books", tone: "books", href: to.proseBooks() },
+  books: { label: "Books", tone: "books", href: to.proseBooks() },
 };
 /** Where the words are: one proportional bar from stats.wordsByCollection. */
 function Composition({ words, failed }: { words: Record<string, number> | undefined; failed: boolean }) {
@@ -429,7 +429,7 @@ function Areas({ manifest, talks }: { manifest: T.Manifest | undefined; talks: T
                 <div className="min-w-0 flex-1">
                   <h3 className="h-card sm:mt-4">{a.title}</h3>
                   <div className="flex flex-wrap items-baseline gap-x-2 sm:mt-1">
-                    <span className={cn("font-display text-2xl font-semibold tabular-nums sm:text-3xl", t.text)}>{a.figure}</span>
+                    <span className="font-display text-2xl font-semibold tabular-nums text-ink sm:text-3xl">{a.figure}</span>
                     <span className="text-sm text-muted">{a.unit}</span>
                   </div>
                   <p className="mt-3 hidden text-sm leading-relaxed text-muted sm:block">{a.blurb}</p>
@@ -476,7 +476,7 @@ function MostDiscussed({ top, failed }: { top: [string, number][] | undefined; f
                 </div>
                 <div className="mt-0.5 truncate text-xs text-muted">{BOOK_TITLES[verseBook(id)] ?? ""}</div>
                 <div className="mt-4 flex items-baseline gap-1.5">
-                  <span className={cn("font-display text-2xl font-semibold tabular-nums", t.text)}>{nf(n)}</span>
+                  <span className="font-display text-2xl font-semibold tabular-nums text-ink">{nf(n)}</span>
                   <span className="text-xs text-muted">citations</span>
                 </div>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-raised" role="presentation">

@@ -36,7 +36,7 @@ import {
   type Kind, type KindIndex, type PagefindDoc, type PagefindHit,
 } from "@/features/search/pagefind";
 import { SearchTable, type Period } from "@/features/search/table";
-import { parseRef, resolveRef, useRefsFile, useSongsFile } from "@/features/search/refparse";
+import { parseRef, resolveRef, useRefsFile, useSongsFile, type RefsFile } from "@/features/search/refparse";
 import { planQuery } from "@/features/search/deva";
 import { kgTo, kgUrl, type ConceptSearchRow } from "@/lib/kg";
 import { KgNotice } from "@/features/kg/KgNotice";
@@ -402,6 +402,47 @@ export function useNamedMatches(query: string, enabled = true): NameGroup[] {
   return useMemo(() => { const t = typedOf(text); return t ? findNames(src, t) : []; }, [src, text]);
 }
 
+/* ------------------------------------------------------------------ references the parser leaves to the palette */
+const squeeze = (s: string) => fold(s).trim().replace(/\s+/g, " ");
+const RE_NUM_DATE = /^(\d{1,2})[./](\d{1,2})[./](\d{4})$/;
+/**
+ * Spellings of a reference that `parseRef` (features/search/refparse) does not read, put in a form it does:
+ * "SB 1/2/6" → "sb 1.2.6"; "19.4.1975", "19/4/1975" → "1975-4-19" — the day first, as written outside the United
+ * States, unless the second number cannot be a month ("4/19/1975"); "19th of April 1975" → "19th april 1975".
+ */
+function refText(text: string): string {
+  const q = squeeze(text);
+  const d = RE_NUM_DATE.exec(q);
+  if (d) {
+    const [a, b] = [+d[1], +d[2]];
+    return a <= 12 && b > 12 ? `${d[3]}-${a}-${b}` : `${d[3]}-${b}-${a}`;
+  }
+  if (/^[a-z]/.test(q)) return q.replace(/(\d)\s*\/\s*(?=\d)/g, "$1.");
+  return q.replace(/^(\d{1,2}(?:st|nd|rd|th)?) of /, "$1 ");
+}
+const RE_CANTO = /^(?:(?:sb|bhag|bhagavatam|srimad[- ]?bhagavatam)\.?\s*(?:canto\s*)?|canto\s*)(\d{1,2})$/;
+const RE_LILA = /^(?:(?:cc|caitanya[- ]?caritamrta)\.?\s*(adi|madhya|antya)(?:[- ]?lila)?|(adi|madhya|antya)[- ]?lila)$/;
+const LILA_NAME: Record<string, string> = { ADI: "Ādi-līlā", MADHYA: "Madhya-līlā", ANTYA: "Antya-līlā" };
+/**
+ * A canto or a līlā as a whole ("sb 10", "canto 10", "cc madhya", "antya-lila"): its tab of the book's contents
+ * (`/read/SB?g=SB_10`, the tab the contents page opens on). Only cantos the index holds.
+ */
+function wholeDivision(text: string, refs: RefsFile | null | undefined): Entry | null {
+  const q = squeeze(text);
+  const canto = RE_CANTO.exec(q);
+  if (canto) {
+    const n = +canto[1];
+    const known = refs?.divisions ? Object.keys(refs.divisions).some((k) => k.startsWith(`SB:${n}:`)) : n >= 1 && n <= 12;
+    return known ? { id: `jump:canto:${n}`, label: `${BOOK_TITLES.SB} · Canto ${n}`, sub: "The chapters of the canto", href: `${to.book("SB")}?g=SB_${n}`, icon: "chapter", hint: "Jump" } : null;
+  }
+  const lila = RE_LILA.exec(q);
+  if (lila) {
+    const key = (lila[1] ?? lila[2]).toUpperCase();
+    return { id: `jump:lila:${key}`, label: `${BOOK_TITLES.CC} · ${LILA_NAME[key]}`, sub: "The chapters of the līlā", href: `${to.book("CC")}?g=CC_${key}`, icon: "chapter", hint: "Jump" };
+  }
+  return null;
+}
+
 /* ------------------------------------------------------------------ full-text hits */
 /**
  * The hits the search page lists for the same words: those its record table knows and, under a time lens, the talks
@@ -574,8 +615,8 @@ function PaletteDialog() {
   }, [readingScale, lensOn, lensFrom, lensTo, zen, theme]);
 
   const jump = useMemo<Entry | null>(() => {
-    const r = resolveRef(parseRef(query), refs.data);
-    return r ? { id: `jump:${r.href}`, label: r.label, sub: r.sub, href: r.href, icon: r.type === "verse" ? "verse" : r.type === "day" ? "day" : "chapter", hint: "Jump" } : null;
+    const r = resolveRef(parseRef(refText(query)), refs.data);
+    return r ? { id: `jump:${r.href}`, label: r.label, sub: r.sub, href: r.href, icon: r.type === "verse" ? "verse" : r.type === "day" ? "day" : "chapter", hint: "Jump" } : wholeDivision(query, refs.data);
   }, [query, refs.data]);
   // The concepts (a large list) are fetched once a word of three letters is typed — not for a reference such as "bg 2.13"
   useEffect(() => { if (!jump && t?.w.some((w) => /[a-z]{3}/.test(w))) setDeep(true); }, [jump, t]);

@@ -875,6 +875,19 @@ function Why({ why }: { why: "words" | "both" | "meaning" }) {
   );
 }
 
+/** The language of an excerpt written mostly in another script, for a screen reader (WCAG 3.1.2; the rule of `passageLang`
+ *  in lectures/Transcript.tsx): Bengali letters → bn; Devanagari → sa in a verse, hi in a talk or letter. A word or two of
+ *  another script inside an English excerpt leaves it English. */
+function scriptLang(html: string | undefined, kind?: string): string | undefined {
+  const text = (html ?? "").replace(/<[^>]*>/g, "");
+  const letters = text.match(/\p{L}/gu)?.length ?? 0;
+  if (!letters) return undefined;
+  const bengali = text.match(/[ঀ-৿]/g)?.length ?? 0, deva = text.match(/[ऀ-ॿ]/g)?.length ?? 0;
+  if (bengali * 2 > letters) return "bn";
+  if (deva * 2 > letters) return kind === "Verse" ? "sa" : "hi";
+  return undefined;
+}
+
 function ResultCard({ doc, why, passages, scope, open, onToggle, onOpen }: {
   doc: PagefindDoc; why: "words" | "both" | null; passages: PagefindHit[]; scope: string; open: boolean; onToggle: () => void; onOpen: () => void;
 }) {
@@ -905,7 +918,7 @@ function ResultCard({ doc, why, passages, scope, open, onToggle, onOpen }: {
           </div>
         )}
         {doc.excerpt && (
-          <p className="measure mt-2.5 font-serif text-[1.02rem] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-ink"
+          <p lang={scriptLang(doc.excerpt, kind)} className="measure mt-2.5 font-serif text-[calc(1.02rem*var(--reading-scale,1))] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-ink"
             dangerouslySetInnerHTML={{ __html: `…${doc.excerpt}…` }} />
         )}
       </Link>
@@ -929,7 +942,8 @@ function TalkPassages({ passages, scope, open, onToggle, onOpen }: { passages: P
   const n = passages.length;
   return (
     <div className="mt-2" data-passages={n + 1}>
-      <button type="button" onClick={onToggle} aria-expanded={open} className="btn btn-ghost btn-sm -ml-2.5 text-accent" data-passages-toggle>
+      {/* the label is long: it wraps on a phone instead of reaching past the card (A11-15) */}
+      <button type="button" onClick={onToggle} aria-expanded={open} className="btn btn-ghost btn-sm -ml-2.5 h-auto min-h-8 max-w-full justify-start whitespace-normal py-1.5 text-left leading-snug text-accent max-sm:min-h-11" data-passages-toggle>
         {open ? "Hide" : "Show"} {n === 1 ? "the other passage" : `the other ${nf(n)} passages`} of this talk with your words
       </button>
       {open && (
@@ -939,8 +953,8 @@ function TalkPassages({ passages, scope, open, onToggle, onOpen }: { passages: P
           {docs?.map((d) => (
             <li key={d.url}>
               <Link to={hitHref(d)} data-hit onClick={onOpen} className="group block rounded-lg py-1 outline-none focus-visible:ring-2 focus-visible:ring-accent">
-                <span className="text-xs font-semibold uppercase tracking-wider text-faint group-hover:text-accent">Part {d.meta.seg ?? "?"}{d.meta.segs ? ` of ${d.meta.segs}` : ""}</span>
-                <span className="measure mt-0.5 block font-serif text-[0.98rem] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:text-ink"
+                <span className="label group-hover:text-accent">Part {d.meta.seg ?? "?"}{d.meta.segs ? ` of ${d.meta.segs}` : ""}</span>
+                <span lang={scriptLang(d.excerpt, "Talk")} className="measure mt-0.5 block font-serif text-[calc(0.98rem*var(--reading-scale,1))] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:text-ink"
                   dangerouslySetInnerHTML={{ __html: `…${d.excerpt}…` }} />
               </Link>
             </li>
@@ -977,8 +991,8 @@ function MeaningCardView({ card, data, why, onOpen }: { card: MeaningCard; data:
         {raw.isError ? <p className="mt-3 text-sm text-faint">This passage could not be loaded.</p>
           : !ex ? <Skeleton lines={3} className="mt-3.5" />
             : ex.parts.length > 0 && (
-              <blockquote className="measure mt-2.5 font-serif text-[1.02rem] leading-relaxed text-muted" data-excerpt>
-                {ex.speaker && <span className="mr-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-faint">{ex.speaker}</span>}
+              <blockquote lang={scriptLang(ex.parts.map((p) => p.text).join(" "), card.kind)} className="measure mt-2.5 font-serif text-[calc(1.02rem*var(--reading-scale,1))] leading-relaxed text-muted" data-excerpt>
+                {ex.speaker && <span lang="en" className="label mr-1.5 font-sans">{ex.speaker}</span>}
                 {ex.gapBefore[0] && <span aria-hidden className="text-faint">… </span>}
                 {ex.parts.map((p, k) => (
                   <Fragment key={k}>
@@ -1008,7 +1022,7 @@ function Names({ groups, q }: { groups: NameGroup[]; q: string }) {
   return (
     <section aria-label="Pages that match" className="mb-4 rounded-2xl border border-line bg-surface/60 p-3 sm:p-4" data-names>
       <h2 className="label mb-2">Pages that match</h2>
-      <ul className="grid gap-1 sm:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
         {rows.map(({ g, e }) => {
           const Icon = NAME_ICON[g.kind];
           return (
@@ -1048,7 +1062,7 @@ export function GoTo({ target }: { target: RefTarget }) {
         </div>
         <kbd className="kbd hidden sm:inline-flex">Enter ↵</kbd>
       </div>
-      {verse.data?.translation && <p className="measure mt-3 line-clamp-3 font-serif text-[1.02rem] leading-relaxed text-ink/90">{plainText(unwiki(verse.data.translation)).replace(/\*+/g, "")}</p>}
+      {verse.data?.translation && <p className="measure mt-3 line-clamp-3 font-serif text-[calc(1.02rem*var(--reading-scale,1))] leading-relaxed text-ink/90">{plainText(unwiki(verse.data.translation)).replace(/\*+/g, "")}</p>}
     </Link>
   );
 }

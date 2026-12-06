@@ -115,7 +115,8 @@ export function useKeepPlace(): void {
       if (!live) return false;
       const a = want.href ? sameLink(want) : null;
       if (!tall && (a || root.scrollHeight - window.innerHeight >= want.y - 1)) {
-        // the page has arrived: from now on ten seconds to settle (until then it may take long to load: 30 s)
+        // the page has arrived: from now on ten seconds to settle (until then it may take long to load, on a slow line or
+        // a busy phone: up to two minutes, as long as the reader does nothing — any scroll, tap or key ends the wait)
         tall = true;
         window.clearTimeout(giveUp);
         giveUp = window.setTimeout(() => stop(), 10_000);
@@ -139,7 +140,7 @@ export function useKeepPlace(): void {
       if (ok && quiet >= 12) stop(); else if (live) tick = window.setTimeout(loop, 120);
     };
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => { settle(); }) : null;
-    let giveUp = window.setTimeout(() => stop(), 30_000);
+    let giveUp = window.setTimeout(() => stop(), 120_000);
     function stop() {
       if (!live) return;
       live = false;

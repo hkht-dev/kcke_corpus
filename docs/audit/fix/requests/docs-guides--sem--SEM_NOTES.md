@@ -19,13 +19,15 @@ builder has handed back; the numbers there will be these, give or take the label
    **or the generated lists** (`lectures.json`, `letters.json`, `books.json`, `verses/`) change.
    → §3.3: replace "The trained model is not kept in git … the next build trains a new one." and the `w2v.kv` sentence;
    §3.2: the table's "Training" row and "Whole build" (≈ 3 min with the kept model; 10.5 min only with `--retrain`);
-   §3.5: the scheduled sync would need the packages but no longer the training (≈ 1 min install + ≈ 3 min build).
-   And the caveat itself changed (finding A10c-06, index-a and sem): `build_all.py` checks the packages first
+   §3.5: since the save of 06:40 the sync workflow (`.github/workflows/sync-stage3.yml`) installs the packages, pinned to
+   the versions of §3.1, and runs `validate_sem.py --current` after the build — so the sync rebuilds `sem` with the rest
+   (≈ 1 min install + ≈ 3 min build, no training).
+   On a machine without them (finding A10c-06, index-a and sem): `build_all.py` checks the packages first
    (`SEM_NEEDS` = `NEEDS`), and the generator exits **3** when one is missing; either way `sem` is "skipped — still
    stale", nothing is recorded in `build_state.json`, and `--check`/`--list` keep showing it stale. So the paragraph
    "By hand, force it … `--force` … `--mark sem`" no longer applies: a plain `python3 scripts/build_all.py --only sem`
-   runs it on a machine with the packages. Also new in `build_all.py`: a builder whose input builder is stale and not
-   part of the run is skipped ("built from index, which is stale") — so `sem` runs after `index`, never before it.
+   runs it on a machine with the packages. Also new in `build_all.py`: a builder whose input builder (for `sem`: `index`) is
+   stale and not part of the run still runs, but is not recorded as up to date — so run `sem` after `index`.
 2. **Neighbours: who is nobody's neighbour** (§4.6). Besides the twin rule (≥ 0.95; now 1,606 skips) and "at most 1
    from the own work": (a) the two transcript files of one recording are one work (`labels.json` talks' 8th field,
    duplicate-of; the rail never offers the other file — finding A10b-11); (b) a talk segment with fewer than 16

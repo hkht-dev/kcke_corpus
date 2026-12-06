@@ -2347,6 +2347,9 @@ def discover(src, index_dir, corpus_dir, limit, rep):
             sp_of[uid] = sp
     names = {r.get("slug"): r.get("name") for r in load_json(os.path.join(index_dir, "people.json"), []) or [] if isinstance(r, dict)}
     for slug in sorted({x for v in sp_of.values() for x in v}):
+        if slug not in names or not os.path.isfile(os.path.join(index_dir, "people", slug + ".json")):
+            continue                                    # a person link only to a person the index lists and has a page for;
+                                                        # any other speaker keeps the name as plain text (whoSlug null)
         det = load_json(os.path.join(index_dir, "people", slug + ".json"), {}) or {}
         nm = [names.get(slug) or det.get("name") or ""] + [a for a in det.get("aliases") or [] if isinstance(a, str)]
         people[slug] = frozenset(k for k in (_NONALNUM.sub("", fold(x)) for x in nm if isinstance(x, str)) if k)

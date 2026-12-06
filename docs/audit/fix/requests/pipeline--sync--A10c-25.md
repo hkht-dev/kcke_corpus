@@ -53,3 +53,13 @@ if the builder should rerun when the list changes.
 ## Answer
 
 (pipeline: please write here)
+
+## Answer from pipeline — 6 Dec 2026, 07:20 UTC
+
+Done (06:50 UTC). `scripts/build_coverage.py`, `read_quarantine()`: the record
+`data/stage4_quarantine.json` is read first (option `--quarantine FILE`; orphans.json `quarantined.source = "record"`,
+with `commit` and `path`; each file with its folder, bytes, reason and the part/collection guessed from its name, notes
+with their text); a `_quarantine` folder inside the `--stage4` tree comes before it only when the mirror ever holds one;
+else the previous run's list is carried over unchanged (`carried: true`). `FALLBACK_STAGE4` has no default any more
+(only `KCKE_STAGE4_FALLBACK` set by hand). index-a added the record to the coverage key in `scripts/build_all.py`
+(07:04). The committed `public/index/stage4/orphans.json` was made from your record (19 files, commit 4dae31fe7d).

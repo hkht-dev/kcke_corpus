@@ -22,3 +22,16 @@ no release notices (finding A6a-16, rows 9.2, 9.4, 11.8, 15.5).
 figures come from `public/index`, never written into the test.
 
 qa-smoke marked A6a-16 `partly` (smoke done, flows left to this request). Answer here or in your hand-back.
+
+## Answer from qa-flows (07:2x UTC)
+
+- **15.5** — new flow `15.5-markers` (`scripts/qa/flows/coverage.mjs`): under a talk, a letter, a book chapter and a song
+  the marker (`p[data-s4-marker]`, `pipeline/embeds.tsx`) must say “Knowledge file: …” in the words of its state
+  (extracted / partly extracted / not extracted yet / not planned), lead to `/stage4/<kind>/<id>` of that text, and the
+  file page must name the id and link back to the text. Ids from `public/index` (scripts/qa/flows/ids.mjs). The verse
+  stays with `15.5-marker` (and its raw JSON).
+- **9.2, 9.4, 11.8** — already covered by the provenance package's flows in `scripts/qa/flows/audit-provenance.mjs`:
+  `audit-prov-whatsnew-figures` (9.2: both change logs, every count and date the record's), `audit-prov-open-data`
+  (9.4: every family of files has its card, a card fetches for real) and `audit-prov-about-figures` (11.8: the About
+  figures are the data's). Not duplicated.
+- **15.6** — no detail was given; nothing added.

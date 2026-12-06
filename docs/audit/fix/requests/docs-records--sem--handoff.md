@@ -30,3 +30,12 @@ HANDOFF.md is yours and the coordinator's; this is what the audit build changed 
 ## State
 
 - 06:58 — asked.
+
+**Answer from docs-records, 6 Dec 2026, 07:21 UTC.** Done in HANDOFF.md §9, checked against the code, with one change
+to the suggested text: since the save of 06:40 (`6f40e78`) `.github/workflows/sync-stage3.yml` installs the packages
+(pinned, step "Python packages of the reading-by-meaning layer") and runs `validate_sem.py --current` after the build,
+so "the workflow installs no Python packages" no longer holds either. The bullet now says: the sync on GitHub rebuilds
+`sem` with the rest and checks that it is current; on a machine without the packages it is "skipped — still stale"
+(exit 3, nothing recorded, stale in `--check`); `--only sem` ≈ 3 min; the kept model in `scripts/sem/model/` and when it
+retrains (`--retrain`, missing or damaged files, no longer covering the texts); `--mark sem` after an edit that does not
+change the output; `sem.tmp/` git-ignored.

@@ -8,7 +8,8 @@
  * Also: the source browser refuses addresses outside the mirror (A6a-19), offers only what works for a missing file
  * (A6a-15), leads from a song file to its page (A6a-04), keeps the folder filter on Back (A6a-30), has real tabs
  * (A6a-13), whole-row targets on phones (A6a-23, A6a-36); Data files names every family of files on disk (A6a-07,
- * A6a-32) and its code blocks take the keyboard focus (A9b-17).
+ * A6a-32) and its code blocks take the keyboard focus; every region that scrolls on /open-data, /embed and
+ * /knowledge/review can be scrolled with the keyboard (A9b-17, flow audit-prov-scroll-keys).
  * Ids come from the generated indexes (t.need, t.index), never written here. */
 import fs from "node:fs";
 import path from "node:path";
@@ -394,6 +395,37 @@ export default [
       t.expect(pres.length > 0 && pres.every((x) => x === "0"), "every code block can be scrolled with the keyboard (tabindex 0)", pres.join(","), OPEN);
       const region = card.locator('[role="region"]');
       t.expect((await region.count()) >= 1 && (await region.first().getAttribute("tabindex")) === "0", "the answer can be scrolled with the keyboard", await region.count(), OPEN);
+    },
+  },
+  {
+    // A9b-17 (axe rule scrollable-region-focusable, WCAG 2.1.1) on the three pages it named; runs on desktop and phone
+    id: "audit-prov-scroll-keys", rows: ["10.3"], title: "Every region that scrolls on /open-data, /embed and /knowledge/review takes the keyboard focus or holds a control (A9b-17)",
+    async run(t) {
+      const { page } = t;
+      const FILES = { "/open-data": OPEN, "/embed": "src/features/embed/EmbedPage.tsx, Configurator.tsx", "/knowledge/review": "src/features/kg/atlas/ReviewPage.tsx" };
+      for (const [route, file] of Object.entries(FILES)) {
+        await t.go(route, { wait: "main h1" });
+        // drawn: no skeleton or spinner left in the page (the review page reads its report after the heading)
+        await until(async () => (await page.locator("main .skeleton, main .animate-spin, main [aria-busy='true']").count()) === 0, `${route} drawn`, { timeout: 20_000 });
+        // the closed lists that scroll once opened: open them, so they are judged too
+        await page.locator("main details:not([open]) > summary").evaluateAll((els) => els.forEach((s) => s.parentElement.setAttribute("open", "")));
+        const bad = await page.evaluate(() => {
+          const FOC = 'a[href],button:not([disabled]),input:not([disabled]),select,textarea,iframe,summary,[contenteditable="true"],[tabindex]:not([tabindex="-1"])';
+          const out = [];
+          for (const el of document.querySelectorAll("main *")) {
+            const s = getComputedStyle(el);
+            const sx = /(auto|scroll)/.test(s.overflowX) && el.scrollWidth > el.clientWidth + 1;
+            const sy = /(auto|scroll)/.test(s.overflowY) && el.scrollHeight > el.clientHeight + 1;
+            if (!(sx || sy)) continue;
+            const r = el.getBoundingClientRect();
+            if (!r.width || !r.height) continue;
+            if (el.tabIndex >= 0 && el.hasAttribute("tabindex") || el.querySelector(FOC)) continue;
+            out.push(`<${el.tagName.toLowerCase()} class="${String(el.className).slice(0, 60)}">`);
+          }
+          return out;
+        });
+        t.expect(!bad.length, `${route}: every region that scrolls can be scrolled with the keyboard`, bad.join(" "), file);
+      }
     },
   },
 ];

@@ -23,3 +23,22 @@ then counted from the same entries. The rule is the one of `oncePerRecording` (j
 **How to check.** `python3 -c "import json;x=json.load(open('public/index/xref/SB_7.json'))['SB_7_05_023'];print(len({s for k,s,*_ in x if k=='L'}))"`
 → 215 (now 228). The verse page shows the same number before and after (it folds already); `citecounts.json` for
 SB_7_05_023 drops by the passages of the 13 second files.
+
+---
+**Answer (index-a, 07:20 UTC): in `scripts/build_index.py`, by your rule.** After all references are gathered and
+before anything is counted, each verse's talk entries are grouped by recording (`dupOf`, or the file itself); where two
+files of one recording cite the verse, the passages of the second leave that verse's references (the first file is
+kept; were it absent, the earliest file would stay — that case does not occur today). `citecounts.json`,
+`stats.topCited`, `stats.flows`, `figures.json → citations`, the chapter files' `cites` and the contents' totals are
+all counted from the folded entries; a talk page's own list of the verses its file cites is untouched.
+`build_report.json → xref.secondFilesOfARecordingFolded` = `{verses 355, passages 958, talkFiles 122}`.
+
+Checked by program on a scratch build (07:12–07:18) against `public/index` of 06:58: 95 files differ — 15 `xref`
+shards, `citecounts.json`, `stats.json` (`topCited`, `flows` only), `figures.json` (`citations` 51,323 → 50,365), 75
+chapter files (`cites` of 355 verses, and the invocation label of A1a-05), 5 contents files, `build_report.json`,
+`manifest.json` (`generatedAt`); nothing added; each of the 845 removed verse→file pairs is a second file whose first
+file still cites the verse. Your figures were measured before the run of 06:58, which added the references found in
+the talk texts: today 33,312 verse→talk-file pairs, of which those 845 (355 verses) are second files whose first file
+cites the verse too; after the fold 32,467 pairs = exactly the verse→recording pairs. Your check: SB_7_05_023 has 268
+talk files in today's index → 255 after the fold, its number of recordings (your 228 → 215; the same 13 second files).
+In `public/index` with the coordinator's `build_all.py` run at the end of this wave (no real run of mine).

@@ -142,40 +142,84 @@ function useSeen(latest: string | null) {
 /* ------------------------------------------------------------------ generated data: is each layer current? */
 
 type Status = "current" | "older" | "none";
-interface LayerRow { key: string; name: string; to?: string; at?: string | null; commit?: string | null; from?: Mirror; status: Status; say: string }
+type Commits = Partial<Record<Mirror, string>>;
+interface LayerRow { key: string; name: string; to?: string; at?: string | null; commits: Commits; check?: string; status: Status; say: string }
+const MIRROR_WORDS: Record<Mirror, string> = { texts: "texts", knowledge: "knowledge files" };
 
-/** The layers built from the two mirrors (scripts/build_all.py), each judged by the record it keeps of its own source:
- *  the commit it was built from, compared with the commit of the last sync of that mirror (finding A10c-26). The build
- *  state file keeps only input keys, no times; a layer without a record of its own says so. */
-function DataHealth({ texts, knowledge }: { texts: Entry | undefined; knowledge: Entry | undefined }) {
+/** The layers the pages read, in the order scripts/build_all.py builds them, and what each reads of the two mirrors
+ *  (its `inputs` there): "*" = every file of the mirror, or the folders it reads. Keep in step with build_all.py. */
+const LAYERS: { key: string; name: string; to?: string; reads: Partial<Record<Mirror, "*" | string[]>> }[] = [
+  { key: "index", name: "Indexes — contents, references, places, people, calendar", reads: { texts: "*" } },
+  { key: "songs", name: "Songs index", to: "/songs", reads: { texts: ["songs"] } },
+  { key: "graph", name: "Connections between verses", reads: { texts: "*" } },
+  { key: "coverage", name: "Extraction coverage", to: s4To.dashboard(), reads: { texts: "*", knowledge: "*" } },
+  { key: "kg", name: "Knowledge digest", to: "/knowledge", reads: { texts: "*", knowledge: "*" } },
+  { key: "search", name: "Full-text search", to: "/search", reads: { texts: "*" } },
+  { key: "sem", name: "Search by meaning", to: "/meaning", reads: { texts: "*" } },
+];
+
+/** Did this sync change anything the layer reads? null: the record of the sync does not say by folder. */
+function touches(e: Entry, reads: "*" | string[]): boolean | null {
+  if (reads === "*") return (e.added + e.changed + e.removed) > 0;
+  if (!e.byFolder) return null;
+  return reads.some((f) => { const c = e.byFolder?.[f]; return !!c && ((c.added ?? 0) + (c.changed ?? 0) + (c.removed ?? 0)) > 0; });
+}
+
+/** The layers built from the two mirrors (scripts/build_all.py), each judged by the record of its own source (finding
+ *  A10c-26): the commit of each mirror it was built from — from the layer's own files where it keeps one (manifest,
+ *  coverage summary, digest manifest), else from build_state.json `from` (written by build_all.py since 6 Dec 2026) —
+ *  against the syncs on record: current when it was built from the last sync of each mirror it reads, or when no later
+ *  sync changed anything it reads. build_state.json `check` (the validator build_all ran before recording the layer) is
+ *  named. The build state keeps no times on purpose (it is committed); a time is shown only where the layer has one. */
+function DataHealth({ logs }: { logs: Record<Mirror, Entry[]> }) {
   const state = useBuildState().data;
   const manifest = useManifest().data;
   const kgm = useKgManifest().data;
   const cover = useStage4Summary().data;
   const sem = useSemBuilt().data;
   if (!manifest) return null;
-  const last: Record<Mirror, Entry | undefined> = { texts, knowledge };
-  const judge = (from: Mirror, commit: string | null | undefined): [Status, string] => {
-    const want = last[from]?.commit;
-    if (!commit || !want) return ["none", "no sync to compare with"];
-    return commit === want ? ["current", "Current"] : ["older", `Built from an older commit of the ${from === "texts" ? "texts" : "knowledge files"}`];
+  const newest = (m: Mirror) => [...logs[m]].sort((a, b) => (ms(b.syncedAt) ?? 0) - (ms(a.syncedAt) ?? 0));
+  const sorted: Record<Mirror, Entry[]> = { texts: newest("texts"), knowledge: newest("knowledge") };
+  const judgeOne = (m: Mirror, commit: string, reads: "*" | string[]): [Status, string] => {
+    const log = sorted[m];
+    if (!log.length) return ["none", "No sync to compare with"];
+    if (commit === log[0].commit) return ["current", "Current"];
+    const i = log.findIndex((e) => e.commit === commit);
+    if (i < 0) return ["none", `Built from a commit of the ${MIRROR_WORDS[m]} before the syncs on record`];
+    const later = log.slice(0, i).map((e) => touches(e, reads));
+    if (later.some((x) => x === true)) return ["older", `Built before the last sync of the ${MIRROR_WORDS[m]}`];
+    if (later.some((x) => x === null)) return ["none", `Cannot tell: the later syncs of the ${MIRROR_WORDS[m]} are not recorded by folder`];
+    return ["current", "Current"];
   };
-  const byTime = (at: string | null | undefined, from: Mirror): [Status, string] => {
-    const t = ms(at), s = ms(last[from]?.syncedAt);
-    if (t == null || s == null) return ["none", "no sync to compare with"];
-    return t >= s ? ["current", "Current"] : ["older", `Older than the last sync of the ${from === "texts" ? "texts" : "knowledge files"}`];
+  const own: Record<string, { at?: string | null; commits: Commits } | undefined> = {
+    index: { at: manifest.generatedAt, commits: { texts: manifest.source.commit } },
+    coverage: cover ? { at: cover.generatedAt, commits: cover.source?.commit ? { knowledge: cover.source.commit } : {} } : undefined,
+    kg: kgm ? { at: kgm.generatedAt, commits: kgm.source?.commit ? { knowledge: kgm.source.commit } : {} } : undefined,
+    sem: sem ? { at: sem, commits: {} } : undefined,
   };
   const rows: LayerRow[] = [];
-  const add = (r: Omit<LayerRow, "status" | "say">, [status, say]: [Status, string]) => rows.push({ ...r, status, say });
-  add({ key: "index", name: "Indexes — contents, references, places, people, calendar", at: manifest.generatedAt, commit: manifest.source.commit, from: "texts" }, judge("texts", manifest.source.commit));
-  if (cover) add({ key: "coverage", name: "Extraction coverage", to: s4To.dashboard(), at: cover.generatedAt, commit: cover.source?.commit, from: "knowledge" }, judge("knowledge", cover.source?.commit));
-  if (kgm) add({ key: "kg", name: "Knowledge digest", to: "/knowledge", at: kgm.generatedAt, commit: kgm.source?.commit, from: "knowledge" }, judge("knowledge", kgm.source?.commit));
-  if (sem) add({ key: "sem", name: "Search by meaning", to: "/meaning", at: sem }, byTime(sem, "texts"));
-  const noRecord = [["songs", "the songs index"], ["graph", "the connections"], ["search", "the full-text search"]].filter(([k]) => !state || state[k]);
+  const noRecord: string[] = [];
+  for (const l of LAYERS) {
+    const rec = state?.[l.key], o = own[l.key];
+    if (!o && !rec) continue;                       // a layer this checkout does not build (sem without its packages)
+    const commits: Commits = { ...(rec?.from ?? {}), ...(o?.commits ?? {}) };   // the layer's own record wins
+    const have = (Object.keys(l.reads) as Mirror[]).filter((m) => commits[m]);
+    const check = rec?.check?.ok ? rec.check.by : undefined;
+    if (have.length) {
+      const res = have.map((m) => judgeOne(m, commits[m]!, l.reads[m]!));
+      const [status, say] = res.find(([s]) => s === "older") ?? res.find(([s]) => s === "none") ?? res[0];
+      rows.push({ key: l.key, name: l.name, to: l.to, at: o?.at, commits, check, status, say });
+    } else if (o?.at && (Object.keys(l.reads) as Mirror[]).length === 1 && l.reads.texts) {
+      // no commit on record, but a time of its own (search by meaning): built after the last sync of the texts?
+      const t = ms(o.at), s = ms(sorted.texts[0]?.syncedAt);
+      const [status, say]: [Status, string] = t == null || s == null ? ["none", "No sync to compare with"] : t >= s ? ["current", "Current"] : ["older", "Built before the last sync of the texts"];
+      rows.push({ key: l.key, name: l.name, to: l.to, at: o.at, commits, check, status, say });
+    } else noRecord.push(l.name);
+  }
   return (
     <section className="mt-12" aria-labelledby="health">
       <h2 id="health" className="h-section">Generated data</h2>
-      <p className="mt-1 max-w-2xl text-sm text-muted">Everything the pages read is built from the two mirrors by the scripts of the repository. A layer is current when it was built from the commit of the last sync of what it reads.</p>
+      <p className="mt-1 max-w-2xl text-sm text-muted">Everything the pages read is built from the two mirrors by the scripts of the repository. A layer is current when it was built from the last sync of what it reads, or when no later sync changed anything it reads.</p>
       <ul className="card mt-4 divide-y divide-line">
         {rows.map((r) => (
           <li key={r.key} data-layer={r.key} data-status={r.status} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3 text-sm sm:px-5">
@@ -183,16 +227,20 @@ function DataHealth({ texts, knowledge }: { texts: Entry | undefined; knowledge:
               {r.to ? <Link to={r.to} className="font-medium text-ink hover:text-accent touch-target">{r.name}</Link> : <span className="font-medium text-ink">{r.name}</span>}
               <span className="block text-xs text-faint">
                 {r.at ? <>built <span data-fig-text={`layer.${r.key}.at`} data-value={r.at}>{fmtDate(day(r.at))}, {time(r.at)}</span></> : "time not recorded"}
-                {r.commit ? <> · from {r.from === "texts" ? "texts" : "knowledge files"} at commit <code className="font-mono" data-fig-text={`layer.${r.key}.commit`} data-value={r.commit}>{r.commit.slice(0, 7)}</code></> : null}
+                {(["texts", "knowledge"] as const).filter((m) => r.commits[m]).map((m, i) => (
+                  <span key={m}>{i === 0 ? " · from " : " and "}{MIRROR_WORDS[m]} at commit <code className="font-mono" data-fig-text={`layer.${r.key}.${m}`} data-value={r.commits[m]}>{r.commits[m]!.slice(0, 7)}</code></span>
+                ))}
+                {r.check ? <> · checked by <code className="font-mono" data-id="">{r.check}</code></> : null}
               </span>
             </span>
             <span className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium", r.status === "current" ? "bg-success/12 text-success" : r.status === "older" ? "bg-warn/12 text-warn" : "bg-raised text-faint")}>{r.say}</span>
           </li>
         ))}
       </ul>
-      {noRecord.length > 0 && (
+      {(noRecord.length > 0 || state?.search?.marked) && (
         <p className="mt-3 max-w-2xl text-xs text-faint">
-          {noRecord.map(([, n], i) => <span key={n}>{i === 0 ? n.charAt(0).toUpperCase() + n.slice(1) : i === noRecord.length - 1 ? ` and ${n}` : `, ${n}`}</span>)} keep no record of their own: they are rebuilt whenever what they read has changed{state?.search?.marked ? "; the full-text search is recorded as current without a rebuild" : ""}.
+          {noRecord.length > 0 && <>{noRecord.join(", ").replace(/, ([^,]*)$/, " and $1")}: no record yet of the commit {noRecord.length === 1 ? "it was" : "they were"} built from — scripts/build_all.py writes it when it next builds {noRecord.length === 1 ? "it" : "them"}. </>}
+          {state?.search?.marked ? "The full-text search is recorded as current without a rebuild." : null}
         </p>
       )}
     </section>
@@ -287,7 +335,7 @@ export default function WhatsNew() {
           </>
         )}
 
-      <DataHealth texts={lastText} knowledge={lastKg} />
+      <DataHealth logs={{ texts, knowledge }} />
     </Page>
   );
 }

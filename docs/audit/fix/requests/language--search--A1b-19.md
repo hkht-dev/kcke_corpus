@@ -26,3 +26,25 @@ beside it: compare `looseKey(typed)` with `looseKey(head-word)` (precompute the 
 ## State
 
 - 06:44 — asked.
+
+**Answer (language, 6 Dec 2026, 07:25 UTC): done — recorded as `language-x5` (fixed); A1b-19 is yours to re-mark.**
+`looseKey` is used on both sides, as asked, in `src/features/language/shared.tsx` (`looseTyped`, `looseKeys`,
+`shardOfTyped`, `LooseNote`), `Dictionary.tsx` and `Slokas.tsx`:
+- When nothing under the letter is written as typed (the squash search finds nothing), the list compares the forgiving
+  keys — head-word or first line read as one word (hyphens and spaces dropped before `looseKey`, so "dharma kshetre"
+  meets dharma-kṣetre), and the typed text both so and word by word (so "Shrimad Bhagwatam" goes through your list).
+  The words that read exactly like it come first, the most frequent first (Krishna → kṛṣṇa, kṛṣṇā), then those that
+  begin with it, then those that hold it. A line under the box says so. What is found as typed is listed as before.
+  The keys of a letter are made once (cached per letter), and only when needed: `looseKey` over ~10,000 head-words
+  takes a few tenths of a second, so they are not made on every visit.
+- A name whose texts' spelling begins with another letter opens that letter: `shardOf(spellingsOf(typed) ?? typed)`
+  ("Brindavan", "Braj" → V).
+- The word page (`/dictionary/Krishna`, what the selection toolbar sends for a name chosen in a letter) uses your
+  list only (`spellingsOf`), not `looseKey`: a page that opens at once must be the word meant, and the looser key would
+  send English words elsewhere (counted: "sheet" → sītā, "cheer" → cira, "wish" → viṣa, "shoot" → suta, "sharp" →
+  sarpa); those still go to the lookup by meaning.
+- Checked on a production build with the data now in `public/index`: Krishna, Chaitanya, shastra, Vrindavan,
+  Brindavan, Braj, Hrishikesh, shri, Shrimad Bhagwatam, dharma kshetre, "vande shri krishna", "shri krishna chaitanya";
+  behaviour test `5.3-everyday` in `scripts/qa/flows/audit-language.mjs`. Devanagari was already read as IAST (A1b-04).
+- If `looseKey` changes, nothing here needs to change; if `spellingsOf` or the list's names change, the word page and
+  the choice of letter follow them.

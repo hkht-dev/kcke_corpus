@@ -433,13 +433,16 @@ export default [
       const top = rows.find((p) => p.lat != null && p.both > 0);
       if (!top) throw new SkipFlow("no place on the map");
       await t.go("/places", { wait: 'main svg [data-k]' });
+      // the map has taken the width of its card (it is first drawn small, before its size is known)
+      await until(() => page.evaluate(() => { const s = document.querySelector("main svg[aria-describedby], main svg[role]"); return !!s && Math.abs(s.getBoundingClientRect().width - s.parentElement.getBoundingClientRect().width) < 2 && s.parentElement.getBoundingClientRect().width > 300; }), "the map drawn at the width of its card", { timeout: 15_000 });
       const title = (await page.locator("main h2").first().innerText()).replace(/\s+/g, " ");
       t.expect(/spoke and wrote/.test(title) && /circle size/.test(title), "a title over the map that names it and its circle size", title, PLACES);
       const got = await page.evaluate((name) => {
         const key = [...document.querySelectorAll("main div")].find((d) => d.firstElementChild?.textContent === "Circle sizes:");
         const g = [...document.querySelectorAll("main svg [data-k][aria-label]")].find((e) => e.getAttribute("aria-label").startsWith(`${name}:`));
         const core = g ? [...g.querySelectorAll("circle")].pop() : null;
-        return { text: key ? key.textContent.replace(/\s+/g, " ") : null, key: key ? [...key.querySelectorAll("svg")].map((s) => [+s.parentElement.textContent.replace(/\D/g, ""), +s.querySelector("circle").getAttribute("r")]) : [], top: core ? core.getBoundingClientRect().width / 2 : null };
+        // radii as drawn (the r attributes: the map is not zoomed on arrival, so its units are pixels)
+        return { text: key ? key.textContent.replace(/\s+/g, " ") : null, key: key ? [...key.querySelectorAll("svg")].map((s) => [+s.parentElement.textContent.replace(/\D/g, ""), +s.querySelector("circle").getAttribute("r")]) : [], top: core ? +core.getAttribute("r") : null };
       }, top.name);
       if (!got.text) throw new FlowError("no key to the circle sizes on the map", { expected: "“Circle sizes: 10 100 1,000 talks & letters” in a corner of the map", actual: "none", file: MAP });
       t.metric("size key", got.text);

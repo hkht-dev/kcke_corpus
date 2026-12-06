@@ -102,7 +102,7 @@ export default function WordPage() {
   // then one that matches when hyphens and spaces are dropped as well (dharmaksetre → dharma-kṣetre);
   // then, for an everyday spelling of search's list, the word as the texts spell it ("Krishna" → kṛṣṇa, "shastra" →
   // śāstra: what the selection toolbar sends for a word chosen in a letter). Only that list, never a looser key: a page
-  // opened at once must be the word meant, and "sheet" is not sīta.
+  // opened at once must be the word meant, and "sheet" is not sītā.
   const hit = useMemo(() => {
     const d = shard.data as Record<string, DictEntry> | undefined;
     if (!d) return undefined;

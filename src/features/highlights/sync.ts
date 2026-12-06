@@ -124,9 +124,30 @@ async function push(sb: SupabaseClient, uid: string): Promise<void> {
 
 let busy = false;
 let again = false;
-let lastPull = 0;
-/** the account the last pull was for: the first sync after a sign-in (or a change of account) always pulls */
-let pulledFor: string | null = null;
+/*
+ * When the account was last read in full, shared by every window and page load of this browser (finding A15-02): a page
+ * load pulls only if no window did in the last PULL_EVERY, or the account is not the one last pulled for. Times and
+ * the account's id only. As soon as the highlights on the device stop being that account's (another reader, sign-out,
+ * the store emptied), the record goes, so that the next sign-in reads the account again.
+ */
+const PULL_KEY = "vani-hl-sync-at";
+let memo: { uid: string; at: number } | null = null;              // when localStorage is unavailable
+function lastPullFor(uid: string): number {
+  let rec = memo;
+  try { const v = JSON.parse(localStorage.getItem(PULL_KEY) ?? "null") as { uid?: unknown; at?: unknown } | null; rec = v && typeof v.uid === "string" && typeof v.at === "number" ? { uid: v.uid, at: v.at } : null; } catch { /* storage off */ }
+  return rec && rec.uid === uid ? rec.at : 0;
+}
+function notePull(uid: string): void {
+  memo = { uid, at: Date.now() };
+  try { localStorage.setItem(PULL_KEY, JSON.stringify(memo)); } catch { /* storage off */ }
+}
+function forgetPull(): void {
+  memo = null;
+  try { localStorage.removeItem(PULL_KEY); } catch { /* storage off */ }
+}
+useHighlights.subscribe((s, prev) => {
+  if (prev.syncedUser && (s.syncedUser !== prev.syncedUser || (s.items.length === 0 && prev.items.length > 0 && !Object.keys(s.removed).length))) forgetPull();
+});
 /** Push local changes and (when due or asked) merge the account. A no-op when signed out or not configured. */
 export async function syncHighlights(opts: { pull?: boolean } = {}): Promise<void> {
   const sb = supabase;
@@ -141,11 +162,11 @@ export async function syncHighlights(opts: { pull?: boolean } = {}): Promise<voi
     if (!uid) return;
     // the highlights on screen and in the push are this reader's own — never another account's (store.ts)
     useHighlights.getState().switchAccount(uid);
-    const wantPull = !!opts.pull || pulledFor !== uid || Date.now() - lastPull > PULL_EVERY;
+    const wantPull = !!opts.pull || Date.now() - lastPullFor(uid) > PULL_EVERY;
     const cur = useHighlights.getState();
     if (!wantPull && !Object.keys(cur.dirty).length && !Object.keys(cur.removed).length) return;
     useHlSync.setState({ syncing: true });
-    if (wantPull) { await pull(sb, uid); lastPull = Date.now(); pulledFor = uid; }
+    if (wantPull) { await pull(sb, uid); notePull(uid); }
     await push(sb, uid);
     useHlSync.setState({ syncing: false, lastSyncAt: Date.now(), error: null });
   } catch (e) {
@@ -167,7 +188,8 @@ export function startHighlightSync(): () => void {
   // never call back into supabase from inside the auth callback — defer
   const { data } = sb.auth.onAuthStateChange((event, session) => {
     useHlSync.setState({ signedIn: !!session });
-    if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION")) soon(400, true);
+    // a page load pulls only when due (see PULL_KEY); "Sync now" on the list always pulls
+    if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION")) soon(400);
   });
   cleanups.push(() => data.subscription.unsubscribe());
   cleanups.push(useHighlights.subscribe((s, prev) => {
@@ -178,6 +200,6 @@ export function startHighlightSync(): () => void {
   document.addEventListener("visibilitychange", onVisible);
   window.addEventListener("online", onOnline);
   cleanups.push(() => { document.removeEventListener("visibilitychange", onVisible); window.removeEventListener("online", onOnline); });
-  soon(800, true);
+  soon(800);
   return () => { window.clearTimeout(timer); cleanups.forEach((f) => f()); };
 }

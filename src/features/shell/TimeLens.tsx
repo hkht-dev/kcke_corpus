@@ -191,7 +191,7 @@ export function TimeLensChip() {
             44 px controls has no room for the icon as well at 320 px */}
         <CalendarRange aria-hidden className={cn("size-4 shrink-0", active && "max-sm:hidden")} />
         <span className="hidden whitespace-nowrap tabular-nums md:inline">{label}</span>
-        <span className="whitespace-nowrap tabular-nums md:hidden">{lensShort(from, to)}</span>
+        <span className="whitespace-nowrap tabular-nums max-sm:text-xs md:hidden">{lensShort(from, to)}</span>
       </button>
       {active && (
         <button type="button" onClick={clearLens} aria-label="Clear the time lens" title="Clear — show all years"

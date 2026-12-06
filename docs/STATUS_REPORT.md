@@ -181,6 +181,9 @@ today, what stays in place until it is decided, and what happens on the day.
 | 12 | Notes beside texts whose source file is faulty — *decided by the coordinator (6 Dec), reversible* | — | 61 quiet "Source file:" notes; the texts never changed | the owner sends `docs/UPSTREAM_REPORT.md` to the source team | empty every `note` in `scripts/overrides/source_errata.json`, rebuild the index |
 | 13 | Letters and the people named in them (draft, nothing decided), incl. whether a letter page may show where the letter was sent (town and country only?) | the towns on the place pages and the globe (planned, not built) | as today; nothing of the address is shown | per `docs/LETTERS_AND_PEOPLE.md` | — |
 | 14 | What the sync's privacy check accepts | — | two known cases accepted (`scripts/privacy_allow.json`); anything new stops the unattended sync | confirm, or ask the source team to remove both | edit the file |
+| 15 | A morning note by e-mail ("on this day") | — | not built | a server function behind the lock, the readers' addresses kept for it, a mail service key added in Lovable | — |
+| 16 | A test runner and a lint step | unit tests, the hooks lint rule (A11-07, A11-22) | none in `package.json` | add them as development dependencies; a step in `.github/workflows/app-checks.yml` | remove them |
+| 17 | Back-ups | — | the database's back-up in Lovable Cloud is not visible from here; app and data in git; releases recorded in `releases/<n>.json` from the next release | the owner checks or sets back-ups in Lovable | — |
 
 ## 7. How this report was made
 

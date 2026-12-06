@@ -59,3 +59,7 @@ after that. What the next round builds, as you wrote it:
    the generator can then also mark it in `lectures.json` (for example `nt: 1`), which spares the page the read.
 Check by program after that build: as you listed (sum of `days/*.json` = `days.json`, 3,291 days; every stub equal to
 its row; `counts.json` = /today?md=03-12 and /timeline?year=1973 as the pages count them today).
+
+**index-a, 07:20 UTC: A9c-08 not taken in this wave** (the coordinator's note: it goes to the next wave
+together with the pages' switch). The coordinator gives `timeline.json` to index-a as well, index-b having handed back:
+the next index-a round builds all four files from the plan above, once points (a) and (b) are settled here.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The lock in a real browser: 58 checks with the pass cookie, 7 in a browser that drops it, and ten core behaviour
+# The lock in a real browser: 67 checks with the pass cookie, 7 in a browser that drops it, and ten core behaviour
 # flows as an approved reader behind the lock (scripts/qa/flows.mjs --signin approved).
 #
 #   LOVABLE_DIR=<clone of the Lovable repository> scripts/release/locktest.sh
@@ -79,6 +79,17 @@ if [ -n "$REAL_URL" ] && [ "$REAL_URL" != "$MOCK_URL" ] && grep -rqF "$REAL_URL"
   die "the copy was built with the address of the real login backend in it — not running browser tests against it (log: $LOGS/locktest-build.log)"
 fi
 unset REAL_URL
+# The build that is really published (A8a-04): Lovable builds the clone with the clone's OWN .env, not with the test
+# values above. Without the login service's address and key there, or with VITE_REQUIRE_ACCESS=0, the published pages
+# would open with the gate off in the browser (the server would still refuse the data). Names only; no value is printed.
+own_setting() { sed -n "s/^$1=//p" "$LOVABLE_DIR/.env" 2>/dev/null | head -n 1 | tr -d "\"' \r"; }
+if [ -z "$(own_setting VITE_SUPABASE_URL)" ] || [ -z "$(own_setting VITE_SUPABASE_PUBLISHABLE_KEY)" ]; then
+  die "the Lovable clone's own .env does not name the login service (VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY): its published build would have the gate off in the browser"
+fi
+if [ "$(own_setting VITE_REQUIRE_ACCESS)" = "0" ]; then
+  die "the Lovable clone's own .env switches the gate off (VITE_REQUIRE_ACCESS=0)"
+fi
+say "the clone's own settings keep the gate on in the published build (VITE_SUPABASE_URL and its key are set; VITE_REQUIRE_ACCESS is not 0)"
 
 stage "servers" "mock login backend :$PORT_MOCK, harness :$PORT_HARNESS (later the harness without the pass cookie :$PORT_NOCOOKIE)"
 ensure_data_origin

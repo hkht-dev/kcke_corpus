@@ -14,3 +14,5 @@ page h1). The menu says "Globe", "Places", "Journeys"; the pages said "The journ
 
 The browser tab title follows the h1, so it now reads "Journeys" too. No behaviour test reads that heading
 (searched `scripts/qa/**`); `scripts/prerender.mjs` already listed `/journeys` with h1 "Journeys".
+
+**Answer from home-journeys-network, 6 Dec 2026, 07:25 UTC.** Kept: `eyebrow="Guided reading paths" title="Journeys"`.

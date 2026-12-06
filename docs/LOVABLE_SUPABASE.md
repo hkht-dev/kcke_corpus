@@ -470,6 +470,7 @@ select count(*) as administrators from public.user_roles where role = 'admin';
 |---|---|---|
 | Email address, status (waiting / approved / blocked), a note, who decided and when | `vani-access`: a note that this device was approved — the account's id and the time, no address and no role — for offline use (at most 30 days); removed at sign-out | `user_access` — administrators can read it |
 | The address asked for before signing in, to continue there afterwards | `vani-return`, for at most two hours; removed at sign-in and at sign-out | *not uploaded* |
+| The sentence the sign-in page says once after a person removed their own account ("Your request has been withdrawn …") | `vani-farewell` in this tab's `sessionStorage`, for that one page load; removed when read | *not uploaded* |
 | Administrator role | — | `user_roles` |
 | Pre-approved addresses, with a note and who added them | — | `access_allowlist` — administrators only |
 | History of requests and decisions (addresses, who, when) | — | `access_audit` — administrators only |

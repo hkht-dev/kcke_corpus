@@ -80,10 +80,11 @@ const QaCard = memo(function QaCard({ it, featured }: { it: QaItem; featured?: b
         <span>{askerLabel(it.who).label ? "" : "asked "}{it.d ? `on ${fmtDate(it.d, { day: "numeric", month: "short", year: "numeric" })}` : ""}{it.loc ? ` in ${it.loc}` : ""}</span>
       </div>
       {/* the question in the reading face, never the display face: some run to ten lines */}
-      <h3 ref={qRef} className={cn("font-serif font-medium text-ink", featured ? "text-xl leading-8" : "text-[1.0625rem] leading-7", !open && "line-clamp-6")}><TalkInline text={it.q} /></h3>
+      {/* question and answer follow the reader's reading size (Display menu: --reading-scale), as the transcript does */}
+      <h3 ref={qRef} className={cn("font-serif font-medium text-ink", featured ? "text-[length:calc(1.25rem*var(--reading-scale,1))] leading-[1.6]" : "text-[length:calc(1.0625rem*var(--reading-scale,1))] leading-[1.65]", !open && "line-clamp-6")}><TalkInline text={it.q} /></h3>
       <div className="mt-3 border-t border-line pt-3">
         <div className="label mb-1">Śrīla Prabhupāda</div>
-        <p ref={aRef} className={cn("font-serif leading-7 text-ink/90", featured ? "text-[1.0625rem]" : "text-base", !open && "line-clamp-5")}><TalkInline text={it.a} /></p>
+        <p ref={aRef} className={cn("font-serif text-ink/90", featured ? "text-[length:calc(1.0625rem*var(--reading-scale,1))] leading-[1.65]" : "text-[length:calc(1rem*var(--reading-scale,1))] leading-[1.75]", !open && "line-clamp-5")}><TalkInline text={it.a} /></p>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-xs">
         <span className="chip !px-2 !py-0.5"><span className="size-1.5 rounded-full" style={{ background: talkKindColor(it.cat) }} aria-hidden />{catLabel(it.cat)}</span>
@@ -366,7 +367,7 @@ export default function QaPage() {
             <span className="sr-only">Search questions and answers</span>
             <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-faint" aria-hidden />
             <input type="search" value={text} onChange={(e) => { setText(e.target.value); set({ q: e.target.value }, true); }}
-              placeholder={talk ? "Search the questions of this talk…" : y === "all" ? "Search every question: “soul”, “why Krsna”, “death”…" : `Search the questions of ${yearName(y)}…`}
+              placeholder={talk ? "Search the questions of this talk…" : y === "all" ? "Search every question: “soul”, “why Kṛṣṇa”, “death”…" : `Search the questions of ${yearName(y)}…`}
               className={cn(field, "w-full pl-10 pr-9 placeholder:text-faint focus:border-accent focus:outline-none [&::-webkit-search-cancel-button]:hidden")} />
             {text && <button type="button" aria-label="Clear search" onClick={() => { setText(""); set({ q: null }); }} className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink"><X className="size-3.5" /></button>}
           </label>

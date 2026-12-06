@@ -2315,6 +2315,34 @@ def main():
                 if vid != v["id"]:
                     add_xref(vid, "V", v["id"], None, "purport")
 
+    # A recording kept in two transcript files (dupOf names the first file on the second) is cited once, as the talks
+    # pages count it: where both files cite a verse, the passages of the second leave that verse's references (with the
+    # first file absent, those of the earliest file stay). The talk pages still list every verse their own file cites.
+    dup_fold, folded_files = {"verses": 0, "passages": 0}, set()
+    for vid, es in xref.items():
+        by_rec = defaultdict(set)
+        for e in es:
+            if e[0] == "L":
+                by_rec[dup_of.get(e[1], e[1])].add(e[1])
+        drop = set()
+        for rec, fs in by_rec.items():
+            if len(fs) > 1:
+                keep = rec if rec in fs else min(fs)
+                drop |= {e for e in es if e[0] == "L" and e[1] in fs and e[1] != keep}
+        if not drop:
+            continue
+        es -= drop
+        dup_fold["verses"] += 1
+        dup_fold["passages"] += len(drop)
+        book = vid.split("_")[0]
+        for e in drop:
+            folded_files.add(e[1])
+            flows[(lec_by_id[e[1]]["cat"], book)] -= 1
+            if book in ("SB", "CC"):
+                flows[(lec_by_id[e[1]]["cat"], xref_shard(vid))] -= 1
+    flows = Counter({k: n for k, n in flows.items() if n > 0})
+    dup_fold["talkFiles"] = len(folded_files)
+
     cites = {vid: len(es) for vid, es in xref.items() if es}
 
     # ------------------------------------------------------------------ people -> slugs
@@ -2445,14 +2473,14 @@ def main():
         p = v["id"].split("_")
         b = p[0]
         rng = "%d–%d" % (v["v1"], v["v2"]) if v["v2"] > v["v1"] else str(v["v1"])
+        if v["v1"] == 0 and v["v2"] <= 0:
+            return "Invocation"      # SB_2_01_000 and ISO_00: the invocation before the first verse — there is no verse 0
         if b == "BG":
             return "%d.%s" % (num(p[1]), rng)
         if b == "SB":
             return "%d.%d.%s" % (num(p[1]), num(p[2]), rng)
         if b == "CC":
             return "%d.%s" % (num(p[2]), rng)
-        if b == "ISO" and v["v1"] == 0:
-            return "Invocation"
         return rng
 
     toc = {}
@@ -3007,7 +3035,7 @@ def main():
         },
         "talkTextRefs": dict(text_refs, unresolved={"distinct": len(unresolved_text), "occurrences": sum(unresolved_text.values()),
                                                     "top": unresolved_text.most_common(25)}),
-        "xref": {"versesCited": len(cites), "entries": sum(cites.values()),
+        "xref": {"versesCited": len(cites), "entries": sum(cites.values()), "secondFilesOfARecordingFolded": dup_fold,
                  "byKind": dict(sorted(Counter(e[0] for es in xref.values() for e in es).items()))},
         "dates": {"invalidLectureDatesSetToNull": bad_dates["lectures"], "invalidLetterDatesSetToNull": bad_dates["letters"],
                   "undatedLetters": undated_letters, "partial": partial_dates},

@@ -16,6 +16,8 @@ a usage limit; it had changed nothing in the repository — its work was a patch
   (`public/kg/gone.json`: ids no longer published, with successor and day); qa-flows A5b-30 (catalogue chips = rows the
   list shows: 0 of 200 shards differ); kg-atlas A10e-02 (`review.json → reviewed`: contract field only — waits for the
   owner, see "Not done").
+- **Person links in `kg/asked`** (coordinator's question, 07:18): a person id only for a person the index lists with a
+  page; the validator fails otherwise — see the section below.
 - **No real run by this package** (coordinator's note, 07:04: the coordinator runs `build_all.py` once at the end). The run I
   had queued at 07:01 was withdrawn before it had the lock — nothing was written; `public/kg` is the digest of 5 Dec,
   STALE in `build_all.py --list` (kg, kgcensus, kgdoc). Verified instead on a full scratch build against the index of
@@ -94,6 +96,18 @@ and rebuild).
   17 questions that are no longer published, `docs/KG_PIPELINE.md` and `scripts/kg/raw_census.json` are written anew.
 - After it: `python3 scripts/kg/validate_kg.py --full` (exit 1 on any error). A second `build_all.py` run with nothing changed
   leaves `public/kg` byte-identical (`fingerprint`), so the data pin does not move.
+
+## Person links in `kg/asked` (coordinator's question, 07:18)
+
+`scripts/qa/links.py` fails on the **published** digest with 111 references to 28 person ids (banker, buddhist-monk,
+cid-chief, devotee-or-guest, ghosh …) — that digest was built on 5 Dec against the old index (2,342 people); the index of
+06:58 lists 2,308. The generator names a person only when the speaker label matches a person the talk's `sp` list (index
+`lectures.json`) names; since 07:18 it also requires that the index lists the person (`people.json`) **and** has the page
+file (`people/<slug>.json`) — links.py's own rule — otherwise the label stays plain text (`whoSlug` null). Against the index
+of 06:58 the extra condition changes nothing (all 821 speaker ids of `lectures.json` are listed with a page): a `--limit 40`
+build with it over one without it says "unchanged". `scripts/kg/validate_kg.py` now fails on a person id the index does not
+list (tested by injecting `devotee-or-guest`: exit 1). Program: `cmp/person_ids.py KGDIR INDEXDIR` (asked items, `all.json`
+and `index.json` people). Result on the full rehearsal `out6/`: see "How it was checked".
 
 ## U2 step 1 (roadmap)
 

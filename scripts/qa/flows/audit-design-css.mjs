@@ -83,7 +83,9 @@ export default [
       t.step(`open the verse page from its label (${from} px down)`);
       await page.locator(`#v-${id} a[href="/verse/${id}"]`).first().click();
       await page.waitForURL(`**/verse/${id}`);
-      await page.locator("main article").first().waitFor({ timeout: 20_000 });
+      // the router keeps the chapter on screen until the verse page is ready (a lazy route in a transition; 2 s or more
+      // on a slow machine), and the chapter has its own <article>s: wait for the chapter row to be gone (shell-features)
+      await page.waitForFunction((id) => !document.getElementById(`v-${id}`) && !!document.querySelector("main h1"), id, { timeout: 20_000 });
       await sleep(800);
       const frames = (await stop()).filter(([, drawn]) => drawn);
       const bad = frames.filter(([y]) => y !== 0);

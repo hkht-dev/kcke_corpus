@@ -44,7 +44,9 @@ export const useFiguresFile = (enabled = true) => useOptional<Figures>("figures.
 /** index/changelog_stage4.json — the syncs of the knowledge files (same shape as changelog.json). */
 export const useChangelogStage4 = () => useOptional<SyncEntry[]>("changelog_stage4.json");
 /** index/build_state.json — when each generated layer was last built, and from which inputs. */
-export interface BuildState { [layer: string]: { at?: string; key?: string; seconds?: number; marked?: boolean } }
+/** public/index/build_state.json (scripts/build_all.py): per layer its input key; since 6 Dec 2026 also `from` (the mirror
+ *  commits its files are made from) and `check` (the validator that passed before it was recorded). No times on purpose. */
+export interface BuildState { [layer: string]: { key?: string; marked?: boolean; from?: { texts?: string; knowledge?: string }; check?: { by: string; ok: boolean } } }
 export const useBuildState = (enabled = true) => useOptional<BuildState>("build_state.json", enabled);
 /** kg/SOURCE.json — the stage 4 commit the knowledge digest was built from. */
 export const useKgSource = (enabled = true) =>

@@ -139,6 +139,34 @@ export default [
     },
   },
   {
+    id: "audit-explore-periods", rows: ["7.3", "3.2"], title: "Trends: two periods side by side count their talks, letters and words as the indexes do; a period becomes the time lens (A3a-26)",
+    async run(t) {
+      const { page } = t;
+      const yearOf = (l) => { const s = l.d ?? (/^\d{4}(-\d{2})?$/.test(l.dp ?? "") ? l.dp : null); return s ? +s.slice(0, 4) : null; };
+      const talks = (t.index("public/index/lectures.json") ?? []).filter((l) => !l.dupOf), letters = t.index("public/index/letters.json") ?? [];
+      const ys = [...new Set(talks.map(yearOf).filter((y) => y != null))].sort((a, b) => a - b);
+      if (ys.length < 4) throw new SkipFlow("fewer than four years of talks in lectures.json");
+      const A = [ys[0], ys[1]], B = [ys[ys.length - 2], ys[ys.length - 1]];
+      const count = ([a, b]) => {
+        const T = talks.filter((l) => { const y = yearOf(l); return y != null && y >= a && y <= b; }), L = letters.filter((l) => { const y = yearOf(l); return y != null && y >= a && y <= b; });
+        return { talks: T.length, letters: L.length, words: [...T, ...L].reduce((s, l) => s + (l.wc || 0), 0) };
+      };
+      const wa = count(A), wb = count(B);
+      await t.go(`/explore/trends?a=${A.join("-")}&b=${B.join("-")}`, { wait: "main h1" });
+      const card = page.locator("main section.card", { has: page.locator("h2", { hasText: /^Two periods side by side$/ }) });
+      await card.locator("tbody tr").first().waitFor({ timeout: 30_000 });
+      const row = async (name) => (await card.locator("tbody tr", { has: page.locator("th", { hasText: name }) }).first().locator("td").evaluateAll((tds) => tds.map((td) => td.firstElementChild?.textContent ?? ""))).map(num);
+      const [ta, tb] = await row("Talks (recordings)"), [la, lb] = await row("Letters"), [xa, xb] = await row("Words of the talks and letters");
+      const TRENDS = "src/features/explore/TrendsPage.tsx";
+      t.expect(ta === wa.talks && tb === wb.talks, `talks ${wa.talks} and ${wb.talks} (lectures.json, each recording once)`, `${ta} and ${tb}`, TRENDS);
+      t.expect(la === wa.letters && lb === wb.letters, `letters ${wa.letters} and ${wb.letters} (letters.json)`, `${la} and ${lb}`, TRENDS);
+      t.expect(xa === wa.words && xb === wb.words, `words ${wa.words} and ${wb.words}`, `${xa} and ${xb}`, TRENDS);
+      t.step(`“Set as time lens” for ${A.join("–")}`);
+      await card.locator("button", { hasText: "Set as time lens" }).first().click();
+      await until(async () => { const l = await page.getByRole("button", { name: /^Time lens:/ }).first().getAttribute("aria-label"); return l?.includes(String(A[0])) && l.includes(String(A[1])) ? l : null; }, `the time lens set to ${A.join("–")}`);
+    },
+  },
+  {
     id: "audit-explore-map", rows: ["7.5"], title: "Explore hub: the card “Map by meaning” draws the regions of clusters.json, counts its passages, and opens /meaning/map (A4b-27)",
     async run(t) {
       const { page } = t;

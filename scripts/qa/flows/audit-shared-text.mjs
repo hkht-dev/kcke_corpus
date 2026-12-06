@@ -176,4 +176,29 @@ export default [
       t.expect(got.sup.length === hit.signs && got.sup.every((x) => x === "*"), `each of the file's ${hit.signs} signs printed as a raised “*”`, got.sup.join(" "), RICH);
     },
   },
+  {
+    id: "audit-A9b-12-A6a-26-names", rows: ["10.3", "9.1"], desktop: true,
+    title: "Verse page: the Save button and the authority chip are named by the words they show; the chip's profile shows on keyboard focus, names written in full",
+    async run(t) {
+      const { page } = t; const v = t.need("verse");
+      const BADGE = "src/components/AuthorityBadge.tsx", SAVE = "src/components/BookmarkButton.tsx";
+      const file = t.index(`public/corpus/stage3/verses/${v.id.split("_")[0]}/${v.id}.json`);
+      await t.go(`/verse/${v.id}`, { wait: 'main a[href="/about#authority"]' });
+      const save = page.locator("main button[aria-pressed]").filter({ hasText: /^Saved?$/ }).first();
+      const shown = (await save.innerText()).trim(), name = await save.getAttribute("aria-label");
+      t.expect(name?.startsWith(`${shown}: `), `the bookmark button's name to begin with “${shown}”`, name, SAVE);
+      const chip = page.locator('main a[href="/about#authority"]').first();
+      const words = (await chip.innerText()).replace(/\s+/g, " ").trim(), cname = (await chip.getAttribute("aria-label")) ?? "";
+      t.expect(cname.replace(/\s+/g, " ").startsWith(words), `the chip's name to begin with “${words}”`, cname, BADGE);
+      t.step("Tab to the authority chip");
+      let at = false;
+      for (let i = 0; i < 80 && !at; i++) { await page.keyboard.press("Tab"); at = await page.evaluate(() => document.activeElement?.getAttribute("href") === "/about#authority"); }
+      t.expect(at, "the chip reached with Tab", "not reached in 80 Tabs", BADGE);
+      const tip = page.locator('[role="tooltip"]');
+      await tip.first().waitFor({ timeout: 3000 });
+      const said = await tip.first().innerText();
+      if (file?.authority_profile?.authority_family === "SRILA_PRABHUPADA_PRIMARY") t.expect(said.includes("Śrīla Prabhupāda") && !/Srila prabhupada/i.test(said), "the profile to name “Śrīla Prabhupāda”", said, BADGE);
+      t.expect(await chip.evaluate((el) => { const id = el.getAttribute("aria-describedby"); return !!id && !!document.getElementById(id)?.textContent; }), "the profile to be the chip's description while shown", "no aria-describedby", BADGE);
+    },
+  },
 ];

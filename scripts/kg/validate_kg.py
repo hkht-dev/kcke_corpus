@@ -193,6 +193,8 @@ def check_asked(out, index_dir, man, units, searchable, rep):
     if rows is None:
         warns.append("index/lectures.json not found: talk metadata of the asked items not compared")
     pdir = os.path.join(index_dir, "people")
+    pj_ = load(os.path.join(index_dir, "people.json")) if os.path.isfile(os.path.join(index_dir, "people.json")) else None
+    listed = {r.get("slug") for r in pj_ if isinstance(r, dict)} if isinstance(pj_, list) else None   # a person page = people.json + file
     tags_ok = {d["tag"] for d in man["domains"]}
     seen, segs = set(), {}
     cnt = {k: Counter() for k in ("year", "ansyear", "cat", "type", "tag")}
@@ -242,8 +244,9 @@ def check_asked(out, index_dir, man, units, searchable, rep):
                 err("%s: concept ids over the cap, repeated or not in concepts/search.json" % where)
             if len(it["tags"]) > caps["tags"] or len(set(it["tags"])) != len(it["tags"]) or any(t not in tags_ok for t in it["tags"]):
                 err("%s: tags over the cap, repeated or not a manifest domain" % where)
-            if it["whoSlug"] is not None and (not it["who"] or (os.path.isdir(pdir) and not os.path.isfile(os.path.join(pdir, it["whoSlug"] + ".json")))):
-                err("%s: whoSlug %s without a name or without a person file" % (where, it["whoSlug"]))
+            if it["whoSlug"] is not None and (not it["who"] or (os.path.isdir(pdir) and not os.path.isfile(os.path.join(pdir, it["whoSlug"] + ".json")))
+                                              or (listed is not None and it["whoSlug"] not in listed)):
+                err("%s: whoSlug %s without a name, or a person the index does not list (people.json and people/)" % (where, it["whoSlug"]))
             if not it["type"] or not it["cat"]:
                 err("%s: empty type or cat" % where)
             if it["talk"] not in units["l"]:

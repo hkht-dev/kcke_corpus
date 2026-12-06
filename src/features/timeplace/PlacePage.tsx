@@ -34,6 +34,8 @@ const talksIn = (slug: string, y?: number, cat?: string) => `${to.lectures()}?pl
 const lettersIn = (slug: string, y?: number, person?: string) => `${to.letters()}?place=${slug}${y ? `&year=${y}` : ""}${person ? `&to=${person}` : ""}`;
 /** The address of one stay on its place page. */
 const stayAt = (place: string, from: string) => `${to.place(place)}?stay=${from}`;
+/** "in India", "in the UK": the country names of the index that take the article */
+const inCountry = (c: string) => `in ${["UK", "USA", "Netherlands", "Philippines"].includes(c) ? "the " : ""}${c}`;
 const inkLink = "text-ink hover:text-accent hover:underline";
 /** Whom letters went to, most first. A letter counts for every person the letter index lists it under: the first-named
     recipient today, each of them once the index names them all (`recipientSlugs`); `several` says which of the two. */
@@ -259,7 +261,17 @@ export default function PlacePage() {
   const [sp, setSp] = useSearchParams();
   const places = usePlaces(); const lectures = useLectures(); const rec = useRecordings(); const letters = useLetters(); const stays = useStays(); const people = usePeople();
   const lens = useLensFilter();
-  const patch = (next: Record<string, string | null>) => setSp((prev) => { const n = new URLSearchParams(prev); for (const [k, v] of Object.entries(next)) { if (v == null) n.delete(k); else n.set(k, v); } return n; }, { replace: true, preventScrollReset: true });
+  /* `want` is what the address holds or is about to hold. Two writes can come before the page has drawn again (the
+     Letters tab, then a stay, on a slow device), and the router would give both the same old address to start from:
+     each write therefore starts from the one before it, or the second would undo the first (as on /places). */
+  const want = useRef(sp);
+  useEffect(() => { want.current = sp; }, [sp]);
+  const patch = (next: Record<string, string | null>) => {
+    const n = new URLSearchParams(want.current);
+    for (const [k, v] of Object.entries(next)) { if (v == null) n.delete(k); else n.set(k, v); }
+    want.current = n;
+    setSp(n, { replace: true, preventScrollReset: true });
+  };
   const tab: "talks" | "letters" = sp.get("tab") === "letters" ? "letters" : "talks";
   const place = useMemo(() => (places.data ?? []).find((p) => p.slug === slug) ?? null, [places.data, slug]);
   const bySlug = useMemo(() => new Map((places.data ?? []).map((p) => [p.slug, p])), [places.data]);
@@ -369,9 +381,9 @@ export default function PlacePage() {
       <PageHeader crumbs={[{ label: "Places", to: to.places() }, { label: place.name }]} eyebrow={place.country || "Place"} title={place.name}
         lede={(first && last) || only ? (
           <>
-            {first && last && `The records from ${place.name} span ${first.d === last.d ? fmtDate(first.d) : fmtRange(first.d, last.d)}.`}
+            {first && last && (first.d === last.d ? `Everything recorded at ${place.name} is dated ${fmtDate(first.d)}.` : `The records from ${place.name} span ${fmtRange(first.d, last.d)}.`)}
             {only && <>{first && last && " "}They are filed under the {only} only: no town is named.</>}
-            {sameCountry > 0 && <> <Link to={`${to.places()}?q=${encodeURIComponent(place.country)}&by=country`} className="text-accent underline-offset-4 hover:underline">{plural(sameCountry, "place")} in {place.country}</Link> {sameCountry === 1 ? "has a page" : "have pages"} of {sameCountry === 1 ? "its" : "their"} own.</>}
+            {sameCountry > 0 && <> <Link to={`${to.places()}?q=${encodeURIComponent(place.country)}&by=country`} className="text-accent underline-offset-4 hover:underline">{plural(sameCountry, "place")} {inCountry(place.country)}</Link> {sameCountry === 1 ? "has a page" : "have pages"} of {sameCountry === 1 ? "its" : "their"} own.</>}
           </>
         ) : undefined}
         actions={<div className="flex flex-wrap items-center gap-2">

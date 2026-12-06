@@ -3,13 +3,14 @@
    "being prepared" state, a size hook, two small charts and the instant concept search box. */
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Search, Telescope } from "lucide-react";
+import { ArrowUpRight, Search, Telescope } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { nf, type Tone } from "@/components/ui";
+import { VerseRef } from "@/components/RichText";
 import { useBooks, useLectureMap, useLetterMap } from "@/lib/data";
 import { BOOK_TITLES, fmtDate, to, verseLabel } from "@/lib/refs";
 import { kgTo, useConceptSearch, type ConceptSearchRow, type KgKind, type KgSrc } from "@/lib/kg";
-import { bookCodeOf, conceptFamily, type MarkShape } from "@/features/kg/panel/kgview";
+import { bookCodeOf, conceptFamily, passageAt, passagePlace, tierNote, type MarkShape, type Passage } from "@/features/kg/panel/kgview";
 import { prepare, searchConcepts, type Found } from "./search";
 
 /* ------------------------------------------------------------------ palette */
@@ -453,3 +454,76 @@ export function useMedia(query: string) {
 /* A card that is a link: the shared .card with its hover lift (R5). `pill` is the small inline link in the same family. */
 export const tile = "card card-hover focus-visible:border-accent";
 export const pill = "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-sm text-ink transition-colors hover:border-accent hover:text-accent focus-visible:border-accent sm:min-h-0";   // 44 px on a phone (R12); the site's focus ring is kept
+
+/* ------------------------------------------------------------------ the words of the source (U2, step 1)
+   A statement of the extraction carries the passage of the text it rests on (KgPassage: [where, words, speaker?]): the
+   words exactly as the text has them, found by program. They are set as what they are — a quotation in the reading face,
+   at the reading size the reader chose (--reading-scale: finding A9a-06) — with the speaker named whenever the words are
+   not Śrīla Prabhupāda's, and their place in the text, which is a link there. An AI-written statement is never set so. */
+export const VERSE_CHIP = "inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs text-ink no-underline hover:border-accent hover:text-accent max-sm:min-h-11 max-sm:px-3";
+/** A usable passage from a digest field, or nothing (a digest written before 6 Dec 2026 has none; a field may be malformed). */
+export function readPassage(at: unknown): Passage | undefined { return passageAt([at], 0); }
+/** Where in its text a passage stands, in words: "purport, paragraph 2" · "part 3, turn 12" · "passage 4" · "postscript". */
+export function passageWhere(kind: KgKind, part: number | null, where: string): string {
+  if (kind === "b") return part ? `passage ${part}` : "";
+  if (kind === "l") return [part != null ? `part ${part}` : "", passagePlace(kind, where)].filter(Boolean).join(", ");
+  return passagePlace(kind, where);
+}
+/** The address of the passage: a purport paragraph opens at itself (#p2, marked by the verse page); else the text's own link. */
+export function passageLink(info: SrcInfo, where: string): string {
+  const m = info.kind === "v" ? where.match(/^p(\d+)$/) : null;
+  return m && Number(m[1]) > 0 ? `${info.href}#p${Number(m[1])}` : info.href;
+}
+const langOfWords = (where: string, words: string) => (/[ऀ-ॿ]/.test(words) ? "sa" : /[ঀ-৿]/.test(words) ? "bn" : where === "v" ? "sa-Latn" : undefined);
+export function SourceWords({ at, info, part, label, className }: { at: Passage; info: SrcInfo; part: number | null; label: string; className?: string }) {
+  const who = at.speaker ? (at.speaker === "?" ? "Speaker not recorded" : at.speaker) : null;
+  const place = passageWhere(info.kind, part, at.where);
+  return (
+    <figure data-source-words className={cn("min-w-0", className)}>
+      <div className="label">{label}</div>
+      <blockquote lang={langOfWords(at.where, at.words)} className="mt-1 border-l-2 border-accent/45 pl-3 font-serif leading-relaxed text-ink text-pretty"
+        style={{ fontSize: "calc(1rem * var(--reading-scale, 1))" }}>
+        {who && <span data-speaker className="mr-1.5 font-sans text-xs font-semibold text-muted">{who}:</span>}{at.words}
+      </blockquote>
+      <figcaption className="mt-1 pl-3 text-xs text-muted">
+        <Link to={passageLink(info, at.where)} className="inline-flex items-center gap-1 hover:text-accent hover:underline max-sm:min-h-11">
+          — {info.label}{place ? `, ${place}` : ""}<ArrowUpRight aria-hidden className="size-3 shrink-0" />
+        </Link>
+        {who && <span className="block">The words of {who === "Speaker not recorded" ? "a speaker the transcript does not name" : who} — not Śrīla Prabhupāda’s.</span>}
+      </figcaption>
+    </figure>
+  );
+}
+/** The extraction's confidence in one statement, as a bar and a figure. */
+export function Confidence({ value }: { value: number }) {
+  const v = Math.max(0, Math.min(100, Math.round(value ?? 0)));
+  return (
+    <span className="inline-flex items-center gap-2" title="How confident the extraction is that the source says this">
+      <span className="relative h-1.5 w-14 overflow-hidden rounded-full bg-raised" aria-hidden><span className="absolute inset-y-0 left-0 rounded-full bg-accent" style={{ width: `${v}%` }} /></span>
+      <span><span className="tabular-nums text-ink">{v}%</span> extraction confidence</span>
+    </span>
+  );
+}
+/** The text a statement comes from: its kind, its name (a link) and when and where it was spoken or written. */
+export function SourceLink({ info }: { info: SrcInfo }) {
+  const K = KIND[info.kind];
+  return (
+    <span className="inline-flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+      <span className="inline-flex items-center gap-1.5 text-faint"><span className={cn("size-2 rounded-full", K.dot)} />{K.one}</span>
+      {info.kind === "v" && <VerseRef id={info.id} className={VERSE_CHIP}>{info.label}</VerseRef>}
+      <Link to={info.href} className="inline-flex min-w-0 items-center gap-1 font-medium text-ink hover:text-accent max-sm:min-h-11">
+        <span className="truncate">{info.kind === "v" ? "Open the verse" : info.label}</span><ArrowUpRight className="size-3.5 shrink-0" />
+      </Link>
+      {info.kind !== "v" && info.sub && <span className="text-faint">{info.sub}</span>}
+    </span>
+  );
+}
+/** An item's own authority code (where it differs from its text's) as a small mark, its meaning in the title. */
+export function TierMark({ code }: { code: string }) {
+  const t = tierNote(code);
+  return (
+    <span title={t.long} className={cn("label rounded-md border px-1.5 py-px", t.his ? "border-line bg-raised text-muted" : "border-warn/45 bg-warn/10 text-warn")}>
+      {t.short}<span className="sr-only"> — {t.long}</span>
+    </span>
+  );
+}

@@ -157,6 +157,12 @@ phone, budgets, a11y) once their baselines are regenerated after the audit build
 (going back to an earlier release: its §5a). If the tree is quiet, `LOVABLE_DIR=../v-atlas bash scripts/release/release.sh "<message>"` does
 the same for the head of the pushed branch.
 
+**Going back** to an earlier release: release its app commit again — `LOVABLE_DIR=../v-atlas bash
+scripts/release/release.sh "revert: back to release <n>" <its app commit>` (the commit is in `releases/<n>.json`, in
+§5, or in the "Synced from" lines of the Lovable repository). It runs with that commit's own tests and data pin and adds
+a new commit in the Lovable repository; then publish and check as usual. The database and the readers' own data do not
+go back; Lovable's own version history is untried for this (`docs/RELEASING.md` §5a).
+
 Then **publish** (Lovable connector):
 1. `get_project(project_id "831ca51d-f84b-40e2-9c59-b730ca0ef3e9")` until `latest_commit_sha` equals the pushed v-atlas
    commit (usually within a minute).
@@ -417,6 +423,15 @@ The tracker's "Open decisions" section has the details; the short list:
     folder in `extraction_metadata.extraction_cli_version`. A new value at either place, or personal data anywhere
     else, stops the unattended sync until a person looks. Confirm, or ask the source team to remove both (A8b-03,
     `docs/UPSTREAM_REPORT.md`).
+15. **A morning note by e-mail for approved readers** ("on this day", finding A3b-31): it would need a server
+    function behind the lock, the readers' e-mail addresses kept for it, and a mail service whose key the owner adds in
+    Lovable. Not built until the owner wants it. (A share card for a day is not built: a link preview says nothing
+    about the inside — the owner's decision of 6 Dec.)
+16. **A test runner and a lint step** (findings A11-07, A11-22): unit tests for the pure functions and a lint rule for
+    React hooks need new development dependencies (a test runner, ESLint); `package.json` has neither. Add them?
+17. **Back-ups** (roadmap U13): the database (approvals, the readers' own data) lives in Lovable Cloud; whether and how
+    it is backed up cannot be seen from here. The app and the data are in git (both repositories), and from the next
+    release on each release is recorded in `releases/<n>.json`.
 
 ## 9. Known faults and traps
 
@@ -426,13 +441,15 @@ The tracker's "Open decisions" section has the details; the short list:
   `lovable/apply_overlay.mjs` does not copy them to the published site (release 14 removed the earlier copies). The
   preview picture of the live address is Lovable's own screenshot of the sign-in page (not under our control; it
   follows the page).
-- Search by meaning's data is not rebuilt by the scheduled sync: the workflow installs no Python packages, so the `sem`
-  step skips, exits 0, and `build_state.json` counts it as current. After new source texts arrive, rebuild by hand:
-  `python3 scripts/build_all.py --only sem --force` (≈ 10–18 min; needs numpy and gensim), or add the `pip install` line
-  to the workflow. Editing `scripts/sem/build_sem.py` changes build_all's key: run `python3 scripts/build_all.py --mark sem`
-  after an edit that does not change the output, or the next build spends ≈ 10 min and moves the data pin. The trained
-  model is cached only in a scratch folder: the next build retrains it (≈ 8 min, peak 3.1 GB) — `docs/SEM_NOTES.md` §3.
-  The generator writes `public/index/sem.tmp/` and renames it when complete: it is git-ignored since 00:10 (a save
+- Search by meaning's data (`sem`): the sync workflow installs its Python packages (the pinned versions of
+  `docs/SEM_NOTES.md` §3.1), so a sync on GitHub rebuilds it with the rest and then checks that it is current
+  (`scripts/sem/validate_sem.py --current`). On a machine without numpy, scipy, gensim, scikit-learn, umap-learn and
+  snowballstemmer, `sem` is "skipped — still stale" (the generator exits 3, `scripts/build_all.py` records nothing and
+  `--check` keeps it stale): install them, then `python3 scripts/build_all.py --only sem` (≈ 3 min on a calm machine).
+  The word vectors are kept in `scripts/sem/model/` and reused; it trains anew (≈ 8 min, peak 3.1 GB) only with
+  `--retrain`, when the kept files are missing or damaged, or when they no longer cover the texts (`docs/SEM_NOTES.md`
+  §3). Editing `scripts/sem/build_sem.py` changes build_all's key: run `python3 scripts/build_all.py --mark sem` after an
+  edit that does not change the output, or the next build rebuilds it and moves the data pin. The generator writes `public/index/sem.tmp/` and renames it when complete: it is git-ignored since 00:10 (a save
   caught it once, `0e83391`; nothing reads it).
 - First search: fixed, live since release 9 (first results ≈ 0.6–0.9 s on a calm machine; `?kind=` links 0.8–1.4 s; it was 3–5 s).
 - The sign-in page: since release 8 it no longer downloads the application (38 scripts, 238 KiB gzip on Lovable;

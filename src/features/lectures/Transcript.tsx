@@ -38,12 +38,20 @@ export function passageLang(text: string): string | undefined {
 /** An emphasis pair; any other asterisk in a transcript is an orphan of the source's markup and is not shown. */
 const EMPH = /(\*\*[^*]+\*\*|\*[^*\n]+\*)/;
 const dropOrphanStars = (s: string) => (s.includes("*") ? s.split(EMPH).map((p, i) => (i % 2 ? p : p.replace(/\*/g, ""))).join("") : s);
+/* A reference whose emphasis does not end right after its title, which the shared matcher cannot see ("*Cc. Madhya*
+   22.22", "*Cc* *Madhya* 20.121", "*strī-śūdra-dvijabandhūnāṁ SB* 1.4.25"): the emphasis is made to end after the
+   title ("*Cc.* Madhya 22.22", "*strī-śūdra-dvijabandhūnāṁ* SB 1.4.25"), so that the reference links (A2a-20). */
+const LILA = String.raw`(?:Ādi|Adi|Madhya|Antya)(?:-l[īi]l[āa])?`;
+const CC_SPLIT = new RegExp(String.raw`(\*{1,2})(Cc\.?|CC)\1(\s+)\1(${LILA})\1(?=\s*\d)`, "g");
+const CC_WHOLE = new RegExp(String.raw`(\*{1,2})([ \t]*)(Cc\.?|CC)(\s+)(${LILA})\1(?=\s*\d)`, "g");
+const TITLE_LAST = new RegExp(String.raw`(^|[\s[(“"‘])(\*{1,2})([^*\s][^*\n]*?)\s+(SB|Bg\.?|(?:Cc\.?|CC)\s+${LILA})\2(?=\s+\d)`, "g");
+const unstarTitles = (s: string) => (s.includes("*") ? s.replace(CC_SPLIT, "$1$2$1$3$4").replace(CC_WHOLE, "$2$1$3$1$4$5").replace(TITLE_LAST, "$1$2$3$2 $4") : s);
 /** `**bold**`, `*italic*` and linked citations through the shared <Inline> of the reading pages, so a talk links every
  *  spelling they link ("*Bg* 2.13", "Śrīmad-Bhāgavatam (1.2.6)", "Caitanya-caritāmṛta (Antya-līlā 4.174)" …), after
  *  dropping the orphaned asterisks that the transcripts contain. */
 const EMPH_ALL = /\*\*[^*]+\*\*|\*[^*\n]+\*/g;
 function Md({ text }: { text: string }) {
-  const s = dropOrphanStars(text);
+  const s = unstarTitles(dropOrphanStars(text));
   if (!s.includes("*")) return <Inline text={s} />;
   // An emphasised run with a number in it ("*Bg 4.3*", "**SB 1.2.6**") is set apart, so the citation inside it is linked
   // within the emphasis instead of leaving its stars on the page. Title-only runs ("*Bg* 2.13") stay in the text, where
@@ -118,6 +126,15 @@ function CiteTag({ cite }: { cite: string }) {
   return <span className="font-sans text-xs not-italic text-muted"><Md text={cite} /></span>;
 }
 
+/** A note set apart between two rules ("[break]"). A reference in it opens its verse: "[Bg 9.33]" that opens a part
+ *  when the verse it names ends the part before, "[asks a question about Bg. 6.47]" (A2a-20). */
+function NoteText({ text }: { text: string }) {
+  const resolve = useContext(RefContext);
+  const plain = text.replace(/\*/g, "").replace(/\s+/g, " ");
+  const cites = [...plain.matchAll(CITE_RE)];
+  return cites.length ? <span><CiteLinks plain={plain} cites={cites} resolve={resolve} /></span> : <span><Md text={text} /></span>;
+}
+
 function BlockView({ b }: { b: Block }) {
   switch (b.t) {
     case "verse":
@@ -151,7 +168,7 @@ function BlockView({ b }: { b: Block }) {
       return (
         <div className="my-4 flex items-center gap-3 font-sans text-xs italic text-faint" role="note">
           <span className="h-px flex-1 bg-line" />
-          {TIME.test(unbracket(b.text)) ? <span className="not-italic tabular-nums">{b.text}</span> : <span><Md text={b.text} /></span>}
+          {TIME.test(unbracket(b.text)) ? <span className="not-italic tabular-nums">{b.text}</span> : <NoteText text={b.text} />}
           <span className="h-px flex-1 bg-line" />
         </div>
       );

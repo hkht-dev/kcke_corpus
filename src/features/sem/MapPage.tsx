@@ -73,10 +73,10 @@ export default function MapPage() {
       lede="Every passage of the verses and purports, the talks, the letters and the books as one dot, placed near the passages that share its words. A statistical picture computed from the texts, not an interpretation." />
   );
   if (isMissing(all.error)) {
-    return <Page>{header}<div role="status" className="card p-5 text-sm text-muted" data-map-missing><p className="font-medium text-ink">The map is being prepared.</p></div></Page>;
+    return <Page wide>{header}<div role="status" className="card p-5 text-sm text-muted" data-map-missing><p className="font-medium text-ink">The map is being prepared.</p></div></Page>;
   }
-  if (all.isError) return <Page>{header}<ErrorState error={all.error} title="The map could not be loaded." onRetry={() => void all.refetch()} /></Page>;
-  if (!all.data) return <Page>{header}<div role="status" className="flex items-center gap-2.5 py-10 text-sm text-muted"><Spinner />Loading the map…</div></Page>;
+  if (all.isError) return <Page wide>{header}<ErrorState error={all.error} title="The map could not be loaded." onRetry={() => void all.refetch()} /></Page>;
+  if (!all.data) return <Page wide>{header}<div role="status" className="flex items-center gap-2.5 py-10 text-sm text-muted"><Spinner />Loading the map…</div></Page>;
 
   const d = all.data;
   const region = sel >= 0 ? d.regions.clusters[sel] : null;

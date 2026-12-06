@@ -20,6 +20,7 @@ import { cn } from "@/lib/cn";
 import { corpusUrl, getJSON } from "@/lib/data";
 import { usePageTitle } from "@/features/shell/title";
 import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
+import { useLensFilter } from "@/features/shell/TimeLens";
 import { withMark } from "./arrive";
 import { arrange, cardKey, closestSentences, KINDS, unitsOf, type Card, type Excerpt, type Manifest, type SemKind } from "./core";
 import { describe, isMissing, loadLeads, loadManifest, loadSearch, loadUnits, search, textOf, type SearchCore, type SearchResult, type UnitInfo } from "./engine";
@@ -37,6 +38,8 @@ const EXAMPLES = [
 ];
 const STEP = 10;
 const MAX = 50;
+/** A phone: the on-screen keyboard leaves a short window (375 × 450 in the review, finding A13-13). */
+const phone = () => window.matchMedia("(max-width: 639.98px)").matches;
 
 const readKinds = (sp: URLSearchParams): SemKind[] => {
   const v = (sp.get("kind") ?? "").toLowerCase().split(",").map((s) => s.trim().replace(/s$/, ""));
@@ -116,7 +119,9 @@ export default function SemPage() {
   const like = useMemo(() => readLike(sp.get("like")), [sp]);
   const [text, setText] = useState(urlQ);
   const inputRef = useRef<HTMLInputElement>(null);
+  const boxRef = useRef<HTMLFormElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
+  const lens = useLensFilter();
   const { run, core, busy, retry } = useMeaning(urlQ, kinds, !!urlQ || !!text.trim());
   const man = useQuery({ queryKey: ["sem", "manifest"], queryFn: loadManifest, staleTime: Infinity, retry: (n, e) => !isMissing(e) && n < 1 });
   const missing = isMissing(man.error) || (run.status === "error" && isMissing(run.error));
@@ -148,18 +153,34 @@ export default function SemPage() {
     return () => window.removeEventListener("keydown", h);
   }, []);
 
-  /** A new thought is a new step in the browser's history (back returns to the previous thought). */
+  /** A new thought is a new step in the browser's history (back returns to the previous thought). On a phone the page
+   *  stays where the box was lifted to (below), so that the first passages show above the keyboard; elsewhere a new
+   *  thought starts at the top. */
   const submit = (q: string) => {
     const next = q.trim().replace(/\s+/g, " ");
     setText(next);
     if (next === urlQ) return;
-    setSp((prev) => { const n = new URLSearchParams(prev); n.delete("like"); if (next) n.set("q", next); else n.delete("q"); return n; });
+    setSp((prev) => { const n = new URLSearchParams(prev); n.delete("like"); if (next) n.set("q", next); else n.delete("q"); return n; }, { preventScrollReset: phone() });
   };
+  // the collections narrow the same list: the page keeps its place
   const setKinds = (ks: SemKind[]) => setSp((prev) => {
     const n = new URLSearchParams(prev);
     if (ks.length && ks.length < KINDS.length) n.set("kind", ks.join(",")); else n.delete("kind");
     return n;
-  }, { replace: true });
+  }, { replace: true, preventScrollReset: true });
+  /** On a phone, a tap in the box lifts it to just under the header, so that the count and the first passages show
+   *  above the keyboard (finding A13-13; the same as /search). On every tap, not on focus: the box takes the focus by
+   *  itself when the page opens, so the reader's first tap brings no focus event. */
+  const lift = () => {
+    if (!phone()) return;
+    window.setTimeout(() => {
+      const el = boxRef.current;
+      if (!el) return;
+      const head = document.querySelector('[data-shell="header"]')?.getBoundingClientRect().bottom ?? 56;
+      const top = el.getBoundingClientRect().top + window.scrollY - Math.max(0, head) - 8;
+      if (top > window.scrollY + 4) window.scrollTo({ top, behavior: "auto" });
+    }, 250);
+  };
   const toggleKind = (k: SemKind) => setKinds(kinds.includes(k) ? kinds.filter((x) => x !== k) : KINDS.filter((x) => x === k || kinds.includes(x)));
 
   // keyboard: ↓ from the box to the first passage, ↑/↓ between passages, Esc back to the box, Enter opens (a link)
@@ -189,15 +210,18 @@ export default function SemPage() {
 
   const ready = run.status === "ready" ? run : null;
   const firstBytes = man.data?.first_query.gzip;
+  // on a phone the lede gives way to the box and the first passages (A13-13); the note under the box still says how
+  // the ranking is made
   const header = (
-    <PageHeader eyebrow="Discover" title="Search by meaning"
+    <PageHeader eyebrow="Discover" title="Search by meaning" className="mb-4 sm:mb-8 max-sm:[&>p]:hidden"
       lede="Type a thought in your own words. Passages from the verses and purports, the talks, the letters and the books come back ranked mostly by the words of your thought that they use, and a little by related words." />
   );
 
   // the index is not on the server yet: say so, and ask for nothing more
+  // the two search pages are one section and keep one width (R1, finding A9d-01); the passages keep their measure
   if (missing) {
     return (
-      <Page>
+      <Page wide>
         {header}
         <div role="status" className="card p-5 text-sm text-muted sm:p-6" data-sem-missing>
           <p className="font-medium text-ink">Search by meaning is being prepared.</p>
@@ -208,13 +232,13 @@ export default function SemPage() {
   }
 
   return (
-    <Page>
+    <Page wide>
       {header}
 
-      <form role="search" aria-label="Search by meaning" onSubmit={(e) => { e.preventDefault(); submit(text); }}>
+      <form ref={boxRef} role="search" aria-label="Search by meaning" onSubmit={(e) => { e.preventDefault(); submit(text); }}>
         <div className="flex items-center gap-2 rounded-2xl border border-line bg-surface pl-4 pr-2 shadow-e1 transition-colors focus-within:border-accent">
           {busy ? <Loader2 aria-hidden className="size-5 shrink-0 animate-spin text-accent" /> : <Search aria-hidden className="size-5 shrink-0 text-faint" />}
-          <input ref={inputRef} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onBoxKey}
+          <input ref={inputRef} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onBoxKey} onClick={lift}
             type="search" inputMode="search" enterKeyHint="search" autoComplete="off" autoFocus
             aria-label="A thought, in your own words" placeholder="A thought, in your own words"
             className="h-14 w-full min-w-0 bg-transparent text-lg text-ink outline-none placeholder:text-faint [&::-webkit-search-cancel-button]:hidden" />
@@ -234,6 +258,12 @@ export default function SemPage() {
         For exact words, names and phrases, and for letters, <Link to={wordSearch(urlQ)} className="text-accent underline-offset-4 hover:underline">word search</Link> is
         better.
       </p>
+      {/* the time lens is declined here, and said so (finding A13-25): verses and book passages carry no date */}
+      {lens.active && (
+        <p className="measure mt-1 text-sm text-muted" data-sem-lens>
+          Search by meaning covers all years; the time lens ({lens.label}) does not narrow it.
+        </p>
+      )}
 
       {(urlQ || !like) && (
         <div role="group" aria-label="Collections" className="scrollbar-thin -mx-1 mt-3 flex gap-1.5 overflow-x-auto px-1 pb-0.5">
@@ -308,7 +338,7 @@ function Welcome({ onPick, man }: { onPick: (q: string) => void; man?: Manifest 
       <div>
         <h2 className="label mb-2">Try a thought</h2>
         <div className="flex flex-wrap gap-2">
-          {EXAMPLES.map((q) => <button key={q} type="button" className="btn btn-sm h-auto min-h-11 py-1.5 text-left sm:min-h-8" onClick={() => onPick(q)} data-example>{q}</button>)}
+          {EXAMPLES.map((q) => <button key={q} type="button" className="btn btn-sm h-auto min-h-11 max-w-full whitespace-normal py-1.5 text-left leading-snug sm:min-h-8" onClick={() => onPick(q)} data-example>{q}</button>)}
         </div>
       </div>
       <HowItWorks man={man} open />

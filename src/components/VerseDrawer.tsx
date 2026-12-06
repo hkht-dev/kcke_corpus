@@ -71,6 +71,7 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
   const q = useResolvedVerse(id);
   const cites = useCiteCounts();
   const showScript = usePrefs((s) => s.layers.deva);
+  const readingScale = usePrefs((s) => s.readingScale);
   const r = q.data;
   const rid = r?.id ?? id;
   const v = r?.verse;
@@ -106,18 +107,20 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
         ) : (
           <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
             {r && r.via === "range" && <p className="mb-5 rounded-xl bg-accent-soft/60 px-3 py-2 text-center text-xs text-muted">{shortLabel(id)} is translated together with its neighbours as <span className="text-ink">{label}</span>.</p>}
+            {/* the verse, its translation and the purport follow the reader's reading size (Display menu → --reading-scale),
+                as on the reading pages; the purport's lead stays a little smaller than the page's purport (92 % of it) */}
             {showScript && script && (
-              <div lang={isBengali(script) ? "bn" : "sa"} className={cn(isBengali(script) ? "beng" : "deva", "mb-5 text-center text-[1.2rem] text-ink")}>
+              <div lang={isBengali(script) ? "bn" : "sa"} className={cn(isBengali(script) ? "beng" : "deva", "mb-5 text-center text-[length:calc(1.2rem*var(--reading-scale,1))] text-ink")}>
                 {script.split("\n").map((l, i) => <div key={i}>{l}</div>)}
               </div>
             )}
-            <div lang="sa-Latn" className="whitespace-pre-line text-center font-serif text-[1.08rem] italic leading-[1.75] text-ink/90">{(v.verse_text_iast || v.verse_text || "").trim()}</div>
+            <div lang="sa-Latn" className="whitespace-pre-line text-center font-serif text-[length:calc(1.08rem*var(--reading-scale,1))] italic leading-[1.75] text-ink/90">{(v.verse_text_iast || v.verse_text || "").trim()}</div>
             <div aria-hidden className="mx-auto my-6 h-px w-16 bg-accent/50" />
-            <p className="text-pretty font-serif text-[1.15rem] font-semibold leading-[1.6] text-ink"><Inline text={v.translation} /></p>
+            <p className="text-pretty font-serif text-[length:calc(1.15rem*var(--reading-scale,1))] font-semibold leading-[1.6] text-ink"><Inline text={v.translation} /></p>
             {lead.length > 0 && (
               <section className="mt-7">
                 <div className="label mb-3">Purport</div>
-                <div className="[--reading-scale:0.92]">{lead.map((t, i) => <RichText key={i} text={t} className="text-ink/90" />)}</div>
+                <div style={{ ["--reading-scale" as string]: readingScale * 0.92 }}>{lead.map((t, i) => <RichText key={i} text={t} className="text-ink/90" />)}</div>
                 {paras.length > lead.length && (
                   <Link onClick={onClose} to={`${to.verse(rid)}#p${lead.length + 1}`} className="inline-flex items-center gap-1 text-sm text-accent hover:underline">Continue the purport · {paras.length - lead.length} more {paras.length - lead.length === 1 ? "paragraph" : "paragraphs"}<ArrowRight className="size-3.5" /></Link>
                 )}

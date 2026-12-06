@@ -32,7 +32,9 @@ The cards whose strip goes away keep their text; nothing else depends on the str
 
 **home-journeys-network, 6 Dec 2026, 07:18 UTC: all three done.** (1) Your guard as written in `sparkOf`
 (`definitions.ts`): five buckets with a value and bars that differ, else no strip — on /journeys 67 strips are left of
-70 (the three that went are reading plans of equal sittings). (2) `Spark` (`parts.tsx`) shows under the strip, when
+70 (gone: Nectar of Instruction in 11 sittings — eleven equal bars — and the two books read in three sittings,
+Easy Journey to Other Planets and the Bhagavad-gītā front matter; their cards keep their text). (2) `Spark` (`parts.tsx`) shows under the strip, when
 nothing is hovered, "stops per month · highest 43" (or "words per day …"). (3) A colour key "Talks · Letters" (the
-swatches as drawn) where a strip mixes kinds; a strip of one kind has none. On a journey page the same strip keeps
-its key but not the unit line (the section headings say it there). Checked in a browser on a scratch build.
+swatches as drawn) where a strip mixes kinds; a strip of one kind has none. On a journey page the strip shows
+"highest N" only: the unit is its heading there ("Stops per month") and the key of kinds (`KindLegend`, same colours)
+stands beside it. Checked in a browser on a scratch build.

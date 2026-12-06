@@ -25,11 +25,16 @@
 #   COMMIT_TRAILER  optional extra lines for the end of the commit message (e.g. Co-Authored-By: …)
 #   SMOKE_CONCURRENCY  how many pages the smoke test opens at once, default 3 (use 1 or 2 on a small machine)
 #   TESTS_FROM   commit (default): the tests (scripts/qa: smoke test, behaviour tests, links and fidelity checks, the
-#                QA server; scripts/release: the two lock suites) are those of the released commit, run against this
-#                repository's data folders — scripts, expected numbers and build are one commit, also when an earlier
-#                commit is released again.
+#                QA server; scripts/release: the two lock suites) are those of the released commit, run against the
+#                data commit's files (a data folder of the working folder that differs is exported from the data commit)
+#                — scripts, expected numbers, data and build are what is shipped, also when an earlier commit is
+#                released again.
 #                tree: the tests of the working folder (e.g. when an earlier commit's own tests are broken)
-#   LINKS=0 · FIDELITY=0 · DB_RULES=0 · FLOWS=0 · FLOWS_MOBILE=0 · SMOKE_LOOKS=0   skip that stage or part (say why)
+#   DATA_CHECK=0 · LINKS=0 · FIDELITY=0 · DB_RULES=0 · FLOWS=0 · FLOWS_MOBILE=0 · SMOKE_LOOKS=0   skip that stage or
+#                part (say why in the release notes)
+#   DATA_VERIFY=1  the data check also rebuilds index, songs, graph and coverage and compares them file by file
+#                (scripts/build_all.py --verify, about ten minutes); a list instead of 1 names the builders, e.g.
+#                DATA_VERIFY=index,songs,graph,coverage,kg (the knowledge layer: about 25 minutes more)
 #   SMOKE_LOOKS  the themes of the second smoke pass, default light,sepia (desktop and phone width)
 #   SMOKE_LOOKS_ONLY  its addresses (prefixes, as smoke.mjs --only), default: the reading pages and lists below
 #   FLOWS_FAIL_ON_FLAKY=1  a flow that failed once and passed on its retry stops the release too (default: it is named
@@ -49,6 +54,8 @@
 #   (before the export: the sync guard — scripts/changelog.py check — stops a release that would carry, unseen, a
 #    source sync that removed texts or raised a watched count; after the type check: the committed globe module must
 #    be made from the installed packages — scripts/vendor/globe_gl.mjs --check)
+#   data check         the shipped data is not older than its generators, reviewed lists and mirrors
+#                      (scripts/build_all.py --check; DATA_VERIFY=1: --verify, rebuilt and compared file by file)
 #   links              every reference in the data leads to something that exists (scripts/qa/links.py, no browser)
 #   fidelity           the texts on the page are the texts of the source: every scripts/qa/fidelity/*.{mjs,cjs,py}
 #                      of the commit, not those named in FIDELITY_SKIP (a commit without any: the stage says so)
@@ -118,7 +125,11 @@ say "app commit ${COMMIT:0:12} of $UPSTREAM, data commit ${DATA:0:12}; Lovable c
 AHEAD=$(git -C "$REPO" rev-list --count "$COMMIT..HEAD" 2>/dev/null || echo 0)
 if [ "$AHEAD" != 0 ]; then say "note: the working folder is $AHEAD commit(s) ahead of ${COMMIT:0:12} — those, and anything uncommitted, are NOT in this release"; fi
 if ! git -C "$REPO" diff --quiet "$DATA" -- "${DATA_PATHS[@]}" 2>/dev/null; then
-  say "note: the data files in the working folder differ from data commit ${DATA:0:12}. The tests read the working folder; the release will read the commit."
+  if [ "$TESTS_FROM" = commit ]; then
+    say "note: the data files in the working folder differ from data commit ${DATA:0:12}: the tests read the data commit's version of the folders that differ (exported into WORK_DIR/tests), as the release does"
+  else
+    say "note: the data files in the working folder differ from data commit ${DATA:0:12}. The tests read the working folder (TESTS_FROM=tree); the release will read the commit."
+  fi
 fi
 # The sync guard (read-only): exit 3 = the last source sync removed texts or raised a watched count of the coverage
 # index, and nobody has acknowledged it ("sync-ack <source commit>" in the HANDOFF.md session log). docs/RELEASING.md §4.
@@ -215,10 +226,9 @@ fi
 [ -f "$DIST/index.html" ] || die "the build left no index.html in $DIST (log: $LOGS/build.log)"
 
 # ---- the tests: those of the released commit (TESTS_FROM=commit) or of the working folder (TESTS_FROM=tree) ---------
-# QA is the folder the tests run from. For "commit" it is the export with this repository's data folders linked in:
-# scripts/qa and scripts/release (the lock suites) are COPIED (the scripts find the data from their own location, and
-# Node would follow a link back into the export), everything else is linked. The data is the working folder's, as for
-# every test here (docs/RELEASING.md §4).
+# QA is the folder the tests run from. For "commit" it is the export with the data folders put in (below): scripts/qa
+# and scripts/release (the lock suites) are COPIED (the scripts find the data from their own location, and Node would
+# follow a link back into the export), everything else is linked (docs/RELEASING.md §3, §4).
 if [ "$TESTS_FROM" = commit ]; then
   QA="$WORK_DIR/tests"
   rm -rf "$QA"; mkdir -p "$QA/scripts" "$QA/public" "$QA/data"
@@ -230,13 +240,65 @@ if [ "$TESTS_FROM" = commit ]; then
     [ -e "$e" ] || continue
     case "$e" in "$REL/scripts/qa"|"$REL/scripts/release") cp -R "$e" "$QA/${e#"$REL"/}" ;; *) ln -s "$e" "$QA/${e#"$REL"/}" ;; esac
   done
-  for p in "${DATA_PATHS[@]}"; do ln -s "$REPO/$p" "$QA/$p"; done
+  # the data: a folder of the working folder that is as in the data commit is linked; one that differs (going back to
+  # an earlier release, or data not yet committed) is exported from the data commit — the tests read what is shipped
+  DATA_FROM=""
+  for p in "${DATA_PATHS[@]}"; do
+    if git -C "$REPO" diff --quiet "$DATA" -- "$p" 2>/dev/null; then
+      ln -s "$REPO/$p" "$QA/$p"
+    else
+      mkdir -p "$QA/$p"; DATA_FROM="$DATA_FROM $p"
+      if git -C "$REPO" cat-file -e "$DATA:$p" 2>/dev/null; then
+        git -C "$REPO" archive "$DATA" -- "$p" | tar -x -C "$QA" || die "could not export $p of data commit ${DATA:0:12} for the tests"
+      fi
+    fi
+  done
   QA_FROM="the tests of commit ${COMMIT:0:12}"
 else
   QA="$REPO"; QA_FROM="the tests of the working folder (TESTS_FROM=tree)"
 fi
 [ -f "$QA/scripts/qa/serve.mjs" ] && [ -f "$QA/scripts/qa/smoke.mjs" ] || die "$QA_FROM have no scripts/qa/serve.mjs and smoke.mjs — release this commit with TESTS_FROM=tree"
-say "tests: $QA_FROM, run against the data of $REPO"
+if [ -n "${DATA_FROM:-}" ]; then
+  say "tests: $QA_FROM, run against the data of data commit ${DATA:0:12} (exported into $QA for:$DATA_FROM; the rest is the same in $REPO)"
+else
+  say "tests: $QA_FROM, run against the data of $REPO"
+fi
+
+# ---- the data check: the shipped data is what the commit's generators make of the mirrors (index-a, A10c-23) --------
+# scripts/build_all.py --check runs nothing and takes a second: exit 10 = a generator's data is older than its script,
+# its reviewed lists or a mirror. kgcensus and kgdoc write only scripts/kg and docs, nothing that is shipped: a note.
+# DATA_VERIFY=1 also rebuilds index, songs, graph and coverage beside the data and compares file by file (--verify,
+# about ten minutes; its scratch copy goes into WORK_DIR).
+DATA_RES="not run (DATA_CHECK=0)"
+if [ "${DATA_CHECK:-1}" != 0 ]; then
+  if [ ! -f "$QA/scripts/build_all.py" ] || ! grep -q -- '--check' "$QA/scripts/build_all.py"; then
+    DATA_RES="not run (no scripts/build_all.py --check in $QA_FROM)"
+  else
+    rc=0; run_in "$QA" "$LOGS/data-check.log" python3 -B scripts/build_all.py --check || rc=$?
+    STALE=$(awk '$3 == "STALE" { printf "%s ", $1 }' "$LOGS/data-check.log"); STALE="${STALE% }"
+    SHIPPED=""; for n in $STALE; do case "$n" in kgcensus|kgdoc) ;; *) SHIPPED="$SHIPPED $n" ;; esac; done
+    case "$rc" in
+      0) DATA_RES="every generator's data is up to date" ;;
+      10) if [ -n "$SHIPPED" ] || [ -z "$STALE" ]; then
+            show_tail "$LOGS/data-check.log" 12
+            die "the data is older than what it is made from:${SHIPPED:- see the log} (scripts/build_all.py --check; log: $LOGS/data-check.log). Regenerate it (LOCK_DIR=… bash scripts/ops/with_data_lock.sh python3 scripts/build_all.py), save, push and release; or DATA_CHECK=0 and say why in the release notes"
+          fi
+          DATA_RES="up to date apart from $STALE (nothing shipped)" ;;
+      *) show_tail "$LOGS/data-check.log"; die "the data check could not run (scripts/build_all.py --check, exit $rc; log: $LOGS/data-check.log)" ;;
+    esac
+    if [ "${DATA_VERIFY:-0}" != 0 ]; then
+      VO=(); [ "$DATA_VERIFY" = 1 ] || VO=(--only "$DATA_VERIFY")
+      stage "data verify" "scripts/build_all.py --verify ${VO[*]:-(index, songs, graph, coverage)}: rebuilt beside the data and compared"
+      rc=0; run_in "$QA" "$LOGS/data-verify.log" env TMPDIR="$WORK_DIR" python3 -B scripts/build_all.py --verify ${VO[@]+"${VO[@]}"} || rc=$?
+      case "$rc" in
+        0) DATA_RES="$DATA_RES; verified file by file" ;;
+        11) show_tail "$LOGS/data-verify.log"; die "the data is not what the scripts make of the mirrors: files differ (scripts/build_all.py --verify; log: $LOGS/data-verify.log)" ;;
+        *) show_tail "$LOGS/data-verify.log"; die "the data verification could not run (exit $rc; log: $LOGS/data-verify.log)" ;;
+      esac
+    fi
+  fi
+fi
+say "data check — $DATA_RES"
 
 # ---- links --------------------------------------------------------------------------------------------------------
 LINKS_RES="not run (LINKS=0)"
@@ -421,7 +483,7 @@ write_record() {   # write_record <released | rehearsal | nothing to release> [<
     if [ -n "$papp" ]; then stat=$(git -C "$REPO" diff --shortstat "$papp" "$COMMIT" 2>/dev/null | sed 's/^ *//' || true); fi
   fi
   R_OUTCOME="$1" R_VATLAS="${2:-}" R_LUP="${L_UPSTREAM:-}" R_APP="$COMMIT" R_DATA="$DATA" R_UPSTREAM="$UPSTREAM" R_SLUG="$SLUG" \
-  R_PUSH="$PUSH" R_TESTS_FROM="$TESTS_FROM" R_LINKS="${LINKS_RES:-}" R_FID="${FID_RES:-}" R_DB="${DB_RES:-}" R_SMOKE="${OKS:-}/${ALL:-}" \
+  R_PUSH="$PUSH" R_TESTS_FROM="$TESTS_FROM" R_DCHECK="${DATA_RES:-}" R_LINKS="${LINKS_RES:-}" R_FID="${FID_RES:-}" R_DB="${DB_RES:-}" R_SMOKE="${OKS:-}/${ALL:-}" \
   R_LOOKS="${LOOKS_RES:-}" R_FLOWS="${FLOWS_RES:-}" R_EXTRA="${EXTRA_RES:-}" R_SERVER="${SERVER_LOCK:-}" R_BROWSER="${BROWSER_LOCK:-}" \
   R_ELAPSED="$(elapsed)" R_TESTED="${TESTED:-}" R_PREV="$pn" R_PREV_APP="$papp" R_PREV_DATA="$pdata" R_STAT="$stat" \
   python3 - "$WORK_DIR/release.json" <<'PY'
@@ -436,7 +498,7 @@ rec = {
     "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "outcome": e["R_OUTCOME"],
     "app": e["R_APP"], "data": e["R_DATA"], "branch": e["R_UPSTREAM"], "repository": e["R_SLUG"],
     "vatlas": g("R_VATLAS"), "vatlas_branch": g("R_LUP"), "pushed": e["R_OUTCOME"] == "released", "tests_from": e["R_TESTS_FROM"],
-    "checks": {"typecheck": "passed", "build": "passed", "links": g("R_LINKS"), "fidelity": g("R_FID"), "db_rules": g("R_DB"),
+    "checks": {"typecheck": "passed", "build": "passed", "data": g("R_DCHECK"), "links": g("R_LINKS"), "fidelity": g("R_FID"), "db_rules": g("R_DB"),
                "smoke": None if e.get("R_SMOKE") in (None, "", "/") else e["R_SMOKE"], "looks": g("R_LOOKS"), "flows": g("R_FLOWS"), "further": g("R_EXTRA"),
                "server_lock": g("R_SERVER"), "browser_lock": g("R_BROWSER")},
     "elapsed": g("R_ELAPSED"), "summary": g("R_TESTED"), "since_previous_release": prev,
@@ -510,7 +572,7 @@ if ! sub "$LOGS/locktest.log" "$LOCKS/locktest.sh"; then
 fi
 BROWSER_LOCK="${SUB%% (*}"
 say "browser lock — $BROWSER_LOCK"
-TESTED="app ${COMMIT:0:12}, data ${DATA:0:12}: links $LINKS_RES; fidelity $FID_RES; db rules $DB_RES; smoke $OKS/$ALL; looks $LOOKS_RES; flows $FLOWS_RES${EXTRA_RES:+; $EXTRA_RES}; server lock $SERVER_LOCK; browser lock $BROWSER_LOCK"
+TESTED="app ${COMMIT:0:12}, data ${DATA:0:12}: data check $DATA_RES; links $LINKS_RES; fidelity $FID_RES; db rules $DB_RES; smoke $OKS/$ALL; looks $LOOKS_RES; flows $FLOWS_RES${EXTRA_RES:+; $EXTRA_RES}; server lock $SERVER_LOCK; browser lock $BROWSER_LOCK"
 
 # ---- commit + push ------------------------------------------------------------------------------------------------
 CHANGED=$(git -C "$LOVABLE_DIR" status --porcelain | wc -l | tr -d ' ')

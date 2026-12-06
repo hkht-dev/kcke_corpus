@@ -1,6 +1,6 @@
 /* Trends: the record year by year — the kinds of talk, the letters, the words, and what the sources leave open.
    Every number is counted from the talk and letter indexes (one recording is one talk), so each mark opens a list of the same size. */
-import { useMemo, useState, type PointerEvent } from "react";
+import { useMemo, useState, type PointerEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import * as d3 from "d3";
 import { useLetters, useManifest, useStats } from "@/lib/data";
@@ -310,7 +310,12 @@ function periodOf(span: Span, series: YearSeries, talks: LectureStub[], letters:
     recipients: top(letters.filter((l) => inSpan(yearOfRecord(l), span)), (l) => l.to, (l) => l.toSlug),
   };
 }
-const perYear = (n: number, years: number) => (years > 1 ? `${nf(Math.round(n / years))} a year` : null);
+/** "151 a year"; `big` (the words): "918.5K a year" on a phone, where the exact figure would not fit beside the other */
+const perYear = (n: number, years: number, big = false): ReactNode => {
+  if (years < 2) return null;
+  const v = Math.round(n / years);
+  return big ? <><span className="sm:hidden">{compact(v)}</span><span className="max-sm:hidden">{nf(v)}</span> a year</> : `${nf(v)} a year`;
+};
 const share = (n: number, of: number) => (of ? `${Math.round((100 * n) / of)}%` : "–");
 
 function ComparePeriods({ series }: { series: YearSeries }) {
@@ -342,7 +347,8 @@ function ComparePeriods({ series }: { series: YearSeries }) {
       </div>
     </fieldset>
   );
-  const cell = (n: number, sub: string | null) => <><span className="text-ink">{nf(n)}</span>{sub && <span className="block text-xs text-faint">{sub}</span>}</>;
+  const cell = (n: number, sub: ReactNode) => <><span className="text-ink">{nf(n)}</span>{sub && <span className="block whitespace-nowrap text-xs text-faint">{sub}</span>}</>;
+  const ofTalks = (n: number, all: number) => <>{share(n, all)}<span className="max-sm:sr-only"> of the talks</span></>;
   const tops = (title: string, pick: (p: Period) => Top, unit: [string, string], href: (slug: string) => string) => (
     <div className="grid grid-cols-2 gap-x-4">
       {[pa, pb].map((p, i) => p && (
@@ -369,13 +375,13 @@ function ComparePeriods({ series }: { series: YearSeries }) {
         {picker("a", "Period A", A)}
         {picker("b", "Period B", B)}
         {lensSpan && spanKey(lensSpan) !== spanKey(B) && (
-          <button type="button" onClick={() => choose("b", lensSpan)} className="btn btn-sm max-sm:min-h-11">Period B: the time lens ({lensLabel(lens.from, lens.to, true)})</button>
+          <button type="button" onClick={() => choose("b", lensSpan)} title={`The time lens is ${lensLabel(lens.from, lens.to)}; the periods here are whole years`} className="btn btn-sm max-sm:min-h-11">Period B: the years of the time lens ({spanText(lensSpan)})</button>
         )}
       </div>
       {!pa || !pb ? <Loading label="Counting the two periods…" /> : (
-        <div className="space-y-5">
+        <div className="max-w-4xl space-y-5">
           <div className="scrollbar-thin overflow-x-auto">
-            <table className="w-full text-right text-sm tabular-nums">
+            <table className="w-full text-right text-sm tabular-nums max-sm:[&_td]:px-1">
               <caption className="sr-only">Talks by kind, letters and words of period A ({spanText(A)}) and period B ({spanText(B)})</caption>
               <thead>
                 <tr className="border-b border-line">
@@ -389,12 +395,12 @@ function ComparePeriods({ series }: { series: YearSeries }) {
                 {kinds.map((g) => (
                   <tr key={g}>
                     <th scope="row" className="py-1 pl-3 text-left font-normal text-muted"><span aria-hidden className="mr-1.5 inline-block size-2 rounded-full" style={{ background: TALK_KIND_COLOR[g] }} />{TALK_KIND_PLURAL[g]}</th>
-                    <td className="px-2 py-1">{cell(pa.kinds[g], `${share(pa.kinds[g], pa.talks)} of the talks`)}</td>
-                    <td className="px-2 py-1">{cell(pb.kinds[g], `${share(pb.kinds[g], pb.talks)} of the talks`)}</td>
+                    <td className="px-2 py-1">{cell(pa.kinds[g], ofTalks(pa.kinds[g], pa.talks))}</td>
+                    <td className="px-2 py-1">{cell(pb.kinds[g], ofTalks(pb.kinds[g], pb.talks))}</td>
                   </tr>
                 ))}
                 <tr><th scope="row" className="py-1.5 text-left font-medium text-ink">Letters</th><td className="px-2 py-1.5">{cell(pa.letters, perYear(pa.letters, pa.years))}</td><td className="px-2 py-1.5">{cell(pb.letters, perYear(pb.letters, pb.years))}</td></tr>
-                <tr><th scope="row" className="py-1.5 text-left font-medium text-ink">Words of the talks and letters</th><td className="px-2 py-1.5">{cell(pa.words, perYear(pa.words, pa.years))}</td><td className="px-2 py-1.5">{cell(pb.words, perYear(pb.words, pb.years))}</td></tr>
+                <tr><th scope="row" className="py-1.5 text-left font-medium text-ink">Words of the talks and letters</th><td className="px-2 py-1.5">{cell(pa.words, perYear(pa.words, pa.years, true))}</td><td className="px-2 py-1.5">{cell(pb.words, perYear(pb.words, pb.years, true))}</td></tr>
               </tbody>
             </table>
           </div>

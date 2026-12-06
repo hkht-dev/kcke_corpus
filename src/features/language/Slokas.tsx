@@ -54,8 +54,8 @@ export default function Slokas() {
     const prefix: Row[] = [], inside: Row[] = [];
     for (const r of inBook) { if (r.key.startsWith(sq)) prefix.push(r); else if (r.key.includes(sq)) inside.push(r); }
     if (prefix.length || inside.length) return { rows: [...prefix, ...inside], loose: false };
-    // As in the dictionary (A1b-19): an everyday spelling finds the line as the texts spell it ("sarva dharman
-    // parityajya" is found either way; "vande shri krishna", "dharma kshetre" only so).
+    // As in the dictionary (A1b-19): an everyday spelling finds the line as the texts spell it ("vande shri krishna" →
+    // vande śrī-kṛṣṇa-caitanya-, "shri krishna chaitanya"); what is found as typed ("sarva dharman") is listed as before.
     const want = looseTyped(query.text);
     if (!want.length) return { rows: [], loose: false };
     const keys = looseKeys(base, (r) => r.line);                // made once per letter, for the whole letter

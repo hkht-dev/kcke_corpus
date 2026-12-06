@@ -1,18 +1,18 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 07:10 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 07:20 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 343 fixed, 79 partly, 20 need the owner, 13 upstream, 35 deferred, 0 left as they are, 0 not reproduced, 240 open (411 closed, 56 %).**
+**730 findings: 371 fixed, 83 partly, 20 need the owner, 13 upstream, 35 deferred, 0 left as they are, 0 not reproduced, 208 open (439 closed, 60 %).**
 
 ## By severity
 
 | Severity | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open |
 |---|---|---|---|---|---|---|---|---|---|
 | critical | 6 | 1 | 0 | 0 | 0 | 1 | 2 | 0 | 2 |
-| high | 19 | 12 | 2 | 0 | 0 | 0 | 3 | 0 | 2 |
-| medium | 243 | 130 | 29 | 0 | 0 | 7 | 3 | 2 | 72 |
-| low | 318 | 169 | 24 | 0 | 0 | 7 | 4 | 7 | 107 |
-| upgrade ideas | 144 | 31 | 24 | 0 | 0 | 5 | 1 | 26 | 57 |
+| high | 19 | 13 | 1 | 0 | 0 | 0 | 3 | 0 | 2 |
+| medium | 243 | 137 | 31 | 0 | 0 | 7 | 3 | 2 | 63 |
+| low | 318 | 182 | 22 | 0 | 0 | 7 | 4 | 7 | 96 |
+| upgrade ideas | 144 | 38 | 29 | 0 | 0 | 5 | 1 | 26 | 45 |
 
 ## By package
 
@@ -25,19 +25,19 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | letters-people | 14 | 11 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
 | reader-verse | 25 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | at work since 06 Dec 05:52 |
 | reader-books | 8 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
-| language | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
-| timeplace-days | 25 | 20 | 3 | 0 | 0 | 0 | 0 | 2 | 0 | at work since 06 Dec 05:52 |
-| timeplace-places | 12 | 9 | 1 | 0 | 0 | 0 | 0 | 0 | 2 | at work since 06 Dec 05:52 |
+| language | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
+| timeplace-days | 25 | 20 | 3 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 07:18 |
+| timeplace-places | 12 | 10 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
 | home-journeys-network | 20 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | at work since 06 Dec 05:52 |
-| search | 28 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 26 | at work since 06 Dec 05:52 |
+| search | 28 | 11 | 4 | 0 | 0 | 0 | 0 | 0 | 13 | at work since 06 Dec 05:52 |
 | palette | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
 | sem | 14 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | at work since 06 Dec 05:52 |
-| explore | 22 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | at work since 06 Dec 05:52 |
-| kg-panel | 8 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
-| kg-atlas | 25 | 16 | 2 | 0 | 0 | 1 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
+| explore | 22 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | at work since 06 Dec 05:52 |
+| kg-panel | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
+| kg-atlas | 25 | 21 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
 | kg-catalogs | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | at work since 06 Dec 05:52 |
 | kg-generator | 27 | 8 | 11 | 0 | 0 | 1 | 1 | 6 | 0 | at work since 06 Dec 05:52 |
-| index-a | 15 | 7 | 0 | 0 | 0 | 0 | 2 | 2 | 4 | at work since 06 Dec 05:52 |
+| index-a | 15 | 7 | 4 | 0 | 0 | 0 | 2 | 2 | 0 | at work since 06 Dec 05:52 |
 | index-b | 30 | 10 | 6 | 0 | 0 | 2 | 2 | 10 | 0 | handed back 06 Dec 07:03 |
 | songs | 31 | 26 | 3 | 0 | 0 | 1 | 0 | 1 | 0 | at work since 06 Dec 05:52 |
 | me-page | 17 | 15 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | at work since 06 Dec 05:53 |
@@ -45,16 +45,16 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | gate-client | 31 | 15 | 1 | 0 | 0 | 3 | 0 | 0 | 12 | at work since 06 Dec 05:53 |
 | lock-server | 26 | 4 | 6 | 0 | 0 | 10 | 0 | 6 | 0 | at work since 06 Dec 05:52 |
 | highlights | 17 | 15 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:53 |
-| pipeline | 24 | 14 | 7 | 0 | 0 | 0 | 2 | 1 | 0 | at work since 06 Dec 05:52 |
+| pipeline | 24 | 15 | 6 | 0 | 0 | 0 | 2 | 1 | 0 | at work since 06 Dec 05:52 |
 | provenance | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | at work since 06 Dec 05:53 |
 | shell-header | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | at work since 06 Dec 05:53 |
 | shell-features | 22 | 20 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | at work since 06 Dec 05:53 |
 | design-css | 16 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 05:53 |
-| design-ui | 17 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | at work since 06 Dec 05:53 |
-| shared-text | 16 | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 12 | at work since 06 Dec 05:53 |
+| design-ui | 17 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 05:53 |
+| shared-text | 16 | 2 | 2 | 0 | 0 | 0 | 1 | 0 | 11 | at work since 06 Dec 05:53 |
 | shared-build | 16 | 9 | 4 | 0 | 0 | 1 | 2 | 0 | 0 | at work since 06 Dec 05:53 |
-| qa-smoke | 16 | 9 | 3 | 0 | 0 | 0 | 0 | 1 | 3 | at work since 06 Dec 05:53 |
-| qa-flows | 13 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 8 | at work since 06 Dec 05:53 |
+| qa-smoke | 16 | 11 | 3 | 0 | 0 | 0 | 0 | 1 | 1 | at work since 06 Dec 05:53 |
+| qa-flows | 13 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:53 |
 | release-ops | 19 | 7 | 9 | 0 | 0 | 0 | 0 | 1 | 2 | at work since 06 Dec 05:53 |
 | sync | 12 | 7 | 4 | 0 | 0 | 0 | 0 | 1 | 0 | at work since 06 Dec 05:53 |
 | docs-records | 41 | 24 | 1 | 0 | 0 | 0 | 0 | 1 | 15 | at work since 06 Dec 05:53 |
@@ -70,7 +70,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **reader-verse** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
 - **reader-books** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
 - **language** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
-- **timeplace-days** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **timeplace-days** — 20 fixed, 3 partly (A3b-18, A3b-28, A3b-31), 2 deferred (A9c-08, A3a-24); 7 new flows pass; foreign edits: src/lib/store.ts, Globe3D.tsx, PlacePage.tsx, flows/timeplace.mjs; request to index-a A9c-08; owner decision A3b-31
 - **timeplace-places** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
 - **home-journeys-network** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
 - **search** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
@@ -108,7 +108,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | A2a-26 | high | index-b | fixed | The Q&A index no longer takes the source's inferred speaker turns: it reads each talk's turns from segments[].text by the talk page's own speaker rules (parseTalk in src/features/lectures/lib.ts), and a question is a turn of a named speaker that asks, answered in Śrīla Prabhupāda's next turn. Words  |
 | A3b-01 | high | timeplace-days | fixed | A rule for every day, not a typed-in case. shared.tsx: LAST_DAY = 1977-11-14 (the key date 'Disappearance in Vṛndāvana', from the standard biography) bounds every sentence these pages write; lifeStays() ends the last stay on that day; transcriptNote()/useTranscriptNotes() read the talk files short e |
 | A9a-01 | high | design-css | partly | Arrival at the top fixed for every route: the cause was html{scroll-behavior:smooth} (src/index.css) animating the router's scrollTo(0,0) and the virtual lists' corrections — now auto (a jump that should glide passes behavior:'smooth' itself; footer Top, chapter j/k and minimap already do). Back now |
-| A5a-05 | high | kg-panel | partly | Counted by program over all 30,957 unit files and 272 concept shards: 43,089 of 295,587 chips (v 20,287 · l 9,906 · t 11,728 · b 1,168; 19,753 units) point to a concept without a record — the review's figures exactly; each of the 43,089 ids stands on exactly one chip; no record is in a wrong shard.  |
+| A5a-05 | high | kg-panel | fixed | Page side complete, whatever the data does: a chip is a link (<a href>) only when the page knows its concept has a record; a chip the digest marks as recorded once is the chip alone (an <a> without href: no role, not in the tab order, dashed, 'recorded once, in this verse — no page of its own'); a c |
 | A4b-10 | high | index-b | fixed | The index reads the references written in the talk transcripts (per segment, the links the talk page shows) and merges them with the reference fields; xref, citecounts.json and stats.json (flows, topCited), from which Flows, Heat and the constellation draw, count them. |
 | A8b-06 | high | gate-client | fixed | Every sentence is now true as it stands, and nothing about the inside is added: the sign-in page and the waiting screens carry 'What is kept about you', which says the hosting service (Lovable) adds its own visitor statistics to every page (pages opened, clicks, time on a page, loading times, errors |
 | A10e-06 | high | sync | fixed | The sync now has a list of the collections it may mirror: KNOWN_FOLDERS in scripts/mirror_tool.py (stage 3: verses, lectures, letters, other_texts, songs; stage 4: the four kg_extracted_* folders), each entry 'mirror' or 'skip' (left out on purpose, then recorded under 'excluded'). sync_corpus.sh ch |
@@ -124,10 +124,12 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | U1 | coordinator | needs-owner | Roadmap U1 (the texts out of public reach). Step 1 needs the owner's decision 1 (HANDOFF.md section 8): make hkht-dev/kcke_corpus private and add a read-only GITHUB_DATA_TOKEN in Lovable; the code path exists, and after the change both lock suites and verify_live.sh must be run and a signed-in reade |
 | U11 | coordinator | deferred | Roadmap U11 (the page's own title sent by the server, for members only; a visitor without a pass keeps the plain head, as the owner decided on 6 Dec). Not in this build: it changes the server beside the lock and needs a title table of 31,475 entries there. Order for the next wave: first the lock-sui |
 | U12 | release-ops | partly | Tests on GitHub: .github/workflows/app-checks.yml runs on a release push (a save that adds releases/<n>.json, written by scripts/ops/record_release.py) or by hand, never on the ten-minute saves; job 'code' uses a sparse checkout without the 6 GB stage-4 mirror; job 'browser' needs the whole tree (pa |
+| U14 | qa-smoke | fixed | Speed budgets: scripts/qa/budgets.mjs fails when a page's first load grows past a set size or time — per route in scripts/qa/budgets.json: total, script, CSS, fonts and data (gzip), requests, layout shift at 1440 and 375 px, time to the heading; the review's goals printed beside. Release stage EXTRA |
 | U15 | coordinator | needs-owner | Roadmap U15 (usage figures without persons). Part 1, the privacy sentence made true (A8b-06), is in this build (gate-client, me-page). The project's own count needs the owner's decisions 8 and 11 (the hosting's statistics script and plan) and a database change. |
 | U16 | fidelity | partly | Built the release checks of U16 in scripts/qa/fidelity/: verses.mjs, letters.mjs, prose.mjs, songs.mjs (shared _lib.mjs, reviewed source faults known.json). Each draws the real page (VerseLayers, LetterPage, ProseChapter, SongPage) with react-dom/server and compares it word for word with the stage 3 |
 | U17 | release-ops | fixed | The hand-over proves itself: scripts/ops/check_handoff.py checks that every file, folder and command HANDOFF.md, docs/RELEASING.md and CLAUDE.md name exists (here, or in the source / Lovable clone for their files) and that every script they tell a session to run parses (bash -n, compile(), node --ch |
 | U2-step1 | kg-generator | fixed | Data side of roadmap U2 step 1 built, additive only (every new field optional; old files and pages keep working). Every item of the digest keeps its stage 4 id (611,757 of 611,758; catalogue entries and asked questions too), the passage of the source it rests on ([where, words, speaker?] - the words |
+| U2-step1-panel | kg-panel | fixed | Built in the knowledge panel and the knowledge view: each statement (key point, instruction, process, analogy, view answered, story) that rests on a passage of the source has a toggle 'In the text' (aria-expanded, 44 px on phones) that opens, under the AI summary (plain face, unchanged), the passage |
 | U2-steps-2-3 | coordinator | needs-owner | Roadmap U2 steps 2 and 3 (show the reviewers' decisions that exist upstream; a reviewers' queue). Step 1 (item ids and the source sentence in the digest, opened from the panel) is in this build (kg-generator, kg-panel). Step 2 needs the source team to publish its decision ledger (227 decisions, 216  |
 | U3 | coordinator | deferred | Roadmap U3 (an ask box that answers only with passages of the texts, never with generated sentences). For the wave after the findings: it rests on the corrected talk text (A12-01, talks-text), the one search for words and meaning (U4, search) and the source sentences in the digest (U2 step 1, kg-gen |
 | U5 | coordinator | deferred | Roadmap U5 (what the app must be ready for when the source pipeline moves on). The four rows that need nothing from upstream are findings of this build: replaced ids said plainly instead of a silent miss (A10e-04, sync), a list of known folders that stops the sync on an unknown one (A10e-05 kg-gener |

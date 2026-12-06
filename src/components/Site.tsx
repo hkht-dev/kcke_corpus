@@ -19,6 +19,7 @@ import "./fonts/iast.css";
 import { Layout } from "./Layout";
 import { NotFound } from "./NotFound";
 import { RouteBoundary } from "./RouteError";
+import { usePrefetchOnIntent } from "./ui";
 import { routes as home } from "@/features/home/routes";
 import { routes as reader } from "@/features/reader/routes";
 import { routes as lectures } from "@/features/lectures/routes";
@@ -69,5 +70,6 @@ const pages: RouteObject[] = [
 ];
 
 export default function Site() {
+  usePrefetchOnIntent(pages);   // a link's page starts loading on hover, touch or keyboard focus (ui.tsx, A9c-22)
   return useRoutes(pages);
 }

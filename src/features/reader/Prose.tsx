@@ -7,8 +7,9 @@ import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import { Link, Navigate, useLocation, useNavigate, useNavigationType, useParams } from "react-router-dom";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowRight, BookOpen, Clock, Footprints, History, List, X } from "lucide-react";
-import { useBooks, useProse } from "@/lib/data";
-import type { ProseBook } from "@/lib/types";
+import { useQuery } from "@tanstack/react-query";
+import { getJSON, indexUrl, useBooks, useManifest, useProse } from "@/lib/data";
+import type { ProseBook, SourceNotes } from "@/lib/types";
 import { BOOK_TITLES, divisionLabel, rawPath, to, unwiki } from "@/lib/refs";
 import { useUi } from "@/lib/store";
 import { cn } from "@/lib/cn";
@@ -20,6 +21,7 @@ import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
 import { arrival, keepPlace, markShown } from "@/features/lectures/position";
 import { CloseInMeaning } from "@/features/sem";
 import { bookJourneySlug } from "@/features/journeys/definitions";
+import { hasFiguresFile } from "@/features/provenance/figures";
 import { AuthorityBadge, btn, HeatBar, NavArrow, Ornament, PrevNext, SourceLink } from "./bits";
 import { BodySkeleton, PageSkeleton, useReadingFonts } from "./skeleton";
 import { clearPosition, isTyping, loadPositions, readMinutes, savePosition, useDocTitle, type SavedPos } from "./lib";
@@ -34,6 +36,17 @@ type Entry = ProseBook["chapters"][number];
 const PAGE_KEYS: PageKey[] = [{ keys: ["←"], label: "Previous chapter" }, { keys: ["→"], label: "Next chapter" }];
 /** What there is to read in a book: its files without those that hold only a heading (./proseText: headingOnly). */
 const readable = (book: ProseBook): Entry[] => book.chapters.filter((c) => !headingOnly(c.title, c.wc));
+/** A known fault of the chapter's source file — index/source_notes.json, unit id → one plain sentence (A1a-15: the
+ *  garbled Sanskrit of BBD_CH01). Asked for only when the index was written by the generator that writes that file
+ *  (hasFiguresFile, as the Data files page does): an older index has none, and a 404 counts as a fault. `ready` once
+ *  the answer is in, or is not to be had: the page waits for it, so the note never pushes the text down after a jump. */
+function useSourceNote(id: string): { note: string | null; ready: boolean } {
+  const m = useManifest();
+  const on = hasFiguresFile(m.data);
+  const q = useQuery({ queryKey: ["index", "source_notes.json"], queryFn: () => getJSON<SourceNotes>(indexUrl("source_notes.json")), enabled: on, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1 });
+  const note = q.data?.[id];
+  return { note: typeof note === "string" && note.trim() ? note : null, ready: !m.isLoading && !(on && q.isLoading) };
+}
 /** Long chapters are stored in parts (KRSNA_CH86_P1 … P5): which part this is, of how many. */
 function partOf(id: string, all: Entry[]): { k: number; of: number } | null {
   const m = /^(.*)_P(\d+)$/.exec(id);
@@ -482,12 +495,13 @@ function ChapterView({ code, stem, book, entry, pending }: { code: string; stem:
   }, [navigate]);
 
   const text = useRef<HTMLDivElement>(null);
-  const shown = !!d && fontsReady && !bare && blocks.length > 0;
+  const source = useSourceNote(stem);
+  const shown = !!d && fontsReady && source.ready && !bare && blocks.length > 0;
   const chunks = d?.chunks;
   const resolve = useCallback((hash: string) => placeOf(hash, blocks, (k) => passageStart(rawText, chunks, k)), [blocks, rawText, chunks]);
   const place = usePlace({ shown, blocks, resolve, text, storeKey: prosePosKey(code, stem), label: where, title: n != null ? `${title} — ${bookTitle}` : bookTitle });
 
-  if (q.isLoading || !fontsReady) return <PageSkeleton label="Opening the chapter…" reading />;
+  if (q.isLoading || !fontsReady || !source.ready) return <PageSkeleton label="Opening the chapter…" reading />;
   if (q.error || !d) return <Page><PageHeader crumbs={crumbs} title={entry ? entryTitle(entry) : "Chapter"} /><ErrorState error={q.error ?? "Missing chapter"} /></Page>;
   const actions = (
     <span className="no-print contents">{/* on paper: the text, not the controls (index.css, print) */}

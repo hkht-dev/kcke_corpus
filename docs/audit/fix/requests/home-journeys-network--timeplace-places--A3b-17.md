@@ -70,8 +70,9 @@ already has and sharing its rule with the build: `yearJourneySlug(year, lectures
 with a dated talk), `verseJourneySlug(verseId, stats)` (`verse-<id>` for the `TOP_VERSES` most-cited),
 `bookJourneySlug(book)` (`book-<code>`: `MIN_PLAN_STOPS` chapters of `MIN_CHAPTER_WORDS` words), and
 `scripturePlanSlug("BG" | "ISO" | "NOI", count)` for the three reading plans. The page owners can link with these (the
-timeline, verse, book and palette rows of your table stay theirs). My rows are done: every journey page now has a
-button back to its subject (a place → its page, a year or period → the timeline, a verse → the verse, a book plan →
-the book, a class series → the book's contents, an occasion → the talks list of that kind); the home page has a
+timeline, verse, book and palette rows of your table stay theirs). My rows are done: a journey page now has a button
+back to its subject (a place → its page; a year, the final year → the timeline; a verse → the verse; a reading plan →
+the book's contents; a class series → those classes in the talks list; an occasion of one kind → the talks list of
+that kind — "Before America" and the occasions of several kinds have no one page and no button); the home page has a
 Journeys tile and offers the reader's unfinished journey at its next stop (or three journeys to begin with).
 Section 4 (A3b-30, `?at=<yyyy-mm-dd>` on a journey page) is **not built** — noted in my hand-back as a next step.

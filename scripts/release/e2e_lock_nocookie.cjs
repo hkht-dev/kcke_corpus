@@ -11,6 +11,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:4854';
 const MOCK = process.env.MOCK || 'http://127.0.0.1:4852';
 const OUT = process.env.SHOTS_DIR || require('path').join(require('os').tmpdir(), 'vani-release', 'shots');
 require('fs').mkdirSync(OUT, { recursive: true });
+// screenshots are for looking at, not checks: one that a busy machine cannot take in time is skipped (.catch)
 // where the login library keeps the session: "sb-<first label of the backend's host name>-auth-token" (127.0.0.1 → sb-127-auth-token)
 const STORAGE_KEY = `sb-${new URL(MOCK).hostname.split('.')[0]}-auth-token`;
 const session = (kind, id) => ({ access_token: `aaa.${kind}.zzz`, token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: 'r-' + kind,
@@ -26,7 +27,7 @@ const t = (name, ok, extra = '') => { if (ok) { pass++; console.log('ok   ' + na
   page.on('worker', (w) => workers.push(w.url()));
   page.on('response', (r) => { const u = new URL(r.url()); if (u.origin === BASE && /^\/(index|corpus|kg|pagefind|api)\//.test(u.pathname)) net.push({ p: u.pathname, s: r.status(), pass: !!r.request().headers()['x-vani-pass'] }); });
   page.on('pageerror', (e) => errs.push(String(e).slice(0, 300)));
-  page.on('console', (m) => { if (m.type() === 'error') cons.push(m.text().slice(0, 200)); });
+  page.on('console', (m) => { if (m.type() === 'error') cons.push({ text: m.text().slice(0, 200), url: m.location()?.url ?? '' }); });
   await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' }); await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(1500);
   const home = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
   t('no cookie: the app renders', /Most cited|VERSES|Verse of the day/i.test(home), home.slice(0, 80));
@@ -42,13 +43,18 @@ const t = (name, ok, extra = '') => { if (ok) { pass++; console.log('ok   ' + na
   const searchMs = Date.now() - st0;
   await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(800);
   const body = await readBody();
-  await page.screenshot({ path: OUT + '/nocookie-search.png' });
+  await page.screenshot({ path: OUT + '/nocookie-search.png' }).catch(() => {});
   const pf = net.filter((n) => n.p.startsWith('/pagefind/') && !/^\/pagefind\/[^/]+\.(js|css)$/.test(n.p));
   t('no cookie: search returns results', /results/i.test(body) && /surrender/i.test(body) && !/not available|failed/i.test(body), `${searchMs} ms to the first results${searchMs > 4000 ? ' (SLOW)' : ''} — ` + body.slice(0, 160));
   t('no cookie: every index request carries the header and succeeds', pf.length > 0 && pf.every((n) => n.pass && (n.s === 200 || n.s === 304)), JSON.stringify(pf.filter((n) => !n.pass || (n.s !== 200 && n.s !== 304)).slice(0, 4)) + ` of ${pf.length}`);
   t('no cookie: Pagefind did not start a worker', !workers.some((u) => /pagefind-worker/.test(u)), workers.join(', '));
   t('no cookie: no page errors', errs.length === 0, errs.join(' | '));
-  t('no cookie: console clean', cons.filter((c) => !/401/.test(c)).length === 0, cons.slice(0, 3).join(' | '));
+  // the one refusal this suite causes on purpose — the probe above asks for /index/manifest.json without the header —
+  // is allowed by its address; any other error line fails the check
+  const path = (u) => { try { return new URL(u).pathname; } catch { return ''; } };
+  const expected = cons.filter((c) => /\b401\b/.test(c.text) && path(c.url) === '/index/manifest.json');
+  const other = cons.filter((c) => !expected.includes(c));
+  t('no cookie: console clean (only the refusal of the probe without the header)', other.length === 0, other.length ? other.slice(0, 3).map((c) => `${c.text} @ ${path(c.url) || c.url}`).join(' | ') : `${expected.length} expected refusal${expected.length === 1 ? '' : 's'} of the probe`);
   await browser.close();
   console.log(`\nRESULT: ${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

@@ -388,11 +388,14 @@ function overlapWords(a: string, b: string, min = 20, max = 120): number {
 const dropWords = (s: string, k: number) => { const m = s.match(new RegExp(`^\\s*(?:\\S+\\s+){${k - 1}}\\S+\\s*`)); return m ? s.slice(m[0].length) : s; };
 /* Markup of the source that carries no word: line-break tags (a line break); the colour tags of a web page
    (`<span style="color:…">…</span>`: their words stay); the wiki's switches ("__NOTOC__"); four damaged bold marks
-   ("**Prabhupāda*****: ***", "***Prabhupāda:****", "De**votees: **"); "****", an empty bold run ("**Mr. ****Green:**"). */
+   ("**Prabhupāda*****: ***", "***Prabhupāda:****", "De**votees: **"); "****", an empty bold run ("**Mr. ****Green:**").
+   The heading over a Hindi rendering is set apart when the text runs on after it on the same line
+   ("==== Hindi Transcription ==== (Indistinct 00:09) समझने …"). */
 const clean = (s: string | null | undefined) => (s ?? "").replace(/\r/g, "").replace(/<br\s*\/?>[ \t]*\n?/gi, "\n")
   .replace(/<\/?(?:span|font|p|div|i|b|u|em|strong|sup|sub|small)\b[^<>\n]{0,200}>/gi, "").replace(/__[A-Z]{3,}__/g, "")
   .replace(/(\*\*[^*\n:]{1,60})\*{5}:\s?\*{3}/g, "$1:** ").replace(/(^|\n)\*{3}([^*\n:]{1,60}:)\*{4}\s?/g, "$1**$2** *")
-  .replace(/(^|\n)(\p{Lu}\p{Ll}{0,3})\*\*(\p{Ll}+:)\s*\*\*/gu, "$1**$2$3** ").replace(/\*{4}/g, "");
+  .replace(/(^|\n)(\p{Lu}\p{Ll}{0,3})\*\*(\p{Ll}+:)\s*\*\*/gu, "$1**$2$3** ").replace(/\*{4}/g, "")
+  .replace(/(^|\n)([ \t]*[*=]{2,}[ \t]*hindi\s+trans(?:a?lation|cript(?:ion)?)[ \t]*[*=]{2,})[ \t]+(?=\S)/gi, "$1$2\n\n");
 const paragraphs = (s: string) => s.split(/\n[ \t ]*(?:\n[ \t ]*)+/).map((p) => p.trim()).filter(Boolean);
 /* the heading that opens the Hindi rendering of a talk: what follows begins the talk anew, with no speaker marked yet */
 const RESTART = /^[*=\s]*hindi\s+trans(?:a?lation|cript(?:ion)?)[*=\s]*$/i;

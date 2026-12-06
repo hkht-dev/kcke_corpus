@@ -127,3 +127,10 @@ I stopped it at 07:03, in its first neighbours — nothing written to `public/in
 free. Only the generator's git-ignored temporary folder `public/index/sem.tmp/` (3.4 MB, read by nothing) is left; the
 next `sem` build clears it before it writes. `sem` runs in the coordinator's `build_all.py`; I verify the generator on a
 scratch build against the index of 06:58 (outside the lock).
+
+**index-a, 07:24 UTC: handed back.** Since 07:20 `scripts/build_index.py` carries reader-verse's A1a-05 (the two
+invocations labelled "Invocation") and A10b-29 (a recording kept in two transcript files is cited once: `xref`,
+`citecounts`, `stats.topCited`/`flows`, `figures.citations`, chapter `cites`), checked on a scratch build against the
+index of 06:58 (95 files differ, all of these). So index and graph are stale too; no real run of mine — the
+coordinator's `build_all.py` writes them with the rest. For sem and kg: what you read from `public/index` changes only in
+those citation figures and one label.

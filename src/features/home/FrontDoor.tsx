@@ -105,8 +105,8 @@ function StartHere({ manifest }: { manifest: T.Manifest | undefined }) {
     <motion.section {...fadeUp} aria-labelledby="start-here" className="card p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Start here</div>
-          <h2 id="start-here" className="mt-1 font-display text-2xl font-semibold tracking-tight text-ink">Three guided journeys to begin with</h2>
+          <div className="eyebrow">Start here</div>
+          <h2 id="start-here" className="mt-1 h-section">Three guided journeys to begin with</h2>
         </div>
         <div className="flex flex-wrap items-center gap-x-4 text-sm">
           <Link to={to.journeys()} className="inline-flex items-center gap-1 text-muted hover:text-accent max-sm:min-h-11">All journeys <ArrowRight aria-hidden className="size-4" /></Link>
@@ -120,7 +120,7 @@ function StartHere({ manifest }: { manifest: T.Manifest | undefined }) {
             <Link to={x.href} className="group flex h-full items-start gap-3 rounded-xl border border-line bg-raised/40 p-4 transition hover:border-accent/60">
               <Route aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
               <span className="min-w-0">
-                <span className="block font-display text-lg font-semibold leading-snug text-ink group-hover:text-accent">{x.title}</span>
+                <span className="block h-card group-hover:text-accent">{x.title}</span>
                 <span className="mt-1 block text-sm text-muted">{x.sub}</span>
               </span>
             </Link>

@@ -1,25 +1,24 @@
 /* /knowledge/concept/:id — one concept: what it is, how often and where it is mentioned, what it is related to,
    what is said about it (always linked back to the source text) and where it appears. */
 import { useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Braces, Orbit } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { BOOK_TITLES, fold, to, verseLabel } from "@/lib/refs";
+import { BOOK_TITLES, fmtDate, fold, to, verseLabel } from "@/lib/refs";
 import { useBooks } from "@/lib/data";
 import { Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { Inline, VerseRef } from "@/components/RichText";
 import { KgNotice } from "@/features/kg/KgNotice";
-import { conceptShard, kgTo, kgUrl, useConcept, useConceptTop, useKgManifest, type Concept, type KgKind, type KgSrc } from "@/lib/kg";
-import { HBars, KIND, KIND_ORDER, KgPreparing, PARTS_SENTENCE, Section, YearChart, human, labelOf, pill, relPhrase, relTag, relWords, useSize, useSrcInfo, type SrcInfo } from "./shared";
+import { conceptShard, kgTo, kgUrl, useConcept, useConceptRedirects, useConceptTop, useKgGone, useKgManifest, type Concept, type KgKind, type KgSrc } from "@/lib/kg";
+import { Confidence, HBars, KIND, KIND_ORDER, KgPreparing, PARTS_SENTENCE, Section, SourceLink, SourceWords, TierMark, VERSE_CHIP, YearChart, human, labelOf, pill, readPassage, relPhrase, relTag, relWords, useSize, useSrcInfo, type SrcInfo } from "./shared";
 import { Elsewhere, plainName } from "./elsewhere";
 
 /** related concepts listed before "Show all" */
 const RELATED_CAP = 12;
 /** collections listed under "By collection" before "Show all" (a record has up to 24) */
 const BOOKS_CAP = 14;
-const VERSE_CHIP = "inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs text-ink no-underline hover:border-accent hover:text-accent max-sm:min-h-11 max-sm:px-3";
 
 export default function ConceptPage() {
   const { id } = useParams();
@@ -28,6 +27,12 @@ export default function ConceptPage() {
   const books = useBooks();
   const info = useSrcInfo();
   const c = q.data;
+  /* an address without a record: a merged id opens the record it became part of (concepts/redirects.json, a reviewed
+     decision); an id an earlier build published says what became of it (gone.json) — read only then (A10e-04, A5a-09) */
+  const missing = !!id && q.isSuccess && !c;
+  const redirects = useConceptRedirects(missing);
+  const gone = useKgGone(missing);
+  const from = (useLocation().state as { mergedFrom?: unknown } | null)?.mergedFrom;
   const domSlug = useMemo(() => new Map((manifest.data?.domains ?? []).flatMap((d) => [[d.tag, d.slug], [d.slug, d.slug]] as [string, string][])), [manifest.data]);
   /* byBook is keyed by collection code: a scripture's code counts its verses and purports TOGETHER WITH the talks given
      on that book, CONV is every other talk, a prose book has its own code; letters are not in it (see src/lib/kg.ts). */
@@ -45,9 +50,17 @@ export default function ConceptPage() {
   const top = useConceptTop();
   const twins = useMemo(() => {
     if (!c || !top.data) return [];
+    /* the record names its namesakes itself (same: [id, n], most mentioned first, 6 Dec 2026 on); the label and type of
+       each come from top.json where it is there, else the shared name stands. Older digests: look the name up in top.json */
+    if (Array.isArray(c.same)) {
+      const stub = new Map(top.data.map((x) => [x.id, x]));
+      return c.same.filter((r) => Array.isArray(r) && typeof r[0] === "string" && r[0] !== c.id).slice(0, 8)
+        .map(([sid, n]) => { const x = stub.get(sid); return { id: sid, label: x?.label ?? c.label, type: x?.type ?? null, n: typeof n === "number" ? n : x?.n ?? 0 }; });
+    }
     const k = fold(c.label);
-    return top.data.filter((x) => x.id !== c.id && fold(x.label) === k).sort((a, b) => b.n - a.n).slice(0, 8);
+    return top.data.filter((x) => x.id !== c.id && fold(x.label) === k).sort((a, b) => b.n - a.n).slice(0, 8).map((x) => ({ id: x.id, label: x.label, type: x.type as string | null, n: x.n }));
   }, [c, top.data]);
+  const twinsAll = Array.isArray(c?.same) ? c.same.length : twins.length;
   /** the galaxy draws the most-mentioned concepts only (top.json): offer "Show in galaxy" where there is a point to fly to */
   const inGalaxy = useMemo(() => !!c && !!top.data?.some((x) => x.id === c.id), [c, top.data]);
   const grouped = useMemo(() => KIND_ORDER.map((k) => [k, (c?.sources ?? []).filter((s) => s[0] === k)] as [KgKind, KgSrc[]]).filter(([, l]) => l.length), [c]);
@@ -57,6 +70,29 @@ export default function ConceptPage() {
   if (q.isLoading) return <Page wide><Loading label="Gathering what is said…" /></Page>;
   if (q.isError) return <Page wide><PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Concept" }]} title="Concept" /><KgNotice className="mb-6" /><KgPreparing what="This concept" /></Page>;
   if (!c || !id) {
+    /* a reviewed merge: open the record the id became part of, and say so there */
+    const merged = id ? redirects.data?.[id] : undefined;
+    if (id && typeof merged === "string" && merged && merged !== id) return <Navigate replace to={kgTo.concept(merged)} state={{ mergedFrom: id }} />;
+    if (redirects.isLoading || gone.isLoading) return <Page wide><Loading label="Looking the address up…" /></Page>;
+    /* an id an earlier build published (gone.json): say when it left and what took its place, if anything did */
+    const left = id ? gone.data?.ids?.[id] : undefined;
+    if (left && typeof left.gone === "string") {
+      const label = typeof left.label === "string" && left.label.trim() ? left.label.trim() : null;
+      const next = typeof left.replacedBy === "string" && left.replacedBy ? left.replacedBy : null;
+      return (
+        <Page wide>
+          <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Concept" }]} title={next ? "This entry was replaced" : "This entry was withdrawn"}
+            lede={<>{label ? <>“{label}” is</> : <>The entry under this address is</>} no longer in the knowledge layer: {next ? "it was replaced" : "it was withdrawn"} on {fmtDate(left.gone)}{next ? ", and another entry has taken its place." : ". No entry is recorded as taking its place."}</>} />
+          <KgNotice compact className="mb-6" />
+          <div className="flex flex-wrap gap-2">
+            {next && <Link to={kgTo.concept(next)} className={pill}>Open the entry that took its place</Link>}
+            {label && <Link to={to.search(plainName(label))} className={pill}>Search the teachings for “{plainName(label)}”</Link>}
+            <Link to={kgTo.atlas()} className={pill}>Open the concept galaxy</Link><Link to={kgTo.hub()} className={pill}>Knowledge hub</Link>
+          </div>
+          <p className="mt-6 text-xs text-faint">Identifier: <code className="break-all">{id}</code>{label ? " · the name as the extraction last recorded it (AI-extracted, pending review)" : ""}</p>
+        </Page>
+      );
+    }
     /* No record under this id: the address is mistyped or old — or it names a concept the extraction recorded once, which
        has no page by design (a record needs two mentions; such a concept is shown in the knowledge notes of its one text,
        and the panel does not link it: features/kg/panel/door.ts). The digest cannot tell these apart, and nothing was
@@ -89,6 +125,9 @@ export default function ConceptPage() {
         </>} />
       {/* the notice stands before anything the extraction wrote (review finding A5a-01: on a phone it was below the first screen) */}
       <KgNotice className="-mt-2 mb-5" />
+      {typeof from === "string" && from !== c.id && (
+        <p role="note" className="mb-5 max-w-3xl text-sm text-muted">The address you followed was of the entry <code className="break-all text-xs">{from}</code>, which a review merged into this one.</p>
+      )}
 
       {(c.aliases?.length > 0 || c.sanskrit?.length > 0) && (
         <dl className="mb-5 space-y-2 text-sm">
@@ -112,7 +151,8 @@ export default function ConceptPage() {
       {twins.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-1.5 text-sm">
           <span className="mr-1 label" title="The extraction recorded this name under more than one entry; they have not been merged, so each has its own counts and sources.">Also recorded as</span>
-          {twins.map((x) => <Link key={x.id} to={kgTo.concept(x.id)} title={x.id} className={cn(pill, "px-2.5 py-0.5 text-xs")}>{x.label} <span className="text-faint">· {human(x.type)} ·</span> <span className="tabular-nums text-faint">{nf(x.n)}</span></Link>)}
+          {twins.map((x) => <Link key={x.id} to={kgTo.concept(x.id)} title={x.id} className={cn(pill, "px-2.5 py-0.5 text-xs")}>{x.label} <span className="text-faint">·{x.type ? ` ${human(x.type)} ·` : ""}</span> <span className="tabular-nums text-faint">{nf(x.n)}</span></Link>)}
+          {twinsAll > twins.length && <span className="text-xs text-muted">and {nf(twinsAll - twins.length)} more</span>}
           <span className="basis-full text-xs text-faint">Separate entries of the same name in the extraction, not yet merged — the figures on this page are for this entry only.</span>
         </div>
       )}
@@ -171,21 +211,11 @@ export default function ConceptPage() {
       )}
 
       {c.claims?.length > 0 && (
-        <Section title="What is said about it" note="Summaries of what the sources say, not quotations: follow the link on each card to read the original words.">
+        <Section title="What is said about it" note={c.claims.some((cl) => readPassage(cl.at))
+          ? "A statement found word for word in its text is set as a quotation, with its place. Any other is the extraction’s summary, set plainly, with the passage of the text it rests on under it: follow the place to read it where it stands."
+          : "Summaries of what the sources say, not quotations: follow the link on each card to read the original words."}>
           <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-            {c.claims.map((cl, i) => (
-              <li key={i} className="card flex flex-col justify-between gap-3 p-4 sm:p-5">
-                {/* each card says what it is where it is read, in the UI face: the serif card is for passages of the texts (R9, finding A5a-02) */}
-                <div>
-                  <div className="label">Summary</div>
-                  <p className="mt-1 text-pretty text-[0.9375rem] leading-relaxed text-ink"><Inline text={cl.t} /></p>
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-muted">
-                  <SourceLink info={info(cl.src)} />
-                  <Confidence value={cl.conf} />
-                </div>
-              </li>
-            ))}
+            {c.claims.map((cl, i) => <ClaimCard key={`${cl.id ?? ""}-${i}`} cl={cl} info={info(cl.src)} />)}
           </ul>
         </Section>
       )}
@@ -213,26 +243,30 @@ export default function ConceptPage() {
   );
 }
 
-function Confidence({ value }: { value: number }) {
-  const v = Math.max(0, Math.min(100, Math.round(value ?? 0)));
+/** One statement about the concept, set as what it is (finding A5a-03): found word for word in its text, it is the words
+    of the source — a quotation, with its place; any other is the extraction's summary in the plain face, with the passage
+    it rests on under it. Words that are not Śrīla Prabhupāda's name their speaker. The card carries the statement's
+    stage 4 id as its anchor (#BG_10_01_CL_006), the key a review decision will use. */
+function ClaimCard({ cl, info }: { cl: Concept["claims"][number]; info: SrcInfo }) {
+  const at = readPassage(cl.at);
+  const verbatim = cl.vb === 1 && !!at;
   return (
-    <span className="inline-flex items-center gap-2" title="How confident the extraction is that the source says this">
-      <span className="relative h-1.5 w-14 overflow-hidden rounded-full bg-raised" aria-hidden><span className="absolute inset-y-0 left-0 rounded-full bg-accent" style={{ width: `${v}%` }} /></span>
-      <span><span className="tabular-nums text-ink">{v}%</span> extraction confidence</span>
-    </span>
-  );
-}
-function SourceLink({ info }: { info: SrcInfo }) {
-  const K = KIND[info.kind];
-  return (
-    <span className="inline-flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-      <span className="inline-flex items-center gap-1.5 text-faint"><span className={cn("size-2 rounded-full", K.dot)} />{K.one}</span>
-      {info.kind === "v" && <VerseRef id={info.id} className={VERSE_CHIP}>{info.label}</VerseRef>}
-      <Link to={info.href} className="inline-flex min-w-0 items-center gap-1 font-medium text-ink hover:text-accent max-sm:min-h-11">
-        <span className="truncate">{info.kind === "v" ? "Open the verse" : info.label}</span><ArrowUpRight className="size-3.5 shrink-0" />
-      </Link>
-      {info.kind !== "v" && info.sub && <span className="text-faint">{info.sub}</span>}
-    </span>
+    <li id={cl.id || undefined} className="card flex scroll-mt-24 flex-col justify-between gap-3 p-4 sm:p-5">
+      {verbatim ? <SourceWords at={at} info={info} part={cl.src[2]} label="In the words of the source" /> : (
+        <div className="space-y-3">
+          {/* each card says what it is where it is read, in the UI face: the serif is for passages of the texts (R9, finding A5a-02) */}
+          <div>
+            <div className="label">Summary</div>
+            <p className="mt-1 text-pretty text-[0.9375rem] leading-relaxed text-ink"><Inline text={cl.t} /></p>
+          </div>
+          {at && <SourceWords at={at} info={info} part={cl.src[2]} label="Rests on" />}
+        </div>
+      )}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-muted">
+        <SourceLink info={info} />
+        <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">{cl.tier && <TierMark code={cl.tier} />}<Confidence value={cl.conf} /></span>
+      </div>
+    </li>
   );
 }
 function SourceGroup({ kind, list, info }: { kind: KgKind; list: KgSrc[]; info: (s: KgSrc) => SrcInfo }) {
