@@ -626,8 +626,10 @@ Done in the audit build (6 Dec, 05:00–07:58 UTC; in the tree, not yet released
 `docs/audit/fix/handback/sem.md`): the kept model (§3.3); exit 3 without the packages (§3.5); the neighbour rules and
 the rail files (§4.6); `leads.json` and arriving on the passage; the page's changes and the map page (§11); the flows
 `audit-sem-*` (§9), `/meaning/map` in the route list of `scripts/qa/smoke.mjs`. The generator ran at 07:05–07:41 into a
-scratch folder (its validator passed; the figures of §4.6, §4.7 and §8 are from that run); `public/index/sem` itself
-is rewritten by the coordinator's run for release 15.
+scratch folder (the set stamped 07:30; its validator passed). The coordinator's data run for release 15 then wrote
+`public/index/sem` itself (6 Dec, 08:19–08:25 UTC; `validate_sem.py --current` passed): the same counts, and every
+file but `manifest.json` byte for byte that of the scratch set. The figures of §4.6, §4.7, §6 and §8 are from this
+set; it is in the tree and goes out with release 15.
 
 Weak spots known now:
 
