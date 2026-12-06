@@ -8,7 +8,7 @@ Package: owns `src/features/letters/**`. Status: `docs/audit/fix/status/letters-
 (A5b-32 fixed in the follow-up run). Behaviour flows: `scripts/qa/flows/audit-letters-people.mjs` (15 flows, picked up
 by name).
 
-## Follow-up run (6 Dec 2026, 08:57–09:35 UTC)
+## Follow-up run (6 Dec 2026, 08:57–09:30 UTC)
 
 1. **A5b-32 → fixed.** Release 15's data run published `public/kg/asked/index.json → people` (334 people; tamala-krsna
    976). Flow `audit-people-asked` now also checks the atlas line (number, "AI-extracted" notice) and that following it
@@ -46,7 +46,7 @@ by name).
 
 Checks of this run on the final build: my 15 flows + `11.6-letters` desktop 16/16, phone 14/14 (2 desktop-only
 skipped); `node scripts/qa/fidelity/letters.mjs` PASS (6,582 letters, 0 differences); smoke (`/letters`, a letter,
-`/people`, a person, the "not found" pages × 3 themes) desktop 21/21, phone: see the last line; `npx tsc --noEmit -p .`
+`/people`, a person, the "not found" pages × 3 themes) desktop 21/21, phone 42/42; `npx tsc --noEmit -p .`
 clean. Servers on ports 5542/5543 stopped at the end.
 
 ## Checked, and how
