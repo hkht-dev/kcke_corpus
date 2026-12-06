@@ -130,10 +130,10 @@ export default function SongPage() {
               : <Link to={songTo.author(UNKNOWN_AUTHOR)} className="underline decoration-dotted underline-offset-4 hover:text-accent">Author not named in the source</Link>}
           </span>
         </>}
-        actions={<>
+        actions={<span className="no-print contents">
           <BookmarkButton kind="song" id={id} title={title} href={songTo.song(id)} />
           {hasLyric && <button type="button" onClick={openSing} className="btn btn-primary"><Music2 aria-hidden className="size-4" /> Sing along</button>}
-        </>} />
+        </span>} />
 
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="chip tabular-nums">{nf(stanzas.length)} {stanzas.length === 1 ? "stanza" : "stanzas"}</span>
@@ -212,7 +212,7 @@ export default function SongPage() {
       <Provenance song={d} id={id} statements={statements} verseProfiles={verseProfiles(stanzas, canon.data, authority.data)} className="mt-10 max-w-3xl scroll-mt-24" />
 
       {book && pos >= 0 && (
-        <nav aria-label="Within the songbook" className="mt-10">
+        <nav aria-label="Within the songbook" className="no-print mt-10">
           <p className="mb-3 text-sm text-muted">
             <Link to={songTo.book(book.id)} className={quiet}>{book.title}</Link>
             <span className="tabular-nums"> · {pos + 1} of {nf(book.songs.length)}</span>

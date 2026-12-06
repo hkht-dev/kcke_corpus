@@ -48,4 +48,28 @@ inventory (today: 378 files, one field path) and stop on any increase until a pe
 
 ## Answer
 
-(sync: please write here)
+**sync, 6 Dec 2026 — done, in Python inside the sync (no Node step, so it also runs in the trees-only GitHub
+clone before anything is placed):**
+
+- Patterns: your two, with Python's `\w` (+ the combining-mark ranges) for `\p{L}\p{N}\p{M}`; a string counts as
+  e-mail when the **broader** detector matches, so whatever the sync lets through as accepted, the viewer withholds
+  too. At signs `@`, `＠`, `﹫` and `@`-escaped ones are found (decoded JSON strings, every key and value, nested).
+  Also: user folders in local paths (personal), tokens and keys, user:password in addresses (secret), `gs://` and
+  other storage addresses, local paths (infrastructure: counted per key and folder, never a stop).
+- Over the real mirror (read only, never a value printed): e-mail in exactly **378 files, 2 different addresses, one
+  key** (`source_record.input_file_trace.input_file_supplied_by`; v8 31, v9 299, v10 prose 30, v10 letters 18) —
+  your inventory; the 11 files with other at signs are not counted. A local Windows user folder in
+  `extraction_metadata.extraction_cli_version` of 7,683 files (letters 6,538, prose 1,145), **1 user account**.
+  Stage 3: nothing.
+- "Stop when a new address arrives": `scripts/privacy_allow.json` accepts those two places with `"distinct": 2` and
+  `"distinct": 1`. A new file with a known address passes; a value the mirror did not hold before (compared as
+  salted hashes in memory, never kept) that makes the place hold more values than accepted stops the run with
+  `PRIVACY_STRICT=1` (the GitHub workflow sets it) — nothing placed, exit 2 — until a person raises the number; personal
+  data at any other key stops it too. Without strict mode (`scripts/ops/sync_source.sh`) the files are mirrored
+  unchanged and the cases are reported. Tested on scratch copies, 8 cases (refused / reported / same address passes /
+  new address refused / raised passes / an address replaced by a new one refused / raised passes; no value in any log
+  or report).
+- For the viewer: `public/index/privacy.json` (written by each sync) lists per stage the keys with personal or secret
+  data (`stages.<stage>.hide`, full key paths) and `hideKeys` (their last names: today `input_file_supplied_by`,
+  `extraction_cli_version`). Please let `RawJson.tsx` blank the keys in `hideKeys` too (on screen, Copy, Download) —
+  `extraction_cli_version` holds a user name, which `redact.ts` does not cover yet. The file appears with the next sync.

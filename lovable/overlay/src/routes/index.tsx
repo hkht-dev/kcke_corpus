@@ -6,8 +6,9 @@ import { VaniHost } from "../vani/VaniHost";
 const TITLE = "Vāṇī Atlas";
 const DESCRIPTION = "A private library, by invitation.";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+// The home route names its own preview picture: the app icon, which every visitor already receives. Without one the
+// host injects the project's latest screenshot, which can show a signed-in page of the library (audit O-03); a link
+// preview must say nothing about what is inside (owner's decision, 6 Dec 2026).
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -16,7 +17,10 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "/icons/icon-512.png" },
+      { property: "og:image:alt", content: TITLE },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:image", content: "/icons/icon-512.png" },
     ],
   }),
   component: VaniHost,

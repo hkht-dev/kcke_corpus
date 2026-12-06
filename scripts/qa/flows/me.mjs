@@ -134,8 +134,10 @@ export default [
       const bar = page.getByRole("toolbar", { name: "Selected text" });
       await until(() => bar.evaluate((el) => getComputedStyle(el).visibility === "visible"), "the selection toolbar", { timeout: 5000 });
       const chosen = (await page.evaluate(() => String(window.getSelection()))).trim();
-      t.step("Highlight in saffron");
-      await bar.getByRole("button", { name: "Highlight in saffron" }).click();
+      // the first of the reader's inks, whatever it is called (store.ts HL_COLORS: Yellow, Green, Blue, Magenta)
+      const ink = bar.getByRole("button", { name: /^Highlight in \S/ }).first();
+      t.step(await ink.getAttribute("aria-label") ?? "the first ink");
+      await ink.click();
       const stored = await until(async () => { const h = await storage(page, "vani-highlights"); const list = h?.state?.items ?? h?.state?.highlights ?? []; return Array.isArray(list) && list.length ? list : null; }, "the highlight saved (vani-highlights)");
       const painted = () => page.evaluate(() => { let n = 0; if (globalThis.CSS?.highlights) for (const [k, v] of CSS.highlights) if (/^vani-hl-\d$/.test(k)) n += v.size; return n; });
       await until(async () => (await painted()) > 0, "the passage painted (CSS highlight)");

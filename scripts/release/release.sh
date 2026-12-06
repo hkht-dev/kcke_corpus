@@ -35,6 +35,11 @@
 #                in the RESULT line and in release.json, and looked at before the next release)
 #   FLOWS_CONSOLE=note  console errors and failed requests do not fail a flow (say why in the release notes)
 #   LOVABLE_BRANCH  the branch Lovable builds, default main: the clone must be on it
+#   FIDELITY_SKIP  names of fidelity checks not to run, e.g. "letters songs" while a known page fault is being fixed
+#                (say why in the release notes); the others still run
+#   EXTRA_CHECKS  further checks by name, default "doclint": design (design rules against their baseline), strict
+#                (the stricter type check against its baseline), doclint (what the guides contradict; never stops),
+#                phone (76 pages at 375 px), budgets (speed budgets; load-sensitive), a11y (axe-core and a Tab walk)
 #
 # Stages, in order — the release stops at the first one that fails:
 #   export             the commit, without the data folders, into WORK_DIR/src
@@ -265,6 +270,8 @@ if [ "${FIDELITY:-1}" != 0 ]; then
     FID_RES=""
     for f in "${FID_FILES[@]}"; do
       name=$(basename "$f"); name="${name%.*}"; rc=0
+      case " ${FIDELITY_SKIP:-} " in *" $name "*)
+        say "fidelity — $name: skipped (FIDELITY_SKIP)"; FID_RES="${FID_RES:+$FID_RES; }$name: skipped (FIDELITY_SKIP)"; continue ;; esac
       mkdir -p "$WORK_DIR/fidelity/$name"
       case "$f" in
         *.py) run_in "$QA" "$LOGS/fidelity-$name.log" env FIDELITY_OUT="$WORK_DIR/fidelity/$name" python3 -B "$f" || rc=$? ;;
@@ -280,6 +287,36 @@ if [ "${FIDELITY:-1}" != 0 ]; then
     done
   fi
 fi
+
+# ---- further checks, by name (EXTRA_CHECKS; qa-smoke's scripts) -------------------------------------------------------
+# Each prints one line per item and a summary line; exit 1 = a fault (the release stops), 2 = could not run. doclint
+# only reports. design and strict compare with baselines that are regenerated after the audit build (--update).
+EXTRA_RES=""
+extra_check() {   # extra_check <name>
+  local x="$1" rc=0 last; local cmd=()
+  case "$x" in
+    design)  cmd=(node "$QA/scripts/qa/design_rules.mjs") ;;
+    strict)  cmd=(node "$QA/scripts/qa/tsc_strict.mjs") ;;
+    doclint) cmd=(python3 -B "$QA/scripts/qa/doclint.py") ;;
+    phone)   cmd=(node "$QA/scripts/qa/phone_overflow.cjs" "http://127.0.0.1:$PORT_QA" "$WORK_DIR/phone_overflow.json") ;;
+    budgets) cmd=(node "$QA/scripts/qa/budgets.mjs" --base "http://127.0.0.1:$PORT_QA" --out "$WORK_DIR/budgets") ;;
+    a11y)    cmd=(node "$QA/scripts/qa/a11y.mjs" --base "http://127.0.0.1:$PORT_QA" --out "$WORK_DIR/a11y") ;;
+    *) die "EXTRA_CHECKS: no check named '$x' (design, strict, doclint, phone, budgets, a11y)" ;;
+  esac
+  local script="" a; for a in "${cmd[@]}"; do case "$a" in *.mjs|*.cjs|*.py) script="$a"; break ;; esac; done
+  if [ ! -f "$script" ]; then
+    say "$x — not run (scripts/qa/$(basename "$script") is not in $QA_FROM)"; EXTRA_RES="${EXTRA_RES:+$EXTRA_RES; }$x: not run"; return 0
+  fi
+  stage "$x" "scripts/qa/$(basename "$script")"
+  run_in "$QA" "$LOGS/check-$x.log" "${cmd[@]}" || rc=$?
+  last=$(grep -v '^[[:space:]]*$' "$LOGS/check-$x.log" | tail -n 1 || true)
+  if [ "$rc" != 0 ] && [ "$x" != doclint ]; then
+    show_tail "$LOGS/check-$x.log" 20
+    die "the $x check failed (exit $rc): ${last:-no output} (log: $LOGS/check-$x.log)"
+  fi
+  say "$x — ${last:-done}"; EXTRA_RES="${EXTRA_RES:+$EXTRA_RES; }$x: ${last:-done}"
+}
+for X in ${EXTRA_CHECKS-doclint}; do case "$X" in design|strict|doclint) extra_check "$X" ;; esac; done
 
 # ---- smoke --------------------------------------------------------------------------------------------------------
 stage "smoke" "every address of the app in a browser, served on port $PORT_QA"
@@ -339,6 +376,7 @@ elif [ "${FLOWS:-1}" != 0 ]; then
     FLOWS_RES="${FLOWS_RES:+$FLOWS_RES, }${FL_N:-passed} ($FL_MODE$( [ "${FL_SKIP:-0}" != 0 ] && echo ", $FL_SKIP skipped"))"
   done
 fi
+for X in ${EXTRA_CHECKS-doclint}; do case "$X" in design|strict|doclint) ;; *) extra_check "$X" ;; esac; done
 if [ -n "$USER_DATA_ORIGIN" ]; then
   stop_pid "$QA_PID"                              # the lock tests read their data elsewhere: this server is done
 else
@@ -359,7 +397,7 @@ write_record() {   # write_record <released | rehearsal | nothing to release> [<
   fi
   R_OUTCOME="$1" R_VATLAS="${2:-}" R_LUP="${L_UPSTREAM:-}" R_APP="$COMMIT" R_DATA="$DATA" R_UPSTREAM="$UPSTREAM" R_SLUG="$SLUG" \
   R_PUSH="$PUSH" R_TESTS_FROM="$TESTS_FROM" R_LINKS="${LINKS_RES:-}" R_FID="${FID_RES:-}" R_SMOKE="${OKS:-}/${ALL:-}" \
-  R_LOOKS="${LOOKS_RES:-}" R_FLOWS="${FLOWS_RES:-}" R_SERVER="${SERVER_LOCK:-}" R_BROWSER="${BROWSER_LOCK:-}" \
+  R_LOOKS="${LOOKS_RES:-}" R_FLOWS="${FLOWS_RES:-}" R_EXTRA="${EXTRA_RES:-}" R_SERVER="${SERVER_LOCK:-}" R_BROWSER="${BROWSER_LOCK:-}" \
   R_ELAPSED="$(elapsed)" R_TESTED="${TESTED:-}" R_PREV="$pn" R_PREV_APP="$papp" R_PREV_DATA="$pdata" R_STAT="$stat" \
   python3 - "$WORK_DIR/release.json" <<'PY'
 import json, os, sys, time
@@ -374,7 +412,7 @@ rec = {
     "app": e["R_APP"], "data": e["R_DATA"], "branch": e["R_UPSTREAM"], "repository": e["R_SLUG"],
     "vatlas": g("R_VATLAS"), "vatlas_branch": g("R_LUP"), "pushed": e["R_OUTCOME"] == "released", "tests_from": e["R_TESTS_FROM"],
     "checks": {"typecheck": "passed", "build": "passed", "links": g("R_LINKS"), "fidelity": g("R_FID"),
-               "smoke": None if e.get("R_SMOKE") in (None, "", "/") else e["R_SMOKE"], "looks": g("R_LOOKS"), "flows": g("R_FLOWS"),
+               "smoke": None if e.get("R_SMOKE") in (None, "", "/") else e["R_SMOKE"], "looks": g("R_LOOKS"), "flows": g("R_FLOWS"), "further": g("R_EXTRA"),
                "server_lock": g("R_SERVER"), "browser_lock": g("R_BROWSER")},
     "elapsed": g("R_ELAPSED"), "summary": g("R_TESTED"), "since_previous_release": prev,
 }
@@ -440,7 +478,7 @@ if ! sub "$LOGS/locktest.log" "$HERE/locktest.sh"; then
 fi
 BROWSER_LOCK="${SUB%% (*}"
 say "browser lock — $BROWSER_LOCK"
-TESTED="app ${COMMIT:0:12}, data ${DATA:0:12}: links $LINKS_RES; fidelity $FID_RES; smoke $OKS/$ALL; looks $LOOKS_RES; flows $FLOWS_RES; server lock $SERVER_LOCK; browser lock $BROWSER_LOCK"
+TESTED="app ${COMMIT:0:12}, data ${DATA:0:12}: links $LINKS_RES; fidelity $FID_RES; smoke $OKS/$ALL; looks $LOOKS_RES; flows $FLOWS_RES${EXTRA_RES:+; $EXTRA_RES}; server lock $SERVER_LOCK; browser lock $BROWSER_LOCK"
 
 # ---- commit + push ------------------------------------------------------------------------------------------------
 CHANGED=$(git -C "$LOVABLE_DIR" status --porcelain | wc -l | tr -d ' ')

@@ -19,8 +19,9 @@ Reads ONLY the untouched mirror public/corpus/stage3, the generated lists in pub
 books.json, verses/toc, verses/ch, xref) and the question lists of public/kg (for the evaluation); never writes there.
 Needs numpy, scipy, gensim, scikit-learn, umap-learn and snowballstemmer
 (`pip install --user numpy scipy gensim scikit-learn umap-learn snowballstemmer`). When one is missing the script says so
-and leaves the files on disk alone (exit 0, so that a machine without them — the scheduled sync — is not blocked;
-`validate_sem.py --current` tells whether the files on disk still belong to the mirror).
+and leaves the files on disk alone with exit 3, "skipped": scripts/build_all.py then records nothing, keeps `sem` stale
+and goes on, so a machine without them — the scheduled sync — is not blocked and the old files are not called fresh
+(`validate_sem.py --current` tells whether the files on disk still belong to the mirror).
 
 Everything is learnt from the corpus itself; no pretrained weights, no outside service:
   * a word-search half: BM25 over word stems (Snowball English), the commonest stems dropped;
@@ -435,7 +436,8 @@ LABEL_SKIP = set("""yes no hmm don indistinct inaudible break laughs laughter la
     some any many much more most other into from with upon about said says say just like well means know think see why
     how our your my me we us an as at on or if do so up out now only even because while after before again still nice
     always somebody nobody everyone everything something nothing""".split())   # transcript notes, fillers, initials
-NEEDS = ["numpy", "scipy", "gensim", "sklearn", "umap", "snowballstemmer"]
+NEEDS = ["numpy", "scipy", "gensim", "sklearn", "umap", "snowballstemmer"]   # = SEM_NEEDS in scripts/build_all.py
+EXIT_SKIPPED = 3           # the exit code of a run that wrote nothing for want of NEEDS (build_all.py: "skipped, still stale")
 
 
 def missing_deps():
@@ -1490,10 +1492,10 @@ def main():
     ap.add_argument("--model-dir", default=MODEL_DIR, help="where the kept model lives (default: scripts/sem/model, or $SEM_MODEL_DIR)")
     a = ap.parse_args()
     miss = missing_deps()
-    if miss:
-        print("[sem] skipped: missing Python packages %s — the files in %s were left as they are.\n"
+    if miss:   # exit 3 = skipped, nothing written: build_all.py records nothing and keeps sem stale (finding A10c-06)
+        print("[sem] skipped (exit 3): missing Python packages %s — the files in %s were left as they are.\n"
               "      pip install --user numpy scipy gensim scikit-learn umap-learn snowballstemmer" % (", ".join(miss), a.out))
-        return 0
+        return EXIT_SKIPPED
     if os.environ.get("PYTHONHASHSEED") != "0":       # gensim seeds each word's start vector from hash(word)
         os.execve(sys.executable, [sys.executable] + sys.argv, dict(os.environ, PYTHONHASHSEED="0"))
     for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"):

@@ -38,3 +38,16 @@ file runs the closing or the typist's reference on without a space — "Hope you
 accepted by the check as layout: the page sets those parts apart in blocks of their own).
 
 Please answer in this file (or tell the fidelity builder) when it is done.
+
+**Answer from letters-people, 6 Dec 2026, 06:42 UTC: built.** `LetterBody` in `src/features/letters/LetterPage.tsx`
+now writes the label, then a real space (`<strong>{lead}</strong>{" "}`, the margin is gone), as you suggested. One more
+case in the same place: when a postscript opens with a quoted verse, the label was not drawn at all (the verse branch
+never used it); it now stands on the line before the verse. `node scripts/qa/fidelity/letters.mjs` →
+`fidelity letters: PASS — 6,582 letter files … 0 with a difference (0 places), 317 places where the page sets apart
+parts the file runs together`, exit 0.
+
+Seen on the way (source data, not the page): in 91 letters the file's `postscript` begins in the middle of a sentence —
+the source split body and postscript at "A.C. Bhaktivedanta Swami" even inside a sentence
+(`LTR_19651004_SRIPAD_NARAYANA_MAHARAJA_001`: body "… He is A.C. Bhaktivedanta Swami", postscript ", a messenger from
+India …"). Your check rightly counts these among the 317 layout places; the page shows them under "Postscript". It is
+in my hand-back for the coordinator (a matter for the source).

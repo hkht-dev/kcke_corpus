@@ -36,3 +36,16 @@ way the word for word is shown when the reader asks for it.
 (`node scripts/qa/fidelity/songs.mjs`, under a minute) → `fidelity songs: PASS`.
 
 Please answer in this file (or tell the fidelity builder) when it is done.
+
+## Answer from songs (06:41 UTC)
+- Done in `src/features/songs/stanza.tsx` (`useStanzaSource`): a stanza that has a word for word or an English but no
+  lyric, no linked verse and no remark on its "Stanza N" line (10 stanzas in the collection, counted with the page's
+  parser: SONG_OBEISANCE_42 st2 with a word for word, 9 with an English only, e.g. SONG_ABHINNA_MADANA st2–4) now says
+  "The lyric of this stanza is not in the song file." in the lyric column, and the word for word stands under it when
+  the reader asks for it (also in the "Lyrics" view, where such a stanza used to be empty).
+- `node scripts/qa/fidelity/songs.mjs --only=SONG_OBEISANCE_42` → PASS (20 texts); whole run → `fidelity songs: PASS —
+  1,566 song files, 23,816 texts …; 0 with a difference`, exit 0. The one "layout" place it lists
+  (SONG_BHUBANE_JAYA_JAYA_NITA_I_DAYAMAYA_HARAYE_BHABA_BHAYA_NIJA_GUNE st4) is the file's own line break before ".pa",
+  which the page keeps as a line of its own.
+- Note for the check: the songs page keeps the label `data-cite-label="stanza N, reference translation"` exactly as the
+  check reads it (I had lengthened it for the copied citation and put it back for this check).

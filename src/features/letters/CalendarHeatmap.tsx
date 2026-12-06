@@ -111,7 +111,7 @@ export default function CalendarHeatmap({ letters, year, onYear }: { letters: Le
       <div ref={ref} className="scrollbar-thin overflow-x-auto">
         <div className="relative" style={{ width: svgW }}>
           {width > 0 && (
-            <svg width={svgW} height={height} role="img" className="block select-none"
+            <svg width={svgW} height={height} role="group" className="block select-none"
               aria-label={`Calendar of letters per ${mode}, ${FIRST_YEAR} to ${LAST_YEAR}: ${nf(letters.length - model.offCalendar)} letters with a full date${model.offCalendar ? `; ${nf(model.offCalendar)} without one are not drawn` : ""}${peak ? `. Most letters in ${peak[0]}: ${nf(peak[1])}` : ""}. The same numbers follow as a table by year and month.`}
               onMouseMove={(e) => { const c = cellAt(e); setHover((h) => (c ? (h && h.y === c.y && h.b === c.b ? h : c) : null)); }}
               onMouseLeave={() => setHover(null)}

@@ -373,4 +373,38 @@ export default [
       await waitLine(page, `${nf(near)} of ${nf(keys.length)} words under ${letterName(L)}`, DICT);
     },
   },
+  {
+    id: "5.1-word-exact", rows: ["5.1", "5.3"], title: "A word typed with its diacritics comes first among the words that fold to the same letters; a word's address in capitals (a name selected in a translation) opens that word, not its most frequent look-alike",
+    async run(t) {
+      const { page } = t; const w0 = t.need("word"); const L = shardOf(w0.word);
+      const shard = t.index(`public/index/dict/${L}.json`) ?? {};
+      const words = Object.keys(shard);
+      const byKey = {}; for (const k of words) (byKey[squash(k)] ??= []).push(k);
+      // the list's own order (A–Z): by the search key, then by the word
+      const az = (a, b) => (squash(a) < squash(b) ? -1 : squash(a) > squash(b) ? 1 : a.localeCompare(b));
+      // a word that shares its key with another word that the list puts before it: typed exactly, it must come first
+      const twins = Object.values(byKey).filter((ks) => ks.length > 1).map((ks) => [...ks].sort(az)).filter((ks) => /^[\p{L}' -]+$/u.test(ks[1]));
+      if (!twins.length) throw new SkipFlow(`no two words under ${letterName(L)} share their search key`);
+      const [before, typed] = twins.sort((a, b) => shard[b[0]].n - shard[a[0]].n)[0];
+      await t.go("/dictionary", { wait: "main h1" });
+      t.step(`type “${typed}” (“${before}” has the same letters without its diacritics or signs)`);
+      await page.getByLabel(DICT_BOX).fill(typed);
+      await waitLine(page, `words under ${letterName(L)}`, DICT);
+      await until(async () => decodeURIComponent((await page.locator(`${DICT_LIST} a`).first().getAttribute("href").catch(() => "")) ?? "") === `/dictionary/${typed}`, `“${typed}” first in the list`, { timeout: 8000 })
+        .catch(async (e) => { e.detail = { expected: `/dictionary/${typed}`, actual: decodeURIComponent((await page.locator(`${DICT_LIST} a`).first().getAttribute("href").catch(() => "")) ?? ""), file: DICT }; throw e; });
+
+      // a word whose capitalised form is no word of its own, and whose most frequent look-alike (same letters once
+      // diacritics are folded) is another word: its address in capitals opens the word itself
+      const fold1 = (s) => fold(s);
+      const cap = words.filter((k) => /^\p{Ll}/u.test(k) && !own(shard, k[0].toUpperCase() + k.slice(1)))
+        .find((k) => { const f = fold1(k); let best = null; for (const x of words) if (fold1(x) === f && (!best || shard[x].n > shard[best].n)) best = x; return best !== k; });
+      if (!cap) { t.warn(`no word under ${letterName(L)} whose capitalised form would have opened another word — that part was not run`); return; }
+      const asked = cap[0].toUpperCase() + cap.slice(1);
+      await t.go(`/dictionary/${encodeURIComponent(asked)}`, { wait: "main h1" });
+      await until(async () => decodeURIComponent(here(page)) === `/dictionary/${cap}`, `/dictionary/${asked} to open /dictionary/${cap}`, { timeout: 15_000 })
+        .catch((e) => { e.detail = { expected: `/dictionary/${cap}`, actual: decodeURIComponent(here(page)), file: WORD }; throw e; });
+      const h1 = (await page.locator("main h1").first().innerText()).trim();
+      t.expect(h1 === cap, `the page of ${cap}`, h1, WORD);
+    },
+  },
 ];

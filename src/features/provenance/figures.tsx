@@ -11,10 +11,11 @@ import { compact, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 
 /** One figure from the data. `k` names what it counts (the check script knows every name); while the data loads a dash
- *  stands in its place — never a 0. `fmt` "compact" writes 1.8M (the exact value stays in data-value). */
-export function Fig({ k, v, fmt = "n", className, title }: { k: string; v: number | null | undefined; fmt?: "n" | "compact"; className?: string; title?: string }) {
+ *  stands in its place — never a 0. `fmt` "compact" writes 1.8M (the exact value stays in data-value); "year" writes
+ *  the digits alone (1977, not 1,977). */
+export function Fig({ k, v, fmt = "n", className, title }: { k: string; v: number | null | undefined; fmt?: "n" | "compact" | "year"; className?: string; title?: string }) {
   if (v == null || !Number.isFinite(v)) return <span className={className} data-fig={k} data-pending="">—</span>;
-  return <span className={cn("tabular-nums", className)} data-fig={k} data-value={v} title={title}>{fmt === "compact" ? compact(v) : nf(v)}</span>;
+  return <span className={cn("tabular-nums", className)} data-fig={k} data-value={v} title={title}>{fmt === "compact" ? compact(v) : fmt === "year" ? String(v) : nf(v)}</span>;
 }
 
 /** "1 file" · "2 files" with the number drawn as a figure. */
@@ -49,6 +50,14 @@ export const useBuildState = (enabled = true) => useOptional<BuildState>("build_
 export const useKgSource = (enabled = true) =>
   useQuery({ queryKey: ["kg-source"], enabled, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1,
     queryFn: async () => { try { return await getJSON<{ repo: string; commit: string; path: string; generatedAt: string }>("/kg/SOURCE.json"); } catch { return null; } } });
+
+/** The UTC day of an ISO time ("2026-12-06T02:00:25+05:30" → "2026-12-05"): the provenance pages give every time in
+ *  UTC, so a commit is never dated after the sync that copied it. */
+export function utcDay(iso: string | null | undefined): string | null {
+  if (!iso) return null;
+  const t = Date.parse(iso);
+  return Number.isNaN(t) ? iso.slice(0, 10) : new Date(t).toISOString().slice(0, 10);
+}
 
 /** The value of a figure of figures.json, when that file is there. */
 export function figureOf(f: Figures | null | undefined, key: string): number | undefined {

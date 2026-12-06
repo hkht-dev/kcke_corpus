@@ -324,13 +324,14 @@ export default function HighlightsPage() {
   );
 }
 
+const TITLE_LINK = "hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center";
 /** The page title of a group: with one entry it opens that entry in context, like the entry's own link; else the page. */
 function GroupTitle({ g }: { g: Group }) {
   if (!sitePath(g.path)) return <>{g.title}</>;
   const only = g.text.length + g.kg.length === 1 ? (g.text[0] ?? g.kg[0]) : null;
   return only
-    ? <Link to={hlHref(only)} state={{ vaniHl: only.id }} className="hover:text-accent">{g.title}</Link>
-    : <Link to={g.path} className="hover:text-accent" title="Open the page at its top">{g.title}</Link>;
+    ? <Link to={hlHref(only)} state={{ vaniHl: only.id }} className={TITLE_LINK}>{g.title}</Link>
+    : <Link to={g.path} className={TITLE_LINK} title="Open the page at its top">{g.title}</Link>;
 }
 
 function SyncLine({ sync, signedIn }: { sync: { configured: boolean; syncing: boolean; lastSyncAt: number | null; error: string | null }; signedIn: boolean }) {
@@ -374,7 +375,7 @@ function Item({ h, missing, waiting, onRemove, say }: { h: Highlight; missing: n
     if (!(await copyText(citation(h)))) { say("Could not reach the clipboard"); return; }
     setCopied(true); window.setTimeout(() => setCopied(false), 1400);
   };
-  const act = "inline-flex h-8 items-center justify-center gap-1.5 rounded-full px-2.5 text-xs text-muted transition-colors hover:bg-[var(--hover)] hover:text-ink max-sm:size-11 max-sm:px-0";
+  const act = "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full px-2.5 text-xs text-muted transition-colors hover:bg-[var(--hover)] hover:text-ink max-sm:size-11 max-sm:px-0";
   const href = sitePath(h.path) ? hlHref(h) : null;
   const mark = <span className="rounded-[0.2em] box-decoration-clone px-0.5" style={{ background: `var(--vani-hl-${h.color})` }}>{h.quote}</span>;
   return (

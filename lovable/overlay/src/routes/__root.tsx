@@ -85,9 +85,17 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  // Sent with every page the server renders. The library is private: this keeps its pages out of search indexes
-  // even for crawlers that do not read the robots <meta> tag below.
-  headers: () => ({ "X-Robots-Tag": "noindex, nofollow" }),
+  // Sent with every page the server renders. The library is private: X-Robots-Tag keeps its pages out of search
+  // indexes even for crawlers that do not read the robots <meta> tag below. frame-ancestors: no other site may show
+  // these pages inside a frame (a hidden frame over /admin/access could make an administrator approve someone with
+  // one click); the site itself and the Lovable editor's preview may. Permissions-Policy: the site uses none of these
+  // (copying and sharing stay allowed). A full Content-Security-Policy is a later step (audit A8b-25): it must allow
+  // the inline theme script below and the import of the search library, and be tried as Report-Only first.
+  headers: () => ({
+    "X-Robots-Tag": "noindex, nofollow",
+    "Content-Security-Policy": "frame-ancestors 'self' https://lovable.dev https://*.lovable.dev",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  }),
   head: () => ({
     // Site-wide defaults for Vāṇī Atlas (mirrors kcke_corpus/index.html). Each content route, / included, must
     // still set its own head(). Never add og:image or twitter:image here: every page without its own would

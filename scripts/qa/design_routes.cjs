@@ -21,7 +21,7 @@ module.exports = [
   R("word", "/dictionary/dharma", 2),
   R("slokas", "/slokas", 2),
   R("lectures", "/lectures", 1),
-  R("talk", "/lectures/680603_BG_7_3_MONTREAL", 1, { phoneKnown: { match: "button[Find in this talk]", why: "request talks-ui--qa-smoke--A11-15" } }),
+  R("talk", "/lectures/680603_BG_7_3_MONTREAL", 1),
   R("qa", "/qa", 2),
   R("letters", "/letters", 1),
   R("letter", "/letters/LTR_19690118_SRI_BALMUKUNDJI_001", 1),

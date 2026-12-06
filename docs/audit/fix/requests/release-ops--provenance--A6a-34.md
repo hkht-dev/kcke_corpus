@@ -29,3 +29,7 @@ session-log entry that says what was looked at.
 
 - 06:29 — asked. Today's change logs have no `unexpected` yet, so `check` passes: `sync guard: nothing unexpected in
   either change log`, exit 0 (run at 06:28 on this checkout).
+
+## Answer from release-ops
+
+**Done (06:32 UTC).** `scripts/release/release.sh` runs `python3 -B scripts/changelog.py check` (the working folder's, which reads the HANDOFF.md where the `sync-ack` is written) right after the data pin, before the export: exit 0 → its last line is printed; exit 3 → the release stops with your output and says to write `sync-ack <source commit>` in the session-log entry; any other exit → stops "could not run". Seen in every rehearsal since: `sync guard: nothing unexpected in either change log`. Also a step of `.github/workflows/app-checks.yml`; documented in docs/RELEASING.md §4 and §8.

@@ -41,7 +41,7 @@ function YearRange({ min, max, value, onChange, hist }: { min: number; max: numb
           <div key={y} className={cn("flex-1 rounded-t-[3px]", y >= a && y <= b ? "bg-accent/50" : "bg-line")} style={{ height: `${Math.max(6, ((hist.get(y) ?? 0) / top) * 100)}%` }} />
         ))}
       </div>
-      <div className="relative mx-2 h-5 max-sm:h-11">
+      <div className="relative mx-2 h-6 max-sm:h-11">
         <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-line" />
         <div className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-accent" style={{ left: `${pct(a)}%`, right: `${100 - pct(b)}%` }} />
         <input type="range" aria-label="From year" min={min} max={max} step={1} value={a} onChange={(e) => onChange([Math.min(Number(e.target.value), b), b])} className={dual} />

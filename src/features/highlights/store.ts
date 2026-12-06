@@ -289,14 +289,15 @@ export const useHighlights = create<HlState>()(persist((set, get) => ({
       const s = owned(s0);
       const byId = new Map(s.items.map((x) => [x.id, x]));
       const sameSpot = new Map(s.items.map((x) => [`${x.path}\n${x.quote}\n${x.prefix}`, x]));
-      const dirty = { ...s.dirty }; const removed = { ...s.removed };
+      const dirty = { ...s.dirty }; const removed = { ...s.removed }; const missing = { ...s.missing };
       for (const h of list) {
         const cur = byId.get(h.id) ?? sameSpot.get(`${h.path}\n${h.quote}\n${h.prefix}`);
-        if (!cur) { byId.set(h.id, h); dirty[h.id] = 1; delete removed[h.id]; added++; }
+        // new from a file: "imported — not yet found in the text" until its page has shown it once (SelectionToolbar)
+        if (!cur) { byId.set(h.id, h); dirty[h.id] = 1; delete removed[h.id]; missing[h.id] = 0; added++; }
         else if (h.updatedAt > cur.updatedAt && (h.note !== cur.note || h.color !== cur.color)) { byId.set(cur.id, { ...cur, note: h.note, color: h.color, updatedAt: h.updatedAt }); dirty[cur.id] = 1; updated++; }
         else unchanged++;
       }
-      return { ...s, items: [...byId.values()].sort(byCreated), dirty, removed };
+      return { ...s, items: [...byId.values()].sort(byCreated), dirty, removed, missing };
     });
     return { added, updated, unchanged };
   },

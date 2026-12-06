@@ -6,7 +6,7 @@
 import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Link, Navigate, useLocation, useNavigate, useNavigationType, useParams } from "react-router-dom";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { ArrowRight, BookOpen, Clock, History, List, X } from "lucide-react";
+import { ArrowRight, BookOpen, Clock, Footprints, History, List, X } from "lucide-react";
 import { useBooks, useProse } from "@/lib/data";
 import type { ProseBook } from "@/lib/types";
 import { BOOK_TITLES, divisionLabel, rawPath, to, unwiki } from "@/lib/refs";
@@ -19,6 +19,7 @@ import { isWidgetTarget } from "@/features/shell/dom";
 import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
 import { arrival, keepPlace, markShown } from "@/features/lectures/position";
 import { CloseInMeaning } from "@/features/sem";
+import { bookJourneySlug } from "@/features/journeys/definitions";
 import { AuthorityBadge, btn, HeatBar, NavArrow, Ornament, PrevNext, SourceLink } from "./bits";
 import { BodySkeleton, PageSkeleton, useReadingFonts } from "./skeleton";
 import { clearPosition, isTyping, loadPositions, readMinutes, savePosition, useDocTitle, type SavedPos } from "./lib";
@@ -166,9 +167,11 @@ export function ProseBookToc() {
   const parts = inParts(book);
   const max = Math.max(1, ...list.map((c) => c.wc));
   const after = followedBy(book.code);      // the verse book these texts stand before (the front matter of the Gītā)
+  const plan = bookJourneySlug(book);      // its reading plan, by the rule of the journeys themselves
   return (
     <Page>
-      <PageHeader crumbs={[{ label: "Books", to: to.proseBooks() }, { label: book.title }]} eyebrow="Prose book" title={book.title} />
+      <PageHeader crumbs={[{ label: "Books", to: to.proseBooks() }, { label: book.title }]} eyebrow="Prose book" title={book.title}
+        lede={plan ? <Link to={to.journey(plan)} className="touch-target inline-flex items-center gap-1.5 text-accent underline-offset-4 hover:underline"><Footprints aria-hidden className="size-4 shrink-0" />Read it chapter by chapter, with your place kept: a guided journey</Link> : undefined} />
       <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {n.chapters > 0
           ? <Stat label="Chapters" value={nf(n.chapters)} sub={n.sections > 0 ? `and ${plural(n.sections, "other section")} (preface, introduction …)` : undefined} />
@@ -545,6 +548,8 @@ function ChapterView({ code, stem, book, entry, pending }: { code: string; stem:
         <div ref={text}>
           {blocks.length ? <ProseBody blocks={blocks} flash={place.flash} /> : <p className="py-10 text-center text-muted">This chapter has no text in the source file.</p>}
         </div>
+        {/* the file ends with the heading of the next chapter (nine files, A12-06): left out of the text, and said */}
+        {prepared?.tail && <p className="mt-6 text-xs text-muted"><span className="font-medium">Source file:</span> The source file ends this chapter with the heading “{prepared.tail}” of the next chapter; it is left out here.</p>}
         <KnowledgePanel kind="b" id={stem} className="no-print mt-12" />
         {/* stage 3 → stage 4 status of this chapter's file (pipeline feature); renders nothing until that feature exists */}
         <Stage4Card kind="b" id={stem} className="mt-6" />

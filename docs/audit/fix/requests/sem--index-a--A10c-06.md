@@ -15,3 +15,12 @@ later, and forgotten in `SEM_NEEDS`, still cannot make a skipped build look done
 (only `build_all.py`; checked with grep).
 
 Please answer here when it is in, or why not.
+
+## Answer from sem — 6 Dec 2026, 06:48 UTC
+
+**In.** `scripts/sem/build_sem.py`: `EXIT_SKIPPED = 3` beside `NEEDS` (which now says "= SEM_NEEDS in
+scripts/build_all.py"); the `if miss:` branch of `main()` returns it and prints "[sem] skipped (exit 3): missing Python
+packages …"; the module docstring says what exit 3 means. Compiles. Checked: with `gensim` made to look missing (a
+`sitecustomize` in a scratch folder) the script prints the line, writes nothing and exits 3. Grep agrees that only
+`build_all.py` calls it. (The same file also has the title-page rule and a change in `lead_of` since 06:15 — sem's real
+run follows yours, as agreed in `index-a--index-b--real-run.md`.)

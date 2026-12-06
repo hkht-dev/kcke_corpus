@@ -112,20 +112,27 @@ if (typeof document !== "undefined") {
 }
 
 /* ---------- arriving at a new page ---------- */
-/** The page a link has just opened, until its heading has taken focus (or 8 s have passed without one). */
-let arriving: { path: string; until: number } | null = null;
+/** The page a link has just opened, for 8 s: its heading takes focus when it is there — again when the page draws a new
+ *  heading in place of its first one (a placeholder) — until the reader moves focus on. `h1`: the heading focused. */
+let arriving: { path: string; until: number; h1: HTMLElement | null } | null = null;
 let lastPath: string | null = null;
 /** Nobody has put focus anywhere: it is on <body>, or on an element the old page took away with it. */
 const focusIsLost = () => { const a = document.activeElement; return !a || a === document.body || !a.isConnected; };
 function arrive() {
-  if (!arriving) return;
-  if (currentPath() !== arriving.path || performance.now() > arriving.until) { arriving = null; return; }
+  const a = arriving;
+  if (!a) return;
+  if (currentPath() !== a.path || performance.now() > a.until) { arriving = null; return; }
   const h1 = document.querySelector<HTMLElement>("main h1");
   if (!h1) return;                                   // not there yet: the next change of the page calls again
-  arriving = null;
-  if (!focusIsLost()) {
+  if (a.h1) {
+    // the heading given focus is still there: done for good once the reader has moved on from it (Tab, a click)
+    if (a.h1.isConnected) { if (document.activeElement !== a.h1) arriving = null; return; }
+    // it was replaced (a placeholder's heading) — the new one takes focus, unless focus is somewhere already
+    if (!focusIsLost()) { arriving = null; return; }
+  } else if (!focusIsLost()) {
     // focus stayed where it was (a link of the header, which stays on screen) or the page put it somewhere itself (a
     // search box): it is not moved, and the page that opened is said instead
+    arriving = null;
     window.setTimeout(() => announce(`${titleWithoutSite()} — page opened`), 300);
     return;
   }
@@ -136,6 +143,7 @@ function arrive() {
     h1.addEventListener("blur", () => { h1.removeAttribute("tabindex"); h1.style.outline = ""; }, { once: true });
   }
   h1.focus({ preventScroll: true });
+  a.h1 = h1;
 }
 /** A polite live region (created on first use) that says which page Back or Forward has opened. */
 function announce(text: string) {
@@ -166,7 +174,7 @@ export function useTabTitle(locationKey: string) {
     const path = currentPath(), moved = lastPath !== null && path !== lastPath;
     lastPath = path;
     // a link to a place on a page (#…) is that page's business; a new page reached by Back or Forward is announced
-    arriving = moved && how !== "POP" && !window.location.hash ? { path, until: performance.now() + 8000 } : null;
+    arriving = moved && how !== "POP" && !window.location.hash ? { path, until: performance.now() + 8000, h1: null } : null;
     sync();
     if (moved && how === "POP") {
       const t = window.setTimeout(() => announce(`${titleWithoutSite()} — page opened`), 700);

@@ -17,10 +17,8 @@ from collections import Counter, defaultdict
 from multiprocessing import get_context
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRATCH_SRC = "/tmp/claude-0/s/770239987828/scratchpad/poc-main/data/stage4"
-DEFAULT_SRC = os.path.join(ROOT, "data", "stage4")          # in-repo mirror of the POC repo's data/stage4 (read-only)
-if not os.path.isdir(DEFAULT_SRC) and os.path.isdir(SCRATCH_SRC):
-    DEFAULT_SRC = SCRATCH_SRC
+DEFAULT_SRC = os.path.join(ROOT, "data", "stage4")          # in-repo mirror of the POC repo's data/stage4 (read-only; the files the
+                                                            # source set aside are not mirrored — data/stage4_quarantine.json names them)
 NOTICE = "Machine-extracted study aid, pending review by senior devotees. Always consult the original text."
 SOURCE = {"repo": "zelarhq/kkce-kg-poc", "commit": "1bca1210a", "path": "data/stage4"}   # fallback when the mirror has no provenance record
 
@@ -63,7 +61,7 @@ ALLOW_MB = {
 CONCEPT_SIDE = int(3.5 * 1048576)      # of the concepts allowance: what search.json, top.json, links.json and redirects.json take
 EXTRA_NAMES = ("asked", "timeline.json")
 OWN_NAMES = ("unit", "concepts", "catalog", "domains", "asked", "manifest.json", "review.json", "review_critical.json", "SOURCE.json",
-             "build_report.json", "timeline.json")           # everything this script writes at the top of its output folder
+             "build_report.json", "timeline.json", "gone.json")           # everything this script writes at the top of its output folder
 READERS = ("kg_extracted_v8", "kg_extracted_v9_lectures", "kg_extracted_v10_letters", "kg_extracted_v10_prose")    # stage-4 folders that are read
 KNOWN_UNREAD = {}                # stage-4 folder -> why it is deliberately not read (none today); any other folder is reported loudly
 UNIT_BLOCKS = {"v": 3, "t": 3}   # 4 KB disk blocks a verse or letter file may take: as many as its part needs whole, up to this many
@@ -2631,6 +2629,144 @@ def write(path, obj):
     return len(s)
 
 
+REPORT_OF_THE_RUN = ("generatedAt", "runtime_seconds", "output", "budget", "fingerprint", "gone")   # time of the run, sizes measured from the
+                                                                                                # files, what this run found against the previous build
+
+
+def fingerprint(out_dir, rep):
+    """SHA-256 over every file written (its path and its bytes; SOURCE.json and manifest.json without their time stamp) and over
+    the build report without the time of the run and the sizes measured from the files. Equal fingerprints = the same digest."""
+    import hashlib
+    h = hashlib.sha256()
+    for dp, dns, fs in os.walk(out_dir):
+        dns.sort()
+        for f in sorted(fs):
+            p = os.path.join(dp, f)
+            rel = os.path.relpath(p, out_dir).replace(os.sep, "/")
+            if rel == "build_report.json":
+                continue
+            if rel in ("SOURCE.json", "manifest.json"):
+                j = load_json(p, {})
+                if isinstance(j, dict):
+                    j.pop("generatedAt", None)
+                data = json.dumps(j, ensure_ascii=False, sort_keys=True).encode("utf-8")
+            else:
+                with open(p, "rb") as fh:
+                    data = fh.read()
+            h.update(rel.encode("utf-8") + b"\0" + hashlib.sha256(data).digest())
+    h.update(json.dumps({k: v for k, v in rep.items() if k not in REPORT_OF_THE_RUN}, ensure_ascii=False, sort_keys=True, default=str).encode("utf-8"))
+    return h.hexdigest()
+
+
+GONE_ABOUT = ("Ids an earlier build of the knowledge digest published and a later one does not — concept records, source units and the "
+              "questions put to Śrīla Prabhupāda — so that a saved item or an old link can say what became of it. ids: kind (concept, "
+              "v verse, l talk, t letter, b book chapter, question), label (concepts only, as last built), unit (questions: the talk), "
+              "gone (the day of the build that no longer had it), replacedBy (the id that took its place: an approved merge, or a "
+              "renaming the sync recorded; null when none is known). Kept from build to build; an id that comes back leaves the list. "
+              "reassigned: ids the sync recorded as now standing for something else (since: the day of that sync; heldBefore: the id "
+              "whose content it now holds, or null) that the digest still publishes — a saved entry with such an id may now show "
+              "another item.")
+
+
+def built_ids(d):
+    """the ids a digest folder publishes: concept id -> label, unit id -> kind, question id -> talk, catalogue entry ids"""
+    concepts, units, questions, entries = {}, {}, {}, set()
+    sd = os.path.join(d, "concepts", "shard")
+    for f in sorted(os.listdir(sd)) if os.path.isdir(sd) else []:
+        j = load_json(os.path.join(sd, f), {})
+        for k, v in (j.items() if isinstance(j, dict) else ()):
+            concepts[k] = v.get("label") if isinstance(v, dict) else None
+    for k in "vltb":
+        ud = os.path.join(d, "unit", k)
+        for f in sorted(os.listdir(ud)) if os.path.isdir(ud) else []:
+            if f.endswith(".json"):
+                units[f[:-5]] = k
+    a = load_json(os.path.join(d, "asked", "all.json"), {})
+    for r in (a.get("rows") or []) if isinstance(a, dict) else []:
+        if isinstance(r, list) and len(r) > 3 and isinstance(r[0], str):
+            questions[r[0]] = r[3]
+    cd = os.path.join(d, "catalog")
+    for name in sorted(os.listdir(cd)) if os.path.isdir(cd) else []:
+        for f in sorted(os.listdir(os.path.join(cd, name))) if os.path.isdir(os.path.join(cd, name)) else []:
+            if f.endswith(".json") and f != "index.json":
+                j = load_json(os.path.join(cd, name, f), [])
+                for it in (j.get("items", []) if isinstance(j, dict) else j) or []:
+                    if isinstance(it, dict) and isinstance(it.get("id"), str):
+                        entries.add(it["id"])
+    return concepts, units, questions, entries
+
+
+def sync_id_changes(index_dir, since):
+    """the sync's records of ids inside changed stage 4 files (changelog_stage4.json -> detail files), for syncs after `since`:
+    renamed {old id: new id (the most frequent)}, reassigned {id: (day, heldBefore)}"""
+    log = load_json(os.path.join(index_dir, "changelog_stage4.json"), [])
+    ren, rea = defaultdict(Counter), {}
+    for e in sorted((x for x in log if isinstance(x, dict)), key=lambda x: str(x.get("syncedAt") or "")) if isinstance(log, list) else []:
+        if not e.get("detail") or str(e.get("syncedAt") or "") <= since:
+            continue
+        det = load_json(os.path.join(index_dir, str(e["detail"])), {})
+        files = ((det.get("ids") or {}).get("files") or {}) if isinstance(det, dict) else {}
+        for rel in sorted(files):
+            for kp, d in sorted((files[rel] or {}).items()):
+                if not isinstance(d, dict):
+                    continue
+                for r in d.get("renamedIds") or []:
+                    if isinstance(r, dict) and isinstance(r.get("from"), str) and isinstance(r.get("to"), str):
+                        ren[r["from"]][r["to"]] += 1
+                for r in d.get("reassignedIds") or []:
+                    if isinstance(r, dict) and isinstance(r.get("id"), str):
+                        rea[r["id"]] = (str(e["syncedAt"])[:10], r.get("heldBefore") if isinstance(r.get("heldBefore"), str) else None)
+    return {k: sorted(c.items(), key=lambda t: (-t[1], t[0]))[0][0] for k, c in ren.items()}, rea
+
+
+def write_gone(out_dir, final_dir, index_dir, limit, rep):
+    """gone.json (A10e-04): what became of the ids the previous build published and this one does not (see GONE_ABOUT). Compared
+    only with a previous build of the same scope (a --limit test is not compared with a full digest); the list of earlier builds is
+    always kept. Never fails the build: a problem is counted in the report."""
+    prev_rep = load_json(os.path.join(final_dir, "build_report.json"), {}) if os.path.isdir(final_dir) else {}
+    prev_rep = prev_rep if isinstance(prev_rep, dict) else {}
+    old = load_json(os.path.join(final_dir, "gone.json"), {}) if os.path.isdir(final_dir) else {}
+    old = old if isinstance(old, dict) else {}
+    gone = {k: v for k, v in (old.get("ids") or {}).items() if isinstance(v, dict)}
+    reassigned = {k: v for k, v in (old.get("reassigned") or {}).items() if isinstance(v, dict)}
+    st = {"compared": False, "new": 0, "withSuccessor": 0, "cameBack": 0}
+    try:
+        if prev_rep and int(prev_rep.get("limit") or 0) == int(limit or 0):
+            pc, pu, pq, _pe = built_ids(final_dir)
+            nc, nu, nq, ne = built_ids(out_dir)
+            day = str(rep.get("generatedAt") or time.strftime("%Y-%m-%d", time.gmtime()))[:10]
+            renamed, rea = sync_id_changes(index_dir, str(prev_rep.get("generatedAt") or ""))
+
+            def successor(i):
+                j, seen = MERGES.get(i) or renamed.get(i), set()
+                while j and j not in nc and j not in seen:
+                    seen.add(j)
+                    j = MERGES.get(j) or renamed.get(j)
+                return j if j in nc else None
+            for i in sorted(set(pc) - set(nc)):
+                gone[i] = {"kind": "concept", "label": pc[i], "gone": day, "replacedBy": successor(i)}
+            for i in sorted(set(pu) - set(nu)):
+                gone[i] = {"kind": pu[i], "gone": day, "replacedBy": None}
+            for i in sorted(set(pq) - set(nq)):
+                gone[i] = {"kind": "question", "unit": pq[i], "gone": day, "replacedBy": None}
+            st["new"] = len(set(pc) - set(nc)) + len(set(pu) - set(nu)) + len(set(pq) - set(nq))
+            back = [i for i in gone if i in nc or i in nu or i in nq]
+            for i in back:
+                del gone[i]
+            st["cameBack"] = len(back)
+            built = set(nc) | ne | {e.split("#", 1)[0] for e in ne}
+            for i, (since, held) in sorted(rea.items()):
+                if i in built:
+                    reassigned[i] = {"since": since, "heldBefore": held}
+            st["compared"] = True
+    except Exception as e:                                 # never fatal: the list of earlier builds is kept as it was
+        st["error"] = "%s: %s" % (type(e).__name__, e)
+    st["withSuccessor"] = sum(1 for v in gone.values() if v.get("replacedBy"))
+    write(os.path.join(out_dir, "gone.json"), {"about": GONE_ABOUT, "ids": dict(sorted(gone.items())), "reassigned": dict(sorted(reassigned.items()))})
+    st.update(ids=len(gone), reassigned=len(reassigned))
+    return st
+
+
 def du_tree(path, skip=()):
     """(sum of file bytes, disk usage the way `du` counts it, number of files). A file counts as whole 4 KB blocks. Directories
     are MODELLED (ext4: per entry an 8-byte header + the name padded to 4 bytes, blocks about 5/8 full) rather than measured:
@@ -3794,6 +3930,9 @@ def main():
     ap.add_argument("--budget-mode", choices=("disk", "bytes"), default="disk",
                     help="disk = as `du -sh` counts it (4 KB blocks; ~31k small unit files round up); bytes = sum of file sizes (deploy payload)")
     args = ap.parse_args()
+    if not os.path.isdir(args.src):
+        sys.exit("build_kg.py: the stage 4 folder %s is missing. The mirror comes in only through scripts/ops/sync_source.sh; "
+                 "to build from another copy, give --src." % args.src)
     t0 = time.time()
     FINAL = os.path.abspath(args.out)
     OUT = FINAL + ".tmp"                                  # built beside the output and swapped in at the end: a run that fails or is
@@ -3839,6 +3978,7 @@ def main():
             if done % 2500 == 0:
                 print("  %6d / %d units  (%.0fs)  concepts=%d pairs=%d" % (done, len(tasks), time.time() - t0, len(A.cids), len(A.co)), flush=True)
     rep["input"] = {"units": len(tasks), "files": nfiles}
+    rep["limit"] = args.limit                              # 0 = the full digest (gone.json compares only builds of the same scope)
     t_map = time.time() - t0
     print("map phase done in %.0fs" % t_map, flush=True)
     rep = finish(A, meta, OUT, rep, t0, limits, mode)
@@ -3859,6 +3999,8 @@ def main():
         man = load_json(os.path.join(OUT, "manifest.json"))
         man["catalogued"] = {k: v["items"] for k, v in rep["catalogs"].items()}
         write(os.path.join(OUT, "manifest.json"), man)
+    rep["gone"] = write_gone(OUT, FINAL, args.index, args.limit, rep)
+    print("gone.json: %s" % json.dumps(rep["gone"]), flush=True)
     tm = os.times()                                     # CPU seconds of the parent and of the (joined) worker processes
     rep["runtime_seconds"] = {"map": round(t_map, 1), "total": round(time.time() - t0, 1), "cpu_parent": round(tm[0] + tm[1], 1),
                               "cpu_workers": round(tm[2] + tm[3], 1), "jobs": args.jobs, "load_avg_1m": round(os.getloadavg()[0], 1)}
@@ -3878,6 +4020,21 @@ def main():
             if name not in OWN_NAMES and not os.path.exists(os.path.join(OUT, name)):
                 carried.append(name)
     rep["carried_over"] = carried
+    # ---- a rebuild from unchanged sources leaves the digest byte-identical (A10c-04): when everything written is what the
+    # previous build wrote, that build's time stamp and timings are kept and this run's timings go to the console only
+    rep["fingerprint"] = fingerprint(OUT, rep)
+    prev = load_json(os.path.join(FINAL, "build_report.json"), {}) if os.path.isdir(FINAL) else {}
+    if (isinstance(prev, dict) and prev.get("fingerprint") == rep["fingerprint"] and isinstance(prev.get("generatedAt"), str)
+            and isinstance(prev.get("runtime_seconds"), dict)):
+        print("unchanged: every file is what the build of %s wrote — its time stamp, timings and comparison are kept (this run: %s)"
+              % (prev["generatedAt"], json.dumps(rep["runtime_seconds"])), flush=True)
+        rep["generatedAt"], rep["runtime_seconds"] = prev["generatedAt"], prev["runtime_seconds"]
+        rep["gone"] = prev.get("gone", rep.get("gone"))
+        for name in ("SOURCE.json", "manifest.json"):
+            j = load_json(os.path.join(OUT, name))
+            if isinstance(j, dict) and "generatedAt" in j:
+                j["generatedAt"] = prev["generatedAt"]
+                write(os.path.join(OUT, name), j)
     over, ok = [], True
     for attempt in (0, 1):                              # the report counts itself: written, measured, written again
         write(os.path.join(OUT, "build_report.json"), rep)

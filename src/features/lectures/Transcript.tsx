@@ -183,9 +183,11 @@ export function NameChip({ voice, href, className }: { voice: Voice; href?: stri
 export const TurnView = memo(function TurnView({ turn, voice, showName, href, dim }: { turn: Turn; voice: Voice; showName: boolean; href?: string; dim: boolean }) {
   const blocks = turn.blocks.map((b, i) => <BlockView key={i} b={b} />);
   if (turn.isP || !turn.speaker) {
+    // the transcript's own heading over the Hindi rendering is nobody's words: no note about a speaker over it alone
+    const headOnly = turn.blocks.every((b) => b.t === "head");
     return (
       <div data-voice={turn.isP ? "P" : "none"} data-speaker={turn.speaker} className={cn("transition-opacity duration-300", dim && "opacity-30")}>
-        {showName && (turn.isP
+        {showName && !headOnly && (turn.isP
           ? <div data-name className="mb-1 mt-5 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-accent sm:text-[11px]">{P_NAME}</div>
           : <div data-nofind className="mb-1 mt-5 font-sans text-xs italic text-muted">Speaker not marked in the transcript</div>)}
         <div className="prose-reading text-ink [&>p:last-child]:mb-3">{blocks}</div>

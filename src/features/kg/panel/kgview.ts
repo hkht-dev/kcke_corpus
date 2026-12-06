@@ -1,7 +1,7 @@
 /* Shared, JSX-free helpers of the knowledge panel: normalising and aggregating the parts of a unit, section
    definitions, concept-type colours, source links, the lazy "near the viewport" hook and the remembered prefs. */
 import { useEffect, useState, type RefObject } from "react";
-import type { KgKind, KgPart } from "@/lib/kg";
+import { kgItemId, type KgKind, type KgPart } from "@/lib/kg";
 import { fold, to } from "@/lib/refs";
 
 /* ------------------------------------------------------------------ small text helpers */
@@ -50,12 +50,68 @@ export function bookCodeOf(stem: string): string {
   if (/^BG_(INTRO|PREFACE|FOREWORD)/.test(stem)) return "BG_FRONT_MATTER";
   return stem.split("_")[0];
 }
-/** Link back to the source text of a unit (and, for talks, to one of its segments). */
+/** Link back to the source text of a unit — for talks and book chapters to one of its parts: "#S03" is where segment 3
+    of a talk, or passage 3 of a chapter, begins (both pages open there; a chapter's part is chunk_index + 1 of its file). */
 export function sourceHref(kind: KgKind, id: string, seg?: number | null, bookCode?: string): string {
   if (kind === "v") return to.verse(id);
   if (kind === "l") return to.lecture(id, seg);
   if (kind === "t") return to.letter(id);
-  return to.proseChapter(bookCode ?? bookCodeOf(id), id);
+  return `${to.proseChapter(bookCode ?? bookCodeOf(id), id)}${seg ? `#S${String(seg).padStart(2, "0")}` : ""}`;
+}
+
+/* ------------------------------------------------------------------ the words of the source (roadmap U2, step 1)
+   The digest gives each statement the passage of the stage 3 text it rests on (KgPart.ps, indexed by the item's `p`):
+   the words exactly as the text has them, found by program — a cut is marked "…" there, and nothing is added here. */
+export interface Passage {
+  where: string;          // verse "t" / "p3" / "s" / "v" · letter "b2" / "ps" · talk "T012" or "" · chapter "c"
+  words: string;
+  speaker?: string;       // a talk only, and only when the words are NOT Śrīla Prabhupāda's ("Guest (2)"; "?" = not recorded)
+}
+/** The passage `i` of a part's list, or nothing when the index or the entry is not usable (an older file has no list). */
+export function passageAt(ps: unknown, i: unknown): Passage | undefined {
+  if (!Array.isArray(ps) || typeof i !== "number" || !Number.isInteger(i) || i < 0 || i >= ps.length) return undefined;
+  const x: unknown = ps[i];
+  if (!Array.isArray(x) || typeof x[0] !== "string" || typeof x[1] !== "string" || !x[1].trim()) return undefined;
+  const speaker = typeof x[2] === "string" ? x[2].trim() : "";
+  return { where: x[0], words: x[1].trim(), speaker: speaker || undefined };
+}
+/** Where in its part a passage stands, in words ("purport, paragraph 2", "turn 12", "postscript"); "" when not known. */
+export function passagePlace(kind: KgKind, where: string): string {
+  let m: RegExpMatchArray | null;
+  if (kind === "v") {
+    if (where === "t") return "translation";
+    if ((m = where.match(/^p(\d+)$/))) return `purport, paragraph ${Number(m[1])}`;
+    if (where === "s") return "word for word";
+    if (where === "v") return "verse text";
+  } else if (kind === "t") {
+    if ((m = where.match(/^b(\d+)$/))) return `paragraph ${Number(m[1])}`;
+    if (where === "ps") return "postscript";
+  } else if (kind === "l") {
+    if ((m = where.match(/^T(\d+)$/))) return `turn ${Number(m[1])}`;
+    if (where === "") return "before its first marked turn";
+  }
+  return "";
+}
+/** Where the reader finds a passage: a purport paragraph (#p2 — the verse page opens there and marks it), a talk's
+    segment, a chapter's passage, a letter. */
+export function passageHref(kind: KgKind, id: string, seg: number | null, where: string, bookCode?: string): string {
+  const m = kind === "v" ? where.match(/^p(\d+)$/) : null;
+  if (m && Number(m[1]) > 0) return `${to.verse(id)}#p${Number(m[1])}`;
+  return sourceHref(kind, id, seg, bookCode);
+}
+/** An item's own authority code (KgTrace.tier: set only where it differs from its text's) in words. his: still words
+    of Śrīla Prabhupāda's text (a verse of scripture he quotes); otherwise the item rests on somebody else's words. */
+export function tierNote(code: string): { short: string; long: string; his: boolean } {
+  const k = code.replace(/\d+$/, "");
+  const of: Record<string, [string, string, boolean]> = {
+    S: ["Scripture quoted", "rests on a verse of scripture quoted in the text", true],
+    D: ["A disciple’s words", "rests on the words of a disciple — not Śrīla Prabhupāda’s", false],
+    G: ["A guest’s words", "rests on the words of a guest — not Śrīla Prabhupāda’s", false],
+    A: ["A scholar’s words", "rests on the words of a scholar — not Śrīla Prabhupāda’s", false],
+    M: ["A modern writer’s words", "rests on the words of a modern writer — not Śrīla Prabhupāda’s", false],
+  };
+  const [short, long, his] = of[k] ?? [`Authority ${code}`, "an authority code of its own, different from its text’s", !/^(?:A|D|G|M|CULT)\d/.test(code)];
+  return { short, long: `Authority ${code}: ${long}`, his };
 }
 /** Stable in-page anchor for a question (same text -> same anchor in every view). */
 export function qAnchor(t: string): string {
@@ -115,16 +171,21 @@ export function markPath(shape: MarkShape, r: number): string {
 }
 
 /* ------------------------------------------------------------------ view model */
-type WithSeg<T> = T & { seg: number | null };
+/** seg: the part it comes from · at: the passage it rests on · uid: its full stage 4 id (a stable anchor) */
+type WithSeg<T> = T & { seg: number | null; at?: Passage; uid?: string };
 export interface ConceptRow { id: string; label: string; type: string; n: number; page: HasPage }   // n: parts it occurs in; page: see conceptPage
 export interface KgView {
   nParts: number;
+  /** per section: the items of the extraction these notes leave out (KgPart.more, summed over the parts); absent: none
+      left out, or a digest written before it said so */
+  left: Partial<Record<SectionKey, number>>;
   tags: { tag: string; n: number }[];
   summary: { t: string; seg: number | null; lead: boolean }[];   // lead: first summary of its part
   concepts: ConceptRow[];
   claims: WithSeg<KgPart["claims"][number]>[];
   instr: WithSeg<KgPart["instr"][number]>[];
-  chains: WithSeg<KgPart["chains"][number]>[];
+  /** cut: steps of the process left out — 0 none, null not known (a digest written before it said so) */
+  chains: WithSeg<KgPart["chains"][number] & { cut: number | null }>[];
   analogies: WithSeg<KgPart["analogies"][number]>[];
   refuted: WithSeg<KgPart["refuted"][number]>[];
   stories: WithSeg<KgPart["stories"][number]>[];
@@ -142,13 +203,32 @@ export function normaliseParts(parts: KgPart[] | null | undefined): KgPart[] {
   return list.map((p, i) => ({ ...p, seg: typeof p.seg === "number" ? p.seg : list.length > 1 ? i + 1 : null }));
 }
 
+/** The list of a part behind each section (KgPart.more counts per list). */
+const LIST_OF: Record<SectionKey, string> = {
+  brief: "summary", points: "claims", concepts: "concepts", questions: "questions", analogies: "analogies",
+  steps: "chains", views: "refuted", stories: "stories", instr: "instr", cites: "cites",
+};
+/** Sections whose rows are merged when several parts are shown together: there the number left out is not exact. */
+export const MERGED: ReadonlySet<SectionKey> = new Set<SectionKey>(["brief", "concepts", "questions", "cites"]);
+
 /** Merge one or more parts into a single view (concepts and questions de-duplicated, everything else in source order). */
 export function buildView(parts: KgPart[]): KgView {
-  const v: KgView = { nParts: parts.length, tags: [], summary: [], concepts: [], claims: [], instr: [], chains: [], analogies: [], refuted: [], stories: [], cites: [], questions: [], flags: [], status: [] };
+  const v: KgView = { nParts: parts.length, left: {}, tags: [], summary: [], concepts: [], claims: [], instr: [], chains: [], analogies: [], refuted: [], stories: [], cites: [], questions: [], flags: [], status: [] };
   const tags = new Map<string, number>(), concepts = new Map<string, ConceptRow>(), status = new Map<string, number>();
   const seenQ = new Set<string>(), seenCite = new Set<string>(), flags = new Set<string>();
   for (const p of parts) {
     const seg = p.seg ?? null;
+    // a digest of 6 Dec 2026 or later says what it leaves out (`more`) and where each item rests (`ps`, `idp`)
+    const fresh = (!!p.more && typeof p.more === "object") || Array.isArray(p.ps) || typeof p.idp === "string";
+    const more = (p.more && typeof p.more === "object" ? p.more : {}) as Record<string, unknown>;
+    for (const [k, list] of Object.entries(LIST_OF) as [SectionKey, string][]) {
+      const n = more[list];
+      if (typeof n === "number" && Number.isFinite(n) && n > 0) v.left[k] = (v.left[k] ?? 0) + Math.round(n);
+    }
+    const trace = (x: { p?: unknown; id?: unknown }) => ({
+      at: passageAt(p.ps, x.p),
+      uid: typeof x.id === "string" && x.id ? kgItemId(p, { id: x.id }) : undefined,
+    });
     for (const t of strs(p.tags)) tags.set(t, (tags.get(t) ?? 0) + 1);
     strs(p.summary).forEach((t, i) => v.summary.push({ t, seg, lead: i === 0 }));
     const here = new Set<string>();
@@ -159,12 +239,16 @@ export function buildView(parts: KgPart[]): KgView {
       if (row) { row.n++; row.page ??= conceptPage(c); }
       else concepts.set(c[0], { id: c[0], label: c[1] || c[0].replace(/^[A-Za-z]+_/, ""), type: c[2] || "other", n: 1, page: conceptPage(c) });
     }
-    for (const c of arr(p.claims)) if (c?.t) v.claims.push({ ...c, seg });
-    for (const c of arr(p.instr)) if (c?.t) v.instr.push({ ...c, dom: strs(c.dom), seg });
-    for (const c of arr(p.chains)) if (c && (c.title || arr(c.steps).length)) v.chains.push({ ...c, steps: strs(c.steps), seg });
-    for (const c of arr(p.analogies)) if (c && (c.title || c.text)) v.analogies.push({ ...c, seg });
-    for (const c of arr(p.refuted)) if (c && (c.label || c.text)) v.refuted.push({ ...c, seg });
-    for (const c of arr(p.stories)) if (c && (c.title || c.text)) v.stories.push({ ...c, who: strs(c.who), where: strs(c.where), seg });
+    for (const c of arr(p.claims)) if (c?.t) v.claims.push({ ...c, seg, ...trace(c) });
+    for (const c of arr(p.instr)) if (c?.t) v.instr.push({ ...c, dom: strs(c.dom), seg, ...trace(c) });
+    for (const c of arr(p.chains)) {
+      if (!c || !(c.title || arr(c.steps).length)) continue;
+      const cut = typeof c.more === "number" && c.more > 0 ? Math.round(c.more) : fresh ? 0 : null;
+      v.chains.push({ ...c, steps: strs(c.steps), cut, seg, ...trace(c) });
+    }
+    for (const c of arr(p.analogies)) if (c && (c.title || c.text)) v.analogies.push({ ...c, seg, ...trace(c) });
+    for (const c of arr(p.refuted)) if (c && (c.label || c.text)) v.refuted.push({ ...c, seg, ...trace(c) });
+    for (const c of arr(p.stories)) if (c && (c.title || c.text)) v.stories.push({ ...c, who: strs(c.who), where: strs(c.where), seg, ...trace(c) });
     for (const c of arr(p.cites)) {
       if (!c || !(c.ref || c.id)) continue;
       const k = `${c.id ?? fold(c.ref ?? "")}|${fold(c.quote ?? "").slice(0, 80)}`;

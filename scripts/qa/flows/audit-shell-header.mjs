@@ -164,7 +164,8 @@ export default [
       await t.go(START);
       const apple = await page.evaluate(() => /mac|iphone|ipad|ipod/i.test(navigator.userAgentData?.platform || navigator.platform || ""));
       const want = apple ? "⌘K" : "Ctrl K";
-      const hints = await page.evaluate(() => [...document.querySelectorAll("header kbd, footer kbd")].filter((k) => k.getBoundingClientRect().width > 0).map((k) => k.textContent.trim()));
+      const hints = await page.evaluate(() => [...document.querySelectorAll("header kbd, footer kbd")].filter((k) => k.getBoundingClientRect().width > 0)
+        .map((k) => k.textContent.trim()).filter((k) => /K$/.test(k)));       // the search hints (the footer's "?" is the shortcuts key)
       t.expect(hints.length && hints.every((h) => h === want), `every visible hint reads "${want}"`, JSON.stringify(hints), KEYS);
       t.step(`press ${apple ? "Meta" : "Control"}+K`);
       await page.keyboard.press(apple ? "Meta+K" : "Control+K");
@@ -184,10 +185,10 @@ export default [
       if (!pick) throw new SkipFlow("the verse page has no talk link far enough down");
       const link = page.locator(`#content main a[href="${pick}"]`).first();
       await link.evaluate((a) => { window.scrollTo({ top: a.getBoundingClientRect().top + window.scrollY - 260, behavior: "instant" }); });
+      await page.evaluate(() => document.fonts.ready);
       await sleep(600);
-      const left = { y: await scrollY(page), top: await link.evaluate((a) => Math.round(a.getBoundingClientRect().top)) };
+      const left = await link.evaluate((a) => { const at = { y: Math.round(window.scrollY), top: Math.round(a.getBoundingClientRect().top) }; a.click(); return at; });
       t.step(`at scrollY ${left.y}, open the talk ${pick}`);
-      await link.click();
       await page.waitForURL((u) => u.pathname.startsWith("/lectures/"));
       await page.locator("main h1").first().waitFor();
       await sleep(800);
@@ -214,14 +215,18 @@ export default [
       await page.locator('#content main a[href^="/lectures/"]').first().waitFor({ timeout: 20000 });
       t.step("scroll eight screens down the list");
       await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 8, behavior: "instant" }));
+      await page.evaluate(() => document.fonts.ready);
       await sleep(900);
+      // the row is measured in the same moment as it is clicked (a row may still move while the page settles)
       const pick = await page.evaluate(() => {
         const a = [...document.querySelectorAll('#content main a[href^="/lectures/"]')].find((x) => { const r = x.getBoundingClientRect(); return r.height > 0 && r.top > 200 && r.top < 420; });
-        return a ? { href: a.getAttribute("href"), top: Math.round(a.getBoundingClientRect().top), y: Math.round(window.scrollY) } : null;
+        if (!a) return null;
+        const at = { href: a.getAttribute("href"), top: Math.round(a.getBoundingClientRect().top), y: Math.round(window.scrollY) };
+        a.click();
+        return at;
       });
       if (!pick) throw new SkipFlow("no talk row in the upper screen after scrolling");
       t.step(`open the row at ${pick.top} px (scrollY ${pick.y}): ${pick.href}`);
-      await page.locator(`#content main a[href="${pick.href}"]`).first().click();
       await page.waitForURL((u) => u.pathname === pick.href);
       await page.locator("main h1").first().waitFor();
       await sleep(800);

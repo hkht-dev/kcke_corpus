@@ -15,3 +15,9 @@ So the globe still opens with a short drift (unless the reader asks for less mot
 is still after 5 s; a pointer, wheel, touch or key stops it sooner, as before. If you would rather keep it turning,
 the criterion asks instead for a visible, keyboard-reachable "Pause rotation / Resume" control (aria-pressed) beside
 "Globe / Flat map" — then the timer can go.
+
+---
+**Answer from timeplace-places, 6 Dec 2026, 07:00 UTC.** Kept, both lines as you placed them (`Globe3D.tsx`, the
+`settle` timer after the four listeners and its `clearTimeout` in the clean-up). My own change to that file (A9c-07:
+the globe now imports the trimmed module `./vendor/globe-gl.js` instead of `globe.gl`) does not touch the set-up
+effect, so nothing else changes.

@@ -30,3 +30,10 @@ here is enough. Nothing on my side depends on it.
 ## State
 
 - 05:30 — asked.
+- 06:56 — **talks-text: done on the talk page** (`clean()` and `toBlocks` in `src/features/lectures/lib.ts`, `BlockView`
+  in `Transcript.tsx`). `<br>` (with the line break the file has after it) is one line break: the Hindi verses of the 20
+  passages are verse blocks again, line by line. The tags `<span …>`/`</span>` (and p, div, i, b, u, em, strong, sup,
+  sub, font, small) are dropped and their words kept; `__NOEDITSECTION__ __NOTOC__` are dropped. The marker line
+  (`=== HINDI TRANSCRIPTION ===`, `HINDI TRANSLATION` and their variants: 30 places) is a small heading without its
+  "=" signs, and what follows it starts with no speaker marked. Checked word for word over every talk by
+  `scripts/qa/fidelity/talks.mjs` (talks-text).

@@ -54,7 +54,11 @@ export function totals(days: Record<string, DayTime>, now: Date = new Date()): T
 }
 
 /* ------------------------------------------------------------------ the places a reader has been */
-export interface Place { href: string; title: string; kind: string; seconds: number; last: number }
+export interface Place {
+  href: string; title: string; kind: string; seconds: number; last: number;
+  /** where to continue: the address with the journey it was read in and the place reached ("#p12"), when known */
+  resume?: string;
+}
 /** Every page with counted reading time, most recent first. */
 export const places = (items: Record<string, ItemTime>): Place[] =>
   Object.entries(items).map(([href, it]) => ({ href, ...it })).sort((a, b) => b.last - a.last);

@@ -223,6 +223,7 @@ class Upstream:
         self.census = {}     # every top-level entry -> {"type", "files", "bytes"}
         self.skipped = []    # top-most left-out folders (pattern "_*" or the skip list)
         self.ex_files = []   # (rel, oid, size) of every left-out file
+        self.sized = set()   # left-out files whose size was fetched although the listing has no sizes
         self.odd = []        # symlinks, submodules
         self.up = {}         # rel -> (oid, executable, size)
         self.sizes_known = False
@@ -1021,7 +1022,22 @@ def load_json(path):
         return {}
 
 
-RECORD_FIELDS = ("files", "bytes", "excluded", "verified")
+RECORD_FIELDS = ("files", "bytes", "excluded", "excludedFolders", "verified")
+
+
+def excluded_folders(u):
+    """[{folder, files, bytes}] for every left-out folder; bytes only where every size is known (a blob-less clone
+    knows the sizes of the quarantined files only, which it fetches; a local folder knows all)"""
+    folders = {}
+    for rel, _oid, size in u.ex_files:
+        top = next((t for t in u.skipped if rel == t or rel.startswith(t + "/")), rel)
+        d = folders.setdefault(top, {"folder": top, "files": 0, "bytes": 0})
+        d["files"] += 1
+        if d["bytes"] is not None and (u.sizes_known or rel in u.sized):
+            d["bytes"] += size
+        else:
+            d["bytes"] = None
+    return [{k: v for k, v in folders[t].items() if v is not None} for t in sorted(folders)]
 
 
 def record_is_current(rec):
@@ -1100,6 +1116,7 @@ def cmd_stage(a):
             q = [e for e in u.ex_files if e[0].split("/")[0] == a.quarantine_dir]
             sized = {e[0]: e for e in fetch_sizes(a.clone, q)}
             u.ex_files = [sized.get(e[0], e) for e in u.ex_files]
+            u.sized.update(sized)
         quarantine = quarantine_record(name, a.path, u, a.quarantine_dir, read_note, commit, commit_date)
 
     if a.clone:
@@ -1224,6 +1241,7 @@ def cmd_stage(a):
     obj.update({"files": len(cur), "bytes": total_bytes, "excluded": u.skipped, "excludedFiles": len(u.ex_files)})
     if u.sizes_known:
         obj["excludedBytes"] = sum(x[2] for x in u.ex_files)
+    obj["excludedFolders"] = excluded_folders(u)
     obj.update({"collections": [t for t in known if t in u.census], "verified": True})
     note = a.note or rec.get("note")
     if note:
@@ -1236,6 +1254,8 @@ def cmd_stage(a):
         if added or changed or removed:
             detail_rel = write_detail(a, name, synced_at, commit, commit_date, rec, added, changed, removed, ids_summary, ids_detail, ids_moved)
         entry = add_changelog(a.changelog, old_sums, new_sums, commit, commit_date, synced_at, detail=detail_rel, ids=ids_summary)
+        if detail_rel:
+            prune_details(a, name)
     if entry:
         log("%s: changelog +%d added, %d changed, %d removed" % (name, entry["added"], entry["changed"], entry["removed"]))
         if entry["changed"] or entry["removed"]:
@@ -1295,11 +1315,30 @@ def write_detail(a, name, synced_at, commit, commit_date, rec, added, changed, r
     return rel
 
 
+def prune_details(a, name):
+    """detail files whose changelog entry is no longer kept (the changelog keeps the newest entries only) are removed —
+    only files with this tool's own names, <stage>-<UTC time>.json, in the changes folder"""
+    folder = a.changes_dir or os.path.join(os.path.dirname(os.path.abspath(a.changelog)), "changes")
+    try:
+        with open(a.changelog, encoding="utf-8") as f:
+            entries = json.load(f)
+    except (OSError, ValueError):
+        return
+    if not isinstance(entries, list) or not os.path.isdir(folder):
+        return
+    keep = {os.path.basename(str(e.get("detail") or "")) for e in entries if isinstance(e, dict)}
+    own = re.compile(r"%s-\d{8}T\d{6}Z\.json$" % re.escape(name))
+    for fn in os.listdir(folder):
+        if own.match(fn) and fn not in keep:
+            os.remove(os.path.join(folder, fn))
+
+
 def run_privacy(a, name, todo, up, staging, cur):
     """Scan what arrives (and the whole stage when the report has no full scan of it yet), before anything is placed.
     Personal or secret data at a place scripts/privacy_allow.json does not accept is a finding; at an accepted place
     whose entry gives "distinct" (how many different values a person accepted there), a value the mirror did not hold
-    before that raises the count is one too. Values are only ever compared as salted hashes in memory."""
+    before is one too when the place would then have seen more values than accepted (its values before this sync and
+    the arriving ones together). Values are only ever compared as salted hashes in memory, never kept."""
     allow = load_allow(a.privacy_allow or DEFAULT_ALLOW)
     t0 = time.time()
     todo_set = set(todo)
@@ -1339,9 +1378,9 @@ def run_privacy(a, name, todo, up, staging, cur):
         known = {(kind, h) for v in before.values() for _kp, kind, h in v}
         for kp, kind in places:
             arr = {h for v in vals.values() for kp2, k2, h in v if kp2 == kp and k2 == kind}
-            stay = {h for r, v in before.items() if r in up and r not in todo_set for kp2, k2, h in v if kp2 == kp and k2 == kind}
-            novel[(kp, kind)] = {"new": len({h for h in arr if (kind, h) not in known}), "after": len(stay | arr)}
-        arrivals["newValues"] = [{"key": kp, "kind": kind, "new": n["new"], "distinctAfter": n["after"],
+            held = {h for v in before.values() for kp2, k2, h in v if kp2 == kp and k2 == kind}
+            novel[(kp, kind)] = {"new": len({h for h in arr if (kind, h) not in known}), "seen": len(held | arr)}
+        arrivals["newValues"] = [{"key": kp, "kind": kind, "new": n["new"], "distinctWithArrivals": n["seen"],
                                   "accepted": limited.get((kp, kind))} for (kp, kind), n in sorted(novel.items())]
 
     unaccepted = []  # (rel, keypath, kind, why)
@@ -1351,7 +1390,7 @@ def run_privacy(a, name, todo, up, staging, cur):
                 continue
             if not is_allowed(allow, name, kp, kind):
                 unaccepted.append((rel, kp, kind, "place"))
-            elif (kp, kind) in limited and novel[(kp, kind)]["after"] > limited[(kp, kind)] and any(
+            elif (kp, kind) in limited and novel[(kp, kind)]["seen"] > limited[(kp, kind)] and any(
                     (k2, h) not in known for kp2, k2, h in vals.get(rel, ()) if kp2 == kp and k2 == kind):
                 unaccepted.append((rel, kp, kind, "value"))
     arrivals["unaccepted"] = len(unaccepted)
@@ -1360,11 +1399,11 @@ def run_privacy(a, name, todo, up, staging, cur):
             log(line)
         for (kp, kind), n in sorted(novel.items()):
             if n["new"]:
-                log("%s:   %d %s value(s) under %s that the mirror did not hold before (distinct there after this sync: %d%s)" % (
-                    name, n["new"], kind, kp, n["after"], "; accepted: %d" % limited[(kp, kind)] if (kp, kind) in limited else ""))
-            elif (kp, kind) in limited and n["after"] > limited[(kp, kind)]:
+                log("%s:   %d %s value(s) under %s that the mirror did not hold before (distinct there with this sync: %d%s)" % (
+                    name, n["new"], kind, kp, n["seen"], "; accepted: %d" % limited[(kp, kind)] if (kp, kind) in limited else ""))
+            elif (kp, kind) in limited and n["seen"] > limited[(kp, kind)]:
                 log("%s:   note: %s under %s holds %d distinct values, more than the %d accepted in scripts/privacy_allow.json "
-                    "(none of them new) — the entry may be raised once a person has looked" % (name, kind, kp, n["after"], limited[(kp, kind)]))
+                    "(none of them new) — the entry may be raised once a person has looked" % (name, kind, kp, n["seen"], limited[(kp, kind)]))
     if unaccepted and a.privacy_strict:
         keys = Counter((kp, kind, why) for _rel, kp, kind, why in unaccepted)
         raise Refused("%s: %s new or changed file(s) hold personal or secret data that no one has accepted yet: %s. "

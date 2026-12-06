@@ -49,3 +49,10 @@ program's own index before it is written (one index, one write — the package h
 ## State
 
 - 05:29 — asked.
+
+## Answer (sync, 6 Dec 2026)
+
+Done in `.github/workflows/sync-stage3.yml` (job `sync`): its first step frees disk space and adds an 8 GB swap file
+(on `/mnt`, else on `/`) on top of the runner's own, and prints `free -g`; the step "Mirror both stages and rebuild
+what changed" prints `free -g` before and after the build. A larger runner was not chosen (it depends on the
+account's plan); if the private-repository runner still runs out of memory with the swap, that is the next step.

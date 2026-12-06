@@ -100,8 +100,9 @@ select t.ok((select char_length(display_name) from public.profiles where id = au
 select t.runs($$insert into public.reading_progress (book, items) select 'b' || g, '[]' from generate_series(1, 999) g$$, 'approved: 1,000 progress lists are taken');
 select t.refused($$insert into public.reading_progress (book, items) values ('one-too-many', '[]')$$, '54000', 'approved: progress list 1,001 is refused');
 select t.runs($$select public.merge_reading_progress('v:BG', '["2_15"]')$$, 'approved: at the limit an existing progress list still grows');
--- 10,000 bookmarks (four exist), then the next one is refused; an existing one can still be changed
-select t.runs($$insert into public.saved_items (kind, item_id) select 'verse', 'X_' || g from generate_series(1, 9996) g$$, 'approved: 10,000 bookmarks are taken');
+-- 10,000 bookmarks (three exist), then the next one is refused; an existing one can still be changed
+select t.ok((select count(*) from public.saved_items) = 3, 'approved: three bookmarks so far');
+select t.runs($$insert into public.saved_items (kind, item_id) select 'verse', 'X_' || g from generate_series(1, 9997) g$$, 'approved: 10,000 bookmarks are taken');
 select t.refused($$insert into public.saved_items (kind, item_id) values ('verse', 'one-too-many')$$, '54000', 'approved: bookmark 10,001 is refused');
 select t.runs($$insert into public.saved_items (kind, item_id, note) values ('verse', 'BG_1_3', 'again')
                 on conflict (user_id, kind, item_id) do update set note = excluded.note$$, 'approved: at the limit an existing bookmark can still be changed');

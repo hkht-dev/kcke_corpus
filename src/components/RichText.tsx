@@ -85,23 +85,35 @@ function wikiRef(w: Wiki, key: string): ReactNode {
   if (!w.id || !inner.trim()) return <Fragment key={key}>{linkCites(w.label, key)}</Fragment>;
   return <Fragment key={key}>{pair && w.label[0]}<VerseRef id={w.id}>{inner}</VerseRef>{pair && w.label[w.label.length - 1]}</Fragment>;
 }
+/** Asterisks that a letter writes as a sign (Inline `notes`): "*" the sign of a note, "***…" a divider. */
+interface Sign { sign: string }
+const signOf = (s: Sign, key: string): ReactNode => s.sign.length === 1
+  ? <sup key={key} title="A sign of the letter: it refers to a note">{s.sign}</sup>
+  : <Fragment key={key}>{s.sign}</Fragment>;
 /** Inline markdown-ish: **bold**, *italic*, auto-linked scripture citations, and the links of the source shown as their
- *  labels. Nothing of the text is dropped but the link code itself. */
-export function Inline({ text: raw }: { text: string }) {
-  const links: Wiki[] = [];
-  const text = !hasWiki(raw) ? raw : readLinks(raw, (path, label) => {
-    if (PH + links.length > PH_LAST) return label;
-    links.push({ id: wikiTarget(path), label });
-    return String.fromCharCode(PH + links.length - 1);
-  });
-  const plain: Plain = !links.length ? asIs : (s, key) => {
+ *  labels. Nothing of the text is dropped but the link code itself.
+ *  `notes`: the text of a letter, whose asterisks are signs, never emphasis (finding A12-10). "… approval to this
+ *  book.*" points to the note that the postscript begins with the same sign ("*The picture of my Spiritual Master …"):
+ *  each "*" is printed as the file has it, raised as the sign of a note, and two of them on one line no longer set the
+ *  words between them in italics (four letters were, over 100–1,350 characters). "**…**" stays bold (three headings);
+ *  a run of three or more asterisks (a divider in one letter) is printed as it stands. */
+export function Inline({ text: raw, notes = false }: { text: string; notes?: boolean }) {
+  const marks: (Wiki | Sign)[] = [];
+  const put = (m: Wiki | Sign, asText: string) => {
+    if (PH + marks.length > PH_LAST) return asText;
+    marks.push(m);
+    return String.fromCharCode(PH + marks.length - 1);
+  };
+  let text = !hasWiki(raw) ? raw : readLinks(raw, (path, label) => put({ id: wikiTarget(path), label }, label));
+  if (notes && text.includes("*")) text = text.replace(/\*+/g, (run) => (run.length === 2 ? run : put({ sign: run }, run)));
+  const plain: Plain = !marks.length ? asIs : (s, key) => {
     if (!PH_ANY.test(s)) return s;
     const out: ReactNode[] = []; let last = 0; let i = 0;
     for (const m of s.matchAll(PH_ALL)) {
-      const w = links[m[0].charCodeAt(0) - PH];
+      const w = marks[m[0].charCodeAt(0) - PH];
       if (!w) continue;
       if (m.index! > last) out.push(s.slice(last, m.index));
-      out.push(wikiRef(w, `${key}w${i++}`));
+      out.push("sign" in w ? signOf(w, `${key}n${i++}`) : wikiRef(w, `${key}w${i++}`));
       last = m.index! + 1;
     }
     if (last < s.length) out.push(s.slice(last));

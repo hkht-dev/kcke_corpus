@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 import { Stage4Pair } from "@/components/Guarded";
 import { SearchBox } from "@/features/language/shared";
 import { JsonTree } from "./JsonTree";
-import { Fig } from "./figures";
+import { Fig, utcDay } from "./figures";
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -118,7 +118,7 @@ function MirrorCommit({ className }: { className?: string }) {
       <GitCommitHorizontal aria-hidden className="size-4 shrink-0 text-faint" />
       From <code className="font-mono text-xs text-ink" data-id="">{m.source.repo}</code>, folder <code className="font-mono text-xs text-ink" data-id="">{m.source.path}</code>, at commit{" "}
       <code className="rounded bg-raised px-1.5 py-0.5 font-mono text-xs text-ink" title={m.source.commit} data-fig-text="source.commit" data-value={m.source.commit}>{m.source.commit.slice(0, 7)}</code>
-      {m.source.commitDate ? <> of <span data-fig-text="source.commitDate" data-value={m.source.commitDate.slice(0, 10)}>{fmtDate(m.source.commitDate.slice(0, 10))}</span></> : null}
+      {m.source.commitDate ? <> of <span data-fig-text="source.commitDate" data-value={utcDay(m.source.commitDate) ?? ""}>{fmtDate(utcDay(m.source.commitDate))}</span></> : null}
       {" "}· <Link to={to.whatsNew()} className="text-accent underline touch-target">sync history</Link>
     </p>
   );

@@ -8,8 +8,11 @@
 
 Exits 1 (listing the offending paths) when a mirrored file is missing, extra or has different bytes. Folders named
 "_*" (upstream's working folders, never mirrored) count as extra files too: a mirror holds upstream content only.
+A stage's SOURCE json (public/corpus/SOURCE.json, data/SOURCE_stage4.json) must agree with its list as well: the number
+of files it records, and "verified" (a record and a list out of step mean an interrupted sync — run it again).
 """
 import argparse
+import json
 import os
 import sys
 import time
@@ -25,6 +28,33 @@ STAGES = {
     "4": (os.environ.get("STAGE4_DIR") or os.path.join(OUT_ROOT, "data", "stage4"),
           os.environ.get("STAGE4_SUMS") or os.path.join(OUT_ROOT, "data", "stage4.SHA256SUMS.txt")),
 }
+RECORDS = {
+    "3": os.environ.get("SOURCE_JSON") or os.path.join(os.path.dirname(STAGES["3"][0]), "SOURCE.json"),
+    "4": os.environ.get("STAGE4_SOURCE_JSON") or os.path.join(os.path.dirname(STAGES["4"][0]), "SOURCE_stage4.json"),
+}
+
+
+def check_record(path, listed):
+    """the SOURCE json and the checksum list must describe the same mirror (an older record without counts passes)"""
+    try:
+        with open(path, encoding="utf-8") as f:
+            rec = json.load(f)
+    except (OSError, ValueError):
+        return 0
+    problems = []
+    if "files" in rec and rec["files"] != listed:
+        problems.append("it records %s files, the checksum list %d" % (rec["files"], listed))
+    if "verified" in rec and rec["verified"] is not True:
+        problems.append("it is not marked verified")
+    if problems:
+        print("verify: FAILED — %s: %s (an interrupted sync? run it again)" % (os.path.basename(path), "; ".join(problems)))
+        return 1
+    return 0
+
+
+def count_listed(sums):
+    with open(sums, encoding="utf-8", errors="surrogateescape") as f:
+        return sum(1 for line in f if line.strip())
 
 
 def verify(mirror, sums, jobs):
@@ -77,6 +107,7 @@ def main():
                 rc = 1
             continue
         rc |= verify(mirror, sums, a.jobs)
+        rc |= check_record(RECORDS[stage], count_listed(sums))
         done += 1
     if not done and not rc:
         sys.exit("verify: nothing to verify")

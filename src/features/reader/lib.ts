@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 import type { CiteCounts, RawVerse, VerseChapter, VerseStub, VerseToc } from "@/lib/types";
 import { corpusUrl, getJSON, indexUrl } from "@/lib/data";
 import { BOOK_TITLES, divisionKey, rawPath, verseLabel } from "@/lib/refs";
@@ -229,7 +230,10 @@ export function editionOf(v: Pick<RawVerse, "authority_profile" | "source_editio
 
 /* ------------------------------------------------------------------ reading mode + saved positions */
 export type ReadMode = "study" | "focus" | "recite";
-export const useReaderMode = create<{ mode: ReadMode; setMode: (m: ReadMode) => void }>((set) => ({ mode: "study", setMode: (mode) => set({ mode }) }));
+/** The reading mode of the verse page, remembered on this device as the other reading choices are (A1a-25): a reader
+ *  who recites daily finds Recitation again after a reload. */
+export const useReaderMode = create<{ mode: ReadMode; setMode: (m: ReadMode) => void }>()(persist((set) => ({ mode: "study", setMode: (mode) => set({ mode }) }),
+  { name: "vani-reader-mode", partialize: (s) => ({ mode: s.mode }) }));
 
 const POS_KEY = "vani-reader-pos";
 export interface SavedPos { id: string; label: string; title: string; t: number }

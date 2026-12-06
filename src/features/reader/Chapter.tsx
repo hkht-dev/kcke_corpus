@@ -6,7 +6,7 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useNavigationType, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowUpRight, BookOpen, ChevronDown, ChevronsDownUp, ChevronsUpDown, List, Loader2, RotateCcw } from "lucide-react";
+import { ArrowUpRight, BookOpen, ChevronDown, ChevronsDownUp, ChevronsUpDown, Footprints, List, Loader2, RotateCcw } from "lucide-react";
 import { useBooks, useVerse, useVerseChapter } from "@/lib/data";
 import type { VerseStub } from "@/lib/types";
 import { BOOK_TITLES, divisionKey, divisionLabel, fold, to, unwiki, verseBook } from "@/lib/refs";
@@ -17,6 +17,7 @@ import { cn } from "@/lib/cn";
 import { isWidgetTarget } from "@/features/shell/dom";
 import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
 import { arrival, markShown } from "@/features/lectures/position";
+import { scripturePlanSlug } from "@/features/journeys/definitions";
 import { btn, NavArrow, PrevNext } from "./bits";
 import { PageSkeleton, scriptOfBook, useReadingFonts, warmReadingFonts } from "./skeleton";
 import { canonicalId, clearPosition, heatBg, heatScale, isTyping, lastNum, loadPositions, savePosition, stubEnd, useDocTitle, verseQuery, type HeatScale } from "./lib";
@@ -103,6 +104,21 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
     const far = Math.abs(el.getBoundingClientRect().top) > window.innerHeight * 3;
     el.scrollIntoView({ behavior: far ? "instant" : behavior, block: "start" });
   }, []);
+  /* The reader's own moves (the verse grid, j / k) and the time the address last changed. A change of address is
+     answered a moment later (the router first puts back the place it kept for this page); a move the reader made in
+     between is where the page goes, not the place in the address. */
+  const moved = useRef<{ id: string; at: number } | null>(null);
+  const changedAt = useRef(0);
+  useEffect(() => {
+    const h = () => { changedAt.current = performance.now(); };
+    window.addEventListener("popstate", h);
+    return () => window.removeEventListener("popstate", h);
+  }, []);
+  const go = useCallback((id: string) => { moved.current = { id, at: performance.now() }; jump(id); }, [jump]);
+  /** the address as the page last left it (an arrival handled, or its own change): if the window's differs, someone
+   *  else changed it — an address typed by hand, Back, a link — and the arrival answers it; the reading must not
+   *  write over it */
+  const known = useRef<string | null>(null);
 
   /** The text an address names: "#v-BG_2_20"; in any letter case or padding ("#v-bg_2_5"); a verse inside a text that
    *  holds several ("#v-BG_1_17" → the text 1.16–18). Anything else: null. */
@@ -127,6 +143,7 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
     // a history entry the router did not make (it carries no state) is an address typed by hand
     const typed = navType === "POP" && typeof window !== "undefined" && window.history.state === null;
     arrived.current = { loc, mode: typed ? "fresh" : arrival(navType, loc.key), hadText: shown };
+    if (navType !== "POP" && typeof performance !== "undefined") changedAt.current = performance.now();   // a POP is timed by its event
   }
   useEffect(() => { markShown(loc.key); }, [loc.key]);
   const handled = useRef<unknown>(null);
@@ -140,9 +157,11 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
     const target = mode === "fresh" ? fromHash ?? kept : hadText ? null : fromHash ?? kept;
     ready.current = false;
     const t = window.setTimeout(() => {
-      if (target === ch.verses[0]?.id) { if (!firstArrival.current) window.scrollTo({ top: 0, behavior: "instant" }); }
+      const own = moved.current && moved.current.at > changedAt.current ? moved.current.id : null;
+      if (own) jump(own, "instant");
+      else if (target === ch.verses[0]?.id) { if (!firstArrival.current) window.scrollTo({ top: 0, behavior: "instant" }); }
       else if (target) { jump(target, "instant"); if (!fromHash) setResumed(target); }
-      handled.current = loc; firstArrival.current = false; ready.current = true;
+      handled.current = loc; firstArrival.current = false; ready.current = true; known.current = window.location.hash;
     }, 80);
     return () => window.clearTimeout(t);
   }, [shown, ch, loc, resolve, byId, jump]);
@@ -175,7 +194,7 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
     const s = byId.get(active);
     const path = window.location.pathname;
     const t = window.setTimeout(() => {
-      if (ready.current && s && window.location.pathname === path) {
+      if (ready.current && s && window.location.pathname === path && window.location.hash === known.current) {
         const top = active === ch.verses[0]?.id;      // back at the start: there is no place to remember
         if (top) clearPosition(ch.key);
         else savePosition(ch.key, { id: active, label: s.label, title: ch.title || ch.label, t: Date.now() });
@@ -183,6 +202,7 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
         if (window.location.hash !== hash) {
           try { window.history.replaceState(window.history.state, "", path + window.location.search + hash); } catch { /* too many changes in a short time (Safari): the next one will do */ }
         }
+        known.current = window.location.hash;
       }
       void qc.prefetchQuery(verseQuery(active));
     }, 450);
@@ -210,15 +230,15 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
         return;
       }
       const i = active ? verses.findIndex((v) => v.id === active) : -1;
-      if (e.key === "j" && i < verses.length - 1) jump(verses[i + 1].id);
-      else if (e.key === "k" && i > 0) jump(verses[i - 1].id);
+      if (e.key === "j" && i < verses.length - 1) go(verses[i + 1].id);
+      else if (e.key === "k" && i > 0) go(verses[i - 1].id);
       else if (e.key === "e" && active) toggle(active);
       else return;
       e.preventDefault();      // handled here: tells the global j / k shortcut (features/shell/Shortcuts.tsx) to stand down
     };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
-  }, [verses, active, jump, toggle, navigate]);
+  }, [verses, active, go, toggle, navigate]);
 
   if (q.isLoading || !fontsReady) return <PageSkeleton label="Opening the chapter…" reading />;
   if (q.error || !ch) {
@@ -228,6 +248,7 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
   }
 
   const single = divKey === book;
+  const plan = single && (book === "ISO" || book === "NOI") ? scripturePlanSlug(book, verses.length) : null;
   const anyOpen = allOpen || open.size > 0;
   // A guided journey (?journey=…&stop=n, the same test as JourneyBar) pins its bar to the bottom edge: the toast below sits above it.
   const journey = new URLSearchParams(loc.search);
@@ -244,6 +265,8 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
           {totalCites > 0 && <> · cited <span className="tabular-nums">{nf(totalCites)}</span> times elsewhere in the corpus</>}
           {/* no title in the source but another chapter's (scripts/overrides/chapter_titles.json): what its closing line says */}
           {ch.describes && <span className="mt-1 block max-w-2xl">The source gives this chapter no title of its own. Its closing line says that it describes {ch.describes}.</span>}
+          {/* a book of one chapter (Īśopaniṣad, Nectar of Instruction): its reading plan, by the rule of the journeys themselves */}
+          {plan && <span className="mt-2 block"><Link to={to.journey(plan)} className="touch-target inline-flex items-center gap-1.5 text-accent underline-offset-4 hover:underline"><Footprints aria-hidden className="size-4 shrink-0" />Read it text by text, with your place kept: a guided journey</Link></span>}
         </>}
         actions={<span className="no-print contents">
           <NavArrow dir="prev" href={prev?.href} label={prev ? `Previous: ${prev.label}` : "Previous chapter"} />
@@ -255,7 +278,7 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
       {/* sticky strip: mobile minimap + chapter tools */}
       <div className="no-print sticky top-[var(--header-h,3.5rem)] z-20 -mx-4 mb-2 border-b border-line bg-bg/90 px-4 py-1 backdrop-blur sm:-mx-6 sm:px-6 sm:py-2">
         <div className="flex items-center gap-2">
-          <Minimap verses={verses} active={active} scale={scale} onJump={jump} horizontal className="min-w-0 flex-1 lg:hidden" />
+          <Minimap verses={verses} active={active} scale={scale} onJump={go} horizontal className="min-w-0 flex-1 lg:hidden" />
           <div className="hidden min-w-0 flex-1 items-baseline gap-2 lg:flex">
             <span className="truncate font-display text-sm font-medium text-ink">{title}</span>
             {active && byId.get(active) && <span className="shrink-0 text-xs tabular-nums text-accent">Text {byId.get(active)!.label}</span>}
@@ -283,7 +306,7 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
         <aside aria-label="Verse minimap" className="no-print hidden lg:block">
           <div className="sticky top-32">
             <div className="label mb-2">Verses of this chapter</div>
-            <Minimap verses={verses} active={active} scale={scale} onJump={jump} />
+            <Minimap verses={verses} active={active} scale={scale} onJump={go} />
             {scale.legend.length > 0 && (
               <div className="mt-3 border-t border-line pt-2 text-[11px] leading-4 text-faint">
                 <div className="mb-1">Colour: times cited elsewhere in the corpus</div>

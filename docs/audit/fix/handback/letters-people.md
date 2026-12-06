@@ -46,9 +46,16 @@ Step 1 (05:50–): re-check what the first builder left.
   only the letters colour and its tint (no books colour); no year buttons in the calendar at 375 (28 at 1440, the
   years with letters). The Year picker's button measured 42 px at 375 (the pill is 44 px, its border takes 2):
   `max-sm:h-11` added to the button in `parts.tsx` (06:26).
-- Waiting: a fresh build of the tree (06:14–): the tree does not build at the moment because of other packages'
-  edits in progress (`src/features/search`, `src/features/me`: missing exports); a loop builds as soon as it can.
-- Running: headings of 201 long-addressee letters at 375 px (`br/h1all.mjs`).
+- Done: headings of 201 long-addressee letters (`br/h1all.mjs`): at 375 px at most 2 lines (72 px), breadcrumb one
+  line (20 px), no sideways scroll, 2 clamped with an ellipsis (their full line at the head of the letter); at 1440 px
+  every heading on one line. Smoke test of /letters, a letter, /people, a person, the embed and the two "missing"
+  pages in 3 themes × desktop and phone: 42 of 42.
+- Done (06:42), request of the fidelity builder (`requests/letters-people--fidelity--U16.md`, release stage
+  "fidelity"): the postscript's label ran into its first word in the page's text ("P.S.Also", 680 letters) — a margin
+  stood where a space belongs. `LetterBody` (LetterPage.tsx) now writes a real space; a postscript that opens with a
+  verse no longer loses its label. `node scripts/qa/fidelity/letters.mjs`: PASS, 6,582 letters, 0 differences, exit 0.
+  The flow `audit-letters-text` now also checks the space after the label.
+- Running: a fresh build of the tree with that change (`dist3`), then the flows again on it.
 - Judged the first builder's change to the closing (`closingStart` in `letterText.ts`): sound. In 69 letters the file's
   `closing_signature` begins mid-sentence ("… engaged | in the service of the Lord. …") and the old page set the rest
   of the letter in the italic sign-off; now no sentence is cut. The 37 closings that differ from the file's mark are

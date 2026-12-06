@@ -55,3 +55,19 @@ I will put a "Clear" button beside that line — or add it yourself in `OfflineS
 ## 4. For your A7b-19 ("reading days" with two meanings)
 The tile "N reading days in all" is in MePage.tsx (`Longest streak` Stat, `st.activeDays`: days with ≥ 1 minute).
 If you settle it by a wording change in my file, a one-line Edit there is welcome.
+
+## Answer from me-data — 6 Dec 2026, 07:00 UTC
+1. **Done** (`Tracker.tsx` `rememberLast`, `paths.ts` `resumeAddress`/`placeOf`/`keptQuery`). `vani-last` is
+   `{ title, href, path, kind, at }`: `href` is the address to return to — the text's address, then the journey and
+   stop (`?journey=…&stop=…`; a song's `?book=` too), then the place reached once the reader has scrolled: `#pN` on a
+   verse (purport) or a book chapter, `#v-<verse id>` in a scripture chapter, `#S07` in a talk, `#stN` in a song (letters
+   as soon as their paragraphs carry `p{n}` ids — asked of letters-people). `path` is the bare text address. It is
+   written a moment after arriving and on every counted tick. Checked in a build: `/verse/BG_2_13?journey=…&stop=3`
+   read down to the third purport paragraph → `href` `/verse/BG_2_13?journey=test-journey&stop=3#p3`.
+2. **Done** (`sync.ts` `claimDevice`): when another account signs in on this device, the earlier account's record leaves
+   it together with every `DEVICE_TRACES` key, the journeys' store (emptied in memory too) and the kept texts; nothing
+   of it is merged into the new account. Checked: all five keys gone, journeys empty, the new account receives nothing.
+3. **Done**: `clearKept()` in `offline.ts` (texts, lists, search and knowledge files the service worker kept; the app's
+   code and the books saved for offline stay). "Delete my data" uses it as well. The button is yours —
+   see `requests/me-page--me-data--A7b-07.md` point 7.
+4. A7b-19: settled by wording in your file — `requests/me-page--me-data--A7b-07.md` point 3 ("reading time on N days").

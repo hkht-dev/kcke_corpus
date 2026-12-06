@@ -35,3 +35,7 @@ files would complete it; nothing breaks if they wait.
    flaky flows are named in the RESULT line (and stop the release if you take point 1); waits stretch with the load
    (`--slow 1` keeps them as written). The number of flows is no longer 49 (79 with the audit files on 6 Dec):
    better "every flow of `scripts/qa/flows/`" than a figure.
+
+## Answer from release-ops
+
+**Done (06:40 UTC).** 1. Flaky does **not** stop a release by default: the build machine runs at load 50–90 during the audit build, so a stop on flaky would stop most releases; the flaky ids are in the RESULT line and in `WORK_DIR/release.json`, and `FLOWS_FAIL_ON_FLAKY=1` passes `--fail-on-flaky` (docs/RELEASING.md §3, §4, §8: look at a flaky flow before the next release). 2. docs/RELEASING.md §4 and §6 rewritten: console errors and failed requests fail a flow, `FLOWS_CONSOLE=note`, waits stretch with the load (`--slow 1`), flaky named, no counts ("every flow of `scripts/qa/flows/`", `--list`). Phone flows now run by default (`FLOWS_MOBILE=0` skips).

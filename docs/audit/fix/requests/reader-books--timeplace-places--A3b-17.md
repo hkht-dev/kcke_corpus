@@ -14,3 +14,18 @@ Please do not link where there is none — an unknown slug gives "not found".
 **How to know without building all journeys.** I have asked home-journeys-network for a pure lookup
 `bookJourneySlug(book)` beside `placeJourneys` (see `home-journeys-network--timeplace-places--A3b-17.md`); the three
 scripture slugs depend on counts, so they are best taken from that module too rather than written into the page.
+
+## Answer (reader-books, 6 Dec 2026, 06:55 UTC)
+
+Done, with the lookups home-journeys-network added to `src/features/journeys/definitions.ts` (`bookJourneySlug`,
+`scripturePlanSlug`; the journeys themselves are built with the same two functions, so the slugs agree by
+construction). The link reads "Read it chapter by chapter, with your place kept: a guided journey" (a scripture of one
+chapter: "Read it text by text, …") and stands under the title:
+
+- a prose book's contents, `/books/<code>` (`Prose.tsx`): where `bookJourneySlug(book)` gives one — e.g. `/books/POP` →
+  `/journeys/book-POP`; a book without a plan shows nothing;
+- Bhagavad-gītā's contents, `/read/BG` (`BookToc.tsx`): `scripturePlanSlug("BG", chapters)` → `/journeys/bhagavad-gita-in-18-days`;
+- Śrī Īśopaniṣad and Nectar of Instruction, whose one chapter is their contents (`/read/ISO/ISO`, `/read/NOI/NOI`,
+  `Chapter.tsx`): `scripturePlanSlug(book, texts)` → `/journeys/isopanisad-in-a-week`,
+  `/journeys/nectar-of-instruction-in-11-sittings`.
+- Śrīmad-Bhāgavatam and Caitanya-caritāmṛta have no plan: no link. Checked in the browser on the seven pages.

@@ -28,3 +28,7 @@ node scripts/vendor/globe_gl.mjs --check     # exit 1 + a line saying what to do
 
 Please add that line to the checks a release runs before it builds (`scripts/release/**`, yours). It takes under a
 second, reads only `node_modules/*/package.json` and the module's header, and writes nothing.
+
+## Answer from release-ops
+
+**Done (06:32 UTC).** `scripts/release/release.sh` runs `node scripts/vendor/globe_gl.mjs --check` in the export right after the type check (skipped, silently, for a commit that does not have the script) and stops with the repair (`node scripts/vendor/globe_gl.mjs`, commit, push, release again); also a step of `.github/workflows/app-checks.yml`; docs/RELEASING.md §4, §8.

@@ -13,6 +13,10 @@
 //    next read — also on a second browser signed in as the same reader. Each reader sees only their own rows (the
 //    database's row level security); the account functions upsert_reading_time(_batch), merge_reading_progress and
 //    delete_my_data behave as in supabase/migrations. Read them:  GET /__rows?user=approved · empty them: POST /__reset
+//    MOCK_MIGRATION_0005=1 imitates a database with docs/owner/0005_lock_rules.sql applied: reading time also takes
+//    'songs' and 'knowledge'; delete_my_data also clears the profile name; delete_my_account, admin_remove_person and
+//    admin_remove_old_requests exist (they forget the person's rows and write the history; the made-up person can
+//    still sign in, so later tests keep working). Without it those three answer 404 PGRST202, as the live database does.
 // 2. A data source, for the server checks of the data proxy (test_server_lock.sh):
 //    /__origin/<prefix>/<path>              the site layout (index/, corpus/stage3/, kg/, pagefind/; corpus/stage4/
 //                                           from data/stage4/) — point DATA_ORIGIN here
@@ -65,7 +69,8 @@ const TABLES = {
   reading_progress: { owner: "user_id", key: ["user_id", "book"],            defaults: () => ({ items: [], updated_at: now() }) },
   highlights:       { owner: "user_id", key: ["id"],                        defaults: () => ({ anchor: null, prefix: "", suffix: "", color: 1, note: "", title: "", created_at: now(), updated_at: now() }) },
 };
-const SECTIONS = new Set(["scriptures", "books", "talks", "qa", "letters", "explore", "other"]);
+const M5 = process.env.MOCK_MIGRATION_0005 === "1";
+const SECTIONS = new Set(["scriptures", "books", "talks", "qa", "letters", "explore", "other", ...(M5 ? ["songs", "knowledge"] : [])]);
 const ACCOUNT_FUNCTIONS = new Set(["upsert_reading_time", "upsert_reading_time_batch", "merge_reading_progress", "delete_my_data"]);
 let rows = {};
 function resetRows() {
@@ -218,10 +223,19 @@ function accountFunction(fn, b, user) {
   }
   if (fn === "delete_my_data") {
     for (const t of ["reading_time", "saved_items", "reading_progress", "highlights"]) rows[t] = rows[t].filter((r) => r.user_id !== uid);
-    for (const p of rows.profiles) if (p.id === uid) p.daily_goal_minutes = 15;
+    for (const p of rows.profiles) if (p.id === uid) { p.daily_goal_minutes = 15; if (M5) p.display_name = null; }
     return true;
   }
+  if (fn === "delete_my_account" && M5) { forgetPerson(uid, user.user_id, "by the person"); return true; }
   return false;
+}
+
+/** 0005's access_forget, as far as the mock keeps anything: the person's rows go and the history records it. */
+function forgetPerson(uid, actorId, how) {
+  for (const t of ["reading_time", "saved_items", "reading_progress", "highlights"]) rows[t] = rows[t].filter((r) => r.user_id !== uid);
+  rows.profiles = rows.profiles.filter((r) => r.id !== uid);
+  const actor = Object.values(USERS).find((u) => u.user_id === actorId);
+  AUDIT.unshift({ id: AUDIT.length + 1, at: now(), actor_email: actorId === uid ? null : actor?.email ?? null, action: "remove_account", target_email: null, detail: how });
 }
 
 /* ---------------------------------------------------------------- the data source */
@@ -308,10 +322,14 @@ http.createServer(async (req, res) => {
     if (fn === "admin_set_admin") { const t = Object.values(USERS).find((u) => u.user_id === b.p_user); if (!t) return send(400, { message: "Unknown user" }); t.is_admin = !!b.p_admin; res.writeHead(204, CORS); return res.end(); }
     if (fn === "admin_allow_email") { ALLOW.unshift({ email: String(b.p_email).toLowerCase(), note: b.p_note ?? null, added_at: new Date().toISOString() }); res.writeHead(204, CORS); return res.end(); }
     if (fn === "admin_remove_email") { const i = ALLOW.findIndex((a) => a.email === String(b.p_email).toLowerCase()); if (i >= 0) ALLOW.splice(i, 1); res.writeHead(204, CORS); return res.end(); }
+    if (fn === "admin_remove_person" && M5) { const t = Object.values(USERS).find((u) => u.user_id === b.p_user); if (!t) return send(400, { message: "Unknown user" }); if (t === user) return send(400, { message: 'Use "Delete my account" to remove yourself' }); forgetPerson(t.user_id, user.user_id, "by an administrator"); res.writeHead(204, CORS); return res.end(); }
+    if (fn === "admin_remove_old_requests" && M5) { if (!(Number(b.p_days) >= 30)) return send(400, { message: "Keep requests for at least 30 days" }); return send(200, 0); }
     return send(404, { code: "PGRST202", message: "Could not find the function" });
   }
   if (req.method === "POST" && url.pathname.startsWith("/rest/v1/rpc/")) {
     const fn = url.pathname.split("/").pop();
+    if (fn === "delete_my_account" && !M5) return send(404, { code: "PGRST202", message: "Could not find the function public.delete_my_account without parameters in the schema cache" });
+    if (fn === "delete_my_account" && !user) return send(401, { code: "PGRST301", message: "JWT expired" });
     if (user && accountFunction(fn, await readBody(req), user)) { res.writeHead(204, CORS); return res.end(); }
     if (!user && ACCOUNT_FUNCTIONS.has(fn)) return send(401, { code: "PGRST301", message: "JWT expired" });
     res.writeHead(204, CORS); return res.end(); // any other function: accepted, does nothing

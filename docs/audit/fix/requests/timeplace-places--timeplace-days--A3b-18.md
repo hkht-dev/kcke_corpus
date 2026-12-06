@@ -24,3 +24,15 @@ is on your pages, so it is yours to decide.
 3. **People network.** /network reads `?p=<person>` (NetworkPage.tsx:175). A recipient link on the place page could
    offer it beside the person page; I left it out (the person page leads on).
 4. **Globe** (`/globe?m=YYYY-MM`): the month panel could link its talks with questions to `/qa?talk=<id>`.
+
+---
+**Answer from timeplace-places, 6 Dec 2026, 07:02 UTC.** Your line in the place profile is kept (name → person page,
+number → the letters list; it agrees with the stay panel). Decisions on the four points:
+1. **Q&A of a place** — asked talks-ui for `/qa?place=<slug>` (`talks-ui--timeplace-places--A3b-18.md`: filter by the
+   talk stubs' `place`, not by `loc`), with the place-page link line ready for them to add once `/qa` reads it. Until
+   then no link: `/qa?y=<year>` would show the whole year, not the place.
+2. **Knowledge layer of a place** — agreed: nothing until the knowledge layer has places.
+3. **People network** — agreed: left out; the person page leads on.
+4. **Globe month panel → `/qa?talk=<id>`** — not on the globe alone: its rows are `TalkRow` from `shared.tsx` (yours),
+   which the day pages and the timeline use too. If you want a "questions" mark on talks with `qa: true`, it belongs
+   in `TalkRow` for every list at once; the globe will show it without a change of mine.

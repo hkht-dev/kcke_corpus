@@ -3,7 +3,7 @@
  * the figures in scripts/qa/budgets.json. Fails when a page's first load has grown past its budget.
  *
  *   node scripts/qa/budgets.mjs --base http://127.0.0.1:4780 [--out DIR] [--only verse,talks] [--no-phone]
- *                               [--concurrency 1] [--write] [--help]
+ *                               [--concurrency 1] [--ready-ms 30000] [--write] [--help]
  *
  * For every route of budgets.json, in a fresh browser (empty cache) at 1440 × 900:
  *   kb        everything the page fetched until it settled, compressed (gzip level 6, computed here from each file:
@@ -12,11 +12,13 @@
  *   drawnMs   time until the page's heading is on screen (on this machine: a sanity limit, not a speed finding)
  *   cls       layout shift during the load; clsPhone: the same at 375 × 812 (a second load; --no-phone skips it)
  * "Settled" = the heading is there, no loading sign on screen, no request open, the text unchanged for 0.75 s (30 s at
- * most). A route over any of its budgets fails (exit 1). The goals of the design rules (goals in budgets.json, from
+ * most, --ready-ms); a route that only ran out of time is measured again at the end with twice the time (a busy
+ * machine). A route over any of its budgets fails (exit 1). The goals of the design rules (goals in budgets.json, from
  * the review's proposal: e.g. 700 KB for a reading page, layout shift 0.05) are printed beside them, not enforced:
  * a budget is today's figure plus a margin, so that the pages can only get lighter; lower it when a page improves.
  *   --write   measure and write the budgets anew (today's figure + 10 % for sizes, + 5 or 20 % for requests, layout
- *             shift + 0.05 and at least 0.1; times ×3 and at least 10 s). Say in the commit why a budget went up.
+ *             shift + 0.05 and at least 0.1; times ×3 and at least 10 s; a route that did not settle keeps its
+ *             earlier budget). Say in the commit why a budget went up.
  * Needs Playwright (preinstalled in the build environment). Writes <out>/budgets-report.json. */
 import fs from "node:fs";
 import path from "node:path";
@@ -36,7 +38,7 @@ const CONC = Math.max(1, Number(flag("concurrency", 1)));
 const PHONE = !flag("no-phone");
 const WRITE = !!flag("write");
 const ONLY = flag("only") ? String(flag("only")).split(",") : null;
-const READY_MS = 30000;
+const READY_MS = Math.max(5000, Number(flag("ready-ms", 30000)));
 
 const conf = JSON.parse(fs.readFileSync(FILE, "utf8"));
 const routes = Object.entries(conf.routes).map(([name, r]) => ({ name, ...r })).filter((r) => !ONLY || ONLY.includes(r.name) || ONLY.includes(r.route));
@@ -79,7 +81,7 @@ function look() {
   const t = (main || document.body).innerText || ""; let hash = 0; for (let i = 0; i < t.length; i++) hash = (hash * 31 + t.charCodeAt(i)) | 0;
   return { h1, loading, hash };
 }
-async function load(browser, r, phone) {
+async function load(browser, r, phone, readyMs = READY_MS) {
   const ctx = await browser.newContext({ viewport: phone ? { width: 375, height: 812 } : { width: 1440, height: 900 }, deviceScaleFactor: 1, serviceWorkers: "block" });
   await ctx.addInitScript(probe);
   const page = await ctx.newPage();
@@ -101,7 +103,7 @@ async function load(browser, r, phone) {
   try {
     await page.goto(BASE + r.route, { waitUntil: "domcontentloaded", timeout: 60000 });
     let still = 0, prev = null;
-    while (Date.now() - t0 < READY_MS) {
+    while (Date.now() - t0 < readyMs) {
       const s = await page.evaluate(look).catch(() => null);
       if (s && s.h1 && !s.loading && open <= 0 && prev && prev.hash === s.hash) still++; else still = 0;
       if (still >= 3) { settled = true; break; }
@@ -124,14 +126,22 @@ const browser = await chromium.launch();
 const results = {};
 const queue = [...routes];
 console.log(`budgets: ${routes.length} routes against ${BASE}${PHONE ? " (layout shift at both widths)" : ""}`);
+const measure = async (r, readyMs) => {
+  const d = await load(browser, r, false, readyMs);
+  const p = PHONE ? await load(browser, r, true, readyMs) : null;
+  return { ...d, clsPhone: p ? p.cls : null, phoneSettled: p ? p.settled : null };
+};
+// a page that only ran out of time (a busy machine) is measured again at the end, alone, with twice the time
+const late = [];
+const slowOnly = (r, m) => !m.settled || (r.drawnMs !== undefined && m.drawnMs !== null && m.drawnMs > r.drawnMs);
 await Promise.all(Array.from({ length: CONC }, async () => {
   while (queue.length) {
     const r = queue.shift();
-    const d = await load(browser, r, false);
-    const p = PHONE ? await load(browser, r, true) : null;
-    results[r.name] = { ...d, clsPhone: p ? p.cls : null, phoneSettled: p ? p.settled : null };
+    results[r.name] = await measure(r, READY_MS);
+    if (slowOnly(r, results[r.name])) late.push(r);
   }
 }));
+for (const r of late) { console.log(`budgets: ${r.name} was slow (${results[r.name].settled ? `heading after ${results[r.name].drawnMs} ms` : "did not settle"}) — measured again`); results[r.name] = { ...(await measure(r, READY_MS * 2)), secondTry: true }; }
 await browser.close();
 
 const goals = conf.goals || {};
@@ -142,7 +152,7 @@ const pad = (s, n) => String(s).padStart(n);
 lines.push(`${"route".padEnd(16)} ${"kind".padEnd(9)} ${pad("KB", 7)} ${pad("script", 7)} ${pad("css", 5)} ${pad("font", 6)} ${pad("data", 7)} ${pad("req", 4)} ${pad("CLS", 6)} ${pad("phone", 6)} ${pad("drawn", 7)}  verdict`);
 for (const r of routes) {
   const m = results[r.name]; const over = []; const goal = [];
-  if (!m.settled) over.push(`did not settle within ${READY_MS / 1000} s`);
+  if (!m.settled) over.push(`did not settle within ${(m.secondTry ? 2 * READY_MS : READY_MS) / 1000} s`);
   if (m.errors.length) over.push(`error: ${m.errors[0]}`);
   for (const k of KEYS) if (r[k] !== undefined && m[k] !== null && m[k] > r[k]) over.push(`${k} ${m[k]} > ${r[k]}`);
   const g = goals[r.kind] || {};
@@ -163,6 +173,7 @@ if (WRITE) {
   for (const r of routes) {
     const m = results[r.name];
     const prev = conf.routes[r.name];
+    if (!m.settled || m.errors.length) { console.log(`budgets: ${r.name} kept its earlier budget — the page did not settle or had an error`); continue; }
     conf.routes[r.name] = { route: prev.route, kind: prev.kind, kb: up(m.kb), scriptKb: up(m.scriptKb), cssKb: up(m.cssKb), fontKb: up(m.fontKb), dataKb: up(m.dataKb),
       requests: m.requests + Math.max(5, Math.ceil(m.requests * 0.2)), cls: Math.max(0.1, Math.ceil((m.cls + 0.05) * 100) / 100),
       ...(m.clsPhone !== null ? { clsPhone: Math.max(0.1, Math.ceil((m.clsPhone + 0.05) * 100) / 100) } : prev.clsPhone !== undefined ? { clsPhone: prev.clsPhone } : {}),

@@ -133,8 +133,10 @@ export default function PlacesPage() {
           </div>
           <LensBanner className="mb-4" />
           <div className="card mb-6 overflow-hidden">
-            <MiniMap places={mapPlaces} activeSlug={hover} labels={12} zoomable height={typeof window !== "undefined" && window.innerWidth < 640 ? 260 : 460} unit={TALKS_LETTERS} className="rounded-none" />
-            <div className="border-t border-line px-4 py-2 text-xs text-faint">A larger circle means more talks and letters. Drag to pan · pinch or use the buttons to zoom · select a circle to open the place. With the keyboard the map is one stop: the arrow keys move from circle to circle.</div>
+            {/* the map is named before it is read; its key gives the sizes (R11) */}
+            <h2 className="h-card border-b border-line px-4 py-2.5">Where Śrīla Prabhupāda spoke and wrote <span className="font-sans text-xs font-normal text-muted">· circle size: the talks and letters recorded {lens.active ? "in this period" : "there"}</span></h2>
+            <MiniMap places={mapPlaces} activeSlug={hover} labels={12} zoomable sizeKey height={typeof window !== "undefined" && window.innerWidth < 640 ? 260 : 460} unit={TALKS_LETTERS} className="rounded-none" />
+            <div className="border-t border-line px-4 py-2 text-xs text-faint">Drag to pan · pinch or use the buttons to zoom · select a circle to open the place. With the keyboard the map is one stop: the arrow keys move from circle to circle.</div>
           </div>
 
           {/* one row from 640 px up; on a phone the field and the count share the first row and the two switches take the second */}

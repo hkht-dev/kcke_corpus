@@ -15,3 +15,7 @@ on a rejected push, `git pull --rebase --autostash origin "$BRANCH"` under the r
 decisions"); docs-records has recorded the risk there.
 
 docs-records marks A10d-13 `fixed` for the record documents; this request is the remaining code side.
+
+## Answer from release-ops
+
+**Done (06:47 UTC).** `scripts/ops/savepoint.sh`: when a push is refused and origin has commits this checkout lacks, it fetches, checks with `git merge-tree` that they merge cleanly, merges them under the repository lock (never rebase, never force) and pushes again; a conflict, or a merge that would overwrite a changed file, leaves everything as it was and says to merge by hand (`git pull --no-rebase`), exit 1. A merge rather than `pull --rebase --autostash`: with ~40 builders writing into the tree, stashing their files is not safe. Tested in a scratch repository (clean merge → pushed; conflict → nothing touched, exit 1).

@@ -48,14 +48,28 @@ check.cjs, check_manifest.cjs, check_books.cjs, measure.cjs, targets.cjs, cls.cj
 - Demanding-reader tour of the word pages (keyboard only, 375 px, three themes, every diacritic) → language-x4 …
   - tour.cjs: a word page for every IAST sign (ṝ ḷ ñ ṅ ḍ ṭ ṁ ḥ ṇ ś ṣ ṛ ū ī), apostrophes, spaces, comma, full stop,
     a capital, the '#' words that begin with a quotation mark, asterisks: all open as themselves, 0 errors.
-  - FOUND (language-x4, edited, build pending — another builder's half-written file breaks the build): typed exactly,
-    a word did not come first when another headword folds to the same letters (nṝṇām → nṛṇām first; dekhi' → dekhi;
-    Viṣṇudāsa → viṣṇudāsa) — 5,197 headwords share their key; and /dictionary/<Capitalised> (a name selected in a
-    translation) went to the most frequent fold-twin instead of the word itself for 3,621 headwords (Ābhāṣata →
-    abhāṣata). Fix: Dictionary.tsx orders the exact-key group by nearness (identical, other case, other punctuation);
-    WordPage.tsx tries the word in small letters before the fold-twins and reads the address as NFC.
+  - language-x4 FIXED and marked: typed exactly, a word did not come first when another headword folds to the same
+    letters (nṝṇām → nṛṇām first; dekhi' → dekhi; Viṣṇudāsa → viṣṇudāsa) — 5,197 headwords share their key; and
+    /dictionary/<Capitalised> (a name selected in a translation) went to the most frequent look-alike instead of the
+    word itself for 3,621 headwords (Ābhāṣata → abhāṣata); an NFD address could open the twin. Dictionary.tsx orders
+    the exact-key group by nearness; WordPage.tsx tries the word in small letters first and reads the address as NFC.
+    New flow 5.1-word-exact.
+  - Keyboard walk of /dictionary/dharma (keys.cjs): 164 stops in <main>, every one with a visible ring (the Save
+    button draws its ring on its wrapper); Enter on a verse reference opens the side panel with the focus inside,
+    Escape returns it to the reference. Tab walks the virtual lists of /dictionary and /slokas row after row (vlist.cjs).
+  - Phone, three themes (shots6, shots5): word page tiles, meanings, verses, not-found card, Devanagari line — no
+    overflow, no console error.
+
+  - Longest headwords on a phone (kusumbha-… 130 signs, āgnīdhra-… 83): heading breaks at the hyphens, no overflow.
+  - Page test (scripts/qa/smoke.mjs --only /dictionary,/slokas, three themes, desktop and phone): 18/18 on port 5310,
+    12/12 on 5311 (new dictionary data).
+  - NEXT: request A1b-19 from search (forgiving spellings "Krishna", "shastra" in the dictionary and śloka index boxes,
+    with search's `looseKey`) — being built; then the hand-back is finished.
 
 ## Requests
 - Out: `requests/index-a--language--A1b-12.md` (manifest.slokaLetters) — no answer yet; index-a's private copy
   already has the line (build_index.py:2413 there).
-- In: none.
+- Out: `requests/index-a--language--A1b-03.md` (page side ready; one line when the run lands) — no answer yet.
+- In: `requests/language--reader-verse--A1b-08.md` — answered: both places already done (language-x1), measured again
+  (verse reference ≥ 62×44, arrow 44×44, cloud words ≥ 44×44 at 375 px); breadcrumbs are ui.tsx (shell).
+- In: `requests/language--search--A1b-19.md` — in progress.

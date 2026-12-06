@@ -4,7 +4,7 @@ import { Component, Suspense, lazy, memo, useCallback, useEffect, useLayoutEffec
 import { Link, useParams } from "react-router-dom";
 import { useWindowVirtualizer, type VirtualItem } from "@tanstack/react-virtual";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock, LocateFixed, MapPin, Play, RotateCcw, Undo2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Check, Clock, LocateFixed, MapPin, Play, RotateCcw, Undo2 } from "lucide-react";
 import { ErrorState, Loading, Page, PageHeader } from "@/components/ui";
 import { usePlaces } from "@/lib/data";
 import { to } from "@/lib/refs";
@@ -168,7 +168,9 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
     <Page wide>
       <div ref={aboveRef}>
       <PageHeader crumbs={[{ label: "Journeys", to: to.journeys() }, ...(group ? [{ label: group.label, to: to.journeys() }] : []), { label: j.title }]}
-        eyebrow={j.family} title={j.title} lede={j.blurb} />
+        eyebrow={j.family} title={j.title} lede={j.blurb}
+        // back to what the path is about, where the site shows it: the place, the year on the timeline, the verse, the book…
+        actions={j.subject ? <Link to={j.subject.href} className="btn max-sm:h-11"><ArrowUpRight aria-hidden className="size-4" />{j.subject.label}</Link> : undefined} />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* progress, call to action, facts */}

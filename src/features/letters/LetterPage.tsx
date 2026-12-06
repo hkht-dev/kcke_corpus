@@ -152,7 +152,7 @@ export default function LetterPage() {
                 : <Addressee text={named} slug={stub?.toSlug} recipients={recipients} />}
           </span>
         )}
-        actions={<>{embed}<BookmarkButton kind="letter" id={id} title={title} href={to.letter(id)} /></>}
+        actions={<span className="no-print contents">{embed}<BookmarkButton kind="letter" id={id} title={title} href={to.letter(id)} /></span>}
       />
 
       <div className="-mt-3 mb-8 flex flex-wrap items-center gap-2 text-sm">
@@ -164,7 +164,7 @@ export default function LetterPage() {
           ? <Pill icon={<CornerUpLeft className="size-3.5" />} to={to.letter(replyStub.id)}>In reply to an earlier letter</Pill>
           : <Pill icon={<CornerUpLeft className="size-3.5" />} title="The letter being answered is not part of the corpus">Written in reply</Pill>)}
         <AuthorityBadge profile={raw?.authority_profile as Record<string, unknown> | undefined} className="!py-1 !text-sm max-sm:min-h-11 max-sm:!px-3" />
-        <Link to={to.source(rawPath.letter(id))} className="ml-auto inline-flex items-center gap-1.5 text-xs text-faint hover:text-accent max-sm:min-h-11"><FileJson className="size-3.5" />View source JSON</Link>
+        <Link to={to.source(rawPath.letter(id))} className="no-print ml-auto inline-flex items-center gap-1.5 text-xs text-faint hover:text-accent max-sm:min-h-11"><FileJson className="size-3.5" />View source JSON</Link>
       </div>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] xl:gap-14">
@@ -243,18 +243,18 @@ export default function LetterPage() {
           </motion.article>
 
           {/* knowledge layer of this letter (kg feature): AI-extracted study notes, outside the letter itself; nothing when there is none */}
-          {kgId && <KnowledgePanel kind="t" id={kgId} className="mx-auto mt-8 max-w-[46rem]" />}
+          {kgId && <KnowledgePanel kind="t" id={kgId} className="no-print mx-auto mt-8 max-w-[46rem]" />}
 
-          <nav aria-label="Previous and next letter" className="mx-auto mt-8 grid grid-cols-1 max-w-[46rem] gap-3 sm:grid-cols-2">
+          <nav aria-label="Previous and next letter" className="no-print mx-auto mt-8 grid grid-cols-1 max-w-[46rem] gap-3 sm:grid-cols-2">
             <Neighbour dir="prev" l={prev} name={prev && toName(prev)} />
             <Neighbour dir="next" l={next} name={next && toName(next)} />
           </nav>
-          {pos >= 0 && <p className="mx-auto mt-3 max-w-[46rem] text-center text-xs text-faint">Letter <span className="tabular-nums">{nf(pos + 1)}</span> of <span className="tabular-nums">{nf(sorted.length)}</span> in date order<span className="hidden lg:inline"> · use ← → to turn the page</span></p>}
+          {pos >= 0 && <p className="no-print mx-auto mt-3 max-w-[46rem] text-center text-xs text-faint">Letter <span className="tabular-nums">{nf(pos + 1)}</span> of <span className="tabular-nums">{nf(sorted.length)}</span> in date order<span className="hidden lg:inline"> · use ← → to turn the page</span></p>}
           {/* passages from other works closest in wording (search by meaning); loads only near the window */}
-          <CloseInMeaning key={`m-${id}`} kind="letter" id={id} className="mx-auto mt-10 max-w-[46rem]" />
+          <CloseInMeaning key={`m-${id}`} kind="letter" id={id} className="no-print mx-auto mt-10 max-w-[46rem]" />
         </div>
 
-        <aside className={RAIL} aria-label="Connections">
+        <aside className={cn(RAIL, "no-print")} aria-label="Connections">
           {/* the letter among everything tied to it: its recipients, its place, its day, the verses it cites */}
           <ConstellationLink kind="letter" id={id} className="px-1" />
           {stub && stub.refs.length > 0 && (
@@ -454,14 +454,15 @@ function LetterBody({ text, lead }: { text: string; lead?: string | null }) {
               {first && <p>{first}</p>}
               <blockquote className="my-5 border-l-2 border-accent/60 pl-4 italic text-ink/90">
                 {b.lines.map((l, j) => (/^[[(].*[\])]$/.test(l)
-                  ? <div key={j} className="mb-3 mt-1 text-sm not-italic text-muted last:mb-0"><Inline text={l} /></div>
-                  : <div key={j}><Inline text={l} /></div>))}
+                  ? <div key={j} className="mb-3 mt-1 text-sm not-italic text-muted last:mb-0"><Inline text={l} notes /></div>
+                  : <div key={j}><Inline text={l} notes /></div>))}
               </blockquote>
             </Fragment>
           );
         }
-        if (b.kind === "lines") return <p key={i} className="leading-relaxed">{first}{b.lines.map((l, j) => <Fragment key={j}>{j > 0 && <br />}<Inline text={l} /></Fragment>)}</p>;
-        return <p key={i}>{first}<Inline text={b.lines[0]} /></p>;
+        // `notes`: a letter's asterisks are the signs of its notes, never emphasis (A12-10, @/components/RichText)
+        if (b.kind === "lines") return <p key={i} className="leading-relaxed">{first}{b.lines.map((l, j) => <Fragment key={j}>{j > 0 && <br />}<Inline text={l} notes /></Fragment>)}</p>;
+        return <p key={i}>{first}<Inline text={b.lines[0]} notes /></p>;
       })}
     </div>
   );

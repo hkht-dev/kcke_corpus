@@ -57,10 +57,12 @@ export function devanagariToIast(text: string): string {
  * Names and words of Sanskrit as they are commonly written in English, and as the texts spell them once diacritics
  * are set aside (Kṛṣṇa → krsna). The texts use the scholarly spelling almost everywhere; "Krishna", "Chaitanya" or
  * "Vrindavan" are found mostly in letters, where the spelling is the writer's (review finding A4a-07: "Krishna"
- * 3,711 results against 29,330 for "krsna"). Only whole words are looked up; a shorter form finds the longer ones
- * by itself ("vrndavan" finds vṛndāvana).
+ * 3,711 results against 29,330 for "krsna"). The search goes both ways: an everyday spelling is searched together
+ * with the texts' one, and the texts' spelling together with its most common everyday one, so that "Krishna", "krsna"
+ * and "kṛṣṇa" find the same texts. Only whole words are looked up; a shorter form finds the longer ones by itself
+ * ("vrndavan" finds vṛndāvana).
  */
-const EVERYDAY: Record<string, string> = Object.fromEntries(Object.entries({
+const LISTS: Record<string, string> = {
   krsna: "krishna krisna krishn krshna", krsnas: "krishnas", krsnaloka: "krishnaloka", krsnadasa: "krishnadas krishnadasa", radhakrsna: "radhakrishna",
   caitanya: "chaitanya chaitanyas", caritamrta: "charitamrita charitamrta", caitanyacaritamrta: "chaitanyacharitamrita", mahaprabhu: "mahaprabhu",
   vrndavana: "vrindavan vrindavana vrindaban vrindabana brindavan brindaban brindavana", vraja: "braj brij vraj", navadvipa: "navadwip navadvip nabadwip",
@@ -77,19 +79,33 @@ const EVERYDAY: Record<string, string> = Object.fromEntries(Object.entries({
   sankaracarya: "shankaracharya", canakya: "chanakya", candra: "chandra", laksmi: "lakshmi laxmi", laksmana: "lakshman lakshmana", dhrtarastra: "dhritarashtra",
   yudhisthira: "yudhishthir yudhishthira yudhistir", bhisma: "bhishma", moksa: "moksha", amrta: "amrita", smrti: "smriti", sruti: "shruti", prakrti: "prakriti",
   krpa: "kripa", ramayana: "ramayan", mahabharata: "mahabharat", nityananda: "nityanand", gauranga: "gaurang", haridasa: "haridas", kesava: "keshava keshav",
-}).flatMap(([corpus, everyday]) => everyday.split(" ").map((e) => [e, corpus])));
+};
+/** everyday spelling → the texts' spelling */
+const EVERYDAY: Record<string, string> = Object.fromEntries(Object.entries(LISTS).flatMap(([corpus, everyday]) => everyday.split(" ").filter((e) => e !== corpus).map((e) => [e, corpus])));
+/** the texts' spelling → the most common everyday spelling (the first of its list) */
+const COMMON: Record<string, string> = Object.fromEntries(Object.entries(LISTS).map(([corpus, everyday]) => [corpus, everyday.split(" ")[0]]).filter(([corpus, e]) => e !== corpus));
 /** Lower case, diacritics off, punctuation out: how a word is looked up in the table above. */
 const plainWord = (w: string) => w.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[’']s$/, "s").replace(/[^a-z0-9]/g, "");
-/** The query again with the texts' spelling of every everyday name in it ("Krishna consciousness" → "krsna consciousness"); null when there is none. */
-export function spellingsOf(text: string): string | null {
+function respell(text: string, map: Record<string, string>): string | null {
   if (/^\s*".+"\s*$/.test(text) || hasDevanagari(text)) return null;
   let changed = false;
   const out = text.trim().split(/\s+/).map((w) => {
     const parts = w.split(/-/);
-    const mapped = parts.map((p) => { const k = plainWord(p); const c = EVERYDAY[k]; if (c) { changed = true; return c; } return p; });
+    const mapped = parts.map((p) => { const k = plainWord(p); const c = map[k]; if (c) { changed = true; return c; } return p; });
     return mapped.join("-");
   });
   return changed ? out.join(" ") : null;
+}
+/** The query again with the texts' spelling of every everyday name in it ("Krishna consciousness" → "krsna consciousness"); null when there is none. */
+export function spellingsOf(text: string): string | null {
+  return respell(text, EVERYDAY);
+}
+/**
+ * The other way: the query with the everyday spelling of every name the texts spell their own way ("kṛṣṇa" →
+ * "krishna"), so that the letters and talks that write it so are found as well; null when there is none.
+ */
+export function everydayOf(text: string): string | null {
+  return respell(text, COMMON);
 }
 /**
  * A forgiving key for comparing a typed word with a head-word of the dictionary or the śloka index (review idea

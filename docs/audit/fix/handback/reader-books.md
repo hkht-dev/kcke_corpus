@@ -1,68 +1,89 @@
 # Hand-back — reader-books (Library, book contents, chapter pages, prose chapters)
 
-**Status: in progress (second builder, started 6 Dec 2026 ~05:50 UTC).** Running record — kept current while working,
-so a next builder can start from here.
+**Status: in progress — final checks (second builder, started 6 Dec 2026 ~05:50 UTC).** Running record, kept current;
+a next builder can start from here.
 
-Owns `src/features/reader/{Library,BookToc,Chapter,Prose,routes}.tsx` and the new `src/features/reader/proseText.ts`
-(pure text preparation and place helpers of the prose chapters, no React — written by the first builder).
-Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/reader-books` (`build.sh` builds into `dist/`; ports 5308/5309).
-Checks there: `check_prose.mjs` (the page's own text preparation over all 402 prose files: every character accounted
-for, blocks in file order, heading lines only number/title/rule; `--old orig/Prose.tsx` lists every difference from the
-code before this build), `check_dom.mjs --all` (all 402 chapter pages in a real browser against their files),
-`place_check.cjs` (addresses #p/#c/#S, typed hash, reload, Back, ← →, offer, redirects).
+Owns `src/features/reader/{Library,BookToc,Chapter,Prose,routes}.tsx` and `src/features/reader/proseText.ts` (pure text
+preparation and place helpers of the prose chapters, no React — written by the first builder, finished here).
+Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/reader-books`. The tree did not build from 06:14 (half-edited
+files of other builders: `me/Tracker.tsx` → `sync.ts`, `search/SearchPage.tsx` → `pagefind.ts`), so the checks ran on a
+**copy of the tree** in `snap/`: `sync_snap.sh` copies `src/` and, only where such a pair still disagrees, takes the
+importing file from the last save in which the two agree; `build_snap.sh` builds it into `dist/`, served on port 5308.
+Program checks there: `check_prose.mjs` (the page's own text preparation over all 402 prose files: every character
+accounted for, blocks in file order, heading lines only number/title/rule, the left-out tails), `check_dom.mjs --all`
+(all 402 chapter pages in a browser against their files), `check_passages.mjs` (#S<n> of every passage),
+`quote_check.mjs`, `key_check.mjs`, `census_check.mjs`; browser probes in `probe/`.
 
 ## Where the first builder stopped (05:36 UTC, usage limit)
 
-- Marked: nothing. In the tree (commit 22a5f58): `proseText.ts` (new) and a rewritten `Prose.tsx`:
-  - text preparation: labels of link code as the file writes them (A12-11), the nine short verses of SSR keep their
-    first line, a table of the file drawn as a table, the line-break backslash taken off; every block knows its
-    paragraph number and character span — checked over all 402 files and all 402 pages (0 failures, 05:33);
-  - addresses `#p12`, `#c3456`, `#S03` (the last asked by kg-atlas, A5a-06), the address follows the reading, the
-    position store remembers the paragraph ("Continue reading" on /books, "Resume" in a book's contents, an offer on
-    a plain visit), ← → turn chapters (A1a-29, prose part);
-  - /books counts chapters, other sections and title pages from one function `census` and says what the 402 files are
-    (A10c-03, /books part); request to index-a for the same figures in the manifest;
-  - /books/BG_FRONT_MATTER leads on to Bhagavad-gītā chapter 1 (A1a-30, prose part);
-  - a piece by another author is named as soon as books.json carries `by` / `tier` / `byNote` (A10e-01, index-a).
-- It was in the middle of the browser check of the place logic (offer, j/k, redirects, special chapters).
+Nothing marked. In the tree (commit 22a5f58): `proseText.ts` (new) and a rewritten `Prose.tsx` — labels of link code
+as the file writes them, the nine short verses of SSR keep their first line, a table drawn as a table, the line-break
+backslash off, every block with its paragraph number and span; addresses `#p12`, `#c3456`, `#S03`, the address follows
+the reading, the place remembered and offered, ← → turn chapters; /books figures from one `census`; front matter of
+the Gītā leads on to chapter 1; authorship shown once books.json carries `by`. It was in the middle of the browser
+check of the place logic.
 
-## Judgement of the first builder's change (05:50–06:05)
+## Judgement of the first builder's change
 
-Sound; kept and finished. `check_prose.mjs` over all 402 files: 0 account / order / heading-line failures, 18 files
-differ from the code before this build, each for a reason named in A12-11. `check_dom.mjs --all` (05:53 build): all
-402 pages in the browser, 0 text failures, 0 id failures, 0 console errors. `place_check.cjs`: #p / #c / #S, typed
-hash, reload, Back, ← →, offer, dismiss, j / k, redirects, special chapters all as intended. Two faults found and fixed:
-`/read` listed a prose place as a broken chip (`/read/b:POP/…#v-p25`) — Library.tsx now lists verse chapters only; and
-`/books/POP/POY_CH04`, `/books/POP/NOPE` asked for a file that does not exist (404 in the console) — the chapter file is
-now asked for at once only when the stem begins with the book's code.
+Sound; kept and finished. `check_prose.mjs` over all 402 files: 0 account / order / heading-line failures; each
+difference from the code before this build has a reason named in A12-11. `check_dom.mjs --all` (05:53 build): all 402
+pages, 0 text failures, 0 id failures, 0 console errors. Two faults found and fixed: `/read` listed a prose place as a
+broken chip (Library.tsx now lists verse chapters only), and `/books/POP/POY_CH04` asked for a file that does not exist
+(the file is now asked for at once only when the stem begins with the book's code).
 
 ## Findings
 
 | finding | status | note |
 |---|---|---|
-| A12-11 | fixed (06:00) | proseText.ts / Prose.tsx; checked over all 402 files and pages |
+| A12-11 | fixed | proseText.ts / Prose.tsx; all 402 files by program and all 402 pages in the browser |
+| A1a-07 | fixed | wrong book / letter case / unpadded number put right; "Chapter not found", "Book not found" |
+| A1a-17 | fixed | address follows the reading; typed hash; grid jump; grouped verse; no stale write over a new address |
+| A1a-29 | fixed | one way through a book: address, memory, offer, ← → on verse and prose chapters |
+| A1a-30 | fixed | "Before the chapters" on /read/BG; BG_1 Previous = Introduction; front matter leads on |
+| A9b-09 | fixed | grid tint capped at 0.5, numbers in --ink: ≥ 4.92:1 in all three themes |
+| A1a-22 | partly | heat map a picture on phones, verse labels and bookmark 44 px; verse page left to reader-verse (request) |
+| A10c-03 | partly | /books, contents, /read, Home, Explore on one count; left: index rebuild (index-a), About (provenance, request) |
 
-## In progress (06:16)
+## Requests
 
-- Chapter.tsx (A1a-07 address correction + not found, A1a-17 / A1a-29 address follows the reading, hash changes, grouped
-  verses, ← →; A9b-09 grid tint capped at 0.5 and numbers in --ink; A1a-22 verse label 44 px on phones; A1a-30
-  "Previous: Introduction" on BG_1), BookToc.tsx (A1a-07 /read/bg, Book not found; A1a-22 heat map a picture on
-  phones; A1a-30 "Before the chapters"), Library.tsx (A10c-03 card figure, Continue reading) — written, type-check
-  clean; being built and checked in the browser (scratch `probe/chapter.cjs`).
-- Behaviour tests written: `scripts/qa/flows/audit-reader-books.mjs` (9 flows) — not yet run.
+Written:
+- `requests/index-a--reader-books--A10c-03.md` (first builder) — ported into the generator by index-a, not yet run.
+- `requests/reader-verse--reader-books--A1a-22.md` — the verse page's small targets.
+- `requests/provenance--reader-books--A10c-03.md` — About's tile counts files; label it, give chapters beside it.
 
-## Left
+Received and answered (answer at the end of each file):
+- `reader-books--kg-atlas--A5a-06.md` — done: `#S<n>` read and marked (1,145 passages checked; all found).
+- `reader-books--timeplace-places--A3b-17.md` — done: a book's contents offer its reading plan (`bookJourneySlug`,
+  `scripturePlanSlug` of journeys/definitions.ts): /books/<code>, /read/BG, /read/ISO/ISO, /read/NOI/NOI.
+- `reader-books--shared-build--A12-06.md` — done: a last paragraph that is only another chapter's heading is left out
+  and said under the text (exactly the nine files BBD_CH01–04, EKC_CH01–05).
+- `reader-books--upstream--A1a-15.md` — waits: `public/index/source_notes.json` and `useSourceNotes()` do not exist
+  yet; the three lines it needs in Prose.tsx are written in the answer.
 
-A10c-03, A9b-09, A1a-07, A1a-17, A1a-22, A1a-30, A1a-29 to check and mark; requests in: A5a-06 (kg-atlas: works,
-answer to write), A3b-17 (timeplace-places: waits for `bookJourneySlug` in journeys/definitions.ts).
+## Foreign files touched (small exact edits)
 
-## Foreign files touched
+- `src/lib/data.ts` (shared-text): `useBooks(on = true)` — a page can skip books.json when it does not need it.
+- `src/components/BookmarkButton.tsx` (shared-text): `max-sm:h-11` → `max-sm:h-[46px]` (the button inside the
+  bordered pill is then 44 px).
+- `src/features/home/Home.tsx` (home-journeys-network), `src/features/explore/ExploreHub.tsx` (explore):
+  "Book chapters" reads `manifest.prose?.chapters ?? counts.bookChapters` (three expressions).
 
-- `src/lib/data.ts` (shared-text): `useBooks(on = true)` — one line, so a page can skip books.json when it does not
-  need it (the Gītā's first chapter and its contents page ask for it; other chapters do not).
+## Behaviour tests
 
-## Requests written
+`scripts/qa/flows/audit-reader-books.mjs` (9 flows): audit-prose-text, audit-prose-place, audit-continue-reading,
+audit-chapter-address, audit-chapter-hash, audit-front-matter, audit-verse-grid-contrast, audit-prose-figures,
+audit-phone-targets. Run with the existing 1.4-position, 11.7-library, 2.3-drawer-purport: 12/12 pass (06:46 build).
 
-- `requests/index-a--reader-books--A10c-03.md` (first builder): one set of prose-book figures in the manifest.
+## Left (for the coordinator)
+
+- After index-a's real run: check Home and Explore show 334 book chapters; A10c-03 closes when provenance has
+  changed About (request above). If books.json then carries `by` / `tier` / `byNote` (A10e-01, index-a), the chapter
+  page names the author and shows the corrected tier, and the book's contents show "by …" — written, not yet seen
+  with real data (books.json still from 18:56 yesterday).
+- A1a-15 note once `source_notes.json` and `useSourceNotes()` exist (answer in its request file).
+- A1a-22 verse-page part (reader-verse).
 
 ## Not checked
+
+- The authorship display (A10e-01) with real data: books.json has no `by` yet.
+- Safari's limit on `history.replaceState` calls (the code tolerates a refused call; not run in Safari).

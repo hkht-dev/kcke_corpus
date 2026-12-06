@@ -31,24 +31,34 @@ Three things follow:
 The order of a release:
 
 ```
-pushed commit → export → type-check → build → smoke test → behaviour tests (flows)
+pushed commit → sync guard → export → type-check (and the globe module) → build → links → fidelity
+              → smoke test → looks (light and sepia, desktop and phone) → behaviour tests (desktop, then phone)
               → sync onto the Lovable clone, pinned to the data commit → build and type-check there
               → the lock on that build: server checks, then a real browser
-              → commit + push the Lovable clone → publish in Lovable → check from outside
+              → commit + push the Lovable clone (the run's record: WORK_DIR/release.json)
+              → publish in Lovable → check from outside (scripts/ops/verify_live.sh) → record (releases/<n>.json)
 ```
+
+The tests that run are those **of the released commit** (`TESTS_FROM=commit`, section 3): its smoke list, its
+behaviour tests, its checks — so an earlier commit can be released again with the tests it was made with
+(section 5a).
 
 ## 2. Prerequisites
 
 | You need | Detail |
 | --- | --- |
-| this repository | on the branch you release from, with an upstream branch; `npm install` done; the five data folders in place (they are part of the repository) |
-| the Lovable clone | a separate clone outside this repository, on the branch Lovable publishes from (`main`), which you may push to; `bun install` done there |
+| this repository | on the branch you release from, with an upstream branch; `npm install` done; the five data folders in place (they are part of the repository); deep enough to hold the newest data commit — a shallow clone whose edge is that commit stops the release ("too shallow to find the data commit"; `git fetch --deepen=500`) |
+| the Lovable clone | a separate clone outside this repository, on the branch Lovable publishes from (`main` — the release stops on any other branch unless `LOVABLE_BRANCH` names it), which you may push to; `bun install` done there |
 | `node` | version 22 was used |
 | `bun` (it brings `bunx`) | builds and type-checks the Lovable clone; version 1.4 was used |
 | `git`, `curl`, `tar`, `bash` | the scripts are written for bash 3.2 and later; they have been run on Linux with bash 5.2 only |
+| `python3` | the sync guard, the links check, the run's record (standard library only) |
 | Playwright with Chromium | for the smoke test and the browser suites. It is not a dependency of the site: Node must be able to find the package `playwright` from this repository, and Playwright's Chromium must be installed. On the build machine it is installed once for all projects and found through `NODE_PATH`. One way to get the same (not tried on this machine): `npm install -g playwright`, `npx playwright install chromium`, `export NODE_PATH="$(npm root -g)"` |
 | five free local ports | `PORT_BASE` to `PORT_BASE + 4`, by default 4850–4854 |
-| about three minutes, 50 MB | for a full run and its work folder |
+| time and space | each stage prints its time. On the build machine under the audit build's load (load average 50–70 on four processors) a full run took TIME_FULL, most of it the behaviour tests at two sizes; the work folder holds about SPACE_FULL |
+
+`bash scripts/ops/doctor.sh` checks all of this — and the network, the live deployment and the hand-over —
+without changing anything, and prints the repair for each item that is not ready.
 
 No key, token or address of the real site is needed, and none may be put into these scripts. The tests run with
 made-up values (`pk_test`, `test-service-role-key-…`, people at `*.invalid` addresses).
@@ -66,6 +76,9 @@ LOVABLE_DIR=../v-atlas npm run release -- "feat: what this release brings"
 
 # A certain pushed commit instead of the head of the pushed branch
 LOVABLE_DIR=../v-atlas bash scripts/release/release.sh "fix: what it brings" 3e0195e
+
+# Going back to an earlier release: its app commit again, with that commit's own tests (section 5a)
+LOVABLE_DIR=../v-atlas bash scripts/release/release.sh "revert: back to release 13" <app commit of release 13>
 
 # Only the lock in a real browser, on the Lovable clone as it is now (about 80 seconds)
 LOVABLE_DIR=../v-atlas npm run test:lock
@@ -105,6 +118,18 @@ Settings, all optional except the first:
 | `DATA_ORIGIN` | a server the script starts and stops itself | where the harness reads the data files during the lock tests: any address that serves `/index`, `/corpus`, `/kg` and `/pagefind` |
 | `COMMIT_TRAILER` | none | extra lines for the end of the commit message in the Lovable repository |
 | `SMOKE_CONCURRENCY` | `3` | how many pages the smoke test opens at once |
+| `LOVABLE_BRANCH` | `main` | the branch Lovable builds; the clone must be on it |
+| `TESTS_FROM` | `commit` | `commit`: the tests (`scripts/qa`) of the released commit, run against this repository's data folders — an earlier commit is tested with its own address list and flows. `tree`: the tests of the working folder (when an earlier commit's own tests are broken) |
+| `LINKS` | `1` | `0` skips the links check (say why in the release notes) |
+| `FIDELITY` | `1` | `0` skips the fidelity checks (say why in the release notes) |
+| `FIDELITY_SKIP` | none | names of fidelity checks not to run, e.g. `"letters songs"` while a page fault they report is being fixed; the others still run (say why) |
+| `SMOKE_LOOKS` | `light,sepia` | the themes of the looks pass; `0` skips it (say why) |
+| `SMOKE_LOOKS_ONLY` | the reading pages and lists | the addresses of the looks pass (prefixes, as `smoke.mjs --only`) |
+| `FLOWS` | `1` | `0` skips the behaviour tests (say why) |
+| `FLOWS_MOBILE` | `1` | `0` skips their phone-sized run (say why) |
+| `FLOWS_FAIL_ON_FLAKY` | `0` | `1`: a flow that failed once and passed on its retry stops the release |
+| `FLOWS_CONSOLE` | — | `note`: console errors and failed requests do not fail a flow — only for a release that must go out despite a logged error (say why) |
+| `EXTRA_CHECKS` | `doclint` | further checks by name: `design` (the design rules against their baseline), `strict` (the stricter type check against its baseline), `doclint` (what the guides contradict; reports, never stops), `phone` (76 pages at 375 px), `budgets` (speed budgets; sensitive to the machine's load), `a11y` (axe-core and a Tab walk; needs axe-core) |
 
 The commit in the Lovable repository carries your message and the line
 `Synced from <owner>/kcke_corpus@<app commit> (data <data commit>).`
@@ -115,11 +140,20 @@ The work folder (safe to delete when no run is using it):
 WORK_DIR/
   src/            the exported commit, without the data folders
   dist/           its production build
-  smoke/          report.json of the smoke test
+  tests/          the tests of the commit (TESTS_FROM=commit): its scripts/qa copied, every other file of the
+                  commit linked, and this repository's data folders linked in
+  links/          map.json: what links to what, what nothing links to, every broken reference
+  fidelity/       one folder of reports per fidelity check
+  smoke/          report.json of the smoke test;  smoke-looks/  the same for the looks pass
+  flows/          report.json, summary.txt and screenshots of failures, desktop;  flows-mobile/  the same, phone
   lovable-copy/   the copy of the Lovable tree that is built against the mock login backend
-  logs/           one log per step (tsc.log, build.log, smoke.log, sync.log, lovable-build.log, lovable-tsc.log,
-                  server-lock.log, locktest.log, e2e_lock.log, e2e_lock_nocookie.log, push.log, the servers' logs)
+  logs/           one log per step (sync-guard.log, tsc.log, globe-check.log, build.log, links.log,
+                  fidelity-<name>.log, check-<name>.log, smoke.log, smoke-looks.log, flows-desktop.log,
+                  flows-mobile.log, sync.log, lovable-build.log, lovable-tsc.log, server-lock.log, locktest.log,
+                  e2e_lock.log, e2e_lock_nocookie.log, push.log, the servers' logs)
   shots/          screenshots of the browser suites (1-signed-out.png … nocookie-search.png)
+  release.json    the record of a run that passed: the commits, each stage's result, what changed since the newest
+                  record in releases/ (scripts/ops/record_release.py reads it, section 5)
   lock/           exists only while a run is using this folder
 ```
 
@@ -133,11 +167,15 @@ The release stops at the first stage that fails.
 
 | Stage | It proves | It does not prove |
 | --- | --- | --- |
+| sync guard | the newest source sync removed no texts and raised no watched count of the coverage index — or someone looked and wrote `sync-ack <source commit>` in the HANDOFF.md session log (`scripts/changelog.py check`, read-only) | that the synced texts are right: only what a sync is not expected to do is watched |
 | export | the commit is on the pushed branch, and everything the build needs is in it. The export is the whole commit without the five data folders, so a file that exists only in your working folder is missing here | anything about the data: it is not exported |
-| typecheck | `tsc --noEmit` passes on the export | — |
+| typecheck | `tsc --noEmit` passes on the export; the committed globe module (`src/features/timeplace/vendor/globe-gl.js`) is made from the installed globe packages (`scripts/vendor/globe_gl.mjs --check`) | — |
 | build | the production build of the export succeeds (`vite build`, without prerendering) | this is the plain app of this repository, not the bundle Lovable serves |
-| smoke | every address in the list of `scripts/qa/smoke.mjs` (74 with today's data) opens in Chromium: no page error, no console error, no failed request, no error page, no "not found", text on the page, no sideways scroll | the lock and sign-in (the plain build has neither); other browsers, phones, the light and sepia themes; the look of a page |
-| flows | the behaviour tests of `scripts/qa/flows.mjs` (49 flows over 48 tracker rows) pass on the same server: switches, keys, deep links, Back, lists that narrow, a bookmark and a highlight that survive a reload, numbers that match the index files. A flow that fails is run once more; passing on the retry is reported as flaky and does not stop the release. `FLOWS=0` skips the stage (say why in the release notes); `FLOWS_MOBILE=1` adds a phone-sized run (≈ 1 min) | the lock and sign-in; WebGL and canvas pictures (globe, constellation, galaxy); offline reading; other browsers; the look of a page |
+| links | every reference in the data leads to something that exists — talks, letters, verses and segments named by the indexes; the knowledge layer's sources, claims and concepts; people, places, days, songs (`scripts/qa/links.py`, about 800,000 references, no browser, under a minute). It writes the map of what links to what (`WORK_DIR/links/map.json`) | a link drawn by the app's own code (a route that does not exist); concept chips of an older digest without the `rec` mark (counted as not checked) |
+| fidelity | every check in `scripts/qa/fidelity/` passes: the text a page shows is the text of the source file, word for word (section 6) | texts no check covers yet |
+| smoke | every address of `scripts/qa/smoke.mjs --list` (fixed addresses and ids taken from the indexes, so the number follows the data) opens in Chromium, dark theme, desktop: no page error, no console error, no failed request, no error page, no "not found", text on the page, no sideways scroll | the lock and sign-in (the plain build has neither); other browsers; the look of a page |
+| looks | the reading pages and the lists (`SMOKE_LOOKS_ONLY`) pass the same test in the light and sepia themes, at desktop and at phone width | that a theme looks right — only that nothing breaks in it |
+| flows | every flow of `scripts/qa/flows/` (`flows.mjs --list`) passes on the same server, at desktop size and then at phone size: switches, keys, deep links, Back, lists that narrow, a bookmark and a highlight that survive a reload, numbers that match the index files. A console error or a failed request fails a flow. A flow that fails is run once more; one that passes then is *flaky*: named in the RESULT line and in `release.json`, and it stops the release only with `FLOWS_FAIL_ON_FLAKY=1`. On the phone, flows that need a keyboard or a mouse are skipped | the lock and sign-in; WebGL and canvas pictures (globe, constellation, galaxy); offline reading; other browsers; the look of a page |
 | sync | Lovable's own new commits are in the clone (`git pull --ff-only`), and the overlay of the exported commit applies: the files it replaces are still the ones it knows, the dependencies merge, the data commit is recorded | — |
 | lovable build | the tree that will be pushed builds with `bunx vite build`, with the clone's own `.env` | Lovable's own build: Lovable builds the pushed commit again when you publish |
 | lovable typecheck | `bunx tsc --noEmit` passes in the clone (Lovable's build does not run it) | — |
@@ -159,9 +197,11 @@ run on the same source, built for the mock.
 2. **The server bundle runs under Node** through `scripts/release/harness.mjs`, not on Lovable's servers. Their
    cache, their compression and whatever else they add are not part of the test.
 3. **The data comes from your working folder**, through `scripts/qa/serve.mjs`, not from GitHub at the recorded
-   commit. The script tells you when the two differ. The path through GitHub (a missing file, a token, the rate
+   commit — also for the tests of an earlier commit. The script tells you when the two differ. The path through GitHub (a missing file, a token, the rate
    limit) is not exercised.
-4. **One browser:** headless Chromium, desktop size, dark theme, plus one check at phone size.
+4. **One browser:** headless Chromium. The smoke test runs in the dark theme at desktop size, the looks pass in
+   light and sepia at desktop and phone width, the behaviour tests at desktop and phone size. A real phone, touch,
+   and other browsers are not tested.
 5. **No waiting:** a pass lives 15 minutes; no test waits for one to run out.
 6. **Publishing** is not tested at all. Section 5 is the test.
 
@@ -173,7 +213,20 @@ run on the same source, built for the mock.
 2. Open the project in Lovable and wait until it shows the commit you pushed.
 3. Publish it. Lovable builds the pushed commit itself and names the deployment with an id. A publication that has
    been started is not yet a site that has changed.
-4. From any machine, without signing in:
+4. From this repository, without signing in:
+
+```sh
+VERIFY_JSON=/tmp/verify.json bash scripts/ops/verify_live.sh <id of the new deployment, or its first characters>
+bash scripts/ops/verify_live.sh -          # no waiting: whatever is live now (the outside watch runs this)
+```
+
+It waits up to 12 minutes until the site sends that id in `x-deployment-id`, then checks — and every check decides
+the result: the home page and a deep link answer 200 with `x-robots-tag: noindex`; the session endpoint says
+`enforced`, `ready` and not `valid`; ten data paths and a `HEAD` answer 401; the page head, the link preview and the
+install manifest carry only the fixed wording; robots.txt keeps crawlers out of the data folders; and it notes whether
+the data repository on GitHub answers an anonymous request (public today, the owner's decision; `PRIVATE_REPO=1`
+makes it a failure). Last line `RESULT: live and locked (<id>)`, exit 0; `RESULT: CHECK FAILED — …`, exit 1; exit 2
+when the site does not answer. By hand, the three that matter most:
 
 ```sh
 curl -sI https://<site>/ | grep -i x-deployment-id
@@ -193,15 +246,58 @@ curl -i https://<site>/index/manifest.json
 5. Then in a browser, signed in as an approved reader: the home page, a verse with a hard reload, a search. In the
    network panel a data file answers `200` with `x-data-ref:` and the first 12 characters of the data commit that
    the release printed. The full list is in `docs/LOVABLE_SUPABASE.md`, section 11.
+   **What only the real host can show** (compression at the edge, a 304 for a repeated request, the edge cache, the
+   data pin): paste `scripts/ops/edge_check.js` into the browser console on the site, signed in. It prints a table
+   for three data files; keep it in the release notes. First result: not yet run (it needs an approved reader).
+6. **Record the release**: `python3 scripts/ops/record_release.py <file.json>` with the fields its header lists, and
+   `"release_json": "<WORK_DIR>/release.json"`, `"verify_json": "/tmp/verify.json"` — it fills the commits and the
+   checks from the run's own record, rewrites HANDOFF.md §5, the tracker's and the status report's release lines, and
+   writes `releases/<n>.json`. Saving that file starts the app checks on GitHub (section 6, "On GitHub").
 
-To go back to an earlier state, release the earlier commit: `release.sh "<message>" <commit>`. The tests are today's:
-an address that was added to the smoke list after that commit will be reported as missing.
+**The outside watch.** `.github/workflows/live-watch.yml` runs `verify_live.sh -` on GitHub every two hours, and once a
+day also a real browser as a signed-out visitor (`scripts/qa/liveprobe.cjs`: only the sign-in page, no data request,
+no console error, at 1440 and 375 px). It needs no secret and sends no pass. A failed run is the alarm: GitHub marks
+it red and notifies the person who last changed its schedule. Run it by hand: Actions → Live watch → Run workflow.
+
+### 5a. Going back to an earlier release
+
+When a release is wrong and the earlier one was right:
+
+1. **Find the earlier release's app commit**: `releases/<n>.json` (`"app"`), HANDOFF.md §5 ("Earlier releases"),
+   or the Lovable repository's history — every release commit says `Synced from <owner>/kcke_corpus@<app commit>
+   (data <data commit>)`: `git -C ../v-atlas log --grep 'Synced from' -5 --format='%h %ad %s%n  %b'`.
+2. **Release it again**: `LOVABLE_DIR=../v-atlas bash scripts/release/release.sh "revert: back to release <n>"
+   <app commit>`. Every stage runs with the tests of that commit (`TESTS_FROM=commit`), so addresses and flows added
+   since are not looked for. The data pin goes back with it: the newest data commit up to that app commit. The
+   release is a new commit in the Lovable repository on top of the wrong one — history is never rewritten there.
+3. **Publish and check** as above (section 5), and record it.
+
+What does **not** go back: the database (migrations in `supabase/migrations/` that Lovable applied stay applied; an
+older app must work with them — check the migrations made since before you go back), the readers' own data (approvals,
+bookmarks, notes on their devices), and whatever the readers' browsers keep until they load the site again. Lovable's
+own version history in its editor has not been tried for this; the release above is the tested way.
+Rehearsed on 6 Dec 2026 with `PUSH=0`: REHEARSAL_BACK
 
 ## 6. The checks
 
-**Smoke test** — `scripts/qa/smoke.mjs`, 74 addresses with today's data. The fixed addresses are in `ROUTES` in
+**Smoke test** — `scripts/qa/smoke.mjs`; `--list` prints its addresses. The fixed addresses are in `ROUTES` in
 that file; the ids for a talk, a letter, a person, a place, a song and so on are taken from the indexes, so the
-number can change with the data.
+number changes with the data.
+
+**Links** — `scripts/qa/links.py` reads the data only (no build, no browser): for every kind of reference — a talk's
+verses and place and speaker, a letter's verses and recipient, a cross-reference to a segment of a talk, a day's
+items, a journey's places, the network's links, a song's books, the knowledge layer's sources, claims, related
+concepts and the questions asked — it checks that the thing named exists, and writes the map of what links to what
+and what nothing links to (`--out`, default `$TMPDIR/vani-links/map.json`). A broken reference that is a known
+fault of the source goes into `scripts/qa/links_known.json` with the finding that fixes it; it is then reported as
+known and does not stop the release. `scripts/ops/sync_source.sh` runs it after every source sync.
+
+**Fidelity** — every top-level `scripts/qa/fidelity/*.mjs`, `*.cjs` or `*.py` whose name does not start with `_`
+(helpers and lists: `_lib.mjs`, `known.json`) is run with no arguments from the test folder, one after another;
+`FIDELITY_OUT` names a folder of its own for its reports. Exit 0 = the texts match (known faults of the source
+aside), 1 = a new difference, 2 = could not run; its last line is its summary and goes into the RESULT line. The
+checks draw the app's own page components and compare their text with the stage 3 files, word for word (letters,
+prose chapters, songs, verses; talks when they are added).
 
 **Server lock** — `scripts/release/test_server_lock.sh`, 56 checks.
 
@@ -244,10 +340,10 @@ the cookie, as an embedded preview does when the browser refuses third-party coo
 ### Behaviour tests
 
 `scripts/qa/flows.mjs` (`npm run test:flows`) uses the features the way a reader would and reports pass or fail for
-each row of `docs/FEATURE_TRACKER.md` it covers: 49 flows over 48 rows (`--list` names them). Like the smoke
-test it runs Chromium against a production build served next to the data by `scripts/qa/serve.mjs`; each flow has a
-fresh browser with nothing saved; three run at a time. About one minute on the build machine, two when it is busy.
-**It is not a stage of `release.sh` yet.**
+each row of `docs/FEATURE_TRACKER.md` it covers (`--list` names the flows and their rows). Like the smoke test it
+runs Chromium against a production build served next to the data by `scripts/qa/serve.mjs`; each flow has a fresh
+browser with nothing saved; three run at a time. Its waits stretch by themselves with the machine's load (the header
+says `waits ×N`; `--slow 1` keeps them as written).
 
 ```bash
 # against a build: the suite starts scripts/qa/serve.mjs on port 4825 (--port) and stops it afterwards
@@ -264,23 +360,36 @@ A flow checks behaviour, not looks: a number on the screen equals the number in 
 counted once per recording), a choice survives a reload and Back/Forward, a link opens what it names, something saved
 on the device is still there after a reload. Ids — the verse, talk, letter, person, day, song, concept — are taken
 from `public/index` and `public/kg` when the suite starts, so the flows follow the data. A failed flow is run once more
-in a fresh browser (`--retries`); one that passes then is reported as *flaky*, not failed.
+in a fresh browser (`--retries`); one that passes then is reported as *flaky*, not failed (`--fail-on-flaky` makes it
+fail). A console error or a request answered with 4xx/5xx fails a flow, unless the flow declares it;
+`FLOWS_CONSOLE=note` turns them back into notes.
 
 Written to `--out` (default `$TMPDIR/vani-flows`): `report.json` (per flow: pass, fail, flaky or skip, the steps, the
 expectation that failed with what was found instead and the file that probably holds the fault, timings, notes),
-`summary.txt`, and `shots/<flow>.png` for each failure. The last line printed is `49/49 flows passed in 0m 53s → …`.
+`summary.txt`, and `shots/<flow>.png` for each failure. The last line printed is `<passed>/<run> flows passed[, N
+flaky (ids)] in Mm SSs → …`.
 Exit code 0 when every flow passed (skips allowed), 1 when a flow failed, 2 when the suite could not run (no build,
 port taken, a locked site — the suite needs a plain build).
 
 Not covered, and why: the lock and sign-in (the lock suites above); the 3D globe, the constellation and the concept
 galaxy (WebGL and canvas pictures without anything a test can read); offline reading and installing (needs the service
-worker, which the suite blocks); meaning search (being built); link previews and pre-rendered pages (not in a QA
-build). To add a flow: an entry `{ id, rows, title, run(t) }` in the file of its section under `scripts/qa/flows/`,
+worker, which the suite blocks); link previews and pre-rendered pages (not in a QA build). To add a flow: an entry `{ id, rows, title, run(t) }` in the file of its section under `scripts/qa/flows/`,
 the ids it needs in `scripts/qa/flows/ids.mjs`.
 
-Since 5 Dec 2026 (23:4x) it is a release stage: `release.sh` runs it right after the smoke test, on the same server,
-and stops on exit code 1 (a flow failed twice) or 2 (the suite could not run). Report: `WORK_DIR/flows/report.json`,
-log: `WORK_DIR/logs/flows-desktop.log`.
+It is a release stage (since 5 Dec 2026, at phone size too since 6 Dec): `release.sh` runs it right after the smoke
+test and the looks pass, on the same server, and stops on exit code 1 (a flow failed twice) or 2 (the suite could
+not run). Reports: `WORK_DIR/flows/report.json`, `WORK_DIR/flows-mobile/report.json`; logs:
+`WORK_DIR/logs/flows-desktop.log`, `flows-mobile.log`.
+
+### On GitHub
+
+`.github/workflows/app-checks.yml` runs the checks that need neither the Lovable clone nor the lock harness on
+GitHub's machines: the sync guard, type check, globe module, build, links and fidelity (job "code", without the
+6 GB stage-4 mirror), then the smoke test, the looks pass and the behaviour tests at both sizes (job "browser", the
+whole tree). Not on every push — the working branch takes a save every ten minutes: it runs when a save adds a
+release record (`releases/<n>.json`) and by hand (Actions → App checks → Run workflow, where the browser job can be
+left out). It uses no secret. Reports are the run's artifacts (14 days). Unit tests and a lint step are not there
+yet: they need a test runner and ESLint, which are not dependencies of this repository (the owner's decision).
 
 ## 7. Adding a check
 
@@ -322,7 +431,9 @@ Rules that come from what went wrong before:
 
 A new kind of person: `USERS` in `mock_login_backend.mjs` (and in `e2e_lock.cjs`). A new address for the smoke
 test: `ROUTES` in `scripts/qa/smoke.mjs`. A new stage: follow the others in `release.sh` — `stage`, a step with its
-own log, `die` with the log's path — and add it to the list in its first comment and to section 4.
+own log, `die` with the log's path — add it to the list in its first comment and to section 4, and to
+`.github/workflows/app-checks.yml` if it needs no Lovable clone. A check that is a script of its own: run it from
+`$QA` (the tests of the commit), find the repository from the script's own place, write only into `WORK_DIR`.
 
 To work on checks without building every time, start the pieces by hand as `scripts/release/harness.env.example`
 describes, then run `BASE=http://127.0.0.1:4853 bash scripts/release/test_server_lock.sh`. Start a fresh mock
@@ -346,7 +457,14 @@ Look at the `RESULT:` line first, then at the log it names.
 | `is not on the pushed branch` / `has no upstream branch` | the commit is not pushed, or the branch has never been pushed | push; or name the branch with `UPSTREAM=<remote>/<branch>` |
 | `could not fast-forward` | the Lovable clone has commits of its own that are not on its remote, or local changes in the way | look at `git status` and `git log` there; never rebase or force-push that repository |
 | `lovable/apply_overlay.sh stopped` | usually: Lovable changed one of the files the overlay replaces | `docs/LOVABLE_DEPLOY.md`, section 1, "Safety rules" |
-| `the smoke test failed: 73 of 74 addresses passed` | one address has an error | the lines above the result name it; `WORK_DIR/smoke/report.json` has the details. One address alone: `node scripts/qa/smoke.mjs --base <address> --only /verse` against a running copy |
+| `the sync guard stops the release` | the newest source sync removed texts, or a watched count of the coverage index rose (the lines above say which) | look at it (`public/index/changelog*.json`); then write `sync-ack <source commit>` in the HANDOFF.md session-log entry that says what was looked at, and run again |
+| `… is on branch …, but Lovable builds main` | the Lovable clone is on another branch (a cloud session starts it on its own branch) | HANDOFF.md §3 step 1, "Branches"; or `LOVABLE_BRANCH=<branch>` if that is really meant |
+| `too shallow to find the data commit` | the clone's history ends at the newest data commit, so the pin cannot be trusted | `git fetch --deepen=500` (or `--unshallow`) |
+| `the globe module … is not made from the installed globe packages` | a globe package was upgraded and `src/features/timeplace/vendor/globe-gl.js` was not made again | `node scripts/vendor/globe_gl.mjs`, commit, push, release again |
+| `the links check failed` | a reference in the data names something that does not exist (a renamed or withdrawn id) | the lines above and `WORK_DIR/links/map.json` (`broken`) name it; repair the generator; a fault of the source goes into `scripts/qa/links_known.json` with its finding |
+| `the fidelity check <name> failed` | the page shows a text that differs from the source file | `WORK_DIR/fidelity/<name>/report.json`; a page fault is fixed in the page; until then `FIDELITY_SKIP=<name>`, with the reason in the release notes |
+| a flow is `FLAKY` in the RESULT line | it failed once and passed on its retry — a timing-sensitive test, or a fault that shows only sometimes | look at `WORK_DIR/flows*/report.json` before the next release; run it alone with `--only <id>` |
+| `the smoke test failed: N of M pages passed` | one address has an error | the lines above the result name it; `WORK_DIR/smoke/report.json` has the details. One address alone: `node scripts/qa/smoke.mjs --base <address> --only /verse` against a running copy |
 | the same, with `"notFound":true` for a page that plainly shows its own heading | seen once (`/knowledge/instructions`), not seen again in four repeats. The likely cause: the smoke test takes words such as "404" in the first lines of a page for the "not found" page, and a page that shows an entry chosen at random can contain them (talks of April 1974 have names that begin with `7404`) | run again. If it comes back, the cure belongs in `scripts/qa/smoke.mjs`: recognise the "not found" page by a mark of its own, not by words in the text |
 | `is made in … but could not be pushed` | the commit exists in the Lovable clone; the push failed four times | run the release again — it tests what is there and pushes it — or push by hand with the command in the message |
 | `Playwright cannot start Chromium` | Playwright or its browser is not installed where Node finds it | section 2 |
@@ -365,5 +483,14 @@ Look at the `RESULT:` line first, then at the log it names.
 | `scripts/release/harness.env.example` | the test values, and how to start the pieces by hand |
 | `scripts/release/lib.sh` | what the three shell scripts share: settings, ports, starting and stopping processes, the lock on the work folder |
 | `scripts/qa/serve.mjs`, `scripts/qa/smoke.mjs` | the server for a build next to the data, and the smoke test |
+| `scripts/qa/links.py`, `scripts/qa/links_known.json` | the links check, and the known faults of the source it reports as known |
+| `scripts/qa/fidelity/` | the fidelity checks (section 6) |
+| `scripts/changelog.py check` | the sync guard |
+| `scripts/vendor/globe_gl.mjs --check` | is the committed globe module made from the installed packages? |
+| `scripts/ops/verify_live.sh`, `scripts/qa/liveprobe.cjs` | the check from outside, and the signed-out real browser |
+| `scripts/ops/edge_check.js` | pasted into the browser console, signed in: what only the real host shows (section 5) |
+| `scripts/ops/record_release.py`, `releases/<n>.json` | the record of each release |
+| `scripts/ops/doctor.sh`, `scripts/ops/check_handoff.py` | the read-only pre-flight of a new session, and the check that every file and command the hand-over names exists |
+| `.github/workflows/app-checks.yml`, `.github/workflows/live-watch.yml` | the checks on GitHub (section 6) and the outside watch (section 5) |
 | `scripts/qa/flows.mjs`, `scripts/qa/flows/` | the behaviour tests (`npm run test:flows`, section 6): the runner, and one file of flows per section of the feature tracker |
 | `lovable/apply_overlay.sh` | the sync (`docs/LOVABLE_DEPLOY.md`, section 1) |

@@ -78,7 +78,9 @@ function Panel({ kind, id, seg, className }: KnowledgePanelProps) {
   const noun = partNoun(kind);
   const tabs = SECTIONS.filter((s) => sectionCount(view, s.key) > 0);
   const cur: SectionKey = tabs.some((t) => t.key === tab) ? tab : (tabs[0]?.key ?? "brief");
-  const ctx: SectionCtx = { kind, id, showSeg: multi && pick == null, limit: 6 };
+  // a piece somebody else wrote (a foreword, an introduction — the reviewed list scripts/overrides/authorship.json)
+  const by = typeof q.data?.by === "string" && q.data.by.trim() ? q.data.by.trim() : undefined;
+  const ctx: SectionCtx = { kind, id, showSeg: multi && pick == null, limit: 6, by };
   const bodyId = `${uid}body`, tabId = (k: string) => `${uid}tab-${k}`, panelId = `${uid}panel`;
   const dur = reduce ? 0 : 0.3;
 
@@ -122,6 +124,7 @@ function Panel({ kind, id, seg, className }: KnowledgePanelProps) {
               transition={{ duration: dur, ease: EASE }} className="overflow-hidden">
               <div className="border-t border-dashed border-line px-3.5 pb-3.5 pt-3 sm:px-4 sm:pb-4">
                 {/* the AI notice is on the bar above, in sight whether the notes are open or closed */}
+                {by && <p data-by className="mb-3 text-xs text-muted"><span className="font-semibold text-ink">By {by}</span> — not Śrīla Prabhupāda’s own words; these notes are not presented as his teaching.</p>}
                 {multi && (
                   <div className="mb-3 flex items-center gap-2">
                     <span className={cn(LABEL, "shrink-0")}>{noun}s</span>

@@ -153,8 +153,11 @@ function Highlights() {
     observer.current?.takeRecords();                      // our own <mark> edits (fallback) are not news
     painted.current = next;
     if (next.length || had) setTick((t) => t + 1);
-    // a highlight made before study notes were told apart, found inside the knowledge layer box: mark it as what it is
+    // found on its page: no longer "not found" / "imported — not yet found". And a highlight made before study notes
+    // were told apart, found inside the knowledge layer box: mark it as what it is
+    const miss = useHighlights.getState().missing;
     for (const p of next) {
+      if (p.id in miss) useHighlights.getState().setMissing(p.id, false);
       if (p.h.kind === "kg") continue;
       const host = p.range.startContainer.nodeType === 1 ? (p.range.startContainer as Element) : p.range.startContainer.parentElement;
       if (host?.closest(KG_SEL)) useHighlights.getState().update(p.id, { kind: "kg", section: null });

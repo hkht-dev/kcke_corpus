@@ -193,14 +193,18 @@ function UnitView({ kind, id, info, ready, exists = null, checking = false, note
   const has = !!q.data && !isEmptyView(all);
   const multi = parts.length > 1;
   const noun = partNoun(kind);
+  // a piece somebody else wrote (a foreword, an introduction: the reviewed list scripts/overrides/authorship.json)
+  const by = typeof q.data?.by === "string" && q.data.by.trim() ? q.data.by.trim() : undefined;
+  const byNote = by && typeof q.data?.byNote === "string" ? q.data.byNote.trim() : "";
 
-  // deep links (#part-3, #q-…): the content arrives after the navigation, so scroll to the target ourselves
+  // deep links (#part-3, #q-…, #BG_10_01_CL_006 — an item by its stage 4 id): the content arrives after the navigation,
+  // so scroll to the target ourselves; a question or an item is centred and flashed once
   useEffect(() => {
     if (!has || !ready) return;
     let hash = "";
     try { hash = decodeURIComponent(window.location.hash.slice(1)); } catch { /* malformed hash: ignore */ }
     if (!hash) return;
-    const question = hash.startsWith("q-");
+    const question = !hash.startsWith("part-");
     let flashed = false;
     const jump = () => {
       const el = document.getElementById(hash);
@@ -239,6 +243,11 @@ function UnitView({ kind, id, info, ready, exists = null, checking = false, note
       </div>
 
       {note}
+      {by && (
+        <p data-by className="mb-4 max-w-3xl rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-muted">
+          <span className="font-semibold text-ink">By {by}</span> — not Śrīla Prabhupāda’s own words, and the notes below are not presented as his teaching.{byNote ? ` ${byNote}` : ""}
+        </p>
+      )}
       <KgNotice className="mb-6" />
 
       {q.isLoading || checking ? <div className="min-h-dvh"><Loading label="Gathering the notes…" /></div>
@@ -268,7 +277,7 @@ function UnitView({ kind, id, info, ready, exists = null, checking = false, note
             )}
 
             <div className={cn("space-y-8", multi ? "mt-6" : "mt-8")}>
-              {parts.map((p, i) => <PartNotes key={p.seg ?? i} part={p} kind={kind} id={id} multi={multi} bookCode={info.bookCode} />)}
+              {parts.map((p, i) => <PartNotes key={p.seg ?? i} part={p} kind={kind} id={id} multi={multi} bookCode={info.bookCode} by={by} />)}
             </div>
 
             <footer className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-5 text-xs text-muted">
@@ -325,9 +334,9 @@ function Block({ title, n, children }: { title: string; n?: number; children: Re
 }
 
 /** Every section of one part, expanded. */
-function PartNotes({ part, kind, id, multi, bookCode }: { part: KgPart; kind: KgKind; id: string; multi: boolean; bookCode?: string }) {
+function PartNotes({ part, kind, id, multi, bookCode, by }: { part: KgPart; kind: KgKind; id: string; multi: boolean; bookCode?: string; by?: string }) {
   const v = useMemo(() => buildView([part]), [part]);
-  const ctx: SectionCtx = { kind, id, showSeg: false, limit: Infinity, anchors: true, domains: multi };   // one part: its domains are already in "At a glance"
+  const ctx: SectionCtx = { kind, id, showSeg: false, limit: Infinity, anchors: true, domains: multi, bookCode, by };   // one part: its domains are already in "At a glance"
   const noun = partNoun(kind);
   const secs = SECTIONS.filter((s) => sectionCount(v, s.key) > 0);
   const brief = secs.find((s) => s.key === "brief");

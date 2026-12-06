@@ -2,7 +2,7 @@
 import { useMemo } from "react";
 import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { BookOpen, Clock, Flame } from "lucide-react";
+import { BookOpen, Clock, Flame, Footprints } from "lucide-react";
 import { useBooks, useVerseToc } from "@/lib/data";
 import type { VerseToc } from "@/lib/types";
 import { BOOK_TITLES, to } from "@/lib/refs";
@@ -12,6 +12,7 @@ import { btn, HeatBar } from "./bits";
 import { PageSkeleton } from "./skeleton";
 import { heatBg, heatScale, loadPositions, readMinutes, useDocTitle } from "./lib";
 import { bareTitle, FRONT_MATTER, headingOnly } from "./proseText";
+import { scripturePlanSlug } from "@/features/journeys/definitions";
 
 /** /read/<book>: the book codes are written in capitals — another letter case is sent on to the book's own address;
  *  a code that names no book is said plainly. */
@@ -81,7 +82,8 @@ function HeatCells({ groups, tabbed, current, scale, onGroup, picture }: {
           {tabbed && (picture
             ? <span className={cn("label w-fit", g.key === current && "text-accent")}>{g.label}</span>
             : <button type="button" onClick={() => onGroup(g.key)} className={cn("label w-fit", g.key === current ? "text-accent" : "hover:text-ink")}>{g.label}</button>)}
-          <div className="flex flex-wrap gap-[3px]">
+          {/* a chapter link is 18 px: 6 px apart they keep a clear 24 px circle each (WCAG 2.5.8; review finding A9b-13) */}
+          <div className={cn("flex flex-wrap", picture ? "gap-[3px]" : "gap-1.5")}>
             {g.divisions.map((d) => picture
               ? <i key={d.key} className="size-4 rounded-[4px] border border-line/70" style={{ background: heatBg(scale.level(d.cites)) }} />
               : <Link key={d.key} to={to.chapter(d.key)} title={`${tabbed ? `${g.label} · ` : ""}Chapter ${d.chapter}${d.title ? ` — ${d.title}` : ""} · ${nf(d.cites)} citations`}
@@ -118,10 +120,13 @@ function Contents({ book }: { book: string }) {
   const gKey = sp.get("g") ?? groups.find((g) => g.divisions.some((d) => d.key === lastRead))?.key ?? groups[0]?.key;
   const group = groups.find((g) => g.key === gKey) ?? groups[0];
   const gMax = Math.max(0, ...(group?.divisions ?? []).map((d) => d.cites));
+  /* the reading plan of the book, where it has one (the Gītā: a chapter a day — the rule of the journeys themselves) */
+  const plan = book === "BG" ? scripturePlanSlug("BG", all.length) : null;
 
   return (
     <Page>
-      <PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: title }]} eyebrow="Table of contents" title={title} />
+      <PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: title }]} eyebrow="Table of contents" title={title}
+        lede={plan ? <Link to={to.journey(plan)} className="touch-target inline-flex items-center gap-1.5 text-accent underline-offset-4 hover:underline"><Footprints aria-hidden className="size-4 shrink-0" />Read it chapter by chapter, with your place kept: a guided journey</Link> : undefined} />
 
       <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Stat label={tabbed ? (book === "SB" ? "Cantos" : "Līlās") : "Chapters"} value={nf(tabbed ? groups.length : all.length)} sub={tabbed ? `${nf(all.length)} chapters` : undefined} />

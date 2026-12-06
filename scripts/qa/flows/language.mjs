@@ -1,7 +1,8 @@
 /* Section 5 of the feature tracker — language: the Sanskrit dictionary, the śloka index, forgiving search. */
 import { fold, heading, nf, num, until } from "./lib.mjs";
 
-const RESULTS = 'main section[aria-label="Results"] a[data-hit]';
+// the list of results: section#search-results (a tab panel named by the chosen kind tab; "Results" when none is)
+const RESULTS = 'main :is(#search-results, section[aria-label="Results"]) a[data-hit]';
 /** The "N results" figure of the search page, once the search has answered. */
 async function results(page) {
   return until(async () => {

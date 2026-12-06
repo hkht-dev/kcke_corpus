@@ -66,10 +66,22 @@ export default [
       const ids = [...new Set([afterLabel, colonLabel, t.need("letter").id].filter(Boolean))];
       for (const id of ids) {
         await t.go(`/letters/${id}`, { wait: "main [data-letter-text]" });
-        const r = raw(id);
-        const on = bare(await letterOnPage(page)), want = bare(`${r.body_text ?? ""}${r.postscript ?? ""}`);
+        const r = raw(id), text = await letterOnPage(page);
+        const on = bare(text), want = bare(`${r.body_text ?? ""}${r.postscript ?? ""}`);
         let i = 0; while (i < on.length && i < want.length && on[i] === want[i]) i++;
         t.expect(on === want, `the page of ${id} to hold its file's text, character for character`, `first difference after “…${want.slice(Math.max(0, i - 30), i)}”: file “${want.slice(i, i + 20)}”, page “${on.slice(i, i + 20)}”`, LETTER);
+        // the postscript's label and its first word are two words in the page's text (copy, screen reader, find), not
+        // "P.S.Also" (a margin is not a space) — the whole corpus is checked so by scripts/qa/fidelity/letters.mjs
+        const ps = parseLetter(r);
+        if (ps.psLabel && ps.postscript) {
+          const head = (await page.evaluate(() => {
+            const el = document.querySelector('main [data-letter-text] section[aria-label="Postscript"]')?.cloneNode(true);
+            if (!el) return "";
+            for (const x of el.querySelectorAll("[data-added], .sr-only")) x.remove();
+            return el.textContent;
+          })).trimStart();
+          t.expect(head.startsWith(ps.psLabel) && /\s/.test(head[ps.psLabel.length] ?? ""), `the postscript to open with “${ps.psLabel}” and a space in the page's text`, `“${head.slice(0, ps.psLabel.length + 12)}”`, LETTER);
+        }
       }
     },
   },
@@ -195,7 +207,8 @@ export default [
     async run(t) {
       const { page } = t; const p = t.need("person");
       await t.go(`/people/${p.slug}`, { wait: `main a[href="/constellation/person/${p.slug}"]` });
-      const net = page.locator(`main a[href="/people/network?p=${encodeURIComponent(p.slug)}"]`);
+      // the link under the person's heading (the card "Most often in the same talks" may lead to the same address)
+      const net = page.locator(`main nav[aria-label="This person on the maps"] a[href="/people/network?p=${encodeURIComponent(p.slug)}"]`);
       await net.waitFor({ timeout: 15_000 });
       t.step("See in the network");
       await net.click();
@@ -224,7 +237,7 @@ export default [
         t.step("open the questions in the Q&A list");
         await link.click();
         await page.waitForURL(new RegExp(`/qa\\?who=${slug}`));
-        await until(async () => { for (const el of await page.locator("main [aria-live]").allInnerTexts()) { const m = /^\s*([\d,]+)\s+questions?\b/i.exec(el); if (m) return num(m[1]) === n; } return false; }, `${nf(n)} questions listed in /qa`, { timeout: 15_000 });
+        await until(async () => { for (const el of await page.locator("main [aria-live]").allInnerTexts()) { const m = /^\s*([\d,]+)\s+questions?\b/i.exec(el); if (m) return num(m[1]) === n; } return false; }, `${nf(n)} questions listed in /qa (it reads the year files one after another)`, { timeout: 60_000 });
       }
     },
   },

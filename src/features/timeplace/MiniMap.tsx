@@ -36,6 +36,8 @@ export interface MiniMapProps {
   onHover?: (p: MiniMapPlace | null) => void;
   /** what a place's weight counts: a plural ("stops"), or [one, many] so that a count of 1 reads right (["stop", "stops"]); "" shows no count */
   unit?: string | readonly [one: string, many: string];
+  /** a key to the circle sizes in the lower left corner: round numbers drawn with the map's own scale */
+  sizeKey?: boolean;
   className?: string;
   ariaLabel?: string;
 }
@@ -48,7 +50,7 @@ function tally(n: number, unit: NonNullable<MiniMapProps["unit"]>): string {
 }
 interface Pt { p: MiniMapPlace; x: number; y: number; r: number; key: string }
 
-export function MiniMap({ places, height = 240, legs, current, activeSlug, center, globeFill = 1, labels = 0, zoomable = false, onSelect, onHover, unit = ITEMS, className, ariaLabel }: MiniMapProps) {
+export function MiniMap({ places, height = 240, legs, current, activeSlug, center, globeFill = 1, labels = 0, zoomable = false, onSelect, onHover, unit = ITEMS, sizeKey = false, className, ariaLabel }: MiniMapProps) {
   const world = useWorld();
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");      // several maps can share a page: their gradient and filter ids must differ
   const oceanId = `mm-ocean-${uid}`, glowId = `mm-glow-${uid}`, hintId = `mm-keys-${uid}`;
@@ -163,6 +165,15 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
     if (sx < 12 || sx > width - 12 || sy < 12 || sy > height - 12) zoomRef.current.translateTo(select(svgRef.current), d.x, d.y);
   };
   const verb = onSelect ? "selects" : "opens";
+  // the key to the sizes: 1 · 10 · 100 · 1,000 … up to the largest place, at the size the circles have on the screen now (they
+  // grow with the zoom), the three largest that fit the corner
+  const keyValues = useMemo(() => {
+    if (!sizeKey) return [];
+    const out: number[] = [];
+    for (let v = 10 ** Math.floor(Math.log10(maxW)); v >= 1 && out.length < 3; v /= 10) if (rScale(v) * Math.sqrt(k) <= 22) out.unshift(v);
+    return out;
+  }, [sizeKey, maxW, rScale, k]);
+  const keyUnit = typeof unit === "string" ? unit : unit[1];
   const hx = hover ? hover.x * k + tf.x : 0, hy = hover ? hover.y * k + tf.y : 0;
 
   return (
@@ -247,6 +258,18 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
           <div className="font-medium text-ink">{hover.p.label ?? "Place"}</div>
           {tally(hover.p.weight, unit) && <div className="tabular-nums text-muted">{tally(hover.p.weight, unit)}</div>}
           {hover.keys && stops.length > 1 && <div className="mt-0.5 text-faint">← → next place · Enter {verb} it</div>}
+        </div>
+      )}
+      {keyValues.length > 0 && (
+        <div className="pointer-events-none absolute bottom-2 left-2 flex items-end gap-2.5 rounded-lg border border-line bg-surface/85 px-2.5 py-1.5 text-[11px] leading-none tabular-nums text-muted backdrop-blur-sm">
+          <span className="sr-only">Circle sizes:</span>
+          {keyValues.map((v) => { const r = rScale(v) * Math.sqrt(k); return (
+            <span key={v} className="flex flex-col items-center gap-1">
+              <svg aria-hidden width={2 * r + 2} height={2 * r + 2}><circle cx={r + 1} cy={r + 1} r={r} fill="var(--accent)" fillOpacity={0.82} stroke="var(--bg)" strokeWidth={0.8} /></svg>
+              {nf(v)}
+            </span>
+          ); })}
+          {keyUnit && <span>{keyUnit}</span>}
         </div>
       )}
       {zoomable && (

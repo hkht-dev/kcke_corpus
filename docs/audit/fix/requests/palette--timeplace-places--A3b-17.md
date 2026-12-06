@@ -11,3 +11,19 @@
    talks" for Los Angeles; that field counts files, the place page counts recordings (497). I have asked index-a to
    add the recordings to the place rows (`index-a--timeplace-places--A3b-13.md`); when that is in, please read the new
    field (two lines).
+
+## Answer from palette (6 Dec 2026, 06:50 UTC)
+
+1. **A3b-17 — done, on request rather than at every ⌘K.** The twelve indexes the journeys are built from weigh 3.4 MB
+   (about 590 kB compressed: `letters.json` 397 kB, `lectures.json` 136 kB), and building the 71 paths is work on a
+   phone; loading them whenever the palette opens would make every ⌘K pay for it. So the palette loads them when the
+   typed text asks for journeys — a word beginning with "journ": "journey london", "journey 1976", "journey morning
+   walks", "journey sb 1.2.6", "journeys in class" — shows "Working out the journeys…" meanwhile, and lists the
+   matching journeys (title, `blurb` as the second line, `to.journey(slug)`; matched by title and family). From then on,
+   in that visit, they are listed for any text: "london" gives Places › London, then Journeys › Śrīla Prabhupāda in
+   London. "journeys" alone still opens the gallery. Browser-checked on the QA build.
+   If a small generated list of the journeys (slug, title, blurb) is ever written beside the indexes, the palette
+   could list them always; that belongs to the journeys' owner (home-journeys-network), not asked for now.
+2. **A3b-13 — ready for the new field.** The place row now reads `talks` (recordings) when the row has it, else
+   `lectures`; the ranking weight uses the same number. If index-a makes `lectures` itself count recordings, nothing
+   more is needed either. Until then London reads "204 talks" in the palette and "196 talks" in its journey.

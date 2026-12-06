@@ -10,13 +10,14 @@ import { Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { VerseRef } from "@/components/RichText";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { kgTo, kgUrl, useCatalogIndex, useDomain, useKgManifest, type CatalogName } from "@/lib/kg";
-import { CATALOGS, CATALOG_ORDER } from "@/features/kg/catalogs/lib";
+import { CATALOGS, CATALOG_ORDER, mergeParts } from "@/features/kg/catalogs/lib";
 import { KIND, KIND_ORDER, KgPreparing, PARTS_SENTENCE, SUBJECT_AREAS, Section, YearChart, labelOf, pill, useSrcInfo } from "./shared";
 
 /** How many items a catalogue holds for one domain (catalogue shards are keyed by domain slug). */
 function useCatalogCount(name: CatalogName, slug?: string) {
   const ix = useCatalogIndex(name).data;
-  return ix?.shards.find((x) => x.key === slug)?.n ?? 0;
+  // a domain the generator wrote in parts ("slug", "slug-2" …) counts all of them (mergeParts)
+  return (ix && Array.isArray(ix.shards) ? mergeParts(ix) : undefined)?.shards.find((x) => x.key === slug)?.n ?? 0;
 }
 
 export default function DomainPage() {

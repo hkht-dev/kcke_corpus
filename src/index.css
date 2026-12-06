@@ -228,6 +228,13 @@
   ::selection { background: var(--selection); color: var(--ink); }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
   :focus:not(:focus-visible) { outline: none; }
+  /* WCAG 2.4.11 (focus not obscured): a control reached with the keyboard is scrolled clear of the sticky header and of
+     the phone tab bar, and — on a page that keeps a bar of its own stuck under the header (chapter, talks, Q&A, compare,
+     song …, up to about 6 rem tall on a phone) — clear of that bar too. The browser uses the focused element's scroll
+     margin when it brings it into view; only keyboard focus carries these margins, so a link to an anchor keeps its own
+     landing (scroll-mt-* utilities win over this base rule). Audit A9b-04, A9b-05. */
+  :focus-visible { scroll-margin-top: calc(var(--header-h) + 0.75rem); scroll-margin-bottom: calc(var(--tabbar-h) + 0.75rem); }
+  main:has(.sticky) :focus-visible { scroll-margin-top: calc(var(--header-h) + 7rem); }
   ::placeholder { color: var(--faint); opacity: 1; }
   hr { border-color: var(--line); }
   /* refined overlay-style scrollbars for engines without scrollbar-color */
@@ -460,6 +467,10 @@
     --reading-scale: 1 !important;
   }
   @page { margin: 18mm 16mm 20mm; }
+  /* no tab bar on paper, and the shell's screen-height minimums (they keep the footer out of sight while a page loads)
+     would be a whole sheet tall: a short text then printed its closing line alone on a second page */
+  :root, .light, .sepia, .dark { --tabbar-h: 0px !important; }
+  #content, :has(> #content) { min-height: 0 !important; padding-bottom: 0 !important; }
   html, body { background: #fff !important; color: #000 !important; }
   body { font-family: var(--font-serif); font-size: 11pt; line-height: 1.5; }
   [data-shell], .no-print, .fixed, [role="dialog"], [role="tooltip"], body > :not(#root), video, audio, iframe { display: none !important; }

@@ -357,7 +357,11 @@ export default [
       await settledTally(page, "questions?", { not: ns, timeout: 15_000 });
       t.step("All years");
       await page.locator("main").getByRole("button", { name: "All years", exact: true }).click();
-      const n3 = await settledTally(page, "questions?", { not: n, timeout: 25_000, settle: 1200 });
+      // the list fills in again year by year; on a busy machine a pause between two year files can outlast any
+      // "settled" interval, so wait for the full figure itself (and report the last figure seen if it never comes)
+      let n3 = null;
+      await until(async () => { n3 = await tally(page, "questions?"); return n3 === all; }, `the ${nf(all)} questions of all years again`, { timeout: 30_000, every: 150 })
+        .catch((e) => { if (e?.name !== "FlowError" && !/waited \d+ ms/.test(String(e?.message))) throw e; });
       t.expect(n3 === all, `the ${nf(all)} questions of all years again`, nf(n3), "src/features/lectures/QaPage.tsx");
     },
   },

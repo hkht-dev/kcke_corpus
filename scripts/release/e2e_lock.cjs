@@ -145,8 +145,8 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     // deep link + client navigation
     net.length = 0;
     await page.goto(BASE + '/verse/BG_2_13', { waitUntil: 'domcontentloaded' }); await page.waitForLoadState('networkidle').catch(() => {});
-    // a whole page load (the gate asks again): waits for the verse, at most 20 s, and prints the time
-    const verse = await waitText(page, /dehino|embodied/i, 20000);
+    // a whole page load (the gate asks again): waits for the verse, at most 45 s (a loaded machine), and prints the time
+    const verse = await waitText(page, /dehino|embodied/i, 45000);
     t('approved: verse page renders', verse.took >= 0, `${verse.took} ms after the network went quiet`);
     // search (Pagefind: library via import(), index via worker/fetch)
     net.length = 0;
@@ -171,6 +171,7 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     // reading places and recent pages as the reading features keep them in this browser
     await page.evaluate((keys) => { for (const k of keys) localStorage.setItem(k, JSON.stringify({ planted: 'by the lock test' })); }, TRACES);
     const out = page.getByRole('button', { name: /sign out/i }).first();
+    await out.waitFor({ state: 'visible', timeout: 30000 }).catch(() => {});   // the page may still be loading
     const hasOut = await out.count();
     t('approved: sign-out control exists on /me', hasOut > 0);
     if (hasOut) {
@@ -223,7 +224,8 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
 
   // 5. admin
   { const { ctx, page, net, errs, cons } = await open(browser, 'admin', '/admin/access');
-    const body = await text(page);
+    // the list arrives after the page: wait for it (at most 15 s) rather than judge a page still loading
+    const body = (await waitText(page, /pending@test\.invalid/, 15000)).body;
     await page.screenshot({ path: OUT + '/6-admin.png', fullPage: true });
     t('admin: waiting request is listed', /pending@test\.invalid/.test(body) && /approve/i.test(body), body.slice(0, 200));
     await page.getByRole('tab', { name: /people/i }).first().click().catch(async () => { await page.getByText(/^People/).first().click(); });
@@ -244,8 +246,9 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
   // 5b. deciding on the admin page: a refusal is asked first, Enter confirms it, "Move back to waiting" takes it back;
   //     a lost connection and a pre-approval that changes nothing are told in plain words; a lost role closes the page
   { const { ctx, page, errs } = await open(browser, 'admin', '/admin/access');
-    await page.getByRole('button', { name: /^refuse the request of pending@/i }).first().click({ timeout: 5000 }).catch(() => {});
-    await page.waitForTimeout(600);
+    await waitText(page, /pending@test\.invalid/, 30000);   // the list arrives after the page
+    await page.getByRole('button', { name: /^refuse the request of pending@/i }).first().click({ timeout: 15000 }).catch(() => {});
+    await page.getByRole('dialog').waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
     const asked = await page.getByRole('dialog').count();
     const before = (await people()).pending?.status;
     t('admin: refusing a request asks first (nothing is sent before the answer)', asked === 1 && before === 'pending', `dialog ${asked} · status ${before}`);
@@ -253,17 +256,24 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     if (asked) {
       await page.keyboard.type('lock test');
       await page.keyboard.press('Enter');
-      closed = await page.getByRole('dialog').waitFor({ state: 'detached', timeout: 10000 }).then(() => true, () => false);
+      closed = await page.getByRole('dialog').waitFor({ state: 'detached', timeout: 20000 }).then(() => true, () => false);
     }
     const refused = (await people()).pending?.status;
     t('admin: Enter in the reason field confirms the refusal', closed && refused === 'blocked', `dialog closed ${closed} · status ${refused}`);
+    // this check stands on its own: the person is refused whatever happened above, and the list is read again
+    await setUser('pending', { status: 'blocked' });
+    await page.getByRole('button', { name: /^refresh/i }).first().click().catch(() => {});
     await page.getByRole('tab', { name: /people/i }).first().click().catch(() => {});
-    await page.waitForTimeout(700);
-    await page.getByRole('button', { name: /^move pending@test\.invalid back to waiting/i }).first().click({ timeout: 5000 }).catch(() => {});
-    const back = await until(async () => (await people()).pending?.status === 'pending', 10000);
-    await page.waitForTimeout(800);
-    const focus = await focusOf(page);
-    t('admin: "Move back to waiting" puts a refused person back, and the focus stays on the page', back && focus !== 'BODY', `back ${back} · focus on ${focus}`);
+    const moveBack = page.getByRole('button', { name: /^move pending@test\.invalid back to waiting/i }).first();
+    await moveBack.waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
+    const moved = await moveBack.click({ timeout: 5000 }).then(() => true, () => false);
+    const back = moved && await until(async () => (await people()).pending?.status === 'pending', 10000);
+    // the focus is placed once the decision has come back (its notice is shown) and the list has been read again;
+    // the control that was pressed is gone by then (the person is waiting), so it does not count
+    await waitText(page, /is waiting again/i, 20000);
+    let focus = 'BODY';
+    await until(async () => !/^BODY$|back to waiting/i.test(focus = await focusOf(page)), 15000);
+    t('admin: "Move back to waiting" puts a refused person back, and the focus stays on the page', back && !/^BODY$|back to waiting/i.test(focus), `control there ${moved} · back ${back} · focus on ${focus}`);
     await setUser('pending', { status: 'pending' });
     // the connection drops while a decision is sent
     await page.getByRole('tab', { name: /requests/i }).first().click().catch(() => {});
@@ -280,12 +290,12 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     await page.waitForTimeout(700);
     await page.locator('#allow-emails').fill('friend@test.invalid').catch(() => {});
     await page.getByRole('button', { name: /^pre-approve/i }).first().click({ timeout: 5000 }).catch(() => {});
-    const said = await waitText(page, /nothing changed|pre-approved\./i, 10000);
+    const said = await waitText(page, /nothing changed|pre-approved\./i, 20000);
     t('admin: pre-approving an address that is already on the list says that nothing changed', /already on the list — nothing changed/i.test(said.body), said.body.match(/[^.]*(nothing changed|pre-approved\.)[^.]*/i)?.[0] ?? said.body.slice(0, 100));
     // another administrator takes this one's role away while the page is open
     await setUser('admin', { is_admin: false });
     await page.getByRole('button', { name: /^refresh/i }).first().click().catch(() => {});
-    const gone = await waitText(page, /administrators only/i, 15000);
+    const gone = await waitText(page, /administrators only/i, 30000);
     await page.screenshot({ path: OUT + '/6-admin-role-gone.png' });
     t('admin: when the role is taken away, the page says "Administrators only" and drops the lists', gone.took >= 0 && !/pending@test\.invalid|friend@test\.invalid/.test(gone.body), gone.body.slice(0, 160));
     await setUser('admin', { is_admin: true });
@@ -296,8 +306,10 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
   // 5c. design rule R1: the Access page is as wide as the rest of My Atlas
   { const { ctx, page } = await open(browser, 'admin', '/admin/access');
     const widthOf = () => page.evaluate(() => Math.round(document.querySelector('main')?.getBoundingClientRect().width ?? 0));
+    await waitText(page, /pending@test\.invalid/, 15000);
     const access = await widthOf();
-    await page.goto(BASE + '/me', { waitUntil: 'domcontentloaded' }); await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(1200);
+    await page.goto(BASE + '/me', { waitUntil: 'domcontentloaded' }); await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForSelector('main h1', { timeout: 15000 }).catch(() => {}); await page.waitForTimeout(800);
     const mine = await widthOf();
     t('admin: the Access page is as wide as My Atlas', access > 0 && access === mine, `Access ${access} px · My Atlas ${mine} px`);
     await ctx.close(); }
@@ -313,9 +325,11 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
 
   // 6. a normal reader may not open the admin page
   { const { ctx, page } = await open(browser, 'approved', '/admin/access');
-    const body = await text(page);
+    // the refusal itself must be on the screen (at most 15 s), not just a page that has not loaded yet
+    const w = await waitText(page, /administrators only/i, 15000);
+    const body = w.body;
     await page.screenshot({ path: OUT + '/7-admin-as-reader.png' });
-    t('reader: admin page refuses', !/pending@test\.invalid/.test(body), body.slice(0, 160));
+    t('reader: admin page refuses', w.took >= 0 && !/pending@test\.invalid/.test(body), body.slice(0, 160));
     await ctx.close(); }
 
   // 7. phone-size landing

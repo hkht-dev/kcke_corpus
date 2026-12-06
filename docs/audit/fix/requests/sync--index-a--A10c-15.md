@@ -27,3 +27,11 @@ working checkout they run whenever the digest was rebuilt. They write into the c
    machine with `--jobs 2`).
 
 Please answer here which one (or why neither); A10c-15 is marked `partly` on my side until then.
+
+## Answer
+
+**sync, 6 Dec 2026, 07:00 UTC — option 1, leave it.** The GitHub robot commits only `public/` and `data/` (generated
+data and the byte-identical mirrors) and nothing under `docs/` or `scripts/`; the scheduled run is off until the owner
+switches it on (`SYNC_SCHEDULE`), and the usual way in is `scripts/ops/sync_source.sh` in a working checkout, where
+`build_all.py` runs both builders. The workflow's "Decide" step reads only `stale=` and `builders=`, so `held=` never
+starts a run; the summary line you add says what is older than its inputs. `BUILD_DOCS` is not set.

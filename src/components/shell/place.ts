@@ -75,12 +75,15 @@ export function useKeepPlace(): void {
   const how = useNavigationType();
   const key = placeKey(loc);
 
-  // Where the reader is: noted when the scrolling rests, at a click (the moment a link is followed) and when the tab goes.
+  // Where the reader is: noted when the scrolling rests, at a click (the moment a link is followed: that link is the one
+  // to find again) and when the tab goes.
   useEffect(() => {
     let t = 0;
-    const note = () => {
+    const note = (e?: Event) => {
       window.clearTimeout(t);
-      const l = firstLink();
+      const a = e?.type === "click" && e.target instanceof Element ? e.target.closest<HTMLAnchorElement>("#content main a[href]") : null;
+      const r = a && !a.closest(MOVES_ALONE) ? a.getBoundingClientRect() : null;
+      const l = r && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight ? { href: a!.getAttribute("href")!, top: r.top } : firstLink();
       places.delete(key);                            // most recent last: the oldest go first when the store is trimmed
       places.set(key, l ? { y: Math.round(window.scrollY), ...l } : { y: Math.round(window.scrollY) });
     };
@@ -104,21 +107,31 @@ export function useKeepPlace(): void {
     if (!want || (want.y <= 0 && !want.href)) return;
     const root = document.documentElement;
     const events = ["wheel", "touchstart", "keydown", "mousedown"] as const;
-    let live = true, steady = 0, tick = 0;
-    const settle = () => {
-      if (!live) return;
+    let live = true, quiet = 0, height = -1, tick = 0;
+    /** One correction; true when the place is where it was left. */
+    const settle = (): boolean => {
+      if (!live) return false;
       const a = want.href ? sameLink(want) : null;
       if (a) {
         const d = a.getBoundingClientRect().top - want.top!;
-        if (Math.abs(d) > 1) { window.scrollBy({ top: d, behavior: "instant" }); steady = 0; }
-        else if (++steady >= 8) stop();                // in place for about a second: settled
-      } else if (root.scrollHeight - window.innerHeight >= want.y - 1 && Math.abs(window.scrollY - want.y) > 1) {
+        if (Math.abs(d) <= 1) return true;
+        window.scrollBy({ top: d, behavior: "instant" });
+      } else if (root.scrollHeight - window.innerHeight >= want.y - 1) {
+        if (Math.abs(window.scrollY - want.y) <= 1) return !want.href;
         window.scrollTo({ top: want.y, behavior: "instant" });
       }
+      return false;
     };
-    const loop = () => { settle(); if (live) tick = window.setTimeout(loop, 120); };
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(settle) : null;
-    const giveUp = window.setTimeout(() => stop(), 8000);
+    // Settled once the place is right and the page has kept its height for about 1.5 s (parts of a page that arrive
+    // late, and the browser's own scroll anchoring after them, can still move the window until then).
+    const loop = () => {
+      const ok = settle(), h = root.scrollHeight;
+      quiet = h === height ? quiet + 1 : 0;
+      height = h;
+      if (ok && quiet >= 12) stop(); else if (live) tick = window.setTimeout(loop, 120);
+    };
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => { settle(); }) : null;
+    const giveUp = window.setTimeout(() => stop(), 10_000);
     function stop() {
       if (!live) return;
       live = false;

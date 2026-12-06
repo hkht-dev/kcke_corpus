@@ -462,12 +462,15 @@ let handover: { token: number; timer: number } | null = null;
 let pendingBack = 0;
 let waiting: (() => void)[] = [];
 let backTimer = 0;
+/** the layer whose entry was made in this very moment (until the current effects have run) */
+let fresh = 0;
 let origPush: History["pushState"] | null = null;
 let origReplace: History["replaceState"] | null = null;
 const layerOf = (state: unknown): number => {
   const v = state && typeof state === "object" ? (state as Record<string, unknown>)[LAYER] : undefined;
   return typeof v === "number" ? v : 0;
 };
+const marked = (state: unknown) => !!state && typeof state === "object" && LAYER in state;
 const withoutLayer = (state: unknown) => {
   if (!state || typeof state !== "object" || !(LAYER in state)) return state;
   const rest = { ...(state as Record<string, unknown>) }; delete rest[LAYER]; return rest;
@@ -496,6 +499,9 @@ function hookHistory() {
     if (pendingBack > 0) { waiting.push(() => history.pushState(state, unused, url)); return; }
     const t = layerOf(history.state);
     if (t && url != null) { disown(t); replace(state, unused, url); return; }      // a link followed from inside a layer
+    // a second hook marking the same layer as it opens (the site menu has its own, shell/history.ts): the layer has its
+    // entry already, and a second one would be a dead step behind it
+    if (t && t === fresh && url == null && marked(state)) return;
     push(state, unused, url);
   };
   history.replaceState = function replaceState(state: unknown, unused: string, url?: string | URL | null) {
@@ -535,6 +541,8 @@ export function useBackCloses(open: boolean, onClose: () => void) {
         window.clearTimeout(handover.timer); handover = null;
         origReplace!(state, "");
       } else origPush!(state, "");
+      fresh = layer.token;
+      queueMicrotask(() => { if (fresh === layer.token) fresh = 0; });
     };
     if (pendingBack > 0) waiting.push(enter); else enter();
     return () => {

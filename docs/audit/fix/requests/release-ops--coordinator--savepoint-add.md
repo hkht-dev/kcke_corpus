@@ -13,3 +13,7 @@ code is 1, as for a failed commit). Keep everything else as it is: the mirror gu
 push loop, how the script is called. A short note in `docs/RELEASING.md` if you think it helps.
 
 Please answer in this file when it is in.
+
+## Answer from release-ops
+
+**Done (06:47 UTC).** In the locked block `git add -A` is tried up to 5 times, 2 s apart (stderr kept in `$LOCK_DIR/savepoint-add.err`); if it still fails: its last lines, `NOT COMMITTED: git add failed (index busy?) — run this script again`, and the block ends with exit 1, so the script's exit code is 1 (the push loop still runs for earlier commits). Mirror guard, trailer, push loop and the call are unchanged. Tested with a held `.git/index.lock` in a scratch repository: NOT COMMITTED after ~8 s, exit 1. Also new in the push loop (docs-records' A10d-13): a push refused because origin has commits this checkout lacks is followed by a clean merge (never rebase, never force) and a second push.

@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Hourglass } from "lucide-react";
@@ -5,13 +6,14 @@ import { kgTo, useCatalogIndex, useKgManifest, type CatalogName } from "@/lib/kg
 import { Page, PageHeader, nf } from "@/components/ui";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { is404 } from "./Explorer";
-import { CATALOGS, CATALOG_ORDER } from "./lib";
+import { CATALOGS, CATALOG_ORDER, mergeParts } from "./lib";
 
 function CatalogCard({ name, i }: { name: CatalogName; i: number }) {
   const meta = CATALOGS[name];
   const q = useCatalogIndex(name);
   const reduce = useReducedMotion();
-  const idx = q.data && Array.isArray(q.data.shards) ? q.data : undefined;
+  // a domain the generator wrote in parts counts as one domain (mergeParts)
+  const idx = useMemo(() => (q.data && Array.isArray(q.data.shards) ? mergeParts(q.data) : undefined), [q.data]);
   const shards = idx ? [...idx.shards].sort((a, b) => b.n - a.n) : [];
   const total = idx?.total ?? 0;
   // the catalogue is a selection: the larger figure is the manifest's (the one the knowledge hub shows) or the index's own

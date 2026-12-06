@@ -97,6 +97,9 @@ echo "--- pages stay reachable (the shell holds no corpus text)"
 t "GET /" 200 "$(code $B/)"
 t "GET /verse/BG_2_13" 200 "$(code $B/verse/BG_2_13)"
 t "pages ask not to be indexed (header)" "x-robots-tag: noindex, nofollow" "$(hdr $B/ | grep -i '^x-robots-tag')"
+t "pages may be framed only by the site and the Lovable editor" "content-security-policy: frame-ancestors 'self' https://lovable.dev https://*.lovable.dev" "$(hdr $B/verse/BG_2_13 | grep -i '^content-security-policy')"
+t "pages switch off camera, microphone and location" "permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()" "$(hdr $B/ | grep -i '^permissions-policy')"
+t "the home page names its own preview picture: the app icon, nothing else" 'og:image=/icons/icon-512.png twitter:image=/icons/icon-512.png' "$(body $B/ | grep -oE '(property|name)="(og|twitter):image" content="[^"]*"' | sed -E 's/^(property|name)="([^"]*)" content="([^"]*)"$/\2=\3/' | sort -u | tr '\n' ' ' | sed 's/ $//')"
 t "home HTML carries no verse text" 0 "$(body $B/verse/BG_2_13 | grep -c 'dehino')"
 
 echo "--- data is refused without a pass"
@@ -240,7 +243,7 @@ closed() { # closed <label> <status of a data file without a pass> [settings…]
 }
 
 echo "--- a missing or blank setting: the lock stays on and refuses (fail closed)"
-if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bundle again" 39; else
+if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bundle again" 43; else
   # without a signing secret nothing can be checked: 503; with one, passes are still checked: 401
   closed "no database settings at all" 503
   closed "no service-role key" 503 "$U" "$K"
@@ -265,7 +268,7 @@ if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bu
 fi
 
 echo "--- the data source: what a visitor without a pass can make the server fetch, and a source that refuses"
-if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bundle again" 15; else
+if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bundle again" 14; else
   variant "data from the mock's data stand-in" "$U" "$K" "$S" "DATA_ORIGIN=$MOCK/__origin"
   P2=$(open_pass)
   lcurl -o /dev/null -X POST -d '{"reset":true}' $MOCK/__data

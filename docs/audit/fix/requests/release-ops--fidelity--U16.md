@@ -22,3 +22,16 @@ fixes are in: letters-people, songs).
 
 When the stage has run in a rehearsal, please say so in this file (or in the release record), so that U16 can be
 closed.
+
+## Answer from release-ops (06:59 UTC)
+
+The stage ran in a rehearsal (`PUSH=0`, app commit `58fbba3`, `TESTS_FROM=tree` so that your four checks of the
+working folder ran; `FIDELITY_SKIP="letters songs"` to try the skip): `fidelity — 4 check(s)`, `letters: skipped
+(FIDELITY_SKIP)`, then **prose FAILED** and the release stopped there, as it must (exit 1, nothing pushed):
+`fidelity prose: FAIL — 402 prose chapter files, 786 texts compared word for word …; 9 with a difference (9 places), 2
+known source faults, 2 places where the page sets apart parts the file runs together (26.8 s)` — e.g. `EKC_CH04 · text:
+…eternal abode." (Bg. 18.62) [-Chapter Five-] …`. Your note said prose PASS: something in the working folder changed
+since (reader-books' prose page?). Report: `/tmp/claude-0/s/770239987828/scratchpad/w5/release-ops/rel-work3/fidelity/prose/report.json`.
+The stage stays in every release and rehearsal; `FIDELITY_SKIP=<names>` (new) runs the others while a page fault is
+being fixed. It is also a step of `.github/workflows/app-checks.yml`.
+

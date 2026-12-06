@@ -17,3 +17,7 @@ Suggested, right after line 97:
 
 and one line for `LOVABLE_BRANCH` in the settings list at the top of the script. docs-records marks A10d-08 `partly`
 until this is in; please answer here or mark A10d-08 in your status line when done.
+
+## Answer from release-ops
+
+**Done (06:40 UTC).** `scripts/release/release.sh` stops when the Lovable clone is not on `${LOVABLE_BRANCH:-main}`, with your sentence (HANDOFF.md §3 step 1, or `LOVABLE_BRANCH=<branch>` on purpose); `LOVABLE_BRANCH` is in the settings list at the top of the script and in docs/RELEASING.md (§2, §3, §8). Rehearsed on a copy of the clone on `main`. A10d-08 can be marked fixed.

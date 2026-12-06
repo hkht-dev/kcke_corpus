@@ -437,6 +437,13 @@ What stays true even then:
   directly: every change goes through the functions of `0003`.
 - All four files are safe to run more than once and apply in order on an empty database. Checked on 5 December 2026 on
   a scratch PostgreSQL 16: each file twice in a row without an error.
+- **Order rule:** a later file can replace a function of an earlier one, so running an older file again after a newer
+  one puts the older function back. After any repair, run every later file again, in order. (`0001` no longer defines
+  `delete_my_data`, which only `0004` does, so a re-run of `0001` cannot undo it.) `supabase/tests/test_rules.sh`
+  applies every file twice and checks the rules person by person on a throwaway PostgreSQL 16.
+- **Prepared, not applied:** `docs/owner/0005_lock_rules.sql` (only approved readers write; size limits; `has_role`
+  about oneself only; restoring access keeps the reason; never without an administrator; "delete my account").
+  The owner applies it: `docs/OWNER_STEPS_LOCK_SERVER.md` section 2.
 - **The live Lovable Cloud database equals these four files** (state of 5 December 2026: all four applied; `0003` was
   compared with the live definitions statement by statement).
 - Therefore **never change the behaviour of an applied file**. Anything new goes into a new file (`0005_…`) *and* is

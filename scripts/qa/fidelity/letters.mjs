@@ -10,7 +10,8 @@
    the letter, and the text block does not depend on them.)
 
    The file's side: `body_text`, then `postscript`, read as scripts/qa/fidelity/_lib.mjs states (white space is layout,
-   link code → label, a pair of asterisks within a line marks emphasis, a lone asterisk is a character).
+   link code → label; a letter's asterisks are signs of its notes and stay characters, only "**…**" within a line is
+   a mark — `stars: "notes"`, finding A12-10).
    The page sets the parts of a letter apart (body, closing, signature, typist's reference, postscript); where the file
    runs two of them together without a space ("Hope you are wellYours affectionately,"), the page's own block boundary
    between them is layout, not a change of the text (_lib.mjs, layoutOnly). The page never joins what the file separates.
@@ -52,7 +53,7 @@ for (const file of files) {
   if (!box) { report.error(id, "the page drew no letter text (no [data-letter-text] block)"); continue; }
   const src = [raw.body_text ?? "", raw.postscript ?? ""].filter((t) => t.trim()).join("\n\n");
   const page = pageWords(textOf(box, added));
-  report.compare(id, "text", readSource(src), page.words, { breaks: page.breaks });
+  report.compare(id, "text", readSource(src, { stars: "notes" }), page.words, { breaks: page.breaks });
 }
 qc.clear();
 report.finish("letter files");

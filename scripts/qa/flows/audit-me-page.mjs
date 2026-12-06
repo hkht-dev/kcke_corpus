@@ -203,7 +203,8 @@ export default [
       const bar = page.locator('section[aria-label="Your account"]');
       await bar.waitFor({ timeout: 20_000 });
       await page.getByRole("button", { name: "Sync now" }).click();
-      await until(async () => /could not be reached/.test(await bar.innerText()), "“Not synced — your account could not be reached”", { timeout: 8000 });
+      // the sync retries a failed request a few times before it gives up (about 8 s)
+      await until(async () => /could not be reached/.test(await bar.innerText()), "“Not synced — your account could not be reached”", { timeout: 20_000 });
       const text = (await bar.innerText()).replace(/\s+/g, " ");
       t.expect(!/TypeError|Failed to fetch/.test(text), "no technical message in the card", text.slice(0, 200), ME);
       t.expect(/Not yet in your account: 1 change to your bookmarks and notes/.test(text), "what waits on this device, counted", text.slice(0, 200), ME);

@@ -9,8 +9,11 @@
          next line is the text itself: nine short verses of The Science of Self-Realization begin with the very words
          they are named after ("O Bhagavad-gītā, / Through Thy eighteen chapters …");
        – the mark-up of the file's conversion: ">" before quoted lines, a rule ("---"), the pipes of a table, and the
-         backslash that marks a line break at the end of a line.
-     `lead` and `cut` say exactly what was taken out as heading.
+         backslash that marks a line break at the end of a line;
+       – a last paragraph that is nothing but the heading of another chapter ("Chapter Five"): the conversion of the
+         source carried the next chapter's heading over to the end of nine files (BBD_CH01–04, EKC_CH01–05; review
+         finding A12-06, reported upstream). The page says so under the text.
+     `lead`, `cut` and `tail` say exactly what was taken out as heading.
    · Link code ("[[cc/madhya/20/117|(Madhya 20.117)]]") is handed on untouched: Inline (@/components/RichText) shows the
      label as the file writes it and links the reference. It is looked through here only to decide what kind of line a
      line is.
@@ -80,7 +83,14 @@ export interface Prepared {
   lead: string[];
   /** the words taken off the front of the first paragraph where the heading runs into it ("Chapter 1 The Perfection of Yoga ") */
   cut: string;
+  /** the heading of another chapter that the file ends with, left out ("Chapter Five"); "" when there is none */
+  tail: string;
 }
+/** A chapter heading standing alone as a paragraph: "Chapter Five", "Chapter 12" (also with the "#" of a heading). */
+const CHAPTER_HEADING = /^\s*(?:#{1,6}\s*)?Chapter\s+(One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Eleven|Twelve|\d+)\s*$/;
+const NUMBER_WORDS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+/** The number such a heading names. */
+const headingNumber = (w: string) => (/^\d+$/.test(w) ? parseInt(w, 10) : NUMBER_WORDS.indexOf(w.toLowerCase()) + 1);
 
 /** A line as it reads without link code — only for deciding what kind of line it is; nothing shown comes from here. */
 const reads = (l: string) => l.replace(/\[\[[^\]|\n]*\|/g, "").replace(/\]\]/g, "");
@@ -134,6 +144,12 @@ export function prepareProse(raw: string, title: string, n: number | null): Prep
     }
   }
 
+  /* the heading of another chapter at the very end, after the text (never the chapter's own number) */
+  let tail = "";
+  const end = paras[paras.length - 1];
+  const named = end && paras.length - i >= 2 ? CHAPTER_HEADING.exec(end.text) : null;
+  if (named && headingNumber(named[1]) !== n) { tail = end.text.trim(); paras.pop(); }
+
   const blocks: Block[] = [];
   let run: Para[] = [];      // verse lines in a row, each a paragraph of its own
   const place = (a: Para, b: Para = a): Place => ({ p: a.p, pEnd: b.p, at: a.at, end: b.end });
@@ -161,7 +177,7 @@ export function prepareProse(raw: string, title: string, n: number | null): Prep
     else text(para, ls);
   }
   flush();
-  return { blocks, lead, cut };
+  return { blocks, lead, cut, tail };
 }
 
 /** The heading of a chapter as its file spells it best. A few files carry their title twice at the top of the text,

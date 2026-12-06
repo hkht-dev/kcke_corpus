@@ -19,6 +19,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.
 const ABOUT = "src/features/provenance/About.tsx", NEWS = "src/features/provenance/WhatsNew.tsx";
 const SRC = "src/features/provenance/SourceBrowser.tsx", OPEN = "src/features/provenance/OpenData.tsx";
 const compact = (n) => Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+/** The UTC day of an ISO time: the pages date everything in UTC (a commit of 02:00 +05:30 belongs to the day before). */
+const utcDay = (iso) => (iso ? new Date(Date.parse(iso)).toISOString().slice(0, 10) : null);
 /** Names that hold a digit and are not figures: "stage 4", "stage-3", "SHA-256", the tier codes. */
 const NAMES = [/\bstage[ -]?[34]\b/gi, /\bSHA-?256\b/gi, /\b(?:P0[A-D]|D1|A1|S5)\b/g];
 
@@ -32,7 +34,8 @@ async function collect(page, scope = "main") {
     const facts = [...root.querySelectorAll("[data-fig-text]")].map((el) => ({
       k: el.getAttribute("data-fig-text"), v: el.getAttribute("data-value"), text: el.textContent.trim(), entry: el.closest("[data-entry]")?.getAttribute("data-entry") ?? null,
     }));
-    const skip = (el) => el.closest("[data-fig],[data-fig-text],[data-id],code,pre,kbd,svg,nav,input,textarea,[aria-hidden='true'],.sr-only");
+    // the box of the pipeline package on a source file page (src/features/pipeline/embeds.tsx Stage4Pair) is its own
+    const skip = (el) => el.closest("[data-fig],[data-fig-text],[data-id],code,pre,kbd,svg,nav,input,textarea,[aria-hidden='true'],.sr-only,section[aria-label^='This source file and the knowledge file']");
     const loose = [];
     const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
@@ -45,8 +48,10 @@ async function collect(page, scope = "main") {
   });
 }
 
-/** A number inside one of the NAMES is not a figure. */
+/** A number that is part of a name is not a figure: inside a file name or id (LTR_19470712_…, BG_2_13.json,
+ *  kg_extracted_v10_…: a letter, "_" or "/" touches it) or one of the NAMES. */
 function isName({ num, before, after }) {
+  if (/[A-Za-z_/]$/.test(before) || /^[A-Za-z_/]/.test(after)) return true;
   const s = before + num + after, a = before.length, b = a + num.length;
   return NAMES.some((re) => [...s.matchAll(re)].some((m) => m.index <= a && m.index + m[0].length >= b));
 }
@@ -71,7 +76,8 @@ function check(t, got, E, T, file) {
     const rule = typeof E[f.k] === "function" ? E[f.k](f.entry) : E[f.k];
     t.expect(rule != null, `a rule in scripts/qa/flows/audit-provenance.mjs for the figure “${f.k}” (each figure is checked against the data)`, `no rule; the page shows ${f.v}`, file);
     t.expect([].concat(rule).includes(f.v), `${f.k} = ${[].concat(rule).join(" or ")} (from the data)`, f.v, file);
-    t.expect(f.text === nf(f.v) || f.text === compact(f.v), `${f.k} written as ${nf(f.v)} or ${compact(f.v)}`, f.text, file);
+    if (/^years?\.|\.year$/.test(f.k)) t.expect(f.text === String(f.v), `the year ${f.k} written as ${f.v}`, f.text, file);
+    else t.expect(f.text === nf(f.v) || f.text === compact(f.v), `${f.k} written as ${nf(f.v)} or ${compact(f.v)}`, f.text, file);
   }
   for (const x of got.facts) {
     const rule = typeof T[x.k] === "function" ? T[x.k](x.entry) : T[x.k];
@@ -115,18 +121,18 @@ function aboutRules(t) {
   for (const [k, n] of Object.entries(st.verification ?? {})) E[`verification.${k}`] = n;
   for (const [k, n] of Object.entries(st.songs?.verification ?? {})) E[`songs.verification.${k}`] = n;
   const T = {
-    "source.commit": m.source.commit, "source.commitDate": m.source.commitDate?.slice(0, 10), "index.generatedAt": m.generatedAt.slice(0, 10),
+    "source.commit": m.source.commit, "source.commitDate": utcDay(m.source.commitDate), "index.generatedAt": utcDay(m.generatedAt),
     "kg.commit": cov?.source?.commit,
   };
   return { E, T, m, people };
 }
 
-/** Rules for /whats-new: both change logs, the build state, the source commits the layers record. */
+/** Rules for /whats-new: both change logs and the source each generated layer records of itself. */
 function newsRules(t) {
   const m = t.index("public/index/manifest.json");
   const L3 = t.index("public/index/changelog.json") ?? [], L4 = t.index("public/index/changelog_stage4.json") ?? [];
   const state = t.index("public/index/build_state.json") ?? {};
-  const kgSrc = readJSON("public/kg/SOURCE.json"), cov = t.index("public/index/stage4/summary.json");
+  const cov = t.index("public/index/stage4/summary.json");
   const byKey = new Map([...L3.map((e) => [`texts:${e.syncedAt}`, e]), ...L4.map((e) => [`knowledge:${e.syncedAt}`, e])]);
   const of = (fn) => (entry) => { const e = byKey.get(entry); return e ? fn(e) : null; };
   const E = {
@@ -143,15 +149,26 @@ function newsRules(t) {
     "texts.syncedAt": L3[0]?.syncedAt ?? m.generatedAt, "texts.syncedAt.time": L3[0]?.syncedAt, "texts.commit": L3[0]?.commit || m.source.commit,
     "knowledge.syncedAt": L4[0]?.syncedAt, "knowledge.syncedAt.time": L4[0]?.syncedAt, "knowledge.commit": L4[0]?.commit,
     "entry.syncedAt": of((e) => e.syncedAt), "entry.syncedAt.time": of((e) => e.syncedAt), "entry.commit": of((e) => e.commit),
-    "entry.commitDate": of((e) => e.commitDate?.slice(0, 10)), "index.generatedAt": m.generatedAt.slice(0, 10),
+    "entry.commitDate": of((e) => utcDay(e.commitDate)), "index.generatedAt": utcDay(m.generatedAt),
   };
   for (const e of [...L3, ...L4]) for (const u of e.unexpected ?? []) {
     const k = `unexpected.${u.kind}`; const prev = T[k];
     T[k] = (entry) => (byKey.get(entry) === e ? u.say : typeof prev === "function" ? prev(entry) : null);
   }
-  for (const [k, s] of Object.entries(state)) T[`build.${k}.at`] = s.at;
-  Object.assign(T, { "build.index.commit": m.source.commit, "build.kg.commit": kgSrc?.commit, "build.coverage.commit": cov?.source?.commit });
-  return { E, T, L3, L4, state };
+  // each generated layer by the record it keeps of its own source (the build state keeps only input keys)
+  const kgm = readJSON("public/kg/manifest.json"), sem = t.index("public/index/sem/manifest.json");
+  Object.assign(T, {
+    "layer.index.at": m.generatedAt, "layer.index.commit": m.source.commit,
+    "layer.coverage.at": cov?.generatedAt, "layer.coverage.commit": cov?.source?.commit,
+    "layer.kg.at": kgm?.generatedAt, "layer.kg.commit": kgm?.source?.commit, "layer.sem.at": sem?.built,
+  });
+  const judge = (last, commit) => (!commit || !last?.commit ? "none" : commit === last.commit ? "current" : "older");
+  const status = {
+    index: judge(L3[0], m.source.commit), coverage: judge(L4[0], cov?.source?.commit), kg: judge(L4[0], kgm?.source?.commit),
+    sem: !sem?.built || !L3[0] ? "none" : Date.parse(sem.built) >= Date.parse(L3[0].syncedAt) ? "current" : "older",
+  };
+  const layers = ["index", ...(cov ? ["coverage"] : []), ...(kgm ? ["kg"] : []), ...(sem?.built ? ["sem"] : [])];
+  return { E, T, L3, L4, state, status, layers };
 }
 
 /** Wait until the figures under `scope` are drawn: at least `min`, none pending, and every key of `need` present. */
@@ -180,12 +197,15 @@ export default [
   {
     id: "audit-prov-whatsnew-figures", rows: ["9.2"], title: "What's new: both change logs in one list, every count and date the record's, each layer of generated data with its build time (A6a-03, A10c-26)",
     async run(t) {
-      const { E, T, L3, L4, state } = newsRules(t);
+      const { E, T, L3, L4, status, layers } = newsRules(t);
       await t.go("/whats-new", { wait: "main h1" });
       const want = L3.length + L4.length;
-      const need = ["syncs", "texts.total", ...(L4.length ? ["knowledge.total", "knowledge.syncedAt"] : []), ...Object.keys(state).filter((k) => ["index", "songs", "graph", "coverage", "kg", "search", "sem"].includes(k)).map((k) => `build.${k}.at`)];
+      const need = ["syncs", "texts.total", ...(L4.length ? ["knowledge.total", "knowledge.syncedAt"] : []), ...layers.map((k) => `layer.${k}.at`)];
       const got = await settled(t, need, 3);
       check(t, got, E, T, NEWS);
+      const rows = await t.page.locator("main [data-layer]").evaluateAll((els) => els.map((e) => [e.getAttribute("data-layer"), e.getAttribute("data-status"), e.textContent.replace(/\s+/g, " ")]));
+      for (const [k, st, text] of rows) t.expect(st === status[k], `the layer “${k}” ${status[k]} (its own source record against the last sync)`, `${st}: ${text.slice(0, 120)}`, NEWS);
+      t.expect(rows.map((r) => r[0]).join() === layers.join(), `the layers with a record of their own: ${layers.join(", ")}`, rows.map((r) => r[0]).join(", "), NEWS);
       const entries = await t.page.locator("main [data-entry]").evaluateAll((els) => els.map((e) => e.getAttribute("data-entry")));
       t.expect(entries.length === want, `${want} syncs listed (${L3.length} of the texts, ${L4.length} of the knowledge files)`, entries.length, NEWS);
       const times = entries.map((e) => Date.parse(e.split(":").slice(1).join(":")));
@@ -212,7 +232,7 @@ export default [
       const names = listing.files.map((x) => (Array.isArray(x) ? x[0] : x.name ?? x));
       const E = { ...totals, "dir.files": names.length, "dir.shown": [names.length, names.filter((n) => n.toLowerCase().includes(f)).length] };
       const T = {
-        "source.commit": m.source.commit, "source.commitDate": m.source.commitDate?.slice(0, 10),
+        "source.commit": m.source.commit, "source.commitDate": utcDay(m.source.commitDate),
         "file.bytes": Buffer.byteLength(raw), "file.keys": Array.isArray(json) ? json.length : Object.keys(json).length,
         "file.remainingChars": () => null,
       };

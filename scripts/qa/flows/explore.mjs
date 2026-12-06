@@ -174,7 +174,8 @@ export default [
       const block = blocks.nth(labels.indexOf(best.input));
       await block.focus();
       await page.keyboard.press("Enter");
-      await page.waitForURL((u) => new URL(u).pathname.startsWith("/books/") && new URL(u).searchParams.has("g"));
+      // the book's address (src/lib/refs.ts to.book: /read/<BOOK>) with the canto in ?g
+      await page.waitForURL((u) => /^\/(read|books)\/[^/]+$/.test(new URL(u).pathname) && new URL(u).searchParams.has("g"));
       const g = new URL(page.url()).searchParams.get("g");
       t.expect(Number((g.match(/(\d+)$/) ?? [])[1]) === canto, `the address of canto ${canto} (?g=…${canto})`, page.url(), "src/features/explore/FlowsPage.tsx");
       const tab = page.getByRole("tablist", { name: "Cantos" }).locator('[role="tab"][aria-selected="true"]');

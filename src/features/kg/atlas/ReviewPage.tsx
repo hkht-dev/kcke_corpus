@@ -11,7 +11,7 @@ import { KgNotice } from "@/features/kg/KgNotice";
 import { kgTo, kgUrl, useKgManifest, useKgReview, type KgReview } from "@/lib/kg";
 import { HBars, KIND, KIND_ORDER, KgPreparing, Section, human, isCode, labelOf, short, useSize } from "./shared";
 
-const pct = (n: number, d: number) => (d ? `${((n / d) * 100).toFixed(n / d < 0.1 ? 1 : 0)}%` : "—");
+const pct = (n: number, d: number) => (!d ? "—" : n > 0 && n / d < 0.001 ? "under 0.1%" : `${((n / d) * 100).toFixed(n / d < 0.1 ? 1 : 0)}%`);
 // one hue, light → dark, for the ordered shares of a single whole
 const STEPS = [1, 0.74, 0.56, 0.42, 0.32, 0.24, 0.18];
 /** How many status wordings are shown by name; the rest fold into "Other" (the full table is one click away). */
@@ -353,7 +353,7 @@ function Histogram({ bins }: { bins: [string, number][] }) {
         })}
         <text x={m.l + iw / 2} y={H - 4} textAnchor="middle" fontSize={12} fill="var(--muted)">Confidence of the extraction (%)</text>
       </svg>
-      <p aria-hidden className="mt-1 min-h-5 text-xs tabular-nums text-muted">{read || `${nf(total)} claims in all${step < 56 ? " · k = thousand" : ""}`}</p>
+      <p aria-hidden className="mt-1 min-h-5 px-2 text-xs tabular-nums text-muted">{read || `${nf(total)} claims in all${step < 56 ? " · k = thousand" : ""}`}</p>
       <span id={live} aria-live="polite" className="sr-only">{read}</span>
     </div>
   );

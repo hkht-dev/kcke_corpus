@@ -133,7 +133,7 @@ const RAW_ROUTES = [
   ["/timeline", "timeline"], ["/globe", "globe"], ["/places", "places"], place && [`/places/${enc(place.slug)}`, "place"],
   lec && [`/day/${lec.d}`, "day"], ["/today", "today"],
   ["/dictionary", "dictionary"], ["/dictionary/dharma", "word"], ["/slokas", "slokas"], ["/search?q=surrender", "search"], ["/search", "search-empty"],
-  semData && ["/meaning?q=pleasure%20and%20pain%20come%20and%20go", "meaning", { known: { match: "raw link markup", why: "A12-02/A4a-31, shared-text and search: the source's link markup in excerpts" } }], semData && ["/meaning", "meaning-empty"], semMap && ["/meaning/map", "meaning-map"],
+  semData && ["/meaning?q=pleasure%20and%20pain%20come%20and%20go", "meaning"], semData && ["/meaning", "meaning-empty"], semMap && ["/meaning/map", "meaning-map"],
   ["/explore", "explore"], ["/explore/atlas", "explore-atlas"], ["/explore/flows", "explore-flows"], ["/explore/heat", "explore-heat"],
   ["/explore/trends", "explore-trends"], ["/explore/words", "explore-words"], ["/explore/constellation", "explore-constellation"],
   ["/explore/constellation/BG_2_13", "explore-constellation-id"],
@@ -164,7 +164,7 @@ const RAW_ROUTES = [
   ["/verse/XX_99_99", "missing-verse", { expect: "missing" }], ["/read/NOPE", "missing-book", { expect: "missing" }],
   ["/read/BG/BG_99", "missing-chapter", { expect: "missing" }], ["/books/BBD/BBD_CH99", "missing-prose-chapter", { expect: "missing" }],
   ["/lectures/NO_SUCH_TALK", "missing-talk", { expect: "missing" }], ["/letters/LTR_NO_SUCH", "missing-letter", { expect: "missing" }],
-  ["/people/no-such-person", "missing-person", { expect: "missing" }], ["/places/no-such-place", "missing-place", { expect: "missing", known: { match: "no heading", why: "A9a-12, design-ui: an unknown place shows no heading" } }],
+  ["/people/no-such-person", "missing-person", { expect: "missing" }], ["/places/no-such-place", "missing-place", { expect: "missing" }],
   ["/songs/SONG_NO_SUCH", "missing-song", { expect: "missing" }], ["/journeys/no-such-journey", "missing-journey", { expect: "missing" }],
   ["/knowledge/concept/Concept_NoSuch", "missing-concept", { expect: "missing" }], ["/stage4/v/XX_99_99", "missing-stage4", { expect: "missing" }],
 ];

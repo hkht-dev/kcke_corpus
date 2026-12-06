@@ -11,7 +11,7 @@
  * pause in typing — is an entry of the history, so Back returns to it; Back to the page also brings back as many results
  * as were loaded, and the talks that were opened (the shell then puts the reader at the place they left).
  */
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { Page, PageHeader, Segmented, Sheet, Skeleton, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { catLabel } from "@/lib/refs";
+import { catLabel, unwiki } from "@/lib/refs";
 import { useVerse } from "@/lib/data";
 import { useTimeLens } from "@/lib/store";
 import { useNamedMatches, type NameGroup } from "@/components/CommandPalette";
@@ -149,8 +149,9 @@ interface Found {
   q: string;
   /** the text searched (a Devanagari query is searched as IAST first) */
   searched: string;
-  /** the texts' spelling, searched as well ("Krishna" → krsna); null when there is none */
+  /** the other spelling, searched as well ("Krishna" → krsna, "krsna" → krishna); null when there is none */
   also: string | null;
+  alsoWay: "texts" | "everyday" | null;
   units: number[];
   /** the records of each result that hold the words, best first (the passages of a talk) */
   hits: Map<number, PagefindHit[]>;
@@ -177,7 +178,7 @@ function useWords(q: string, table: SearchTable | null, attempt: number) {
         const l = hits.get(u);
         if (l) l.push(h); else { hits.set(u, [h]); units.push(u); }
       }
-      if (live) setFound({ q, searched, also: ws.also, units, hits, ms: Math.round(performance.now() - t0) });
+      if (live) setFound({ q, searched, also: ws.also, alsoWay: ws.alsoWay, units, hits, ms: Math.round(performance.now() - t0) });
     })().catch((e) => { if (live) setFailed(e); });
     return () => { live = false; };
   }, [q, table, attempt]);
@@ -334,7 +335,14 @@ export default function SearchPage() {
   const settling = useRef<number | undefined>(undefined);
   /** the words in the address are an entry of their own: the next change of words is a new entry */
   const settled = useRef(true);
-  const tapped = useRef(false);
+  /** the height of the box's block, which sticks under the header; the counts and tabs stick under it (from sm up) */
+  const [boxH, setBoxH] = useState(62);
+  useLayoutEffect(() => {
+    const el = stickyRef.current; if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => setBoxH(el.offsetHeight)); ro.observe(el); return () => ro.disconnect();
+  }, []);
+  /** a phone: a shorter hint in the box */
+  const [phone] = useState(() => typeof window !== "undefined" && !!window.matchMedia?.(PHONE).matches);
 
   const update = useCallback((change: (n: URLSearchParams) => void, push: boolean) => {
     setSp((prev) => { const n = new URLSearchParams(prev); change(n); return n; }, { replace: !push });
@@ -524,15 +532,15 @@ export default function SearchPage() {
     };
     window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h);
   }, []);
-  // a phone, the keyboard coming up: the box goes to the top, so that the count and the first results stay in sight (A13-13)
-  const onBoxFocus = () => {
-    if (!tapped.current) return;
-    tapped.current = false;
+  // a phone, a tap in the box (the keyboard comes up): the box goes up to the header, so that the count and the first
+  // results stay in sight above the keyboard (A13-13). On every tap: the box may have taken focus before, without one.
+  const lift = () => {
     if (!window.matchMedia(PHONE).matches) return;
     window.setTimeout(() => {
       const el = stickyRef.current;
       if (!el) return;
-      const top = el.getBoundingClientRect().top + window.scrollY - 56;
+      const head = document.querySelector('[data-shell="header"]')?.getBoundingClientRect().bottom ?? 56;
+      const top = el.getBoundingClientRect().top + window.scrollY - Math.max(0, head);
       if (top > window.scrollY + 4) window.scrollTo({ top, behavior: "auto" });
     }, 250);
   };
@@ -598,8 +606,8 @@ export default function SearchPage() {
       <>
         <b className="font-semibold text-ink" data-count={n}>{nf(n)}</b> {urlQ ? (n === 1 ? "result" : "results") : n === 1 ? "text" : "texts"}
         {mode === "both" && urlQ && meaningView && <> with the words, and <b className="font-semibold text-ink">{nf(meaningView.cards.length)}</b> close in meaning</>}
-        {mode === "words" && listing.dealt && <span data-dealt> · the best of each type in turn</span>}
-        {urlQ && words.found && <span className="text-faint"> · {nf(words.found.ms)} ms</span>}
+        {mode === "words" && listing.dealt && <span className="max-sm:hidden" data-dealt> · the best of each type in turn</span>}
+        {urlQ && words.found && <span className="text-faint max-sm:hidden"> · {nf(words.found.ms)} ms</span>}
       </>
     );
   })();
@@ -614,12 +622,13 @@ export default function SearchPage() {
       <PageHeader eyebrow="Full-text search" title="Search the teachings" className="mb-4 sm:mb-8 max-sm:[&>p]:hidden"
         lede="Every verse and purport, every talk, letter, book chapter and song — searched in your browser. Diacritics are optional: krsna finds Kṛṣṇa, Krishna finds it too, and देवनागरी is read as well." />
 
-      <div ref={stickyRef} className="sticky top-14 z-30 -mx-4 bg-bg/90 px-4 pb-2 pt-1 backdrop-blur-md sm:-mx-6 sm:px-6">
+      {/* the box sticks under the header; on a phone it alone does (the counts and tabs scroll with the list) */}
+      <div ref={stickyRef} className="sticky top-[var(--header-h,3.5rem)] z-30 -mx-4 bg-bg/90 px-4 pt-1 backdrop-blur-md sm:-mx-6 sm:px-6">
         <div role="search" className="flex items-center gap-2 rounded-2xl border border-line bg-surface px-4 shadow-e1 transition-colors focus-within:border-accent">
           {searching ? <Loader2 aria-hidden className="size-5 shrink-0 animate-spin text-accent" /> : <Search aria-hidden className="size-5 shrink-0 text-faint" />}
-          <input ref={inputRef} value={text} onChange={(e) => onType(e.target.value)} onKeyDown={onBoxKey} onPointerDown={() => { tapped.current = true; }} onFocus={onBoxFocus}
+          <input ref={inputRef} value={text} onChange={(e) => onType(e.target.value)} onKeyDown={onBoxKey} onClick={lift}
             type="search" inputMode="search" enterKeyHint="search" autoComplete="off" spellCheck={false}
-            aria-label="Search the corpus" placeholder="Search words, a phrase in “quotes”, a song line, or a reference like bg 2.13"
+            aria-label="Search the corpus" placeholder={phone ? "Words, a “phrase”, or bg 2.13" : "Search words, a phrase in “quotes”, a song line, or a reference like bg 2.13"}
             className="h-14 w-full min-w-0 bg-transparent text-lg text-ink outline-none placeholder:text-faint [&::-webkit-search-cancel-button]:hidden" />
           {text && <button type="button" aria-label="Clear search" onClick={() => { onType(""); inputRef.current?.focus(); }} className="grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink sm:size-8"><X aria-hidden className="size-4" /></button>}
           <kbd className="kbd hidden shrink-0 sm:inline-flex">/</kbd>
@@ -630,7 +639,9 @@ export default function SearchPage() {
           <a href="#search-filters" onClick={(e) => { e.preventDefault(); if (window.matchMedia("(min-width: 1024px)").matches) document.getElementById("search-filters")?.focus(); else setSheet(true); }}
             className="sr-only focus:not-sr-only focus:mt-2 focus:rounded-full focus:bg-surface focus:px-3 focus:py-1.5 focus:text-sm focus:text-accent focus:ring-2 focus:ring-accent" data-skip="filters">Skip to the filters</a>
         </div>
-        <div className="mt-1.5 flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+      </div>
+      <div className="z-20 -mx-4 bg-bg/90 px-4 pb-2 backdrop-blur-md sm:sticky sm:-mx-6 sm:px-6" style={{ top: `calc(var(--header-h, 3.5rem) + ${boxH}px)` }} data-status-block>
+        <div className="flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-sm text-muted">
           <span className="tabular-nums" aria-live="polite" data-count-line>{countLine}</span>
           {urlQ && mode === "words" && !unavailable && <Link to={meaningLink} className="inline-flex min-h-11 items-center gap-1 text-accent underline-offset-4 hover:underline sm:min-h-0" data-meaning-link><Sparkles aria-hidden className="size-3.5" />Search by meaning</Link>}
           <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" className={cn("btn btn-sm ml-auto lg:hidden", nSelected > 0 && "border-accent/60 text-accent")} data-filters-button>
@@ -657,7 +668,7 @@ export default function SearchPage() {
             <div className="mb-3 flex flex-wrap items-center gap-2">
               {urlQ && <Segmented aria-label="Find" options={MODE_OPTIONS} value={mode} onChange={pickMode} size="sm" className="max-sm:w-full max-sm:[&>button]:h-11 max-sm:[&>button]:flex-1" />}
               {!(mode === "meaning" && urlQ) && (
-                <label className="ml-auto flex items-center gap-1.5 text-xs text-faint">
+                <label className="ml-auto flex items-center gap-1.5 text-xs text-faint max-sm:hidden">
                   <span>Sort</span>
                   <select value={sort} onChange={(e) => pickSort(e.target.value as Sort)} className="input h-8 w-auto py-0 pl-2.5 pr-7 text-xs" data-sort>
                     {(Object.keys(SORTS) as Sort[]).map((k) => <option key={k} value={k}>{k === "relevance" && !urlQ ? "In order" : SORTS[k]}</option>)}
@@ -715,7 +726,10 @@ export default function SearchPage() {
           )}
           {listed && !searching && !unavailable && !stale && total > 0 && shown >= total && !items.loading && (
             <p className="py-8 text-center text-sm text-faint" data-end>
-              End of the results.{urlQ && mode === "words" && <> Passages that say it in other words: <Link to={meaningLink} className="text-accent underline-offset-4 hover:underline">search by meaning</Link>.</>}
+              End of the results.
+              {urlQ && mode === "words" && (total < 10 && !anyFilter
+                ? <> Few texts hold these words — <button type="button" onClick={() => pickMode("both")} className="text-accent underline-offset-4 hover:underline" data-add-meaning>add the passages close in meaning</button>, or <Link to={meaningLink} className="text-accent underline-offset-4 hover:underline">search by meaning</Link>.</>
+                : <> Passages that say it in other words: <Link to={meaningLink} className="text-accent underline-offset-4 hover:underline">search by meaning</Link>.</>)}
             </p>
           )}
         </section>
@@ -732,6 +746,13 @@ export default function SearchPage() {
             {listed && !searching ? `Show ${nf(total)} ${total === 1 ? "result" : "results"}` : "Done"}
           </button>
         </>}>
+        {listed && !(mode === "meaning" && urlQ) && (
+          <fieldset className="mb-6 sm:hidden" data-sheet-sort>
+            <legend className="label mb-2">Sort</legend>
+            <Segmented aria-label="Sort" value={sort} onChange={pickSort} size="sm" full className="[&>button]:h-11 [&>button]:flex-1"
+              options={(Object.keys(SORTS) as Sort[]).map((k) => ({ value: k, label: k === "relevance" && !urlQ ? "In order" : SORTS[k] }))} />
+          </fieldset>
+        )}
         {facetsFor(true)}
       </Sheet>
     </Page>
@@ -741,7 +762,7 @@ export default function SearchPage() {
 /* ================================================================== pieces */
 
 function KindBadge({ kind, className }: { kind: Kind; className?: string }) {
-  return <span className={cn("inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider", KIND_META[kind].badge, className)}>{KIND_META[kind].label}</span>;
+  return <span className={cn("inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider max-sm:text-xs", KIND_META[kind].badge, className)}>{KIND_META[kind].label}</span>;
 }
 
 /** The type of text: a tab list (the arrow keys move, Enter or Space chooses) over the results, which are its panel. */
@@ -785,7 +806,7 @@ function KindTabs({ value, counts, all, onPick, dateSorted, meaning, pending }: 
 }
 
 /** What was searched, when it is not simply what was typed: a transliteration, or the texts' spelling of a name. */
-function SearchedAs({ plan, found }: { plan: ReturnType<typeof planQuery>; found: { searched: string; also: string | null } | null }) {
+function SearchedAs({ plan, found }: { plan: ReturnType<typeof planQuery>; found: { searched: string; also: string | null; alsoWay: "texts" | "everyday" | null } | null }) {
   if (!found) return null;
   if (plan.transliterated) {
     return (
@@ -796,7 +817,14 @@ function SearchedAs({ plan, found }: { plan: ReturnType<typeof planQuery>; found
       </p>
     );
   }
-  if (found.also) return <p className="mb-3 text-sm text-muted" data-also>Also searched as <b className="font-semibold text-ink">{found.also}</b> <span className="text-faint">— the spelling of the texts</span></p>;
+  if (found.also) {
+    return (
+      <p className="mb-3 text-sm text-muted" data-also={found.alsoWay ?? ""}>
+        Also searched as <b className="font-semibold text-ink">{found.also}</b>{" "}
+        <span className="text-faint">{found.alsoWay === "everyday" ? "— the everyday spelling, which some letters use" : "— the spelling of the texts"}</span>
+      </p>
+    );
+  }
   return null;
 }
 
@@ -997,7 +1025,7 @@ export function GoTo({ target }: { target: RefTarget }) {
         </div>
         <kbd className="kbd hidden sm:inline-flex">Enter ↵</kbd>
       </div>
-      {verse.data?.translation && <p className="measure mt-3 line-clamp-3 font-serif text-[1.02rem] leading-relaxed text-ink/90">{plainText(verse.data.translation).replace(/\*+/g, "")}</p>}
+      {verse.data?.translation && <p className="measure mt-3 line-clamp-3 font-serif text-[1.02rem] leading-relaxed text-ink/90">{plainText(unwiki(verse.data.translation)).replace(/\*+/g, "")}</p>}
     </Link>
   );
 }
@@ -1185,7 +1213,7 @@ function YearFacet({ counts, selected, toggle, phone }: { counts: Record<string,
             return (
               <button key={y} type="button" role="checkbox" aria-checked={on} disabled={!n && !on} onClick={() => toggle(y)}
                 className={cn("flex min-h-11 flex-col items-center justify-center rounded-lg border text-sm tabular-nums disabled:opacity-40", on ? "border-accent bg-accent-soft text-ink" : "border-line text-muted")}>
-                {y}<span className="text-[10px] text-faint">{nf(n)}</span>
+                {y}<span className="text-xs text-faint">{nf(n)}</span>
               </button>
             );
           })}
@@ -1206,7 +1234,7 @@ function YearFacet({ counts, selected, toggle, phone }: { counts: Record<string,
               );
             })}
           </div>
-          <div className="mt-1 flex justify-between text-[10px] tabular-nums text-faint"><span>{years[0]}</span>{years.length > 12 && <span>{years[Math.floor(years.length / 2)]}</span>}<span>{years[years.length - 1]}</span></div>
+          <div className="mt-1 flex justify-between text-[11px] tabular-nums text-faint"><span>{years[0]}</span>{years.length > 12 && <span>{years[Math.floor(years.length / 2)]}</span>}<span>{years[years.length - 1]}</span></div>
         </>
       ))}
       {(undated > 0 || selected.includes(UNDATED)) && (

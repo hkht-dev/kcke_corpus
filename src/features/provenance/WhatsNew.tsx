@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { GitCommitHorizontal, Minus, Pencil, Plus } from "lucide-react";
-import { useChangelog, useManifest } from "@/lib/data";
+import { getJSON, indexUrl, useChangelog, useManifest } from "@/lib/data";
+import { useKgManifest } from "@/lib/kg";
+import { useQuery } from "@tanstack/react-query";
 import { fmtDate, to } from "@/lib/refs";
 import { S4_KIND, S4_ORDER, s4Folder, s4Suffix, s4To, useStage4Summary, type S4Kind } from "@/lib/stage4";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { Empty, ErrorState, Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { renderedRoute } from "./SourceBrowser";
-import { Fig, useBuildState, useChangelogStage4, useKgSource } from "./figures";
+import { Fig, useBuildState, useChangelogStage4, utcDay } from "./figures";
 import { NeedsALook, type GuardedEntry } from "./syncGuard";
 
 const TOP = ["verses", "lectures", "letters", "other_texts", "songs"];
@@ -18,7 +20,7 @@ export function relPath(p: string): string {
   const i = parts.findIndex((x) => TOP.includes(x));
   return (i >= 0 ? parts.slice(i) : parts).join("/");
 }
-const day = (iso: string | undefined | null) => (iso ? iso.slice(0, 10) : null);
+const day = (iso: string | undefined | null) => utcDay(iso);
 const time = (iso: string | undefined | null) => { if (!iso) return ""; const d = new Date(iso); return Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"; };
 const ms = (iso: string | undefined | null) => { const t = iso ? Date.parse(iso) : NaN; return Number.isNaN(t) ? null : t; };
 
@@ -139,61 +141,67 @@ function useSeen(latest: string | null) {
 
 /* ------------------------------------------------------------------ generated data: is each layer current? */
 
-interface Layer { key: string; name: string; reads: ("texts" | "knowledge" | string)[]; to?: string }
-/** The generators of scripts/build_all.py, in their order, with what each reads (its docstring). */
-const LAYERS: Layer[] = [
-  { key: "index", name: "Indexes — contents, references, places, people, calendar", reads: ["texts"] },
-  { key: "songs", name: "Songs index", reads: ["texts"], to: to.songs() },
-  { key: "graph", name: "Connections and the people network", reads: ["index"] },
-  { key: "coverage", name: "Extraction coverage", reads: ["texts", "knowledge"], to: s4To.dashboard() },
-  { key: "kg", name: "Knowledge digest", reads: ["knowledge", "texts", "index"], to: "/knowledge" },
-  { key: "search", name: "Full-text search", reads: ["texts"], to: to.search() },
-  { key: "sem", name: "Search by meaning", reads: ["texts", "index", "kg"], to: "/meaning" },
-];
+type Status = "current" | "older" | "none";
+interface LayerRow { key: string; name: string; to?: string; at?: string | null; commit?: string | null; from?: Mirror; status: Status; say: string }
 
+/** The layers built from the two mirrors (scripts/build_all.py), each judged by the record it keeps of its own source:
+ *  the commit it was built from, compared with the commit of the last sync of that mirror (finding A10c-26). The build
+ *  state file keeps only input keys, no times; a layer without a record of its own says so. */
 function DataHealth({ texts, knowledge }: { texts: Entry | undefined; knowledge: Entry | undefined }) {
   const state = useBuildState().data;
   const manifest = useManifest().data;
-  const kgSrc = useKgSource().data;
+  const kgm = useKgManifest().data;
   const cover = useStage4Summary().data;
-  if (!state) return null;
-  const synced: Record<string, number | null> = { texts: ms(texts?.syncedAt), knowledge: ms(knowledge?.syncedAt) };
-  // the exact commit a layer was built from, where the layer records it
-  const builtFrom: Record<string, [Mirror, string | undefined]> = {
-    index: ["texts", manifest?.source.commit], kg: ["knowledge", kgSrc?.commit ?? undefined], coverage: ["knowledge", cover?.source.commit],
+  const sem = useSemBuilt().data;
+  if (!manifest) return null;
+  const last: Record<Mirror, Entry | undefined> = { texts, knowledge };
+  const judge = (from: Mirror, commit: string | null | undefined): [Status, string] => {
+    const want = last[from]?.commit;
+    if (!commit || !want) return ["none", "no sync to compare with"];
+    return commit === want ? ["current", "Current"] : ["older", `Built from an older commit of the ${from === "texts" ? "texts" : "knowledge files"}`];
   };
-  const latestCommit: Record<Mirror, string | undefined> = { texts: texts?.commit, knowledge: knowledge?.commit };
-  const rows = LAYERS.filter((l) => state[l.key]).map((l) => {
-    const s = state[l.key]; const at = ms(s.at);
-    const late = l.reads.filter((r) => { const t = synced[r] ?? ms(state[r]?.at); return at != null && t != null && t > at; });
-    const from = builtFrom[l.key];
-    const wrongCommit = from && from[1] && latestCommit[from[0]] && from[1] !== latestCommit[from[0]];
-    const ok = late.length === 0 && !wrongCommit;
-    return { l, s, ok, late, from };
-  });
+  const byTime = (at: string | null | undefined, from: Mirror): [Status, string] => {
+    const t = ms(at), s = ms(last[from]?.syncedAt);
+    if (t == null || s == null) return ["none", "no sync to compare with"];
+    return t >= s ? ["current", "Current"] : ["older", `Older than the last sync of the ${from === "texts" ? "texts" : "knowledge files"}`];
+  };
+  const rows: LayerRow[] = [];
+  const add = (r: Omit<LayerRow, "status" | "say">, [status, say]: [Status, string]) => rows.push({ ...r, status, say });
+  add({ key: "index", name: "Indexes — contents, references, places, people, calendar", at: manifest.generatedAt, commit: manifest.source.commit, from: "texts" }, judge("texts", manifest.source.commit));
+  if (cover) add({ key: "coverage", name: "Extraction coverage", to: s4To.dashboard(), at: cover.generatedAt, commit: cover.source?.commit, from: "knowledge" }, judge("knowledge", cover.source?.commit));
+  if (kgm) add({ key: "kg", name: "Knowledge digest", to: "/knowledge", at: kgm.generatedAt, commit: kgm.source?.commit, from: "knowledge" }, judge("knowledge", kgm.source?.commit));
+  if (sem) add({ key: "sem", name: "Search by meaning", to: "/meaning", at: sem }, byTime(sem, "texts"));
+  const noRecord = [["songs", "the songs index"], ["graph", "the connections"], ["search", "the full-text search"]].filter(([k]) => !state || state[k]);
   return (
     <section className="mt-12" aria-labelledby="health">
       <h2 id="health" className="h-section">Generated data</h2>
-      <p className="mt-1 max-w-2xl text-sm text-muted">Everything the pages read is built from the two mirrors by the scripts of the repository. A layer is current when it was built after the last sync of what it reads{texts || knowledge ? "" : " (no sync is recorded yet)"}.</p>
+      <p className="mt-1 max-w-2xl text-sm text-muted">Everything the pages read is built from the two mirrors by the scripts of the repository. A layer is current when it was built from the commit of the last sync of what it reads.</p>
       <ul className="card mt-4 divide-y divide-line">
-        {rows.map(({ l, s, ok, late, from }) => (
-          <li key={l.key} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3 text-sm sm:px-5">
+        {rows.map((r) => (
+          <li key={r.key} data-layer={r.key} data-status={r.status} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3 text-sm sm:px-5">
             <span className="min-w-0">
-              {l.to ? <Link to={l.to} className="font-medium text-ink hover:text-accent touch-target">{l.name}</Link> : <span className="font-medium text-ink">{l.name}</span>}
+              {r.to ? <Link to={r.to} className="font-medium text-ink hover:text-accent touch-target">{r.name}</Link> : <span className="font-medium text-ink">{r.name}</span>}
               <span className="block text-xs text-faint">
-                {s.marked ? "recorded as current without a rebuild" : "built"} <span data-fig-text={`build.${l.key}.at`} data-value={s.at}>{fmtDate(day(s.at))}, {time(s.at)}</span>
-                {from?.[1] ? <> · from {from[0] === "texts" ? "texts" : "knowledge files"} at commit <code className="font-mono" data-fig-text={`build.${l.key}.commit`} data-value={from[1]}>{from[1].slice(0, 7)}</code></> : null}
+                {r.at ? <>built <span data-fig-text={`layer.${r.key}.at`} data-value={r.at}>{fmtDate(day(r.at))}, {time(r.at)}</span></> : "time not recorded"}
+                {r.commit ? <> · from {r.from === "texts" ? "texts" : "knowledge files"} at commit <code className="font-mono" data-fig-text={`layer.${r.key}.commit`} data-value={r.commit}>{r.commit.slice(0, 7)}</code></> : null}
               </span>
             </span>
-            <span className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium", ok ? "bg-success/12 text-success" : "bg-warn/12 text-warn")}>
-              {ok ? "Current" : `Older than the last sync of the ${late.map((r) => (r === "texts" ? "texts" : r === "knowledge" ? "knowledge files" : LAYERS.find((x) => x.key === r)?.name.split(" —")[0].toLowerCase() ?? r)).join(" and ") || "mirror it reads"}`}
-            </span>
+            <span className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium", r.status === "current" ? "bg-success/12 text-success" : r.status === "older" ? "bg-warn/12 text-warn" : "bg-raised text-faint")}>{r.say}</span>
           </li>
         ))}
       </ul>
+      {noRecord.length > 0 && (
+        <p className="mt-3 max-w-2xl text-xs text-faint">
+          {noRecord.map(([, n], i) => <span key={n}>{i === 0 ? n.charAt(0).toUpperCase() + n.slice(1) : i === noRecord.length - 1 ? ` and ${n}` : `, ${n}`}</span>)} keep no record of their own: they are rebuilt whenever what they read has changed{state?.search?.marked ? "; the full-text search is recorded as current without a rebuild" : ""}.
+        </p>
+      )}
     </section>
   );
 }
+
+/** When the search-by-meaning layer was built (index/sem/manifest.json `built`); null when it is not there. */
+const useSemBuilt = () => useQuery({ queryKey: ["index-optional", "sem/manifest.json", "built"], staleTime: Infinity, gcTime: 30 * 60_000, retry: 1,
+  queryFn: async () => { try { return (await getJSON<{ built?: string }>(indexUrl("sem/manifest.json"))).built ?? null; } catch { return null; } } });
 
 export default function WhatsNew() {
   const log = useChangelog();

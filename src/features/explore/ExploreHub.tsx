@@ -222,7 +222,7 @@ export default function ExploreHub() {
         <Stat label="Talks" tone="lectures" value={figure(c && !waiting ? nf(c.lectures - dup) : null)}
           sub={<Held room="recordings · 000 of them held in two files">{waiting ? "" : dup ? `recordings · ${nf(dup)} of them held in two files` : "lectures and conversations"}</Held>} />
         <Stat label="Letters" tone="letters" value={figure(c && nf(c.letters))} />
-        <Stat label="Book chapters" tone="books" value={figure(c && nf(c.bookChapters))} />
+        <Stat label="Book chapters" tone="books" value={figure(c && nf(manifest.data?.prose?.chapters ?? c.bookChapters))} />
         <Stat label="Words" value={figure(atlas?.words != null ? compact(atlas.words) : !waiting && c ? compact(c.words) : null)} className="col-span-2 sm:col-span-1"
           sub={<Held room="in the verses, talks, letters and books">{held.length ? `in the ${listed(held)}` : ""}</Held>} />
       </div>

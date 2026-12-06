@@ -12,6 +12,7 @@ import type { LectureStub } from "@/lib/types";
 import { Empty, ErrorState, Page, PageHeader, nf } from "@/components/ui";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { CHIP_ON, FacetRow, Holding, Tally } from "@/features/letters/parts";
+import { OCCASIONS, PART_CAP } from "@/features/journeys/definitions";
 import { VerseRef } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import { YearCategoryChart } from "./YearCategoryChart";
@@ -147,6 +148,14 @@ export default function LecturesPage() {
     hay: fold(`${l.t} ${l.loc ?? ""} ${catLabel(l.cat)} ${l.id.replace(/_/g, " ")} ${(l.tv ?? []).map(verseLabel).join(" ")}`),
   })), [lectures.data]);
   const byId = useMemo(() => new Map((lectures.data ?? []).map((l) => [l.id, l])), [lectures.data]);
+  /** The kind chosen has a guided journey "By occasion" (its talks in date order; the journeys module says which kinds).
+   *  A kind of at most PART_CAP talks has one path under the occasion's own name; a larger one is split there into parts
+   *  of whole years, which the gallery lists under "By occasion" (timeplace-places' request, A3b-17). */
+  const occasion = useMemo(() => {
+    const o = cat ? OCCASIONS.find((x) => x.cats.includes(cat)) : undefined;
+    const n = o ? (lectures.data ?? []).filter((l) => o.cats.includes(l.cat)).length : 0;
+    return o && n > 0 ? { title: o.title, parts: n > PART_CAP, href: n > PART_CAP ? `${to.journeys()}#occasion` : to.journey(o.slug) } : null;
+  }, [cat, lectures.data]);
   const lensFrom = lens.from, lensTo = lens.to;
 
   const view = useMemo(() => {
@@ -342,6 +351,14 @@ export default function LecturesPage() {
           {cat === "other" && <Facet active onClick={() => set({ cat: null })} dot={talkKindColor("other")}>Other occasions</Facet>}
           {view.cats.map(([c, n]) => <Facet key={c} active={cat === c} onClick={() => set({ cat: cat === c ? null : c })} count={n} dot={talkKindColor(c)}>{catLabel(c)}</Facet>)}
         </FacetRow>
+        {occasion && (
+          <p className="text-xs text-muted sm:pl-[6.75rem]">
+            To read them in date order, with your place kept:{" "}
+            <Link to={occasion.href} className="font-medium text-accent underline-offset-4 hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
+              {occasion.title}, {occasion.parts ? "guided journeys in parts of whole years" : "a guided journey"} <ArrowRight className="inline size-3.5" aria-hidden />
+            </Link>
+          </p>
+        )}
         <FacetRow label="Place">
           <label className={cn("chip shrink-0 !py-0 !pr-1 max-sm:min-h-11", place && CHIP_ON, PILL_FOCUS)}>
             <MapPin className="size-3.5" aria-hidden /><span className="sr-only">Place</span>

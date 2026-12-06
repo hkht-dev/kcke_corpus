@@ -86,7 +86,7 @@ export function TalkMoreSheet({ open, onClose, id, twinId, title, hasQuestions, 
             {recording && (
               <li className="flex items-start gap-3 px-3 py-2 text-sm text-ink">
                 <FileAudio className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
-                <span className="min-w-0">Recording in the archive: <span className="break-all">{recording}</span><span className="block text-xs text-muted">The sound itself is not on this site.</span></span>
+                <span className="min-w-0">Recording in the archive: <span className="[overflow-wrap:anywhere]">{recording}</span><span className="block text-xs text-muted">The sound itself is not on this site.</span></span>
               </li>
             )}
           </ul>

@@ -1,0 +1,244 @@
+/* The audit of 6 December 2026, package search — the search page (/search) and its index. One flow per fault a reader
+ * would notice coming back:
+ *   A4a-01 a kind browsed without words says 0 · A4a-02 a date sort keeps the numbers of the unsorted search ·
+ *   A4a-22/A4a-34 a talk counted once per passage · A4a-07 "Krishna" finds a tenth of "krsna" · A4a-37 the same word,
+ *   another count · A10b-12 no way to search by meaning · A4a-12 sixty Tab stops before the first result · A4a-04 Back
+ *   never returns to the previous words · A4a-23 a reference opened with Enter pulls back to the search · A13-05 Back
+ *   from a result loses the place · A10b-26/A10b-39 a name never offers its page · A4a-33/A4a-21 no place filter, one
+ *   year at a time · A3a-05 the time lens ignored · A4a-09 "npm run search-index" told to readers · U4 words and
+ *   meaning in one list.
+ * Ids and figures are taken from the generated index (t.index, t.need), never written here. */
+import { fold, num, SkipFlow, sleep, until } from "./lib.mjs";
+
+const PAGE = "src/features/search/SearchPage.tsx";
+const PF = "src/features/search/pagefind.ts";
+const TABLE = "public/pagefind/vani-table.json";
+const BOX = 'main input[aria-label="Search the corpus"]';
+const COUNT = "main [data-count]";
+const HIT = "main #search-results a[data-hit]";
+
+const table = (t) => { const v = t.index(TABLE); if (!v) throw new SkipFlow("the search index has no record table (public/pagefind/vani-table.json)"); return v; };
+/** the number in the count line, once it is this search's */
+const counted = async (t) => { await t.page.locator(COUNT).first().waitFor({ timeout: 45_000 }); return num(await t.page.locator(COUNT).first().getAttribute("data-count")); };
+const tab = (t, id) => t.page.locator(`main [data-kind-tab="${id}"]`);
+const tabCount = async (t, id) => { const c = tab(t, id).locator("[data-tab-count]"); return (await c.count()) ? num(await c.getAttribute("data-tab-count")) : null; };
+const search = async (t, q, extra = "") => { await t.go(`/search?q=${encodeURIComponent(q)}${extra}`, { wait: BOX }); return counted(t); };
+
+export default [
+  {
+    id: "audit-search-browse-kind", rows: ["13.5", "6.1"], title: "A type of text browsed without words: its tab gives its number, the same as the list (A4a-01)",
+    async run(t) {
+      const { page } = t; const n = table(t).n.song;
+      await t.go("/search?kind=song", { wait: BOX });
+      const c = await counted(t);
+      await page.locator(HIT).first().waitFor({ timeout: 30_000 });
+      t.expect(c === n, `${n} songs in the count line (the record table)`, c, PAGE);
+      t.expect((await tab(t, "Song").getAttribute("aria-selected")) === "true", "the Songs tab selected", await tab(t, "Song").getAttribute("aria-selected"), PAGE);
+      t.expect((await tabCount(t, "Song")) === n, `the Songs tab says ${n}`, await tabCount(t, "Song"), PAGE);
+      t.expect((await tabCount(t, "Verse")) > 0, "the Verses tab gives its own number, not 0", await tabCount(t, "Verse"), PAGE);
+    },
+  },
+  {
+    id: "audit-search-date-sort", rows: ["6.1"], title: "Sorted by date: only talks and letters are counted and listed, and the page says so (A4a-02)",
+    async run(t) {
+      const { page } = t;
+      await search(t, "surrender", "&sort=oldest");
+      for (const k of ["Verse", "Book", "Song"]) t.expect(await tab(t, k).isDisabled(), `the ${k} tab off under a date sort`, "enabled", PAGE);
+      const all = await tabCount(t, "all"), talks = await tabCount(t, "Talk"), letters = await tabCount(t, "Letter");
+      t.expect(all === talks + letters, "All = Talks + Letters", `${all} vs ${talks} + ${letters}`, PAGE);
+      t.expect((await counted(t)) === all, "the count line = All", `${await counted(t)} vs ${all}`, PAGE);
+      t.expect(/only talks and letters/i.test(await page.locator("main [data-date-note]").innerText()), "a line that says only dated texts are listed", "none", PAGE);
+      const legends = (await page.locator("#search-filters legend").allInnerTexts()).join(" | ");
+      t.expect(!/\bType\b/.test(legends), "no second type filter beside the tabs", legends, PAGE);
+      await page.locator(HIT).first().waitFor({ timeout: 30_000 });
+    },
+  },
+  {
+    id: "audit-search-one-per-talk", rows: ["6.1"], title: "A talk is one result, however many of its passages hold the words; its other passages unfold (A4a-22, A4a-34)",
+    async run(t) {
+      const { page } = t; const talks = table(t).talk.segs.length;
+      const n = await search(t, "surrender", "&kind=Talk");
+      t.expect(n > 0 && n <= talks, `at most ${talks} talks`, n, PAGE);
+      const more = page.locator("main [data-passages-toggle]").first();
+      await page.locator(HIT).first().waitFor({ timeout: 30_000 });
+      if (!(await more.count())) { t.warn("no talk with a second passage on the first page"); return; }
+      t.step("Show the other passages");
+      await more.click();
+      await page.locator("main [data-passage-list] a[data-hit]").first().waitFor({ timeout: 20_000 });
+      const href = await page.locator("main [data-passage-list] a[data-hit]").first().getAttribute("href");
+      t.expect(/^\/lectures\/[^?#]+\?hl=[^#]+#S\d+$/.test(href ?? ""), "a passage link that opens the talk at the passage, marked", href, PF);
+    },
+  },
+  {
+    id: "audit-search-spellings", rows: ["5.3", "6.1"], title: "“Krishna” is searched as the texts spell it too, and gives the same count on a fresh page as after other searches (A4a-07, A4a-37)",
+    async run(t) {
+      const { page } = t;
+      const fresh = await search(t, "Krishna");
+      t.expect(/krsna/.test(fold(await page.locator("main [data-also]").innerText())), "“also searched as krsna”", "none", PF);
+      const k = await search(t, "krsna");
+      t.expect(fresh >= k, "Krishna finds at least what krsna finds", `${fresh} vs ${k}`, PF);
+      t.step("search kṛṣṇa, then Krishna again, in the same page");
+      const box = page.locator(BOX);
+      for (const q of ["kṛṣṇa", "Krishna"]) {
+        await box.fill(q);
+        await until(async () => (await page.locator(COUNT).count()) > 0 && fold(page.url()).includes(`q=${encodeURIComponent(q)}`.toLowerCase()), `the results for ${q}`, { timeout: 30_000 }).catch(() => {});
+        await sleep(400);
+      }
+      await until(async () => (await page.locator(COUNT).count()) > 0, "the count", { timeout: 30_000 });
+      const again = await counted(t);
+      t.expect(again === fresh, "the same number as on the fresh page", `${again} vs ${fresh}`, PF);
+    },
+  },
+  {
+    id: "audit-search-meaning-link", rows: ["6.1", "6.4"], title: "Search by meaning is offered beside the count and when nothing is found (A10b-12)",
+    async run(t) {
+      const { page } = t;
+      await search(t, "surrender");
+      t.expect((await page.locator('main a[data-meaning-link][href="/meaning?q=surrender"]').count()) === 1, "a “Search by meaning” link beside the count", 0, PAGE);
+      await t.go(`/search?q=${encodeURIComponent("zqxjv wvqzx")}`, { wait: "main [data-nothing]" });
+      t.expect((await page.locator('main [data-nothing] a[href^="/meaning?q="]').count()) === 1, "“Search by meaning” when nothing is found", 0, PAGE);
+    },
+  },
+  {
+    id: "audit-search-keyboard", rows: ["6.1"], title: "Keyboard: the results come a few Tab stops after the box; the type tabs are a tab list over a tab panel (A4a-12)",
+    async run(t) {
+      const { page } = t;
+      await search(t, "surrender");
+      await page.locator(HIT).first().waitFor({ timeout: 30_000 });
+      await page.locator(BOX).focus();
+      let stops = 0;
+      for (; stops < 25; stops++) {
+        await page.keyboard.press("Tab");
+        if (await page.evaluate(() => document.activeElement?.hasAttribute("data-hit"))) break;
+      }
+      t.expect(stops < 12, "the first result within 12 Tab stops of the box", `${stops + 1} stops`, PAGE);
+      t.expect((await page.locator('main [role="tabpanel"]#search-results').count()) === 1, "the results are the tab panel", 0, PAGE);
+      await tab(t, "all").focus();
+      await page.keyboard.press("ArrowRight");
+      t.expect((await page.evaluate(() => document.activeElement?.getAttribute("data-kind-tab"))) === "Verse", "→ moves to the next tab", await page.evaluate(() => document.activeElement?.getAttribute("data-kind-tab")), PAGE);
+    },
+  },
+  {
+    id: "audit-search-history", rows: ["6.1"], title: "Back returns to the previous words and tab; Enter on a reference stays on the verse (A4a-04, A4a-23, A11-02)",
+    async run(t) {
+      const { page } = t;
+      await t.go("/search", { wait: BOX });
+      const box = page.locator(BOX);
+      await box.focus();
+      t.step("type “krsna”, pause, type “ consciousness”, pause, choose Talks");
+      await page.keyboard.type("krsna", { delay: 30 }); await sleep(2000);
+      await page.keyboard.type(" consciousness", { delay: 30 }); await sleep(2000);
+      await counted(t);
+      await tab(t, "Talk").click();
+      await until(() => /kind=Talk/.test(page.url()), "kind=Talk in the address");
+      t.step("Back");
+      await page.goBack();
+      await until(async () => !/kind=/.test(page.url()) && (await box.inputValue()) === "krsna consciousness", "the words without the tab", { timeout: 10_000 });
+      t.step("Back");
+      await page.goBack();
+      await until(async () => (await box.inputValue()) === "krsna", "the words before the pause", { timeout: 10_000 });
+      t.step("type a reference and press Enter at once");
+      await t.go("/search", { wait: BOX });
+      await page.locator(BOX).focus();
+      await page.keyboard.type("bg 2.13", { delay: 10 });
+      await sleep(120);
+      await page.keyboard.press("Enter");
+      await page.waitForURL(/\/verse\//, { timeout: 15_000 });
+      await sleep(1500);
+      t.expect(/\/verse\//.test(page.url()), "still on the verse a moment later", page.url(), PAGE);
+    },
+  },
+  {
+    id: "audit-search-back-place", rows: ["6.1"], title: "Back from a result: the results loaded by scrolling are there again (A13-05)",
+    async run(t) {
+      const { page } = t;
+      await search(t, "why do we suffer");
+      await page.locator(HIT).first().waitFor({ timeout: 30_000 });
+      const cards = page.locator("main #search-results > ol > li article");
+      t.step("scroll until three pages are loaded");
+      for (let i = 0; i < 8 && (await cards.count()) < 30; i++) { await page.mouse.wheel(0, 5000); await sleep(900); }
+      const n = await cards.count();
+      if (n < 25) throw new SkipFlow(`only ${n} results loaded`);
+      t.step(`open result ${n - 1}`);
+      await cards.nth(n - 2).locator("a[data-hit]").first().click();
+      await page.waitForURL((u) => !u.pathname.startsWith("/search"), { timeout: 15_000 });
+      await sleep(800);
+      t.step("Back");
+      await page.goBack();
+      await until(async () => (await cards.count()) >= n, `${n} results again`, { timeout: 20_000 });
+      t.expect((await page.evaluate(() => document.activeElement?.tagName)) !== "INPUT", "the box does not take focus on Back", "INPUT", PAGE);
+    },
+  },
+  {
+    id: "audit-search-names", rows: ["6.1"], title: "A name typed in the box offers its page above the text hits (A10b-26, A10b-39)",
+    async run(t) {
+      const { page } = t; const p = t.need("person");
+      await search(t, p.name);
+      await page.locator("main [data-names]").waitFor({ timeout: 30_000 });
+      const hrefs = await page.locator("main [data-names] a[data-name-kind]").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+      t.expect(hrefs.includes(`/people/${p.slug}`), `a link to /people/${p.slug}`, hrefs.join(" "), PAGE);
+    },
+  },
+  {
+    id: "audit-search-filters", rows: ["6.1"], title: "Place filter; several years at once, each with its number (A4a-33, A4a-21)",
+    async run(t) {
+      const { page } = t;
+      const all = await search(t, "surrender");
+      const places = page.locator('#search-filters [data-facet="place"] button[role=checkbox]');
+      t.expect((await places.count()) > 0, "a Place filter", 0, PAGE);
+      const bars = page.locator("#search-filters [data-year-bars] button:not([disabled])");
+      const ys = await bars.evaluateAll((b) => b.map((x) => x.getAttribute("aria-label")?.slice(0, 4)));
+      if (ys.length < 2) throw new SkipFlow("fewer than two years with results");
+      const [a, b] = ys.slice(-2);
+      await page.locator(`#search-filters [data-year-bars] button[aria-label^="${a}:"]`).click();
+      await until(() => page.url().includes(`year=${a}`), `year=${a}`);
+      const one = await counted(t);
+      await page.locator(`#search-filters [data-year-bars] button[aria-label^="${b}:"]`).click();
+      await until(() => decodeURIComponent(page.url()).includes(`year=${a},${b}`), `year=${a},${b}`);
+      const two = await counted(t);
+      t.expect(one < two && two <= all, `two years give more than one, and no more than all (${all})`, `${one} → ${two}`, PAGE);
+    },
+  },
+  {
+    id: "audit-search-lens", rows: ["3.2", "6.1"], title: "The time lens limits the talks and letters of a search, and the page says so (A3a-05)",
+    async run(t) {
+      const { page } = t; const y = t.need("lensYear");
+      const before = await search(t, "Krishna");
+      await page.evaluate((yr) => localStorage.setItem("vani-lens", JSON.stringify({ state: { from: `${yr}-01-01`, to: `${yr}-12-31` }, version: 0 })), typeof y === "object" ? y.year ?? y : y);
+      await page.reload();
+      const after = await counted(t);
+      t.expect(after < before, "fewer results inside the lens", `${after} vs ${before}`, PAGE);
+      t.expect(/Time lens/.test(await page.locator("main [data-lens-note]").innerText()), "a line that names the lens", "none", PAGE);
+      await page.evaluate(() => localStorage.removeItem("vani-lens"));
+    },
+  },
+  {
+    id: "audit-search-unavailable", rows: ["6.1"], title: "The index cannot be loaded: a plain message and Try again — no build command (A4a-09)",
+    async run(t) {
+      const { page } = t;
+      t.allow(/pagefind|Failed to load resource|ERR_FAILED/);
+      await page.route("**/pagefind/**", (r) => r.abort());
+      await t.go("/search?q=surrender", { wait: "main [data-search-unavailable]" });
+      const text = await page.locator("main [data-search-unavailable]").innerText();
+      t.expect(!/npm run/.test(text), "no npm command for a reader", text.slice(0, 120), PAGE);
+      await page.unroute("**/pagefind/**");
+      t.step("Try again");
+      await page.locator("main [data-retry]").click();
+      t.expect((await counted(t)) > 0, "the results after Try again", 0, PAGE);
+    },
+  },
+  {
+    id: "audit-search-both", rows: ["6.1", "6.4"], title: "Words and meaning in one list: each row says why it is there (U4, A4a-35)",
+    async run(t) {
+      const { page } = t;
+      if (!t.index("public/index/sem/manifest.json")) throw new SkipFlow("the meaning index is not generated (public/index/sem)");
+      await search(t, "why do we suffer", "&mode=both");
+      await page.locator("main #search-results [data-why]").first().waitFor({ timeout: 60_000 });
+      const whys = await page.locator("main #search-results [data-why]").evaluateAll((p) => p.map((x) => x.getAttribute("data-why")));
+      t.expect(whys.includes("meaning") || whys.includes("both"), "rows found by meaning among the first", whys.slice(0, 12).join(" "), PAGE);
+      t.expect(whys.includes("words") || whys.includes("both"), "rows found by the words among the first", whys.slice(0, 12).join(" "), PAGE);
+      const href = await page.locator("main [data-meaning-card] a[data-hit]").first().getAttribute("href");
+      t.expect(/[?&]hl=/.test(href ?? ""), "a passage found by meaning opens at its sentence (?hl=)", href, PAGE);
+    },
+  },
+];

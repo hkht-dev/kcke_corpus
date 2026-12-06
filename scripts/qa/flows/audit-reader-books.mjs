@@ -79,6 +79,22 @@ export default [
         const rewritten = `(Cc. ${label.label.slice(1)}`;
         t.expect(col.includes(label.label) && !col.includes(rewritten), `the label “${label.label}” as the file writes it (not “${rewritten}”)`, col.includes(rewritten) ? rewritten : "label missing", TEXT);
       }
+      /* A12-06: a file whose last paragraph is only the heading of another chapter ("Chapter Two" at the end of chapter 1):
+         the heading is left out of the text and a note under it says so */
+      const tail = all.map((f) => {
+        const ps = paragraphs(fileOf(t, f.code, f.c.id)?.full_chapter_text ?? "");
+        const m = ps.length > 1 ? /^\s*(?:#{1,6}\s*)?(Chapter\s+(?:One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Eleven|Twelve|\d+))\s*$/.exec(ps[ps.length - 1]) : null;
+        return m && f.c.n != null && !new RegExp(`^Chapter\\s+${f.c.n}$`).test(m[1]) ? { ...f, heading: m[1], before: ps[ps.length - 2] } : null;
+      }).find(Boolean);
+      if (tail) {
+        t.step(`${tail.c.id}: the next chapter's heading at the end of the file`);
+        await t.go(`/books/${tail.code}/${tail.c.id}`, { wait: "main article [data-p]" });
+        const col = squash(await page.locator("main article > div").first().innerText());
+        const ends = squash(tail.before.replace(/\[\[[^\]|]*\|/g, "").replace(/\]\]/g, "")).slice(-40);
+        t.expect(col.endsWith(ends), `the text of ${tail.c.id} to end with its last paragraph, not with “${tail.heading}”`, col.slice(-60), TEXT);
+        const note = await page.locator("main article").first().innerText();
+        t.expect(note.includes(`ends this chapter with the heading “${tail.heading}” of the next chapter`), `a note under the text naming “${tail.heading}”`, "absent", PROSE);
+      }
     },
   },
   {
@@ -267,8 +283,8 @@ export default [
       const m = t.index("public/index/manifest.json");
       const want = m?.prose?.chapters ?? chapters;
       await t.go("/books", { wait: "main h1" });
-      const lede = (await page.locator("main header").first().innerText()).replace(/\s+/g, " ");
-      t.expect(lede.includes(`${nf(want)} chapters`), `“${nf(want)} chapters” on /books`, lede.slice(0, 120), PROSE);
+      /* the figures come with books.json, a moment after the heading */
+      await until(async () => (await page.locator("main header").first().innerText()).replace(/\s+/g, " ").includes(`${nf(want)} chapters`), `“${nf(want)} chapters” on /books`, { timeout: 8000 });
       const note = (await page.locator("main").innerText()).replace(/\s+/g, " ");
       t.expect(note.includes(`${nf(files)} files`), `the ${nf(files)} files of the source named on /books`, "absent", PROSE);
       await t.go("/read", { wait: "main h1" });

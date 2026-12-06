@@ -537,6 +537,24 @@ async function readIds(bundle) {
   return { ids, seen };
 }
 /**
+ * Writes a JSON file of the bundle — or, when the file already published holds the same data (the fields that only
+ * describe the run set aside: its time, and for vani-refs.json the memory and seconds it took), the published file
+ * unchanged, so that a rebuild from the same sources changes no byte of it (review findings A10c-04, A10c-23).
+ * Returns true when the published file was kept.
+ */
+async function writeKept(dir, name, doc, runFields = ["generatedAt"]) {
+  const file = path.join(dir, name);
+  const blank = (o) => JSON.stringify(Object.fromEntries(Object.entries(o).map(([k, v]) => [k, runFields.includes(k) ? null : v])));
+  let text = JSON.stringify(doc), kept = false;
+  try {
+    const was = await fs.readFile(path.join(OUT, name), "utf8");
+    if (blank(JSON.parse(was)) === blank(doc)) { text = was; kept = true; }
+  } catch { /* nothing published yet, or a file that cannot be read: this run's file */ }
+  await fs.writeFile(`${file}.tmp`, text);
+  await fs.rename(`${file}.tmp`, file);
+  return kept;
+}
+/**
  * Writes <bundle>/vani-table.json. The table must name every record of the bundle exactly once — the page counts with
  * it — so the script stops (and changes nothing) when the bundle and the sources do not agree.
  */
@@ -585,16 +603,15 @@ async function writeTable(bundle, generatedAt) {
     chunks: await chunkStarts(bundle, stamp),
   };
   const file = path.join(bundle, "vani-table.json");
-  await fs.writeFile(`${file}.tmp`, JSON.stringify(doc));
-  await fs.rename(`${file}.tmp`, file);
+  const kept = await writeKept(bundle, "vani-table.json", doc);
   const { size } = await fs.stat(file);
-  return { records: all.length, bytes: size, gzipBytes: zlib.gzipSync(await fs.readFile(file)).length, stamp };
+  return { records: all.length, bytes: size, gzipBytes: zlib.gzipSync(await fs.readFile(file)).length, stamp, kept };
 }
 
 if (TABLE_ONLY) {
   const t = await writeTable(OUT, new Date().toISOString());
   if (!t) process.exit(1);
-  log(`done → ${path.join(path.relative(ROOT, OUT) || OUT, "vani-table.json")}: ${t.records.toLocaleString()} records, ${(t.bytes / 1024).toFixed(0)} KB (${(t.gzipBytes / 1024).toFixed(0)} KB compressed), bundle ${t.stamp}`);
+  log(`done → ${path.join(path.relative(ROOT, OUT) || OUT, "vani-table.json")}: ${t.records.toLocaleString()} records, ${(t.bytes / 1024).toFixed(0)} KB (${(t.gzipBytes / 1024).toFixed(0)} KB compressed), bundle ${t.stamp}${t.kept ? " — the same data as the file already there, which was kept byte for byte" : ""}`);
   process.exit(0);
 }
 
@@ -644,13 +661,13 @@ const stats = {
   mode: PER_LECTURE ? "per-lecture" : "per-segment",
   counts,
   bundle: { files: size.files, bytes: size.bytes, largestFile: size.biggest[0], largestBytes: size.biggest[1] },
-  table: tableStats,
+  table: { records: tableStats.records, bytes: tableStats.bytes, gzipBytes: tableStats.gzipBytes, stamp: tableStats.stamp },
   // what this build needed: the Pagefind program at its highest, and this script (Linux; 0 where it cannot be read)
   memory: { pagefindPeakBytes: watch.peak, scriptPeakBytes: process.resourceUsage().maxRSS * 1024 },
   seconds: { index: +((tIndexed - t0) / 1000).toFixed(1), total: +((Date.now() - t0) / 1000).toFixed(1) },
 };
-await fs.writeFile(path.join(TMP, "vani-refs.json"), JSON.stringify({ ...stats, proseBooks, songBooks, divisions }));
-await fs.writeFile(path.join(TMP, "vani-songs.json"), JSON.stringify({ generatedAt: stats.generatedAt, songs: songList }));
+await writeKept(TMP, "vani-refs.json", { ...stats, proseBooks, songBooks, divisions }, ["generatedAt", "memory", "seconds"]);
+await writeKept(TMP, "vani-songs.json", { generatedAt: stats.generatedAt, songs: songList });
 await fs.rm(OUT, { recursive: true, force: true });
 await fs.rename(TMP, OUT);
 log(`done → ${path.relative(ROOT, OUT)}: ${size.files.toLocaleString()} files, ${(size.bytes / 1048576).toFixed(1)} MiB, largest ${size.biggest[0]} (${(size.biggest[1] / 1048576).toFixed(2)} MiB)`);

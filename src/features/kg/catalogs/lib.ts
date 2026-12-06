@@ -104,7 +104,33 @@ export function rowsOf(data: CatalogItem[], shard: string): Row[] {
 export interface ShardInfo {
   key: string; label: string; n: number;
   /** questions: a few entries of the domain as they stand in its file (the generator writes them into the index) */ sample?: CatalogItem[];
+  /** a domain the generator wrote in several files (mergeParts): the files in order, with their entries */ parts?: { key: string; n: number }[];
 }
+/** The generator cuts a domain whose file would pass 4 MB into parts: "history-sacred-history", then
+    "history-sacred-history-2" labelled "History / Sacred History (2)". On the page a domain is one domain — one chip,
+    one domain page, one figure — read file by file: the parts are joined here into the entry of the first. */
+export function mergeParts<T extends { shards: ShardInfo[] }>(index: T): T {
+  const byKey = new Map(index.shards.filter((x) => x && x.key).map((x) => [x.key, x] as const));
+  const partOf = new Map<string, string>();
+  for (const x of byKey.values()) {
+    const m = /^(.+)-(\d+)$/.exec(x.key), base = m ? byKey.get(m[1]) : undefined;
+    if (m && base && +m[2] > 1 && x.label === `${base.label} (${m[2]})`) partOf.set(x.key, base.key);
+  }
+  if (!partOf.size) return index;
+  const out = new Map<string, ShardInfo>();
+  for (const x of byKey.values()) if (!partOf.has(x.key)) out.set(x.key, { ...x });
+  const parts = [...partOf].sort((a, b) => +a[0].slice(a[0].lastIndexOf("-") + 1) - +b[0].slice(b[0].lastIndexOf("-") + 1));
+  for (const [k, b] of parts) {
+    const base = out.get(b)!, part = byKey.get(k)!;
+    base.parts ??= [{ key: base.key, n: base.n }];
+    base.parts.push({ key: part.key, n: part.n });
+    base.n += part.n;
+    if (Array.isArray(part.sample)) base.sample = [...(base.sample ?? []), ...part.sample];
+  }
+  return { ...index, shards: [...out.values()] };
+}
+/** The files of a domain (one, or its parts). */
+export const filesOf = (s: ShardInfo) => s.parts?.length ? s.parts : [{ key: s.key, n: s.n }];
 /** The index with the fields asked of the generator (request A9c-04), each used when it is there: the entries of the
     whole catalogue by kind of source and by year — so that these figures need not be counted from every domain file —
     and (questions) the name of a small file beside the index with a few entries of each of the largest domains, to
@@ -158,25 +184,32 @@ export function useCatalogRows(name: CatalogName, index: CatalogIndex | undefine
   const [asked, setAsked] = useState<{ scope: string; all: boolean; keys: string[] }>({ scope, all: false, keys: [] });
   const ask = asked.scope === scope ? asked : { scope, all: false, keys: [] as string[] };
 
+  // the domains (a domain in parts is one entry: mergeParts) and the files they are read from, file by file
   const list = useMemo<ShardInfo[]>(() => (index?.shards ?? []).filter((s) => s && s.key), [index]);
-  const order = useMemo<ShardInfo[]>(() => (shard ? list.filter((s) => s.key === shard) : [...list].sort((a, b) => b.n - a.n)), [list, shard]);
+  const order = useMemo<ShardInfo[]>(() => (shard ? list.filter((s) => s.key === shard || !!s.parts?.some((p) => p.key === shard)) : [...list].sort((a, b) => b.n - a.n)), [list, shard]);
+  const files = useMemo(() => order.flatMap((s, d) => filesOf(s).map((p) => ({ key: p.key, d }))), [order]);
   const unknown = !!shard && !!index && order.length === 0;
 
   const everything = !!shard || all || ask.all;
   const wanted = new Set<number>();
-  order.forEach((s, i) => { if (everything || i < eager || ask.keys.includes(s.key)) wanted.add(i); });
+  files.forEach((x, i) => { if (everything || i < eager || ask.keys.includes(order[x.d].key)) wanted.add(i); });
   // `concurrency` files at a time, in reading order
   let settled = 0;
-  for (const i of wanted) { const st = qc.getQueryState(shardQuery(name, order[i].key).queryKey)?.status; if (st === "success" || st === "error") settled++; }
+  for (const i of wanted) { const st = qc.getQueryState(shardQuery(name, files[i].key).queryKey)?.status; if (st === "success" || st === "error") settled++; }
   const active = new Set(index ? [...wanted].slice(0, settled + concurrency) : []);
 
-  const results = useQueries({ queries: order.map((s, i) => ({ ...shardQuery(name, s.key), enabled: active.has(i) })) });
+  const results = useQueries({ queries: files.map((x, i) => ({ ...shardQuery(name, x.key), enabled: active.has(i) })) });
 
   const sig = results.map((r) => (Array.isArray(r.data) ? "1" : r.isError ? "x" : "0")).join("");
-  const orderSig = order.map((s) => s.key).join("|");
+  const orderSig = files.map((x) => x.key).join("|");
   const { rows, counts } = useMemo(() => {
-    const parts: Row[][] = []; const counts = new Map<string, number>();
-    order.forEach((s, i) => { const d = results[i]?.data; if (Array.isArray(d)) { const p = rowsOf(d, s.key); parts.push(p); counts.set(s.key, p.length); } });
+    // a domain's figure is counted only once all its files are read — never a figure counted from a part
+    const parts: Row[][] = []; const counts = new Map<string, number>(); const short = new Set<string>();
+    files.forEach((x, i) => {
+      const k = order[x.d].key, d = results[i]?.data;
+      if (Array.isArray(d)) { const p = rowsOf(d, k); parts.push(p); counts.set(k, (counts.get(k) ?? 0) + p.length); } else short.add(k);
+    });
+    for (const k of short) counts.delete(k);
     if (parts.length === 1) return { rows: parts[0], counts };
     const out: Row[] = []; const seen = new Set<string>();
     for (const p of parts) for (const r of p) { if (seen.has(r.id)) continue; seen.add(r.id); out.push(r); }   // an item can sit in several domains
@@ -194,9 +227,12 @@ export function useCatalogRows(name: CatalogName, index: CatalogIndex | undefine
 
   const status = new Map<string, ShardStatus>();
   let done = 0, failed = 0, pending = 0, sum = 0; let error: unknown = null;
-  order.forEach((s, i) => {
-    const r = results[i];
-    const st: ShardStatus = Array.isArray(r?.data) ? "ok" : r?.isError || r?.isSuccess ? "err" : wanted.has(i) ? "load" : "wait";
+  const fileStatus = files.map((_, i): ShardStatus => { const r = results[i]; return Array.isArray(r?.data) ? "ok" : r?.isError || r?.isSuccess ? "err" : wanted.has(i) ? "load" : "wait"; });
+  order.forEach((s, d) => {
+    const mine = files.flatMap((x, i) => (x.d === d ? [i] : []));
+    const fs = mine.map((i) => fileStatus[i]);
+    const st: ShardStatus = fs.every((x) => x === "ok") ? "ok" : fs.includes("err") ? "err" : fs.includes("load") ? "load" : "wait";
+    const r = results[mine.find((i) => fileStatus[i] === "err") ?? mine[0]];
     status.set(s.key, st);
     if (st === "ok") done++; else if (st === "err") { failed++; error ??= r?.error ?? new Error("This domain file is not a list."); } else if (st === "load") pending++;
     sum += counts.get(s.key) ?? s.n;

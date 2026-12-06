@@ -1,75 +1,95 @@
 # Hand-back — package sem (search by meaning, "Close in meaning", scripts/sem)
 
-**State: in progress** (second builder; the first was stopped at 05:36 UTC by a usage limit). Running record — kept
-current as the work goes, so that a third builder can start from it.
+**State: in progress — waiting for the real data run** (second builder; the first was stopped at 05:36 UTC by a usage
+limit). S below = `/tmp/claude-0/s/770239987828/scratchpad/w5/sem` (this builder's scratch folder).
 
-## Taken over at 05:50 UTC
+## Findings (14)
 
-- The first builder's edits are in the tree (save `22a5f58`): generator (`scripts/sem/build_sem.py`: kept model in
-  `scripts/sem/model/`, two files of one recording = one work, talk segments without transcript and compiled letter
-  digests out of the neighbours, `rail/**` and `leads.json`), validator, `eval_sem.py page` mode; front end
-  (`core.ts`, `engine.ts`, `SemPage.tsx`, `ui.tsx`, `routes.tsx`, new `MapPage.tsx`, `arrive.ts`, `arriveRun.ts`,
-  `ArriveMark.tsx`); foreign: `src/components/Layout.tsx` (mounts `<ArriveMark/>`), `src/features/search/SearchPage.tsx`
-  (snippet measure), `scripts/qa/smoke.mjs` (route), new `scripts/qa/flows/audit-sem.mjs`.
-- `public/index/sem` regenerated 05:18–05:24 (907 files); `validate_sem.py --current` on the tree: ok (52,821 units,
-  287 files, 880 rail files for 31,103 works).
-- Every new file serves a finding: `MapPage.tsx` → A10b-01; `arrive.ts`/`arriveRun.ts`/`ArriveMark.tsx` → A4b-23,
-  A4b-31; `rail/**` → A4b-35; `leads.json` → A4b-23. The kept model (`scripts/sem/model/`, 8 MB) serves no finding
-  directly; kept because it removes the HANDOFF §9 trap (every build retrained ≈ 8 min, 3.1 GB, and moved every
-  vector) and makes old/new output comparable — finished, checked (the real run used it), self-checking (SHA-256s).
-- The "two coordination notices" of its last words exist: `explore--sem--A10b-01.md`, `search--sem--A4b-31.md`.
-  Its last change (05:32: write a rail file for every group, also an empty one) is sound: on the present data every
-  work a page can open has its rail file (counted: 20,301 verses, 3,854 talks, 6,582 letters, 402 sections, 0 missing).
+| ID | Status | What was done |
+|---|---|---|
+| A4b-20 | fixed | The lede and the note say what was measured: ranked mostly by the thought's own words (four fifths). |
+| A4b-21 | fixed | "No close passage" when none of the first three covers half of the thought (`COVER_FLOOR` 0.5). |
+| A4b-22 | fixed | The excerpt is one continuous piece: the closest sentence with those just before and after it. |
+| A4b-23 | fixed | A book or purport result lands on the passage and marks it (`?hl=` + `ArriveMark`; `leads.json`). |
+| A4b-25 | fixed | Opening /meaning fetches only the manifest; the index loads at the first keystroke (or with `?q=`). |
+| A4b-26 | fixed | One card per work; collections dealt in turn while close (`arrange`, core.ts). |
+| A4b-31 | fixed | One shared arrival marker (`arrive.ts`, `arriveRun.ts`, `ArriveMark.tsx`); search uses it. |
+| A4b-38 | fixed | A failed file: a plain sentence and "Try again"; file name and status only in the console. |
+| A10b-01 | fixed | `/meaning/map`, "Map by meaning" (`MapPage.tsx`); Explore links it. |
+| A9d-09 | fixed | Measure on /meaning (sem), /search, talks (talks-ui), About (provenance), songs (songs) — measured. |
+| A10b-11 | open → after the real run | Two files of one recording = one work in the rails (generator). |
+| A2a-27 | open → after the real run | Talks without a transcript (and now title pages) out of the neighbours (generator). |
+| A2b-39 | open → after the real run | "Undated" second line (ui.tsx); the compiled letter digest is nobody's neighbour. |
+| A4b-35 | open → after the real run | One small rail file per page (`rail/**`) instead of labels.json + a neighbour file. |
 
-## Done since
+The four "after the real run" findings are built and pass on the data now on the tree (05:18 build); they are marked
+once the new set (with the title-page rule and the corrected first words) is written and validated.
 
-- Browser check of every finding (`/tmp/claude-0/s/770239987828/scratchpad/w5/sem/verify1.mjs`, served build of the
-  tree at 05:54 and 06:00 on port 5322): A4b-20, -21, -22, -23, -25, -26, -35, -38, A9d-09 (sem part), A10b-01, A10b-11,
-  A2a-27, A2b-39 and three themes all pass. Three checks of the script itself were wrong and are corrected there (the
-  lede selector, "Four fifths" case, percentages that the page rounds).
-- Found and fixed: Back from a talk or letter opened from /meaning landed at the wrong place (903 → 794, 2516 → 794
-  px): the search ran again and the page was short when the browser restored the place. `SemPage.tsx` now keeps the
-  searches of the visit (12) and draws one in the first render, with the number of passages shown. Checked: 903 → 903,
-  2516 → 2516, book and verse unchanged.
-- Found and being fixed: the title pages of the books ("This file of the source holds the title of the book and
-  nothing more") stood 768 times in the "Close in meaning" rails (KRSNA_TITLE 331). Generator: `NB_MIN_BOOK = 20`,
-  `heading_units()` — a prose section with fewer than 20 tokens in all has no neighbours and is nobody's neighbour
-  (18 sections); validator re-counts it from the mirror and now really compares the first words in `leads.json`
-  with the mirror (its docstring claimed it, the code did not).
+## What I checked, and how
 
-- Marked (06:10–06:16): fixed A4b-20, -21, -22, -23, -25, -26, -31, -38, A10b-01; partly A9d-09. "Built" written into
-  `search--sem--A4b-31.md` (with answers to search's two questions) and `explore--sem--A10b-01.md`; new request
-  `songs--sem--A9d-09.md` (the stanza column at tablet width).
-- A foreign edit in my file, accepted: shared-text (finding A4b-36) made `textOf` in `src/features/sem/engine.ts` read
-  link code as its label (`unwiki`, 06:16) — the excerpts of /meaning and the words carried by `?hl=` now read as the
-  page does.
-- Found: 10 of the 2,165 first words in `leads.json` hold link code ("[[sb/7/5/23-24|[SB 7.5.23] ]]") or are cut inside
-  it; their `?hl=` is then not found whole (the page shows the label) and only a shorter beginning is marked. Checked in
-  scratch (`…/w5/sem/lead/`): reading the code as its label before cutting finds all 64 passages that have link code
-  near their start whole on the page (before: 54). Goes into the generator before the real run.
+- **Every finding in a real browser** (`S/verify1.mjs`, one browser, served production build of the tree on port 5322;
+  05:54, 06:00 and 06:35 builds): A4b-20, -21, -22, -23, -25, -26, -35, -38, A9d-09, A10b-01, A10b-11, A2a-27, A2b-39
+  and three themes — all pass (three checks of the script itself were wrong and were corrected: the lede selector,
+  "Four fifths" case, percentages that the page rounds).
+- **Behaviour flows** on the 06:35 build: `audit-sem-far, -excerpt, -arrive, -works, -rail, -error, -map` and
+  `6.4-meaning`, 8/8 pass (`S/flows4.log`). **Smoke** `/meaning?q=…`, `/meaning`, `/meaning/map`: 3/3 (`S/smoke4.log`).
+- **A9d-09 measure** (`S/probe/measure_pages.mjs`, `measure_meaning.mjs`: characters per line counted from the rendered
+  text, one Range per character): /meaning 66–77 a line on three thoughts (was 134); talk transcripts mean 74, at most
+  85 (was 77–81, up to 90); About lede 74, at most 78 (was 87–93); a song at 768 px 73, at most 81 (was 80–85).
+- **Data, scratch build** with the title-page rule (`S/out3`, 22 min at load 50–80, kept model reused, the generator's
+  own validator passed), compared by program with `public/index/sem` (`S/compare.py`, `S/why26.py`): 1,167 files on both
+  sides; unchanged `labels.json`, `leads.json`, `words.txt`, `wvec.bin`, `uvec.bin`, `post/*`; changed `nb/*`,
+  `rail/*`, `umeta.bin` (flags), the map and the manifest — `neighbour_sources`/`on_map` 51,723 → 51,706, `rail_works`
+  31,103 → 31,085, new `heading_units` 18. Rails: the 766 rows that named a title page → 0; 783 works' rails changed —
+  739 lost a title page, the 18 title pages lost their own rail, 26 swapped one passage for another of exactly the same
+  score (repeated texts such as the opening verses of Caitanya-caritāmṛta chapters). Evaluation numbers unchanged.
+- **First words with link code** (`S/lead/`, `S/probe/lead_probe.mjs`): of the 64 book passages with link code near
+  their start, the page found 54 first words whole before and 64 with the new `lead_of`; in the browser the ten that
+  change are now marked whole (58–71 of 58–71 reduced characters), before only their first 24 or 48.
+- **The exit code of a skipped build** (request `sem--index-a--A10c-06.md`): with `gensim` made to look missing the
+  generator prints "[sem] skipped (exit 3) …", writes nothing and exits 3.
 
-- Scratch build with the title-page rule (`$S/out3`, S = the scratch folder above; 22 min at load 50–80, the kept model
-  reused; the generator's own validator passed) compared by program with `public/index/sem` (`$S/compare.py`,
-  `$S/why26.py`): 1,167 files on both sides; unchanged `labels.json`, `leads.json`, `words.txt`, `wvec.bin`, `uvec.bin`,
-  `post/*`; changed `nb/*`, `rail/*`, `umeta.bin` (flags), the map (`map.bin`, `cluster.bin`, `clusters.json`) and the
-  manifest — counts `neighbour_sources`/`on_map` 51,723 → 51,706, `rail_works` 31,103 → 31,085, new `heading_units` 18.
-  Rails: 766 rows that named a title page → 0; 783 works' rails changed — 739 lost a title page, the 18 title
-  pages lost their own rail, 26 swapped one passage for another of exactly the same score (repeated texts such as the
-  opening verses of Caitanya-caritāmṛta chapters; the order of ties moved). Evaluation numbers unchanged.
-- Generator: `lead_of` reads link code as its label (above); the CloseInMeaning comment gives the measured rail file sizes.
+## Found on the way and fixed
 
-## In progress (06:35)
+- Back from a talk or letter opened from /meaning landed at the wrong place (903 → 794, 2516 → 794 px: the search ran
+  again and the page was short when the browser restored the place). `SemPage.tsx` keeps the searches of the visit (12)
+  and draws one in the first render, with the number of passages shown. Checked: 903 → 903, 2516 → 2516.
+- The title pages of the books (17 "…_TITLE" files, and `KRSNA_INTRODUCTION`, which holds the one word "Introduction")
+  stood in 766 rail rows (KRSNA_TITLE alone 331). Generator: `NB_MIN_BOOK = 20`, `heading_units()` — a prose section
+  with fewer than 20 tokens in all has no neighbours and is nobody's neighbour (18 sections); the validator re-counts it
+  from the mirror.
+- The validator's docstring said it compared the first words in `leads.json` with the mirror; the code did not. It does
+  now (and checks every book chunk lies inside its chapter, by UTF-16 offsets as the browser slices).
+- 10 of the 2,165 first words in `leads.json` held link code ("[[sb/7/5/23-24|[SB 7.5.23] ]]"), so the page did not find
+  them whole. `lead_of` reads the code as its label first (the WIKI rule of `src/lib/refs.ts`).
+- `build_sem.py` exits 3 ("skipped") when its packages are missing (asked by index-a, A10c-06).
 
-- The real run: agreed with index-a in `index-a--index-b--real-run.md` — index-a runs `build_all.py --skip kg,sem,…`
-  when index-b's batch is in (≈ 06:45–06:55; new `build_index.py`), then sem runs `LOCK_DIR=… with_data_lock.sh
-  python3 scripts/build_all.py --only sem` (sem reads `lectures.json`, `letters.json`, `books.json`, `verses/` of the new
-  index), then `validate_sem.py --current`. A waiter (`$S/real_run.sh`) does exactly this when `build_state.json` shows
-  the new index entry; logs `$S/real3.log`, `$S/validate_real3.log`.
+## Files
+
+- Mine: `scripts/sem/build_sem.py`, `scripts/sem/validate_sem.py`, `scripts/sem/model/` (kept by the first builder),
+  `src/features/sem/{SemPage,MapPage,CloseInMeaning,ArriveMark}.tsx`, `{core,engine,ui,arrive,arriveRun,routes}.ts(x)`,
+  `public/index/sem/**` (by the generator only).
+- Foreign files touched (small edits, by the first builder): `src/components/Layout.tsx` (mounts `<ArriveMark/>`),
+  `src/features/search/SearchPage.tsx` (two `measure` class names), `scripts/qa/smoke.mjs` (`/meaning/map`); new
+  `scripts/qa/flows/audit-sem.mjs`.
+- A foreign edit in my file, accepted: shared-text (A4b-36) made `textOf` in `engine.ts` read link code as its label
+  (`unwiki`, 06:16).
+- Requests written: `explore--sem--A10b-01.md` (built; explore links the map), `search--sem--A4b-31.md` (built; search's
+  two questions answered), `talks-ui--sem--A9d-09.md`, `provenance--sem--A9d-09.md`, `songs--sem--A9d-09.md` (all three
+  done by their owners, measured, answered), `docs-guides--sem--SEM_NOTES.md` (06:55: the corrections of
+  `docs/SEM_NOTES.md`, docs-guides' file — stale in §2, §3.2–3.5, §4.5–4.7, §8–§12), `docs-records--sem--handoff.md`
+  (06:58: HANDOFF.md §9's paragraph on rebuilding the meaning data — kept model, exit 3). Answered:
+  `sem--index-a--A10c-06.md` (in), and the real-run plan in `index-a--index-b--real-run.md`.
+
+## In progress (06:52)
+
+- The real run: index-a runs the index (06:44, waiting for the lock behind a `coverage` run); then sem runs
+  `LOCK_DIR=… with_data_lock.sh python3 scripts/build_all.py --only sem` and `validate_sem.py --current`. A waiter
+  (`S/real_run.sh`) does exactly this when `build_state.json` shows the new index entry; logs `S/real3.log`,
+  `S/validate_real3.log`. (Not the whole `build_all.py`: since 06:23 it skips a builder whose input builder is stale and
+  not part of the run, and `index` is index-a's to run.)
 
 ## Left
 
-- Mark A10b-11, A2a-27, A2b-39, A4b-35 after the real run (data findings); A9d-09: the three foreign parts are in the
-  tree now (talks-ui: transcript column `measure`; provenance: About lede `max-w-2xl`; songs: stanza `max-w-[41rem]`
-  below `lg`) — to be measured in a browser, then `fixed`.
-- `docs/SEM_NOTES.md` (docs-guides' file) is stale in §3.2–3.5, §4.6, §4.7, §8–§12: a request with the exact
-  corrections; run the flows `audit-sem-*` and `6.4-meaning` again; smoke `/meaning`, `/meaning/map`.
+- After the real run: validate, browser checks of the four data findings and of the title pages, mark them; refresh
+  the numbers in `docs-guides--sem--SEM_NOTES.md`.

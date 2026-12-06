@@ -10,7 +10,7 @@ import { Empty, ErrorState, Loading, Page, PageHeader, Sheet, nf } from "@/compo
 import { KgNotice } from "@/features/kg/KgNotice";
 import { cn } from "@/lib/cn";
 import { pill, useMedia } from "../atlas/shared";
-import { BROWSE, CATALOGS, KINDS, SORT_LABEL, applyFilters, pickRandom, readFilters, rowsOf, shardQuery, useCatalogRows, useUrlState, useUrlText, type IndexPlus, type Row, type Sort } from "./lib";
+import { BROWSE, CATALOGS, KINDS, SORT_LABEL, applyFilters, filesOf, mergeParts, pickRandom, readFilters, rowsOf, shardQuery, useCatalogRows, useUrlState, useUrlText, type IndexPlus, type Row, type Sort } from "./lib";
 import { CatalogProvider, Facet, Preparing } from "./parts";
 
 export interface ExplorerOpts {
@@ -30,7 +30,8 @@ export function useExplorer(name: CatalogName, opts: ExplorerOpts = {}) {
   const params = useParams();
   const shard = params.shard && params.shard !== "all" ? params.shard : undefined;
   const indexQ = useCatalogIndex(name);
-  const index: IndexPlus | undefined = indexQ.data && Array.isArray(indexQ.data.shards) ? (indexQ.data as IndexPlus) : undefined;
+  // a domain the generator wrote in parts is one domain here (mergeParts)
+  const index = useMemo<IndexPlus | undefined>(() => (indexQ.data && Array.isArray(indexQ.data.shards) ? mergeParts(indexQ.data as IndexPlus) : undefined), [indexQ.data]);
   const { sp, set } = useUrlState();
   const [text, setText] = useUrlText(sp, set);
   const dq = useDeferredValue(text);
@@ -65,8 +66,10 @@ export function useExplorer(name: CatalogName, opts: ExplorerOpts = {}) {
       // a fair draw over the whole catalogue although only part of it is read: choose a domain by its size, read it, draw from it
       let x = Math.random() * order.reduce((a, s) => a + s.n, 0);
       const s = order.find((o) => (x -= o.n) < 0) ?? order[0];
+      const fl = filesOf(s); let y = Math.random() * fl.reduce((a, p) => a + p.n, 0);
+      const file = fl.find((p) => (y -= p.n) < 0) ?? fl[0];   // a domain in parts: one of its files, by its size
       setDrawing(true);
-      try { const data = await qc.fetchQuery(shardQuery(name, s.key)); if (Array.isArray(data) && data.length) { pool = rowsOf(data, s.key); want(s.key); } }
+      try { const data = await qc.fetchQuery(shardQuery(name, file.key)); if (Array.isArray(data) && data.length) { pool = rowsOf(data, s.key); want(s.key); } }
       catch { /* that file cannot be read just now: draw from what is on the page */ }
       setDrawing(false);
     }
@@ -80,7 +83,7 @@ export function useExplorer(name: CatalogName, opts: ExplorerOpts = {}) {
   /** changes whenever the visible list is a different list (not when more domains arrive) — remount key for the grid */
   const viewKey = [name, shard ?? "*", dq, kindsKey, f.y1, f.y2, f.sort, extra?.sig, lens.from, lens.to].join("|");
   /** the domain of a domain page, as the index names it */
-  const domain = shard ? index?.shards.find((s) => s.key === shard) : undefined;
+  const domain = shard ? index?.shards.find((s) => s.key === shard || !!s.parts?.some((p) => p.key === shard)) : undefined;
   /** the figures are those of everything this page lists, not of a part of it */
   const exact = shard ? loaded.done > 0 : loaded.complete && !loaded.failed;
   return { name, meta: CATALOGS[name], shard, domain, indexQ, index, loaded, needAll, exact, sp, set, text, setText, dq, f, view, picked, spotRef, surprise, drawing, toggleKind, activeCount, extraActive, clear, lens, lensOn, viewKey };
@@ -148,7 +151,7 @@ function DomainRail({ ex }: { ex: Explorer }) {
     for a finger or an unsteady hand (review finding A9b-13, WCAG 2.5.8). */
 function YearBars({ years, y1, y2 }: { years: Map<number, number>; y1: number | null; y2: number | null }) {
   const ys = [...years.keys()];
-  if (ys.length < 3) return null;
+  if (ys.filter((y) => (years.get(y) ?? 0) > 0).length < 5) return null;   // R11: no picture of fewer than five years (A9d-22)
   const min = Math.min(...ys), max = Math.max(...ys), top = Math.max(...years.values());
   const peak = ys.reduce((a, y) => ((years.get(y) ?? 0) > (years.get(a) ?? 0) ? y : a), ys[0]);
   const sel = y1 != null || y2 != null;

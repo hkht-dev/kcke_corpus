@@ -10,7 +10,7 @@ import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { heatScale, type HeatScale } from "@/features/reader/lib";
 import { LensBanner, lensLabel, useLensFilter } from "@/features/shell/TimeLens";
-import { CiteBasis, ExploreNav, Seg, Tip, TipHint, TipRow, TipTitle, ViewFoot, VizCard, oneOf, useBox, usePalette, useTip, useViewState, type Palette } from "./viz";
+import { CiteBasis, ExploreNav, PeriodButton, Seg, Tip, TipHint, TipRow, TipTitle, ViewFoot, VizCard, oneOf, useBox, usePalette, useTip, useViewState, type Palette } from "./viz";
 
 const BOOKS = ["BG", "SB", "CC", "ISO", "NOI"] as const;
 type Book = (typeof BOOKS)[number];
@@ -353,6 +353,7 @@ export default function HeatPage() {
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <VizCard title={<>{BOOK_TITLES[book]}{groups.length > 1 && group ? <span className="text-muted"> · {group.label}</span> : null}</>}
           sub={toc.data && !waiting ? <span className="tabular-nums">{nf(summary.verses)} verse entries · {nf(summary.cited)} cited {period ? `in ${period}` : "at least once"} · {nf(summary.total)} citations</span> : undefined}
+          actions={<PeriodButton />}
           footer={<ViewFoot>
             Rows are chapters (numbered at left); long chapters wrap. The colour steps are spaced on a logarithmic scale, because a few verses are cited hundreds of times and most a handful; each step’s range is written in the legend. Select a cell to open its verse; on a touch screen the first tap names the verse under the grid and the second opens it. <CiteBasis stats={stats.data} />
           </ViewFoot>}>

@@ -41,7 +41,7 @@ export const LetterCard = memo(function LetterCard({ l, hideRecipient, layer, to
         <div className="mt-0.5 flex min-h-4 min-w-0 items-center gap-1 text-xs text-muted">
           {l.loc && <MapPin className="size-3 shrink-0 text-faint" aria-hidden />}
           {l.loc && (l.place
-            ? <Link to={to.place(l.place)} className="relative z-10 truncate hover:text-accent">{l.loc}</Link>
+            ? <Link to={to.place(l.place)} className="relative z-10 -my-1 truncate py-1 hover:text-accent">{l.loc}</Link>
             : <span className="truncate">{l.loc}</span>)}
         </div>
         {snippet(l.sn)

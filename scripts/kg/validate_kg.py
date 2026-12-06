@@ -599,6 +599,28 @@ def main():
         for a_, b_ in load(rp_).items():
             if a_ in known or b_ not in known:
                 err("concepts/redirects.json: %s -> %s: the old id still has a record, or the new one has none" % (a_, b_))
+    gp_ = os.path.join(out, "gone.json")                  # A10e-04: ids an earlier build published and this one does not
+    if os.path.isfile(gp_):
+        g_ = load(gp_)
+        if not (isinstance(g_, dict) and isinstance(g_.get("ids"), dict) and isinstance(g_.get("reassigned"), dict)):
+            err("gone.json: not {about, ids, reassigned}")
+        else:
+            asked_ids = {r[0] for r in (load(os.path.join(out, "asked", "all.json")) or {}).get("rows", [])} if os.path.isfile(os.path.join(out, "asked", "all.json")) else set()
+            for i_, v_ in g_["ids"].items():
+                k_ = v_.get("kind") if isinstance(v_, dict) else None
+                if k_ not in ("concept", "v", "l", "t", "b", "question") or not re.match(r"^\d{4}-\d{2}-\d{2}$", str(v_.get("gone"))):
+                    err("gone.json: bad entry %s: %r" % (i_, v_))
+                elif (k_ == "concept" and i_ in known) or (k_ == "question" and i_ in asked_ids) or (
+                        k_ in "vltb" and os.path.isfile(os.path.join(out, "unit", k_, i_ + ".json"))):
+                    err("gone.json: %s is listed as gone but is published" % i_)
+                elif k_ == "concept" and v_.get("replacedBy") is not None and v_["replacedBy"] not in known:
+                    err("gone.json: %s is replaced by %s, which has no record" % (i_, v_["replacedBy"]))
+            for i_, v_ in g_["reassigned"].items():
+                if not (isinstance(v_, dict) and re.match(r"^\d{4}-\d{2}-\d{2}$", str(v_.get("since")))):
+                    err("gone.json: bad reassigned entry %s: %r" % (i_, v_))
+            print("gone.json: %d ids no longer published (%s), %d with a successor; %d re-assigned" % (
+                len(g_["ids"]), dict(Counter(v.get("kind") for v in g_["ids"].values() if isinstance(v, dict))),
+                sum(1 for v in g_["ids"].values() if isinstance(v, dict) and v.get("replacedBy")), len(g_["reassigned"])))
 
     # catalogues
     for name in CATS:

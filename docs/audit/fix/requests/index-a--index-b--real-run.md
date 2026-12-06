@@ -90,3 +90,9 @@ byte-identical to my private copy's run; Q&A 15,661 rows, 15,660 stand on the ta
 later Edit (06:31): a speaker page's address drops only an abbreviated title ("Dr.", "Prof.") — "Professor Lacombe"
 keeps `professor-lacombe` as published. Run whenever you are ready; I check `public/index` (Q&A, people, letters,
 talk kinds, text references) and the graph's `public/index/related` and `public/index/network` right after.
+
+**index-a, 06:44 UTC: running now** — `LOCK_DIR=… bash scripts/ops/with_data_lock.sh python3 scripts/build_all.py --skip
+kg,sem,kgcensus,kgdoc` (index, then graph). The real file of 06:36 (both our batches) built once into my scratch folder
+(6 min 17 s at load 90): 3,115 files; against my scratch output of 06:15 only your parts differ (people/, qa/,
+lectures.json, letters.json, people.json) and what sums them (stats, figures, manifest: words +50,611 with the
+postscripts, people 2,342 → 2,308, Q&A 15,663 → 15,661), plus the new `source_notes.json`. I write "run done" here.

@@ -11,7 +11,7 @@ import { passNeedsHeader } from "@/features/me/pass";
 import { withMark } from "@/features/sem/arrive";
 import { KINDS, PAGEFIND_BASE, type Kind } from "./base";
 import { FACETS, SearchTable, loadTable, tableInMemory, type Facet } from "./table";
-import { spellingsOf } from "./deva";
+import { everydayOf, spellingsOf } from "./deva";
 
 export { KINDS, PAGEFIND_BASE, FACETS, type Kind, type Facet };
 
@@ -188,22 +188,27 @@ export interface WordSearch {
   results: PagefindHit[];
   /** the other spelling searched, when it found something the words as typed did not; else null */
   also: string | null;
+  /** which way: the texts' spelling of an everyday name ("Krishna" → krsna), or the everyday spelling of the texts' one */
+  alsoWay: "texts" | "everyday" | null;
 }
 /**
  * The words as typed and, where the texts spell a name otherwise ("Krishna", "Chaitanya", "Vrindavan" — the texts
  * write Kṛṣṇa, Caitanya, Vṛndāvana), the texts' spelling as well; the two lists merged by score (review finding A4a-07:
- * "Krishna" alone found about 3,700 passages, "krsna" 29,330).
+ * "Krishna" alone found about 3,700 passages, "krsna" 29,330). The other way too: "krsna" is also searched as
+ * "krishna", the spelling of some letters, so that every spelling of a name finds the same texts.
  */
 export async function searchWords(text: string): Promise<WordSearch> {
-  const other = spellingsOf(text);
+  const toTexts = spellingsOf(text);
+  const other = toTexts ?? everydayOf(text);
+  const way = toTexts ? "texts" : "everyday";
   const [typed, alt] = await Promise.all([pagefindSearch("fast", text), other ? pagefindSearch("fast", other) : Promise.resolve(null)]);
-  if (!alt || !alt.results.length) return { results: typed.results, also: null };
+  if (!alt || !alt.results.length) return { results: typed.results, also: null, alsoWay: null };
   const seen = new Set(typed.results.map((h) => h.id));
   const added = alt.results.filter((h) => !seen.has(h.id));
-  if (!added.length) return { results: typed.results, also: null };
+  if (!added.length) return { results: typed.results, also: null, alsoWay: null };
   // best first across both lists; within one list Pagefind's order stands
   const merged = [...typed.results, ...added].sort((a, b) => b.score - a.score);
-  return { results: merged, also: other };
+  return { results: merged, also: other, alsoWay: way };
 }
 
 /** The stanza a song hit should open at: the stanza anchor whose text holds the most matches. */

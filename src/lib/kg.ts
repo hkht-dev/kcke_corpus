@@ -141,6 +141,15 @@ export type ConceptShard = Record<string, Concept>;
 export type ConceptSearchRow = [string, string, string, number, string?];
 /** kg/concepts/redirects.json — old concept id -> the id it was merged into by a reviewed decision (empty until one is approved) */
 export type ConceptRedirects = Record<string, string>;
+/** kg/gone.json — ids an earlier build published and a later one does not (for saved items and old links; it only grows, an id that
+    comes back leaves it). replacedBy: the id that took its place (an approved merge or a renaming the sync recorded), null when none
+    is known. reassigned: ids the sync recorded as now standing for something else, still published — a saved entry may show another
+    item ("this entry changed on {since}"). label is the concept's label as last built (AI-extracted); dates are YYYY-MM-DD. */
+export interface KgGone {
+  about: string;
+  ids: Record<string, { kind: "concept" | KgKind | "question"; label?: string | null; unit?: string; gone: string; replacedBy: string | null }>;
+  reassigned: Record<string, { since: string; heldBefore: string | null }>;
+}
 
 /** Catalogues: kg/catalog/{name}/index.json + kg/catalog/{name}/{shard}.json
     names: analogies | refuted | chains | instructions | stories | questions */
@@ -191,6 +200,9 @@ export interface KgReview {
   trace?: KgManifest["trace"];
   notHisWords?: { units: number; parts: number };
   notRead?: [folder: string, files: number][];           // stage 4 folders of the mirror the digest has no reader for (a collection missing here)
+  /** human review decisions (A10e-02) — NOT written yet: only once the source's review record (stage 8) is mirrored, which the
+      owner has to arrange. decisions: rows signed by a named person; items / units: the extracted items and source units they name */
+  reviewed?: { decisions: number; items: number; units: number; byDecision?: Record<string, number> };
 }
 /** kg/review_critical.json — every claim the extraction marked P0 critical for review, with the passage it rests on */
 export interface KgReviewCritical {
@@ -307,6 +319,7 @@ export const useDomain = (slug?: string) => useKg<DomainDetail>(slug ? `domains/
 export const useKgReview = () => useKg<KgReview>("review.json");
 export const useKgReviewCritical = (on = true) => useKg<KgReviewCritical>(on ? "review_critical.json" : null);
 export const useConceptRedirects = (on = true) => useKg<ConceptRedirects>(on ? "concepts/redirects.json" : null);
+export const useKgGone = (on = true) => useKg<KgGone>(on ? "gone.json" : null);
 export const useKgAskedIndex = () => useKg<KgAskedIndex>("asked/index.json");
 export const useKgAsked = (shardId?: string) => useKg<KgAskedItem[]>(shardId ? `asked/${shardId}.json` : null);
 export const useKgAskedAll = () => useKg<KgAskedAll>("asked/all.json");

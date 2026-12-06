@@ -12,7 +12,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, FileJson, MapPin } from "lucide-react";
-import { useDays, useLecture, useLectureMap, useLetterMap, usePlaces, useQaYear } from "@/lib/data";
+import { useDays, useLecture, useLectureMap, useLetterMap, usePeople, usePlaces, useQaYear } from "@/lib/data";
 import type { LectureStub, LetterStub } from "@/lib/types";
 import { fmtDate, rawPath, to, verseLabel } from "@/lib/refs";
 import { Inline, VerseRef } from "@/components/RichText";
@@ -46,6 +46,34 @@ function Refs({ refs }: { refs: string[] }) {
       {refs.slice(0, 8).map((id) => <VerseRef key={id} id={id}>{verseLabel(id)}</VerseRef>)}
       {refs.length > 8 && <span className="text-faint">+{refs.length - 8} more</span>}
     </div>
+  );
+}
+/** The people the records of the day name, each once, as a neutral chip to their page (design rule R2): those the
+    letters were written to, and the other voices the talks index lists (Śrīla Prabhupāda's own voice is not among them).
+    Names come from the people index, as on the person pages. Shown only when the day names someone. */
+function DayPeople({ talks, letters }: { talks: LectureStub[]; letters: LetterStub[] }) {
+  const people = usePeople();
+  const [all, setAll] = useState(false);
+  const names = useMemo(() => new Map((people.data ?? []).map((p) => [p.slug, p.name])), [people.data]);
+  const wroteTo = [...new Set(letters.flatMap((l) => l.toSlugs ?? (l.toSlug ? [l.toSlug] : [])))].filter((s) => names.has(s));
+  const voices = [...new Set(talks.flatMap((l) => l.sp ?? []))].filter((s) => names.has(s));
+  const count = wroteTo.length + voices.length;
+  if (!count) return null;
+  const cut = all || count <= 14 ? Infinity : 10;      // a day of many letters shows ten names first
+  const chips = (slugs: string[]) => (
+    <ul className="mt-1.5 flex flex-wrap gap-1.5">
+      {/* a recipient the index names as a group ("ISKCON Boston, Satsvarupa, …") is cut to the card's width; the whole name stays in the link */}
+      {slugs.map((s) => <li key={s} className="max-w-full"><Link to={to.person(s)} title={names.get(s)} className="inline-flex max-w-full items-center rounded-full bg-raised px-2.5 py-0.5 text-xs font-medium text-muted hover:text-accent max-sm:min-h-11 max-sm:px-3"><span className="truncate">{names.get(s)}</span></Link></li>)}
+    </ul>
+  );
+  const shownTo = wroteTo.slice(0, cut), shownVoices = voices.slice(0, Math.max(0, cut - shownTo.length));
+  return (
+    <section className="card p-4" aria-labelledby="day-people">
+      <h2 id="day-people" className="label">People in the records of this day</h2>
+      {shownTo.length > 0 && <><p className="mt-2 text-xs text-muted">Letters to</p>{chips(shownTo)}</>}
+      {shownVoices.length > 0 && <><p className="mt-3 text-xs text-muted">Other voices in the talks</p>{chips(shownVoices)}</>}
+      {cut < count && <button type="button" className="btn btn-sm mt-3" onClick={() => setAll(true)}>Show all {nf(count)}</button>}
+    </section>
   );
 }
 /** Source file and knowledge file of one record: the two quiet links at the foot of a card. */
@@ -374,6 +402,7 @@ export default function DayPage() {
                 </div>
               </div>
             )}
+            {(letters.some((l) => l.toSlug) || talks.some((l) => l.sp?.length)) && <DayPeople talks={talks} letters={letters} />}
             <div className="card p-4 text-sm">
               <div className="label">Elsewhere in time</div>
               <ul className="mt-2 space-y-1.5 max-sm:space-y-0">

@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigationType, useParams } from "react-router-do
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { ArrowLeft, ArrowRight, BookOpenText, Braces, CalendarDays, ChevronDown, ChevronUp, Clock, Copy, Ellipsis, FileAudio, History, Mail, MapPin, Minus, Plus, Search, X } from "lucide-react";
 import { useDays, useLecture, useLectureMap, useLectures, useLetterMap, usePeople } from "@/lib/data";
-import { catLabel, fmtDate, rawPath, to, verseLabel } from "@/lib/refs";
+import { catLabel, fmtDate, fold, rawPath, to, verseLabel } from "@/lib/refs";
 import { usePrefs } from "@/lib/store";
 import { useIdle } from "@/lib/stage4";
 import type { LectureCol, LectureStub, RawLecture } from "@/lib/types";
@@ -20,7 +20,7 @@ import { CHIP_ON, CITED_VERSE, ConstellationLink, Holding, RAIL, RailCard, useBo
 import { NameChip, RefContext, SegmentView, voiceName } from "./Transcript";
 import {
   COL_LABEL, VERSE_CHIP, byDate, talkKindColor, isVerseId, makeResolver, nameKey, pad2, parseTalk, partialNote, readTime, refKey, resolveRefs, segAnchor, speakerKeys,
-  splitDate, stemRef, talkDateLabel, voicesOf, type Voice,
+  splitDate, stemRef, talkDateLabel, voicesOf, wordShares, type Voice,
 } from "./lib";
 import { FIND_MAX, FIND_MIN, buildFindIndex, canHighlight, clearPaint, findAll, findNeedle, matchRange, paintCurrent, paintMatches, type FindIndex } from "./find";
 import { arrival, clearPos, keepPlace, loadPos, markShown, savePos, type TalkPos } from "./position";
@@ -44,6 +44,15 @@ const guessCol = (id: string): LectureCol => {
   const m = id.match(/^[0-9A-Za-z]+_(BG|SB|CC)(?:_|$)/);
   return (m?.[1] as LectureCol | undefined) ?? "CONV";
 };
+
+/** The place as the talk's own file gives it (index-b's A12-12). The index's name — what the lists group by and the place
+ *  page is called — follows in brackets where it is another name ("Hawaii (Honolulu)", "Gorakphur (Gorakhpur)"); where
+ *  the two differ only by diacritics or a closing comma ("Mayapur", "Māyāpur") the index's spelling is shown alone. */
+function placeLabel(fileLoc: string | null | undefined, indexLoc: string | null | undefined): string | null {
+  const own = fileLoc?.trim().replace(/[\s,;]+$/, "") || null;
+  if (!own || !indexLoc) return indexLoc || own;
+  return fold(own) === fold(indexLoc) ? indexLoc : `${own} (${indexLoc})`;
+}
 
 const count = (n: number) => <span className="tabular-nums">{nf(n)}</span>;
 
@@ -212,7 +221,7 @@ export default function LecturePage() {
       // full date, or — when the source knows only the month or the year — the partial date; never both
       d: stub ? stub.d : rawDate.d,
       dp: stub ? (stub.d ? null : stub.dp ?? null) : rawDate.dp,
-      loc: stub?.loc ?? raw?.location ?? null,
+      loc: placeLabel(raw?.location, stub?.loc),
       place: stub?.place ?? null,
       cat: stub?.cat ?? raw?.lecture_category_type ?? "",
       wc: stub?.wc ?? segments.reduce((a, s) => a + (s.word_count || 0), 0),
@@ -465,7 +474,10 @@ export default function LecturePage() {
   const dialogue = others.length > 0;
   const shownRefs = allRefs ? meta.refs : meta.refs.slice(0, 18);
   const shownTv = allTv ? tv : tv.slice(0, 6);
-  const pShare = Math.round(((voices.find((v) => v.isP)?.words ?? 0) / totalWords) * 100);
+  // shares of all the words of the transcript, those it marks for no speaker included (talks-text, A12-05)
+  const shares = wordShares(parsed);
+  const pct = (n: number) => Math.round((n / (shares.total || 1)) * 100);
+  const pShare = pct(shares.his);
   const year = (meta.d ?? meta.dp)?.slice(0, 4);
   const findStatus = !found ? "" : found.count === 0 ? "No match" : `${findAt + 1} of ${nf(found.count)}${found.count >= FIND_MAX ? "+" : ""}`;
   const iconBtn = "grid size-8 shrink-0 place-items-center rounded-full border border-line text-muted hover:text-ink disabled:opacity-40 max-sm:size-11";
@@ -527,7 +539,7 @@ export default function LecturePage() {
         {recording && (
           <p className="flex items-start gap-2 font-sans text-xs text-muted">
             <FileAudio className="mt-px size-3.5 shrink-0 text-faint" aria-hidden />
-            <span className="min-w-0">Recording in the archive: <span className="break-all text-ink">{recording}</span> · the sound itself is not on this site.</span>
+            <span className="min-w-0">Recording in the archive: <span className="text-ink [overflow-wrap:anywhere]">{recording}</span> · the sound itself is not on this site.</span>
           </p>
         )}
         {twin && <TwinNote other={twin} second={!!stub?.dupOf} />}
@@ -654,8 +666,10 @@ export default function LecturePage() {
               <div className="mb-3">
                 <div className="flex h-2 gap-0.5 overflow-hidden rounded-full" aria-hidden>
                   {voices.filter((v) => v.words / totalWords > 0.004).map((v) => <span key={v.key} style={{ flexGrow: v.words, background: v.hue }} />)}
+                  {shares.unmarked / (shares.total || 1) > 0.004 && <span style={{ flexGrow: shares.unmarked, background: "var(--line)" }} />}
                 </div>
-                <div className="mt-1.5 text-xs text-muted">Śrīla Prabhupāda speaks <span className="font-semibold tabular-nums text-ink">{pShare}%</span> of the words.</div>
+                <div className="mt-1.5 text-xs text-muted">Śrīla Prabhupāda speaks <span className="font-semibold tabular-nums text-ink">{pShare}%</span> of the words.
+                  {shares.unmarked > 0 && <> <span className="tabular-nums">{pct(shares.unmarked) || "<1"}%</span> stand without a speaker mark in the transcript.</>}</div>
               </div>
               <ul className="space-y-1">
                 {voices.map((v: Voice) => (

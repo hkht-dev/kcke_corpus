@@ -8,18 +8,22 @@ finding it belongs to. Small edits; take the wording as a suggestion.
 
 1. **§4.2, the list of release stages** (A10d-05, A11-06, A10a-02). Today: "export → type-check → build → smoke test of
    every route (75 today) → sync … → commit + push v-atlas". The release now runs, in this order:
-   `export → type-check → build → links (every reference in the data, scripts/qa/links.py) → smoke test (dark, desktop,
-   every address) → smoke test of the looks (light and sepia, desktop and phone, the reading pages) → behaviour tests
-   (desktop and phone) → sync onto the Lovable clone pinned to the data commit → Lovable build + type-check → server
-   lock tests → browser lock tests → commit + push v-atlas`. Please write the list without counts (counts go stale:
-   A10d-04); "the addresses of scripts/qa/smoke.mjs" is enough. The details are in `docs/RELEASING.md` §1 and §4.
+   `sync guard (scripts/changelog.py check) → export → type-check (and the globe module check) → build → links (every
+   reference in the data, scripts/qa/links.py) → fidelity (scripts/qa/fidelity/*) → smoke test (dark, desktop, every
+   address) → looks (light and sepia, desktop and phone, the reading pages and lists) → behaviour tests (desktop and
+   phone) → sync onto the Lovable clone pinned to the data commit → Lovable build + type-check → server lock tests →
+   browser lock tests → commit + push v-atlas (record: WORK_DIR/release.json)`, with the tests of the released commit
+   (`TESTS_FROM=commit`). Please write the list without counts (counts go stale: A10d-04). Details: docs/RELEASING.md
+   §1 and §4.
 2. **§4.2 step 3** (A10d-12): `verify_live.sh` now also fails when `noindex` is missing, when the session answer is not
    exactly enforced/ready/not valid, and when the public head or the install manifest names anything but "Vāṇī Atlas" /
    "A private library, by invitation.". After a publication by hand there is no deployment id to give: run
    `bash scripts/ops/verify_live.sh -` (checks whatever is live now and prints its id).
 3. **§4.2, a new step "Going back"** (A10d-11, roadmap U13): one line pointing to `docs/RELEASING.md` §5a "Going back
-   to an earlier release" — the fastest way is Lovable's own restore of the previous deployment; the way through the
-   release is `TESTS_FROM=commit … release.sh "<message>" <released app commit>`; the database does not go back.
+   to an earlier release": release the earlier app commit again — `LOVABLE_DIR=../v-atlas bash
+   scripts/release/release.sh "revert: back to release <n>" <its app commit>` (from `releases/<n>.json` or the
+   "Synced from" lines of the Lovable repository); it runs with that commit's own tests and data pin; publish and
+   check as usual; the database and the readers' own data do not go back. (Lovable's own restore is untried.)
 4. **§3 step 1** (A10d-23): "clone it fully" — add: "a shallow clone is not enough for a release: the release stops
    with 'too shallow to find the data commit' and names the repair (`git fetch --deepen=500` or `--unshallow`)".
 5. **§3, a new first step** (A10d-25, roadmap U17): "Run `bash scripts/ops/doctor.sh` first: it prints, per item,
@@ -42,4 +46,37 @@ finding it belongs to. Small edits; take the wording as a suggestion.
    behaviour tests on GitHub, started by hand or by a release push (not by every save); `.github/workflows/live-watch.yml`
    — the outside watch (U13).
 
-release-ops will add to this file if more lines are needed before it hands back.
+## Added at 06:58
+
+10. **§3 step 7 and §4.3** (sync's A10d-09, review A6b-15): `scripts/ops/watch_source.sh` now fetches into the source
+    clone and ends only when data/stage3 or data/stage4 changed, printing per folder how many files were added /
+    changed / deleted (`stage4/kg_extracted_v10_letters: 44 added` = the waiting letters; `(a NEW folder)` e.g. stage 4
+    for the songs); commits that touch neither are reported and the watch goes on; each check writes the time and the
+    source head to `$LOCK_DIR/source-watch.txt`. "Look at what changed first" can become "the watch prints it".
+11. **§4.2, a line under the release command** (fidelity's U16): until letters-people and songs have fixed the two page
+    faults the fidelity checks find, a release stops at "fidelity"; `FIDELITY_SKIP="letters songs"` runs the other
+    checks (the coordinator's call; the reason goes into the release notes). Also flaky flows do not stop a release
+    (named in the RESULT line; `FLOWS_FAIL_ON_FLAKY=1`), and `EXTRA_CHECKS` (design, strict, phone, budgets, a11y)
+    can be switched on once their baselines are regenerated after the audit build.
+12. **§4.2 step 3** (A8b-23): `verify_live.sh` also notes that the data repository answers an anonymous raw request
+    (public); once it is private, `PRIVATE_REPO=1` (set in `.github/workflows/live-watch.yml`) makes that a failure.
+    Step 4 (liveprobe) runs daily on GitHub too (live watch). Step 5 (page head by hand) is now part of
+    `verify_live.sh`. New step after 5: `scripts/ops/edge_check.js` pasted into the browser console, signed in
+    (A15-17) — not yet run.
+13. **§4.1** (coordinator's request): `savepoint.sh` retries a failed `git add` (index busy) and then says `NOT
+    COMMITTED: git add failed`, exit 1; a push refused because origin has commits this checkout lacks (the scheduled
+    source sync, once its token is set) is followed by a clean merge and a second push (never rebase or force).
+14. **§8, decisions for the owner**: (a) the repository is public, so the data can be read on GitHub without approval
+    (A8b-23; the live watch notes it on every run); (b) unit tests and a lint step need a test runner and ESLint as
+    dependencies (A11-07, A11-22); (c) back-ups (U13): the database lives in Lovable Cloud — whether and how it is
+    backed up is not visible from here; the app and data are in git (both repositories) and every release is
+    recorded in `releases/<n>.json`.
+15. **§9 / §10**: new files — `scripts/ops/doctor.sh`, `scripts/ops/check_handoff.py`, `scripts/ops/edge_check.js`,
+    `scripts/qa/links.py` (+ `links_known.json`), `.github/workflows/app-checks.yml`, `.github/workflows/live-watch.yml`,
+    `releases/` (written by record_release.py).
+
+## docs/FEATURE_TRACKER.md (added)
+
+16. **Row 17.7 / 17.8** (A10d-25, A10d-26, U17): doctor.sh, check_handoff.py, `releases/<n>.json`; row 17.1 (A10a-02,
+    A10a-20): the links stage and its map; row 12.6 (A8b-23, U13): the live watch every two hours; row 12.8 (A15-17):
+    the edge check script exists, the result is not recorded yet.

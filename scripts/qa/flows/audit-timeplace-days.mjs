@@ -63,7 +63,8 @@ export default [
         t.expect(!/\bHe spoke\b/.test(now), `${d} (talks: ${D[d].L.join(", ")} — files with a note of the source only): no “He spoke”`, now.slice(0, 260), DAY);
         t.expect(/no transcript/.test(now), `${d}: “… no transcript …” said of its recording`, now.slice(0, 260), DAY);
         if ((D[d].T ?? []).length) t.expect(/\bHe wrote\b/.test(s), `${d}: the letters of the day said (“He wrote …”)`, s.slice(0, 260), DAY);
-        if (d === LAST_DAY) t.expect(/Key date/.test(now) && /from the standard biography/.test(now), `${d}: the key date of the biography named, with where it comes from`, now.slice(0, 260), SHARED);
+        // (the label "Key date" is set in capitals by CSS, so innerText reads it in capitals)
+        if (d === LAST_DAY) t.expect(/key date/i.test(now) && /from the standard biography/.test(now), `${d}: the key date of the biography named, with where it comes from`, now.slice(0, 260), SHARED);
       }
       t.metric("days", pick.join(" "));
     },

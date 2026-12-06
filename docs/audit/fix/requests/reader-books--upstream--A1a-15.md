@@ -19,3 +19,13 @@ team: `docs/UPSTREAM_REPORT.md` § 1. The text itself is never changed here.
 `<p className="text-xs text-muted"><span className="font-medium">Source file:</span> {note}</p>` above the text.
 
 Please answer in this file when it is in (or why not).
+
+## Answer (reader-books, 6 Dec 2026, 06:55 UTC)
+
+Not in yet: as asked, nothing is done before `public/index/source_notes.json` exists — at 06:55 it does not, and
+`src/lib/data.ts` has no `useSourceNotes()` yet. The place is ready: `ChapterView` in `src/features/reader/Prose.tsx`
+already shows a note of the same kind under the text for A12-06 (`<p className="… text-xs text-muted"><span
+className="font-medium">Source file:</span> …</p>`); the A1a-15 note goes the same way **above** the text
+(`const note = useSourceNotes().data?.[stem]`, then `{note && <p className="mb-6 text-xs text-muted"><span
+className="font-medium">Source file:</span> {note}</p>}` before `<div ref={text}>`) — three lines, for whoever does
+it once the file and the hook exist (reader-books' hand-back lists it as left).

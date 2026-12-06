@@ -28,6 +28,8 @@ export interface Journey {
   chrono: boolean;
   stops: Stop[]; sections: Section[];
   words: number; first?: string; last?: string;
+  /** what the path is about, on the page of the site that shows it (the journey page links back to it) */
+  subject?: { label: string; href: string };
 }
 export interface Corpus {
   lectures?: LectureStub[]; letters?: LetterStub[]; places?: Place[]; stats?: Stats; books?: ProseBook[];
@@ -174,7 +176,7 @@ function byTime(stops: Stop[]): { sections: () => Section[]; unit: string } {
   return months.size > 24 ? { sections: () => byYear(stops), unit: "year" } : { sections: () => byMonth(stops), unit: "month" };
 }
 
-type Base = Pick<Journey, "slug" | "group" | "family" | "title" | "blurb" | "unit" | "chrono"> & { note?: string };
+type Base = Pick<Journey, "slug" | "group" | "family" | "title" | "blurb" | "unit" | "chrono" | "subject"> & { note?: string };
 /** `sections` may be a function: headings (and their date labels) are then built only when a page first reads them,
     which keeps building all the journeys for the gallery and the bar cheap. */
 function journey(base: Base, stops: Stop[], sections: Section[] | (() => Section[]), wordsOverride?: number): Journey {
@@ -225,7 +227,7 @@ export function classVerse(l: LectureStub): ClassVerse | null {
 const cmpOrder = (a: number[], b: number[]) => { for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (a[i] ?? 0) - (b[i] ?? 0); if (d) return d; } return 0; };
 
 /* ------------------------------------------------------------------ occasions (LectureStub.cat) */
-const OCCASIONS: { slug: string; title: string; cats: string[]; one: string; many: string }[] = [
+export const OCCASIONS: { slug: string; title: string; cats: string[]; one: string; many: string }[] = [
   { slug: "morning-walks", title: "Morning walks", cats: ["morning_walk"], one: "morning walk", many: "morning walks" },
   { slug: "room-conversations", title: "Room conversations", cats: ["room_conversation"], one: "room conversation", many: "room conversations" },
   { slug: "initiations", title: "Initiations", cats: ["initiation"], one: "initiation talk", many: "initiation talks" },
@@ -260,6 +262,21 @@ export function placeJourneys(c: Pick<Corpus, "lectures" | "letters" | "places">
   return new Map(topPlaces(c.places ?? [], [...(c.lectures ?? []).map(talkStop), ...(c.letters ?? []).map(letterStop)]).map(({ p }) => [p.slug, placeJourneySlug(p.slug)]));
 }
 
+/* ------------------------------------------------------------------ which books have a reading plan
+   The same rule for the plans built below and for the pages that offer them (a book's contents): no index to load. */
+/** A prose book is read chapter by chapter when it has MIN_PLAN_STOPS chapters of MIN_CHAPTER_WORDS words or more. */
+export function bookJourneySlug(book: Pick<ProseBook, "code" | "chapters">): string | null {
+  return book.chapters.filter((ch) => ch.wc >= MIN_CHAPTER_WORDS).length >= MIN_PLAN_STOPS ? `book-${book.code}` : null;
+}
+/** The reading plans of the scriptures: Bhagavad-gītā a chapter a day (`count`: the chapters of its contents), Śrī
+ *  Īśopaniṣad in at most seven days and Nectar of Instruction a text a sitting (`count`: their texts). */
+export function scripturePlanSlug(book: "BG" | "ISO" | "NOI", count: number): string | null {
+  if (count <= 0) return null;
+  if (book === "BG") return `bhagavad-gita-in-${count}-days`;
+  if (book === "ISO") { const n = Math.min(7, count); return n === 7 ? "isopanisad-in-a-week" : `isopanisad-in-${n}-days`; }
+  return `nectar-of-instruction-in-${count}-sittings`;
+}
+
 /* ================================================================== all journeys */
 export function buildJourneys(c: Corpus): Journey[] {
   const out: Journey[] = [];
@@ -280,7 +297,7 @@ export function buildJourneys(c: Corpus): Journey[] {
       // the slug keeps its first name ("first year"): the path runs over fifteen months, and addresses and progress hold on to the slug
       slug: "first-year-in-new-york", group: "time", family: "Periods", unit: "month", chrono: true,
       title: a && b && a.slice(0, 4) !== b.slice(0, 4) ? `The first New York period, ${a.slice(0, 4)}–${b.slice(0, 4)}` : "The first New York period",
-      blurb: `${talksAndLetters(firstNy)} from New York, ${fmtRange(a, b)}, in date order.`,
+      blurb: `${talksAndLetters(firstNy)} from New York, ${fmtRange(a, b)}, in date order.`, subject: { label: "New York, the place", href: to.place(ny) },
       note: notes("Every talk and letter whose place is New York and whose date falls between 1 September 1965 and 31 January 1967.", onceNote(firstNyLeft)),
     }, firstNy, () => byMonth(firstNy)));
   }
@@ -303,6 +320,7 @@ export function buildJourneys(c: Corpus): Journey[] {
     const headings = new Set(last12.map(monthKey)).size;
     if (last12.length) out.push(journey({
       slug: "final-year", group: "time", family: "Periods", title: "The final year", unit: "month", chrono: true,
+      subject: { label: "These months on the timeline", href: `${to.timeline()}?from=${from}&to=${lastDay}` },
       blurb: `${talksAndLetters(last12)} from the last twelve months of the record, ${fmtRange(from, lastDay)}, in date order.`,
       note: notes(`Every talk and letter dated within the twelve months that end with the last dated record (${fmtDay(lastDay)}).`,
         headings > 12 && `The twelve months begin and end inside a calendar month, so they stand under ${nf(headings)} month headings.`, onceNote(left)),
@@ -319,6 +337,7 @@ export function buildJourneys(c: Corpus): Journey[] {
     const { stops, left } = path(sel);
     out.push(journey({
       slug: `year-${y}`, group: "time", family: "Year by year", title: `The year ${y}`, unit: "month", chrono: true,
+      subject: { label: `${y} on the timeline`, href: `${to.timeline()}?year=${y}` },
       blurb: `${talksAndLetters(stops)} dated ${y}, month by month.`,
       note: notes(stops.some((s) => !s.date) && "A talk or letter whose day is not recorded stands at the end of its month, or of the year when the month is not known either.", onceNote(left)),
     }, stops, () => byMonth(stops)));
@@ -346,6 +365,7 @@ export function buildJourneys(c: Corpus): Journey[] {
     };
     out.push(journey({
       slug: placeJourneySlug(p.slug), group: "places", family: "Place by place", title: `Śrīla Prabhupāda in ${p.name}`, unit: "visit", chrono: true,
+      subject: { label: `${p.name}, the place`, href: to.place(p.slug) },
       blurb: `${talksAndLetters(here)} from ${p.name}${p.country ? `, ${p.country}` : ""}, in date order across ${pl(visit, "visit")}.`,
       note: notes(`Every talk and letter whose place is ${p.name}. A gap of more than ${VISIT_GAP_DAYS} days without one starts a new visit — the place page counts stays instead, and a stay ends as soon as the records move to another place.`, onceNote(left)),
     }, here, sections));
@@ -370,7 +390,7 @@ export function buildJourneys(c: Corpus): Journey[] {
     const stops = rows.map((r) => r.stop);
     const sections = sectionsBy(stops, (_, i) => rows[i].v?.group ?? "none", (k) => (k === "none" ? { label: "No verse named", sub: "The recording does not name a single verse" } : labelOf(k)));
     out.push(journey({
-      slug, group: "books", family: "In class", title, unit, chrono: false,
+      slug, group: "books", family: "In class", title, unit, chrono: false, subject: { label: "These classes in the talks list", href: `${to.lectures()}?col=${col}` },
       blurb: `${pl(stops.length, "class", "classes")} from the ${series} series, in the order of the verses discussed, ${unit} by ${unit}.`,
       note: notes("Order follows the verse named in each recording; several classes on one verse follow in date order. Classes that name no verse come last.",
         elsewhere > 0 && `${pl(elsewhere, "recording")} that the archive also files under another series, with the verse named there, ${elsewhere === 1 ? "is" : "are"} left to that series.`,
@@ -398,6 +418,7 @@ export function buildJourneys(c: Corpus): Journey[] {
     const sections = sectionsBy(stops, (s) => (s.kind === "verse" ? "verse" : yearKey(s)), (k) => ({ label: k === "verse" ? "The verse" : k === UNDATED ? "Undated" : k }));
     out.push(journey({
       slug: `verse-${vid}`, group: "books", family: "A verse through the years", title: `${label} through the years`, unit: "year", chrono: true,
+      subject: { label: `${label}, the verse`, href: to.verse(vid) },
       blurb: `The verse itself, then the ${pl(its.length, "talk")} that refer to it, in date order.`,
       note: notes(`${label} is cited ${nf(cites)} times across the corpus, which places it among the ${TOP_VERSES} most-cited verses.`, onceNote(left)),
     }, stops, sections));
@@ -408,7 +429,8 @@ export function buildJourneys(c: Corpus): Journey[] {
   if (bg.length) {
     const stops: Stop[] = bg.map((d) => ({ kind: "chapter", id: d.key, title: d.title ? `Chapter ${d.chapter}: ${d.title}` : `Chapter ${d.chapter}`, words: d.words, href: to.chapter(d.key) }));
     out.push(journey({
-      slug: `bhagavad-gita-in-${bg.length}-days`, group: "plans", family: "Scripture", title: `Bhagavad-gītā in ${bg.length} days`, unit: "day", chrono: false,
+      slug: scripturePlanSlug("BG", bg.length)!, group: "plans", family: "Scripture", title: `Bhagavad-gītā in ${bg.length} days`, unit: "day", chrono: false,
+      subject: { label: "The book’s contents", href: to.book("BG") },
       blurb: `One chapter of ${c.toc.BG?.title ?? "Bhagavad-gītā As It Is"} a day: ${pl(bg.length, "chapter")}, verses and purports, in order.`,
     }, stops, stops.map((s, i) => ({ key: `d${i + 1}`, label: `Day ${i + 1}`, start: i, count: 1 }))));
   }
@@ -422,28 +444,31 @@ export function buildJourneys(c: Corpus): Journey[] {
     const div = c.toc[book]?.groups.flatMap((g) => g.divisions) ?? [];
     const bookTitle = c.toc[book]?.title ?? c.chapters[book]?.title ?? book;
     out.push(journey({
-      slug: slugOf(n), group: "plans", family: "Scripture", title: titleOf(n), unit, chrono: false,
+      slug: slugOf(n), group: "plans", family: "Scripture", title: titleOf(n), unit, chrono: false, subject: { label: "The book’s contents", href: to.book(book) },
       blurb: n === verses.length
         ? `${pl(verses.length, "text")} of ${bookTitle} with their purports, one per ${unit}.`
         : `${pl(verses.length, "text")} of ${bookTitle} with their purports, spread evenly over ${pl(n, unit)}.`,
     }, stops, sections, div.reduce((w, d) => w + d.words, 0) || undefined));
   };
-  versePlan("ISO", 7, "day", (n) => (n === 7 ? "isopanisad-in-a-week" : `isopanisad-in-${n}-days`), (n) => (n === 7 ? "Śrī Īśopaniṣad in a week" : `Śrī Īśopaniṣad in ${n} days`),
+  versePlan("ISO", 7, "day", (n) => scripturePlanSlug("ISO", n)!, (n) => (n === 7 ? "Śrī Īśopaniṣad in a week" : `Śrī Īśopaniṣad in ${n} days`),
     (label) => (/^\d/.test(label) ? `Mantra ${label}` : label));
-  versePlan("NOI", Number.MAX_SAFE_INTEGER, "sitting", (n) => `nectar-of-instruction-in-${n}-sittings`, (n) => `Nectar of Instruction in ${n} sittings`, (label) => (/^\d/.test(label) ? `Text ${label}` : label));
+  versePlan("NOI", Number.MAX_SAFE_INTEGER, "sitting", (n) => scripturePlanSlug("NOI", n)!, (n) => `Nectar of Instruction in ${n} sittings`, (label) => (/^\d/.test(label) ? `Text ${label}` : label));
 
   for (const b of c.books ?? []) {
     const chapters = b.chapters.filter((ch) => ch.wc >= MIN_CHAPTER_WORDS);
-    if (chapters.length < MIN_PLAN_STOPS) continue;               // a book of one or two chapters is a link, not a path
+    const slug = bookJourneySlug(b);
+    if (!slug) continue;                                          // a book of one or two chapters is a link, not a path
     const stops: Stop[] = chapters.map((ch) => ({ kind: "prose", id: ch.id, title: ch.title || ch.id, words: ch.wc, href: to.proseChapter(b.code, ch.id) }));
     out.push(journey({
-      slug: `book-${b.code}`, group: "plans", family: "Books, chapter by chapter", title: b.title, unit: "sitting", chrono: false,
+      slug, group: "plans", family: "Books, chapter by chapter", title: b.title, unit: "sitting", chrono: false, subject: { label: "The book’s contents", href: to.proseBook(b.code) },
       blurb: `${pl(stops.length, "chapter")} in the order of the book, one per sitting.`,
       note: chapters.length < b.chapters.length ? `Title pages and entries under ${MIN_CHAPTER_WORDS} words are left out (${b.chapters.length - chapters.length} here).` : undefined,
     }, stops, []));
   }
 
   /* ---------- 8. By occasion ---------- */
+  // the talks list filters by one kind: an occasion made of two kinds (interviews and press conferences) has no such list
+  const kindIn = (o: (typeof OCCASIONS)[number]) => (o.cats.length === 1 ? { label: `${o.title} in the talks list`, href: `${to.lectures()}?cat=${o.cats[0]}` } : undefined);
   for (const o of OCCASIONS) {
     const sel = lectures.flatMap((l, i) => (o.cats.includes(l.cat) ? [talks[i]] : []));
     const { stops: filed, left } = path(sel);
@@ -451,7 +476,7 @@ export function buildJourneys(c: Corpus): Journey[] {
     if (!stops.length) continue;
     if (stops.length <= PART_CAP) {
       const t = byTime(stops);
-      out.push(journey({ slug: o.slug, group: "occasion", family: "Occasions", title: o.title, unit: t.unit, chrono: true, blurb: `${pl(stops.length, o.one, o.many)} in date order.`, note: notes(onceNote(left)) }, stops, t.sections));
+      out.push(journey({ slug: o.slug, group: "occasion", family: "Occasions", title: o.title, unit: t.unit, chrono: true, blurb: `${pl(stops.length, o.one, o.many)} in date order.`, note: notes(onceNote(left)), subject: kindIn(o) }, stops, t.sections));
       continue;
     }
     // Pack whole years, in order, into parts of at most PART_CAP stops (a single larger year stays whole).
@@ -468,7 +493,7 @@ export function buildJourneys(c: Corpus): Journey[] {
       const span = !y1 ? "undated" : y1 === y2 ? y1 : `${y1}–${y2}`;
       const t = byTime(part.stops);
       out.push(journey({
-        slug: `${o.slug}-${!y1 ? "undated" : y1 === y2 ? y1 : `${y1}-${y2}`}`, group: "occasion", family: "Occasions", title: `${o.title}, ${span}`, unit: t.unit, chrono: true,
+        slug: `${o.slug}-${!y1 ? "undated" : y1 === y2 ? y1 : `${y1}-${y2}`}`, group: "occasion", family: "Occasions", title: `${o.title}, ${span}`, unit: t.unit, chrono: true, subject: kindIn(o),
         blurb: `Part ${i + 1} of ${parts.length}: ${pl(part.stops.length, o.one, o.many)} dated ${span}, in date order.`,
         note: notes(`The ${nf(stops.length)} ${o.many} are divided into parts of whole years with at most ${PART_CAP} stops each.`, onceNote(leftOut.filter((s) => part.years.includes(yearKey(s))).length)),
       }, part.stops, t.sections));

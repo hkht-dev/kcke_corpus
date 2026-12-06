@@ -45,12 +45,14 @@ for the song itself opens it at the top.
   the `BG_1_16` file that covers 16–18), prose-book and songbook titles, and the build statistics below.
 - `vani-songs.json` (230 kB, 79 kB gzipped): `[id, title, first line, author, …other names]` for each song. The ⌘K
   palette loads it when it opens and uses it to jump to a song by title, other name or first line.
-- `vani-table.json` (630 kB, 254 kB gzipped): the record table. The id Pagefind gave every record, in a fixed order
+- `vani-table.json` (639 kB, 252 kB gzipped): the record table. The id Pagefind gave every record, in a fixed order
   (verses, letters, book chapters, talk passages talk after talk, songs), with kind, book or songbook, author,
-  collection, category, date, the place as the source writes it, and how many passages each talk has. The search page
-  counts, filters, sorts and groups with it (`src/features/search/table.ts`). It carries the bundle's hash (`stamp`)
-  and is only valid for that bundle; `TABLE_ONLY=1 node scripts/build_search.mjs` writes it again for the bundle in
-  place, and stops when bundle and sources do not agree.
+  collection, category, date, the place as the source writes it, how many passages each talk has, and (`chunks`, since
+  6 Dec 2026) the first word of each of the bundle's index chunks, read from Pagefind's meta file. The search page
+  counts, filters, sorts, applies the time lens and groups with it (`src/features/search/table.ts`). It carries the
+  bundle's hash (`stamp`) and is only valid for that bundle; `TABLE_ONLY=1 node scripts/build_search.mjs` writes it
+  again for the bundle in place (about 80 s, run it through `scripts/ops/with_data_lock.sh`), and stops when bundle and
+  sources do not agree.
 
 ## Measured
 
@@ -139,15 +141,28 @@ that origin sends CORS headers; Pagefind then runs without its web worker, on th
 
 ## Runtime behaviour worth knowing
 
-- **Facet counts are the slow part.** Once the filter index is loaded, Pagefind counts every filter value for every
-  search, and that cost grows with the number of hits: `krsna` took 0.5 s without counts and about 9 s with them
-  (Node, busy machine). The UI therefore uses two instances, each in its own worker: `fast` never loads filters and
-  feeds the result list and the ⌘K palette; `facets` (imported as `pagefind.js?facets`) computes counts 350 ms after
-  typing pauses and runs filtered searches. Results appear immediately; the counts on the kind tabs and in the facet
-  panel follow. A filtered search for a very common word still takes a second or two.
-- Cold start for a query downloads `pf_meta` (0.5 MiB), the wasm and one to four index chunks (≤ 0.85 MiB each);
-  each page of 12 results then fetches up to 12 fragment bundles (~8 kB each).
-- Sorting by date lists only records that have a `date` sort key (dated talks and letters).
+- **Pagefind finds, the table counts.** Once an instance has a filter loaded, Pagefind counts every filter value for
+  every search, and a search for a common word then takes ten times as long (`krsna` 1.1 s against 10.1 s, `love`
+  0.11 s against 1.6 s; measured 6 Dec 2026 on a busy machine). The page therefore never asks Pagefind for counts or
+  filtered searches: one instance, `fast`, which never loads a filter, does every word search (the page's and the ⌘K
+  palette's, shared: `pagefindSearch` keeps the last twelve); the kinds, counts beside the tabs and filters, filters,
+  date sort, time lens and the grouping of a talk's passages into one result come from the record table, at once and
+  exactly. A second instance, `browse` (`pagefind.js?browse`), is started only to list a type of text without words
+  (`?kind=song`): one filter-only search per kind (`recordsOfKind`).
+- **The same word, the same count** (review finding A4a-37). Pagefind extends a word to the longer words that begin
+  with it, but only within the index chunks it has loaded, and for a word it loads only the chunk the word falls in:
+  "Krishna" counted 3,711 on a fresh page and 3,759 once "krsna" had loaded the next chunk. Before a word search the page
+  preloads every chunk the word's longer forms lie in (at most 8; words of three letters or more; not inside quotes),
+  found with the table's `chunks`.
+- **Everyday spellings.** "Krishna", "Chaitanya", "Vrindavan", "shastra" … are searched together with the texts'
+  spelling (`spellingsOf` in `deva.ts`; the two lists merged by score, each record once). `looseKey()` makes a typed
+  word and a head-word meet for the dictionary and the śloka index (offered to the language package).
+- Cold start for a query downloads `pf_meta` (0.5 MiB), the wasm, the record table (252 kB, in parallel) and one to
+  four index chunks (≤ 0.85 MiB each), more for a short word whose longer forms fill several chunks; each page of 12
+  results then fetches up to 12 fragment bundles (~8 kB each). The meaning index is fetched only when the switch asks
+  for it ("Both" or "Close in meaning").
+- Sorting by date lists only the dated texts (talks and letters); the tabs and filters then count only those, and the
+  page says how many results without a date it leaves out.
 - `?kind=song`, `?kind=Song` and `?kind=Songs` all select the Songs tab; the filter value stored in the index is `Song`.
 - In `vite dev` the module is imported through `new Function("u", "return import(u)")`, because the dev server
   appends `?import` to dynamic imports and refuses files in `/public`. Production uses a plain

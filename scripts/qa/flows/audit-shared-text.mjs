@@ -157,4 +157,23 @@ export default [
       await page.keyboard.press("Escape");
     },
   },
+  {
+    id: "audit-A12-10-letter-signs", rows: ["11.6"], title: "Letter: its asterisks are the signs of its notes — printed raised, never read as italics (two signs on one line)",
+    async run(t) {
+      const { page } = t;
+      const single = (s) => (String(s).match(/(^|[^*])\*(?!\*)/g) ?? []).length;
+      let hit = null;
+      for (const s of t.index("public/index/letters.json") ?? []) {
+        const f = t.index(`public/corpus/stage3/letters/${s.id}.json`);
+        const parts = [f?.body_text ?? "", f?.postscript ?? ""];
+        if (parts.some((p) => p.split("\n").some((l) => single(l) >= 2))) { hit = { id: s.id, signs: single(parts[0]) + single(parts[1]) }; break; }
+      }
+      if (!hit) throw new SkipFlow("no letter has two note signs on one line");
+      await t.go(`/letters/${hit.id}`, { wait: "main [data-letter-text]" });
+      const box = page.locator("main [data-letter-text]").first();
+      const got = await box.evaluate((el) => ({ em: [...el.querySelectorAll("em")].map((e) => e.textContent.slice(0, 60)), sup: [...el.querySelectorAll("sup")].map((e) => e.textContent) }));
+      t.expect(!got.em.length, "no italics made of the letter's signs", got.em.join(" | "), RICH);
+      t.expect(got.sup.length === hit.signs && got.sup.every((x) => x === "*"), `each of the file's ${hit.signs} signs printed as a raised “*”`, got.sup.join(" "), RICH);
+    },
+  },
 ];

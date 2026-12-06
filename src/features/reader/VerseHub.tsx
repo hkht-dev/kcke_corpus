@@ -94,15 +94,16 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
   const uid = "verse-hub";
   const openVerse = useUi((s) => s.openVerse);
   /* the tab and the year are part of the address (?in=letters&y=1972): Back from a letter finds the hub as it was left,
-     and a filtered list can be sent or bookmarked (A1a-08) */
+     and a filtered list can be sent or bookmarked (A1a-08). The hub answers at once from its own state; the address
+     follows, written from the live one, so that two choices in quick succession both stay. */
   const [sp, setSp] = useSearchParams();
-  const tab = TABS.find((t) => t.param === sp.get("in"))?.k ?? null;
-  const year = /^\d{4}$/.test(sp.get("y") ?? "") ? sp.get("y") : null;
-  const patch = (kv: Record<string, string | null>) => setSp((prev) => {
-    const n = new URLSearchParams(prev);
+  const [tab, setTab] = useState<Tab | null>(() => TABS.find((t) => t.param === sp.get("in"))?.k ?? null);
+  const [year, setYear] = useState<string | null>(() => { const y = sp.get("y"); return y && /^\d{4}$/.test(y) ? y : null; });
+  const patch = (kv: Record<string, string | null>) => {
+    const n = new URLSearchParams(window.location.search);
     for (const [k, v] of Object.entries(kv)) { if (v == null) n.delete(k); else n.set(k, v); }
-    return n;
-  }, { replace: true, preventScrollReset: true });
+    setSp(n, { replace: true, preventScrollReset: true });
+  };
   const [limit, setLimit] = useState(PAGE);
   const [picked, setPicked] = useState<string[]>([]);      // talks ticked for "Compare these" (A1a-26)
   const journey = useVerseJourney(id, counts.L);
@@ -133,12 +134,14 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
   const labelled = (i: number) => byYear.length <= 14 || i === 0 || i === byYear.length - 1 || (Number(byYear[i].y) % 5 === 0 && i >= 3 && i <= byYear.length - 4);
 
   const cur: Tab = tab && counts[tab] ? tab : (TABS.find((t) => counts[t.k])?.k ?? "L");
-  const pick = (t: Tab) => { patch({ in: TABS.find((x) => x.k === t)!.param }); setLimit(PAGE); };
+  const paramOf = (t: Tab) => TABS.find((x) => x.k === t)!.param;
+  const pick = (t: Tab) => { setTab(t); setLimit(PAGE); patch({ in: paramOf(t) }); };
   /** A year filters the talks and letters: from another tab, the list goes to the one that has that year's items. */
   const chooseYear = (y: string | null) => {
     const d = y ? byYear.find((b) => b.y === y) : undefined;
-    patch({ y, ...(d && cur !== "L" && cur !== "T" ? { in: d.L ? "talks" : "letters" } : {}) });
-    setLimit(PAGE);
+    const to2: Tab | null = d && cur !== "L" && cur !== "T" ? (d.L ? "L" : "T") : null;
+    setYear(y); if (to2) setTab(to2); setLimit(PAGE);
+    patch({ y, ...(to2 ? { in: paramOf(to2) } : {}) });
   };
   const inYear = <S extends { d: string | null }>(s: S | undefined) => !year || yearOf(s?.d) === year;
   const fTalks = talks.filter((t) => inYear(t.stub)), fLetters = letters.filter((t) => inYear(t.stub));
@@ -177,7 +180,8 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
         : total === 0 ? <div className="card p-8 text-center text-muted">No other part of the corpus cites this verse directly.</div>
         : (
           <div className="card overflow-hidden">
-            {byYear.length > 1 && (
+            {/* R11: a chart needs five years with a citation (the list below carries fewer); it stays while a year filter is set, so it can be cleared (A9d-22) */}
+            {(byYear.filter((d) => d.L + d.T > 0).length >= 5 || yearNow) && (
               <div className="border-b border-line px-4 pb-3 pt-4 sm:px-6">
                 <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
                   <span className="font-medium text-ink">Citations by year</span>
@@ -250,13 +254,13 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
                     <li key={t.id} className="flex flex-col gap-1 px-4 py-3 transition-colors hover:bg-raised/50 sm:flex-row sm:items-baseline sm:gap-4 sm:px-6">
                       <span className="w-28 shrink-0 text-xs tabular-nums text-faint">{fmtDate(t.stub?.d, { year: "numeric", month: "short", day: "numeric" })}</span>
                       <span className="min-w-0 flex-1">
-                        <Link to={to.lecture(t.id, t.segs[0])} className={cn("font-medium text-ink hover:text-accent", TAP)}>{t.stub?.t ?? t.id}</Link>
+                        <Link to={to.lecture(t.id, t.segs[0])} className={cn("font-medium text-ink hover:text-accent sm:inline-flex sm:min-h-6 sm:items-center", TAP)}>{t.stub?.t ?? t.id}</Link>
                         <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
                           {t.stub?.loc && <span>{t.stub.loc}</span>}
                           {t.stub && <span className="text-lectures">{catLabel(t.stub.cat)}</span>}
                           {/* a passage chip is 44 × 44 px on a phone, and four of them stand there before "+N" (R12) */}
                           {t.segs.length > 0 && <span className="flex flex-wrap items-center gap-1">
-                            {t.segs.slice(0, 8).map((s, i) => <Link key={s} to={to.lecture(t.id, s)} title={`Open at segment ${s}`} className={cn("rounded bg-raised px-1.5 tabular-nums text-muted hover:bg-accent-soft hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:min-w-11 max-sm:items-center max-sm:justify-center", i >= 4 && "max-sm:hidden")}>§{s}</Link>)}
+                            {t.segs.slice(0, 8).map((s, i) => <Link key={s} to={to.lecture(t.id, s)} title={`Open at segment ${s}`} className={cn("rounded bg-raised px-1.5 tabular-nums text-muted hover:bg-accent-soft hover:text-accent sm:inline-flex sm:min-h-6 sm:items-center max-sm:inline-flex max-sm:min-h-11 max-sm:min-w-11 max-sm:items-center max-sm:justify-center", i >= 4 && "max-sm:hidden")}>§{s}</Link>)}
                             {t.segs.length > 4 && <span className="text-faint sm:hidden">+{t.segs.length - 4}</span>}
                             {t.segs.length > 8 && <span className="text-faint max-sm:hidden">+{t.segs.length - 8}</span>}
                           </span>}

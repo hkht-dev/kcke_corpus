@@ -31,7 +31,11 @@ import { BOOK_TITLES, fmtDate, fold, to } from "@/lib/refs";
 import type { Manifest, PersonStub, Place, ProseBook } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { useBackCloses } from "@/components/ui";
-import { KIND_META, SearchIndexMissing, bestOfEachKind, exactTitleFirst, hitHref, keptKindIndex, kindIndexSoon, kindOf, loadKindIndex, loadPagefind, pagefindSearch, type Kind, type PagefindDoc } from "@/features/search/pagefind";
+import {
+  KIND_META, SearchIndexMissing, bestOfEachKind, exactTitleFirst, hitHref, keptKindIndex, kindIndexSoon, kindOf, loadKindIndex, loadPagefind, resultCount, searchWords,
+  type Kind, type KindIndex, type PagefindDoc, type PagefindHit,
+} from "@/features/search/pagefind";
+import { SearchTable, type Period } from "@/features/search/table";
 import { parseRef, resolveRef, useRefsFile, useSongsFile } from "@/features/search/refparse";
 import { planQuery } from "@/features/search/deva";
 import { kgTo, kgUrl, type ConceptSearchRow } from "@/lib/kg";
@@ -319,10 +323,11 @@ const lazyIndex = <R,>(file: string, enabled: boolean) =>
   // same query key as src/lib/data.ts, so pages that use usePeople()/usePlaces()/useBooks() share the cache
   useQuery({ queryKey: ["index", file], queryFn: () => getJSON<R>(indexUrl(file)), enabled, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1 });
 
-type NameKind = "book" | "place" | "person" | "song" | "concept" | "journey";
+/** The kinds of name other search boxes are given (useNamedMatches); the palette adds single journeys of its own. */
+type NameKind = "book" | "place" | "person" | "song" | "concept";
 /** The entries of one kind that the typed text finds, best first; `best` is the rank of the first (see `rank`). */
 export interface NameGroup { kind: NameKind; heading: string; best: number; entries: Entry[] }
-const HEADING: Record<NameKind, string> = { book: "Books", place: "Places", person: "People", song: "Songs", concept: "Concepts", journey: "Journeys" };
+const HEADING: Record<NameKind | "journey", string> = { book: "Books", place: "Places", person: "People", song: "Songs", concept: "Concepts", journey: "Journeys" };
 
 /** The lists the names come from, loaded on first use and prepared once. `deep` adds the 17,000 concepts of the knowledge layer. */
 function useNameSources(enabled: boolean, deep: boolean) {
@@ -397,33 +402,62 @@ export function useNamedMatches(query: string, enabled = true): NameGroup[] {
 }
 
 /* ------------------------------------------------------------------ full-text hits */
-/** Debounced top-N full-text hits. Keeps the previous hits on screen while the next query is running. */
-function useLiveHits(q: string, fallback: string | null, enabled: boolean, n = 6) {
-  const [state, setState] = useState<{ q: string; docs: PagefindDoc[]; total: number; status: "idle" | "loading" | "ready" | "missing" }>({ q: "", docs: [], total: 0, status: "idle" });
+/**
+ * The hits the search page lists for the same words: those its record table knows and, under a time lens, the talks
+ * and letters of the period with every verse, book chapter and song (they carry no date).
+ */
+function asListed(hits: PagefindHit[], index: KindIndex | null, period: Period): PagefindHit[] {
+  if (!(index instanceof SearchTable)) return hits;
+  const lens = !!(period.from || period.to);
+  return hits.filter((h) => { const u = index.unitOf(h.id); return u >= 0 && (!lens || index.inPeriod(u, period)); });
+}
+interface LiveHits {
+  q: string;
+  docs: PagefindDoc[];
+  /** how many results the search page lists for these words (a talk once, however many of its passages hold them) */
+  total: number;
+  /** false while the record table, which says what a result is, has not arrived: no number is promised then */
+  exact: boolean;
+  status: "idle" | "loading" | "ready" | "missing";
+}
+const NO_HITS: LiveHits = { q: "", docs: [], total: 0, exact: false, status: "idle" };
+/**
+ * Debounced top-N full-text hits, found and counted as the search page finds and counts them (review findings A4a-07,
+ * A4a-22): the same word search ("Krishna" also as the texts spell it, krsna), one row and one count per talk, inside
+ * the time lens. Keeps the previous hits on screen while the next query is running.
+ */
+function useLiveHits(q: string, fallback: string | null, enabled: boolean, from: string | null, until: string | null, n = 6) {
+  const [state, setState] = useState<LiveHits>(NO_HITS);
   const run = useRef(0);
   useEffect(() => {
     const id = ++run.current;
-    if (!enabled || q.length < 2) { setState({ q: "", docs: [], total: 0, status: "idle" }); return; }
+    if (!enabled || q.length < 2) { setState(NO_HITS); return; }
     setState((s) => (s.status === "missing" ? s : { ...s, status: "loading" }));
+    const period: Period = { from, to: until };
     const t = setTimeout(async () => {
       try {
-        // kept for a moment (pagefindSearch): "all results" opens the search page on the same words without a second search
-        let res = await pagefindSearch("fast", q);
-        if (!res.results.length && fallback) res = await pagefindSearch("fast", fallback);
+        // the page's own word search, kept for a moment: "all results" opens the page on the same words without a second search
+        let res = (await searchWords(q)).results;
+        if (!res.length && fallback) res = (await searchWords(fallback)).results;
         // one of each kind first (verse, talk, letter, book chapter, song) rather than six songs. The kind index is kept
-        // between visits; on a first visit it is worked out after these first results are shown, and Pagefind's own
-        // order does for this keystroke.
+        // between visits; on a first visit it may arrive after these first rows: Pagefind's own order does for this
+        // keystroke, and only the count follows when it comes (rows that moved under the reader's Enter would mislead).
         const kinds = await kindIndexSoon();
-        const hits = kinds ? bestOfEachKind(res.results, kinds) : res.results;
+        const listed = asListed(res, kinds, period);
+        const hits = kinds ? bestOfEachKind(listed, kinds) : listed;
         const docs = exactTitleFirst(await Promise.all(hits.slice(0, n).map((h) => h.data())), q);
-        if (id === run.current) setState({ q, docs, total: res.results.length, status: "ready" });
-        if (!kinds) loadKindIndex().catch(() => {});
+        if (id === run.current) setState({ q, docs, total: kinds ? resultCount(listed, kinds) : 0, exact: !!kinds, status: "ready" });
+        if (!kinds) {
+          loadKindIndex().then((k) => {
+            if (id === run.current) setState((s) => ({ ...s, total: resultCount(asListed(res, k, period), k), exact: true }));
+          }).catch(() => {});
+        }
       } catch (e) {
-        if (id === run.current) setState({ q, docs: [], total: 0, status: e instanceof SearchIndexMissing ? "missing" : "ready" });
+        if (id === run.current) setState({ q, docs: [], total: 0, exact: false, status: e instanceof SearchIndexMissing ? "missing" : "ready" });
       }
     }, 140);
     return () => clearTimeout(t);
-  }, [q, fallback, enabled, n]);
+  }, [q, fallback, enabled, from, until, n]);
   return state;
 }
 
@@ -451,7 +485,8 @@ export function CommandPalette() {
 type Block =
   | { kind: "page"; best: number; pages: Page[] }
   | { kind: "cmd"; best: number; cmds: Cmd[] }
-  | (NameGroup & { kind: Exclude<NameKind, "concept"> });
+  | (NameGroup & { kind: Exclude<NameKind, "concept"> })
+  | (Omit<NameGroup, "kind"> & { kind: "journey" });
 /** Among groups that match equally well: pages, commands, then the larger things before the smaller. */
 const ORDER: Record<Block["kind"], number> = { page: 0, cmd: 1, book: 2, place: 3, person: 4, song: 5, journey: 6 };
 /** An exact name and a name the thing also goes by are one class; so are first words and their aliases, and so on. */
@@ -508,7 +543,7 @@ function PaletteDialog() {
   const src = useNameSources(true, deep);
   const refs = useRefsFile(true);
   const manifest = lazyIndex<Manifest>("manifest.json", true);
-  const live = useLiveHits(query, plan.fallback, open);
+  const live = useLiveHits(query, plan.fallback, open, lensFrom, lensTo);
 
   const subOf = (p: Page) => {
     if (!p.book) return p.sub;
@@ -614,7 +649,8 @@ function PaletteDialog() {
   const showAll = query.length >= 2 && live.status !== "missing";
   const nothing = !!query && !jump && !found?.strong.length && !found?.weak.length && !found?.related.length && !found?.concepts && !showHits && !searching && !journeysPending;
   const elsewhere = query.length >= 3 && !jump;
-  const counted = live.status === "ready" && live.q === query && live.total > 0;
+  // the number the search page will show, or none: never a count of Pagefind's records (A4a-07)
+  const counted = live.status === "ready" && live.q === query && live.exact && live.total > 0;
 
   const pageRow = (p: Page) => <PageRow key={p.href} p={p} sub={subOf(p)} onSelect={() => goPage(p)} />;
   const cmdRow = (c: Cmd) => (
@@ -662,7 +698,8 @@ function PaletteDialog() {
           {nothing && (
             <p className="px-3 py-8 text-center text-sm text-muted">
               {live.status === "missing"
-                ? <>No match in names or sections. <span className="text-faint">The full-text index is not built in this environment (npm run search-index).</span></>
+                // on the site this is a dropped connection or an expired pass, never a missing build (A4a-09)
+                ? <>No match in names or sections. <span className="text-faint">The text search could not be loaded just now.{import.meta.env.DEV && " Development: the index is built with npm run search-index."}</span></>
                 : <>Nothing found for “{query}”.</>}
             </p>
           )}
@@ -689,7 +726,7 @@ function PaletteDialog() {
         {found && found.related.length > 0 && <Group heading="Related sections">{found.related.map(pageRow)}</Group>}
 
         {(showAll || showHits) && (
-          <Group heading={<span className="flex items-baseline justify-between gap-3"><span className="label">In the texts</span>{showHits && <span className="text-xs tabular-nums text-faint">{plural(live.total, "result", "results")}</span>}</span>}>
+          <Group heading={<span className="flex items-baseline justify-between gap-3"><span className="label">In the texts</span>{showHits && counted && <span className="text-xs tabular-nums text-faint">{plural(live.total, "result", "results")}{(lensFrom || lensTo) && ` · time lens ${lensLabel(lensFrom, lensTo, true)}`}</span>}</span>}>
             {showAll && (
               <Command.Item value={`all:${query}`} onSelect={() => go({ label: `Search “${typed}”`, sub: "Full-text search", href: to.search(typed), icon: "search" })} className={cn(ITEM, "items-center")}>
                 <IconBox><TextSearch className="size-4" /></IconBox>

@@ -1,0 +1,61 @@
+name: Live watch
+
+# The published site, from outside and without signing in, on a schedule: is it up, still locked, and saying nothing
+# about what is inside? (docs/RELEASING.md §5, "The outside watch")
+#   - every two hours: scripts/ops/verify_live.sh - — pages answer with noindex, the session endpoint says the lock is
+#     enforced and ready, every data folder refuses a request without a pass (401), the public head and the install
+#     manifest carry only the fixed wording, robots.txt keeps crawlers out, and whether the data repository on GitHub
+#     answers an anonymous request (a note while the repository is public, the owner's decision; set PRIVATE_REPO to
+#     "1" below once it is private, and a public repository becomes a failure);
+#   - once a day, and when run by hand: a real browser as a signed-out visitor (scripts/qa/liveprobe.cjs) — only the
+#     sign-in page, no data request, no console error, at desktop and phone width.
+# A failed run is the alarm: GitHub marks it red and notifies the person who last changed this schedule (and whoever
+# watches the repository's Actions). It sends no pass and needs no secret; none may be added here.
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"     # the outside check
+    - cron: "43 5 * * *"       # the same, and the signed-out real browser
+  workflow_dispatch:
+    inputs:
+      browser:
+        description: "also the signed-out real browser (scripts/qa/liveprobe.cjs)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-watch
+  cancel-in-progress: false
+
+jobs:
+  outside:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PRIVATE_REPO: "0"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          sparse-checkout: |
+            scripts/ops
+            scripts/qa
+      - name: The published site from outside (scripts/ops/verify_live.sh)
+        run: mkdir -p "$RUNNER_TEMP/watch" && VERIFY_JSON="$RUNNER_TEMP/watch/verify.json" bash scripts/ops/verify_live.sh -
+      - name: A signed-out visitor in a real browser (scripts/qa/liveprobe.cjs)
+        if: always() && (github.event.schedule == '43 5 * * *' || (github.event_name == 'workflow_dispatch' && inputs.browser))
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node "$GITHUB_WORKSPACE/scripts/qa/liveprobe.cjs" "$RUNNER_TEMP/watch/liveprobe"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: always()
+        with:
+          name: live-watch
+          path: ${{ runner.temp }}/watch
+          if-no-files-found: ignore
+          retention-days: 14

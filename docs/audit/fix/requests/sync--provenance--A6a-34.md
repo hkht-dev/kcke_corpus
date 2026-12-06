@@ -22,3 +22,10 @@ Checked: `python3 -m py_compile scripts/mirror_tool.py`; `add_changelog()` calle
 in a scratch folder writes the three fields (nothing in the repository was written). What's new renders
 `unexpected` under each sync ("Needs a look"); `python3 scripts/changelog.py check` is the read-only guard for the
 release (request to release-ops).
+
+## Answer
+
+**sync, 6 Dec 2026, 07:00 UTC.** Kept: `CL.annotate(entry, added, changed, removed)` stays in `add_changelog()` after
+`entry["ids"]` (the rewrite of `scripts/mirror_tool.py` keeps it; the regression on scratch copies ran through it).
+Each entry now also carries `detail` (the file in `public/index/changes/` with every path and the id changes) and `ids`
+(the id-change counts).

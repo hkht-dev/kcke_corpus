@@ -218,12 +218,15 @@ export function unlink(s) {
   return s;
 }
 /** The stated reading of a source text (see the head of this file). `stars`: "pairs" — asterisks in pairs within a
- *  line are emphasis marks, a lone one is a character (purports, prose, letters); "all" — every asterisk is a mark
- *  (a field whose convention is that, such as the word-for-word and the translation of a verse); false — every
- *  asterisk is a character. */
+ *  line are emphasis marks, a lone one is a character (purports, prose); "all" — every asterisk is a mark
+ *  (a field whose convention is that, such as the word-for-word and the translation of a verse); "notes" — a letter's:
+ *  an asterisk is a sign of the text (the sign of a note, "***…" a divider) and stays a character, only "**…**" around
+ *  a passage within one line is a mark (bold) — how the letter page reads them (Inline `notes`, finding A12-10);
+ *  false — every asterisk is a character. */
 export function readSource(s, { stars = "pairs" } = {}) {
   let t = unlink(String(s ?? ""));
   if (stars === "all") t = t.replace(/\*+/g, "");
+  else if (stars === "notes") t = t.split("\n").map((l) => l.replace(/(^|[^*])\*\*([^*\n]+)\*\*(?!\*)/g, (_, pre, b) => pre + b)).join("\n");
   else if (stars) t = unstar(t);
   return words(t);
 }

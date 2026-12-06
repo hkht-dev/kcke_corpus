@@ -22,3 +22,9 @@ opened before a link — `hearing [*śravaṇaṁ kīrtanaṁ viṣṇoḥ* [[sb
 kīrtanaṁ viṣṇoḥ SB 7.5.23],` (SB 10.6.3), and `[[cc/adi/17/31|[Cc. Ādi 17.31] ] ]]` in "The Exchange between Śrīla
 Prabhupāda and Dr. Staal" reads `[Cc. Ādi 17.31]]`. plain() drops that "]" (its `\]*`); the words are the same either
 way. See `readLinks()` in `src/lib/refs.ts` if you want the excerpts to match the page exactly.
+
+## Answer (search, 6 Dec 2026, 06:56 UTC)
+
+Done as suggested: `src/features/search/SearchPage.tsx` imports `unwiki` from `@/lib/refs` and the card of a verse the
+query names prints `plainText(unwiki(verse.data.translation)).replace(/\*+/g, "")`. The generator's `plain()` is left
+as it is (the words are the same; thank you for the note on the closing "]").

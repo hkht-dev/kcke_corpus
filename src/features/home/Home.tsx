@@ -15,6 +15,7 @@ import { Inline } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import type * as T from "@/lib/types";
 import { Constellation } from "./Constellation";
+import { FrontDoor } from "./FrontDoor";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { headingOnly } from "@/features/reader/proseText";
 import { GROUPS as JOURNEY_GROUPS } from "@/features/journeys/parts";
@@ -85,7 +86,7 @@ function Hero({ manifest, quick, failed, onRetry }: { manifest: T.Manifest | und
     { label: "Verses", value: c?.verses, tone: "verses" },
     { label: "Talks", value: c?.lectures, tone: "lectures" },
     { label: "Letters", value: c?.letters, tone: "letters" },
-    { label: "Book chapters", value: c?.bookChapters, tone: "books" },
+    { label: "Book chapters", value: manifest?.prose?.chapters ?? c?.bookChapters, tone: "books" },   // chapters as /books counts them (A10c-03)
     { label: "Songs", value: songsOf(c), tone: "songs" },
     { label: "Places", value: c?.places },
   ];
@@ -157,33 +158,7 @@ function Hero({ manifest, quick, failed, onRetry }: { manifest: T.Manifest | und
   );
 }
 
-/* ------------------------------------------------------------------ continue reading */
-
-interface Last { title: string; href: string }
-function readLast(): Last | null {
-  try {
-    const v = JSON.parse(localStorage.getItem("vani-last") ?? "null") as Partial<Last> | null;
-    // only same-site paths: never follow a stored absolute or script URL
-    if (v && typeof v.title === "string" && typeof v.href === "string" && v.href.startsWith("/") && !v.href.startsWith("//")) return { title: v.title, href: v.href };
-  } catch { /* unreadable storage or malformed JSON → no slot */ }
-  return null;
-}
-function ContinueReading() {
-  const [last] = useState(readLast);
-  if (!last) return null;
-  return (
-    <motion.div {...fadeUp}>
-      <Link to={last.href} className="card group flex items-center gap-4 p-4 transition hover:border-accent/60 sm:p-5">
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><BookOpen className="size-5" /></span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-accent">Continue reading</span>
-          <span className="mt-0.5 block truncate font-display text-lg text-ink">{last.title}</span>
-        </span>
-        <ArrowRight className="size-5 shrink-0 text-faint transition group-hover:translate-x-1 group-hover:text-accent" />
-      </Link>
-    </motion.div>
-  );
-}
+/* ------------------------------------------------------------------ continue reading, or where to begin: FrontDoor.tsx */
 
 /* ------------------------------------------------------------------ verse of the day */
 
@@ -404,7 +379,7 @@ function Areas({ manifest }: { manifest: T.Manifest | undefined }) {
   const areas: Area[] = [
     { title: "Scriptures", href: to.library(), tone: "verses", Icon: BookOpen, figure: n(c?.verses), unit: "verses",
       blurb: `${manifest ? manifest.verseBooks.map((b) => b.book === "BG" ? "Bhagavad-gītā" : b.book === "SB" ? "Bhāgavatam" : b.book === "CC" ? "Caitanya-caritāmṛta" : b.book === "ISO" ? "Īśopaniṣad" : "Nectar of Instruction").join(", ") : "Verse books"} — Sanskrit, synonyms, translation and purport.` },
-    { title: "Books", href: to.proseBooks(), tone: "books", Icon: Library, figure: n(c?.bookChapters), unit: manifest ? `chapters in ${nf(manifest.proseBooks.length)} books` : "chapters",
+    { title: "Books", href: to.proseBooks(), tone: "books", Icon: Library, figure: n(manifest?.prose?.chapters ?? c?.bookChapters), unit: manifest ? `chapters in ${nf(manifest.proseBooks.length)} books` : "chapters",
       blurb: "The prose books, chapter by chapter, with every scripture citation linked." },
     { title: "Songs", href: to.songs(), tone: "songs", Icon: Music, figure: n(songsOf(c)), unit: "songs",
       blurb: "Songs of the ācāryas: the words of each song and its translation, by author and by songbook." },
@@ -572,7 +547,7 @@ export default function Home() {
       <Hero manifest={manifest} quick={quick} failed={indexFailed} onRetry={retry} />
       <div className="mx-auto w-full max-w-[1400px] space-y-14 px-4 py-10 sm:space-y-20 sm:px-6 sm:py-14">
         <div className="space-y-4">
-          <ContinueReading />
+          <FrontDoor manifest={manifest} />
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
             <VerseOfTheDay source={source} failed={verseFailed} onRetry={retry} />
             <div className="flex flex-col gap-4">

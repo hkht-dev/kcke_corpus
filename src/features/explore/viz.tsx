@@ -3,13 +3,14 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { Activity, ChartScatter, Check, Compass, Grid3x3, LayoutGrid, Link2, Orbit, Type, Waypoints, type LucideIcon } from "lucide-react";
+import { Activity, CalendarRange, ChartScatter, Check, Compass, Grid3x3, LayoutGrid, Link2, Orbit, Type, Waypoints, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { catLabel, to } from "@/lib/refs";
 import { useLetters } from "@/lib/data";
 import type { Stats } from "@/lib/types";
 import { CAT_GROUPS, catGroup, type CatGroup } from "@/features/lectures/lib";
 import { useRecordings, yearOfRecord } from "@/features/timeplace/shared";
+import { lensLabel, openTimeLens, useLensFilter } from "@/features/shell/TimeLens";
 import { yearInLens } from "./LensNotice";
 
 /* ------------------------------------------------------------------ palette */
@@ -242,6 +243,23 @@ export function CopyViewLink({ className }: { className?: string }) {
     </>
   );
 }
+/** The years a citation picture counts. The period is the site's time lens (its panel draws the talks and letters of
+    every year, with a brush to choose from and to); this button names the period in force and opens that panel, so that
+    the heat grid and the flows can be narrowed to some years from the picture itself. */
+export function PeriodButton({ className }: { className?: string }) {
+  const lens = useLensFilter();
+  const period = lens.active ? lensLabel(lens.from, lens.to, true) : null;
+  return (
+    <button type="button" onClick={openTimeLens} aria-haspopup="dialog"
+      aria-label={period ? `Years counted: ${period}. Change the period` : "Years counted: all. Count one period only"}
+      title="Count the citations of one period only: the time lens of the whole site"
+      className={cn("btn btn-sm max-sm:min-h-11", period && "border-accent/50 bg-accent-soft text-accent", className)}>
+      <CalendarRange className="size-3.5" aria-hidden />
+      <span className="tabular-nums">Years: {period ?? "all"}</span>
+    </button>
+  );
+}
+
 /** The foot of a picture's card: what the picture counts (the children), and the link to this very view. */
 export function ViewFoot({ children }: { children?: ReactNode }) {
   return (

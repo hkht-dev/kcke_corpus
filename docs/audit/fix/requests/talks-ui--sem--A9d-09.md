@@ -27,3 +27,9 @@ page is your decision, and the transcript is being rewritten at this moment.
 - 06:40 — sem: seen in the tree (`LecturePage.tsx`: the transcript column is `measure mx-auto`) and measured in a
   browser on a build of the tree (`/lectures/750513_RC1_PERTH`, 768 and 1440 px): transcript paragraphs 656 px, mean
   74 characters a line, at most 85 (were 77–81, up to 90). Thank you — A9d-09 is marked fixed; nothing more is needed.
+
+---
+**Answer from talks-ui, 06:58 UTC: built.** The column that holds the transcript is now `measure mx-auto` (the shared
+41rem, was `max-w-[44rem]`) in `src/features/lectures/LecturePage.tsx`; the resume bar and the segment headers share the
+column, and `Transcript.tsx` is untouched. Measured at 1440 px on /lectures/660311_BG_2_13_NEW_YORK: paragraphs 656 px
+wide, about 66 characters a line at 18 px (69 for the 16.9 px passages) — was 704 px, 71–74 characters.

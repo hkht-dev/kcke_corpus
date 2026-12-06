@@ -121,6 +121,8 @@ for (const [key, rules] of Object.entries(result.axe)) for (const [rule, n] of O
 for (const [name, k] of Object.entries(result.keys)) { counts[`keys ${name} noIndicator`] = k.noIndicator; counts[`keys ${name} covered`] = k.covered; }
 if (result.palette) { counts["palette not opened"] = result.palette.opened ? 0 : 1; counts["palette focus escaped"] = result.palette.escaped; counts["palette Escape failed"] = result.palette.opened && !result.palette.closed ? 1 : 0; }
 fs.writeFileSync(path.join(OUT, "a11y-report.json"), JSON.stringify({ base: BASE, at: new Date().toISOString(), axe: AXE ? "on" : "skipped", result, counts }, null, 1));
+const broken = Object.entries(result.axe).filter(([, v]) => v.notDrawn || v.error).map(([k]) => k);
+if (flag("update") && broken.length) { console.log(`a11y: baseline NOT written — not measured: ${broken.join(", ")} (a page that was not drawn is never part of the baseline)`); process.exit(1); }
 if (flag("update")) {
   let prev = {}; try { prev = JSON.parse(fs.readFileSync(BASELINE, "utf8")).counts || {}; } catch { /* first */ }
   // keep the axe part of the old baseline when axe was skipped in this run

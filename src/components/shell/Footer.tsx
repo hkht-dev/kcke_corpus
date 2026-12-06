@@ -105,7 +105,7 @@ export function Footer({ onSearch }: { onSearch: () => void }) {
         <div className="divider-ornament mt-12" />
         <div className="mt-6 flex flex-col items-start justify-between gap-4 text-xs text-faint sm:flex-row sm:items-center">
           <p className="max-w-3xl leading-relaxed">Texts © The Bhaktivedanta Book Trust International, Inc. Source files are shown unaltered.</p>
-          <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 max-sm:gap-x-6 max-sm:gap-y-0 [&>*]:max-sm:min-h-11">
+          <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 max-sm:gap-x-6 max-sm:gap-y-0 [&>*]:max-sm:min-h-11 [&>*]:max-sm:min-w-11 [&>*]:max-sm:justify-center">
             {/* a keyboard is assumed from tablet width up; on a phone the entry would only take room */}
             <button type="button" onClick={openShortcutsHelp} data-shell="shortcuts-help" className="hidden items-center gap-1.5 transition-colors hover:text-accent sm:inline-flex">
               <Keyboard aria-hidden className="size-3.5" />Keyboard shortcuts <kbd className="kbd">?</kbd>

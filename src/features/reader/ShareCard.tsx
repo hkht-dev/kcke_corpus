@@ -149,7 +149,7 @@ export function ShareCard({ verse, id, onClose }: { verse: RawVerse; id: string;
       <div ref={stage} className="grid h-[min(50dvh,720px)] min-h-0 shrink-0 place-items-center overflow-hidden bg-raised/60 p-1 md:h-[min(62dvh,720px)] md:flex-1">
         <div style={{ width: w * scale, height: h * scale }}>
           <div style={{ width: w, height: h, transform: `scale(${scale})`, transformOrigin: "top left" }}>
-            <div ref={card} style={{ ...paletteVars(palette), width: w, height: h, background: "radial-gradient(120% 80% at 50% -10%, color-mix(in oklab, var(--accent) 22%, var(--bg)) 0%, var(--bg) 55%), var(--bg)" }}
+            <div ref={card} data-share-card style={{ ...paletteVars(palette), width: w, height: h, background: "radial-gradient(120% 80% at 50% -10%, color-mix(in oklab, var(--accent) 22%, var(--bg)) 0%, var(--bg) 55%), var(--bg)" }}
               className="relative flex flex-col overflow-hidden text-ink">
               <div className="pointer-events-none absolute inset-[14px] rounded-[10px] border border-accent/45" />
               <div className="pointer-events-none absolute inset-[19px] rounded-[7px] border border-accent/20" />
@@ -157,7 +157,7 @@ export function ShareCard({ verse, id, onClose }: { verse: RawVerse; id: string;
                 {Array.from({ length: 12 }, (_, i) => <ellipse key={i} cx="100" cy="100" rx="28" ry="92" transform={`rotate(${i * 15} 100 100)`} />)}
               </svg>
               {/* the text: centred while it fits; measured, and never larger than its box (--k is set by the fitting above) */}
-              <div ref={body} className="relative flex min-h-0 flex-1 flex-col items-center justify-center-safe overflow-hidden px-12 pb-5 pt-12 text-center">
+              <div ref={body} data-share-body className="relative flex min-h-0 flex-1 flex-col items-center justify-center-safe overflow-hidden px-12 pb-5 pt-12 text-center">
                 <div className="font-sans text-[10px] font-semibold uppercase tracking-[0.34em] text-accent">{reference}</div>
                 <svg aria-hidden viewBox="0 0 24 12" className="mt-3 h-2.5 w-5 shrink-0 text-accent/80" fill="currentColor"><path d="M12 0l4 6-4 6-4-6z" /><circle cx="2.5" cy="6" r="1.3" /><circle cx="21.5" cy="6" r="1.3" /></svg>
                 {showScript && (
@@ -172,7 +172,7 @@ export function ShareCard({ verse, id, onClose }: { verse: RawVerse; id: string;
                 <div ref={trEl} className="text-balance font-display text-ink" style={{ fontSize: "calc(21px * var(--k, 1))", lineHeight: 1.42, fontWeight: 500 }}>{shownTr}</div>
                 {cur.cut != null && <div className="mt-3 font-serif text-[12px] italic text-muted">The translation continues — {reference}</div>}
               </div>
-              <div className="relative flex shrink-0 items-end justify-between gap-4 px-10 pb-9">
+              <div data-share-foot className="relative flex shrink-0 items-end justify-between gap-4 px-10 pb-9">
                 <div className="text-left">
                   <div className="font-sans text-[8.5px] uppercase tracking-[0.22em] text-faint">Translation</div>
                   <div className="mt-0.5 font-serif text-[11px] text-muted">{translatorOf(verse)}</div>

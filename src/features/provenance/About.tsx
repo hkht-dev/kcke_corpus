@@ -9,7 +9,7 @@ import { kgTo } from "@/lib/kg";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { Page, PageHeader, Stat } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { Fig, FigN, figureOf, hasFiguresFile, useFiguresFile } from "./figures";
+import { Fig, FigN, figureOf, hasFiguresFile, useFiguresFile, utcDay } from "./figures";
 
 const SAMPLE_LECTURE = "660530_BG_3_21_NEW_YORK";
 const SAMPLE_LETTER = "LTR_19730109_MR_ROBERT_KEENE_001";
@@ -158,7 +158,7 @@ export default function About() {
   return (
     <Page>
       <PageHeader eyebrow="One body of teaching, fully connected" title="About"
-        lede={<span className="block max-w-2xl">Vāṇī Atlas presents the recorded teachings of His Divine Grace A.C. Bhaktivedanta Swami Prabhupāda — his books, lectures, conversations and letters{manifest ? <>, <Fig k="years.first" v={manifest.years[0]} />–<Fig k="years.last" v={manifest.years[1]} /></> : null} — as one cross-referenced library, with the songs of the ācāryas beside them. <em>Vāṇī</em> means the spoken and written word of the teacher. It is a private library: only readers approved by an administrator can open it.</span>} />
+        lede={<span className="block max-w-2xl">Vāṇī Atlas presents the recorded teachings of His Divine Grace A.C. Bhaktivedanta Swami Prabhupāda — his books, lectures, conversations and letters{manifest ? <>, <Fig k="years.first" v={manifest.years[0]} fmt="year" />–<Fig k="years.last" v={manifest.years[1]} fmt="year" /></> : null} — as one cross-referenced library, with the songs of the ācāryas beside them. <em>Vāṇī</em> means the spoken and written word of the teacher. It is a private library: only readers approved by an administrator can open it.</span>} />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <Stat label="Verses" tone="verses" value={<Fig k="counts.verses" v={c?.verses} />} sub={manifest ? <FigN k="verseBooks" v={manifest.verseBooks.length} one="verse book" many="verse books" /> : undefined} />
@@ -300,10 +300,10 @@ export default function About() {
         <p className="mt-2 max-w-2xl text-muted">The site never edits a text. It keeps an exact copy of the source files and builds everything else from that copy.</p>
         <ol className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
           <Step n={1} Icon={GitCommitHorizontal} title="Mirror">
-            The stage-3 files (the texts) and the stage-4 files (the knowledge layer) are copied byte for byte from the source repository{manifest ? <> (<code className="font-mono text-xs text-ink" data-id="">{manifest.source.repo}</code>{manifest.source.commit ? <>, texts at commit <code className="font-mono text-xs text-ink" data-fig-text="source.commit" data-value={manifest.source.commit}>{manifest.source.commit.slice(0, 7)}</code>{manifest.source.commitDate ? <> of <span data-fig-text="source.commitDate" data-value={manifest.source.commitDate.slice(0, 10)}>{fmtDate(manifest.source.commitDate.slice(0, 10))}</span></> : null}</> : null})</> : null}. You can open any text file in the <Link to={to.source()} className="text-accent underline">source browser</Link> and check its SHA-256.
+            The stage-3 files (the texts) and the stage-4 files (the knowledge layer) are copied byte for byte from the source repository{manifest ? <> (<code className="font-mono text-xs text-ink" data-id="">{manifest.source.repo}</code>{manifest.source.commit ? <>, texts at commit <code className="font-mono text-xs text-ink" data-fig-text="source.commit" data-value={manifest.source.commit}>{manifest.source.commit.slice(0, 7)}</code>{manifest.source.commitDate ? <> of <span data-fig-text="source.commitDate" data-value={utcDay(manifest.source.commitDate) ?? ""}>{fmtDate(utcDay(manifest.source.commitDate))}</span></> : null}</> : null})</> : null}. You can open any text file in the <Link to={to.source()} className="text-accent underline">source browser</Link> and check its SHA-256.
           </Step>
           <Step n={2} Icon={Database} title="Index">
-            A script reads the mirror and generates small JSON indexes — tables of contents, cross-references, places, people, the calendar, the dictionary{manifest ? <> — last built <span data-fig-text="index.generatedAt" data-value={manifest.generatedAt.slice(0, 10)}>{fmtDate(manifest.generatedAt.slice(0, 10))}</span></> : null}. They are derived data and can always be rebuilt.
+            A script reads the mirror and generates small JSON indexes — tables of contents, cross-references, places, people, the calendar, the dictionary{manifest ? <> — last built <span data-fig-text="index.generatedAt" data-value={utcDay(manifest.generatedAt) ?? ""}>{fmtDate(utcDay(manifest.generatedAt))}</span></> : null}. They are derived data and can always be rebuilt.
           </Step>
           <Step n={3} Icon={Braces} title="Render">
             Pages read the indexes to find things and the original files to show them. Each sync is logged in <Link to={to.whatsNew()} className="text-accent underline">What’s new</Link>, and the same JSON files are described under <Link to={to.openData()} className="text-accent underline">Data files</Link>.

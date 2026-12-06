@@ -1,7 +1,8 @@
 /* Section 6 of the feature tracker — discovery: instant search with filters, serendipity, guided journeys. */
 import { SkipFlow, fold, heading, nf, num, sleep, storage, until } from "./lib.mjs";
 
-const HITS = 'main section[aria-label="Results"] a[data-hit]';
+// the list of results: section#search-results (a tab panel named by the chosen kind tab; "Results" when none is)
+const HITS = 'main :is(#search-results, section[aria-label="Results"]) a[data-hit]';
 const ITEM = /^\/(verse|lectures|letters|books|songs|read|day|people|places|dictionary|qa|knowledge)\//;
 
 async function count(page) {

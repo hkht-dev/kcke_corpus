@@ -186,6 +186,10 @@ export function ItemsTable({ coll, by, group, onClearGroup }: { coll: S4Collecti
         {filtered && (
           <button type="button" onClick={() => { setText(""); set({ st: null, q: null, fl: null }); }} className="min-h-11 text-xs text-accent hover:underline sm:min-h-7">Reset filters</button>
         )}
+        {/* the reader's list of letters has the same filter (A6a-35) */}
+        {coll.key === "letters" && st === "waiting" && (
+          <Link to="/letters?kl=none" className="inline-flex min-h-11 items-center text-xs text-accent hover:underline sm:min-h-7">The same letters in the list of letters</Link>
+        )}
       </div>
 
       {q.isError ? <div className="mt-3"><ErrorState error={q.error} title="The list could not be loaded." onRetry={() => q.refetch()} /></div>

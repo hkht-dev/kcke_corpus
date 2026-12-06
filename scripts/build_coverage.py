@@ -2,7 +2,7 @@
 """build_coverage.py — link every stage 3 file to its stage 4 knowledge-graph file(s) and measure the coverage.
 
     python3 scripts/build_coverage.py [--stage3 DIR] [--stage4 DIR] [--out public/index/stage4] [--jobs 3]
-                                      [--cache FILE] [--commit SHA] [--limit N] [--quiet]
+                                      [--cache FILE] [--commit SHA] [--quarantine FILE] [--limit N] [--quiet]
 
 Stage 3 = the unaltered source corpus mirrored in public/corpus/stage3/ (never written to).
 Stage 4 = AI-extracted knowledge-graph files ("pending review") in data/stage4/ (never written to):
@@ -31,8 +31,11 @@ from multiprocessing import Pool
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_STAGE3 = os.path.join(ROOT, "public", "corpus", "stage3")
 DEFAULT_STAGE4 = os.path.join(ROOT, "data", "stage4")
-# a second copy of the stage 4 tree, used when data/stage4 is missing or incomplete (and for _quarantine/, which is not mirrored)
-FALLBACK_STAGE4 = os.environ.get("KCKE_STAGE4_FALLBACK", "/tmp/claude-0/s/770239987828/scratchpad/poc-main/data/stage4")
+# a second copy of the stage 4 tree (a clone of the source), used only when KCKE_STAGE4_FALLBACK names one and data/stage4 is
+# missing or incomplete. No default: the output is made from the repository alone (audit A10c-01).
+FALLBACK_STAGE4 = os.environ.get("KCKE_STAGE4_FALLBACK", "")
+# the sync's record of upstream's _quarantine/ (names, sizes and reasons; the folder itself is not mirrored) — scripts/mirror_tool.py
+QUARANTINE_RECORD = os.path.join(ROOT, "data", "stage4_quarantine.json")
 DEFAULT_OUT = os.path.join(ROOT, "public", "index", "stage4")
 SOURCE_REPO = "zelarhq/kkce-kg-poc"
 SOURCE_PATH = "data/stage4"
@@ -90,6 +93,12 @@ RISKS = ["none", "low", "medium", "high", "critical"]
 MISSING, PRESENT, EMPTY, UNREADABLE = 0, 1, 2, 3
 # row flags
 F_ALIAS, F_EMPTY, F_EXPLICIT, F_EXCLUDED, F_QUARANTINED, F_UNREADABLE, F_EXTRA, F_IRREGULAR = 1, 2, 4, 8, 16, 32, 64, 128
+FLAG_NAMES = [("alias", F_ALIAS), ("empty", F_EMPTY), ("explicit", F_EXPLICIT), ("excluded", F_EXCLUDED), ("quarantined", F_QUARANTINED),
+              ("unreadable", F_UNREADABLE), ("extra", F_EXTRA), ("irregular", F_IRREGULAR)]
+# anything shaped like an e-mail address (also with the full-width at signs): never written out (audit A8b-02) —
+# 378 stage 4 files name the person who supplied their input; this index never needs that field, and a new one is masked
+EMAIL_RE = re.compile(r"[^\s\"'<>()\[\],;:@\uff20\ufe6b]+[@\uff20\ufe6b][^\s\"'<>()\[\],;:@\uff20\ufe6b]*?\.[^\W\d_][^\s\"'<>()\[\],;:@\uff20\ufe6b]*")
+EMAIL_WITHHELD = "[e-mail address withheld]"
 # the fields in which a stage 4 file names its stage 3 source, most specific first (key in rec["ids"], JSON path)
 ID_FIELDS = {
     "verses": [("input", "source_record.input_file_trace.input_file_name"), ("src", "source_record.source_id"),
@@ -254,6 +263,13 @@ def scan3(rel):
     try:
         if key == "verses":
             rec["decl"] = d.get("verse_id")
+            # a file that holds several verses (SB 5.16.13–14): the last one, as the reading page names it (src/features/reader/lib.ts verseEnd)
+            vr = d.get("verse_range") if isinstance(d.get("verse_range"), dict) else {}
+            e = vr.get("end_verse_num") if isinstance(vr.get("end_verse_num"), int) else d.get("verse_num_end")
+            vn = d.get("verse_num")
+            n = vn if isinstance(vn, int) else (int(vn) if isinstance(vn, str) and vn.isdigit() else None)
+            if isinstance(e, int) and not isinstance(e, bool) and n is not None and e > n:
+                rec["e"] = e
         elif key == "lectures":
             rec["decl"] = d.get("lecture_id")
             rec["d"] = d.get("date_iso") if isinstance(d.get("date_iso"), str) else None
@@ -278,6 +294,7 @@ def scan3(rel):
                 rec["book"] = parts[1] if len(parts) > 2 else (d.get("book_code") or "")
                 rec["n"] = d.get("chapter_number") if isinstance(d.get("chapter_number"), int) else None
                 rec["t"] = d.get("chapter_title") if isinstance(d.get("chapter_title"), str) else ""
+                rec["sec"] = d.get("section") if isinstance(d.get("section"), str) else ""
                 pm = d.get("processing_metadata") if isinstance(d.get("processing_metadata"), dict) else {}
                 if isinstance(pm.get("part"), int):
                     rec["split"] = [pm.get("part"), pm.get("total_parts")]
@@ -477,7 +494,7 @@ def list_stage4(root):
 
 def count_json(root):
     n = 0
-    if not os.path.isdir(root):
+    if not root or not os.path.isdir(root):
         return -1
     for e in os.scandir(root):
         if e.is_dir() and not e.name.startswith("_") and not e.name.startswith("."):
@@ -487,7 +504,7 @@ def count_json(root):
 
 
 def resolve_stage4(arg):
-    """default: data/stage4, unless it is missing or holds fewer files than the scratch copy it is being mirrored from"""
+    """default: data/stage4, unless it is missing or holds fewer files than the copy KCKE_STAGE4_FALLBACK names (if any)"""
     if arg:
         return os.path.abspath(arg), False, "given with --stage4"
     a, b = count_json(DEFAULT_STAGE4), count_json(FALLBACK_STAGE4)
@@ -515,40 +532,84 @@ def guess_collection(part_id, tag):
     return None
 
 
-def read_quarantine(stage4, prev):
-    """files upstream set aside under _quarantine/ (not mirrored into data/stage4)"""
-    for base, src in ((os.path.join(stage4, "_quarantine"), "stage4"), (os.path.join(FALLBACK_STAGE4, "_quarantine"), "fallback")):
-        if not os.path.isdir(base):
+def _quarantine_folder(base):
+    """names, sizes and reasons of the files in one _quarantine/ folder (never their content; README lines such as "orphan <id>")"""
+    files, notes, reasons = [], [], {}
+    for dp, dns, fns in os.walk(base):
+        dns.sort()
+        batch = os.path.relpath(dp, base).replace(os.sep, "/")
+        for fn in sorted(fns):
+            p = os.path.join(dp, fn)
+            if fn.endswith(".json"):
+                m = NAME_RE.match(fn)
+                files.append({"file": fn, "batch": "" if batch == "." else batch, "bytes": os.path.getsize(p), "part": m.group("id") if m else None,
+                              "collection": guess_collection(m.group("id"), m.group("tag")) if m else None})
+            else:
+                try:
+                    with open(p, encoding="utf-8", errors="replace") as fh:
+                        text = fh.read(20000)
+                except OSError:
+                    text = ""
+                notes.append({"file": fn, "batch": "" if batch == "." else batch, "text": text.strip()[:4000]})
+                for line in text.splitlines():
+                    mm = re.match(r"^\s*([a-z_]+)\s+(\S+)\s*$", line)
+                    if mm:
+                        reasons[mm.group(2)] = mm.group(1)
+    for f in files:
+        f["reason"] = reasons.get(f["part"] or "")
+    return {"source": "folder", "path": SOURCE_PATH + "/_quarantine", "files": files, "notes": notes}
+
+
+def _quarantine_record(path):
+    """the sync's record of upstream's _quarantine/ (scripts/mirror_tool.py), in the shape of orphans.json; None when absent or unreadable"""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            rec = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(rec, dict) or not isinstance(rec.get("files"), list):
+        return None
+    files, notes = [], []
+    for f in rec["files"]:
+        if not isinstance(f, dict) or not isinstance(f.get("file"), str):
             continue
-        files, notes, reasons = [], [], {}
-        for dp, dns, fns in os.walk(base):
-            dns.sort()
-            batch = os.path.relpath(dp, base).replace(os.sep, "/")
-            for fn in sorted(fns):
-                p = os.path.join(dp, fn)
-                if fn.endswith(".json"):
-                    m = NAME_RE.match(fn)
-                    files.append({"file": fn, "batch": "" if batch == "." else batch, "bytes": os.path.getsize(p), "part": m.group("id") if m else None,
-                                  "collection": guess_collection(m.group("id"), m.group("tag")) if m else None})
-                else:
-                    try:
-                        with open(p, encoding="utf-8", errors="replace") as fh:
-                            text = fh.read(20000)
-                    except OSError:
-                        text = ""
-                    notes.append({"file": fn, "batch": "" if batch == "." else batch, "text": text.strip()[:4000]})
-                    for line in text.splitlines():
-                        mm = re.match(r"^\s*([a-z_]+)\s+(\S+)\s*$", line)
-                        if mm:
-                            reasons[mm.group(2)] = mm.group(1)
-        for f in files:
-            f["reason"] = reasons.get(f["part"] or "")
-        return {"source": src, "path": SOURCE_PATH + "/_quarantine", "files": files, "notes": notes}
+        m = NAME_RE.match(f["file"])
+        files.append({"file": f["file"], "batch": f.get("folder") if isinstance(f.get("folder"), str) else "",
+                      "bytes": f.get("bytes") if isinstance(f.get("bytes"), int) else 0, "part": m.group("id") if m else None,
+                      "collection": guess_collection(m.group("id"), m.group("tag")) if m else None,
+                      "reason": f.get("reason") if isinstance(f.get("reason"), str) else None})
+    for n in rec.get("notes") if isinstance(rec.get("notes"), list) else []:
+        if isinstance(n, dict) and isinstance(n.get("file"), str):
+            notes.append({"file": n["file"], "batch": n.get("folder") if isinstance(n.get("folder"), str) else "",
+                          "text": (n.get("text") if isinstance(n.get("text"), str) else "").strip()[:4000]})
+    q = {"source": "record", "path": rec.get("path") if isinstance(rec.get("path"), str) else SOURCE_PATH + "/_quarantine", "files": files, "notes": notes}
+    if isinstance(rec.get("commit"), str) and rec["commit"]:
+        q["commit"] = rec["commit"]
+    return q
+
+
+def read_quarantine(stage4, prev, record=QUARANTINE_RECORD):
+    """files upstream set aside under _quarantine/ (not mirrored into data/stage4). In this order: the folder itself when the
+    stage 4 tree given holds it (a clone), the sync's record beside the mirror, the copy KCKE_STAGE4_FALLBACK names, else the
+    list of the previous run, carried over unchanged (marked "carried"), so that unchanged input gives unchanged output."""
+    base = os.path.join(stage4, "_quarantine")
+    if os.path.isdir(base):
+        return _quarantine_folder(base), "the _quarantine folder of %s" % stage4
+    q = _quarantine_record(record) if record else None
+    if q is not None:
+        return q, "the sync's record %s" % (os.path.relpath(record, ROOT) if record.startswith(ROOT) else record)
+    if FALLBACK_STAGE4 and os.path.isdir(os.path.join(FALLBACK_STAGE4, "_quarantine")):
+        return _quarantine_folder(os.path.join(FALLBACK_STAGE4, "_quarantine")), "the _quarantine folder of KCKE_STAGE4_FALLBACK"
     if isinstance(prev, dict) and isinstance(prev.get("files"), list):
         q = dict(prev)
-        q["source"] = "carried over from the previous run (the _quarantine folder was not readable this time)"
-        return q
-    return {"source": "not available", "path": SOURCE_PATH + "/_quarantine", "files": [], "notes": []}
+        # older runs wrote where they had read it ("stage4", "fallback", "carried over …"): every such list was read from a folder
+        if q.get("source") not in ("record", "folder"):
+            q["source"] = "folder"
+        q["carried"] = True
+        for f in q["files"]:
+            f.pop("stage3", None)          # recomputed below from this run's stage 3 files
+        return q, "carried over from the previous run (neither the folder nor the sync's record was found)"
+    return {"source": "not available", "path": SOURCE_PATH + "/_quarantine", "files": [], "notes": []}, "not available"
 
 
 # ----------------------------------------------------------------------------------------------- output
@@ -561,9 +622,14 @@ class Writer:
         self.out, self.dry = out, dry
         self.written, self.unchanged, self.bytes, self.paths = 0, 0, 0, set()
         self.sizes, self.hashes = {}, {}
+        self.masked = Counter()                         # output file -> e-mail-like strings masked in it
 
     def put(self, rel, obj):
-        data = (dumps(obj) + "\n").encode("utf-8")
+        text = dumps(obj)
+        if ("@" in text or "\uff20" in text or "\ufe6b" in text) and EMAIL_RE.search(text):
+            obj = _mask_emails(obj, self.masked, rel)
+            text = dumps(obj)
+        data = (text + "\n").encode("utf-8")
         path = os.path.join(self.out, rel)
         self.paths.add(os.path.normpath(path))
         self.bytes += len(data)
@@ -602,6 +668,20 @@ class Writer:
         return removed
 
 
+def _mask_emails(o, masked, rel):
+    """a copy of o with every e-mail-like part of a key or string replaced by EMAIL_WITHHELD"""
+    if isinstance(o, str):
+        if EMAIL_RE.search(o):
+            masked[rel] += 1
+            return EMAIL_RE.sub(EMAIL_WITHHELD, o)
+        return o
+    if isinstance(o, list):
+        return [_mask_emails(x, masked, rel) for x in o]
+    if isinstance(o, dict):
+        return {_mask_emails(k, masked, rel): _mask_emails(v, masked, rel) for k, v in o.items()}
+    return o
+
+
 def zero_counts():
     return [0] * len(COUNT_KEYS)
 
@@ -615,11 +695,12 @@ def add_counts(a, b):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--stage3", default=DEFAULT_STAGE3, help="stage 3 mirror (default public/corpus/stage3)")
-    ap.add_argument("--stage4", default=None, help="stage 4 folder (default data/stage4, falling back to the scratch copy when that is missing or incomplete)")
+    ap.add_argument("--stage4", default=None, help="stage 4 folder (default data/stage4; KCKE_STAGE4_FALLBACK may name a clone to use when that is missing or incomplete)")
     ap.add_argument("--out", default=None, help="output folder (default public/index/stage4)")
     ap.add_argument("--jobs", type=int, default=3, help="worker processes (default 3)")
     ap.add_argument("--cache", default=None, help="optional JSON file that remembers per-file results (keyed by name, size, mtime) so a re-run only reads new or changed stage 4 files")
     ap.add_argument("--commit", default=None, help="commit of the source repository the stage 4 files come from (default: the one recorded in data/SOURCE_stage4.json, else public/corpus/SOURCE.json)")
+    ap.add_argument("--quarantine", default=None, help="the sync's record of upstream's _quarantine/ (default data/stage4_quarantine.json)")
     ap.add_argument("--limit", type=int, default=0, help="debug: only read the first N stage 4 files of each folder (nothing is written unless --out is given)")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args()
@@ -842,7 +923,7 @@ def main():
         if u["file"].endswith("_rejected_empty.json"):
             u["note"] = "rejected (empty) extraction kept beside the regular file"
 
-    quarantine = read_quarantine(stage4, (prev_orphans or {}).get("quarantined"))
+    quarantine, quarantine_from = read_quarantine(stage4, (prev_orphans or {}).get("quarantined"), os.path.abspath(a.quarantine) if a.quarantine else QUARANTINE_RECORD)
     q_parts = defaultdict(list)
     for f in quarantine["files"]:
         if f.get("part"):
@@ -860,7 +941,7 @@ def main():
     missing_out = {}
     alias_pairs = []
     grand = {"stage3Files": 0, "complete": 0, "partial": 0, "none": 0, "excluded": 0, "partsExpected": 0, "partsFound": 0,
-             "stage4Files": 0, "stage4Bytes": 0, "counts": zero_counts(), "empty": 0, "unreadable": 0}
+             "stage4Files": 0, "stage4Bytes": 0, "counts": zero_counts(), "empty": 0, "emptyParts": 0, "unreadable": 0}
 
     for c in COLLECTIONS:
         ck, kind = c["key"], c["kind"]
@@ -918,6 +999,7 @@ def main():
         coll_counts = zero_counts()
         exp_total = found_total = 0
         empty_n = 0
+        empty_parts = set()                              # counted parts (segments, chunks …) whose file is empty, each once
 
         def rule_name(i, n):
             if suffix is None:
@@ -967,6 +1049,7 @@ def main():
                     state = EMPTY if (kk[ci] == 0 and kk[cl] == 0) else PRESENT
                     if state == EMPTY:
                         fl |= F_EMPTY
+                        empty_parts.add(p["pid"])
                     found += 1
                     v = rec.get("verdict") or "UNKNOWN"
                     if worst is None or VERDICT_RANK.get(v, 2) > VERDICT_RANK.get(worst, 2):
@@ -1037,7 +1120,8 @@ def main():
                 dates.append(r3.get("d"))
             elif ck == "prose":
                 gk = {"book": r3.get("book", ""), "chapter": i}
-                label = r3.get("t", "")
+                sec = (r3.get("sec") or "").strip()
+                label = r3.get("t", "").strip() or (sec[:1].upper() + sec[1:])
             elif ck == "songs":
                 gk = {"songbook": r3.get("book", "") or "none", "plan": r3.get("es", "") or "unknown"}
                 label = r3.get("t", "")
@@ -1045,6 +1129,8 @@ def main():
             row_group[i] = gk
 
             d_item = {"p": rows_parts}
+            if ck == "verses" and r3.get("e"):
+                d_item["e"] = r3["e"]               # last verse of a file that holds several (the title reads "SB 5.16.13–14")
             if i in same_as:
                 d_item["same"] = same_as[i]
             if extras:
@@ -1295,7 +1381,9 @@ def main():
             "parts": {"expected": exp_total, "found": found_total, "distinctExpected": distinct_expected, "distinctFound": distinct_found},
             "stage4Files": len(s4recs), "stage4Bytes": s4_bytes,
             "orphans": len(coll_orphans), "unexpected": len(coll_unexpected), "unreadable": len(coll_unreadable), "quarantined": len(coll_q),
-            "empty": empty_n, "aliases": len(same_as), "explicitNames": len(explicit), "structureIssues": lack,
+            "empty": empty_n, "emptyParts": len(empty_parts), "aliases": len(same_as), "explicitNames": len(explicit), "structureIssues": lack,
+            # stage 3 files (texts) that carry each flag: the lists the links open (a file shared by alias twins is one file, two texts)
+            "flagged": {nm: sum(1 for f_ in cols["fl"] if f_ & bit) for nm, bit in FLAG_NAMES if any(f_ & bit for f_ in cols["fl"])},
             "counts": dict(zip(COUNT_KEYS, coll_counts)),
             "versions": dict(versions.most_common()), "prompts": dict(prompts.most_common()), "models": dict(models.most_common()),
             "efforts": dict(efforts.most_common()), "modelSelfReports": len(claimed) and sum(claimed.values()),
@@ -1328,6 +1416,7 @@ def main():
         grand["stage4Files"] += len(s4recs)
         grand["stage4Bytes"] += s4_bytes
         grand["empty"] += empty_n
+        grand["emptyParts"] += len(empty_parts)
         grand["unreadable"] += len(coll_unreadable)
         add_counts(grand["counts"], coll_counts)
 
@@ -1419,7 +1508,7 @@ def main():
         "%d / %d" % (grand["partsFound"], grand["partsExpected"]), grand["stage4Files"], grand["stage4Bytes"] / 1e6, len(orphans)))
     print("")
     print("orphans (stage 4 without stage 3): %d   unexpected file names: %d   unreadable: %d   quarantined: %d (%s)   alias twins: %d   empty extractions: %d"
-          % (len(orphans), len(unexpected), len(unreadable4), len(quarantine["files"]), quarantine["source"], len(alias_pairs), grand["empty"]))
+          % (len(orphans), len(unexpected), len(unreadable4), len(quarantine["files"]), quarantine_from, len(alias_pairs), grand["empty"]))
     print("contents: " + ", ".join("%s %s" % (format(v_, ","), k_) for k_, v_ in zip(COUNT_KEYS, grand["counts"]) if k_ in MAIN_KEYS))
     if dis_count:
         print("file name vs JSON-stated source: " + ", ".join("%s ×%d" % kv for kv in sorted(dis_count.items())))
@@ -1431,6 +1520,8 @@ def main():
             print("  %-9s models %s | versions %s | verdicts %s" % (c["key"], s["models"], s["versions"], s["review"]["verdicts"]))
     for w_ in warnings:
         print("WARNING: " + w_)
+    for r_, n_ in sorted(W.masked.items()):
+        print("WARNING: %s: %d e-mail-like string(s) masked before writing — find the field and tell the sync (A8b-24)" % (r_, n_))
     if bad3:
         print("WARNING: %d unreadable stage 3 files (see summary.json report)" % len(bad3))
     print("%s %d files (%.1f MB) under %s: %d written, %d unchanged, %d stale removed — %.0fs%s"
