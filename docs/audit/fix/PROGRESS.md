@@ -1,6 +1,6 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 08:55 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 09:05 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
 **730 findings: 553 fixed, 93 partly, 26 need the owner, 13 upstream, 45 deferred, 0 left as they are, 0 not reproduced, 0 open (637 closed, 87 %).**
 
