@@ -88,6 +88,10 @@ export default function LetterPage() {
   const sameDayLetters = (today?.T ?? []).filter((x) => x !== id);
   const sameDayTalks = today?.L ?? [];
   const title = `Letter to ${recipient}, ${niceDate(date)}`;
+  // The rail's cards under "Verses cited" (recipients and thread, from the recipients' own records; the same day and its
+  // talks; the neighbours) are drawn together once what they list is in — or 1.5 s after the page, if something is slow —
+  // in their final size, instead of growing and pushing one another down (layout shifts in the rail at 1440 px).
+  const railReady = useBothIn(id, ready, (!stub || recipients.settled) && !days.isLoading && (sameDayTalks.length === 0 || !!lectures.data));
 
   // placeholders as wide as the page and as tall as the screen; the Embed button is fetched meanwhile (see Holding)
   const embed = <EmbedButton kind="letter" id={id} />;
@@ -208,6 +212,8 @@ export default function LetterPage() {
             </RailCard>
           )}
 
+          {/* the rest of the rail appears at once, when its data is in (railReady) */}
+          {railReady && <>
           {stub && recipients.list.length > 1 && (
             <RailCard title="Recipients" aside={<span className="tabular-nums">{recipients.list.length}</span>}>
               <ul className="space-y-1.5">
@@ -292,6 +298,7 @@ export default function LetterPage() {
           )}
           {/* stage 3 → stage 4 status of this file (pipeline feature); renders nothing until that feature exists */}
           <Stage4Card kind="t" id={id} />
+          </>}
         </aside>
       </div>
     </Page>
