@@ -120,7 +120,10 @@ writes nothing and exits 0 — the old meaning files stay while the mirror moves
 it fetches is checked by length), but the meaning search then lags behind new texts until someone runs the build by hand
 (`validate_sem.py --current` fails when that is needed). The old files keep pointing at the passages they were built
 from; a passage whose stage 3 file was renamed or removed shows "could not load" on its card. Options: add the `pip install` line to the workflow (adds
-≈ 1 min install + 10–17 min training per sync), or rebuild by hand after each sync.
+≈ 1 min install + 10–17 min training per sync), or rebuild by hand after each sync. **By hand, force it**: the no-op run
+exits 0, so `build_state.json` already counts `sem` as built for the new mirror and a plain `build_all.py --only sem`
+answers "up to date"; use `python3 scripts/build_all.py --only sem --force` (or run `scripts/sem/build_sem.py` and then
+`python3 scripts/build_all.py --mark sem`).
 
 ## 4. Method
 
@@ -321,7 +324,8 @@ Decisions:
 thought is typed) and shows a short loading state ("Loading the meaning index — about 3.0 MB, once per visit") while it
 arrives. Later queries fetch only the postings files of new stems. Browsers cache the files (`?v=` + checksum in the
 URL; the manifest is fetched with `no-cache`). `.bin` files hardly compress (int8 / 4-bit data); JSON and text do.
-Code: `engine` chunk 12 kB (5.3 kB gzip), `SemPage` chunk ≈ 18 kB (6.5 kB gzip).
+Code: `engine` chunk 12.5 kB (5.5 kB gzip), `SemPage` chunk 20.5 kB (7.3 kB gzip; it holds the rail too), loaded only
+on `/meaning` (and the rail's code only where `<CloseInMeaning/>` is mounted).
 
 ## 9. Browser contract (the engine)
 
@@ -411,7 +415,10 @@ it), the route, the browser checks of §9, smoke (`/meaning`, three themes, desk
 `6.4-meaning` (desktop and phone: pass). Outside `src/features/sem` and `scripts/sem`: one import + spread in
 `src/components/Site.tsx` (where the app lists its pages), one `sem` entry (and its line in the docstring table) in
 `scripts/build_all.py`, `/meaning` in the route list of `scripts/qa/smoke.mjs` (the coordinator made it conditional on
-`public/index/sem/manifest.json`), the flow `6.4-meaning` in `scripts/qa/flows/discover.mjs`.
+`public/index/sem/manifest.json`), the flow `6.4-meaning` in `scripts/qa/flows/discover.mjs`. The data was saved in
+`f35218a` (6 Dec, 00:03 UTC; the next release pins it). Re-checked on that tree (6 Dec, 00:05 UTC, production build,
+local QA server): type-check clean, `validate_sem.py --current` ok, flow `6.4-meaning` pass on desktop and phone, smoke
+`/meaning` 6/6, the full browser check of §9 42/42, the missing-index check (404 and HTML answers) 4/4.
 
 Weak spots known now:
 
@@ -424,8 +431,12 @@ Weak spots known now:
 
 Next, in order of value:
 
-1. Mount `<CloseInMeaning/>` on the reading pages and add `/meaning` to the menus (coordinator; the menu only once the
-   data is published).
+1. Mount `<CloseInMeaning/>` on the reading pages (`VersePage`, `LecturePage`, `LetterPage`, `ProseChapter`, with the
+   props of §11) and add `/meaning` to the menus (coordinator; the menu only once a release carries the data). A
+   suggestion for `src/components/shell/nav.ts`: in the "Explore" group (not "Knowledge": its "AI-extracted" note does
+   not apply, the results are the texts themselves) `{ to: "/meaning", label: "Search by meaning", desc: "A thought in
+   your own words; passages close in meaning", icon: TextSearch, tone: "accent" }`, and the Search tab's `match`
+   widened to `/^\/(search|meaning)(\/|$)/`.
 2. Widen the flow `6.4-meaning` to the rest of §9's list (keyboard ↑/↓, unknown words, empty states, the rail).
 3. A map page from `map.bin` / `cluster.bin` / `clusters.json` (data ready; labels to be shown as "frequent words").
 4. Letters: let the page lean on the word half when the query holds a name or a date, or fuse per collection.

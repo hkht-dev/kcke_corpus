@@ -12,7 +12,7 @@ import { useQuery } from "@tanstack/react-query";
 import { create } from "zustand";
 import { CalendarRange, X } from "lucide-react";
 import { inLens, useTimeLens } from "@/lib/store";
-import { getJSON, indexUrl, useStats } from "@/lib/data";
+import { getJSON, indexUrl, useLectures, useStats } from "@/lib/data";
 import type { Days } from "@/lib/types";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -177,7 +177,6 @@ const PLOT_H = 112, AXIS_H = 20, SVG_H = PAD.t + PLOT_H + AXIS_H;
 const BASE = PAD.t + PLOT_H;
 const TICK_YEARS = [1950, 1955, 1960, 1965, 1970, 1975];
 interface Bin { a: number; b: number; L: number; T: number }
-interface Counts { L: number[] | Uint16Array; T: number[] | Uint16Array }
 
 function niceTicks(max: number): number[] {
   if (max <= 0) return [0];
@@ -241,33 +240,67 @@ function LensPopover({ anchor, onClose }: { anchor: RefObject<HTMLElement | null
   const handleA = useRef<SVGGElement>(null), handleB = useRef<SVGGElement>(null);
   const drag = useRef<Drag | null>(null);
 
-  /* ---- data: per-year counts are tiny (stats.json); per-day counts load only once month precision is wanted ---- */
+  /* ---- data ----
+     Every figure is counted the way the lists count. Talks (features/lectures/lib.ts): each recording once — the second
+     file of a recording kept twice (`dupOf`) is left out — and a talk known only to its month or year counts in every
+     period that touches that month or year; they come from lectures.json, the talks list's own file. stats.json counts
+     every file, so until lectures.json is in it only shapes the bars and no figure is shown. Letters per year come from
+     stats.json; per month (only once month precision is wanted) from days.json, which holds the letters with a full
+     date — the few known only to their year are the difference to the year's figure and, as in the letters list, count
+     in every period that touches their year. */
   const stats = useStats();
+  const lectures = useLectures();
   const days = useQuery({ queryKey: ["index", "days.json"], queryFn: () => getJSON<Days>(indexUrl("days.json")), enabled: monthMode, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1 });
-  const yearly = useMemo<Counts | null>(() => {
+  const talks = useMemo(() => {
+    if (!lectures.data) return null;
+    const byMonth = new Uint16Array(MONTHS), partial: Range[] = [];       // partial: the [first, end) months a partial date spans
+    for (const l of lectures.data) {
+      if (l.dupOf) continue;
+      const f = parseIso(l.d);
+      if (f) { const i = (f.y - Y0) * 12 + f.m - 1; if (i >= 0 && i < MONTHS) byMonth[i]++; continue; }
+      const p = /^(\d{4})(?:-(\d{2}))?/.exec(l.dp ?? "");                // "1966" or "1972-02"; no date at all: in no period
+      const a = p ? (+p[1] - Y0) * 12 + (p[2] ? +p[2] - 1 : 0) : -1;
+      if (p && a >= 0 && a < MONTHS) partial.push([a, p[2] ? a + 1 : a + 12]);
+    }
+    return { byMonth, partial };
+  }, [lectures.data]);
+  /** Per year. `exact` once lectures.json is in; until then the talks are stats.json's count of files, for the bars only. */
+  const yearly = useMemo<{ L: number[]; T: number[]; exact: boolean } | null>(() => {
     if (!stats.data) return null;
     const L = new Array<number>(YEARS).fill(0), T = new Array<number>(YEARS).fill(0);
     for (const [y, v] of Object.entries(stats.data.byYear)) { const i = +y - Y0; if (i >= 0 && i < YEARS) { L[i] = v.lectures; T[i] = v.letters; } }
-    return { L, T };
-  }, [stats.data]);
-  const monthly = useMemo<Counts | null>(() => {
-    if (!days.data) return null;
-    const L = new Uint16Array(MONTHS), T = new Uint16Array(MONTHS);
+    if (talks) {
+      L.fill(0);
+      talks.byMonth.forEach((n, i) => { L[Math.floor(i / 12)] += n; });
+      for (const [a] of talks.partial) L[Math.floor(a / 12)]++;
+    }
+    return { L, T, exact: !!talks };
+  }, [stats.data, talks]);
+  const monthly = useMemo<{ L: Uint16Array; T: Uint16Array; yearOnlyT: number[] } | null>(() => {
+    if (!days.data || !talks || !yearly) return null;
+    const L = Uint16Array.from(talks.byMonth), T = new Uint16Array(MONTHS);
+    for (const [a, b] of talks.partial) if (b - a === 1) L[a]++;          // a talk known to its month is drawn in that month
     for (const [d, v] of Object.entries(days.data)) {
       const i = (+d.slice(0, 4) - Y0) * 12 + (+d.slice(5, 7) - 1);
-      if (i >= 0 && i < MONTHS) { L[i] += v.L?.length ?? 0; T[i] += v.T?.length ?? 0; }
+      if (i >= 0 && i < MONTHS) T[i] += v.T?.length ?? 0;
     }
-    return { L, T };
-  }, [days.data]);
-  /** Talks and letters inside [a, b); null while the figures needed for that span are still loading. */
+    const yearOnlyT = yearly.T.map((n, y) => Math.max(0, n - T.subarray(y * 12, y * 12 + 12).reduce((s, v) => s + v, 0)));
+    return { L, T, yearOnlyT };
+  }, [days.data, talks, yearly]);
+  /** Talks and letters inside [a, b), as the lists count them; null while the figures needed for that span are loading. */
   const count = useCallback((a: number, b: number): { L: number; T: number } | null => {
     const whole = a % 12 === 0 && b % 12 === 0;
-    const src = whole && yearly ? yearly : monthly, step = src === yearly ? 12 : 1;
-    if (!src) return null;
+    if (!talks || !yearly || (!whole && !monthly)) return null;
     let L = 0, T = 0;
-    for (let i = a / step; i < b / step; i++) { L += src.L[i]; T += src.T[i]; }
+    for (let i = a; i < b; i++) L += talks.byMonth[i];
+    for (const [p, q] of talks.partial) if (p < b && q > a) L++;
+    if (whole) for (let y = a / 12; y < b / 12; y++) T += yearly.T[y];
+    else if (monthly) {
+      for (let i = a; i < b; i++) T += monthly.T[i];
+      for (let y = Math.floor(a / 12); y < Math.ceil(b / 12); y++) T += monthly.yearOnlyT[y];
+    }
     return { L, T };
-  }, [yearly, monthly]);
+  }, [talks, yearly, monthly]);
   const monthBars = monthMode && !!monthly;
   const bins = useMemo<Bin[]>(() => {
     if (monthBars && monthly) return Array.from({ length: MONTHS }, (_, i) => ({ a: i, b: i + 1, L: monthly.L[i], T: monthly.T[i] }));
@@ -393,13 +426,24 @@ function LensPopover({ anchor, onClose }: { anchor: RefObject<HTMLElement | null
   const full = isFull(sel);
   const totals = count(sel[0], sel[1]);
   const hov = hover ? { range: hover, n: count(hover[0], hover[1]) } : null;
-  const hovLabel = hover ? (hover[1] - hover[0] === 12 && hover[0] % 12 === 0 ? String(Y0 + hover[0] / 12) : `${MON[hover[0] % 12]} ${Y0 + Math.floor(hover[0] / 12)}`) : null;
+  const hovLabel = hover ? (hover[1] - hover[0] === 1 ? `${MON[hover[0] % 12]} ${Y0 + Math.floor(hover[0] / 12)}` : rangeLabel(hover, true)) : null;
   const xa = xOf(sel[0]), xb = xOf(sel[1]), mid = PAD.t + PLOT_H / 2;
   const valueText = (edge: "a" | "b") => {
     const i = edge === "a" ? sel[0] : sel[1] - 1, y = Y0 + Math.floor(i / 12);
     const whole = edge === "a" ? sel[0] % 12 === 0 : sel[1] % 12 === 0;
     return `${edge === "a" ? "from" : "through"} ${whole ? y : monthName(i)}`;
   };
+
+  /** "Months": snap to months instead of whole years. Under the chart on a wide screen, in the footer on a phone. */
+  const monthsSwitch = (className: string) => (
+    <button type="button" role="switch" aria-checked={monthMode} onClick={toggleMonths} title="Snap to months instead of whole years (or hold Shift while dragging)"
+      className={cn("group items-center gap-2 rounded-full text-muted transition-colors hover:text-ink", className)}>
+      <span>Months</span>
+      <span aria-hidden className={cn("relative h-4 w-7 rounded-full border transition-colors", monthMode ? "border-accent bg-accent" : "border-line-strong bg-raised")}>
+        <span className={cn("absolute top-0.5 size-2.5 rounded-full transition-all", monthMode ? "left-[0.8rem] bg-accent-ink" : "left-0.5 bg-muted")} />
+      </span>
+    </button>
+  );
 
   if (!box) return null;
   return createPortal(
@@ -413,18 +457,19 @@ function LensPopover({ anchor, onClose }: { anchor: RefObject<HTMLElement | null
           <div id={titleId} className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Time lens</div>
           <div className="mt-0.5 truncate font-display text-2xl font-semibold tracking-tight text-ink">{rangeLabel(sel)}</div>
         </div>
-        <button type="button" onClick={() => onClose(true)} aria-label="Close the time lens" className="-mr-1 -mt-1 grid size-8 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-[var(--hover)] hover:text-ink">
+        <button type="button" onClick={() => onClose(true)} aria-label="Close the time lens" className="-mr-1 -mt-1 grid size-8 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-[var(--hover)] hover:text-ink max-sm:-mr-2.5 max-sm:-mt-2.5 max-sm:size-11">
           <X aria-hidden className="size-4" />
         </button>
       </div>
-      <p aria-live="polite" aria-atomic="true" className="mt-1 flex min-h-5 flex-wrap items-center gap-x-3 gap-y-0.5 text-sm text-muted">
+      {/* one line that never wraps (the note gives way first), so nothing below moves while the figures change */}
+      <p aria-live="polite" aria-atomic="true" className="mt-1 flex min-h-5 items-center text-sm text-muted">
         {totals ? (
-          <>
-            <span className="flex items-center gap-1.5"><i aria-hidden className="size-2 rounded-full bg-lectures" /><b className="font-semibold tabular-nums text-ink">{nf(totals.L)}</b> talks</span>
-            <span className="flex items-center gap-1.5"><i aria-hidden className="size-2 rounded-full bg-letters" /><b className="font-semibold tabular-nums text-ink">{nf(totals.T)}</b> letters</span>
-            <span className="text-faint">{full ? "in the whole archive" : "in this period"}</span>
-          </>
-        ) : <span className="text-faint">{stats.isError || days.isError ? "Counts are unavailable right now — the period can still be set." : "Counting…"}</span>}
+          <span className="flex min-w-0 items-center gap-x-3 whitespace-nowrap">
+            <span className="flex shrink-0 items-center gap-1.5"><i aria-hidden className="size-2 rounded-full bg-lectures" /><b className="font-semibold tabular-nums text-ink">{nf(totals.L)}</b> talks</span>
+            <span className="flex shrink-0 items-center gap-1.5"><i aria-hidden className="size-2 rounded-full bg-letters" /><b className="font-semibold tabular-nums text-ink">{nf(totals.T)}</b> letters</span>
+            <span className="min-w-0 truncate text-faint">{full ? "in the whole archive" : "in this period"}</span>
+          </span>
+        ) : <span className="text-faint">{stats.isError || lectures.isError || days.isError ? "Counts are unavailable right now — the period can still be set." : "Counting…"}</span>}
       </p>
 
       {/* histogram + brush */}
@@ -468,18 +513,13 @@ function LensPopover({ anchor, onClose }: { anchor: RefObject<HTMLElement | null
           ))}
         </svg>
 
-        {/* legend that doubles as the readout for the hovered (or focused) year */}
-        <div className="mt-1 flex min-h-6 flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-          <span className="w-[4.25rem] shrink-0 font-medium tabular-nums text-ink">{hovLabel ?? (monthBars ? "Per month" : "Per year")}</span>
-          <span className="flex items-center gap-1.5"><i aria-hidden className="size-2.5 rounded-[3px] bg-lectures" />{hov?.n ? <><b className="font-semibold tabular-nums text-ink">{nf(hov.n.L)}</b> talks</> : "Talks"}</span>
-          <span className="flex items-center gap-1.5"><i aria-hidden className="size-2.5 rounded-[3px] bg-letters" />{hov?.n ? <><b className="font-semibold tabular-nums text-ink">{nf(hov.n.T)}</b> letters</> : "Letters"}</span>
-          <button type="button" role="switch" aria-checked={monthMode} onClick={toggleMonths} title="Snap to months instead of whole years (or hold Shift while dragging)"
-            className="group ml-auto flex items-center gap-2 rounded-full py-0.5 pl-2 text-muted transition-colors hover:text-ink">
-            <span>Months</span>
-            <span aria-hidden className={cn("relative h-4 w-7 rounded-full border transition-colors", monthMode ? "border-accent bg-accent" : "border-line-strong bg-raised")}>
-              <span className={cn("absolute top-0.5 size-2.5 rounded-full transition-all", monthMode ? "left-[0.8rem] bg-accent-ink" : "left-0.5 bg-muted")} />
-            </span>
-          </button>
+        {/* legend that doubles as the readout for the hovered (or focused) year: one line of one height whatever it says,
+            so the year buttons below never move under a finger (on a phone the Months switch sits in the footer) */}
+        <div className="mt-1 flex h-6 items-center gap-x-3 whitespace-nowrap text-xs text-muted">
+          <span className="w-[4.25rem] shrink-0 truncate font-medium tabular-nums text-ink">{hovLabel ?? (monthBars ? "Per month" : "Per year")}</span>
+          <span className="flex shrink-0 items-center gap-1.5"><i aria-hidden className="size-2.5 rounded-[3px] bg-lectures" />{hov?.n ? <><b className="font-semibold tabular-nums text-ink">{nf(hov.n.L)}</b> talks</> : "Talks"}</span>
+          <span className="flex shrink-0 items-center gap-1.5"><i aria-hidden className="size-2.5 rounded-[3px] bg-letters" />{hov?.n ? <><b className="font-semibold tabular-nums text-ink">{nf(hov.n.T)}</b> letters</> : "Letters"}</span>
+          {monthsSwitch("ml-auto hidden py-0.5 pl-2 text-xs sm:flex")}
         </div>
       </div>
 
@@ -502,7 +542,7 @@ function LensPopover({ anchor, onClose }: { anchor: RefObject<HTMLElement | null
           const on = sameRange(sel, r), within = !full && !on && sel[0] <= r[0] && sel[1] >= r[1];
           return (
             <button key={y} type="button" aria-pressed={on} onClick={() => pick(r)}
-              aria-label={yearly ? `${y}: ${nf(yearly.L[i])} talks, ${nf(yearly.T[i])} letters` : String(y)}
+              aria-label={yearly?.exact ? `${y}: ${nf(yearly.L[i])} talks, ${nf(yearly.T[i])} letters` : String(y)}
               onMouseEnter={() => setHover(r)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(r)} onBlur={() => setHover(null)}
               className={cn("h-6 rounded-md text-[11px] tabular-nums transition-colors",
                 on ? "bg-accent font-semibold text-accent-ink" : within ? "bg-accent-soft text-accent" : n === 0 ? "text-faint/70 hover:bg-[var(--hover)]" : "text-muted hover:bg-[var(--hover)] hover:text-ink")}>
@@ -514,6 +554,7 @@ function LensPopover({ anchor, onClose }: { anchor: RefObject<HTMLElement | null
 
       <div className="mt-3 flex items-center gap-2 border-t border-line pt-3">
         <p className="hidden min-w-0 flex-1 text-[11px] leading-snug text-faint sm:block">Drag to choose · Shift-drag for months · arrow keys move a handle</p>
+        {monthsSwitch("-ml-1 flex h-11 px-1 text-sm sm:hidden")}
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <button type="button" onClick={clear} className="btn btn-ghost btn-sm">Clear</button>
           <button type="button" onClick={apply} className="btn btn-primary btn-sm">Apply</button>
@@ -521,7 +562,7 @@ function LensPopover({ anchor, onClose }: { anchor: RefObject<HTMLElement | null
       </div>
 
       {/* the same figures as a table, for readers who do not use the chart */}
-      {yearly && (
+      {yearly?.exact && (
         <table className="sr-only">
           <caption>Talks and letters per year</caption>
           <thead><tr><th scope="col">Year</th><th scope="col">Talks</th><th scope="col">Letters</th></tr></thead>

@@ -18,6 +18,7 @@ import { VerseLayers, type Layers } from "./VerseLayers";
 import { VerseHub } from "./VerseHub";
 import { ShareCard } from "./ShareCard";
 import { EmbedButton, KnowledgeSlot, RelatedVerses, Stage4Card } from "./Guarded";
+import { CloseInMeaning } from "@/features/sem";
 import { isWidgetTarget } from "@/features/shell/dom";
 
 const LAYERS: { k: keyof Layers; label: string }[] = [
@@ -205,6 +206,8 @@ function Verse({ id }: { id: string }) {
 
           <VerseHub key={id} id={id} cited={nCites} />
           <RelatedVerses id={id} className="no-print mt-16" />
+          {/* passages from other works closest in wording (search by meaning); loads only near the window, hides itself when it has nothing */}
+          <CloseInMeaning key={`m-${id}`} kind="verse" id={id} className="no-print mx-auto mt-12 max-w-3xl" />
         </>
       )}
 

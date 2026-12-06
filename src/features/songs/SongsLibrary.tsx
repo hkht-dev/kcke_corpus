@@ -2,7 +2,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDownAZ, BookOpen, Dices, Search, Users, X } from "lucide-react";
-import { Page, Loading, ErrorState, Empty, nf } from "@/components/ui";
+import { Page, PageHeader, Loading, ErrorState, Empty, Tabs, TabPanel, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import {
   useSongIndex, useSongAuthors, useSongBooks, useSongMoods, useSongRagas, songTo, searchKey, sortKey, songLetter,
@@ -19,7 +19,6 @@ export default function SongsLibrary() {
   const authors = useSongAuthors();
   const [sp, setSp] = useSearchParams();
   const navigate = useNavigate();
-  const reduce = useReducedMotion();
   const way: Way = sp.get("by") === "authors" ? "authors" : sp.get("by") === "az" ? "az" : "books";
   const [q, setQ] = useState(sp.get("q") ?? "");
   const set = (patch: Record<string, string | null>) => setSp((prev) => {
@@ -28,7 +27,7 @@ export default function SongsLibrary() {
     return next;
   }, { replace: true, preventScrollReset: true });
 
-  if (idx.isLoading) return <Page><Loading label="Opening the songbook…" /></Page>;
+  if (idx.isLoading) return <Page className="min-h-dvh"><Loading label="Opening the songbook…" /></Page>;   // as tall as the window: the footer does not jump
   if (idx.error || !idx.data) return <Page><ErrorState error={idx.error ?? "The songbook index is not available yet."} /></Page>;
   const { songs, total, stanzas } = idx.data;
   const named = (authors.data ?? []).filter((a) => a.id !== UNKNOWN_AUTHOR).length;
@@ -37,50 +36,34 @@ export default function SongsLibrary() {
 
   return (
     <Page>
-      <motion.header initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mx-auto max-w-3xl pb-8 pt-4 text-center sm:pt-10">
-        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">The Vaiṣṇava songbook</div>
-        <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl">Songs of the Ācāryas</h1>
-        <p className="mx-auto mt-5 max-w-2xl font-serif text-lg leading-relaxed text-muted">
-          {nf(total)} songs, prayers and praṇāma-mantras in {nf(stanzas)} stanzas{books.data ? <>, gathered from {books.data.length} songbooks</> : null}
-          {named ? <> by {named} named authors</> : null} — the lyrics in transliteration, with a reference translation beside them.
-        </p>
-        <div className="mx-auto mt-8 flex max-w-xl flex-col items-stretch gap-3 sm:flex-row">
-          <label className="relative flex-1">
-            <span className="sr-only">Find a song by title, first line or author</span>
-            <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-faint" />
-            <input value={q} onChange={(e) => onSearch(e.target.value)} type="search" placeholder="Title, first line or author…" autoComplete="off"
-              className="h-12 w-full rounded-full border border-line bg-surface pl-11 pr-10 font-serif text-lg text-ink outline-none placeholder:text-faint focus:border-accent [&::-webkit-search-cancel-button]:hidden" />
-            {q && <button type="button" onClick={() => setQ("")} aria-label="Clear the search" className="absolute right-3 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink"><X className="size-4" /></button>}
-          </label>
-          <button type="button" onClick={random} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink outline-none transition-transform hover:scale-[1.02] focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
-            <Dices className="size-4" /> Random song
-          </button>
-        </div>
-      </motion.header>
+      <PageHeader eyebrow="The Vaiṣṇava songbook" title="Songs of the ācāryas" className="mb-6"
+        lede={<>{nf(total)} songs, prayers and praṇāma-mantras in {nf(stanzas)} stanzas{books.data ? <>, gathered from {books.data.length} songbooks</> : null}
+          {named ? <> by {named} named authors</> : null} — the lyrics in transliteration, with a reference translation beside them.</>}
+        actions={<button type="button" onClick={random} className="btn btn-primary"><Dices aria-hidden className="size-4" /> Random song</button>} />
+      <label className="relative block max-w-xl">
+        <span className="sr-only">Find a song by title, first line or author</span>
+        <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-faint" />
+        <input value={q} onChange={(e) => onSearch(e.target.value)} type="search" placeholder="Title, first line or author…" autoComplete="off"
+          className="input pl-10 pr-11 [&::-webkit-search-cancel-button]:hidden" />
+        {q && <button type="button" onClick={() => setQ("")} aria-label="Clear the search" className="absolute right-0.5 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink max-sm:right-0 max-sm:size-11"><X aria-hidden className="size-4" /></button>}
+      </label>
 
-      <Ornament className="mx-auto max-w-md" />
+      <Tabs<Way> idBase="songs" aria-label="Ways into the songbook" className="mt-8" value={way} onChange={(k) => set({ by: k === "books" ? null : k })}
+        tabs={[
+          { id: "books", label: "Songbooks", icon: <BookOpen aria-hidden />, count: books.data ? nf(books.data.length) : undefined },
+          { id: "authors", label: "Ācāryas", icon: <Users aria-hidden />, count: named ? nf(named) : undefined },
+          { id: "az", label: "A–Z", icon: <ArrowDownAZ aria-hidden />, count: nf(total) },
+        ]} />
 
-      <div role="tablist" aria-label="Ways into the songbook" className="mx-auto mt-8 grid max-w-3xl grid-cols-3 gap-2 sm:gap-4">
-        {([
-          ["books", "Songbooks", books.data?.length, BookOpen],
-          ["authors", "Ācāryas", named || undefined, Users],
-          ["az", "A–Z", total, ArrowDownAZ],
-        ] as const).map(([key, label, count, Icon]) => (
-          <button key={key} type="button" role="tab" id={`songs-tab-${key}`} aria-selected={way === key} aria-controls="songs-panel" onClick={() => set({ by: key === "books" ? null : key })}
-            className={cn("card flex flex-col items-center gap-1 px-2 py-4 text-center outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent sm:py-5",
-              way === key ? "border-accent/60 bg-accent-soft text-ink" : "text-muted hover:text-ink")}>
-            <Icon className={cn("size-5", way === key ? "text-accent" : "text-faint")} />
-            <span className="font-display text-base font-semibold sm:text-lg">{label}</span>
-            <span className="text-xs tabular-nums text-faint">{count !== undefined ? nf(count) : "…"}</span>
-          </button>
-        ))}
-      </div>
-
-      <section id="songs-panel" role="tabpanel" aria-labelledby={`songs-tab-${way}`} className="mt-10">
-        {way === "books" && (books.isLoading ? <Loading /> : books.error || !books.data ? <ErrorState error={books.error} /> : <BooksGrid books={books.data} songs={songs} />)}
-        {way === "authors" && (authors.isLoading ? <Loading /> : authors.error || !authors.data ? <ErrorState error={authors.error} /> : <AuthorsGrid authors={authors.data} />)}
-        {way === "az" && <AZ songs={songs} q={q} sp={sp} set={set} />}
-      </section>
+      <TabPanel idBase="songs" id="books" active={way === "books"} className="mt-8">
+        {books.isLoading ? <Loading className="min-h-dvh items-start" /> : books.error || !books.data ? <ErrorState error={books.error} /> : <BooksGrid books={books.data} songs={songs} />}
+      </TabPanel>
+      <TabPanel idBase="songs" id="authors" active={way === "authors"} className="mt-8">
+        {authors.isLoading ? <Loading className="min-h-dvh items-start" /> : authors.error || !authors.data ? <ErrorState error={authors.error} /> : <AuthorsGrid authors={authors.data} />}
+      </TabPanel>
+      <TabPanel idBase="songs" id="az" active={way === "az"} className="mt-8">
+        <AZ songs={songs} q={q} sp={sp} set={set} />
+      </TabPanel>
     </Page>
   );
 }
@@ -221,12 +204,12 @@ function AZ({ songs, q, sp, set }: { songs: SongStub[]; q: string; sp: URLSearch
       )}
 
       <nav aria-label="Jump to a letter" className="scrollbar-thin mt-4 flex gap-1 overflow-x-auto pb-1">
-        <button type="button" aria-pressed={!letter} onClick={() => set({ letter: null })} className={cn("h-8 shrink-0 rounded-full px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-accent", !letter ? "bg-accent text-accent-ink" : "text-muted hover:bg-raised")}>All</button>
+        <button type="button" aria-pressed={!letter} onClick={() => set({ letter: null })} className={cn("h-8 shrink-0 rounded-full px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-accent max-sm:h-11", !letter ? "bg-accent-soft font-semibold text-accent" : "text-muted hover:bg-raised")}>All</button>
         {LETTERS.concat(letterCounts._ ? ["_"] : []).map((l) => {
           const n = letterCounts[l] ?? 0;
           return (
             <button key={l} type="button" disabled={!n} aria-pressed={letter === l} aria-label={`${l === "_" ? "Other" : l.toUpperCase()}: ${n} songs`} onClick={() => set({ letter: letter === l ? null : l })}
-              className={cn("size-8 shrink-0 rounded-full font-display text-sm outline-none focus-visible:ring-2 focus-visible:ring-accent", letter === l ? "bg-accent text-accent-ink" : n ? "text-ink hover:bg-raised" : "text-faint/40")}>
+              className={cn("size-8 shrink-0 rounded-full font-display text-sm outline-none focus-visible:ring-2 focus-visible:ring-accent max-sm:size-11", letter === l ? "bg-accent-soft font-semibold text-accent" : n ? "text-ink hover:bg-raised" : "text-faint/40")}>
               {l === "_" ? "#" : l.toUpperCase()}
             </button>
           );

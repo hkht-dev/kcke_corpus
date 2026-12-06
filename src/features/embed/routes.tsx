@@ -19,5 +19,5 @@ export const bareRoutes: RouteObject[] = [
 ];
 /** Normal in-site routes of this feature: the "Embed the Vāṇī" gallery and configurator. */
 export const routes: RouteObject[] = [
-  { path: "/embed", element: <Suspense fallback={<Loading />}><EmbedPage /></Suspense> },
+  { path: "/embed", element: <Suspense fallback={<div className="min-h-dvh"><Loading /></div>}><EmbedPage /></Suspense> },
 ];

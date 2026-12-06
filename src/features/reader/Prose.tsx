@@ -14,6 +14,7 @@ import { AuthorityBadge, btn, HeatBar, NavArrow, Ornament, PrevNext, SourceLink 
 import { BodySkeleton, PageSkeleton, useReadingFonts } from "./skeleton";
 import { readMinutes, useDocTitle } from "./lib";
 import { KnowledgePanel, Stage4Card } from "./Guarded";
+import { CloseInMeaning } from "@/features/sem";
 
 const cleanTitle = (t: string) => t.replace(/[\u0000-\u001f]/g, "").trim();
 /** the title without the chapter number some files carry in front of it: "2. Choosing a Spiritual Master", "V. Practicing Yoga…" */
@@ -300,6 +301,8 @@ export function ProseChapter() {
         <Ornament className="mt-12" />
         <PrevNext prev={prev} next={next} pending={books.isPending} className="no-print" />
         {book && at >= 0 && <p className="no-print mt-4 text-center text-xs tabular-nums text-faint"><Fragment>{at + 1} of {list.length} in </Fragment><Link to={to.proseBook(code)} className="hover:text-accent">{book.title}</Link></p>}
+        {/* passages from other works closest in wording (search by meaning); loads only near the window, hides itself when it has nothing */}
+        <CloseInMeaning key={`m-${stem}`} kind="book" id={stem} className="no-print mt-12" />
       </motion.article>
     </Page>
   );

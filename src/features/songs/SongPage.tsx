@@ -37,7 +37,7 @@ export default function SongPage() {
   }, [hash, stanzas.length]);
 
   const stub = idx.data?.songs.find((s) => s.id === id);
-  if (song.isLoading) return <Page><Loading label="Opening the song…" /></Page>;
+  if (song.isLoading) return <Page className="min-h-dvh"><Loading label="Opening the song…" /></Page>;   // as tall as the window: the footer does not jump
   if (song.error || !song.data) {
     return (
       <Page>
@@ -75,7 +75,7 @@ export default function SongPage() {
       <Crumbs items={[{ label: "Songbook", to: songTo.library() }, ...(membership ? [{ label: membership.book_title, to: songTo.book(membership.work_id) }] : []), { label: title }]} />
 
       <header className="mx-auto mt-8 max-w-3xl text-center">
-        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+        <div className="eyebrow">
           {membership ? <>{membership.book_title}{membership.song_number != null && <> · No. {membership.song_number}</>}</> : "Song"}
         </div>
         <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl">{title}</h1>
@@ -102,10 +102,10 @@ export default function SongPage() {
         )}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
           <BookmarkButton kind="song" id={id} title={title} href={songTo.song(id)} />
-          <button type="button" onClick={() => setSing(true)} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
-            <Music2 className="size-4" /> Sing along
+          <button type="button" onClick={() => setSing(true)} className="btn btn-primary h-9">
+            <Music2 aria-hidden className="size-4" /> Sing along
           </button>
-          <Link to={to.source(songRawPath(id))} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-sm text-muted hover:text-ink"><FileJson className="size-4" /> View source JSON</Link>
+          <Link to={to.source(songRawPath(id))} className="btn h-9 text-muted hover:text-ink"><FileJson aria-hidden className="size-4" /> View source JSON</Link>
         </div>
       </header>
 
@@ -116,7 +116,7 @@ export default function SongPage() {
         </div>
       )}
 
-      <Provenance song={d} className="mx-auto mt-8 max-w-3xl" />
+      <ProvenanceLine song={d} translated={hasTranslation} className="mx-auto mt-6 max-w-3xl" />
 
       <div className="sticky top-16 z-20 mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-2 rounded-full border border-line bg-bg/90 px-2 py-1.5 backdrop-blur print:hidden">
         <Segmented<SongView> label="What to show" value={view} onChange={setView} options={[
@@ -149,6 +149,8 @@ export default function SongPage() {
       </article>
 
       <div className="mt-6 flex justify-center text-accent"><Lotus className="h-8 w-14" /></div>
+
+      <Provenance song={d} className="mx-auto mt-10 max-w-3xl scroll-mt-24" />
 
       {book && pos >= 0 && (
         <nav aria-label="Within the songbook" className="mt-10">
@@ -184,6 +186,22 @@ function NavCard({ dir, to: href, num, title }: { dir: "prev" | "next"; to: stri
 }
 
 /* ---------- provenance ---------- */
+/** The provenance in one line above the lyrics; the full card (#provenance) follows the last stanza. */
+function ProvenanceLine({ song, translated, className }: { song: RawSong; translated: boolean; className?: string }) {
+  const lp = song.lyric_authority_profile ?? {};
+  const who = FAMILY_ONE[lp.registry_family ?? ""] ?? humanize(lp.registry_family);
+  return (
+    <p className={cn("flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-muted", className)}>
+      <ShieldCheck aria-hidden className="size-4 shrink-0 text-accent" />
+      {who && <span>Lyric: <span className="text-ink">{who}{lp.author_attributed_marker ? " (attributed)" : ""}</span></span>}
+      {who && translated && <span aria-hidden className="text-faint">·</span>}
+      {translated && <span>English rendering for reference, not by Śrīla Prabhupāda</span>}
+      <span aria-hidden className="text-faint">·</span>
+      <a href="#provenance" className="text-accent underline decoration-dotted underline-offset-4 hover:decoration-solid">Provenance</a>
+    </p>
+  );
+}
+
 function Provenance({ song, className }: { song: RawSong; className?: string }) {
   const lp = song.lyric_authority_profile ?? {};
   const tp = song.translation_authority_profile ?? song.authority_profile ?? {};
@@ -199,7 +217,7 @@ function Provenance({ song, className }: { song: RawSong; className?: string }) 
     </div>
   );
   return (
-    <aside aria-label="Provenance" className={cn("card border-accent/30 p-5", className)}>
+    <aside id="provenance" aria-label="Provenance" className={cn("card border-accent/30 p-5", className)}>
       <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent"><ShieldCheck className="size-4" /> Provenance</div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {row("Lyric", lp.authority_code,
@@ -355,7 +373,7 @@ function SingAlong({ title, author, stanzas, canon, sourceUrl, onClose }: { titl
         </div>
         <button type="button" onClick={() => setSingScale(singScale - 0.1)} aria-label="Smaller text" className="grid size-10 place-items-center rounded-full border border-line text-muted hover:text-ink"><Minus className="size-4" /></button>
         <button type="button" onClick={() => setSingScale(singScale + 0.1)} aria-label="Larger text" className="grid size-10 place-items-center rounded-full border border-line text-muted hover:text-ink"><Plus className="size-4" /></button>
-        <button ref={closeRef} type="button" onClick={onClose} aria-label="Close the sing-along view" className="inline-flex h-10 items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"><X className="size-4" /> Close</button>
+        <button ref={closeRef} type="button" onClick={onClose} aria-label="Close the sing-along view" className="btn btn-primary"><X aria-hidden className="size-4" /> Close</button>
       </div>
       <div className="mx-auto max-w-5xl px-4 pb-24 pt-8 text-center sm:px-8" style={{ fontSize: `calc(clamp(1.45rem, 4.4vw, 2.75rem) * ${singScale})` }}>
         {stanzas.map((s) => <StanzaBlock key={s.n} s={s} view="lyrics" wfw={false} canon={canon} sourceUrl={sourceUrl} sing />)}

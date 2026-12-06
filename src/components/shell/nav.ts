@@ -2,7 +2,7 @@
 import {
   BookMarked, BookOpen, Braces, BrainCircuit, CalendarDays, CalendarRange, ClipboardCheck, CodeXml, Compass, Database, Globe, Highlighter, House, Info,
   LayoutDashboard, Languages, Library, Lightbulb, Mail, MapPin, MessageCircleQuestion, MicVocal, Music, Orbit, Route, ScrollText, Search, Shapes, Sparkles,
-  TrendingUp, UserRound, Users, Waypoints, Workflow, type LucideIcon,
+  TextSearch, TrendingUp, UserRound, Users, Waypoints, Workflow, type LucideIcon,
 } from "lucide-react";
 import { to } from "@/lib/refs";
 import { kgTo } from "@/lib/kg";
@@ -49,6 +49,8 @@ export const NAV_GROUPS: NavGroup[] = [
       { to: to.journeys(), label: "Journeys", desc: "Guided paths through the corpus", icon: Route, tone: "accent" },
       { to: to.explore(), label: "Explore hub", desc: "Atlases, flows and trends", icon: Compass, tone: "accent" },
       { to: to.constellation(), label: "Constellation", desc: "The corpus as a night sky", icon: Orbit, tone: "accent" },
+      // not under Knowledge: the results are the texts themselves, not AI-extracted items (src/features/sem)
+      { to: "/meaning", label: "Search by meaning", desc: "A thought in your own words; passages close in meaning", icon: TextSearch, tone: "accent" },
     ],
   },
   {
@@ -119,7 +121,7 @@ export const TABS: TabDef[] = [
   { to: to.home(), label: "Home", icon: House, match: (p) => p === "/" },
   { to: to.library(), label: "Read", icon: BookMarked, match: (p) => /^\/(read|verse|compare|books|songs|slokas|dictionary)(\/|$)/.test(p) },
   { to: to.lectures(), label: "Talks", icon: MicVocal, match: (p) => /^\/(lectures|qa)(\/|$)/.test(p) },
-  { to: to.search(), label: "Search", icon: Search, match: (p) => /^\/search(\/|$)/.test(p) },
+  { to: to.search(), label: "Search", icon: Search, match: (p) => /^\/(search|meaning)(\/|$)/.test(p) },
   { to: to.me(), label: "Me", icon: UserRound, match: (p) => /^\/(me|login)(\/|$)/.test(p) },
 ];
 

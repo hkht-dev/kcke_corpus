@@ -40,7 +40,7 @@ export function EmbedButton({ kind, id, seg, className }: { kind: EmbedButtonKin
     <>
       <button type="button" onClick={() => { setMounted(true); setOpen(true); }} onPointerEnter={warm} onFocus={warm}
         aria-haspopup="dialog" aria-expanded={open} title="Embed on your website or blog"
-        className={cn("inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-sm text-muted transition-colors hover:border-line-strong hover:text-ink", className)}>
+        className={cn("inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-sm text-muted transition-colors hover:border-line-strong hover:text-ink max-sm:h-11", className)}>
         <Code2 aria-hidden className="size-4" /><span>Embed</span>
       </button>
       {mounted && (

@@ -49,7 +49,7 @@ export function Segmented<V extends string>({ value, onChange, options, label, c
       {options.map((o) => (
         <button key={o.value} type="button" role="radio" aria-checked={value === o.value} title={o.title} onClick={() => onChange(o.value)}
           className={cn("flex items-center gap-1.5 rounded-full px-3 py-1.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent",
-            value === o.value ? "bg-accent text-accent-ink" : "text-muted hover:text-ink")}>
+            value === o.value ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink")}>
           {o.label}
         </button>
       ))}

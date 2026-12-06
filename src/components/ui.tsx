@@ -274,7 +274,7 @@ export function Tabs<T extends string>({ tabs, value, onChange, className, varia
           <button key={t.id} type="button" role="tab" data-rove={t.id} id={`${base}-tab-${t.id}`} aria-selected={on} aria-controls={`${base}-panel-${t.id}`}
             tabIndex={on ? 0 : -1} disabled={t.disabled} onClick={() => onChange(t.id)}
             className={cn("relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium transition-colors disabled:opacity-45 [&>svg]:size-4",
-              variant === "pill" ? "rounded-full px-3.5 py-1.5" : "-mb-px px-0.5 pb-2.5 pt-1",
+              variant === "pill" ? "rounded-full px-3.5 py-1.5" : "-mb-px px-0.5 pb-2.5 pt-1", "max-sm:min-h-11",   // R12: 44 px on phones
               on ? "text-accent" : "text-muted hover:text-ink")}>
             {on && (variant === "pill"
               ? <motion.span layoutId={`${base}-thumb`} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 40 }} className="absolute inset-0 rounded-full bg-accent-soft" />

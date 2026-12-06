@@ -1,19 +1,18 @@
 import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Search } from "lucide-react";
-import { Page, Loading, ErrorState, Empty, nf } from "@/components/ui";
+import { Page, PageHeader, Loading, ErrorState, Empty, nf } from "@/components/ui";
 import {
   useSongIndex, useSongAuthors, useSongBooks, songTo, searchKey, FAMILY_ONE, UNKNOWN_AUTHOR, type SongStub,
 } from "./lib";
-import { Crumbs, Ornament, VirtualRows, type ListRow } from "./parts";
+import { VirtualRows, type ListRow } from "./parts";
 
 function FilterBox({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
   return (
     <label className="relative block w-full sm:w-72">
       <span className="sr-only">{label}</span>
-      <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-faint" />
-      <input type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={label} autoComplete="off"
-        className="h-10 w-full rounded-full border border-line bg-surface pl-10 pr-4 text-sm text-ink outline-none placeholder:text-faint focus:border-accent" />
+      <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-faint" />
+      <input type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={label} autoComplete="off" className="input pl-10" />
     </label>
   );
 }
@@ -22,19 +21,14 @@ const matcher = (q: string) => {
   return (s: SongStub) => { const h = searchKey([s.t, s.first ?? "", s.a, s.sub ?? "", ...(s.aka ?? [])].join(" ")); return tokens.every((t) => h.includes(t)); };
 };
 
+/** The site's page header (crumbs, eyebrow, h1, lede), then the page's own tools. */
 function ListHeader({ crumbs, eyebrow, title, deva, lede, children }: { crumbs: { label: string; to?: string }[]; eyebrow: string; title: string; deva?: string | null; lede?: ReactNode; children?: ReactNode }) {
   return (
-    <header className="mb-6">
-      <Crumbs items={crumbs} />
-      <div className="mt-6 text-center">
-        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{eyebrow}</div>
-        <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">{title}</h1>
-        {deva && <p lang="hi" className="deva mt-2 text-xl text-muted">{deva}</p>}
-        {lede && <p className="mx-auto mt-3 max-w-2xl font-serif text-lg text-muted">{lede}</p>}
-      </div>
-      <Ornament className="mx-auto mt-6 max-w-md" />
-      {children && <div className="mt-6 flex flex-wrap items-center justify-between gap-3">{children}</div>}
-    </header>
+    <>
+      <PageHeader crumbs={crumbs} eyebrow={eyebrow} title={title} className="mb-6"
+        lede={deva || lede ? <>{deva && <span lang="hi" className="deva block text-xl">{deva}</span>}{lede}</> : undefined} />
+      {children && <div className="mb-6 flex flex-wrap items-center justify-between gap-3">{children}</div>}
+    </>
   );
 }
 
@@ -66,7 +60,7 @@ export function SongBookPage() {
     return out;
   }, [book, byId, dq]);
 
-  if (idx.isLoading || books.isLoading) return <Page><Loading /></Page>;
+  if (idx.isLoading || books.isLoading) return <Page className="min-h-dvh"><Loading /></Page>;
   if (idx.error || books.error) return <Page><ErrorState error={idx.error ?? books.error} /></Page>;
   if (!book) return <Page><Empty>This songbook is not in the collection. <Link to={songTo.library()} className="text-accent underline">Back to the songbook library</Link></Empty></Page>;
   const authors = new Set(book.songs.map(([, sid]) => byId.get(sid)?.aid).filter(Boolean));
@@ -111,7 +105,7 @@ export function SongAuthorPage() {
     return out;
   }, [mine, dq, author, books.data]);
 
-  if (idx.isLoading || authors.isLoading) return <Page><Loading /></Page>;
+  if (idx.isLoading || authors.isLoading) return <Page className="min-h-dvh"><Loading /></Page>;
   if (idx.error || authors.error) return <Page><ErrorState error={idx.error ?? authors.error} /></Page>;
   if (!author) return <Page><Empty>This author is not in the collection. <Link to={songTo.library("authors")} className="text-accent underline">All authors</Link></Empty></Page>;
   const shown = rows.filter((r) => r.kind === "song").length;
