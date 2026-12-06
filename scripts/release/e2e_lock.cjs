@@ -1,5 +1,5 @@
 // The locked site in a real browser: the built server bundle (lock on) under harness.mjs + the mock login backend.
-// 68 checks. Normally run by locktest.sh, which builds a copy of the Lovable tree against the mock and starts both.
+// 69 checks. Normally run by locktest.sh, which builds a copy of the Lovable tree against the mock and starts both.
 //
 //   node scripts/release/e2e_lock.cjs [base=http://127.0.0.1:4853]
 //     MOCK=<address of mock_login_backend.mjs>   default http://127.0.0.1:4852 (the build under test must point at it)
@@ -87,6 +87,10 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     const all = await page.evaluate(() => [document.title, document.querySelector('meta[name="description"]')?.content ?? '', document.body.textContent].join(' ').replace(/\s+/g, ' '));
     const hit = all.match(INSIDE);
     t('signed out: the sign-in page names nothing inside (no collection, no figure)', !hit && /what is kept about you/i.test(all), hit ? `found "${hit[0]}"` : 'privacy note present');
+    // the watermark is a drawing hidden from assistive technology, not Devanagari text: no Devanagari font file is fetched (A9c-03)
+    const mark = await page.evaluate(() => ({ svg: !!document.querySelector('[aria-hidden] svg[aria-hidden="true"]'), deva: /[ऀ-ॿ]/.test(document.body.textContent),
+      fonts: performance.getEntriesByType('resource').map((e) => e.name).filter((n) => /devanagari-devanagari-/i.test(n)).map((n) => n.split('/').pop()) }));
+    t('signed out: the watermark is a hidden drawing; no Devanagari text or font file on the sign-in page', mark.svg && !mark.deva && mark.fonts.length === 0, `drawing ${mark.svg} · Devanagari text ${mark.deva} · font files ${mark.fonts.join(', ') || 'none'}`);
     await ctx.close(); }
 
   // 1b. a deep link with a #fragment survives the sign-in round trip (which lands on "/")
