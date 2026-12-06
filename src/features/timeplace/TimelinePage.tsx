@@ -7,6 +7,7 @@ import { startTransition, useCallback, useEffect, useId, useLayoutEffect, useMem
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { brushX, easeCubicInOut, easeCubicOut, scaleUtc, select, zoom as d3zoom, zoomIdentity, type BrushBehavior, type ZoomBehavior, type ZoomTransform } from "d3";
 import { ArrowRight, ChevronLeft, ChevronRight, Download, Focus, Maximize2, Minus, Plus } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useLetters, usePlaces } from "@/lib/data";
 import type { LectureStub, LetterStub, Stay } from "@/lib/types";
 import { catLabel, fmtDate, to } from "@/lib/refs";
@@ -16,8 +17,8 @@ import { cn } from "@/lib/cn";
 import { useTimeLens } from "@/lib/store";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import {
-  DAY, DateJump, KEY_DATES, LANES, LetterRow, REGIONS, REGION_EDGE, TOUCH, TalkRow, Toggle, VirtualList, alpha, distanceKm, fmtRange, iconBtn, isIso, isoToMs, laneOfCat, msToIso,
-  partialDate, partialSpan, regionOf, regionPaint, useMedia, useRecordings, useSize, useStays, useThemeColors, type KeyDate as KeyDateBase,
+  DAY, DateJump, KEY_DATES, LANES, LetterRow, NOTE_MAX_WORDS, REGIONS, REGION_EDGE, TOUCH, TalkRow, Toggle, VirtualList, alpha, distanceKm, fmtRange, iconBtn, isIso, isoToMs, laneOfCat, msToIso,
+  partialDate, partialSpan, readTranscriptNote, regionOf, regionPaint, useMedia, useRecordings, useSize, useStays, useThemeColors, type KeyDate as KeyDateBase,
 } from "./shared";
 
 const FULL: [number, number] = [Date.UTC(1947, 0, 1), Date.UTC(1978, 0, 1)];
@@ -78,9 +79,21 @@ const EDGE = 5 * 60_000;
 const viewDays = (r: [number, number]): [number, number] => { const a = Math.floor((r[0] + EDGE) / DAY); return [a, Math.max(a, Math.floor((r[1] - EDGE) / DAY))]; };
 const itemTitle = (it: Item) => (it.lec ? it.lec.t || it.lec.id : `Letter to ${it.let!.to || "unknown recipient"}`);
 const itemHref = (it: Item) => (it.lec ? to.lecture(it.lec.id) : to.letter(it.let!.id));
+/** Talk files read to see whether they hold a transcript: id → the source's note, null when the file holds a transcript,
+    undefined while it is being read (or could not be). Only files short enough to be a note are ever opened. */
+type Notes = Map<string, string | null | undefined>;
+/** What one item is: "Class", "Letter" — "Recording, no transcript" for a talk file that holds only a note of the source
+    (see shared.tsx). "" while such a short file has not been read yet: its kind is left out then, never guessed. */
+const itemKind = (it: Item, notes: Notes) => {
+  const l = it.lec; if (!l) return "Letter";
+  if (l.wc > NOTE_MAX_WORDS) return catLabel(l.cat || "talk");
+  const n = notes.get(l.id); return n === undefined ? "" : n === null ? catLabel(l.cat || "talk") : "Recording, no transcript";
+};
 /** "Class · 14 March 1973 · Calcutta" */
-const itemLine = (it: Item) => `${it.lec ? catLabel(it.lec.cat || "talk") : "Letter"} · ${fmtDate(msToIso(it.ms))}${(it.lec?.loc ?? it.let?.loc) ? ` · ${it.lec?.loc ?? it.let?.loc}` : ""}`;
+const itemLine = (it: Item, notes: Notes) => [itemKind(it, notes), fmtDate(msToIso(it.ms)), it.lec?.loc ?? it.let?.loc].filter(Boolean).join(" · ");
 const laneWord = (lane: number, n: number) => (n === 1 ? LANES[lane].one : LANES[lane].label).toLowerCase();
+/** A sum over every kind is a number of records: a talk file can hold a recording without a transcript, so "talks" would say too much. */
+const records = (n: number) => `${nf(n)} ${n === 1 ? "record" : "records"}`;
 
 /** Axis ticks that never go below a day: the records carry dates, not hours. */
 function axisTicks(t0: number, t1: number, pxDay: number): { t: number; label: string; strong: boolean }[] {
@@ -188,6 +201,15 @@ export default function TimelinePage() {
   const hoverRef = useRef<{ x: number; y: number; hit: Hit } | null>(null);
   const cursorRef = useRef<Item | null>(null);                  // the item the keyboard has stepped to with [ and ]: drawn with a ring
   const ovSvgRef = useRef<SVGSVGElement>(null);
+  /* a single item is named for what it is: a short talk file is read the first time it is named (tooltip, keyboard, download) */
+  const qc = useQueryClient();
+  const notesRef = useRef<Notes>(new Map());
+  const noteCame = useRef<() => void>(() => {});                // puts the tooltip and the spoken line right once a file has been read
+  const lineOf = useCallback((it: Item) => {
+    const l = it.lec; const seen = notesRef.current;
+    if (l && l.wc <= NOTE_MAX_WORDS && !seen.has(l.id)) { seen.set(l.id, undefined); void readTranscriptNote(qc, l).then((n) => { if (n !== undefined) { seen.set(l.id, n); noteCame.current(); } }); }
+    return itemLine(it, seen);
+  }, [qc]);
   const targetRef = useRef<[number, number] | null>(null);      // where a running fly-to is heading; null when the view is at rest
   const rafRef = useRef(0); const tweenRef = useRef(0); const rangeTimer = useRef(0); const hintTimer = useRef(0); const brushing = useRef(false);
   const labelEls = useRef<(HTMLDivElement | null)[]>([]);
@@ -508,7 +530,7 @@ export default function TimelinePage() {
     const [h1, h2, h3] = Array.from(el.children) as HTMLElement[];
     if (hit.kind === "item") {
       const it = hit.it; h1.textContent = itemTitle(it);
-      h2.textContent = itemLine(it);
+      h2.textContent = lineOf(it);
       h3.textContent = keys ? "Enter opens it · D opens its day" : "Click to open";
     } else if (hit.kind === "bin") {
       h1.textContent = `${nf(hit.n)} ${laneWord(hit.lane, hit.n)}`;
@@ -532,11 +554,11 @@ export default function TimelinePage() {
     } else {
       const st = hit.st; const n = lowerBound(S.current.items, st.b) - lowerBound(S.current.items, st.a); const days = Math.round((st.b - st.a) / DAY);
       h1.textContent = st.name; h2.textContent = `${fmtRange(st.s.from, st.s.to)} · ${nf(days)} day${days === 1 ? "" : "s"}`;
-      h3.textContent = `${nf(n)} ${n === 1 ? "talk or letter" : "talks and letters"} · click for the place`;
+      h3.textContent = `${records(n)} · click for the place`;
     }
     const W = S.current.W; const left = Math.min(Math.max(mx, 120), Math.max(120, W - 120));
     el.style.opacity = "1"; el.style.left = `${left}px`; el.style.top = `${Math.max(my - 14, 64)}px`;
-  }, []);
+  }, [lineOf]);
 
   /* ---- zoom + brush wiring ---- */
   useEffect(() => {
@@ -708,8 +730,13 @@ export default function TimelinePage() {
     const it = items[i]; cursorRef.current = it; hoverRef.current = null;
     const [a, b] = targetRef.current ?? domainRef.current;
     if (it.ms < a || it.ms + DAY > b) flyTo(it.ms + DAY / 2 - (b - a) / 2, it.ms + DAY / 2 + (b - a) / 2);      // bring it into view at the same zoom
-    setSaid(`${itemTitle(it)}. ${itemLine(it)}.`);
+    setSaid(`${itemTitle(it)}. ${lineOf(it)}.`);
     placeCursor(); schedule();
+  };
+  noteCame.current = () => {      // a short talk file has been read: what is on show now names the item for what it is
+    const cur = cursorRef.current, hov = hoverRef.current;
+    if (cur) { placeCursor(); setSaid(`${itemTitle(cur)}. ${lineOf(cur)}.`); }
+    else if (hov?.hit) showTip(hov.x, hov.y, hov.hit);
   };
   useEffect(() => { placeCursor(); }, [range, placeCursor]);      // its tooltip follows the view
 
@@ -753,7 +780,7 @@ export default function TimelinePage() {
   const lensOn = !!(lens.from || lens.to); const lensHere = lens.from === fromIso && lens.to === toIso;
   /* one number for what is shown: with a kind switched off, the header and the chart's name count what is left and say of how many */
   const total = feed.list.length; const everyKind = feed.counts.reduce((a, b) => a + b, 0);
-  const countWords = total === everyKind ? `${nf(total)} ${total === 1 ? "talk or letter" : "talks and letters"}` : `${nf(total)} of ${nf(everyKind)} talks and letters shown`;
+  const countWords = total === everyKind ? records(total) : `${nf(total)} of ${nf(everyKind)} records shown`;
   const touch = useMedia(TOUCH);
   const keysId = useId();
   /* while the chart is in use, a change of period is said aloud (a step to an item says the item instead) */
@@ -770,15 +797,17 @@ export default function TimelinePage() {
   }, [activeYear, W]);
   const goDate = (iso: string) => { if (isIso(iso)) { const ms = isoToMs(iso); if (ms >= FULL[0] && ms < FULL[1]) flyTo(ms - 3 * DAY, ms + 4 * DAY); } };
   /** The items in view as a file: a reading list in Markdown, or a table (CSV). Titles, dates, places and addresses — nothing else. */
-  const saveList = (kind: "md" | "csv") => {
-    const origin = window.location.origin; const rows = feed.list;
-    const what = (it: Item) => (it.lec ? catLabel(it.lec.cat || "talk") : "Letter");
+  const saveList = async (kind: "md" | "csv") => {
+    const origin = window.location.origin; const rows = feed.list; const seen = notesRef.current;
+    // the few talk files short enough to hold only a note of the source are read first: the list names each item for what it is
+    await Promise.all(rows.flatMap((it) => (it.lec && it.lec.wc <= NOTE_MAX_WORDS && seen.get(it.lec.id) === undefined ? [readTranscriptNote(qc, it.lec).then((n) => { seen.set(it.lec!.id, n); })] : [])));
+    const what = (it: Item) => itemKind(it, seen);
     const where = (it: Item) => it.lec?.loc ?? it.let?.loc ?? "";
     const cell = (s: string) => { const t = /^[=+\-@]/.test(s) ? `'${s}` : s; return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };      // a cell is never read as a formula
     const text = kind === "csv"
       ? ["date,kind,title,place,address", ...rows.map((it) => [msToIso(it.ms), what(it), itemTitle(it), where(it), origin + encodeURI(itemHref(it))].map(cell).join(","))].join("\r\n")
-      : [`# Talks and letters, ${fmtRange(fromIso, toIso)}`, "", `${nf(rows.length)} ${rows.length === 1 ? "item" : "items"} in date order. The period on the timeline: ${origin}${to.timeline()}?from=${fromIso}&to=${toIso}${lanesKey ? `&types=${lanesKey}` : ""}`, "",
-        ...rows.map((it) => `- ${fmtDate(msToIso(it.ms))} · ${what(it)} · [${itemTitle(it).replace(/[[\]\\]/g, "\\$&")}](${origin}${encodeURI(itemHref(it))})${where(it) ? ` · ${where(it)}` : ""}`), ""].join("\n");
+      : [`# Records dated ${fmtRange(fromIso, toIso)}`, "", `${nf(rows.length)} ${rows.length === 1 ? "item" : "items"} in date order. The period on the timeline: ${origin}${to.timeline()}?from=${fromIso}&to=${toIso}${lanesKey ? `&types=${lanesKey}` : ""}`, "",
+        ...rows.map((it) => `- ${[fmtDate(msToIso(it.ms)), what(it), `[${itemTitle(it).replace(/[[\]\\]/g, "\\$&")}](${origin}${encodeURI(itemHref(it))})`, where(it)].filter(Boolean).join(" · ")}`), ""].join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([kind === "csv" ? `﻿${text}` : text], { type: kind === "csv" ? "text/csv;charset=utf-8" : "text/markdown;charset=utf-8" }));
     a.download = `timeline-${fromIso}_${toIso}.${kind}`; a.click();
@@ -796,7 +825,7 @@ export default function TimelinePage() {
               <div className="min-w-0 flex-1 basis-full sm:basis-0">
                 <h2 className="font-display text-xl font-semibold tabular-nums text-ink sm:text-2xl">{fmtRange(fromIso, toIso)}</h2>
                 <div className="text-xs text-muted tabular-nums">
-                  {countWords} · {nf(spanDays)} {spanDays === 1 ? "day" : "days"} · {mode === "bars" ? `each bar counts ${binLabel(binDaysFor(pxDayNow || 0.1))}` : mode === "dots" ? "each dot is one talk or letter" : "each label is one talk or letter"}
+                  {countWords} · {nf(spanDays)} {spanDays === 1 ? "day" : "days"} · {mode === "bars" ? `each bar counts ${binLabel(binDaysFor(pxDayNow || 0.1))}` : mode === "dots" ? "each dot is one record" : "each label is one record"}
                   {/* a record dated to a month or a year only has no day on the axis: the count above cannot hold it, so it is named here */}
                   {looseHere.length > 0 && <> · <a href="#not-on-the-axis" className="font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{nf(looseHere.length)} more dated to a month or a year only</a></>}
                   {spanDays === 1 && <> · <Link to={to.day(fromIso)} className="font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Open the day <ArrowRight className="inline size-3" aria-hidden /></Link></>}
@@ -820,7 +849,7 @@ export default function TimelinePage() {
 
             <div ref={yearsRef} className="scrollbar-thin -mx-1 mb-3 flex gap-0.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Jump to a year">
               {YEARS.map((y) => (
-                <button key={y} type="button" onClick={() => flyTo(Date.UTC(y, 0, 1), Date.UTC(y + 1, 0, 1))} aria-pressed={activeYear === y} title={`${nf(yearCounts[y] ?? 0)} ${yearCounts[y] === 1 ? "talk or letter" : "talks and letters"} in ${y}`}
+                <button key={y} type="button" onClick={() => flyTo(Date.UTC(y, 0, 1), Date.UTC(y + 1, 0, 1))} aria-pressed={activeYear === y} title={`${records(yearCounts[y] ?? 0)} in ${y}`}
                   data-year={y}
                   className={cn("relative min-w-[36px] flex-1 rounded-lg px-0.5 pb-2 pt-1 text-[11px] tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-accent max-sm:min-h-11 max-sm:min-w-11 max-sm:text-xs", COARSE, "[@media(pointer:coarse)]:min-w-11", activeYear === y ? "bg-accent-soft font-semibold text-accent" : "text-muted hover:bg-raised hover:text-ink")}>
                   {y}
@@ -836,7 +865,7 @@ export default function TimelinePage() {
                 onFocus={() => setArmed(true)} onBlur={() => { setArmed(false); dropCursor(); setSaid(""); }}
                 aria-label={`Timeline of ${fmtRange(fromIso, toIso)}: ${countWords}.`}
                 className={cn("absolute inset-0 block size-full cursor-grab rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent active:cursor-grabbing", armed && "ring-1 ring-accent/40")} style={{ touchAction: "pan-y" }} />
-              <p id={keysId} className="sr-only">The arrow keys move the period, plus and minus zoom, Home shows all years. The bracket keys step through the talks and letters one by one: the right bracket goes to the next, the left bracket to the one before; Enter opens the one chosen, D opens its day, Escape lets it go. Every item is also listed under the chart.</p>
+              <p id={keysId} className="sr-only">The arrow keys move the period, plus and minus zoom, Home shows all years. The bracket keys step through the records one by one: the right bracket goes to the next, the left bracket to the one before; Enter opens the one chosen, D opens its day, Escape lets it go. Every item is also listed under the chart.</p>
               <div className="sr-only" aria-live="polite" aria-atomic="true">{said}</div>
               {LANES.map((l, i) => (
                 <div key={l.key} ref={(el) => { labelEls.current[i] = el; }} className="pointer-events-none absolute left-1.5 flex items-center gap-1.5 rounded-md bg-surface/80 px-1.5 py-0.5 text-[11px] font-medium backdrop-blur-sm max-sm:text-xs" style={{ top: LANES_TOP + i * (laneH + GAP) + 3, opacity: enabled[i] ? 1 : 0.45 }}>
@@ -918,23 +947,31 @@ export default function TimelinePage() {
           <section className="mt-8" aria-label="Items in the selected period">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <h2 className="mr-2 font-display text-2xl font-semibold text-ink"><span className="tabular-nums">{nf(feed.list.length)}</span> <span className="text-muted">in view</span></h2>
+              {/* on a phone the lane chips are one row that scrolls sideways (design rule R12); from sm up the wrapper makes no box and the row is as before */}
+              <div className="flex items-center gap-2 max-sm:-m-1 max-sm:w-[calc(100%+0.5rem)] max-sm:overflow-x-auto max-sm:p-1 max-sm:[scrollbar-width:none] max-sm:*:shrink-0 max-sm:*:whitespace-nowrap max-sm:[&::-webkit-scrollbar]:hidden sm:contents">
               {LANES.map((l, i) => (
                 <Toggle key={l.key} on={enabled[i]} color={`var(${l.cssVar})`} onClick={() => setEnabled((p) => p.map((v, j) => (j === i ? !v : v)))} title={`Show or hide ${l.label.toLowerCase()}`}>
                   {l.label} <span className="tabular-nums text-faint">{nf(feed.counts[i])}</span>
                 </Toggle>
               ))}
               {!enabled.every(Boolean) && <button type="button" className={cn("text-xs text-accent hover:underline max-sm:min-h-11", COARSE)} onClick={() => setEnabled(LANES.map(() => true))}>Show all</button>}
+              </div>
               {/* the period as a reading list: kept in My Atlas as one saved address, or taken away as a file of titles, dates and addresses */}
               {feed.list.length > 0 && (
                 <span className="flex flex-wrap items-center gap-2 sm:ml-auto">
                   <BookmarkButton kind="period" id={`${fromIso}..${toIso}${lanesKey ? `:${lanesKey}` : ""}`} title={`${fmtRange(fromIso, toIso)} on the timeline`} href={`${to.timeline()}?from=${fromIso}&to=${toIso}${lanesKey ? `&types=${lanesKey}` : ""}`} />
-                  <button type="button" className={cn("btn btn-sm max-sm:min-h-11", COARSE)} onClick={() => saveList("md")} title="The items in view, in date order, as a text file with their titles, dates and addresses"><Download className="size-3.5" aria-hidden />Reading list</button>
-                  <button type="button" className={cn("btn btn-sm max-sm:min-h-11", COARSE)} onClick={() => saveList("csv")} title="The same list as a table for a spreadsheet"><Download className="size-3.5" aria-hidden />CSV</button>
+                  <button type="button" className={cn("btn btn-sm max-sm:min-h-11", COARSE)} onClick={() => void saveList("md")} title="The items in view, in date order, as a text file with their titles, dates and addresses"><Download className="size-3.5" aria-hidden />Reading list</button>
+                  <button type="button" className={cn("btn btn-sm max-sm:min-h-11", COARSE)} onClick={() => void saveList("csv")} title="The same list as a table for a spreadsheet"><Download className="size-3.5" aria-hidden />CSV</button>
                 </span>
               )}
             </div>
             {loading ? <Loading /> : feed.list.length === 0 ? (
-              <Empty>Nothing with a full date in this period{lensFilter.active ? " inside the time lens" : ""}{enabled.every(Boolean) ? "" : " for the selected types"}. <button type="button" className="text-accent underline" onClick={jumpNearest}>Jump to the nearest items</button></Empty>
+              <Empty>Nothing with a full date in this period{lensFilter.active ? " inside the time lens" : ""}{enabled.every(Boolean) ? "" : " for the selected types"}.{" "}
+                {/* a link that names its own period (a year of a chart) can open outside the lens: the way out is offered where the reader looks */}
+                {lensFilter.active && ((!!lensFilter.from && fromIso < lensFilter.from) || (!!lensFilter.to && toIso > lensFilter.to)) && (
+                  <><button type="button" className="text-accent underline" onClick={() => lens.setLens(fromIso, toIso)}>Move the time lens here</button> · <button type="button" className="text-accent underline" onClick={() => lens.clearLens()}>Clear the time lens</button> · </>
+                )}
+                <button type="button" className="text-accent underline" onClick={jumpNearest}>Jump to the nearest items</button></Empty>
             ) : (
               <div className="card p-1.5">
                 <VirtualList items={feed.list} height="70vh" estimate={66} resetKey={`${day0}-${lanesKey}`}

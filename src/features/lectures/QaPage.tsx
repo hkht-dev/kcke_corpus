@@ -6,7 +6,7 @@ import { ArrowRight, ChevronDown, Dices, Search, X } from "lucide-react";
 import { getJSON, indexUrl, useQaIndex } from "@/lib/data";
 import { catLabel, fmtDate, fold, to } from "@/lib/refs";
 import { inLens, useTimeLens } from "@/lib/store";
-import { LensBanner } from "@/features/shell/TimeLens";
+import { LensNotice } from "@/features/explore/LensNotice";
 import type { LectureStub, QaItem } from "@/lib/types";
 import { Empty, ErrorState, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
@@ -343,8 +343,9 @@ export default function QaPage() {
       {/* this list and its two sister lists: what each one is, and the way across (year, kind of talk, person and search words go along) */}
       <QuestionSwitch here="qa" carry={{ y: y === "all" ? null : y, q: urlQ, cat, who: view.slug }} className="-mt-2 mb-5" />
 
-      {/* the site-wide time lens (already applied in `view`) is announced once, above the year picker and the wall */}
-      <LensBanner className="mb-4" />
+      {/* the site-wide time lens (already applied in `view`) is announced once, above the year picker and the wall; when
+          the chosen year lies outside it, the same notice says so and offers to move or clear the lens */}
+      <LensNotice className="mb-4" year={y} />
       <section className="card relative overflow-hidden p-4 sm:p-5" aria-labelledby="qa-years">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <div className="min-w-0">

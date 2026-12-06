@@ -1,5 +1,6 @@
 /* Data of the Question atlas: the URL state, the compact table used for instant filtering (asked/all.json), the two
-   facets that only the year files carry (kind of question, who asked) and the counting behind the charts.
+   facets "kind of question" and "who asked" (two columns of that table when the generator has written them, otherwise
+   read from the year files) and the counting behind the charts.
    Nothing here is hard-coded: every total comes from asked/index.json or is counted from the rows. */
 import { useEffect, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -105,7 +106,7 @@ function hayOf(t: Table): string[] {
   return t.hay;
 }
 
-/* ------------------------------------------------------------------ facets from the year files */
+/* ------------------------------------------------------------------ the two facets: kind of question, who asked */
 export interface Person { slug: string; name: string; n: number }
 export interface Facets {
   /** index into TypeGroups.keys */ type: Uint8Array;
@@ -116,14 +117,52 @@ export interface FacetState { facets: Facets | null; done: number; total: number
 const facetCache = new WeakMap<KgAskedAll, Facets>();
 export const shardPath = (id: string) => `asked/${id}.json`;
 
-/** Reads every year file once, in the background (two at a time), and keeps two small arrays per question: its kind
-    and who asked it. The files stay in the query cache, so the cards of the list find them there. Starts when `want`. */
+/** The two facets as columns of asked/all.json — `types` (the kinds), `people` ([slug, name] of every asker with a
+    person page) and two more elements in every row: the index of its kind, and of its asker (-1: labelled but not
+    named, -2: none recorded; anything below is read as "none recorded"). The generator writes them from its next run
+    (request A9c-04); a table without them, or with one index out of range, gives null and the year files are read
+    instead — the page never shows a figure from a column it cannot trust. */
+export function facetsFromColumns(all: KgAskedAll, index: KgAskedIndex): Facets | null {
+  const types = (all as { types?: unknown }).types, ppl = (all as { people?: unknown }).people;
+  const rows = all.rows as unknown as unknown[][];
+  if (!Array.isArray(types) || !Array.isArray(ppl) || !rows.length || rows[0].length < 10) return null;
+  const groups = typeGroupsOf(index);
+  const typeOf = types.map((t) => groups.of(String(t)));
+  const people: Person[] = []; const slugIndex = new Map<string, number>();
+  for (const p of ppl as unknown[]) {
+    if (!Array.isArray(p) || typeof p[0] !== "string" || !p[0] || slugIndex.has(p[0])) return null;
+    slugIndex.set(p[0], people.length);
+    people.push({ slug: p[0], name: typeof p[1] === "string" && p[1] ? p[1] : p[0], n: 0 });
+  }
+  const n = rows.length;
+  const type = new Uint8Array(n), who = new Int32Array(n);
+  for (let i = 0; i < n; i++) {
+    const ti = rows[i][8], wi = rows[i][9];
+    if (typeof ti !== "number" || !Number.isInteger(ti) || ti < 0 || ti >= typeOf.length) return null;
+    if (typeof wi !== "number" || !Number.isInteger(wi) || wi >= people.length) return null;
+    type[i] = typeOf[ti];
+    who[i] = wi >= -1 ? wi : -2;
+    if (wi >= 0) people[wi].n++;
+  }
+  return { type, who, people, slugIndex };
+}
+/** The facets that need no reading: those counted before (kept per table), or the columns of the table. */
+function facetsAtHand(all: KgAskedAll, index: KgAskedIndex): Facets | null {
+  let f = facetCache.get(all) ?? null;
+  if (!f) { f = facetsFromColumns(all, index); if (f) facetCache.set(all, f); }
+  return f;
+}
+
+/** The two facets of every question. From the columns of asked/all.json when it has them: nothing more is read.
+    Otherwise every year file is read once, in the background (two at a time), starting when `want`; the files stay in
+    the query cache, so the cards of the list find them there. */
 export function useFacets(all: KgAskedAll | undefined, index: KgAskedIndex | undefined, want: boolean): FacetState {
   const qc = useQueryClient();
-  const [state, setState] = useState<{ facets: Facets | null; done: number; error: unknown }>(() => ({ facets: (all && facetCache.get(all)) ?? null, done: 0, error: null }));
+  const atHand = useMemo(() => (all && index ? facetsAtHand(all, index) : null), [all, index]);
+  const [state, setState] = useState<{ facets: Facets | null; done: number; error: unknown }>({ facets: null, done: 0, error: null });
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
-    if (!all || !index) return;
+    if (!all || !index || atHand) return;
     const cached = facetCache.get(all);
     if (cached) { setState({ facets: cached, done: index.shards.length, error: null }); return; }
     if (!want) return;
@@ -166,8 +205,10 @@ export function useFacets(all: KgAskedAll | undefined, index: KgAskedIndex | und
       setState({ facets: f, done: ids.length, error: null });
     }).catch((error: unknown) => { if (!dead) setState((s) => ({ ...s, error })); });
     return () => { dead = true; };
-  }, [all, index, want, qc, attempt]);
-  return { ...state, total: index?.shards.length ?? 0, retry: () => setAttempt((a) => a + 1) };
+  }, [all, index, atHand, want, qc, attempt]);
+  const total = index?.shards.length ?? 0;
+  const retry = () => setAttempt((a) => a + 1);
+  return atHand ? { facets: atHand, done: total, total, error: null, retry } : { ...state, total, retry };
 }
 
 /* ------------------------------------------------------------------ counting */

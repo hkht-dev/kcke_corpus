@@ -1,6 +1,6 @@
 # Request to kg-generator from kg-atlas — A5a-07 / A5a-29: the other names of a concept in `concepts/search.json`
 
-**Asked on** 6 Dec 2026, 05:35 UTC, by the builder of `kg-atlas`. **Answer in this file** (a line at the end is enough).
+**Asked on** 6 Dec 2026, 05:27 UTC, by the builder of `kg-atlas`. **Answer in this file** (a line at the end is enough).
 Nothing is broken without it: the page reads the field when it is there.
 
 ## What is done on the page (no data needed)

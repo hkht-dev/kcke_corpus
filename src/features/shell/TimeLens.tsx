@@ -545,7 +545,7 @@ function LensPopover({ anchor, onClose }: { anchor: RefObject<HTMLElement | null
               aria-label={yearly?.exact ? `${y}: ${nf(yearly.L[i])} talks, ${nf(yearly.T[i])} letters` : String(y)}
               onMouseEnter={() => setHover(r)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(r)} onBlur={() => setHover(null)}
               className={cn("h-6 rounded-md text-[11px] tabular-nums transition-colors",
-                on ? "bg-accent font-semibold text-accent-ink" : within ? "bg-accent-soft text-accent" : n === 0 ? "text-faint/70 hover:bg-[var(--hover)]" : "text-muted hover:bg-[var(--hover)] hover:text-ink")}>
+                on ? "bg-accent font-semibold text-accent-ink" : within ? "bg-accent-soft text-accent" : n === 0 ? "text-faint hover:bg-[var(--hover)]" : "text-muted hover:bg-[var(--hover)] hover:text-ink")}>
               ’{String(y).slice(2)}
             </button>
           );

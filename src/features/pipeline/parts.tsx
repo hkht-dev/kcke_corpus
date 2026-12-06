@@ -223,7 +223,7 @@ export function Choice<T extends string>({ options, value, onChange, size = "md"
         return (
           <button key={o.value} type="button" role="radio" aria-checked={on} tabIndex={on ? 0 : -1} data-choice={o.value} title={o.title} onClick={() => onChange(o.value)}
             className={cn("tab min-h-11 shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring", size === "sm" ? "px-2.5 py-1 text-xs sm:min-h-7" : "px-3 py-1.5 sm:min-h-8")}>
-            {o.label}{o.count != null && <span className={cn("tabular-nums", on ? "opacity-80" : "text-faint")}>{o.count}</span>}
+            {o.label}{o.count != null && <span className={cn("tabular-nums", !on && "text-faint")}>{o.count}</span>}
           </button>
         );
       })}

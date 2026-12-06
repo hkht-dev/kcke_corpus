@@ -232,11 +232,13 @@ function Toolbar({ ex, slot, search = true, placeholder }: { ex: Explorer; slot?
       </div>
       {wide && slot && <div className="mt-2.5">{slot}</div>}
       <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted" aria-live="polite">
-        <span><span className="font-semibold tabular-nums text-ink">{nf(n)}</span> {n === 1 ? ex.meta.one : ex.meta.many}
-          {ex.exact
-            ? (narrowed ? <> of {nf(L.total)}</> : null)
-            : L.busy ? <> so far · reading {ex.shard ? "this domain" : "the other domains"}</>
-            : <> read so far, of {nf(L.total)}</>}</span>
+        {L.done === 0 && L.busy ? <span>Reading {ex.shard ? "this domain" : ex.needAll ? "the domains" : "the largest domain"}…</span> : (
+          <span><span className="font-semibold tabular-nums text-ink">{nf(n)}</span> {n === 1 ? ex.meta.one : ex.meta.many}
+            {ex.exact
+              ? (narrowed ? <> of {nf(L.total)}</> : null)
+              : L.busy ? <> so far · reading {ex.shard ? "this domain" : "the other domains"}</>
+              : <> read so far, of {nf(L.total)}</>}</span>
+        )}
         {ex.lensOn && (
           <span className="inline-flex flex-wrap items-center gap-x-1.5 rounded-xl bg-accent-soft/60 px-2 py-0.5 text-ink">
             Time lens {ex.lens.from?.slice(0, 7) ?? "…"} – {ex.lens.to?.slice(0, 7) ?? "…"}

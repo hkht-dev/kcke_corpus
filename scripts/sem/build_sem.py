@@ -979,7 +979,8 @@ def labels(U):
 #     "bt": { book code: book title }                  (only when a passage of a book is in the file)
 #     "r":  { work id: [n, score, n, score, …] } }     n = index into "u"; score = cosine × 255; nearest first
 #
-# A work without neighbours (a talk that holds no transcript) has no entry; a file without entries is not written.
+# A work without neighbours (a talk that holds no transcript) has no entry. The file of its group is written all the
+# same (without entries when no work of the group has any): a page never asks for a file that is not there.
 # ---------------------------------------------------------------------------------------------------------------------
 def label_units(L):
     """[(kind, row, part)] in unit order, decoded from labels.json (twin: buildUnits in src/features/sem/core.ts);
@@ -1119,9 +1120,11 @@ def rails(L, units, nb_of, leads):
         while e < n_units and units[e][0] == k and units[e][1] == row:
             e += 1
         pick = rail_pick(range(i, e), nb_of, wkey, kind_of)
+        # the file of a group is written even when none of its works has anything close: a page never asks for a file
+        # that is not there (a work without an entry in its file has no "Close in meaning")
+        name = rail_file(k, ids[k][row])
+        f = files.setdefault(name, dict(format=FORMAT, u=[], r={}))
         if pick:
-            name = rail_file(k, ids[k][row])
-            f = files.setdefault(name, dict(format=FORMAT, u=[], r={}))
             sl = slot.setdefault(name, {})
             flat = []
             for j, sc_ in pick:

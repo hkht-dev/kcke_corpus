@@ -18,6 +18,7 @@ import { fmtDate, to } from "@/lib/refs";
 import { Empty, ErrorState, Loading, Page, PageHeader, Stat, TabPanel, Tabs, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { CAT_GROUPS, catGroup } from "@/features/lectures/lib";
+import { recipientSlugs } from "@/features/letters/lib";
 import { placeJourneys } from "@/features/journeys/definitions";
 import { LensBanner, useLensFilter, type LensFilter } from "@/features/shell/TimeLens";
 import { ConstellationLink } from "@/features/letters/parts";
@@ -34,6 +35,17 @@ const lettersIn = (slug: string, y?: number, person?: string) => `${to.letters()
 /** The address of one stay on its place page. */
 const stayAt = (place: string, from: string) => `${to.place(place)}?stay=${from}`;
 const inkLink = "text-ink hover:text-accent hover:underline";
+/** Whom letters went to, most first. A letter counts for every person the letter index lists it under: the first-named
+    recipient today, each of them once the index names them all (`recipientSlugs`); `several` says which of the two. */
+function recipients(letters: LetterStub[], top: number) {
+  const who = new Map<string, { slug: string; name: string; n: number }>(); let several = false;
+  for (const l of letters) {
+    const to = recipientSlugs(l).filter(Boolean); if (to.length > 1) several = true;
+    for (const slug of to) { const e = who.get(slug); if (e) e.n++; else who.set(slug, { slug, name: slug === l.toSlug ? l.to : slug, n: 1 }); }
+  }
+  return { list: [...who.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).slice(0, top), several };
+}
+const countedBy = (several: boolean) => (several ? "A letter to several people is counted for each of them." : "Counted by the first-named recipient of each letter.");
 
 /* The guided journey of a place ("Śrīla Prabhupāda in …"): the journeys module says which places have one. Built once
    per data set — every place page asks the same question of the same three indexes. */
@@ -184,12 +196,11 @@ function StayPanel({ s, nth, total, place, talks, lets, also, personName, placeN
     const items: { d: string; id: string; talk?: LectureStub; letter?: LetterStub }[] = [...T.map((l) => ({ d: l.d!, id: l.id, talk: l })), ...L.map((l) => ({ d: l.d!, id: l.id, letter: l }))];
     items.sort((a, b) => a.d.localeCompare(b.d) || (a.talk ? 0 : 1) - (b.talk ? 0 : 1) || a.id.localeCompare(b.id));   // date order; on one day the talks, then the letters
     const kinds = new Map<string, number>(); for (const l of T) { const g = catGroup(l.cat); kinds.set(g, (kinds.get(g) ?? 0) + 1); }
-    const who = new Map<string, { slug: string; name: string; n: number }>();
-    for (const l of L) { if (!l.toSlug) continue; const e = who.get(l.toSlug); if (e) e.n++; else who.set(l.toSlug, { slug: l.toSlug, name: l.to, n: 1 }); }
+    const who = recipients(L, 3);
     return {
       items, T: T.length, L: L.length, recordDays: new Set(items.map((r) => r.d)).size,
       kinds: CAT_GROUPS.filter((g) => kinds.has(g)).map((g) => ({ g, n: kinds.get(g)! })),
-      who: [...who.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).slice(0, 3),
+      who: who.list, several: who.several,
     };
   }, [s, talks, lets]);
   const dt = "label mb-1", dd = "text-sm leading-relaxed text-muted";
@@ -219,7 +230,7 @@ function StayPanel({ s, nth, total, place, talks, lets, also, personName, placeN
         <div><dt className={dt}>Came from</dt><dd className={dd}>{leg(s.prev, true)}</dd></div>
         <div><dt className={dt}>Went on to</dt><dd className={dd}>{leg(s.next, false)}</dd></div>
         {d.kinds.length > 0 && <div><dt className={dt}>Spoken during this stay</dt><dd className={dd}>{d.kinds.map(({ g, n }, i) => <span key={g}>{i > 0 && " · "}{TALK_KIND_PLURAL[g]} <span className="tabular-nums text-ink">{nf(n)}</span></span>)}</dd></div>}
-        {d.who.length > 0 && <div><dt className={dt}>Letters went most often to</dt><dd className={dd}>{d.who.map((r, i) => <span key={r.slug}>{i > 0 && " · "}<Link to={to.person(r.slug)} className={inkLink}>{personName(r.slug, r.name)}</Link> <span className="tabular-nums">{nf(r.n)}</span></span>)}<span className="mt-1 block text-xs text-faint">Counted by the first-named recipient of each letter.</span></dd></div>}
+        {d.who.length > 0 && <div><dt className={dt}>Letters went most often to</dt><dd className={dd}>{d.who.map((r, i) => <span key={r.slug}>{i > 0 && " · "}<Link to={to.person(r.slug)} className={inkLink}>{personName(r.slug, r.name)}</Link> <span className="tabular-nums">{nf(r.n)}</span></span>)}<span className="mt-1 block text-xs text-faint">{countedBy(d.several)}</span></dd></div>}
       </dl>
       <div className="mt-4 flex flex-wrap gap-2">
         <Link to={s.href} className="btn btn-sm">{oneDay ? "Open this day" : "This stay on the timeline"}<ArrowRight aria-hidden className="size-3.5" /></Link>
@@ -266,12 +277,11 @@ export default function PlacePage() {
     type Rec = { d: string; talk?: LectureStub; letter?: LetterStub };
     const dated: Rec[] = [...allTalks.filter((l) => l.d).map((l) => ({ d: l.d!, talk: l })), ...allLets.filter((l) => l.d).map((l) => ({ d: l.d!, letter: l }))].sort((a, b) => a.d.localeCompare(b.d));
     const kinds = new Map<string, number>(); for (const l of allTalks) { const g = catGroup(l.cat); kinds.set(g, (kinds.get(g) ?? 0) + 1); }
-    const toWhom = new Map<string, { slug: string; name: string; n: number }>();
-    for (const l of allLets) { if (!l.toSlug) continue; const e = toWhom.get(l.toSlug); if (e) e.n++; else toWhom.set(l.toSlug, { slug: l.toSlug, name: l.to, n: 1 }); }
+    const toWhom = recipients(allLets, 5);
     return {
       years, withRecord: byYear.size, undated, busiest, first: dated[0] ?? null, last: dated[dated.length - 1] ?? null, datedDays: [...new Set(dated.map((r) => r.d))],
       kinds: CAT_GROUPS.filter((g) => kinds.has(g)).map((g) => ({ g, n: kinds.get(g)! })),
-      toWhom: [...toWhom.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).slice(0, 5),
+      toWhom: toWhom.list, several: toWhom.several,
     };
   }, [allTalks, allLets]);
   const names = useMemo(() => new Map((people.data ?? []).map((p) => [p.slug, p.name])), [people.data]);
@@ -357,11 +367,11 @@ export default function PlacePage() {
             {sameCountry > 0 && <>{first && last && " "}They are filed under the country only: no town is named. <Link to={`${to.places()}?q=${encodeURIComponent(place.country)}&by=country`} className="text-accent underline-offset-4 hover:underline">{plural(sameCountry, "place")} in {place.country}</Link> {sameCountry === 1 ? "has a page" : "have pages"} of {sameCountry === 1 ? "its" : "their"} own.</>}
           </>
         ) : undefined}
-        actions={<>
+        actions={<div className="flex flex-wrap items-center gap-2">
           <ConstellationLink kind="place" id={place.slug} button>Constellation<span className="sr-only">: everything tied to {place.name}</span></ConstellationLink>
           {journey && <Link to={to.journey(journey)} className="btn btn-sm" title={`Guided journey: ${journeyTitle}`}><Route aria-hidden className="size-4" />Guided journey<span className="sr-only">: {journeyTitle}</span></Link>}
           <BookmarkButton kind="place" id={place.slug} title={place.name} href={to.place(place.slug)} />
-        </>} />
+        </div>} />
 
       {error ? <ErrorState error={error} /> : loading ? <Loading /> : (
         <>
@@ -396,7 +406,7 @@ export default function PlacePage() {
               {busiest && profile.withRecord > 1 && <div><dt className={dt}>Busiest year</dt><dd className={dd}><Link to={`${to.timeline()}?${yearSpan(busiest.y)}`} className={cn("font-medium", inkLink)}>{busiest.y}</Link><br />{talksAndLetters(busiest.T, busiest.L)}</dd></div>}
               {stay.longest && <div><dt className={dt}>Longest stay</dt><dd className={dd}><Link to={stayAt(place.slug, stay.longest.from)} preventScrollReset onClick={() => { byHand.current = true; }} className={cn("font-medium", inkLink)}>{fmtRange(stay.longest.from, stay.longest.to)}</Link><br />{plural(stay.longest.days, "day")}{stay.rows.length > 1 ? ` · one of ${nf(stay.rows.length)} stays` : ""}</dd></div>}
               {profile.kinds.length > 0 && <div><dt className={dt}>Talks given here</dt><dd className={dd}>{profile.kinds.map(({ g, n }, i) => <span key={g}>{i > 0 && " · "}<Link to={talksIn(place.slug, undefined, g)} className={inkLink}>{TALK_KIND_PLURAL[g]}</Link> <span className="tabular-nums">{nf(n)}</span></span>)}</dd></div>}
-              {profile.toWhom.length > 0 && <div><dt className={dt}>Letters from here went most often to</dt><dd className={dd}>{profile.toWhom.map((r, i) => <span key={r.slug}>{i > 0 && " · "}<Link to={lettersIn(place.slug, undefined, r.slug)} className={inkLink}>{names.get(r.slug) ?? r.name}</Link> <span className="tabular-nums">{nf(r.n)}</span></span>)}<span className="mt-1 block text-xs text-faint">Counted by the first-named recipient of each letter.</span></dd></div>}
+              {profile.toWhom.length > 0 && <div><dt className={dt}>Letters from here went most often to</dt><dd className={dd}>{profile.toWhom.map((r, i) => <span key={r.slug}>{i > 0 && " · "}<Link to={lettersIn(place.slug, undefined, r.slug)} className={inkLink}>{names.get(r.slug) ?? r.name}</Link> <span className="tabular-nums">{nf(r.n)}</span></span>)}<span className="mt-1 block text-xs text-faint">{countedBy(profile.several)}</span></dd></div>}
               {stay.from.length > 0 && <div><dt className={dt}>Came here from</dt><dd className={dd}>{placeLinks(stay.from)}</dd></div>}
               {stay.on.length > 0 && <div><dt className={dt}>Went on to</dt><dd className={dd}>{placeLinks(stay.on)}</dd></div>}
             </dl>

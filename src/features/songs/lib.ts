@@ -143,9 +143,9 @@ export const hasSiteName = (aid: string | null | undefined) => !!aid && aid in S
 /** The grades of the source's authority profiles, in plain words (the code itself stays in the badge beside them).
  *  A grade that is not in these tables is shown as the source writes it, underscores as blanks. */
 const WEIGHT_WORDS: Record<string, string> = {
-  primary_composition: "A composition of Śrīla Prabhupāda himself",
+  primary_composition: "A primary source: his own composition",
   sastra_through_prabhupada_context: "Scripture, to be read in the context Śrīla Prabhupāda gives",
-  acharya_reference_expert_review: "The words of an ācārya: a reference, for expert review",
+  acharya_reference_expert_review: "The words of an ācārya: a reference, subject to expert review",
   comparative_reference: "A reference for comparison",
   devotional_cultural_support: "Devotional poetry: a cultural support",
   secondary_explanatory: "A secondary, explanatory source",
@@ -153,14 +153,14 @@ const WEIGHT_WORDS: Record<string, string> = {
   reference_only_author_unidentified: "For reference only: the author is named but not identified",
   reference_only: "For reference only",
 };
-const VERIFICATION_WORDS: Record<string, string> = {
-  verified: "the attribution is verified",
-  unverified: "the attribution is not verified yet",
-  needs_source_check: "the attribution still needs a check against the source",
+const STATUS_WORDS: Record<string, string> = {
+  verified: "verified",
+  unverified: "not yet verified",
+  needs_source_check: "still to be checked against the source",
 };
 const plain = (table: Record<string, string>, code: string | undefined | null) => (code ? table[code] ?? code.replace(/_/g, " ").trim() : "");
 export const weightWords = (code: string | undefined | null) => plain(WEIGHT_WORDS, code);
-export const verificationWords = (code: string | undefined | null) => plain(VERIFICATION_WORDS, code);
+export const statusWords = (code: string | undefined | null) => plain(STATUS_WORDS, code);
 
 /** "term—gloss; term—gloss" → pairs. Kept for callers of the first songs page; the page itself uses wfwParts (./parse). */
 export function wordPairs(wfw: string): [string, string | null][] {

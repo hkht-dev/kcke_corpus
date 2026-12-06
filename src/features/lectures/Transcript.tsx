@@ -6,7 +6,7 @@ import { CITE_RE, citeToId, verseLabel } from "@/lib/refs";
 import { cn } from "@/lib/cn";
 import { nf } from "@/components/ui";
 import type { RawSegment } from "@/lib/types";
-import { VERSE_CHIP, nameKey, readTime, segAnchor, stemRef, type Block, type RefResolver, type Turn, type Voice } from "./lib";
+import { UNMARKED_VOICE, VERSE_CHIP, nameKey, readTime, segAnchor, stemRef, type Block, type RefResolver, type Turn, type Voice } from "./lib";
 
 /** Pill styling for a <VerseRef> (its own base utilities would otherwise win over the `.chip` component class). */
 export { VERSE_CHIP };
@@ -16,7 +16,24 @@ export const RefContext = createContext<RefResolver>(stemRef);
 
 const BRACKET = /(\[[^[\]\n]{1,140}\])/g;
 const TIME = /^\d{1,2}:\d{2}(?::\d{2})?$/;
-const firstCite = (plain: string) => [...plain.matchAll(CITE_RE)][0];
+const unbracket = (s: string) => s.replace(/^\[/, "").replace(/\]\.?$/, "").trim();
+
+/* The language of a quoted passage, for screen readers (WCAG 3.1.2): a verse in transliteration is read with Sanskrit
+   rules, not English ones. Single terms and names inside an English sentence are left alone. */
+const IAST_LETTER = /[āīūṛṝḷṅñṭḍṇśṣḥṁ]/i;
+const ENGLISH_WORD = /\b(?:the|and|of|is|are|in|that|this|you|it|we|for|not|with|was|have|there|by|on|they|his|be|as|at|or|from|what|all|will|my|your|means?|because|but|if|so)\b/gi;
+export function passageLang(text: string): string | undefined {
+  const plain = text.replace(/\[[^\]]*\]/g, " ").replace(/[*_"“”]/g, "");
+  const letters = plain.match(/\p{L}/gu)?.length ?? 0;
+  if (!letters) return undefined;
+  const bengali = plain.match(/[\u0980-\u09FF]/g)?.length ?? 0, devanagari = plain.match(/[\u0900-\u097F]/g)?.length ?? 0;
+  if (bengali * 2 > letters) return "bn";
+  if (devanagari * 2 > letters) return "hi";
+  const words = plain.match(/[\p{L}\p{M}'’-]+/gu) ?? [];
+  if (words.length < 4 || !IAST_LETTER.test(plain)) return undefined;
+  const english = plain.match(ENGLISH_WORD)?.length ?? 0;
+  return english >= 2 && english * 7 > words.length ? undefined : "sa-Latn";
+}
 
 /** An emphasis pair; any other asterisk in a transcript is an orphan of the source's markup and is not shown. */
 const EMPH = /(\*\*[^*]+\*\*|\*[^*\n]+\*)/;
@@ -30,14 +47,16 @@ function Md({ text }: { text: string }) {
   if (!s.includes("*")) return <Inline text={s} />;
   // An emphasised run with a number in it ("*Bg 4.3*", "**SB 1.2.6**") is set apart, so the citation inside it is linked
   // within the emphasis instead of leaving its stars on the page. Title-only runs ("*Bg* 2.13") stay in the text, where
-  // <Inline> reads them together with the number that follows.
+  // <Inline> reads them together with the number that follows. A quoted passage in transliteration ("*sarva-dharmān
+  // parityajya mām ekaṁ śaraṇaṁ vraja*") is set apart too, to carry its language.
   const out: ReactNode[] = []; let last = 0, k = 0;
   for (const m of s.matchAll(EMPH_ALL)) {
     const run = m[0];
-    if (!/\d/.test(run)) continue;
+    const lang = passageLang(run);
+    if (!/\d/.test(run) && !lang) continue;
     const at = m.index ?? 0, bold = run.startsWith("**"), inner = run.slice(bold ? 2 : 1, bold ? -2 : -1);
     if (at > last) out.push(<Inline key={k++} text={s.slice(last, at)} />);
-    out.push(bold ? <strong key={k++}><Inline text={inner} /></strong> : <em key={k++}><Inline text={inner} /></em>);
+    out.push(bold ? <strong key={k++} lang={lang}><Inline text={inner} /></strong> : <em key={k++} lang={lang}><Inline text={inner} /></em>);
     last = at + run.length;
   }
   if (!out.length) return <Inline text={s} />;
@@ -57,9 +76,10 @@ export function TalkInline({ text }: { text: string }) {
         if (i % 2 === 1) {
           const inner = part.slice(1, -1).trim();
           const plain = inner.replace(/\*/g, "").replace(/\s+/g, " ");
-          const m = firstCite(plain);
-          if (m) return <VerseRef key={i} id={resolve(citeToId(m))} className="mx-0.5 whitespace-nowrap rounded-md bg-accent-soft px-1.5 py-px font-sans text-[0.72em] font-medium not-italic text-accent no-underline hover:underline">{plain}</VerseRef>;
-          if (TIME.test(plain)) return <span key={i} className="mx-1 rounded bg-raised px-1.5 py-px font-sans text-[0.68em] not-italic tabular-nums text-faint" title="Position in the recording">{plain}</span>;
+          const cites = [...plain.matchAll(CITE_RE)];
+          if (cites.length === 1) return <VerseRef key={i} id={resolve(citeToId(cites[0]))} className={cn("mx-0.5 whitespace-nowrap", CITE_CHIP, "no-underline hover:underline")}>[{plain}]</VerseRef>;
+          if (cites.length > 1) return <span key={i} className={cn("mx-0.5", CITE_CHIP)}>[<CiteLinks plain={plain} cites={cites} resolve={resolve} />]</span>;
+          if (TIME.test(plain)) return <span key={i} className="mx-1 rounded bg-raised px-1.5 py-px font-sans text-[0.68em] not-italic tabular-nums text-faint" title="Position in the recording">[{plain}]</span>;
           return <span key={i} className="font-sans text-[0.78em] italic text-faint">[<Md text={inner} />]</span>;
         }
         if (!part) return null;
@@ -74,13 +94,28 @@ export function TalkInline({ text }: { text: string }) {
   );
 }
 
+const CITE_CHIP = "rounded-md bg-accent-soft px-1.5 py-px font-sans text-[0.72em] font-medium not-italic text-accent";
+/** A bracket that holds more than one reference ("[SB 4.8.41, Cc. Ādi 1.90]"): each opens its own verse. */
+function CiteLinks({ plain, cites, resolve }: { plain: string; cites: RegExpMatchArray[]; resolve: RefResolver }) {
+  const out: ReactNode[] = []; let last = 0;
+  cites.forEach((m, k) => {
+    const at = m.index ?? 0;
+    if (at > last) out.push(plain.slice(last, at));
+    out.push(<VerseRef key={k} id={resolve(citeToId(m))} className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">{m[0]}</VerseRef>);
+    last = at + m[0].length;
+  });
+  if (last < plain.length) out.push(plain.slice(last));
+  return <>{out}</>;
+}
+
+/** The reference the transcript sets under a verse, with its brackets ("[Bg. 18.44]"). */
 function CiteTag({ cite }: { cite: string }) {
   const resolve = useContext(RefContext);
   const plain = cite.replace(/\*/g, "").replace(/\s+/g, " ");
-  const m = firstCite(plain);
-  return m
-    ? <VerseRef id={resolve(citeToId(m))} className="font-sans text-xs font-medium not-italic text-accent">{plain}</VerseRef>
-    : <span className="font-sans text-xs not-italic text-muted"><Md text={cite} /></span>;
+  const cites = [...plain.matchAll(CITE_RE)];
+  if (cites.length === 1) return <VerseRef id={resolve(citeToId(cites[0]))} className="font-sans text-xs font-medium not-italic text-accent">{plain}</VerseRef>;
+  if (cites.length > 1) return <span className="font-sans text-xs font-medium not-italic text-muted"><CiteLinks plain={plain} cites={cites} resolve={resolve} /></span>;
+  return <span className="font-sans text-xs not-italic text-muted"><Md text={cite} /></span>;
 }
 
 function BlockView({ b }: { b: Block }) {
@@ -88,7 +123,7 @@ function BlockView({ b }: { b: Block }) {
     case "verse":
       return (
         <figure className="my-5 overflow-hidden rounded-2xl border border-verses/25 bg-verses/[0.07] px-5 py-4 sm:px-6">
-          <div className="font-serif text-[1.02em] italic leading-[1.7] text-ink">
+          <div lang={passageLang(b.lines.join(" "))} className="font-serif text-[1.02em] italic leading-[1.7] text-ink">
             {b.lines.map((l, i) => <div key={i} className="pl-5 -indent-5"><TalkInline text={l} /></div>)}
           </div>
           {b.cite && <figcaption className="mt-2.5 flex items-center gap-2"><span className="h-px w-6 bg-verses/50" /><CiteTag cite={b.cite} /></figcaption>}
@@ -98,21 +133,23 @@ function BlockView({ b }: { b: Block }) {
       return (
         <blockquote className="my-4 border-l-2 border-accent/50 pl-4 text-[0.94em] leading-[1.65] text-muted">
           <div data-nofind className="label mb-0.5">Translation</div>
-          {b.text.split(/\n{2,}/).map((p, i) => <p key={i} className="!mb-2 last:!mb-0"><TalkInline text={p.replace(/\n/g, " ")} /></p>)}
+          {b.text.split(/\n{2,}/).map((p, i) => <p key={i} lang={paraLang(p)} className="!mb-2 last:!mb-0"><TalkInline text={p.replace(/\n/g, " ")} /></p>)}
         </blockquote>
       );
     case "note":
       return (
         <div className="my-4 flex items-center gap-3 font-sans text-xs italic text-faint" role="note">
           <span className="h-px flex-1 bg-line" />
-          {TIME.test(b.text) ? <span className="not-italic tabular-nums">{b.text}</span> : <span><Md text={b.text} /></span>}
+          {TIME.test(unbracket(b.text)) ? <span className="not-italic tabular-nums">{b.text}</span> : <span><Md text={b.text} /></span>}
           <span className="h-px flex-1 bg-line" />
         </div>
       );
     default:
-      return <p><TalkInline text={b.text} /></p>;
+      return <p lang={paraLang(b.text)}><TalkInline text={b.text} /></p>;
   }
 }
+/** A whole paragraph in another script (the Hindi transcripts) carries its language; an English one carries none. */
+const paraLang = (text: string) => (/[\u0900-\u09FF]/.test(text) ? passageLang(text) : undefined);
 
 /** The name of a speaker as the page shows it (the transcripts write "Prabhupāda"). */
 export const voiceName = (v: Pick<Voice, "name" | "isP">) => (v.isP ? P_NAME : v.name);

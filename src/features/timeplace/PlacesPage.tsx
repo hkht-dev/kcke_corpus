@@ -37,11 +37,17 @@ export default function PlacesPage() {
   const lens = useLensFilter();
   const { tallies, isLoading: counting, error: countError } = usePlaceTallies(lens);
   const [sp, setSp] = useSearchParams();
-  const patch = (next: Record<string, string | null>) => setSp((prev) => {
-    const n = new URLSearchParams(prev);
+  /* `want` is what the address holds or is about to hold. Two writes can come in one moment — leaving the field writes
+     the filter, and the click that made it leave writes the sort — and the router gives both the same old address to
+     start from: each write therefore starts from the one before it, or the second would undo the first. */
+  const want = useRef(sp);
+  useEffect(() => { want.current = sp; }, [sp]);
+  const patch = (next: Record<string, string | null>) => {
+    const n = new URLSearchParams(want.current);
     for (const [k, v] of Object.entries(next)) { if (v == null || v === "") n.delete(k); else n.set(k, v); }
-    return n;
-  }, { replace: true, preventScrollReset: true });
+    want.current = n;
+    setSp(n, { replace: true, preventScrollReset: true });
+  };
   /* the filter: what is typed narrows the list at once; the address follows after a short pause, and at once when the field is left */
   const urlQ = sp.get("q") ?? "";
   const [q, setQ] = useState(urlQ);

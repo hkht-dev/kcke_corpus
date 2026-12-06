@@ -22,9 +22,14 @@ function topRounded(x: number, y: number, w: number, h: number, r: number): stri
 export function YearStack({ years, yes, no, year, ans, onYear, height = 216 }: {
   years: number[]; yes: number[]; no: number[]; year: number | null; ans: 0 | 1 | null; onYear: (y: number) => void; height?: number;
 }) {
-  const [ref, { w }] = useSize<HTMLDivElement>();
+  const [ref, { w: ow }] = useSize<HTMLDivElement>();
   const { tip, bind } = useTip();
-  const M = { top: 8, right: 2, bottom: 24, left: 40 };
+  // a narrow card (a phone): no margin for the scale — its figures stand inside the plot, at the right-hand end of their
+  // lines — so that every column, which is a button, is at least 24 px wide (WCAG 2.5.8; review findings A5b-26, A9b-13);
+  // where even that is not enough (twelve years on a 320 px screen) the chart is wider than its card and scrolls sideways
+  const inside = ow > 0 && ow < 420;
+  const M = { top: 8, right: inside ? 0 : 2, bottom: 24, left: inside ? 0 : 40 };
+  const w = inside ? Math.max(ow, years.length * 24) : ow;
   const iw = Math.max(0, w - M.left - M.right), ih = height - M.top - M.bottom;
   const top = Math.max(1, ...years.map((_, i) => yes[i] + no[i]));
   const y = useMemo(() => scaleLinear().domain([0, top]).nice(4).range([ih, 0]), [top, ih]);
@@ -34,15 +39,15 @@ export function YearStack({ years, yes, no, year, ans, onYear, height = 216 }: {
   const longYear = band >= 40;
 
   return (
-    <div ref={ref} className="relative" style={{ height }}>
+    <div ref={ref} className={cn("relative", w > ow && "scrollbar-thin overflow-x-auto overflow-y-hidden")} style={{ height: w > ow ? height + 10 : height }}>
       {w > 0 && (
-        <>
+        <div className="relative" style={{ width: w, height }}>
           <svg aria-hidden width={w} height={height} className="absolute inset-0 block">
             <g transform={`translate(${M.left},${M.top})`}>
               {ticks.map((v) => (
                 <g key={v} transform={`translate(0,${y(v)})`}>
                   <line x2={iw} stroke="var(--line)" strokeWidth={1} />
-                  <text x={-8} dy="0.32em" textAnchor="end" fontSize={11} fill="var(--muted)" className="tabular-nums">{nf(v)}</text>
+                  {!inside && <text x={-8} dy="0.32em" textAnchor="end" fontSize={11} fill="var(--muted)" className="tabular-nums">{nf(v)}</text>}
                 </g>
               ))}
               {years.map((yr, i) => {
@@ -69,6 +74,10 @@ export function YearStack({ years, yes, no, year, ans, onYear, height = 216 }: {
                 );
               })}
               <line x2={iw} y1={ih} y2={ih} stroke="var(--line-strong)" strokeWidth={1} />
+              {/* the scale inside the plot, drawn last and with a rim in the surface colour, so that it reads over a column too */}
+              {inside && ticks.filter((v) => v > 0).map((v) => (
+                <text key={v} x={iw - 3} y={y(v) - 4} textAnchor="end" fontSize={11} fill="var(--muted)" stroke="var(--surface)" strokeWidth={3} strokeLinejoin="round" paintOrder="stroke" className="tabular-nums">{nf(v)}</text>
+              ))}
             </g>
           </svg>
           {/* the marks as buttons: one column per year, laid over the drawing */}
@@ -91,7 +100,7 @@ export function YearStack({ years, yes, no, year, ans, onYear, height = 216 }: {
               );
             })}
           </div>
-        </>
+        </div>
       )}
       <Tip tip={tip} />
     </div>

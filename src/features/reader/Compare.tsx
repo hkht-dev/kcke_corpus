@@ -18,6 +18,7 @@ import { cn } from "@/lib/cn";
 import { btn, Segmented, SourceLink } from "./bits";
 import { BodySkeleton, TextSkeleton } from "./skeleton";
 import { fullLabel, parseId, sameVerse, useDocTitle } from "./lib";
+import { dropLoneAsterisk } from "./wordforword";
 
 interface Option { id: string; stub: LectureStub; segs: number[]; topical: boolean }
 const SLOTS = ["a", "b", "c"] as const;
@@ -114,7 +115,7 @@ export default function Compare() {
       {verse.data && (
         <figure className="card mx-auto mb-8 max-w-3xl p-5 text-center sm:p-7">
           <div lang="sa-Latn" className="whitespace-pre-line font-serif text-lg italic leading-relaxed text-muted">{(verse.data.verse_text_iast || verse.data.verse_text || "").replace(/\n{2,}/g, "\n")}</div>
-          <figcaption className="mt-4 text-pretty font-serif text-lg font-semibold leading-snug text-ink"><Inline text={verse.data.translation} /></figcaption>
+          <figcaption className="mt-4 text-pretty font-serif text-lg font-semibold leading-snug text-ink"><Inline text={dropLoneAsterisk(verse.data.translation)} /></figcaption>
           <Link to={to.verse(id)} className="mt-3 inline-flex items-center gap-1 text-sm text-accent hover:underline max-sm:min-h-11">Open {label}<ArrowUpRight className="size-3.5" aria-hidden /></Link>
         </figure>
       )}

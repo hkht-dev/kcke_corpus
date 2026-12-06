@@ -39,7 +39,9 @@ export function KnowledgeSlot({ kind, id, className }: { kind: KgKind; id: strin
     () => undefined,
   );
   const settled = status === "success" || status === "error";
-  return <div data-kg-slot className={cn(className, settled ? "empty:hidden" : "min-h-[4.75rem] sm:min-h-[3.75rem]")}><KnowledgePanel kind={kind} id={id} /></div>;
+  // the bar's own height (BAR in src/features/kg/panel/KnowledgePanel.tsx, plus its border): 95 px on a phone — the name,
+  // the AI notice and a summary of up to two lines — and 60 px from 640 px. Change the two together.
+  return <div data-kg-slot className={cn(className, settled ? "empty:hidden" : "min-h-[5.9375rem] sm:min-h-[3.75rem]")}><KnowledgePanel kind={kind} id={id} /></div>;
 }
 /** Inline "has a knowledge layer" marker for list rows (kg feature). Not a link; fetches only once the row rests near the viewport. */
 export const KnowledgeBadge = ({ kind, id, className }: { kind: KgKind; id: string; className?: string }) => guard(`kb:${kind}:${id}`, <KnowledgeBadgeLazy kind={kind} id={id} className={className} />);

@@ -130,11 +130,13 @@ export default [
       const RAIL = "main [data-close-in-meaning]";
       const sem = [];
       page.on("response", (r) => { const u = new URL(r.url()); if (u.pathname.includes("/index/sem/")) sem.push({ path: u.pathname.replace(/^.*\/index\/sem\//, ""), status: r.status(), bytes: Number(r.headers()["content-length"] ?? 0) }); });
+      // the rail loads nothing until it comes near the window, and the page above it may still be growing: go to it
+      const toRail = () => page.evaluate((sel) => document.querySelector(sel)?.scrollIntoView({ block: "center" }), RAIL);
       const openRail = async (route) => {
         sem.length = 0;
         await t.go(route);
-        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-        await page.locator(`${RAIL} a[data-nb]`).first().waitFor({ timeout: 30_000 });
+        await page.locator(RAIL).first().waitFor({ state: "attached", timeout: 30_000 });
+        await until(async () => { await toRail(); return (await page.locator(`${RAIL} a[data-nb]`).count()) > 0; }, `the passages of “Close in meaning” on ${route}`, { timeout: 30_000, every: 250 });
       };
       const v = t.need("verse");
       await openRail(`/verse/${v.id}`);
@@ -159,10 +161,12 @@ export default [
       const bare = talks.find((l) => !l.dupOf && !railOf("talk", l.id));
       if (bare) {
         t.step(`a talk that holds no transcript (${bare.id})`);
+        sem.length = 0;
         await t.go(`/lectures/${encodeURIComponent(bare.id)}`);
-        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-        await page.waitForTimeout(2500);
-        t.expect((await page.locator(RAIL).count()) === 0, "no “Close in meaning” block on a talk without a transcript", await page.locator(RAIL).count(), "scripts/sem/build_sem.py");
+        // the block is there (a placeholder) until it has come near the window and found that it has nothing to show
+        await until(async () => { await toRail(); return (await page.locator(RAIL).count()) === 0; },
+          "no “Close in meaning” block on a talk without a transcript", { timeout: 20_000, every: 300 });
+        t.expect(sem.length === 1 && sem[0].status === 200 && /^rail\/t\//.test(sem[0].path), "one request, the talk's rail file, and it is there (no failed request)", sem.map((x) => `${x.status} ${x.path}`).join(" "), "scripts/sem/build_sem.py");
       } else t.warn("every talk has a rail: the talk without a transcript was not checked");
 
       // a letter whose rail lists a letter without a date: its second line says so

@@ -1,6 +1,7 @@
 /* /knowledge/asked — the Question atlas: every question put to Śrīla Prabhupāda in the recorded talks, as the
-   extraction found them. Five small charts that are also filters, and a virtualised list that links every item to its
-   exchange in the transcript. The wording and the answer points are machine-written notes, never quotations. */
+   knowledge layer lists them. Five small charts that are also filters, and a virtualised list that links every item to
+   its exchange in the transcript. The wording and the answer points are the extraction's notes, never quotations.
+   How they were made is said by <KgNotice/> alone (design ruling R8): no second description of the method here. */
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
@@ -10,6 +11,7 @@ import { to } from "@/lib/refs";
 import { kgTo, useKgAskedAll, useKgAskedIndex, type KgAskedIndex } from "@/lib/kg";
 import { Empty, ErrorState, Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { KgNotice } from "@/features/kg/KgNotice";
+import { QuestionSwitch } from "@/features/lectures/QuestionSwitch";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { CAT_GROUPS, TALK_KIND_COLOR, catGroup } from "@/features/lectures/lib";
 import { Tally } from "@/features/letters/parts";
@@ -124,7 +126,8 @@ export default function AskedPage() {
   const remove = (key: FilterKey) => { if (key === "q") dropText(); set({ [key]: null }); };
   const clearAll = () => { dropText(); set({ y: null, type: null, cat: null, tag: null, who: null, ans: null, q: null }); };
 
-  // the kind of question and the asker are only in the year files: read them once one of their charts is near, or a filter needs them
+  // the kind of question and the asker: two columns of the table when the generator has written them (nothing more is
+  // read); otherwise they are only in the year files, which are read once one of their charts is near or a filter needs them
   const [near, setNear] = useState(false);
   const onNear = useCallback(() => setNear(true), []);
   const facets = useFacets(all.data, index.data, near || !!filters.type || !!filters.who);
@@ -139,14 +142,24 @@ export default function AskedPage() {
     <>
       <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Question atlas" }]} eyebrow="Knowledge layer" title="Question atlas"
         lede={index.data
-          ? <>The questions put to Śrīla Prabhupāda in the recorded talks, {yearSpan(index.data)}: {nf(index.data.total)} questions from {nf(index.data.talks)} talks, found by a machine reading the transcripts. The wording of each question and the points of each answer are its notes, not quotations — use the charts to narrow the list, then read the exchange itself in the talk.</>
-          : <>The questions put to Śrīla Prabhupāda in the recorded talks, found by a machine reading the transcripts. The wording of each question and the points of each answer are its notes, not quotations.</>}
+          ? <>The questions put to Śrīla Prabhupāda in the recorded talks, {yearSpan(index.data)}: {nf(index.data.total)} questions from {nf(index.data.talks)} talks, as the knowledge layer lists them. The wording of each question and the points of each answer are notes, not quotations, and the list also holds some questions he himself put to those present — use the charts to narrow the list, then read the exchange itself in the talk.</>
+          : <>The questions put to Śrīla Prabhupāda in the recorded talks, as the knowledge layer lists them. The wording of each question and the points of each answer are notes, not quotations.</>}
         actions={<Link to={to.qa()} className="btn max-sm:h-11"><MessageCircleQuestion aria-hidden className="size-4" />Q&A in the speakers’ words</Link>} />
       <KgNotice className="mb-6" />
+      {/* the three lists of questions, told apart; year, kind of talk, person and search words go along (talks-ui, A10b-16) */}
+      <QuestionSwitch here="atlas" carry={{ y: filters.y, q: filters.q, cat: filters.cat, who: filters.who }} className="mb-6" />
     </>
   );
 
-  if (index.isError) return <Page wide className="pb-14">{head}<KgPreparing what="The Question atlas" /></Page>;
+  // "being prepared" only when the file is not there; any other failure is a failure and can be tried again (review finding A9a-14)
+  if (index.isError) {
+    return (
+      <Page wide className="pb-14">{head}
+        {/^404\b/.test(String((index.error as Error | null)?.message ?? "")) ? <KgPreparing what="The Question atlas" />
+          : <ErrorState error={index.error} title="The Question atlas could not be opened." onRetry={() => void index.refetch()} />}
+      </Page>
+    );
+  }
   if (!index.data) return <Page wide className="pb-14">{head}<Loading label="Gathering the questions…" /></Page>;
   const ix = index.data;
 
@@ -173,10 +186,11 @@ export default function AskedPage() {
             <span className="sr-only">Search the wording of the questions</span>
             <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-faint" />
             <input type="search" value={text} onChange={(e) => onText(e.target.value)} placeholder="Search the wording: “soul”, “krsna”, “why”…" autoComplete="off" spellCheck={false}
-              className="h-10 w-full rounded-full border border-line bg-surface pl-10 pr-9 text-sm text-ink placeholder:text-faint focus:border-accent focus:outline-none max-sm:h-11 [&::-webkit-search-cancel-button]:hidden" />
-            {text && <button type="button" aria-label="Clear the search" onClick={() => { dropText(); set({ q: null }, true); }} className="absolute right-1.5 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink"><X className="size-3.5" /></button>}
+              className="h-10 w-full rounded-full border border-line bg-surface pl-10 pr-9 text-sm text-ink placeholder:text-faint focus:border-accent focus:outline-none max-sm:h-11 max-sm:pr-11 [&::-webkit-search-cancel-button]:hidden" />
+            {/* 44 × 44 px on a phone (design rule R12), 32 px beside a pointer */}
+            {text && <button type="button" aria-label="Clear the search" onClick={() => { dropText(); set({ q: null }, true); }} className="absolute right-0 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink sm:right-1.5 sm:size-8"><X className="size-3.5" /></button>}
           </label>
-          <label className="flex h-10 shrink-0 items-center rounded-full border border-line bg-surface px-3 text-sm text-ink max-sm:h-11">
+          <label className="flex h-10 shrink-0 items-center rounded-full border border-line bg-surface px-3 text-sm text-ink focus-within:border-accent has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring max-sm:h-11">
             <span className="sr-only">Order of the list</span>
             <select value={filters.sort} onChange={(e) => set({ sort: e.target.value === "date" ? null : e.target.value })} className="h-full bg-transparent text-sm text-ink focus:outline-none">
               <option value="date" className="bg-surface text-ink">Oldest first</option><option value="-date" className="bg-surface text-ink">Newest first</option>
@@ -190,6 +204,8 @@ export default function AskedPage() {
       </div>
 
       <div className="mt-4">
+        {/* the notice once more where the answer points are, a long way below the head of the page (R8: this wording only) */}
+        {!all.isError && res && !res.counts.pending && total > 0 && <KgNotice compact className="mb-3 w-fit" />}
         {all.isError ? null
           : !res ? <Loading label="Loading the questions…" />
           : res.counts.pending ? (facets.error
@@ -280,8 +296,19 @@ function Atlas({ ix, counts, filters, facets, lensOn, toggle, desktop, chart, se
   const needTypes = typeSeen && narrowed;
   useEffect(() => { if (whoSeen || needTypes) onNear(); }, [whoSeen, needTypes, onNear]);
 
+  /* on a phone the columns of the year chart are narrower than a finger: the same choice as a 44 px control (design rule R12) */
+  const pickYear = (v: string) => { if (v) toggle("y", v, null); else if (filters.y != null) toggle("y", String(filters.y), String(filters.y)); };
+  const yearSelect = desktop ? undefined : (
+    <label className="flex h-11 items-center rounded-full border border-line bg-surface px-3 text-sm text-ink">
+      <span className="sr-only">Show only the questions of one year</span>
+      <select value={filters.y ?? ""} onChange={(e) => pickYear(e.target.value)} className="h-full bg-transparent text-sm text-ink focus:outline-none">
+        <option value="" className="bg-surface text-ink">All years</option>
+        {counts.years.map((yr, i) => <option key={yr} value={yr} className="bg-surface text-ink">{yr} · {nf(counts.yearYes[i] + counts.yearNo[i])}</option>)}
+      </select>
+    </label>
+  );
   const year = (
-    <ChartCard title="Questions per year" unit="Questions asked in the talks of each year; the outlined part has no answer point extracted" className="md:col-span-2 lg:col-span-1">
+    <ChartCard title="Questions per year" unit="Questions asked in the talks of each year; the outlined part has no answer point extracted" actions={yearSelect} className="md:col-span-2 lg:col-span-1">
       <YearStack years={counts.years} yes={counts.yearYes} no={counts.yearNo} year={filters.y} ans={filters.ans} onYear={(y) => toggle("y", String(y), filters.y == null ? null : String(filters.y))} height={desktop ? 224 : 200} />
       <AnswerLegend yes={counts.yes} no={counts.no} ans={filters.ans} onAns={(v) => toggle("ans", String(v), filters.ans == null ? null : String(filters.ans))} />
     </ChartCard>

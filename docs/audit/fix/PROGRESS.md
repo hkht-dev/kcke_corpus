@@ -1,8 +1,8 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 05:26 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 05:36 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 20 fixed, 2 partly, 0 need the owner, 0 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 708 open (20 closed, 2 %).**
+**730 findings: 33 fixed, 4 partly, 0 need the owner, 0 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 693 open (33 closed, 4 %).**
 
 ## By severity
 
@@ -10,9 +10,9 @@ Written by `scripts/audit/progress.py` at 2026-12-06 05:26 UTC. Source: `docs/au
 |---|---|---|---|---|---|---|---|---|---|
 | critical | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
 | high | 19 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 16 |
-| medium | 243 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 232 |
-| low | 318 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 310 |
-| upgrade ideas | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 144 |
+| medium | 243 | 19 | 1 | 0 | 0 | 0 | 0 | 0 | 223 |
+| low | 318 | 11 | 2 | 0 | 0 | 0 | 0 | 0 | 305 |
+| upgrade ideas | 144 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 143 |
 
 ## By package
 
@@ -21,21 +21,21 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | Package | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open | Builder |
 |---|---|---|---|---|---|---|---|---|---|---|
 | talks-text | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 04:42 |
-| talks-ui | 19 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 04:42 |
+| talks-ui | 19 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 04:42 |
 | letters-people | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 04:42 |
-| reader-verse | 25 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | at work since 06 Dec 04:42 |
+| reader-verse | 25 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | at work since 06 Dec 04:42 |
 | reader-books | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | at work since 06 Dec 04:42 |
 | language | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 04:42 |
 | timeplace-days | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 | at work since 06 Dec 04:42 |
 | timeplace-places | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | at work since 06 Dec 04:42 |
 | home-journeys-network | 20 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 04:42 |
-| search | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 28 | at work since 06 Dec 04:42 |
+| search | 28 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 26 | at work since 06 Dec 04:42 |
 | palette | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 04:42 |
 | sem | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 04:42 |
-| explore | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | at work since 06 Dec 04:42 |
+| explore | 22 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | at work since 06 Dec 04:42 |
 | kg-panel | 8 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 7 | at work since 06 Dec 04:42 |
-| kg-atlas | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 | at work since 06 Dec 04:42 |
-| kg-catalogs | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 04:42 |
+| kg-atlas | 25 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | at work since 06 Dec 04:42 |
+| kg-catalogs | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | at work since 06 Dec 04:42 |
 | kg-generator | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | at work since 06 Dec 04:42 |
 | index-a | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | at work since 06 Dec 04:42 |
 | index-b | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 30 | at work since 06 Dec 04:42 |

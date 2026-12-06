@@ -3,8 +3,8 @@
    that has a page is a real, focusable link to it (a concept recorded once has none: its dot is hollow and leads
    nowhere — door.ts). Hue + shape = type family (see the encoding in kgview.ts); a legend and the hover / focus card
    name the type, so identity never rests on colour alone. */
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { forceCollide, forceLink, forceManyBody, forceSimulation, forceX, forceY, type SimulationLinkDatum, type SimulationNodeDatum } from "d3";
+import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Delaunay, forceCollide, forceLink, forceManyBody, forceSimulation, forceX, forceY, type SimulationLinkDatum, type SimulationNodeDatum } from "d3";
 import type { KgKind, KgPart } from "@/lib/kg";
 import { cn } from "@/lib/cn";
 import { FamilyMark } from "@/features/kg/FamilyMark";
@@ -17,9 +17,11 @@ const MAX_NODES = 40;
    — within ONE part every concept meets every other, so the lines would be a complete graph by construction — and
    at least five concepts. */
 const MIN_NODES = 5;
-interface Node extends SimulationNodeDatum { id: string; label: string; short: string; type: string; n: number; page: HasPage; r: number; hit: number; named: boolean; x: number; y: number; lx: number }   // lx: label centre (kept inside the frame); hit: radius of the pointer / touch area
+/** Radius of the area around a dot that takes the pointer or the finger: 44 px across (R12). */
+const HIT = 22;
+interface Node extends SimulationNodeDatum { id: string; label: string; short: string; type: string; n: number; page: HasPage; r: number; cell: string; named: boolean; x: number; y: number; lx: number }   // lx: label centre (kept inside the frame); cell: the part of the frame nearer to this dot than to any other
 interface Edge extends SimulationLinkDatum<Node> { a: string; b: string; w: number }
-interface Graph { nodes: Omit<Node, "x" | "y" | "lx" | "r" | "hit" | "named">[]; edges: { a: string; b: string; w: number }[]; total: number; maxN: number; maxW: number }
+interface Graph { nodes: Omit<Node, "x" | "y" | "lx" | "r" | "cell" | "named">[]; edges: { a: string; b: string; w: number }[]; total: number; maxN: number; maxW: number }
 
 const shorten = (label: string, max: number) => {
   const s = label.replace(/\s*\([^)]*\)/g, "").trim() || label;
@@ -63,7 +65,7 @@ function layout(g: Graph, W: number, H: number): { nodes: Node[]; edges: Edge[] 
   const few = g.nodes.length <= (narrow ? 8 : 16);
   const nodes: Node[] = g.nodes.map((d, i) => ({
     ...d, short: shorten(d.label, narrow ? 18 : few ? 28 : 22), named: few || i < (narrow ? 10 : 18),   // label candidates; see the fitting pass below
-    r: g.maxN > 1 ? 5 + 6.5 * Math.sqrt((d.n - 1) / (g.maxN - 1)) : 6, hit: 0, x: 0, y: 0, lx: 0,
+    r: g.maxN > 1 ? 5 + 6.5 * Math.sqrt((d.n - 1) / (g.maxN - 1)) : 6, cell: "", x: 0, y: 0, lx: 0,
   }));
   const edges: Edge[] = g.edges.map((e) => ({ ...e, source: e.a, target: e.b }));
   const clique = g.maxW === 1;
@@ -89,12 +91,12 @@ function layout(g: Graph, W: number, H: number): { nodes: Node[]; edges: Edge[] 
   const s = Math.min(1.5, fx, fy), sx = Math.min(fx, s * 1.3), sy = Math.min(fy, s * 1.3);
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, ox = W / 2, oy = padTop + (H - padTop - padBottom) / 2;
   for (const n of nodes) { n.x = ox + (n.x - cx) * sx; n.y = oy + (n.y - cy) * sy; }
-  // The area that takes the pointer or the finger: as large as it can be without reaching into a neighbour's — half the
-  // way to the nearest dot — up to the 44 px a finger needs (R12), and never smaller than the mark itself.
-  for (const n of nodes) {
-    let d = Infinity;
-    for (const m of nodes) if (m !== n) d = Math.min(d, Math.hypot(m.x - n.x, m.y - n.y));
-    n.hit = Math.max(n.r + 3, Math.min(22, d / 2));
+  // The area that takes the pointer or the finger is a circle of 44 px around each dot (R12; the marks themselves are
+  // 10–23 px) — cut along the border of the dot's cell, so that where two dots stand closer than 44 px a touch goes to
+  // the nearer one and no dot takes another's.
+  if (nodes.length > 1) {
+    const cells = Delaunay.from(nodes, (n) => n.x, (n) => n.y).voronoi([0, 0, W, H]);
+    nodes.forEach((n, i) => { n.cell = cells.renderCell(i) ?? ""; });
   }
 
   // Labels: the most frequent concepts first; a label is kept only where it collides with no label already
@@ -118,6 +120,7 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
   const [hot, setHot] = useState<string | null>(null);
   const [said, setSaid] = useState<{ id: string; t: string } | null>(null);   // the answer of the last look-up that did not lead to a page
   const doorOf = useDoors();
+  const uid = `kgmap${useId().replace(/[^A-Za-z0-9_-]/g, "")}`;
   const graph = useMemo(() => buildGraph(parts), [parts]);
   const count = graph.nodes.length;
   const shown = parts.length > 1 && count >= MIN_NODES;
@@ -169,7 +172,7 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
                   strokeWidth={graph.maxW === 1 ? 0.75 : 0.6 + 1.9 * k} strokeOpacity={hot ? (on ? 0.6 : 0.04) : graph.maxW === 1 ? 0.11 : 0.14 + 0.5 * k} strokeLinecap="round" />;
               })}
             </g>
-            {lay.nodes.map((n) => <Dot key={n.id} n={n} kind={kind} hot={n.id === hot} lit={lit(n.id)} onHot={onHot}
+            {lay.nodes.map((n, i) => <Dot key={n.id} n={n} clip={`${uid}-${i}`} kind={kind} hot={n.id === hot} lit={lit(n.id)} onHot={onHot}
               onAnswer={(has) => { const t = doorAnswer(n.label, kind, has); setSaid(t ? { id: n.id, t } : null); }} />)}
           </svg>
         )}
@@ -206,7 +209,7 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
 const cap = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
 /** One dot of the map: a link to the concept's page when it has one (door.ts), otherwise the mark alone, drawn hollow. */
-function Dot({ n, kind, hot, lit, onHot, onAnswer }: { n: Node; kind: KgKind; hot: boolean; lit: boolean; onHot: (id: string | null) => void; onAnswer: (has: boolean | null) => void }) {
+function Dot({ n, clip, kind, hot, lit, onHot, onAnswer }: { n: Node; clip: string; kind: KgKind; hot: boolean; lit: boolean; onHot: (id: string | null) => void; onAnswer: (has: boolean | null) => void }) {
   const fam = conceptFamily(n.type);
   const { door, busy, props } = useConceptDoor(n.id, n.page, onAnswer);
   const none = door === "none";
@@ -216,7 +219,8 @@ function Dot({ n, kind, hot, lit, onHot, onAnswer }: { n: Node; kind: KgKind; ho
       onMouseEnter={() => onHot(n.id)} onMouseLeave={() => onHot(null)} onFocus={() => onHot(n.id)} onBlur={() => onHot(null)}
       className={cn("outline-none [&:focus-visible>.mark]:stroke-[var(--ring)]", none ? "cursor-default" : busy ? "cursor-progress" : "cursor-pointer")} style={{ opacity: lit ? 1 : 0.28, transition: "opacity .15s" }}>
       {none && <title>{`${n.label} — ${type}; ${onceNote(kind)}`}</title>}
-      <circle cx={n.x} cy={n.y} r={n.hit} fill="transparent" />
+      {n.cell && <clipPath id={clip} clipPathUnits="userSpaceOnUse"><path d={n.cell} /></clipPath>}
+      <circle cx={n.x} cy={n.y} r={HIT} fill="transparent" clipPath={n.cell ? `url(#${clip})` : undefined} />
       <path className="mark" d={markPath(fam.shape, hot ? n.r + 1.5 : n.r)} transform={`translate(${n.x} ${n.y})`} strokeLinejoin="round"
         {...(none ? { fill: "var(--surface)", stroke: fam.css, strokeWidth: 1.6, strokeDasharray: "2.6 2" } : { fill: fam.css, stroke: "var(--surface)", strokeWidth: 2 })} />
       {(n.named || hot) && (

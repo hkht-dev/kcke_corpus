@@ -15,9 +15,12 @@ The browser fetches it from `/pagefind/` unless `VITE_PAGEFIND_BASE` names anoth
 | Talk | 23,773 segments of 3,854 talks | `/lectures/{id}#S{NN}` | the segment's `normalized_text` | `kind`, `collection` (BG, SB, CC, CONV), `category`, `year` | `title`, `kind`, `collection`, `date`, `place`, `category`, `seg`, `segs` |
 | Song | 1,566 | `/songs/{id}` | title, other names, author, songbooks, every stanza's lyrics (IAST) and translation | `kind`, `book` (songbook id, `SONGBK_…`; 26 songbooks), `author` (95) | `title`, `kind`, `author`, `sub` (songbook titles), `first` (first line) |
 
-Total 52,624 records, 118.1 M characters. Dated letters and talks also carry a `date` sort key.
-Markdown emphasis asterisks are stripped so excerpts read cleanly. `lectures/_archive` is not in the mirror;
-folders starting with `_` are skipped anyway.
+Total 52,624 records, 118.0 M characters. Dated letters and talks also carry a `date` sort key.
+The source's markup is taken out (`plain()` in the script), so an excerpt reads as the page does: emphasis asterisks,
+`[[path|label]]` links (the label stays), `> ` before quoted lines, `## ` before headings, rule lines, table bars,
+`\\` line breaks, `<br>` and `<span>`, the `===` around a transcription marker, characters without width. Checked over
+all 117,454 texts of the mirror: 1,724 change, 10,869 words go and every one is a markup word; no word of the text is
+dropped, added or moved. `lectures/_archive` is not in the mirror; folders starting with `_` are skipped anyway.
 
 ### Songs
 
@@ -42,6 +45,12 @@ for the song itself opens it at the top.
   the `BG_1_16` file that covers 16–18), prose-book and songbook titles, and the build statistics below.
 - `vani-songs.json` (230 kB, 79 kB gzipped): `[id, title, first line, author, …other names]` for each song. The ⌘K
   palette loads it when it opens and uses it to jump to a song by title, other name or first line.
+- `vani-table.json` (630 kB, 254 kB gzipped): the record table. The id Pagefind gave every record, in a fixed order
+  (verses, letters, book chapters, talk passages talk after talk, songs), with kind, book or songbook, author,
+  collection, category, date, the place as the source writes it, and how many passages each talk has. The search page
+  counts, filters, sorts and groups with it (`src/features/search/table.ts`). It carries the bundle's hash (`stamp`)
+  and is only valid for that bundle; `TABLE_ONLY=1 node scripts/build_search.mjs` writes it again for the bundle in
+  place, and stops when bundle and sources do not agree.
 
 ## Measured
 
@@ -50,12 +59,16 @@ Committed bundle (per segment, fragments bundled with `maxFragments: 12000`, son
 | | |
 |---|---:|
 | Records | 52,624 |
-| Files | 11,528 (+ the two JSON files) |
-| Total bytes | 96.4 MiB (101,062,086 bytes) |
-| `du -sh public/pagefind` | 118M |
+| Files | 11,531 (11,528 of Pagefind + the three JSON files) |
+| Total bytes | 96.9 MiB (101,576,834 bytes, the record table included) |
+| `du -sh public/pagefind` | 119M |
 | Largest file | 0.85 MiB (`index/*.pf_index`) |
-| Breakdown | `fragment/` 49.5 MiB in 10,525 files, `index/` 45.4 MiB in 984 files, `filter/` 0.3 MiB, `pf_meta` 0.5 MiB |
-| Build time | 744.5 s (667.8 s indexing + 77 s writing) with the machine shared (load average 30–64) and the Pagefind binary held to 3 threads |
+| Breakdown | `fragment/` 49.5 MiB in 10,525 files, `index/` 45.3 MiB in 984 files, `filter/` 0.3 MiB, `pf_meta` 0.5 MiB |
+| Build time | 196 s and 282 s in two runs on 6 Dec 2026 (indexing 112 s and 155 s, the rest writing), machine shared, Pagefind binary held to 3 threads |
+| **Memory** | **the Pagefind program reaches 7.0 GB** (7,490,961,408 bytes; 6.9 GB in the other run) while it writes the bundle; the script itself 0.25 GB. A machine or runner with less cannot build the index. |
+
+When the system stops the Pagefind program for lack of memory, the script says so in plain words, exits with code 1 and
+leaves the old bundle in place. Every build writes the figure it measured into `vani-refs.json` (`memory`).
 
 The build time is dominated by the load on the machine: the same build without the songs took 105 s on four idle
 cores (table below), so expect about two minutes when nothing else is running.
@@ -76,7 +89,8 @@ Both are within the target (under ~250 MB, no file over 50 MB), so talks stay in
 Build options (environment variables): `LIMIT=200` (sample build), `LECTURES=lecture` (one record per talk),
 `MAX_FRAGMENTS=0` (one file per record), `OUT=dir`, `WORKERS=3` (threads for the Pagefind binary; default 3),
 `IN_FLIGHT=48` (records queued to the binary at once; a short queue is about 50 times slower on a busy machine),
-`FOLD=1` (append a diacritic-free copy of the text). The bundle is written to `public/pagefind.tmp` and swapped in at
+`FOLD=1` (append a diacritic-free copy of the text), `TABLE_ONLY=1` (index nothing, write `vani-table.json` again for
+the bundle in `OUT`). The bundle is written to `public/pagefind.tmp` and swapped in at
 the end, so an interrupted build leaves the previous index in place.
 
 ## Diacritics and Devanagari

@@ -1,7 +1,7 @@
 /* Shared helpers for the time-and-place feature (dates, records, lanes, chart series, theme colours, world geometry, list rows). */
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { useQueries, useQuery, type UseQueryResult } from "@tanstack/react-query";
+import { useQueries, useQuery, type QueryClient, type UseQueryResult } from "@tanstack/react-query";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { feature } from "topojson-client";
 import type { Topology } from "topojson-specification";
@@ -198,6 +198,14 @@ export function useTranscriptNotes(talks: LectureStub[]): { notes: Map<string, s
 }
 /** What a talk is called in a list: its kind as the source classes it — or "Recording" when the file holds no transcript. */
 export const talkKind = (l: LectureStub, notes?: Map<string, string>) => (notes?.has(l.id) ? "Recording" : catLabel(l.cat || "talk"));
+/** The same look-up for one talk where no list is drawn (a tooltip on a chart, a file to download): the source's note,
+    null when the file holds a transcript (a longer file is not opened), undefined when the file could not be read. */
+export async function readTranscriptNote(qc: QueryClient, l: LectureStub): Promise<string | null | undefined> {
+  if (l.wc > NOTE_MAX_WORDS) return null;
+  const p = rawPath.lecture(l.id, l.col);
+  try { return transcriptNote(await qc.fetchQuery({ queryKey: ["raw", p], queryFn: () => getJSON<RawLecture>(corpusUrl(p)), staleTime: Infinity, gcTime: 30 * 60_000 })); }
+  catch { return undefined; }
+}
 
 /** What a day holds, in words, for a tooltip or an accessible name: "2 talks, 3 letters", "1 recording without a
     transcript", "nothing dated". Kinds with a count of zero are left out; after the day of disappearance a talk is a "talk file". */
@@ -416,26 +424,37 @@ export function VirtualList<T>({ items, render, getKey, estimate = 72, height = 
 /* ------------------------------------------------------------------ list rows */
 const rowCls = "group flex gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-colors hover:border-line hover:bg-raised/60 focus-visible:border-accent focus-visible:outline-none";
 const DateBit = ({ l }: { l: Dated }) => { const note = partialNote(l); return <span className="tabular-nums">{recordDate(l)}{note && <span className="text-faint"> ({note})</span>}</span>; };
-export const TalkRow = memo(function TalkRow({ l, showDate = true, showPlace = true, also }: { l: LectureStub; showDate?: boolean; showPlace?: boolean; also?: number }) {
+interface TalkRowProps { l: LectureStub; showDate?: boolean; showPlace?: boolean; also?: number }
+/** `quiet`: the file holds no transcript; `unsure`: it is short enough to be such a file and has not been read yet — its kind is left out until then, never guessed. */
+function TalkRowView({ l, showDate = true, showPlace = true, also, quiet, unsure }: TalkRowProps & { quiet?: boolean; unsure?: boolean }) {
   const lane = laneOfCat(l.cat);
   return (
     <Link to={to.lecture(l.id)} className={rowCls}>
-      <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg" style={{ background: `color-mix(in srgb, var(${LANES[lane].cssVar}) 16%, transparent)`, color: `var(${LANES[lane].cssVar})` }}>
-        <LaneIcon lane={lane} className="size-3.5" />
-      </span>
+      {quiet
+        ? <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-raised text-muted"><LaneIcon lane={5} className="size-3.5" /></span>
+        : <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg" style={{ background: `color-mix(in srgb, var(${LANES[lane].cssVar}) 16%, transparent)`, color: `var(${LANES[lane].cssVar})` }}><LaneIcon lane={lane} className="size-3.5" /></span>}
       <span className="min-w-0 flex-1">
         <span className="block truncate font-medium text-ink group-hover:text-accent">{l.t || l.id}</span>
         <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
-          <span style={{ color: `var(${LANES[lane].cssVar})` }}>{catLabel(l.cat || "talk")}</span>
+          {quiet ? <span>Recording</span> : !unsure && <span style={{ color: `var(${LANES[lane].cssVar})` }}>{catLabel(l.cat || "talk")}</span>}
           {showDate && <DateBit l={l} />}
           {showPlace && l.loc && <span>{l.loc}</span>}
-          {l.wc > 0 && <span className="tabular-nums text-faint">{nf(l.wc)} words</span>}
+          {quiet ? <span className="text-faint">no transcript</span> : !unsure && l.wc > 0 && <span className="tabular-nums text-faint">{nf(l.wc)} words</span>}
           {l.qa && <span className="text-faint">Q&amp;A</span>}
           {!!also && <span className="text-faint">filed in {also + 1} files</span>}
         </span>
       </span>
     </Link>
   );
+}
+/** A talk file short enough to hold only a note of the source is opened to see (see "recordings without a transcript"
+    above): such a file is listed as a recording without a transcript, not as a class of nine words. */
+function ShortTalkRow(p: TalkRowProps) {
+  const { notes, pending } = useTranscriptNotes(useMemo(() => [p.l], [p.l]));
+  return <TalkRowView {...p} quiet={notes.has(p.l.id)} unsure={pending} />;
+}
+export const TalkRow = memo(function TalkRow(p: TalkRowProps) {
+  return p.l.wc <= NOTE_MAX_WORDS ? <ShortTalkRow {...p} /> : <TalkRowView {...p} />;
 });
 export const LetterRow = memo(function LetterRow({ l, showDate = true, showPlace = true }: { l: LetterStub; showDate?: boolean; showPlace?: boolean }) {
   return (

@@ -104,10 +104,11 @@ export function rowsOf(data: CatalogItem[], shard: string): Row[] {
 export interface ShardInfo { key: string; label: string; n: number }
 /** The index with the fields asked of the generator (request A9c-04), each used when it is there: the entries of the
     whole catalogue by kind of source and by year — so that these figures need not be counted from every domain file —
-    and, per domain, a few entries to show before its file is read. */
+    and (questions) the name of a small file beside the index with a few entries of each of the largest domains, to
+    show before a domain file is read: `{ [domain key]: CatalogItem[] }`. */
 export type IndexPlus = Omit<CatalogIndex, "shards"> & {
-  kinds?: Partial<Record<KgKind, number>>; years?: Record<string, number>;
-  shards: (ShardInfo & { sample?: CatalogItem[] })[];
+  kinds?: Partial<Record<KgKind, number>>; years?: Record<string, number>; samples?: string;
+  shards: ShardInfo[];
 };
 export type ShardStatus = "ok" | "err" | "load" | "wait";
 export interface Loaded {

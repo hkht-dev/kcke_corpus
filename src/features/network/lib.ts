@@ -43,16 +43,31 @@ export const useDaysWhen = (enabled: boolean) => useIdx<Days>("days.json", enabl
    stays in the network with at least three items, as the generator requires. With no duplicate files the result is the
    generated file, link for link. */
 export const NODE_MIN_ITEMS = 3, LINK_MIN_W = 2;      // exported: a person's page offers "See in the network" by the same rule
-export function recordingNet(net: PeopleNet, lectures: LectureStub[]): PeopleNet {
-  const known = new Set(net.nodes.map((n) => n.id));
-  const recs = new Map<string, { sp: Set<string>; y: string | null }>();
+/** The files of one recording as one: the speakers named in either file (only `known` ones when given), the year of the
+ *  first file — of the second when the first has none — and the file the recording is shown under (the first). */
+function recordingsOf(lectures: LectureStub[], known?: Set<string>) {
+  const recs = new Map<string, { sp: Set<string>; y: string | null; file: LectureStub }>();
   for (const l of lectures) {
     const key = l.dupOf ?? l.id;
-    let r = recs.get(key); if (!r) recs.set(key, (r = { sp: new Set(), y: null }));
-    for (const s of l.sp ?? []) if (known.has(s)) r.sp.add(s);
+    let r = recs.get(key); if (!r) recs.set(key, (r = { sp: new Set(), y: null, file: l }));
+    if (!l.dupOf) r.file = l;
+    for (const s of l.sp ?? []) if (!known || known.has(s)) r.sp.add(s);
     const d = l.d ?? l.dp ?? null;
     if (d && (!l.dupOf || !r.y)) r.y = d.slice(0, 4);
   }
+  return recs;
+}
+/** The talks behind a tie: the recordings in which both people speak, each once (under its first file), oldest first.
+ *  Counted exactly as the ties of `recordingNet` are, so the list is as long as the tie is heavy. */
+export function sharedTalks(lectures: LectureStub[], a: string, b: string): { talk: LectureStub; year: number | null }[] {
+  const out: { talk: LectureStub; year: number | null }[] = [];
+  for (const r of recordingsOf(lectures).values()) if (r.sp.has(a) && r.sp.has(b)) out.push({ talk: r.file, year: r.y ? Number(r.y) : null });
+  const when = (l: LectureStub) => l.d ?? l.dp ?? "9999";
+  return out.sort((x, y) => (when(x.talk) < when(y.talk) ? -1 : when(x.talk) > when(y.talk) ? 1 : x.talk.id < y.talk.id ? -1 : 1));
+}
+export function recordingNet(net: PeopleNet, lectures: LectureStub[]): PeopleNet {
+  const known = new Set(net.nodes.map((n) => n.id));
+  const recs = recordingsOf(lectures, known);
   const talks = new Map<string, number>();
   for (const r of recs.values()) for (const s of r.sp) talks.set(s, (talks.get(s) ?? 0) + 1);
   const nodes = net.nodes.map((n) => ({ ...n, talks: talks.get(n.id) ?? n.talks })).filter((n) => n.letters + n.talks >= NODE_MIN_ITEMS);

@@ -85,8 +85,9 @@ export default function Slokas() {
         <LetterTabs value={letter} onChange={pickTab} counts={counts} label="First letter of the verse" noun={["first line", "first lines"]} panelId={PANEL} />
       </div>
 
-      {/* one row: on a phone the count and the book filter scroll sideways instead of wrapping into three rows */}
-      <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted max-sm:-mx-4 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4 max-sm:[scrollbar-width:none]">
+      {/* one row: on a phone the count and the book filter scroll sideways instead of wrapping into three rows.
+          Its height is that of the book chips from the start, so the list does not move down when they arrive. */}
+      <div className="mt-3 flex min-h-[1.875rem] flex-wrap items-center gap-2 text-sm text-muted max-sm:-mx-4 max-sm:min-h-11 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4 max-sm:[scrollbar-width:none]">
         <span aria-live="polite" className="mr-auto shrink-0">
           {query.unreadable || undecided ? null
             : shard.data ? <><span className="tabular-nums text-ink">{nf(rows.length)}</span> {sq || book ? <>of {nf(base.length)} </> : null}first lines under <span className="font-display text-ink">{name}</span></>

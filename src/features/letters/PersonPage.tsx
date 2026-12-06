@@ -181,18 +181,21 @@ export default function PersonPage() {
           : <Stat label="Heard at" value={ready ? plural(portrait.heardAt.length, "place") : "—"} sub={ready && portrait.heardAt[0] ? `most often ${portrait.heardAt[0].label}` : undefined} />}
       </div>
 
-      {/* from the person to the maps that show them among the others (the network holds whoever has at least three items) */}
+      {/* from the person to the maps that show them among the others (the network holds whoever has at least three items);
+          on a phone the two links say less, so that they share one row */}
       <nav aria-label="This person on the maps" className="mt-3 flex min-h-6 flex-wrap items-center gap-x-5 gap-y-1 px-1">
-        <ConstellationLink kind="person" id={p.slug}>Explore their constellation</ConstellationLink>
+        <ConstellationLink kind="person" id={p.slug}><span className="max-sm:hidden">Explore their constellation</span><span className="sm:hidden">Their constellation</span></ConstellationLink>
         {ready && nLetters + nTalks >= NODE_MIN_ITEMS && (
-          <Link to={to.network()} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent max-sm:min-h-11"><Waypoints className="size-4 shrink-0" aria-hidden />See in the network</Link>
+          <Link to={`${to.network()}?p=${encodeURIComponent(p.slug)}`} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent max-sm:min-h-11">
+            <Waypoints className="size-4 shrink-0" aria-hidden /><span className="max-sm:hidden">See in the network</span><span className="sm:hidden">In the network</span>
+          </Link>
         )}
       </nav>
 
       {!ready ? <TallLoading label="Collecting letters and talks…" /> : (
         <>
           <Portrait p={portrait} lensOn={lens.active} letters={inLens.T} talks={inLens.L}
-            asked={asked.talks > 0 || asked.atlas > 0 ? { talks: asked.talks, atlas: asked.atlas, qa: `${to.qa()}?who=${encodeURIComponent(p.name)}`, inAtlas: `${kgTo.asked()}?who=${encodeURIComponent(p.slug)}` } : undefined} />
+            asked={asked.talks > 0 || asked.atlas > 0 ? { talks: asked.talks, atlas: asked.atlas, qa: `${to.qa()}?who=${encodeURIComponent(p.slug)}`, inAtlas: `${kgTo.asked()}?who=${encodeURIComponent(p.slug)}` } : undefined} />
           <ActivityTimeline items={items} lens={lens} month={month} onMonth={(m) => setParams({ m })} />
 
           {(showFiling || bare > 0) && (
@@ -421,7 +424,7 @@ function MonthPicker({ items, month, onMonth }: { items: Item[]; month: string |
   if (months.length < 2 && !month) return null;
   const label = (k: string) => `${MONTHS[+k.slice(5) - 1] ?? ""} ${k.slice(0, 4)}`;
   return (
-    <label className={cn("flex h-9 items-center gap-2 rounded-full border bg-surface pl-3.5 pr-2 text-sm max-sm:h-11", month ? "border-accent/60 text-ink" : "border-line text-muted")}>
+    <label className={cn("flex h-9 items-center gap-2 rounded-full border bg-surface pl-3.5 pr-2 text-sm focus-within:border-accent has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring max-sm:h-11", month ? "border-accent/60 text-ink" : "border-line text-muted")}>
       <span className="text-faint">Month</span>
       <select value={month ?? ""} onChange={(e) => onMonth(e.target.value || null)} className="h-full max-w-[9.5rem] cursor-pointer rounded-full bg-transparent pr-1 font-medium text-ink focus:outline-none">
         <option value="" className="bg-surface text-ink">Every month</option>

@@ -6,11 +6,21 @@
  *   LIMIT=200 node scripts/build_search.mjs  # quick sample build (first N files of each collection)
  *   LECTURES=lecture node scripts/…          # one record per lecture instead of per segment
  *   OUT=/tmp/pf node scripts/…               # write somewhere else
+ *   TABLE_ONLY=1 node scripts/…              # no indexing: write vani-table.json again for the bundle that is in OUT
+ *
+ * MEMORY: the Pagefind program keeps the whole index in memory until the bundle is written. For the full corpus
+ * (52,624 records, 118 M characters) that is several gigabytes — the figure of the last run stands in
+ * vani-refs.json ("memory") and in docs/SEARCH_NOTES.md. On a machine with less, the system stops the program; this
+ * script then says so and leaves the old bundle in place.
  *
  * Reads ONLY the untouched mirror in public/corpus/stage3 and writes:
  *   public/pagefind/**            the Pagefind bundle (pagefind.js, wasm, index/, fragment/, filter/ …)
  *   public/pagefind/vani-refs.json  tiny companion file used by the UI: every verse file that exists
  *                                   (so "bg 1.17" resolves to the BG_1_16 range file), prose-book titles, build stats.
+ *   public/pagefind/vani-table.json the record table of the search page: the id Pagefind gave every record, in the
+ *                                   order of the list below, with what the page filters, counts and sorts by (kind,
+ *                                   book, songbook, author, collection, category, date, place, the passages of each
+ *                                   talk). With it the page counts and filters by itself, at once and exactly.
  *
  * Records
  *   verse    /verse/{id}                 IAST + translation + purport     filters kind=Verse,  book
@@ -25,16 +35,21 @@
  * WORKERS=3 (default) caps the threads of the Pagefind binary; IN_FLIGHT=48 is the request queue depth.
  */
 import { createIndex, close } from "pagefind";
+import childProcess from "node:child_process";
 import fs from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync, rmSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import zlib from "node:zlib";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "public/corpus/stage3");
 const OUT = path.resolve(ROOT, process.env.OUT ?? "public/pagefind");
 const LIMIT = process.env.LIMIT ? parseInt(process.env.LIMIT, 10) : Infinity;
 const PER_LECTURE = process.env.LECTURES === "lecture";
+/** TABLE_ONLY=1: index nothing; read the bundle that is in OUT and write its record table again. */
+const TABLE_ONLY = process.env.TABLE_ONLY === "1";
 /** FOLD=1 appends a diacritic-folded copy of every word that carries diacritics (only needed if Pagefind does not fold). */
 const APPEND_FOLDED = process.env.FOLD === "1";
 /** Thread budget handed to the Pagefind binary (it inherits this environment). */
@@ -52,9 +67,102 @@ const t0 = Date.now();
 const secs = () => ((Date.now() - t0) / 1000).toFixed(1) + "s";
 const log = (...a) => console.log(`[search ${secs()}]`, ...a);
 
+/* ---------- the Pagefind program: watched, and its memory measured ---------- */
+/**
+ * The pagefind package starts its program as a child process and waits for answers. When the system stops that
+ * program (out of memory while the bundle is written — review finding A10c-07) no answer ever comes and Node used to
+ * end with "unsettled top-level await", exit code 13, and no word of explanation. So the start is watched here:
+ * when the program ends before this script is done, the script says what happened and stops with exit code 1.
+ */
+const GB = 1024 ** 3;
+const gb = (bytes) => (bytes / GB).toFixed(1) + " GB";
+const watch = { stage: "starting", done: false, pid: 0, peak: 0, timer: null };
+/** "11.2 GB free" — and the limit, where the system allows this group of processes less than the machine has. */
+function memoryNow() {
+  const limit = typeof process.constrainedMemory === "function" ? process.constrainedMemory() : 0;
+  return `${gb(os.freemem())} free` + (limit > 0 && limit < os.totalmem() ? ` (this group of processes may use ${gb(limit)} in all)` : "");
+}
+function readPeak() {
+  // Linux: the high-water mark of the program's memory; elsewhere the figure is simply not there
+  try { const m = /^VmHWM:\s+(\d+) kB/m.exec(readFileSync(`/proc/${watch.pid}/status`, "utf8")); if (m) watch.peak = Math.max(watch.peak, Number(m[1]) * 1024); } catch { /* not Linux, or already gone */ }
+}
+const spawnReal = childProcess.spawn;
+childProcess.spawn = function (command, args, ...rest) {
+  const child = spawnReal.call(this, command, args, ...rest);
+  if (Array.isArray(args) && args.includes("--service")) {
+    watch.pid = child.pid ?? 0;
+    watch.timer = setInterval(readPeak, 1000);
+    watch.timer.unref();
+    child.on("exit", (code, signal) => {
+      clearInterval(watch.timer);
+      if (watch.done) return;
+      console.error([
+        "",
+        `[search] STOPPED: the Pagefind program ended while ${watch.stage} (${signal ? `signal ${signal}` : `exit code ${code}`}).`,
+        signal === "SIGKILL" || code === 137
+          ? "[search] It was stopped from outside — almost always because the machine ran out of memory."
+          : "[search] It did not finish its work; the lines above (if any) are its own message.",
+        `[search] Memory: the program had reached ${watch.peak ? gb(watch.peak) : "an unknown amount"}; this machine now: ${memoryNow()}; a full build needs about ${NEED_TEXT}.`,
+        `[search] Nothing was changed: the bundle in ${path.relative(ROOT, OUT) || OUT} is the old one. Run again on a machine with more memory.`,
+      ].join("\n"));
+      try { rmSync(`${OUT}.tmp`, { recursive: true, force: true }); } catch { /* nothing half-written is left behind */ }
+      process.exit(1);
+    });
+  }
+  return child;
+};
+/** What the last full build needed, read from the bundle it wrote (the figure for the present corpus: docs/SEARCH_NOTES.md). */
+let lastPeak = 0;
+try { lastPeak = JSON.parse(readFileSync(path.join(OUT, "vani-refs.json"), "utf8")).memory?.pagefindPeakBytes ?? 0; } catch { /* no bundle yet */ }
+const NEED_TEXT = lastPeak ? `${gb(lastPeak)} (measured at the last build)` : "7 GB (see docs/SEARCH_NOTES.md)";
+
 /* ---------- text helpers ---------- */
-/** Corpus text uses light markdown (*italic*, **bold**); the index stores plain text so excerpts read cleanly. */
-const plain = (s) => (s ?? "").replace(/\*+/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+const chr = String.fromCodePoint;
+/** Characters without width that only cut a word in two for the index: zero-width space, word joiner, byte order mark, soft hyphen. */
+const INVISIBLE = new RegExp(`[${chr(0x200b)}${chr(0x2060)}${chr(0xfeff)}${chr(0xad)}]`, "g");
+const NBSP = new RegExp(chr(0xa0), "g");
+/**
+ * The link markup the source's conversion left in the text: "[[bg/11/39|(Bg. 11.39)]]" (1,697 times) and
+ * "[[sb/2/3/19|[SB 2.3.19] ]]" (1,524 times), in 1,550 verse files and 88 book chapters. Only the label is text.
+ * A path has no space in it ("bg/11/39", twice "Bhāg./2/3/10"), so the "[[Someone may say …" of 18 talk passages —
+ * words of the transcript — is not touched.
+ */
+const WIKI = /\[\[[^\s\][|]+\|\s*((?:[^\][]|\[[^\][]*\])*?)\]*\s*\]\]/g;
+/** What is left of a link whose other end the source lost: the opening (one case, a link inside a link) and the
+ *  closing "]]" right after a label — "(Bg. 15.15)]]", "[SB 4.30.20] ]]" (three cases). */
+const WIKI_OPEN = /\[\[[^\s\][|]+\|/g;
+const WIKI_CLOSE = /(\([^()\n]{2,40}\)|\[[^\][\n]{2,40}\])\s?\]\](?!\])/g;
+/** "[Kṛṣṇa Book](https://…)" → its label. */
+const MD_LINK = /\[([^\][]+)\]\(https?:\/\/[^)\s]+\)/g;
+/**
+ * The text that goes into the index: the words of the source, without its markup, so that an excerpt reads as the
+ * page does (review finding A4a-31; counted over the whole stage 3 mirror, see docs/SEARCH_NOTES.md):
+ *   *italic* and **bold** stars · [[path|label]] links · "> " before a quoted line (2,214 lines in 96 book chapters) ·
+ *   "## " before a heading · lines that are only a rule (---, ___) · the "|" of a table · "\\" used as a line break ·
+ *   <br> and <span …> of 21 Hindi talk passages · the "===" around "HINDI TRANSCRIPTION" · __NOTOC__ · characters
+ *   without width · no-break spaces.
+ * No word is dropped, added or moved.
+ */
+function plain(s) {
+  let t = String(s ?? "");
+  if (!t) return "";
+  if (t.includes("[[")) t = t.replace(WIKI, "$1").replace(WIKI, "$1").replace(WIKI_OPEN, "");
+  if (t.includes("]]")) t = t.replace(WIKI_CLOSE, "$1");
+  if (t.includes("](")) t = t.replace(MD_LINK, "$1");
+  if (t.includes("<")) t = t.replace(/<br\s*\/?>\n?/gi, "\n").replace(/<\/?(?:span|p|div|i|b|u|em|strong|sup|sub|font)(?:\s[^<>\n]*)?>/gi, "");
+  if (t.includes("\\")) t = t.replace(/[ \t]*\\{2,}[ \t]*/g, "\n").replace(/\\(?![A-Za-z0-9])/g, "");
+  if (t.includes("===")) t = t.replace(/[ \t]*={3,}[ \t]*/g, "\n");
+  if (t.includes("__")) t = t.replace(/__[A-Z]{3,}__/g, "");
+  t = t
+    .replace(INVISIBLE, "").replace(NBSP, " ")
+    .replace(/\*+/g, "")
+    .replace(/^[ \t]*>+[ \t]?/gm, "")
+    .replace(/^#{1,6}[ \t]+/gm, "")
+    .replace(/^[ \t]*\|?(?:[ \t]*:?-{3,}:?[ \t]*\|)+[ \t]*$/gm, "")
+    .replace(/^[ \t]*\|(.*)\|[ \t]*$/gm, (_, row) => row.split("|").map((c) => c.trim()).filter(Boolean).join(" · "))
+    .replace(/^[ \t]*(?:-{3,}|_{3,})[ \t]*$/gm, "");
+  return t.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+}
 const foldStr = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
 /** Unique diacritic-bearing words of a text, folded ("kṛṣṇa" → "krsna"). */
 function foldedWords(text) {
@@ -105,7 +213,7 @@ async function subdirs(dir) {
 async function pool(items, worker) {
   let i = 0;
   await Promise.all(Array.from({ length: Math.min(CONCURRENCY, items.length) }, async () => {
-    while (i < items.length) { const it = items[i++]; await worker(it); }
+    while (i < items.length) { const at = i++; await worker(items[at], at); }
   }));
 }
 const readJson = async (file) => JSON.parse(await fs.readFile(file, "utf8"));
@@ -113,16 +221,40 @@ const readJson = async (file) => JSON.parse(await fs.readFile(file, "utf8"));
 /* ---------- build ---------- */
 /** MAX_FRAGMENTS caps the number of fragment files: above it Pagefind packs several records into one shared file. */
 const MAX_FRAGMENTS = process.env.MAX_FRAGMENTS === "0" ? undefined : parseInt(process.env.MAX_FRAGMENTS ?? "12000", 10);
-const { index, errors: createErrors } = await createIndex({ forceLanguage: "en", ...(MAX_FRAGMENTS ? { maxFragments: MAX_FRAGMENTS } : {}) });
-if (!index) { console.error("Could not start Pagefind:", createErrors); process.exit(1); }
+let index = null;
+if (TABLE_ONLY) {
+  if (!existsSync(path.join(OUT, "pagefind-entry.json"))) { console.error(`[search] TABLE_ONLY: there is no bundle in ${OUT}`); process.exit(1); }
+  log(`TABLE_ONLY: reading the sources and the bundle in ${path.relative(ROOT, OUT) || OUT}; nothing is indexed`);
+} else {
+  if (LIMIT === Infinity) log(`memory: a full build needs about ${NEED_TEXT}; this machine: ${memoryNow()}`);
+  const made = await createIndex({ forceLanguage: "en", ...(MAX_FRAGMENTS ? { maxFragments: MAX_FRAGMENTS } : {}) });
+  if (!made.index) { console.error("Could not start Pagefind:", made.errors); process.exit(1); }
+  index = made.index;
+  watch.stage = "indexing the records";
+}
 
 const counts = { verses: 0, letters: 0, chapters: 0, lectures: 0, segments: 0, songs: 0, records: 0, chars: 0 };
 const failures = [];
 async function add(rec) {
   const content = withFold(rec.content);
+  counts.records++; counts.chars += content.length;
+  if (!index) return;
   const r = await index.addCustomRecord({ language: "en", ...rec, content });
   if (r.errors?.length) failures.push([rec.url, r.errors.join("; ")]);
-  counts.records++; counts.chars += content.length;
+}
+
+/* the record table ----------------------------------------------------------- */
+/**
+ * What the search page needs to know of every record without asking Pagefind for it (vani-table.json). Rows are
+ * collected per source file and kept in the order of the sorted file lists, whatever order the records were sent in:
+ * verses (book after book), letters, book chapters (book after book), talks (collection after collection, each talk
+ * with its passages in order), songs.
+ */
+const table = { verses: [], letters: [], chapters: [], talks: [], songs: [] };
+/** A list of values, each stored once: { list, at(value) → its number }. */
+function column() {
+  const list = []; const seen = new Map();
+  return { list, at(v) { if (v == null || v === "") return -1; let i = seen.get(v); if (i === undefined) { i = list.length; list.push(v); seen.set(v, i); } return i; } };
 }
 
 /* verses ------------------------------------------------------------------ */
@@ -140,7 +272,8 @@ function noteVerse(id, endNum) {
 log("verses…");
 for (const book of await subdirs(path.join(SRC, "verses"))) {
   const files = await listJson(path.join(SRC, "verses", book));
-  await pool(files, async (file) => {
+  const rows = new Array(files.length);
+  await pool(files, async (file, at) => {
     const v = await readJson(file);
     const id = path.basename(file, ".json");
     // a file may cover a verse group: verse_num_end 29 for SB_1_02_028 (SB, CC), source_unit_id BG_1_16_18 for BG_1_16 (BG)
@@ -156,9 +289,11 @@ for (const book of await subdirs(path.join(SRC, "verses"))) {
     const content = [v.verse_text_iast || v.verse_text, v.translation, purport].map(plain).filter(Boolean).join("\n\n");
     const meta = { title: verseTitle(id, end), kind: "Verse", book };
     if (v.chapter_title) meta.sub = plain(v.chapter_title);
+    rows[at] = { url: `/verse/${id}`, book };
     await add({ url: `/verse/${id}`, content, meta, filters: { kind: ["Verse"], book: [book] } });
     counts.verses++;
   });
+  table.verses.push(...rows);
   log(`  ${book}: ${files.length}`);
 }
 
@@ -166,7 +301,8 @@ for (const book of await subdirs(path.join(SRC, "verses"))) {
 log("letters…");
 {
   const files = await listJson(path.join(SRC, "letters"));
-  await pool(files, async (file) => {
+  const rows = new Array(files.length);
+  await pool(files, async (file, at) => {
     const l = await readJson(file);
     const id = path.basename(file, ".json");
     const m = l.metadata ?? {};
@@ -180,9 +316,12 @@ log("letters…");
     if (m.place_written) meta.place = m.place_written;
     const rec = { url: `/letters/${id}`, content, meta, filters: { kind: ["Letter"], year: [year] } };
     if (/^\d{4}-\d{2}-\d{2}$/.test(date)) rec.sort = { date };
+    // the place exactly as the file writes it: the page finds the place it belongs to in the places index
+    rows[at] = { url: rec.url, date, place: typeof m.place_written === "string" ? m.place_written : "" };
     await add(rec);
     counts.letters++;
   });
+  table.letters.push(...rows);
   log(`  letters: ${files.length}`);
 }
 
@@ -191,16 +330,19 @@ log("prose chapters…");
 const proseBooks = {};
 for (const code of await subdirs(path.join(SRC, "other_texts"))) {
   const files = await listJson(path.join(SRC, "other_texts", code));
-  await pool(files, async (file) => {
+  const rows = new Array(files.length);
+  await pool(files, async (file, at) => {
     const c = await readJson(file);
     const stem = path.basename(file, ".json");
     proseBooks[code] ??= c.book_title || code;
     const text = plain(c.full_chapter_text || (c.chunks ?? []).map((k) => k.text).join("\n\n"));
     const title = plain(c.chapter_title) || stem;
     const meta = { title, kind: "Book", book: code, sub: c.book_title || code };
+    rows[at] = { url: `/books/${code}/${stem}`, book: code };
     await add({ url: `/books/${code}/${stem}`, content: text, meta, filters: { kind: ["Book"], book: [code] } });
     counts.chapters++;
   });
+  table.chapters.push(...rows);
 }
 log(`  chapters: ${counts.chapters} in ${Object.keys(proseBooks).length} books`);
 
@@ -209,7 +351,8 @@ log(`talks (${PER_LECTURE ? "one record per lecture" : "one record per segment"}
 for (const folder of await subdirs(path.join(SRC, "lectures"))) {
   const collection = folder.replace(/_v\d+$/, "");
   const files = await listJson(path.join(SRC, "lectures", folder));
-  await pool(files, async (file) => {
+  const rows = new Array(files.length);
+  await pool(files, async (file, at) => {
     const l = await readJson(file);
     const id = path.basename(file, ".json");
     const date = l.date_iso || "";
@@ -222,13 +365,17 @@ for (const folder of await subdirs(path.join(SRC, "lectures"))) {
     const sort = /^\d{4}-\d{2}-\d{2}$/.test(date) ? { date } : undefined;
     const segs = (l.segments ?? []).filter((s) => (s.normalized_text ?? s.text ?? "").trim());
     const segText = (s) => plain(s.normalized_text ?? s.text);
+    const segUrl = (s) => `/lectures/${id}#S${String(s.segment_index).padStart(2, "0")}`;
+    rows[at] = {
+      urls: PER_LECTURE ? [`/lectures/${id}`] : segs.map(segUrl), date, coll: collection,
+      cat: l.lecture_category_type || "", place: typeof l.location === "string" ? l.location : "",
+    };
     if (PER_LECTURE) {
       await add({ url: `/lectures/${id}`, content: segs.map(segText).join("\n\n"), meta, filters, ...(sort ? { sort } : {}) });
     } else {
       for (const s of segs) {
-        const n = String(s.segment_index).padStart(2, "0");
         await add({
-          url: `/lectures/${id}#S${n}`, content: segText(s),
+          url: segUrl(s), content: segText(s),
           meta: { ...meta, seg: String(s.segment_index), segs: String(s.total_segments ?? segs.length) },
           filters, ...(sort ? { sort } : {}),
         });
@@ -237,6 +384,7 @@ for (const folder of await subdirs(path.join(SRC, "lectures"))) {
     }
     counts.lectures++;
   });
+  table.talks.push(...rows);
   log(`  ${folder}: ${files.length}`);
 }
 
@@ -252,7 +400,8 @@ const SONG_HDR = /^Stanza (\d+)(?:\s+—\s+\[(.*)\])?\s*$/;
 const SONG_LABEL = /^(Lyric|Word for word|Translation|Extended translation|Note)(?:\s*\(([^)\n]*)\))?:[ \t]*(.*)$/;
 function parseSongText(text) {
   const stanzas = []; let cur = null, sec = null;
-  for (const line of String(text ?? "").replace(/\r/g, "").replace(/\\(.)/g, "$1").split("\n")) {
+  // "\|", "\-", "\." are the source's way of writing these signs; one lyric has a doubled one before a letter ("a\\ṅga")
+  for (const line of String(text ?? "").replace(/\r/g, "").replace(/\\+(.)/g, "$1").split("\n")) {
     const h = line.match(SONG_HDR);
     if (h) { cur = { n: Number(h[1]), lyric: [], tr: [], ext: [] }; stanzas.push(cur); sec = null; continue; }
     if (!cur) continue;
@@ -269,7 +418,8 @@ const songBooks = {};
 const songList = [];
 {
   const files = await listJson(path.join(SRC, "songs"));
-  await pool(files, async (file) => {
+  const rows = new Array(files.length);
+  await pool(files, async (file, at) => {
     const sng = await readJson(file);
     const id = path.basename(file, ".json");
     const pr = sng.song_profile ?? {};
@@ -299,16 +449,101 @@ const songList = [];
       }),
       `</body></html>`,
     ].filter(Boolean).join("\n");
-    const r = await index.addHTMLFile({ url: `/songs/${id}`, content: html });
-    if (r.errors?.length) failures.push([`/songs/${id}`, r.errors.join("; ")]);
+    rows[at] = { url: `/songs/${id}`, books: books.map(([bid]) => bid), author };
     counts.records++; counts.songs++; counts.chars += html.length;
     songList.push([id, title, first, author, ...aka]);
+    if (!index) return;
+    const r = await index.addHTMLFile({ url: `/songs/${id}`, content: html });
+    if (r.errors?.length) failures.push([`/songs/${id}`, r.errors.join("; ")]);
   });
+  table.songs.push(...rows);
   songList.sort((a, b) => a[0].localeCompare(b[0]));
   log(`  songs: ${files.length} in ${Object.keys(songBooks).length} songbooks`);
 }
 
 if (failures.length) { console.error(`${failures.length} records failed, e.g.`, failures.slice(0, 5)); process.exit(1); }
+
+/* the record table: the ids Pagefind gave, read back from the bundle ---------- */
+const SIGNATURE = "pagefind_dcd";
+function decoded(buf) {
+  let b = buf;
+  if (b.subarray(0, SIGNATURE.length).toString() !== SIGNATURE) b = zlib.gunzipSync(b);
+  if (b.subarray(0, SIGNATURE.length).toString() !== SIGNATURE) throw new Error("not a Pagefind file");
+  return b.subarray(SIGNATURE.length);
+}
+/** address → id, for every record of a written bundle (a fragment file holds one record, or several under their ids). */
+async function readIds(bundle) {
+  const dir = path.join(bundle, "fragment");
+  const ids = new Map();
+  let seen = 0;
+  for (const name of await fs.readdir(dir)) {
+    if (!name.endsWith(".pf_fragment")) continue;
+    const o = JSON.parse(decoded(await fs.readFile(path.join(dir, name))).toString("utf8"));
+    if (typeof o.url === "string") { ids.set(o.url, name.slice(0, -".pf_fragment".length)); seen++; }
+    else for (const [id, fr] of Object.entries(o)) { ids.set(fr.url, id); seen++; }
+  }
+  return { ids, seen };
+}
+/**
+ * Writes <bundle>/vani-table.json. The table must name every record of the bundle exactly once — the page counts with
+ * it — so the script stops (and changes nothing) when the bundle and the sources do not agree.
+ */
+async function writeTable(bundle, generatedAt) {
+  const stamp = JSON.parse(await fs.readFile(path.join(bundle, "pagefind-entry.json"), "utf8")).languages?.en?.hash ?? "";
+  const { ids, seen } = await readIds(bundle);
+  const urls = [
+    ...table.verses.map((r) => r.url), ...table.letters.map((r) => r.url), ...table.chapters.map((r) => r.url),
+    ...table.talks.flatMap((r) => r.urls), ...table.songs.map((r) => r.url),
+  ];
+  const missing = urls.filter((u) => !ids.has(u));
+  const wanted = new Set(urls);
+  const extra = [...ids.keys()].filter((u) => !wanted.has(u));
+  if (missing.length || extra.length || wanted.size !== urls.length || seen !== ids.size || !stamp) {
+    console.error([
+      "[search] STOPPED: the bundle and the sources do not agree, so no record table can be written.",
+      `[search]   records of the sources: ${urls.length.toLocaleString()} (${(urls.length - wanted.size).toLocaleString()} addresses twice); records in the bundle: ${seen.toLocaleString()} (${(seen - ids.size).toLocaleString()} addresses twice)`,
+      `[search]   in the sources but not in the bundle: ${missing.length.toLocaleString()}${missing.length ? `, for example ${missing.slice(0, 3).join(", ")}` : ""}`,
+      `[search]   in the bundle but not in the sources: ${extra.length.toLocaleString()}${extra.length ? `, for example ${extra.slice(0, 3).join(", ")}` : ""}`,
+      TABLE_ONLY ? "[search] The bundle was built from other source files: build it again (without TABLE_ONLY)." : "[search] Nothing was changed.",
+    ].join("\n"));
+    return null;
+  }
+  const all = urls.map((u) => ids.get(u));
+  const prefix = all.every((id) => id.startsWith("en_")) ? "en_" : "";
+  const places = column(), colls = column(), cats = column(), verseBooks = column(), proseCodes = column(), songBookIds = column(), authors = column();
+  /** [number of the value, how many rows in a row] — the files of a book stand together */
+  const runs = (rows, col) => {
+    const out = [];
+    for (const r of rows) { const i = col.at(r.book); const last = out[out.length - 1]; if (last && last[0] === i) last[1]++; else out.push([i, 1]); }
+    return out;
+  };
+  const doc = {
+    v: 1, stamp, generatedAt, prefix,
+    ids: all.map((id) => id.slice(prefix.length)).join(" "),
+    n: { verse: table.verses.length, letter: table.letters.length, book: table.chapters.length, talk: table.talks.reduce((s, r) => s + r.urls.length, 0), song: table.songs.length },
+    verse: { runs: runs(table.verses, verseBooks), books: verseBooks.list },
+    letter: { date: table.letters.map((r) => r.date), place: table.letters.map((r) => places.at(r.place)) },
+    book: { runs: runs(table.chapters, proseCodes), books: proseCodes.list },
+    talk: {
+      segs: table.talks.map((r) => r.urls.length), date: table.talks.map((r) => r.date), place: table.talks.map((r) => places.at(r.place)),
+      coll: table.talks.map((r) => colls.at(r.coll)), cat: table.talks.map((r) => cats.at(r.cat)), colls: colls.list, cats: cats.list,
+    },
+    song: { book: table.songs.map((r) => r.books.map((b) => songBookIds.at(b))), author: table.songs.map((r) => authors.at(r.author)), books: songBookIds.list, authors: authors.list },
+    places: places.list,
+  };
+  const file = path.join(bundle, "vani-table.json");
+  await fs.writeFile(`${file}.tmp`, JSON.stringify(doc));
+  await fs.rename(`${file}.tmp`, file);
+  const { size } = await fs.stat(file);
+  return { records: all.length, bytes: size, gzipBytes: zlib.gzipSync(await fs.readFile(file)).length, stamp };
+}
+
+if (TABLE_ONLY) {
+  const t = await writeTable(OUT, new Date().toISOString());
+  if (!t) process.exit(1);
+  log(`done → ${path.join(path.relative(ROOT, OUT) || OUT, "vani-table.json")}: ${t.records.toLocaleString()} records, ${(t.bytes / 1024).toFixed(0)} KB (${(t.gzipBytes / 1024).toFixed(0)} KB compressed), bundle ${t.stamp}`);
+  process.exit(0);
+}
 
 /* write -------------------------------------------------------------------- */
 const tIndexed = Date.now();
@@ -316,8 +551,11 @@ log(`indexed ${counts.records.toLocaleString()} records (${(counts.chars / 1e6).
 // write next to the target and swap, so a running site never sees a half-written bundle
 const TMP = `${OUT}.tmp`;
 await fs.rm(TMP, { recursive: true, force: true });
+watch.stage = "writing the bundle (the step that needs the most memory)";
 const w = await index.writeFiles({ outputPath: TMP });
 if (w.errors?.length) { console.error("write errors:", w.errors); process.exit(1); }
+readPeak();
+watch.done = true;
 await close();
 
 /* companion file: verse-file map + prose book titles ------------------------ */
@@ -344,12 +582,18 @@ async function walk(dir) {
   }
   return { files, bytes, biggest };
 }
+const generatedAt = new Date().toISOString();
+const tableStats = await writeTable(TMP, generatedAt);
+if (!tableStats) { await fs.rm(TMP, { recursive: true, force: true }); process.exit(1); }
 const size = await walk(TMP);
 const stats = {
-  generatedAt: new Date().toISOString(),
+  generatedAt,
   mode: PER_LECTURE ? "per-lecture" : "per-segment",
   counts,
   bundle: { files: size.files, bytes: size.bytes, largestFile: size.biggest[0], largestBytes: size.biggest[1] },
+  table: tableStats,
+  // what this build needed: the Pagefind program at its highest, and this script (Linux; 0 where it cannot be read)
+  memory: { pagefindPeakBytes: watch.peak, scriptPeakBytes: process.resourceUsage().maxRSS * 1024 },
   seconds: { index: +((tIndexed - t0) / 1000).toFixed(1), total: +((Date.now() - t0) / 1000).toFixed(1) },
 };
 await fs.writeFile(path.join(TMP, "vani-refs.json"), JSON.stringify({ ...stats, proseBooks, songBooks, divisions }));
@@ -357,4 +601,5 @@ await fs.writeFile(path.join(TMP, "vani-songs.json"), JSON.stringify({ generated
 await fs.rm(OUT, { recursive: true, force: true });
 await fs.rename(TMP, OUT);
 log(`done → ${path.relative(ROOT, OUT)}: ${size.files.toLocaleString()} files, ${(size.bytes / 1048576).toFixed(1)} MiB, largest ${size.biggest[0]} (${(size.biggest[1] / 1048576).toFixed(2)} MiB)`);
+log(`memory: the Pagefind program needed ${watch.peak ? gb(watch.peak) : "an amount this system does not report"} at its highest`);
 console.log(JSON.stringify(stats, null, 1));

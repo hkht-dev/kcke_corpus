@@ -153,9 +153,19 @@ export const catColor = talkKindColor;
 export const matchesCat = (stubCat: string, wanted: string) => (wanted === "other" ? catGroup(stubCat) === "other" : stubCat === wanted);
 
 /* ---------- people ---------- */
-export const isPrabhupada = (name: string) => fold(name).includes("prabhupada") || name.includes("प्रभुपाद");
-/** separator-agnostic key used to match a transcript speaker name against a person slug */
-export const nameKey = (s: string) => fold(s).replace(/[^a-z0-9]/g, "");
+/** separator-agnostic key used to match a transcript speaker name against a person slug (letters of scripts without
+ *  case — the Devanagari labels of the Hindi transcripts — are kept) */
+export const nameKey = (s: string) => fold(s).replace(/[^a-z0-9\p{Lo}\p{M}]/gu, "");
+/** A label without the note the transcript adds after it: "Devotee [translating]" → "Devotee", "Guest (2)" → "Guest". */
+const stripQualifier = (name: string) => name.replace(/(\s*(\[[^\]]*\]|\([^)]*\)))+\s*$/, "").trim();
+/* Every spelling the transcripts use for Śrīla Prabhupāda's own speaker mark — a reviewed list, counted over all
+   talks. Any other label, also a joint one ("Prabhupāda and Devotee"), is shown as the transcript writes it. */
+const HIS_MARKS = new Set(["prabhupada", "srilaprabhupada", "prabhupad", "prabhuapda", "pprabhupada", "prahupada", "srilaprabhuapada", "srilaprabhuapda",
+  nameKey("प्रभुपाद"), nameKey("श्रील प्रभुपाद")]);
+/** Is this label Śrīla Prabhupāda's speaker mark ("Prabhupāda", "Śrīla Prabhupāda [aside]", "प्रभुपाद")? */
+export const isHisMark = (name: string) => HIS_MARKS.has(nameKey(stripQualifier(name)));
+/** @deprecated use isHisMark. (A label that merely contains his name is not his mark.) */
+export const isPrabhupada = isHisMark;
 const HONORIFIC = /^(?:(?:mr|mrs|ms|dr|prof|sri|srimati|shri|smt|rev|fr|sir|lord|lady|justice|swami)\.?\s+)+/i;
 /** Candidate keys for a speaker name: as written, without honorific, without "(2)" suffix. */
 export function speakerKeys(name: string): string[] {
@@ -202,39 +212,49 @@ export function resolveRefs(raw: string[] | undefined, resolve: RefResolver): st
 }
 
 /* ---------- transcript parsing ----------
-   The raw files keep the transcript as `segments[].speaker_turns[]`. Three quirks of the source are repaired here,
-   purely for display (the files themselves are never touched):
-   1. bold speaker markers (`**Reporter:** …`) that were left inside a turn are split into their own turns;
-   2. an honorific that was cut off the next speaker's name ("…\n\nDr." + "Patel") is put back ("Dr. Patel");
-   3. orphaned `**` left over from a bold marker are dropped. */
+   The page is built from `segments[].text` — the whole transcript as the source has it — and from the speaker marks
+   the transcript itself carries ("**Devotee:** …", "Prabhupāda: …"). The file's `speaker_turns` are not used: they
+   leave out 8.8 % of the words and name speakers that a program only guessed (review findings A12-01 and A12-05).
+
+   What a reader may rely on — proved over every talk by scripts/qa/fidelity/talks.mjs at each release:
+   · every word of the transcript is on the page, once and in its place;
+   · a name stands over words only where the transcript marks that speaker, and it holds until the next mark;
+   · where the transcript gives no mark — before the first one, after the answer of a crowd, at a few reviewed
+     places — the words stand without a name. The page never guesses who speaks. */
 export type Block =
   | { t: "p"; text: string }
   | { t: "verse"; lines: string[]; cite?: string }
   | { t: "tr"; text: string }
   | { t: "note"; text: string };
-export interface Turn { key: string; speaker: string; isP: boolean; blocks: Block[]; words: number }
+export interface Turn {
+  key: string;
+  /** The speaker's label as the transcript writes it ("Devotee (2)"); "Prabhupāda" for every spelling of his mark;
+   *  "" where the transcript marks no speaker. */
+  speaker: string;
+  isP: boolean;
+  blocks: Block[];
+  words: number;
+  /** These words open a part of the talk without a mark of their own: what was last marked (or left unmarked) in the
+   *  part before goes on. */
+  cont?: boolean;
+}
 
-const BOLD_MARK = /^\*\*\s*['"“‘]?([^*\n:]{1,60}?)\s*(?::\s*\*\*|\*\*\s*:)\s*/;
-const PLAIN_MARK = /^([A-ZÀ-ſḀ-ỿ][^:\n*[\]"“]{0,40}?):\s+(?=\S)/;
-const HONORIFIC_TAIL = /\n\n((?:[A-ZŚ]\p{L}{0,5}\.\s?){1,2})$/u;
-const countBold = (s: string) => s.split("**").length - 1;
-const wordCount = (s: string) => (s.match(/\S+/g) ?? []).length;
-
-/* A sentence that merely ends with a colon ("The same example: …", "Kṛṣṇa says: …") was sometimes recorded as a
-   speaker. Real labels are names or short role descriptions; anything else is folded back into the running text. */
+/* A sentence that merely ends with a colon ("The same example: …", "Kṛṣṇa says: …") is not a speaker. Real labels are
+   names or short role descriptions; anything else stays in the running text. */
 const ROLE_WORDS = new Set(("man men woman women lady ladies devotee devotees guest guests boy boys girl girls student students reporter reporters interviewer " +
   "professor priest father mother child children gentleman visitor visitors audience press member members dasa dasi devi de von van da of and or the swami " +
   "maharaja prabhu assistant follower disciple disciples doctor passerby manager in distance scholar nun monk policeman secretary driver lawyer wife son " +
-  "daughter friend brother sister speaker host announcer translator interpreter officer minister mayor judge couple people public crowd caller callers").split(" "));
+  "daughter friend brother sister speaker host announcer translator interpreter officer minister mayor judge couple people public crowd caller callers " +
+  "from banker translating foreman coordinator event vendor many others on a boat cameraman resident responds recites sauri").split(" "));
 const STOP_FIRST = new Set(("the just that so now it there this these those he she they you we i and but therefore another exactly because if when what here again " +
   "otherwise then similarly or in as for not no yes one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen " +
   "eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred verse text test chapter page note translation purport synonyms question " +
-  "answer anyone everyone mostly why how who where").split(" "));
-const SINGLE_FALSE = new Set("god knowledge renunciation nonviolence negation eating sleeping mating defending".split(" "));
+  "answer anyone mostly why how who where").split(" "));
+const SINGLE_FALSE = new Set("god knowledge renunciation nonviolence negation eating sleeping mating defending yogarddhim".split(" "));
 export function plausibleSpeaker(name: string): boolean {
   const base = name.replace(/(\s*[[(][^\])]*[\])]?)+\s*$/, "").trim();
   const words = base.split(/\s+/).filter(Boolean);
-  if (!words.length || words.length > 4 || base.length > 40) return false;
+  if (!words.length || words.length > 6 || base.length > 44) return false;
   const first = fold(words[0]).replace(/[^a-z-]/g, "");
   if (STOP_FIRST.has(first) || STOP_FIRST.has(first.split("-")[0])) return false;
   if (words.length === 1 && SINGLE_FALSE.has(first)) return false;
@@ -259,6 +279,40 @@ export function isQuestionRow(it: { who: string; q: string }): boolean {
 }
 // upper-case initial, or a script without case (the Hindi talks label speakers in Devanagari)
 const looksLikeName = (s: string) => /^[\p{Lu}\p{Lo}]/u.test(s.trim()) && plausibleSpeaker(s);
+/* "Question:", "Question [translated]:" — a question from the floor that the transcript does not name */
+const isQuestionLabel = (s: string) => /^questions?(\s*[[(][^\])]*[\])])*$/.test(fold(s).trim());
+/* A crowd answers in one breath ("Devotees: Jaya!"). Its mark holds for its own paragraph only: what follows without
+   a mark is left without a name, because the transcripts do not mark the lecturer again after such an answer. */
+const CROWD = /(^|\s)(devotees|audience|all|everyone|everybody|guests|children|students|reporters|indians|boys|girls|men|women|ladies|crowd|people|others|congregation|golfers|pastors|professors|interviewers|members|passers-by|several|various|भक्तगण|डेवोटीस)(\s|$)/u;
+const isCrowd = (name: string) => CROWD.test(fold(name).replace(/\s*[[(].*$/, ""));
+/* Hindi transcripts label speakers in Devanagari without bold. A Sanskrit visarga is often typed as a colon there
+   ("ईश्वर: परम: कृष्ण:"), so only the labels of this reviewed list count. */
+const DEVANAGARI = /[ऀ-ॿ]/;
+const HINDI_LABELS = new Set(["प्रभुपाद", "श्रील प्रभुपाद", "अतिथि", "महिला अतिथि", "श्रोता", "भक्त", "भक्तगण", "प्रश्न", "ऑर्गनाइज़र", "डेवोटीस", "डिवोटी", "प्रद्युम्न", "आयोजक", "संयोजक",
+  "गेस्ट", "भक्त कहता है", "श्रोतागण उत्तर देते हैं"]);
+const isHindiLabel = (name: string) => HINDI_LABELS.has(name.replace(/\s*\(\d+\)\s*$/, "").trim());
+/* names the source writes with " = " for the colon in a talk that never marks them with a colon (reviewed) */
+const EQ_NAMES = new Set(["harisauri", "sastriji"]);
+
+/* The shapes of a speaker mark */
+// **Name:** · **Name: ** · **Name**: — also with stray bold marks inside the name ("**Indian** d**evotee: **")
+const BOLD_MARK = /^\*\*\s*['"“‘]?((?:[^*\n:]|\*\*(?!\s*:)){1,60}?)\s*(?::\s*\*\*|\*\*\s*:)\s*/;
+// "**Pradyumna: Translation: …**" · "**Pradyumna = Translation = …**" — the reader named at the head of a bold paragraph
+const BOLD_OPEN = /^\*\*\s*([^*\n:=]{1,60}?)(?::|\s=)\s+(?=\S)/;
+// "**Tamāla Kṛṣṇa**. …" — counts only for a name the same talk marks with a colon
+const BOLD_DOT = /^\*\*([^*\n:]{1,40})\*\*\.\s+(?=\S)/;
+// "Name: …" · "Name:" alone · "Name:... (indistinct)"
+const PLAIN_MARK = /^([\p{Lu}\p{Lo}][^:\n*"“”=]{0,58}?):(?:\s+(?=\S)|\s*$|(?=\.{3}))/u;
+// the source sometimes has " = " where the transcript had a colon ("Tamāla Kṛṣṇa = Really?")
+const EQ_MARK = /^([\p{Lu}\p{Lo}][^:\n*"“”=]{0,58}?)\s=\s+(?=\S)/u;
+// marks inside a paragraph: a bold one after a space, his Hindi mark after a space
+const INLINE_BOLD = /(\s)\*\*\s*([^*\n:]{1,60}?)\s*(?::\s*\*\*|\*\*\s*:)/g;
+const INLINE_HIS_HINDI = /(\s)((?:श्रील )?प्रभुपाद)\s?:(?=\s|$)/gu;
+// a transcript without any line break: "… Yes? Devotee (2): Prabhupāda, …"
+const INLINE_FLAT = /(^|[.?!…\])"”’'—-]\s+|\s)['‘’]?((?:[\p{Lu}][^:\n*"“.?!]{0,40}?|[ऀ-ॿ][ऀ-ॿ ]{0,20}?))\s?:['’]?\s+(?=\S)/gu;
+
+const countBold = (s: string) => s.split("**").length - 1;
+const wordCount = (s: string) => (s.match(/\S+/g) ?? []).length;
 
 const TR_END = /\]\s*\*\*\s*[.,;:]?$/;
 /** Is this paragraph a bracketed translation `**[ … ]**`? "open" = it starts one that closes in a later paragraph;
@@ -291,21 +345,23 @@ function mergeTranslations(paras: string[]): string[] {
   return out;
 }
 
+/* Square brackets are the transcriber's own signs ("[break]", "[Bg. 18.44]", "**[ … ]**"): every block keeps them. */
 function toBlocks(paras: string[]): Block[] {
   const blocks: Block[] = [];
   for (const p of paras) {
     if (trState(p) === "complete") {
-      const text = p.replace(/^\*\*\s*\[/, "").replace(TR_END, "").trim();
-      // `**[break]**` is a stage direction in bold, not a translation
-      blocks.push(text.length < 40 && !/[.!?"”]$/.test(text) ? { t: "note", text } : { t: "tr", text });
+      const text = p.replace(/^\*\*\s*/, "").replace(/\s*\*\*\s*([.,;:]?)$/, "$1").trim();
+      const inner = text.replace(/^\[/, "").replace(/\][.,;:]?$/, "").trim();
+      // `**[break]**` is a stage direction in bold, not a bracketed passage
+      blocks.push(inner.length < 40 && !/[.!?"”]$/.test(inner) ? { t: "note", text } : { t: "tr", text });
       continue;
     }
     const lone = p.match(/^\[([^\]\n]{1,90})\]\.?$/);
     if (lone) {
       const prev = blocks[blocks.length - 1];
       const inner = lone[1].trim();
-      if (prev?.t === "verse" && !prev.cite && /\d/.test(inner) && !/^\d{1,2}:\d{2}(:\d{2})?$/.test(inner)) prev.cite = inner;
-      else blocks.push({ t: "note", text: inner });
+      if (prev?.t === "verse" && !prev.cite && /\d/.test(inner) && !/^\d{1,2}:\d{2}(:\d{2})?$/.test(inner)) prev.cite = p;
+      else blocks.push({ t: "note", text: p });
       continue;
     }
     const lines = p.split("\n").map((l) => l.trim()).filter(Boolean);
@@ -315,85 +371,186 @@ function toBlocks(paras: string[]): Block[] {
   return blocks;
 }
 
+/** How many words the end of one part and the start of the next have in common (five files of the source were cut
+ *  into overlapping windows of about fifty words; such words are printed once). */
+function overlapWords(a: string, b: string, min = 20, max = 120): number {
+  const x = a.trim().split(/\s+/), y = b.trim().split(/\s+/);
+  for (let k = Math.min(max, x.length, y.length); k >= min; k--) {
+    let same = true;
+    for (let i = 0; i < k; i++) if (x[x.length - k + i] !== y[i]) { same = false; break; }
+    if (same) return k;
+  }
+  return 0;
+}
+const dropWords = (s: string, k: number) => { const m = s.match(new RegExp(`^\\s*(?:\\S+\\s+){${k - 1}}\\S+\\s*`)); return m ? s.slice(m[0].length) : s; };
+/* Markup of the source that carries no word: line-break tags; three damaged bold marks ("**Prabhupāda*****: ***",
+   "***Prabhupāda:****"); "****", an empty bold run ("**Mr. ****Green:**"). */
+const clean = (s: string | null | undefined) => (s ?? "").replace(/\r/g, "").replace(/<br\s*\/?>/gi, "\n")
+  .replace(/(\*\*[^*\n:]{1,60})\*{5}:\s?\*{3}/g, "$1:** ").replace(/(^|\n)\*{3}([^*\n:]{1,60}:)\*{4}\s?/g, "$1**$2** *")
+  .replace(/\*{4}/g, "");
+const paragraphs = (s: string) => s.split(/\n[ \t ]*(?:\n[ \t ]*)+/).map((p) => p.trim()).filter(Boolean);
+/* the heading that opens the Hindi rendering of a talk: what follows begins the talk anew, with no speaker marked yet */
+const RESTART = /^[*=\s]*hindi\s+trans(?:a?lation|cript(?:ion)?)[*=\s]*$/i;
+
+/* Places where the transcript lacks the mark that would show who speaks. They cannot be found by any rule; these were
+   found by reading and are reported to the source (docs/UPSTREAM_REPORT.md). Key: the segment id; then the opening
+   words of the paragraph and what the page does there —
+   "his":  the paragraph opens with his name without the colon (a damaged mark): it is read as his mark;
+   "none": another speaker was marked last, but he is plainly speaking again: from here on the words stand without a
+           name until the next mark (the page does not put a name where the transcript has none). */
+const REVIEWED_MARKS: Record<string, [opening: string, as: "his" | "none"][]> = {
+  "710807_RC1_LONDON_S06": [["No. They were *brāhmaṇas*, but because", "none"]],
+  "760904_RC1_VṚNDĀVANA_S05": [["Because the animal cannot derive spiritual happiness.", "none"]],
+  "710322_CC_MADHYA_20_124_BOMBAY_S01": [["abhidheya-nāma 'bhakti', 'prema'", "none"]],
+  "710222_SB_6_3_30_GORAKHPUR_S13": [["Prabhupāda Kṛṣṇa says,", "his"]],
+  "720511_SB_2_7_2_HONOLULU_S09": [["Prabhupāda *parama karuṇa,", "his"]],
+};
+
+type MarkKind = "bold" | "dot" | "plain" | "eq";
+interface Label { kind: MarkKind; name: string; rest: string }
+/** The label at the head of a paragraph, if it has the shape of a speaker mark (whether it counts is decided per talk). */
+function labelAt(p: string): Label | null {
+  let m = p.match(BOLD_MARK);
+  if (m) return { kind: "bold", name: m[1].replace(/\*\*/g, "").trim(), rest: p.slice(m[0].length) };
+  m = p.match(BOLD_OPEN);
+  if (m) return { kind: "bold", name: m[1].trim(), rest: `**${p.slice(m[0].length)}` };
+  m = p.match(BOLD_DOT);
+  if (m) return { kind: "dot", name: m[1].trim(), rest: p.slice(m[0].length) };
+  m = p.match(PLAIN_MARK);
+  if (m) return { kind: "plain", name: m[1].trim(), rest: p.slice(m[0].length) };
+  m = p.match(EQ_MARK);
+  if (m) return { kind: "eq", name: m[1].trim(), rest: p.slice(m[0].length) };
+  return null;
+}
+
 /** Parse every segment of a talk into display turns (index-aligned with `segments`). */
 export function parseTalk(segments: RawSegment[]): Turn[][] {
-  let carry = ""; // honorific cut off the next speaker's name
-  let lastSpeaker = "Prabhupāda";
-  return segments.map((seg) => {
+  // 1. the text of every part; words that a part repeats from the end of the part before are printed once
+  const texts = segments.map((s) => clean(s.text));
+  for (let i = texts.length - 1; i > 0; i--) { const k = overlapWords(texts[i - 1], texts[i]); if (k) texts[i] = dropWords(texts[i], k); }
+  const paras = texts.map(paragraphs);
+  const flat = texts.length > 0 && texts.every((t) => !t.includes("\n")) && texts.reduce((a, t) => a + wordCount(t), 0) > 200;
+
+  // 2. how this transcript marks its speakers: in bold ("**Name:**") or plainly ("Name:")
+  const boldNames = new Set<string>(), colonNames = new Set<string>();
+  let nBold = 0, nPlain = 0;
+  const known = (name: string) => { const k = nameKey(stripQualifier(name)); colonNames.add(k); colonNames.add(nameKey(name.split(/\s+/)[0])); return k; };
+  for (const seg of paras) for (const p of seg) {
+    const l = labelAt(p);
+    if (l && l.kind === "bold" && looksLikeName(l.name)) { if (BOLD_MARK.test(p)) nBold++; boldNames.add(known(l.name)); }
+    else if (l && l.kind === "plain" && !DEVANAGARI.test(l.name) && looksLikeName(l.name)) { nPlain++; known(l.name); }
+    for (const m of p.matchAll(INLINE_BOLD)) if (looksLikeName(m[2])) { nBold++; boldNames.add(known(m[2].trim())); }
+  }
+  const boldStyle = nBold > 0 && nBold >= nPlain;
+  /* Does a label of mark shape count as a speaker mark in this talk? His own mark counts in every shape. In a talk
+     that marks its speakers in bold, a plain "Name:" counts only for a name the talk also marks in bold — there a
+     plain colon usually opens a quotation ("Kṛṣṇa: …"). */
+  const accept = (l: Label): boolean => {
+    if (isHisMark(l.name)) return l.kind !== "dot";
+    if (DEVANAGARI.test(l.name)) return l.kind === "bold" ? looksLikeName(l.name) || isHindiLabel(l.name) : l.kind === "plain" && isHindiLabel(l.name);
+    if (isQuestionLabel(l.name)) return l.kind === "bold" || (l.kind === "plain" && !boldStyle);
+    if (!looksLikeName(l.name)) return false;
+    const k = nameKey(stripQualifier(l.name));
+    if (l.kind === "bold") return true;
+    if (l.kind === "dot") return colonNames.has(k);
+    if (l.kind === "eq") return colonNames.has(k) || (colonNames.has(nameKey(l.name.split(/\s+/)[0])) && l.name.split(/\s+/).length > 1) || EQ_NAMES.has(k);
+    return boldStyle ? boldNames.has(k) || boldNames.has(nameKey(stripQualifier(l.name).replace(/\s*\d+$/, ""))) : true;
+  };
+
+  // 3. turns
+  let cur = "";        // the speaker the transcript last marked; "" while none is marked
+  let fresh = true;    // `cur` was just set and none of its words has been placed yet (they may open the next part)
+  let scoped = false;  // the last mark was a crowd's: it holds for its own paragraph only
+  return paras.map((seg, si) => {
     const turns: Turn[] = [];
-    let n = 0;
-    const flush = (speaker: string, paras: string[]) => {
-      if (!paras.length) return;
-      const name = isPrabhupada(speaker) ? "Prabhupāda" : speaker.trim() || lastSpeaker;
-      lastSpeaker = name;
-      const blocks = toBlocks(mergeTranslations(paras));
+    let n = 0, buf: string[] = [], bufSpeaker = cur, bufFresh = fresh, first = true;
+    const flush = () => {
+      if (!buf.length) return;
+      const blocks = toBlocks(mergeTranslations(buf));
+      const words = wordCount(buf.join(" "));
+      buf = [];
       if (!blocks.length) return;
-      const words = wordCount(paras.join(" "));
       const prev = turns[turns.length - 1];
-      if (prev && prev.speaker === name) { prev.blocks.push(...blocks); prev.words += words; return; }
-      turns.push({ key: `${seg.segment_index}-${n++}`, speaker: name, isP: name === "Prabhupāda", blocks, words });
+      if (prev && prev.speaker === bufSpeaker) { prev.blocks.push(...blocks); prev.words += words; return; }
+      turns.push({ key: `${segments[si].segment_index}-${n++}`, speaker: bufSpeaker, isP: bufSpeaker === "Prabhupāda", blocks, words, cont: !bufFresh });
     };
-    const split = (text: string, speaker: string, plain: boolean) => {
-      // "****" is an empty bold run left by the source markup ("**Mr. ****Green:**")
-      const paras = text.replace(/\r/g, "").replace(/\*{4}/g, "").split(/\n{2,}/).map((s) => s.trim()).filter(Boolean);
-      let cur = speaker, buf: string[] = [];
-      paras.forEach((raw, j) => {
-        let p = raw;
-        if (p === "**") return;
-        if (countBold(p) % 2 === 1 && !BOLD_MARK.test(p)) {
-          if (p.startsWith("**") && j === 0 && trState(p) === "no") p = p.slice(2).trimStart();
+    const mark = (name: string) => { flush(); cur = isHisMark(name) ? "Prabhupāda" : name.trim(); fresh = true; scoped = isCrowd(name); };
+    const unmark = () => { flush(); cur = ""; fresh = true; scoped = false; };
+    const add = (text: string) => {
+      const p = text.trim();
+      if (!p || p === "**") return;
+      if (!buf.length) { bufSpeaker = cur; bufFresh = fresh; }
+      fresh = false;
+      buf.push(p);
+    };
+    const reviewed = REVIEWED_MARKS[segments[si].segment_id] ?? [];
+    for (const raw of seg) {
+      let p = raw;
+      if (p === "**") continue;
+      if (RESTART.test(p)) { unmark(); add(p); flush(); continue; }
+      const rule = reviewed.find(([opening]) => p.startsWith(opening))?.[1];
+      if (rule === "none") unmark();
+      const l = rule === "his" ? { kind: "plain" as const, name: "Prabhupāda", rest: p.slice("Prabhupāda".length) } : labelAt(p);
+      if (l && accept(l)) {
+        mark(l.name);
+        p = l.rest.trim();
+        // a note after his name belongs to the text ("Prabhupāda [aside]: …"); a number after it ("Prabhupāda (4):") does not
+        if (isHisMark(l.name) && nameKey(l.name) !== nameKey(stripQualifier(l.name)) && !/\(\d+\)\s*$/.test(l.name)) p = `${l.name.slice(stripQualifier(l.name).length).trim()} ${p}`;
+        if (p.startsWith("**") && countBold(p) % 2 === 1 && trState(p) === "no") p = p.slice(2).trimStart();
+      } else {
+        if (scoped && !fresh) unmark(); // the crowd's paragraph is over and no new mark stands here
+        if (countBold(p) % 2 === 1 && !BOLD_MARK.test(p)) { // an orphaned "**" left over from a bold mark
+          if (p.startsWith("**") && first && trState(p) === "no") p = p.slice(2).trimStart();
           else if (p.endsWith("**") && !TR_END.test(p) && !p.startsWith("**")) p = p.slice(0, -2).trimEnd();
         }
-        const m = p.match(BOLD_MARK) ?? (plain ? p.match(PLAIN_MARK) : null);
-        if (m && looksLikeName(m[1])) {
-          flush(cur, buf); buf = [];
-          cur = (carry ? `${carry} ` : "") + m[1].trim(); carry = "";
-          p = p.slice(m[0].length).trim();
-          if (p.startsWith("**") && countBold(p) % 2 === 1 && trState(p) === "no") p = p.slice(2).trimStart();
-        }
-        if (p) buf.push(p);
-      });
-      flush(cur, buf);
-    };
-    const raw = seg.speaker_turns?.length ? seg.speaker_turns : null;
-    if (raw) {
-      // "Mr. Iyengar: …" opening a segment is recorded as speaker "Iyengar"; recover the title from the segment text.
-      const first = (raw[0].speaker ?? "").trim();
-      if (first && !carry) {
-        const m = (seg.text ?? "").match(/^[\s*]*((?:[A-ZŚ]\p{L}{0,5}\.\s?){1,2})/u);
-        if (m && (seg.text ?? "").slice(m[0].length).trimStart().startsWith(first)) carry = m[1].trim();
       }
-      for (const t of raw) {
-        let text = t.text ?? "";
-        let speaker = (carry ? `${carry} ` : "") + (t.speaker ?? "").trim();
-        carry = "";
-        if (t.speaker_role === "primary_lecturer" || isPrabhupada(speaker)) speaker = "Prabhupāda";
-        else if (!plausibleSpeaker(speaker)) { text = `${speaker}: ${text}`; speaker = lastSpeaker; } // not a speaker: a sentence ending in a colon
-        const tail = text.match(HONORIFIC_TAIL);
-        let next = "";
-        if (tail) { next = tail[1].trim(); text = text.slice(0, tail.index); }
-        split(text, speaker, false);
-        carry = next;
+      first = false;
+      // marks inside the paragraph: bold ones and his Hindi mark anywhere; plain ones only in a transcript without line breaks
+      const cuts: { at: number; end: number; name: string }[] = [];
+      for (const m of p.matchAll(INLINE_BOLD)) if (looksLikeName(m[2]) || isHisMark(m[2]) || isQuestionLabel(m[2])) cuts.push({ at: m.index + 1, end: m.index + m[0].length, name: m[2].trim() });
+      for (const m of p.matchAll(INLINE_HIS_HINDI)) cuts.push({ at: m.index + 1, end: m.index + m[0].length, name: m[2] });
+      if (flat) for (const m of p.matchAll(INLINE_FLAT)) {
+        const name = m[2].trim(), sentence = m[1] !== " " && !/^\s$/.test(m[1]);
+        const ok = DEVANAGARI.test(name) ? isHindiLabel(name) : isHisMark(name) || (looksLikeName(name) && (sentence || /\(\d+\)$/.test(name)));
+        if (ok) cuts.push({ at: m.index + m[1].length, end: m.index + m[0].length, name });
       }
-    } else {
-      split(seg.text ?? "", "", true);
+      if (!cuts.length) { add(p); continue; }
+      cuts.sort((a, b) => a.at - b.at);
+      let pos = 0;
+      for (const c of cuts) {
+        if (c.at < pos) continue;
+        add(p.slice(pos, c.at));
+        mark(c.name);
+        pos = c.end;
+      }
+      add(p.slice(pos));
     }
+    flush();
     return turns;
   });
 }
 
 export interface Voice { name: string; key: string; isP: boolean; hue: string; turns: number; words: number }
-/** Speakers in order of first appearance, each with a stable colour for this talk. */
+/** The speakers the transcript marks, Śrīla Prabhupāda first, then by words. Words without a mark belong to no voice. */
 export function voicesOf(parsed: Turn[][]): Voice[] {
   const map = new Map<string, Voice>();
   let i = 0;
   for (const seg of parsed) for (const t of seg) {
+    if (!t.speaker) continue;
     const key = nameKey(t.speaker);
     let v = map.get(key);
     if (!v) { v = { name: t.speaker, key, isP: t.isP, hue: t.isP ? "var(--accent)" : speakerHue(i++), turns: 0, words: 0 }; map.set(key, v); }
     v.turns++; v.words += t.words;
   }
   return [...map.values()].sort((a, b) => Number(b.isP) - Number(a.isP) || b.words - a.words);
+}
+/** The voice of words that stand without a speaker's mark (for pages that look a turn's voice up by its key). */
+export const UNMARKED_VOICE: Voice = { name: "", key: "", isP: false, hue: "var(--faint)", turns: 0, words: 0 };
+/** How the words of a talk divide by the transcript's own marks. */
+export function wordShares(parsed: Turn[][]): { total: number; his: number; others: number; unmarked: number } {
+  const s = { total: 0, his: 0, others: 0, unmarked: 0 };
+  for (const seg of parsed) for (const t of seg) { s.total += t.words; if (t.isP) s.his += t.words; else if (t.speaker) s.others += t.words; else s.unmarked += t.words; }
+  return s;
 }
 
 /* ---------- list helpers ---------- */

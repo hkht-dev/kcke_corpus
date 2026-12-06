@@ -220,6 +220,33 @@ function useEgo(kind: Kind, id: string): EgoData {
     person.data, person.isLoading, places.data, places.isLoading, days.data, days.isLoading, pp.data, pp.isLoading, rcpKey]);
 }
 
+/* What a talk or a letter is called on the picture. Their names repeat — "Bhagavad-gītā 2.13" is the title of many
+   classes, "Room Conversation" of hundreds — so each carries its date: the year, and the day where two on screen would
+   still read alike. A class is named the way the verses beside it are ("Bg. 2.13"), and a note in brackets at the end of
+   a title is left out. The list beside the picture and the pointer's note keep every title whole. */
+const SHORT_BOOK: [RegExp, string][] = [
+  [/^Bhagavad-gītā(?=\s+\d)/, "Bg."], [/^Śrīmad-Bhāgavatam(?=\s+\d)/, "SB"], [/^Śrī Caitanya-caritāmṛta,\s+(Ādi|Madhya|Antya)-līlā(?=\s+\d)/, "Cc. $1"],
+];
+const LABEL_MAX = 32;
+function pictureLabels(items: Item[]): Map<string, string> {
+  const out = new Map<string, string>();
+  const name = (it: Item) => {
+    let s = it.label.replace(/\s*(?:--\s*)?\[[^\]]*\]\s*$/, "") || it.label;
+    if (it.kind === "talk") for (const [re, short] of SHORT_BOOK) s = s.replace(re, short);
+    return s;
+  };
+  const text = (it: Item, when: string) => { const s = name(it); return s.includes(when) ? clip(s, LABEL_MAX) : `${clip(s, LABEL_MAX - when.length - 3)} · ${when}`; };
+  const alike = new Map<string, Item[]>();
+  for (const it of items) {
+    if ((it.kind !== "talk" && it.kind !== "letter") || !it.date) continue;
+    const s = text(it, it.date.slice(0, 4));
+    out.set(nid(it.kind, it.id), s);
+    const same = alike.get(s); if (same) same.push(it); else alike.set(s, [it]);
+  }
+  for (const same of alike.values()) if (same.length > 1) for (const it of same) out.set(nid(it.kind, it.id), text(it, niceDate(it.date, true)));
+  return out;
+}
+
 /** Each group gets a wedge of the circle (wider for bigger groups); its nodes fill rings outwards, most important nearest the centre. */
 function wedgeLayout(sizes: number[], spacing = 30, r0 = 98) {
   const out = sizes.map(() => ({ pts: [] as [number, number][], note: [0, 0] as [number, number] }));
@@ -415,12 +442,13 @@ function Ego({ kind, id, landing }: { kind: Kind; id: string; landing: boolean }
     const nodes: FGNode[] = [{ id: cid, label: ego.title || id, sub: ego.sub, r: 16, color: cs.color, shape: cs.shape, hollow: cs.hollow, tx: 0, ty: 0 }];
     const links: FGLink[] = []; const notes: FGNote[] = [];
     const dates = new Map<string, string | null>(); const byNid = new Map<string, Item>();
+    const onPicture = pictureLabels(groups.flatMap((g, gi) => g.items.slice(0, counts[gi])));
     groups.forEach((g, gi) => {
       const vis = g.items.slice(0, counts[gi]);
       const hi = Math.max(...vis.map((i) => i.w), 1e-9), lo = Math.min(...vis.map((i) => i.w));
       vis.forEach((it, j) => {
         const st = KIND_STYLE[it.kind], k = nid(it.kind, it.id), [tx, ty] = lay[gi].pts[j];
-        nodes.push({ id: k, label: it.label, sub: it.sub, r: hi === lo ? 6.5 : 4.5 + 5.5 * Math.sqrt(it.w / hi), color: st.color, shape: st.shape, hollow: st.hollow, tx, ty });
+        nodes.push({ id: k, label: it.label, short: onPicture.get(k), sub: it.sub, r: hi === lo ? 6.5 : 4.5 + 5.5 * Math.sqrt(it.w / hi), color: st.color, shape: st.shape, hollow: st.hollow, tx, ty });
         links.push({ s: cid, t: k, w: 1 });
         byNid.set(k, it);
         if (it.date !== undefined) dates.set(k, it.date);
@@ -468,7 +496,7 @@ function Ego({ kind, id, landing }: { kind: Kind; id: string; landing: boolean }
       <PageHeader eyebrow="Explore" title="Constellation" lede={LEDE}
         actions={<>
           <button type="button" onClick={surprise} className="btn max-sm:h-11"><Shuffle className="size-4" />Surprise me</button>
-          <Link to={toPeopleNetwork()} className="btn max-sm:h-11"><Waypoints className="size-4" />People network</Link>
+          <Link to={toPeopleNetwork()} className="btn max-sm:h-11" title="The people as a network: who spoke in the same talks"><Waypoints className="size-4" aria-hidden />Network</Link>
         </>} />
 
       <div className="grid grid-cols-1 gap-x-4 gap-y-3 lg:grid-cols-[minmax(0,1fr)_360px]">

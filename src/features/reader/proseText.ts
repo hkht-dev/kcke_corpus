@@ -164,6 +164,22 @@ export function prepareProse(raw: string, title: string, n: number | null): Prep
   return { blocks, lead, cut };
 }
 
+/** The heading of a chapter as its file spells it best. A few files carry their title twice at the top of the text,
+ *  once with and once without diacritics ("Associating with Krsna" / "Associating with Kṛṣṇa"), and the title field
+ *  holds the plain one. `lead`: the heading lines prepareProse took off the text; of them and `title`, the spelling
+ *  with the most diacritics is the heading — every candidate is the file's own wording of the same title. */
+export function bestHeading(title: string, lead: readonly string[]): string {
+  const marks = (s: string) => (s.match(/[^\u0000-\u007f]/g) ?? []).length;
+  const t = norm(title);
+  let best = title;
+  for (const l of lead) {
+    if (/[*_[\]|\\]/.test(l)) continue;      // a line with mark-up is not taken for a heading
+    const c = bareTitle(l.replace(/^\s*chapter\s+\d+\s*/i, ""));
+    if (c && norm(c) === t && marks(c) > marks(best)) best = c;
+  }
+  return best;
+}
+
 /** The block a place of the file belongs to: paragraph number `p`, or character `at` — the block that holds it, else
  *  the last block before it (a heading line at the top has no block: the first block answers for it). */
 export function blockAt(blocks: Block[], where: { p: number } | { at: number }): Block | null {
@@ -185,12 +201,27 @@ export function parseProsePosKey(key: string): { code: string; stem: string } | 
   const m = /^b:([A-Z0-9_]+)\/([A-Z0-9_]+)$/.exec(key);
   return m ? { code: m[1], stem: m[2] } : null;
 }
-/** "#p12" → the block of paragraph 12; "#c3456" → the block that holds character 3456 of the file's text (the count of
- *  a JavaScript string, as the passages of the search by meaning are located). Anything else: null. */
-export function placeOf(hash: string, blocks: Block[]): Block | null {
-  const m = /^#([pc])(\d{1,9})$/.exec(hash);
-  if (!m) return null;
-  return blockAt(blocks, m[1] === "p" ? { p: Number(m[2]) } : { at: Number(m[2]) });
+/** "#S03": passage 3 of the source file — the knowledge layer's address of the place a statement was drawn from (it
+ *  keeps chunk_index + 1 of the file's `chunks`, as a talk's "#S03" is its third segment). Answers the character of
+ *  the file's text where that passage begins: the passage's first 60 characters, looked up in the text. */
+export function passageStart(raw: string, chunks: readonly { chunk_index: number; text: string }[] | undefined, n: number): number | null {
+  const c = chunks?.find((x) => x.chunk_index + 1 === n);
+  if (!c || typeof c.text !== "string") return null;
+  const at = raw.indexOf(c.text.trim().slice(0, 60));
+  return at < 0 ? null : at;
+}
+/** The block an address names: "#p12" → paragraph 12 of the file; "#c3456" → the paragraph that holds character 3456
+ *  of the file's text (the count of a JavaScript string, as the passages of the search by meaning are located);
+ *  "#S03" → the paragraph where passage 3 of the file begins (`passage`: its character place, see passageStart).
+ *  Anything else, a paragraph or a character beyond the end of the file, a passage the file does not have: null —
+ *  the page then opens as it would without the address. */
+export function placeOf(hash: string, blocks: Block[], passage?: (n: number) => number | null): Block | null {
+  const m = /^#([pcSs])0*(\d{1,9})$/.exec(hash);
+  if (!m || !blocks.length) return null;
+  const k = Number(m[2]), last = blocks[blocks.length - 1];
+  if (m[1] === "p") return k >= 1 && k <= last.pEnd ? blockAt(blocks, { p: k }) : null;
+  const at = m[1] === "c" ? k : passage ? passage(k) : null;
+  return at == null || at >= last.end ? null : blockAt(blocks, { at });
 }
 
 /** The texts that stand before the chapters of a verse book are kept in the source as a prose "book" of their own

@@ -138,7 +138,8 @@ export function LetterTabs({ value, onChange, counts, counting, label, noun, pan
           <button key={l} ref={on ? active : undefined} role="tab" type="button" id={letterTabId(panelId, l)} data-letter={l}
             aria-selected={on} aria-controls={panelId} tabIndex={l === stop ? 0 : -1} disabled={none} onClick={() => pick(l)}
             title={none ? `No ${noun[0]} begins with ${l === "_" ? "another sign" : name}` : n != null ? `${nf(n)} ${noun[n === 1 ? 0 : 1]} ${l === "_" ? "that begin with another sign" : `under ${name}`}` : undefined}
-            className={cn("flex min-w-11 shrink-0 flex-col items-center justify-center rounded-xl border px-2 py-1.5 transition-colors max-sm:min-h-11",
+            // px-1: a count of five signs ("10.3K") fits the 44 px every letter has, so the row does not re-flow when the counts arrive
+            className={cn("flex min-w-11 shrink-0 flex-col items-center justify-center rounded-xl border px-1 py-1.5 transition-colors max-sm:min-h-11",
               on ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface text-muted hover:border-accent/50 hover:text-ink",
               none && "cursor-not-allowed opacity-40 hover:border-line hover:text-muted")}>
             <span className="font-display text-lg font-semibold leading-none">{name}{l === "_" && <span className="sr-only"> (other signs)</span>}</span>

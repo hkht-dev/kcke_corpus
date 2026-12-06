@@ -117,7 +117,7 @@ export default function GalaxyPage() {
     </div>
   );
   const domainSelect = (full: boolean) => (
-    <label className={cn(field, "gap-2 pl-4 pr-2", full && "w-full")}>
+    <label className={cn(field, "gap-2 pl-4 pr-2 focus-within:border-accent has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring", full && "w-full")}>
       <span className="shrink-0">Domain</span>
       <select value={domain} onChange={(e) => setDomain(e.target.value)} className={cn("h-8 min-w-0 rounded-full bg-transparent pr-1 text-ink outline-none", full ? "flex-1" : "max-w-[11rem]")}>
         <option value="">All domains</option>

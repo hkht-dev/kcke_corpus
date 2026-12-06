@@ -23,7 +23,7 @@ export const LetterCard = memo(function LetterCard({ l, hideRecipient, layer, to
     <span aria-hidden className="contents">
       {p.d !== null && <span className="font-display text-xl font-semibold leading-none tabular-nums">{p.d}</span>}
       {p.m !== null && <span className="mt-0.5 text-xs font-semibold uppercase leading-4 tracking-widest">{MONTHS[p.m - 1]}</span>}
-      <span className={p.m === null ? "font-display text-base font-semibold tabular-nums" : "text-xs leading-4 tabular-nums opacity-80"}>{p.y}</span>
+      <span className={p.m === null ? "font-display text-base font-semibold tabular-nums" : "text-xs leading-4 tabular-nums"}>{p.y}</span>
     </span>
   ) : <span aria-hidden className="text-center text-xs font-semibold uppercase leading-tight tracking-widest">No<br />date</span>;
   return (

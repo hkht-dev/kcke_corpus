@@ -6,5 +6,5 @@ import { Loading, Page } from "@/components/ui";
 const Asked = lazy(() => import("./AskedPage"));
 
 export const routes: RouteObject[] = [
-  { path: "/knowledge/asked", element: <Suspense fallback={<Page wide><Loading label="Gathering the questions…" /></Page>}><Asked /></Suspense> },
+  { path: "/knowledge/asked", element: <Suspense fallback={<Page wide><div className="min-h-dvh"><Loading label="Gathering the questions…" /></div></Page>}><Asked /></Suspense> },
 ];

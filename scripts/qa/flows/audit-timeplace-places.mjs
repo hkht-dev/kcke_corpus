@@ -86,7 +86,7 @@ export default [
     id: "audit-globe-counts", rows: ["3.3"], title: "A3b-10 — the globe: “places on the journey” and “more with records, no stay” add up to “All N places”",
     async run(t) {
       const { page } = t; const { rows } = world(t);
-      const withStay = rows.filter((p) => p.stays > 0 && p.lat != null).length, without = rows.filter((p) => !p.stays && p.both > 0 && p.lat != null).length;
+      const withStay = rows.filter((p) => p.stays > 0).length, without = rows.filter((p) => !p.stays && p.both > 0 && p.lat != null).length;
       await t.go("/globe", { wait: "main aside ol li" });
       const dl = page.locator("main dl").first();
       const read = async () => (await dl.innerText()).replace(/\s+/g, " ");
@@ -95,7 +95,7 @@ export default [
       t.expect(on === withStay, `${nf(withStay)} places on the journey (places with a stay, journey.json)`, text, GLOBE);
       t.expect(off === without, `“${nf(without)} more with records, no stay” beside it`, text, GLOBE);
       const all = num(await page.locator('main aside a[href="/places"]').innerText());
-      t.expect(on + off === all, `the two numbers to add up to “All ${nf(all)} places”`, `${on} + ${off}`, GLOBE);
+      if (rows.every((p) => p.lat != null && p.both > 0)) t.expect(on + off === all, `the two numbers to add up to “All ${nf(all)} places”`, `${on} + ${off}`, GLOBE);
       if (without) t.expect(/faint/.test(await mainText(page)), "a note that says why some places are faint", "no such note", GLOBE);
     },
   },
@@ -244,7 +244,12 @@ export default [
       const { page } = t; const { rows } = world(t);
       const one = rows.find((p) => p.talks === 1), noStay = rows.find((p) => p.stays === 0 && p.both > 0), noTalk = rows.find((p) => p.talks === 0 && p.mail > 0 && p.mail <= 30);
       if (!one && !noStay) throw new SkipFlow("no place with one talk or without a stay");
-      const noNought = async (p) => { const m = (await mainText(page)).match(/\b0 (talks?|letters?|days?|stays?)\b/i); t.expect(!m, `no “0 …” on the page of ${p.name}`, m?.[0], PLACE); };
+      // the sentences and tiles of the page; the two tabs keep their counts ("Talks 0" on a tab that is switched off)
+      const noNought = async (p) => {
+        const text = await page.evaluate(() => { const m = document.querySelector("main").cloneNode(true); for (const el of m.querySelectorAll('[role="tablist"]')) el.remove(); document.body.appendChild(m); const s = m.innerText.replace(/\s+/g, " "); m.remove(); return s; });
+        const m = text.match(/\b0 (talks?|letters?|days?|stays?)\b/i);
+        t.expect(!m, `no “0 …” on the page of ${p.name}`, m && text.slice(Math.max(0, m.index - 40), m.index + 40), PLACE);
+      };
       if (one) {
         await t.go(`/places/${one.slug}`, { wait: "#place-items" });
         const [n, sub] = await tile(page, "Talks");

@@ -66,11 +66,23 @@ export default [
       await t.go("/letters", { wait: 'main section[aria-label="Calendar of letters"]' });
       const all = await settledTally(page, "letters?");
       t.expect(all === letters.length, `all ${nf(letters.length)} letters listed`, nf(all), "src/features/letters/LettersExplorer.tsx");
-      const cell = page.locator(`main section[aria-label="Calendar of letters"] [role="button"][aria-label^="${y.year}:"]`);
-      const said = num((await cell.getAttribute("aria-label")).split(":")[1]);
+      // On a phone the years of the calendar are plain text (rows too low to tap, A2b-10): the calendar's table says the
+      // number there, and the Year picker beside the search box filters and clears.
+      const cal = 'main section[aria-label="Calendar of letters"]';
+      const cell = page.locator(`${cal} [role="button"][aria-label^="${y.year}:"]`);
+      const said = t.mobile
+        ? num(await page.locator(`${cal} table tbody tr`).filter({ has: page.locator("th", { hasText: y.year }) }).locator("td").last().textContent())
+        : num((await cell.getAttribute("aria-label")).split(":")[1]);
       t.expect(said === want, `the calendar to say ${nf(want)} letters in ${y.year} (letters.json)`, said, "src/features/letters/CalendarHeatmap.tsx");
-      t.step(`click the year ${y.year} in the calendar`);
-      await cell.click();
+      if (t.mobile) {
+        t.expect((await cell.count()) === 0, "no year of the calendar to be a button on a phone (R12)", `${y.year} is a button`, "src/features/letters/CalendarHeatmap.tsx");
+        t.step(`choose ${y.year} in the Year picker`);
+        await page.locator('main button[aria-haspopup="listbox"]', { hasText: "Year" }).click();
+        await page.locator('main [role="listbox"][aria-label="Year"] [role="option"]').filter({ has: page.locator("span", { hasText: new RegExp(`^${y.year}$`) }) }).click();
+      } else {
+        t.step(`click the year ${y.year} in the calendar`);
+        await cell.click();
+      }
       await page.waitForURL(new RegExp(`[?&]year=${y.year}`));
       const n = await settledTally(page, "letters?", { not: all });
       t.expect(n === want, `${nf(want)} letters of ${y.year}`, nf(n), "src/features/letters/LettersExplorer.tsx");
@@ -78,8 +90,8 @@ export default [
       await page.reload({ waitUntil: "domcontentloaded" });
       const n2 = await settledTally(page, "letters?");
       t.expect(n2 === want, `${nf(want)} letters after a reload`, nf(n2), "src/features/letters/LettersExplorer.tsx");
-      t.step("click the year again to clear it");
-      await cell.click();
+      t.step(t.mobile ? "clear the year in the Year picker" : "click the year again to clear it");
+      await (t.mobile ? page.locator('main button[aria-label="Clear year filter"]') : cell).click();
       const n3 = await settledTally(page, "letters?", { not: want });
       t.expect(n3 === all && !/[?&]year=/.test(page.url()), `all ${nf(all)} letters and no year in the address`, `${nf(n3)} · ${page.url()}`, "src/features/letters/LettersExplorer.tsx");
     },

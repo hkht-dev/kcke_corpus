@@ -6,7 +6,8 @@ import { fold, to } from "@/lib/refs";
 import type { LetterStub } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
-import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
+import { useLensFilter } from "@/features/shell/TimeLens";
+import { LensNotice } from "@/features/explore/LensNotice";
 import { s4To, useIdle, useStage4Summary } from "@/lib/stage4";
 import CalendarHeatmap from "./CalendarHeatmap";
 import { layerOf, useLettersWithoutLayer } from "./layer";
@@ -167,7 +168,8 @@ export default function LettersExplorer() {
         actions={<Link to={to.people()} className="btn max-sm:h-11"><Users className="size-4" aria-hidden />People</Link>}
       />
 
-      <LensBanner className="mb-4" />
+      {/* the time lens is announced; when the year of the address lies outside it, the notice says so and offers to move or clear the lens */}
+      <LensNotice className="mb-4" year={year} />
       <CalendarHeatmap letters={view.heat} year={year} onYear={(y) => setParams({ year: y })} />
 
       <div className="z-20 -mx-4 mt-8 border-y border-line bg-bg/90 px-4 py-3 backdrop-blur-md sm:mx-0 sm:rounded-2xl sm:border lg:sticky lg:top-[4.25rem]">
@@ -177,7 +179,7 @@ export default function LettersExplorer() {
           <FacetPicker label="Place" icon={<MapPin className="size-4 text-letters" aria-hidden />} value={place} options={view.places} onChange={(v) => setParams({ place: v })} />
           <FacetPicker label="Recipient" icon={<UserRound className="size-4 text-letters" aria-hidden />} value={person} options={view.people} onChange={(v) => setParams({ to: v })} align="right"
             note={view.firstOnly ? "With another filter on, a letter addressed to several people is counted here under the first name only. Choose a person: the list then shows every letter of theirs that fits." : undefined} />
-          <label className="flex h-10 items-center gap-2 rounded-full border border-line bg-surface pl-3.5 pr-2 text-sm text-muted max-sm:h-11">
+          <label className="flex h-10 items-center gap-2 rounded-full border border-line bg-surface pl-3.5 pr-2 text-sm text-muted focus-within:border-accent has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring max-sm:h-11">
             <span className="text-faint">Sort</span>
             <select value={sort} onChange={(e) => setParams({ sort: e.target.value === "old" ? null : e.target.value })} className="h-full cursor-pointer rounded-full bg-transparent pr-1 font-medium text-ink focus:outline-none">
               {SORTS.map((s) => <option key={s.value} value={s.value} className="bg-surface text-ink">{s.label}</option>)}

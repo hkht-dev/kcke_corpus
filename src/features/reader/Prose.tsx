@@ -23,7 +23,7 @@ import { BodySkeleton, PageSkeleton, useReadingFonts } from "./skeleton";
 import { clearPosition, isTyping, loadPositions, readMinutes, savePosition, useDocTitle, type SavedPos } from "./lib";
 import { KnowledgePanel, Stage4Card } from "./Guarded";
 import {
-  bareTitle, blockAt, census, censusOf, followedBy, headingOnly, norm, parseProsePosKey, placeOf, prepareProse, prosePosKey, wordCount,
+  bareTitle, bestHeading, blockAt, census, censusOf, followedBy, headingOnly, norm, parseProsePosKey, passageStart, placeOf, prepareProse, prosePosKey, wordCount,
   type Block,
 } from "./proseText";
 
@@ -283,17 +283,21 @@ const ProseBody = memo(function ProseBody({ blocks, flash }: { blocks: Block[]; 
 const READ_LINE = 132;
 
 /** The place of the reader in a chapter, kept three ways.
- *    · An address that names a place is gone to: #p12 (paragraph 12 of the file) or #c3456 (the paragraph that holds
- *      character 3456 of the file's text) — from a link, or typed by hand while the chapter is open.
+ *    · An address that names a place is gone to and marked for a moment: #p12 (paragraph 12 of the file), #c3456 (the
+ *      paragraph that holds character 3456 of the file's text) or #S03 (where passage 3 of the file begins — the
+ *      knowledge layer's address of a statement's source) — from a link, or typed by hand while the chapter is open.
  *    · The address follows the reading (#p12 replaces itself as the paragraphs pass), so the place can be copied and
  *      shared, and a reload returns to it. The router is not told (it would scroll the page to the paragraph's top at
  *      every change); Back and Forward put the page back themselves.
  *    · This browser remembers the paragraph (the position store of ./lib): "Continue reading" on /books, "Resume" in a
  *      book's contents, and — on a later visit by a plain link — the offer to continue there. It is forgotten at the
  *      end of the chapter, and at its top once the reader has gone back there. */
-function usePlace({ shown, blocks, text, storeKey, label, title }: {
+function usePlace({ shown, blocks, resolve, text, storeKey, label, title }: {
   /** the text is on the screen */
-  shown: boolean; blocks: Block[]; text: RefObject<HTMLDivElement | null>; storeKey: string;
+  shown: boolean; blocks: Block[];
+  /** the block an address names ("#p12", "#c3456", "#S03"), or null */
+  resolve: (hash: string) => Block | null;
+  text: RefObject<HTMLDivElement | null>; storeKey: string;
   /** how the place is named in "Continue reading": "Chapter 3" and the title beside it */
   label: string; title: string;
 }) {
@@ -313,7 +317,7 @@ function usePlace({ shown, blocks, text, storeKey, label, title }: {
       if (top) window.scrollTo({ top: 0, behavior: "instant" });
       else document.getElementById(`p${b.p}`)?.scrollIntoView({ behavior: "instant", block: "start" });
     }, text.current);
-    if (mark && !top) { setFlash(b.p); window.clearTimeout(flashT.current); flashT.current = window.setTimeout(() => setFlash(null), 2400); }
+    if (mark) { setFlash(b.p); window.clearTimeout(flashT.current); flashT.current = window.setTimeout(() => setFlash(null), 2400); }
   }, [blocks, text]);
   useEffect(() => () => { window.clearTimeout(flashT.current); settle.current(); }, []);
 
@@ -332,7 +336,7 @@ function usePlace({ shown, blocks, text, storeKey, label, title }: {
   useEffect(() => {
     if (!shown || handled.current === loc || !arrived.current) return;
     const { mode, hadText } = arrived.current;
-    const target = placeOf(window.location.hash, blocks);      // the address as it stands (the router's copy may be older)
+    const target = resolve(window.location.hash);      // the address as it stands (the router's copy may be older)
     const p = paraOf(loadPositions()[storeKey]);
     const kept = p == null ? null : blockAt(blocks, { p });
     const saved = kept && kept !== blocks[0] ? kept : null;
@@ -342,7 +346,7 @@ function usePlace({ shown, blocks, text, storeKey, label, title }: {
     tracking.current = false;
     const t = window.setTimeout(() => { goTo(b, mode === "fresh"); done(); }, 60);
     return () => window.clearTimeout(t);
-  }, [shown, loc, blocks, storeKey, goTo]);
+  }, [shown, loc, blocks, resolve, storeKey, goTo]);
 
   /* ---- the address and the memory follow the reading ---- */
   useEffect(() => {
@@ -414,12 +418,15 @@ function ChapterView({ code, stem, book, entry, pending }: { code: string; stem:
   /* the chapter's number: the index gives none to front matter, where the raw file says 0 — and 0 is not a chapter number */
   const n = (entry ? entry.n : d?.chapter_number) || null;
   const section = d && typeof d.section === "string" ? d.section : "";
-  const title = bareTitle(rawTitle) || (section ? section.replace(/^\w/, (m) => m.toUpperCase()) : n != null ? `Chapter ${n}` : stem.replace(/_/g, " "));
-  const blocks = useMemo(() => (rawText ? prepareProse(rawText, rawTitle || title, n).blocks : []), [rawText, rawTitle, title, n]);
+  const named = bareTitle(rawTitle) || (section ? section.replace(/^\w/, (m) => m.toUpperCase()) : n != null ? `Chapter ${n}` : stem.replace(/_/g, " "));
+  const prepared = useMemo(() => (rawText ? prepareProse(rawText, rawTitle || named, n) : null), [rawText, rawTitle, named, n]);
+  const blocks = useMemo(() => prepared?.blocks ?? [], [prepared]);
+  /* the heading lines taken off the top of the text are printed as the page's heading — in the file's best spelling */
+  const title = useMemo(() => (prepared ? bestHeading(named, prepared.lead) : named), [named, prepared]);
   const bookTitle = d?.book_title ?? book?.title ?? code;
   const part = book ? partOf(stem, book.chapters) : null;
   const wc = d ? (d.word_count ?? wordCount(rawText)) : 0;
-  const bare = d ? headingOnly(rawTitle || title, wc) : false;
+  const bare = d ? headingOnly(rawTitle || named, wc) : false;
   useDocTitle(d ? (bare && norm(title) === norm(bookTitle) ? bookTitle : `${title} · ${bookTitle}`) : null);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, restDelta: 0.001 });
@@ -465,7 +472,9 @@ function ChapterView({ code, stem, book, entry, pending }: { code: string; stem:
 
   const text = useRef<HTMLDivElement>(null);
   const shown = !!d && fontsReady && !bare && blocks.length > 0;
-  const place = usePlace({ shown, blocks, text, storeKey: prosePosKey(code, stem), label: where, title: n != null ? `${title} — ${bookTitle}` : bookTitle });
+  const chunks = d?.chunks;
+  const resolve = useCallback((hash: string) => placeOf(hash, blocks, (k) => passageStart(rawText, chunks, k)), [blocks, rawText, chunks]);
+  const place = usePlace({ shown, blocks, resolve, text, storeKey: prosePosKey(code, stem), label: where, title: n != null ? `${title} — ${bookTitle}` : bookTitle });
 
   if (q.isLoading || !fontsReady) return <PageSkeleton label="Opening the chapter…" reading />;
   if (q.error || !d) return <Page><PageHeader crumbs={crumbs} title={entry ? entryTitle(entry) : "Chapter"} /><ErrorState error={q.error ?? "Missing chapter"} /></Page>;

@@ -96,7 +96,7 @@ export interface LectureStub {
   cat: string;           // lecture_category_type, e.g. regular_class, morning_walk, room_conversation
   wc: number;            // words
   ns: number;            // segments
-  refs: string[];        // canonical verse ids discussed/cited
+  refs: string[];        // canonical verse ids discussed/cited: the source's reference fields and the references written in the transcript
   tv?: string[];         // topic verse ids (the verses the class is about) — a subset of refs; omitted when empty
   dupOf?: string;        // id of the canonical file of the same recording (the canonical file has no dupOf)
   qa: boolean;           // this talk has at least one item in qa/*.json
@@ -111,7 +111,8 @@ export interface LetterStub {
   loc: string | null;
   place: string | null;  // place slug
   to: string;            // recipient display name
-  toSlug: string;        // person slug
+  toSlug: string;        // person slug (of the first-named recipient)
+  toSlugs?: string[];    // every person the letter is listed under, the first-named first — only when it is not just [toSlug]
   wc: number;
   sn: string;            // opening snippet (~160 chars, after salutation)
   refs: string[];        // canonical verse ids cited
@@ -158,13 +159,16 @@ export interface PersonStub { slug: string; name: string; letters: number; talks
 export interface PersonDetail extends PersonStub { letterIds: string[]; lectureIds: string[]; aliases: string[] }
 
 /** index/qa/index.json and index/qa/{year}.json ("unknown" for undated) */
-export interface QaIndex { total: number; years: Record<string, number> }
+export interface QaIndex {
+  total: number; years: Record<string, number>;
+  people?: Record<string, number>;   // person slug -> questions listed under that person (all years), most first
+}
 export interface QaItem {
-  id: string;            // turn id of the question
+  id: string;            // the source's turn id when the question opens a turn of the source; otherwise {lecture}_S{seg}_Q{n}
   lec: string;           // lecture id
-  seg: number;           // segment index (1-based, as in the file)
+  seg: number;           // segment index (1-based, as in the file) of the segment the question begins in
   d: string | null; loc: string | null; cat: string;
-  who: string;           // speaker name
+  who: string;           // the speaker mark as the transcript has it ("Guest (1)", "Dr. Patel")
   whoSlug: string | null;
   q: string;             // question text (trimmed to ~500 chars)
   a: string;             // start of Prabhupāda's answer (~700 chars)

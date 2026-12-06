@@ -3,15 +3,18 @@
    of its questions comes into view. Nothing here is a quotation: the wording and the answer points are the extraction's. */
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useWindowVirtualizer, type VirtualItem } from "@tanstack/react-virtual";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { catLabel, to } from "@/lib/refs";
-import { kgTo, useConceptSearch, useKgAsked, type ConceptSearchRow, type KgAskedItem } from "@/lib/kg";
+import { getJSON } from "@/lib/data";
+import { kgTo, kgUrl, useKgAsked, type ConceptSearchRow, type KgAskedItem } from "@/lib/kg";
 import { Inline } from "@/components/RichText";
 import { segAnchor, talkDateLabel, talkKindColor } from "@/features/lectures/lib";
 import { human } from "../atlas/shared";
 import { itemOf, splitWording, type Table } from "./data";
+import { useSeen } from "./viz";
 
 /** The talk page of a question, at the segment of the exchange. Talk ids carry diacritics and dots, so they are encoded. */
 export const exchangeHref = (talk: string, seg: number | null | undefined) => `/lectures/${encodeURIComponent(talk)}${seg ? `#${segAnchor(seg)}` : ""}`;
@@ -19,8 +22,14 @@ const segOfId = (id: string) => { const m = /_S(\d+)_Q\d+$/.exec(id); return m ?
 
 /* ------------------------------------------------------------------ concept names */
 const labelMaps = new WeakMap<ConceptSearchRow[], Map<string, string>>();
-function useConceptNames(): { name: (id: string) => string | null; failed: boolean } {
-  const q = useConceptSearch();
+const NAMES = "concepts/search.json";
+/** The names of the concepts on the cards (1.1 MB; 285 KB compressed). Read when the list comes near the screen — the
+    page opens on its charts, a screen or two above the list — or at once when the file is already at hand (coming
+    back from a talk), so that the cards are drawn with their names and keep their height (review finding A9c-04). */
+function useConceptNames(near: boolean): { name: (id: string) => string | null; failed: boolean } {
+  const qc = useQueryClient();
+  const atHand = qc.getQueryData(["kg", NAMES]) !== undefined;
+  const q = useQuery({ queryKey: ["kg", NAMES], queryFn: () => getJSON<ConceptSearchRow[]>(kgUrl(NAMES)), enabled: near || atHand, staleTime: Infinity, retry: 0 });
   const map = useMemo(() => {
     if (!q.data) return null;
     let m = labelMaps.get(q.data);
@@ -71,7 +80,8 @@ function Meta({ it }: { it: KgAskedItem }) {
       {it.loc && (
         <>
           <Dot />
-          {it.place ? <Link to={to.place(it.place)} className="text-muted underline-offset-4 hover:text-accent hover:underline">{it.loc}</Link> : <span>{it.loc}</span>}
+          {/* 24 px high beside a pointer, a hit area of 44 px on a phone (as the asker's name has) */}
+          {it.place ? <Link to={to.place(it.place)} className="relative py-0.5 text-muted underline-offset-4 hover:text-accent hover:underline max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-2.5 max-md:after:content-['']">{it.loc}</Link> : <span>{it.loc}</span>}
         </>
       )}
       <Dot />
@@ -87,7 +97,7 @@ function Meta({ it }: { it: KgAskedItem }) {
 function Answer({ it }: { it: KgAskedItem }) {
   return (
     <div className="min-w-0 lg:border-l lg:border-line lg:pl-8">
-      <div className="label">Points of the answer · AI-extracted</div>
+      <div className="label">Points of the answer</div>
       {it.a.length > 0 ? (
         <>
           <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-ink/90">
@@ -206,10 +216,12 @@ export function AskedList({ table, matches, sig }: { table: Table; matches: Int3
 
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const toggle = useCallback((id: string) => setOpen((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; }), []);
-  const names = useConceptNames();
+  const [seenRef, near] = useSeen<HTMLDivElement>("400px");
+  const setRef = useCallback((el: HTMLDivElement | null) => { ref.current = el; seenRef(el); }, [seenRef]);
+  const names = useConceptNames(near);
 
   return (
-    <div ref={ref} role="list" aria-label="Questions" className="relative" style={{ height: virt.getTotalSize() }}>
+    <div ref={setRef} role="list" aria-label="Questions" className="relative" style={{ height: virt.getTotalSize() }}>
       {virt.getVirtualItems().map((v) => {
         const row = matches[v.index];
         return (

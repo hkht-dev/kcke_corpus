@@ -39,7 +39,7 @@ export function BookmarkButton({ kind, id, title, href, className }: BookmarkTar
 
   return (
     <span ref={wrap} className={cn("relative inline-flex", className)}>
-      <span className={cn("inline-flex h-9 items-stretch overflow-hidden rounded-full border text-sm transition-colors max-sm:h-11", isSaved ? "border-accent/50 bg-accent-soft text-ink" : "border-line bg-surface text-muted hover:text-ink")}>
+      <span className={cn("inline-flex h-9 items-stretch overflow-hidden rounded-full border text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring max-sm:h-11", isSaved ? "border-accent/50 bg-accent-soft text-ink" : "border-line bg-surface text-muted hover:text-ink")}>
         <motion.button type="button" onClick={onToggle} aria-pressed={isSaved} whileTap={reduce ? undefined : { scale: 0.94 }}
           aria-label={isSaved ? `Remove bookmark: ${title}` : `Bookmark: ${title}`} title={isSaved ? "Saved — click to remove" : "Save to your bookmarks"}
           className="flex items-center gap-1.5 pl-3 pr-3 outline-none focus-visible:bg-raised">

@@ -62,11 +62,12 @@ export default function GalleryPage() {
                 className="h-11 w-full rounded-full border border-line bg-surface pl-10 pr-10 text-sm text-ink placeholder:text-faint focus:border-accent [&::-webkit-search-cancel-button]:hidden" />
               {q && <button type="button" aria-label="Clear filter" onClick={() => setQ("")} className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink max-sm:right-0 max-sm:size-11"><X className="size-4" /></button>}
             </label>
-            <nav aria-label="Groups of journeys" className="flex flex-wrap gap-1.5">
+            {/* on a phone the groups are one row that scrolls sideways (design rule R12), not three rows of chips */}
+            <nav aria-label="Groups of journeys" className="flex flex-wrap gap-1.5 max-sm:-m-1 max-sm:w-[calc(100%+0.5rem)] max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:p-1 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden">
               {GROUPS.map((g) => {
                 const n = shown.filter((j) => j.group === g.key).length;
                 return n ? (
-                  <button key={g.key} type="button" onClick={() => jump(g.key)} className="chip h-8 hover:border-accent/50 hover:text-ink max-sm:h-11 max-sm:px-3">
+                  <button key={g.key} type="button" onClick={() => jump(g.key)} className="chip h-8 shrink-0 whitespace-nowrap hover:border-accent/50 hover:text-ink max-sm:h-11 max-sm:px-3">
                     <g.Icon aria-hidden className="size-3.5" />{g.label}<span className="tabular-nums text-faint">{n}</span>
                   </button>
                 ) : null;

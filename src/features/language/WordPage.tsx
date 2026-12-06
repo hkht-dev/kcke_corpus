@@ -261,10 +261,11 @@ export default function WordPage() {
         </section>
       )}
 
-      <p className="mt-10 text-sm text-muted">
+      {/* two links: side by side with a dot between them; on a phone one under the other, each a 44 px target */}
+      <p className="mt-10 flex flex-wrap items-center gap-x-2 text-sm text-muted max-sm:gap-x-5">
         <a href={indexUrl(`dict/${letter}.json`)} className="inline-flex items-center gap-1.5 hover:text-accent max-sm:min-h-11" target="_blank" rel="noreferrer"><Braces aria-hidden className="size-4" />View index JSON for this letter</a>
-        <span aria-hidden className="mx-2 text-faint">·</span>
-        <Link to={to.openData()} className="hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">How this dictionary is generated</Link>
+        <span aria-hidden className="text-faint max-sm:hidden">·</span>
+        <Link to={to.openData()} className="inline-flex items-center hover:text-accent max-sm:min-h-11">How this dictionary is generated</Link>
       </p>
     </Page>
   );

@@ -1,17 +1,30 @@
+/* The people network (menu, tab, heading, buttons and breadcrumb all call it "Network").
+
+   The view lives in the address — replaced, never pushed — so a reload, Back from a person's page, or a shared link
+   shows the same picture. Each parameter is left out while it has its default:
+     p         the chosen person (slug)            with   a second person: the talks the two speak in together
+     w         "linked when together in N+ talks"   from, to   the period, when it was set on this page (years)
+     sort      the order of the table of recipients ("first")
+   Without from/to the period follows the global time lens. */
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowUpRight, Orbit, RotateCcw, Search, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, ChevronRight, Orbit, RotateCcw, Search, X } from "lucide-react";
 import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { usePlaces } from "@/lib/data";
 import { fmtDate, fold, to } from "@/lib/refs";
 import { useTimeLens } from "@/lib/store";
 import { cn } from "@/lib/cn";
+import type { LectureStub } from "@/lib/types";
+import { talkDateLabel } from "@/features/lectures/lib";
+import { useFilters } from "@/features/letters/lib";
 import { ForceGraph, type FGHandle, type FGLink, type FGNode } from "./ForceGraph";
-import { toConstellation, useCorrespondence, useRecordingNet, yearOf, type CorrRow, type NetNode, type PeopleNet } from "./lib";
+import { sharedTalks, toConstellation, useCorrespondence, useLecturesWhen, useRecordingNet, yearOf, type CorrRow, type NetNode, type PeopleNet } from "./lib";
 
 const key = (s: string, t: string) => `${s}|${t}`;
 const LETTERS = "--c-letters", TALKS = "--c-lectures";
-const THRESHOLDS = [2, 3, 4, 6, 10, 20];
+const THRESHOLDS = [2, 3, 4, 6, 10, 20], DEFAULT_W = 4;
+const yearParam = (v: string | null) => (v && /^\d{4}$/.test(v) ? Number(v) : null);
+const talks = (n: number) => `${nf(n)} ${n === 1 ? "talk" : "talks"}`;
 const dual = "pointer-events-none absolute inset-0 h-full w-full appearance-none bg-transparent focus-visible:outline-none [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-surface [&::-moz-range-thumb]:bg-accent [&::-moz-range-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-surface [&::-webkit-slider-thumb]:bg-accent max-sm:[&::-webkit-slider-thumb]:size-6 max-sm:[&::-moz-range-thumb]:size-6 [&:focus-visible::-webkit-slider-thumb]:ring-2 [&:focus-visible::-webkit-slider-thumb]:ring-ink [&:focus-visible::-moz-range-thumb]:ring-2 [&:focus-visible::-moz-range-thumb]:ring-ink";
 
 /** Two-thumb year scrubber with a little histogram of activity per year behind the track. */
@@ -42,28 +55,112 @@ function YearRange({ min, max, value, onChange, hist }: { min: number; max: numb
   );
 }
 
-function PersonRow({ name, sub, value, max, color, onClick }: { name: string; sub?: string; value: number; max: number; color: string; onClick: () => void }) {
+/** A person with a number: one button that chooses the person. With `onCount` the number is a second button (the talks
+    behind the tie), so the row is two controls side by side. */
+function PersonRow({ name, sub, value, max, color, onClick, onCount, countLabel }: {
+  name: string; sub?: string; value: number; max: number; color: string; onClick: () => void; onCount?: () => void; countLabel?: string;
+}) {
+  const count = <>{nf(value)}{sub && <span className="block text-[11px] text-faint max-sm:text-xs">{sub}</span>}</>;
   return (
-    <li>
-      <button type="button" onClick={onClick} className="group flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent max-sm:min-h-11">
+    <li className={cn(onCount && "flex items-stretch gap-0.5")}>
+      <button type="button" onClick={onClick} className={cn("group flex items-center gap-3 rounded-lg px-2 py-1.5 text-left hover:bg-raised max-sm:min-h-11", onCount ? "min-w-0 flex-1" : "w-full")}>
         <span className="size-2.5 shrink-0 rounded-full" style={{ background: `var(${color})` }} aria-hidden />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm text-ink group-hover:text-accent">{name}</span>
           <span className="mt-1 block h-1 overflow-hidden rounded-full bg-raised" aria-hidden><span className="block h-full rounded-full bg-muted/60" style={{ width: `${Math.max(4, (value / Math.max(1, max)) * 100)}%` }} /></span>
         </span>
-        <span className="shrink-0 text-right text-xs tabular-nums text-muted">{nf(value)}{sub && <span className="block text-[11px] text-faint max-sm:text-xs">{sub}</span>}</span>
+        {!onCount && <span className="shrink-0 text-right text-xs tabular-nums text-muted">{count}</span>}
       </button>
+      {onCount && (
+        <button type="button" onClick={onCount} aria-label={countLabel} title={countLabel}
+          className="flex shrink-0 items-center gap-0.5 rounded-lg pl-2 pr-1 text-right text-xs tabular-nums text-muted hover:bg-raised hover:text-accent max-sm:min-h-11 max-sm:min-w-11 max-sm:justify-end">
+          <span>{count}</span><ChevronRight className="size-3.5 shrink-0 text-faint" aria-hidden />
+        </button>
+      )}
     </li>
   );
 }
 
-function NetworkView({ net, perFile }: { net: PeopleNet; perFile: boolean }) {
+/* ---------------------------------------------------------------- everyone in the graph, as a list */
+type ListSort = "name" | "letters" | "talks" | "ties";
+const LIST_COLS: { key: ListSort; label: string; title: string }[] = [
+  { key: "name", label: "Name", title: "Sort by name" },
+  { key: "letters", label: "Letters", title: "Letters received: most first" },
+  { key: "talks", label: "Talks", title: "Recorded talks spoken in: most first" },
+  { key: "ties", label: "Ties", title: "People joined to this one in the graph: most first" },
+];
+
+/** The graph is a picture; this is the same people as a list that a keyboard, a screen reader and a small screen can
+    walk: every person, with the numbers the circles are drawn from. Choosing a name chooses the person in the graph. */
+function AllPeople({ nodes, ties, minW, sel, onChoose }: { nodes: NetNode[]; ties: Map<string, number>; minW: number; sel: string | null; onChoose: (id: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const [sort, setSort] = useState<ListSort>("name");
+  const rows = useMemo(() => {
+    if (!open) return [];
+    const r = nodes.map((n) => ({ n, ties: ties.get(n.id) ?? 0, k: fold(n.name) }));
+    const byName = (x: { k: string }, y: { k: string }) => (x.k < y.k ? -1 : x.k > y.k ? 1 : 0);
+    if (sort === "name") r.sort(byName);
+    else r.sort((x, y) => (sort === "ties" ? y.ties - x.ties : y.n[sort] - x.n[sort]) || byName(x, y));
+    return r;
+  }, [open, nodes, ties, sort]);
+  return (
+    <details className="card group mt-4" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <summary className="cursor-pointer list-none rounded-2xl px-4 py-3 [&::-webkit-details-marker]:hidden">
+        <h2 className="flex flex-wrap items-center gap-x-3 gap-y-0.5 max-sm:min-h-11">
+          <ChevronRight className="size-4 shrink-0 text-faint transition-transform group-open:rotate-90" aria-hidden />
+          <span className="h-card">All {nf(nodes.length)} people</span>
+          <span className="font-sans text-sm font-normal text-muted">everyone in the graph as a list; choose a name to see that person</span>
+        </h2>
+      </summary>
+      {open && (
+        <div className="border-t border-line">
+          <div className="scrollbar-thin max-h-[30rem] overflow-auto">
+            <table className="w-full max-w-3xl border-separate border-spacing-0 text-sm">
+              <caption className="sr-only">Everyone in the network: letters received, recorded talks spoken in, and ties in the graph</caption>
+              <thead>
+                <tr>
+                  {LIST_COLS.map((c) => (
+                    <th key={c.key} scope="col" aria-sort={sort === c.key ? (c.key === "name" ? "ascending" : "descending") : undefined}
+                      className={cn("sticky top-0 z-10 border-b border-line bg-surface p-0 font-normal", c.key === "name" ? "text-left" : "w-16 text-right sm:w-24")}>
+                      <button type="button" onClick={() => setSort(c.key)} title={c.title}
+                        className={cn("label inline-flex min-h-9 items-center gap-1 px-2 hover:text-accent max-sm:min-h-11 max-sm:px-1", c.key === "name" && "!pl-4", sort === c.key && "!text-accent")}>
+                        {c.label}{sort === c.key && (c.key === "name" ? <ArrowUp className="size-3" aria-hidden /> : <ArrowDown className="size-3" aria-hidden />)}
+                      </button>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map(({ n, ties: t }) => (
+                  <tr key={n.id} className={cn(n.id === sel && "bg-accent-soft")}>
+                    <th scope="row" className="max-w-0 border-b border-line/50 p-0 text-left font-normal">
+                      <button type="button" onClick={() => onChoose(n.id)} aria-current={n.id === sel ? "true" : undefined}
+                        className="flex min-h-9 w-full items-center pl-4 pr-2 text-left text-ink hover:text-accent max-sm:min-h-11 max-sm:py-1"><span className="min-w-0 break-words sm:truncate">{n.name}</span></button>
+                    </th>
+                    <td className="border-b border-line/50 px-2 text-right tabular-nums text-muted max-sm:px-1.5">{nf(n.letters)}</td>
+                    <td className="border-b border-line/50 px-2 text-right tabular-nums text-muted max-sm:px-1.5">{nf(n.talks)}</td>
+                    <td className="border-b border-line/50 px-2 text-right tabular-nums text-muted max-sm:px-1.5">{nf(t)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="border-t border-line px-4 py-2.5 text-xs text-faint">
+            Letters received and recorded talks spoken in, over the whole record. Ties: the people each one is joined to in the graph as it is set now ({minW} or more talks together).
+          </p>
+        </div>
+      )}
+    </details>
+  );
+}
+
+function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: LectureStub[]; perFile: boolean }) {
   const graph = useRef<FGHandle>(null);
+  const panel = useRef<HTMLElement>(null);
   const lens = useTimeLens();
-  const [minW, setMinW] = useState(4);
-  const [sel, setSel] = useState<string | null>(null);
+  const [sp, setParams] = useFilters();
   const [q, setQ] = useState("");
-  const [local, setLocal] = useState<[number, number] | null>(null);
+  const [reveal, setReveal] = useState(0);
 
   const { yMin, yMax, hist, byId } = useMemo(() => {
     const hist = new Map<number, number>();
@@ -72,11 +169,32 @@ function NetworkView({ net, perFile }: { net: PeopleNet; perFile: boolean }) {
     return { yMin: ys.length ? Math.min(...ys) : 1966, yMax: ys.length ? Math.max(...ys) : 1977, hist, byId: new Map(net.nodes.map((n) => [n.id, n])) };
   }, [net]);
 
-  // the global time lens drives the scrubber until the reader moves it here
-  useEffect(() => setLocal(null), [lens.from, lens.to]);
+  // what the address says
+  const wParam = Number(sp.get("w"));
+  const minW = THRESHOLDS.includes(wParam) ? wParam : DEFAULT_W;
+  const pParam = sp.get("p"), withParam = sp.get("with");
+  const sel = pParam && byId.has(pParam) ? pParam : null;
+  const other = sel && withParam && withParam !== sel && byId.has(withParam) ? withParam : null;
+  const pf = yearParam(sp.get("from")), pt = yearParam(sp.get("to"));
+
+  // the period set on this page travels in the address; without it the scrubber follows the global time lens
   const lf = yearOf(lens.from), lt = yearOf(lens.to);
   const lensOn = !!(lens.from || lens.to);
   const clampY = (y: number) => Math.min(yMax, Math.max(yMin, y));
+  const local = useMemo<[number, number] | null>(() => {
+    if (pf == null && pt == null) return null;
+    const x = Math.min(yMax, Math.max(yMin, pf ?? yMin)), y = Math.min(yMax, Math.max(yMin, pt ?? yMax));
+    return x <= y ? [x, y] : [y, x];
+  }, [pf, pt, yMin, yMax]);
+  const setLocal = useCallback((v: [number, number] | null) => {
+    // every year, with no lens to depart from, is the default: nothing to write
+    if (!v || (!lensOn && v[0] <= yMin && v[1] >= yMax)) setParams({ from: null, to: null });
+    else setParams({ from: String(v[0]), to: String(v[1]) });
+  }, [setParams, lensOn, yMin, yMax]);
+  // a change of the global lens takes the scrubber back to it — a change, not the lens the page opened with (a link may name its own period)
+  const lensKey = `${lens.from ?? ""}|${lens.to ?? ""}`;
+  const lensSeen = useRef(lensKey);
+  useEffect(() => { if (lensSeen.current === lensKey) return; lensSeen.current = lensKey; setParams({ from: null, to: null }); }, [lensKey, setParams]);
   // the thumbs always sit on the scale; the period itself may reach beyond it (a lens on, say, 1950–60)
   const [a, b] = local ?? [clampY(lf ?? yMin), clampY(lt ?? yMax)];
   const lo = local ? (a <= yMin ? -Infinity : a) : lf ?? -Infinity;
@@ -89,6 +207,8 @@ function NetworkView({ net, perFile }: { net: PeopleNet; perFile: boolean }) {
     sub: `${nf(n.letters)} letters · ${nf(n.talks)} talks`,
   })), [net, colorOf]);
   const links = useMemo<FGLink[]>(() => net.links.filter((l) => l.w >= minW).map((l) => ({ s: l.s, t: l.t, w: l.w })), [net, minW]);
+  /** the lines drawn from each person at the present setting */
+  const ties = useMemo(() => { const m = new Map<string, number>(); for (const l of links) { m.set(l.s, (m.get(l.s) ?? 0) + 1); m.set(l.t, (m.get(l.t) ?? 0) + 1); } return m; }, [links]);
 
   /** weights inside the chosen period (open-ended at the ends of the scale, so undated talks count when nothing is cut off) */
   const period = useMemo(() => {
@@ -116,7 +236,14 @@ function NetworkView({ net, perFile }: { net: PeopleNet; perFile: boolean }) {
     const f = fold(q.trim());
     return f.length < 2 ? [] : net.nodes.filter((n) => fold(n.name).includes(f)).slice(0, 8);
   }, [q, net]);
-  const choose = (id: string) => { setSel(id); setQ(""); graph.current?.focus(id); };
+  const choose = (id: string) => { setParams({ p: id, with: null }); setQ(""); graph.current?.focus(id); };
+  // chosen from the list under the graph: bring the person's panel into view and put the keyboard there
+  const chooseFromList = (id: string) => { choose(id); setReveal((n) => n + 1); };
+  useEffect(() => {
+    if (!reveal) return;
+    panel.current?.scrollIntoView({ block: "start" });
+    panel.current?.focus({ preventScroll: true });
+  }, [reveal]);
 
   const person = sel ? byId.get(sel) : undefined;
   const partners = useMemo(() => {
@@ -134,12 +261,27 @@ function NetworkView({ net, perFile }: { net: PeopleNet; perFile: boolean }) {
   const fmtP = (x: number, y: number) => (x === y ? String(x) : `${x}–${String(y).slice(2)}`);
   const periodLabel = !local && lensOn ? fmtP(lf ?? Math.min(yMin, lt ?? yMin), lt ?? Math.max(yMax, lf ?? yMax)) : fmtP(a, b);
 
+  // the talks behind a tie: the recordings in which the chosen person and one other both speak
+  const second = other ? byId.get(other) : undefined;
+  const tie = useMemo(() => (sel && other && lectures ? sharedTalks(lectures, sel, other) : null), [sel, other, lectures]);
+  const tieIn = tie?.filter((x) => full || (x.year != null && x.year >= lo && x.year <= hi)) ?? [];
+  const tieOut = tie && !full ? tie.filter((x) => !(x.year != null && x.year >= lo && x.year <= hi)) : [];
+  const talkRow = ({ talk }: { talk: LectureStub }) => (
+    <li key={talk.id}>
+      <Link to={to.lecture(talk.id)} className="group block rounded-lg px-2 py-1.5 hover:bg-raised max-sm:flex max-sm:min-h-11 max-sm:flex-col max-sm:justify-center">
+        <span className="block truncate text-sm text-ink group-hover:text-accent">{talk.t}</span>
+        <span className="block truncate text-xs text-muted">{talkDateLabel(talk, "short")}{talk.loc ? ` · ${talk.loc}` : ""}</span>
+      </Link>
+    </li>
+  );
+
   return (
     <>
       <div className="card mb-4 grid grid-cols-1 gap-x-6 gap-y-4 p-4 lg:grid-cols-[minmax(0,260px)_minmax(0,1fr)_auto] lg:items-end">
         <div className="relative">
           <label htmlFor="net-q" className="label mb-1.5 block">Find a person</label>
-          <div className="flex items-center gap-2 rounded-full border border-line bg-surface pl-3.5 pr-1.5 focus-within:border-accent">
+          {/* the field's own outline is off; the box around it carries the ring of every other text field (.input) */}
+          <div className="flex items-center gap-2 rounded-full border border-line bg-surface pl-3.5 pr-1.5 transition-shadow focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/25">
             <Search className="size-4 shrink-0 text-faint" aria-hidden />
             <input id="net-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. Tamāla Kṛṣṇa" autoComplete="off"
               onKeyDown={(e) => { if (e.key === "Enter" && matches[0]) choose(matches[0].id); if (e.key === "Escape") setQ(""); }}
@@ -151,7 +293,7 @@ function NetworkView({ net, perFile }: { net: PeopleNet; perFile: boolean }) {
               {matches.length === 0 && <li className="px-3 py-2 text-sm text-muted">No one by that name in the network.</li>}
               {matches.map((n) => (
                 <li key={n.id}>
-                  <button type="button" onClick={() => choose(n.id)} className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-1.5 text-left text-sm hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent max-sm:min-h-11">
+                  <button type="button" onClick={() => choose(n.id)} className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-1.5 text-left text-sm hover:bg-surface max-sm:min-h-11">
                     <span className="truncate text-ink">{n.name}</span><span className="shrink-0 text-xs tabular-nums text-faint">{nf(n.letters)} letters · {nf(n.talks)} talks</span>
                   </button>
                 </li>
@@ -172,7 +314,7 @@ function NetworkView({ net, perFile }: { net: PeopleNet; perFile: boolean }) {
         </div>
         <div>
           <label htmlFor="net-w" className="label mb-1.5 block">Linked when together in</label>
-          <select id="net-w" value={minW} onChange={(e) => setMinW(Number(e.target.value))} className="h-10 rounded-full border border-line bg-surface px-3 text-sm text-ink focus:border-accent focus:outline-none max-sm:h-11">
+          <select id="net-w" value={minW} onChange={(e) => setParams({ w: Number(e.target.value) === DEFAULT_W ? null : e.target.value })} className="input w-auto rounded-full text-sm">
             {THRESHOLDS.map((t) => <option key={t} value={t}>{t}+ talks</option>)}
           </select>
         </div>
@@ -181,8 +323,8 @@ function NetworkView({ net, perFile }: { net: PeopleNet; perFile: boolean }) {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="card relative overflow-hidden">
           <ForceGraph ref={graph} nodes={nodes} links={links} selectedId={sel} nodeAlpha={nodeAlpha} linkAlpha={linkAlpha} labelTop={12} labelMinR={17}
-            onNodeClick={(id) => setSel((s) => (s === id ? null : id))}
-            ariaLabel={`Network of ${net.nodes.length} people: circles sized by letters received plus talks spoken in, joined when two people spoke in the same recorded talks. The twelve largest circles carry their names; the panel beside the graph lists the most connected people, and “Find a person” reaches every one of them.`}
+            onNodeClick={(id) => setParams({ p: sel === id ? null : id, with: null })}
+            ariaLabel={`Network of ${net.nodes.length} people: circles sized by letters received plus talks spoken in, joined when two people spoke in the same recorded talks. The twelve largest circles carry their names. The panel beside the graph lists the most connected people, “Find a person” reaches any of them by name, and the list “All ${net.nodes.length} people” under the graph holds every one.`}
             className="h-[62vh] min-h-[420px] w-full lg:h-[70vh] lg:max-h-[780px]" />
           <div className="pointer-events-none absolute left-3 top-3 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-line bg-surface/85 px-3 py-2 text-xs text-muted backdrop-blur">
             <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-lectures" />Mostly in talks</span>
@@ -192,8 +334,35 @@ function NetworkView({ net, perFile }: { net: PeopleNet; perFile: boolean }) {
           </div>
         </div>
 
-        <aside className="card flex max-h-[70vh] min-h-0 flex-col overflow-hidden lg:max-h-[780px]" aria-live="polite">
-          {person ? (
+        {/* beside the graph the panel is exactly as tall as the graph (the same three heights), so neither card ends in an empty band */}
+        <aside ref={panel} tabIndex={-1} className="card flex max-h-[70vh] min-h-0 scroll-mt-20 flex-col overflow-hidden lg:h-[70vh] lg:min-h-[420px] lg:max-h-[780px]" aria-live="polite">
+          {person && second && tie ? (
+            <div className="flex min-h-0 flex-1 flex-col">
+              <div className="border-b border-line p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <button type="button" onClick={() => setParams({ with: null })} className="-ml-1 inline-flex min-w-0 items-center gap-1 rounded-md px-1 text-sm text-muted hover:text-accent max-sm:min-h-11">
+                    <ArrowLeft className="size-4 shrink-0" aria-hidden /><span className="truncate">{person.name}</span>
+                  </button>
+                  <button type="button" aria-label="Close person panel" onClick={() => setParams({ p: null, with: null })} className="grid size-8 shrink-0 place-items-center rounded-full text-faint hover:bg-raised hover:text-ink max-sm:size-11"><X className="size-4" /></button>
+                </div>
+                <div className="label mt-2">In the same talks</div>
+                <h2 className="h-card mt-0.5 text-balance">{person.name} and {second.name}</h2>
+                <p className="mt-2 text-sm text-muted">
+                  {tie.length === 0 ? "No recorded talk in which both speak."
+                    : <>{talks(tie.length)} in which both speak{full ? "" : `; ${nf(tieIn.length)} of them in ${periodLabel}`}. Each recording stands once, the oldest first.</>}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button type="button" onClick={() => choose(second.id)} className="btn btn-sm max-sm:h-11">See {second.name} in the network</button>
+                </div>
+              </div>
+              <div className="scrollbar-thin min-h-0 flex-1 overflow-auto p-2">
+                {!full && tie.length > 0 && <h3 className="label px-2 pb-1 pt-2">In {periodLabel} · {nf(tieIn.length)}</h3>}
+                {!full && tie.length > 0 && tieIn.length === 0 && <p className="px-2 pb-2 text-sm text-muted">None in this period.</p>}
+                <ul>{tieIn.map(talkRow)}</ul>
+                {tieOut.length > 0 && <><h3 className="label px-2 pb-1 pt-4">Outside this period · {nf(tieOut.length)}</h3><ul>{tieOut.map(talkRow)}</ul></>}
+              </div>
+            </div>
+          ) : person ? (
             <div className="flex min-h-0 flex-1 flex-col">
               <div className="border-b border-line p-4">
                 <div className="flex items-start justify-between gap-2">
@@ -201,7 +370,7 @@ function NetworkView({ net, perFile }: { net: PeopleNet; perFile: boolean }) {
                     <div className="label">Person</div>
                     <h2 className="h-card mt-0.5 truncate">{person.name}</h2>
                   </div>
-                  <button type="button" aria-label="Close person panel" onClick={() => setSel(null)} className="grid size-8 shrink-0 place-items-center rounded-full text-faint hover:bg-raised hover:text-ink max-sm:size-11"><X className="size-4" /></button>
+                  <button type="button" aria-label="Close person panel" onClick={() => setParams({ p: null, with: null })} className="grid size-8 shrink-0 place-items-center rounded-full text-faint hover:bg-raised hover:text-ink max-sm:size-11"><X className="size-4" /></button>
                 </div>
                 <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
                   <div className="rounded-xl bg-raised/50 p-3"><dt className="text-xs text-muted">Letters received</dt><dd className="mt-0.5 font-display text-2xl font-semibold leading-none tabular-nums text-ink">{nf(person.letters)}</dd></div>
@@ -217,12 +386,28 @@ function NetworkView({ net, perFile }: { net: PeopleNet; perFile: boolean }) {
                 <h3 className="label px-2 pb-1 pt-2">Most often in the same talks{full ? "" : ` · ${periodLabel}`}</h3>
                 {shown.length === 0
                   ? <p className="px-2 py-3 text-sm text-muted">{partners.length ? "No shared talks in this period." : person.talks ? "No one shared two or more talks with this person." : "Known from letters only — no recorded conversations."}</p>
-                  : <ul>{shown.map((p) => <PersonRow key={p.n.id} name={p.n.name} value={full ? p.all : p.inPeriod} max={full ? shown[0].all : shown[0].inPeriod} color={colorOf(p.n)} sub="talks" onClick={() => choose(p.n.id)} />)}</ul>}
+                  : (
+                    <>
+                      <ul>
+                        {shown.map((p) => {
+                          const n = full ? p.all : p.inPeriod;
+                          return <PersonRow key={p.n.id} name={p.n.name} value={n} max={full ? shown[0].all : shown[0].inPeriod} color={colorOf(p.n)} sub="talks" onClick={() => choose(p.n.id)}
+                            onCount={lectures ? () => setParams({ with: p.n.id }) : undefined} countLabel={`List the ${talks(n)} with ${p.n.name}`} />;
+                        })}
+                      </ul>
+                      {lectures && <p className="px-2 pb-1 pt-2 text-xs text-faint">A name chooses that person; the number lists the talks the two share.</p>}
+                    </>
+                  )}
               </div>
             </div>
           ) : (
             <div className="scrollbar-thin min-h-0 flex-1 overflow-auto p-4">
               <h2 className="h-card">Who was in the room</h2>
+              {pParam && !sel && (
+                <p role="status" className="mt-2 rounded-xl bg-raised/60 p-3 text-sm text-muted">
+                  The address names “{pParam}”, who is not in the network: it holds the people with at least three letters and talks. <Link to={to.person(pParam)} className="text-accent underline">Open that person’s page</Link>
+                </p>
+              )}
               <p className="mt-2 text-sm text-muted">
                 {nf(net.nodes.length)} people who appear at least three times in the letters and conversations. A line joins two people who spoke in the same recorded talks; {nf(links.length)} such ties are drawn. Correspondents who were never recorded in conversation drift at the rim.
               </p>
@@ -239,6 +424,8 @@ function NetworkView({ net, perFile }: { net: PeopleNet; perFile: boolean }) {
           )}
         </aside>
       </div>
+
+      <AllPeople nodes={net.nodes} ties={ties} minW={minW} sel={sel} onChoose={chooseFromList} />
     </>
   );
 }
@@ -259,9 +446,13 @@ const StripRow = memo(function StripRow({ row, rank, years, lo, hi, place, onTip
     <tr className="group cursor-pointer" onClick={() => onOpen(row.slug)}>
       <th scope="row" className="py-0.5 pr-2 text-left font-normal">
         <div className="flex items-baseline gap-2 max-sm:items-center">
-          <span className="w-5 shrink-0 text-right text-xs tabular-nums text-faint">{rank}</span>
-          <span className="min-w-0">
-            <Link to={to.person(row.slug)} onClick={(e) => e.stopPropagation()} className="block truncate text-sm text-ink hover:text-accent group-hover:text-accent max-sm:flex max-sm:min-h-11 max-sm:items-center">{row.name}</Link>
+          {/* a phone gives the place of the rank to the name */}
+          <span className="w-5 shrink-0 text-right text-xs tabular-nums text-faint max-sm:hidden">{rank}</span>
+          <span className="min-w-0 flex-1">
+            {/* on a phone the link is a flex box (44 px high), and a flex box draws no ellipsis: the name truncates in a box of its own */}
+            <Link to={to.person(row.slug)} onClick={(e) => e.stopPropagation()} title={row.name} className="block text-sm text-ink hover:text-accent group-hover:text-accent max-sm:flex max-sm:min-h-11 max-sm:items-center">
+              <span className="block min-w-0 truncate">{row.name}</span>
+            </Link>
             {place && <span className="hidden truncate text-xs text-faint lg:block">mostly from {place}</span>}
           </span>
         </div>
@@ -290,7 +481,9 @@ function CorrespondenceStrip({ rows }: { rows: CorrRow[] }) {
   const navigate = useNavigate();
   const lens = useTimeLens();
   const places = usePlaces();
-  const [sort, setSort] = useState<"total" | "first">("total");
+  const [sp, setParams] = useFilters();
+  const sort: "total" | "first" = sp.get("sort") === "first" ? "first" : "total";
+  const setSort = (s: "total" | "first") => setParams({ sort: s === "first" ? "first" : null });
   const [tip, setTip] = useState<Tip>(null);
   const years = useMemo(() => {
     let lo = Infinity, hi = -Infinity;
@@ -357,17 +550,18 @@ function CorrespondenceStrip({ rows }: { rows: CorrRow[] }) {
 
 export default function NetworkPage() {
   const net = useRecordingNet();
+  const lectures = useLecturesWhen(true).data;
   const corr = useCorrespondence();
   return (
     <Page wide>
       <PageHeader
-        crumbs={[{ label: "People", to: to.people() }, { label: "Network" }]}
+        crumbs={[{ label: "Letters", to: to.letters() }, { label: "People", to: to.people() }, { label: "Network" }]}
         eyebrow="People"
-        title="Correspondence & conversation network"
-        lede="The circle around Śrīla Prabhupāda, drawn from the record itself: who spoke in the same conversations, who received letters, and how both changed from year to year."
+        title="Network"
+        lede="The network of conversation and correspondence around Śrīla Prabhupāda, drawn from the record itself: who spoke in the same recorded talks, who received his letters, and how both changed from year to year."
         actions={<Link to={toConstellation()} className="btn max-sm:h-11"><Orbit className="size-4" />Constellation</Link>}
       />
-      {net.isLoading ? <Loading label="Drawing the network…" /> : net.error || !net.data ? <ErrorState error={net.error ?? "The network index has not been generated yet (run scripts/build_graph.py)."} /> : <NetworkView net={net.data} perFile={net.perFile} />}
+      {net.isLoading ? <Loading label="Drawing the network…" /> : net.error || !net.data ? <ErrorState error={net.error ?? "The network index has not been generated yet (run scripts/build_graph.py)."} /> : <NetworkView net={net.data} lectures={lectures} perFile={net.perFile} />}
       {corr.data && corr.data.length > 0 && <CorrespondenceStrip rows={corr.data} />}
       {corr.error != null && !corr.isLoading && <div className="mt-10"><ErrorState error={corr.error} /></div>}
     </Page>

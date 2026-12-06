@@ -668,29 +668,6 @@ def answer_of(raw):
     return a, None
 
 
-def split_turns(text, known):
-    """A few upstream turns hold several speakers' lines ("…assembled devotees. Devotees: All glories! Prabhupāda: Yes.").
-    Returns (text before the first inner speaker label, [(label, text), …]); labels count only when the recording
-    has a speaker of that name."""
-    cuts = [m for m in _INNER.finditer(text)
-            if _PAREN_N.sub("", m.group(1)).strip() in known or _PAREN_N.search(m.group(1))
-            or all(w in GENERIC_WORDS for w in re.findall(r"[a-z']+", fold(m.group(1))))]
-    if not cuts:
-        return text, []
-    parts = []
-    for i, m in enumerate(cuts):
-        end = cuts[i + 1].start() if i + 1 < len(cuts) else len(text)
-        parts.append((_PAREN_N.sub("", m.group(1)).strip(), text[m.end():end].strip()))
-    return text[:cuts[0].start()].strip(), parts
-
-
-def is_prabhupada(turn):
-    if turn.get("speaker_role") == "primary_lecturer":
-        return True
-    f = compact(turn.get("speaker") or "")
-    return f in ("prabhupada", "srilaprabhupada")
-
-
 def authority(d):
     ap = d.get("authority_profile") or {}
     return ap.get("authority_code") or "unknown", ap.get("verification_status") or "unknown"
@@ -740,12 +717,15 @@ def parse_lecture(d, parts):
     segs = d.get("segments") or []
     words = 0
     seg_refs = []
-    flat = []
-    speakers = Counter()
+    seg_cites = []
     qa_flag = False
     no_ts = 0
+    texts = de_overlap([s.get("text") if isinstance(s.get("text"), str) else "" for s in segs])
+    idxs = []
+    src_ids = {}
     for i, s in enumerate(segs):
         idx = s.get("segment_index") if isinstance(s.get("segment_index"), int) else i + 1
+        idxs.append(idx)
         w = s.get("word_count")
         words += w if isinstance(w, int) else wc(s.get("text") or "")
         refs = []
@@ -755,49 +735,63 @@ def parse_lecture(d, parts):
                     refs.append(r)
         if refs:
             seg_refs.append([idx, refs])
+        # the references written in the transcript itself ("… *dehino 'smin yathā dehe* Bg. 2.13 …"): the two fields
+        # above hold about a fifth of the Bhagavad-gītā references of the talks
+        cites = find_cites(texts[i], cc_ctx=(m.group(1) == "CC"))
+        if cites:
+            seg_cites.append([idx, cites])
         if s.get("has_audience_qa"):
             qa_flag = True
         if s.get("timestamp_start") is None:
             no_ts += 1
         for t in s.get("speaker_turns") or []:
-            flat.append((idx, t))
+            if isinstance(t, dict) and isinstance(t.get("turn_id"), str):
+                src_ids.setdefault((idx, compact(clean_turn(t.get("text")))[:40]), t["turn_id"])
+    turns, bold_mode = talk_turns(texts, idxs)
+    speakers = Counter()
     qa = []
-    qa_stat = [0, 0, 0]  # turns holding several speakers' lines, of which usable after splitting, statements dropped
-    known = {"Prabhupāda", "Śrīla Prabhupāda"}
-    p_names = set(known)
-    for _, t in flat:
-        nm = _PAREN_N.sub("", squash(t.get("speaker") or "").strip("*: ")).strip()
-        if nm:
-            known.add(nm)
-            if is_prabhupada(t):
-                p_names.add(nm)
-    for i, (idx, t) in enumerate(flat):
-        if is_prabhupada(t):
+    stat = Counter()
+    whole = None
+    used = set()
+    nth = Counter()
+    for i, t in enumerate(turns):
+        kind = t["kind"]
+        nth[t["seg"]] += 1
+        if kind is None:
+            stat["wordsBeforeTheFirstMark"] += wc(t["text"])
             continue
-        name = squash(t.get("speaker") or "").strip("*: ")
-        if name:
-            speakers[name] += 1
-        q = clean_turn(t.get("text"))
-        if "?" not in q or len(q) < Q_MIN:
+        stat["marks"] += 1
+        if kind == "P":
             continue
-        q, inner = split_turns(q, known)
-        if inner:
-            qa_stat[0] += 1
-            if inner[0][0] not in p_names:
-                continue  # somebody else spoke next: no direct answer
-            a = inner[0][1]
-            qa_stat[1] += 1
+        if kind in ("generic", "cand"):
+            speakers[t["label"]] += 1
         else:
-            if i + 1 >= len(flat) or not is_prabhupada(flat[i + 1][1]):
-                continue
-            a = split_turns(clean_turn(flat[i + 1][1].get("text")), known)[0]
-        if not a or "?" not in q or len(q) < Q_MIN:
+            stat[{"hindi": "marksInDevanagari", "joint": "marksOfTwoSpeakers", "mixed": "marksOfPrabhupadaWithOthers"}[kind]] += 1
+        if kind not in ("generic", "cand", "joint") or "?" not in t["text"]:
             continue
-        q = question_text(q)
+        if i + 1 >= len(turns) or turns[i + 1]["kind"] != "P":
+            continue
+        stat["askedAndAnswered"] += 1
+        q, why = question_of(t["text"])
         if not q:
-            qa_stat[2] += 1
+            stat["not:" + why] += 1
             continue
-        qa.append([t.get("turn_id") or "%s_S%02d_T%03d" % (stem, idx, i + 1), idx, name or "Unknown", trim_question(q, Q_MAX), trim(a, A_MAX)])
+        a, why = answer_of(turns[i + 1]["text"])
+        if not a:
+            stat["not:" + why] += 1
+            continue
+        q, a = trim_question(q, Q_MAX), trim(a, A_MAX)
+        if whole is None:
+            whole = plain(" ".join(texts))
+        if q.strip("… ") not in whole or a.rstrip("… ") not in whole:
+            stat["notOnePieceOfTheTranscript"] += 1   # never expected: a card must be a continuous piece of the talk
+            continue
+        qid = src_ids.get((t["seg"], compact(plain(t["text"]))[:40]))
+        if not qid or qid in used:
+            qid = "%s_S%02d_Q%03d" % (stem, t["seg"], nth[t["seg"]])
+            stat["idsNew"] += 1
+        used.add(qid)
+        qa.append([qid, t["seg"], t["who"], q, a, t["label"], plain(t["text"])[:1].islower()])
     llr = d.get("lecture_level_refs") or {}
     ll = []
     for fld in ("lecture_topic_refs", "detected_cited_refs"):
@@ -811,8 +805,8 @@ def parse_lecture(d, parts):
     return {
         "k": "L", "id": stem, "col": m.group(1), "t": title,
         "d": d.get("date_iso"), "loc": d.get("location"), "cat": d.get("lecture_category_type") or "unknown",
-        "wc": words, "ns": len(segs), "seg_refs": seg_refs, "ll": ll, "tl": tl, "qa": qa_flag, "speakers": dict(speakers),
-        "qa_items": qa, "qa_stat": qa_stat, "no_ts": no_ts, "au": au, "ve": ve,
+        "wc": words, "ns": len(segs), "seg_refs": seg_refs, "seg_cites": seg_cites, "ll": ll, "tl": tl, "qa": qa_flag,
+        "speakers": dict(speakers), "bold": bold_mode, "qa_items": qa, "qa_stat": dict(stat), "no_ts": no_ts, "au": au, "ve": ve,
         "sk": sketch([s.get("text") or "" for s in segs if isinstance(s, dict)]),
         "iid": (segs[0].get("lecture_id") if segs and isinstance(segs[0], dict) else None) or d.get("lecture_id") or stem,
     }
@@ -1364,9 +1358,9 @@ def main():
     for r in letters:
         for nm in person_parts(r["to"] if isinstance(r["to"], str) else ""):
             raw_names[compact(person_base(nm))] += 1
-    # A speaker label becomes a person only when it looks like a name AND is corroborated: it speaks in a
-    # conversation-type recording, or in 2+ recordings, or 3+ times in one, or is also a letter recipient. In classes the upstream
-    # parser often mistook "Just like this body: ..." for a speaker label; those are dropped (also from Q&A).
+    # A speaker mark becomes a person with a page only when it looks like a name AND is corroborated: it speaks in a
+    # conversation-type recording, or in 2+ recordings, or 3+ times in one, or is also a letter recipient. A name the
+    # transcript gives once, in a class ("Kate: Kate." at an initiation), has no page; a question under it is listed.
     sp_class = {}
     sp_lectures, sp_conv = Counter(), set()
     for r in lectures:
@@ -1380,6 +1374,10 @@ def main():
                 if r["cat"] in CONV_CATS or r["speakers"][nm] >= 3:
                     sp_conv.add(k)
     sp_ok = {k for k in sp_lectures if k and (k in sp_conv or sp_lectures[k] >= 2 or k in raw_names)}
+    titled = defaultdict(set)       # family names that come with a woman's title and with another one, or none
+    for nm in [x for r in letters for x in person_parts(r["to"] if isinstance(r["to"], str) else "")] + list(sp_class):
+        titled[compact(person_base(_PAREN_N.sub("", nm).strip()))].add(bool(_FEMALE_TITLE.match(fold(_PARENS.sub(" ", nm)).strip())))
+    both_titles = {k for k, v in titled.items() if len(v) == 2}
     junk_speakers = Counter()
     for k in sp_ok:
         raw_names[k] += sp_lectures[k]
@@ -1397,6 +1395,8 @@ def main():
             sk = compact(stripped)
             if (len(stripped.split()) >= 2 or len(sk) >= 7) and sk in raw_names:
                 key, base = sk, stripped
+        if key in both_titles and _FEMALE_TITLE.match(fold(_PARENS.sub(" ", name)).strip()):
+            key, base = "mrs" + key, "mrs " + base      # "Mr. Williams" and "Mrs. Williams" are two people
         return PERSON_ALIAS.get(key, key), base
 
     def person_add(name, kind, item_id, d):
@@ -1447,7 +1447,8 @@ def main():
         for members in sets.values():
             if len(members) < 2:
                 continue
-            members.sort(key=lambda r: (not norm_place(r["loc"]), not valid_date(r["d"]), -r["wc"], r["id"]))
+            members.sort(key=lambda r: (not norm_place(r["loc"]), not valid_date(r["d"]), -r["wc"],
+                                        bool(re.search(r"_UNKNOWN(_|$)", r["id"])), r["id"]))
             for r in members[1:]:
                 dup_of[r["id"]] = members[0]["id"]
     lec_by_id = {r["id"]: r for r in lectures}
@@ -1463,7 +1464,18 @@ def main():
         lec_by_id[i]["cat"] = cat
 
     qa_all = []
-    qa_stat = [0, 0, 0]
+    qa_weak = 0
+    qa_read = 0
+    tr_cache = {}
+
+    def tr_words(vid):
+        w = tr_cache.get(vid)
+        if w is None:
+            w = tr_cache[vid] = frozenset(re.findall(r"[a-z]{4,}", fold(verse_by_id[vid]["tr"])))
+        return w
+    qa_stat = Counter()
+    text_refs = Counter()
+    unresolved_text = Counter()
     partial_dates = {"lectures": [], "letters": []}
     bad_dates = {"lectures": 0, "letters": 0}
     seg_no_ts = 0
@@ -1531,6 +1543,23 @@ def main():
                     seen_in_seg.add(vid)
                     if vid not in refs:
                         refs.append(vid)
+        in_fields = len(refs)
+        for idx, cc in r["seg_cites"]:      # the references written in the transcript itself
+            for key, v1, v2 in cc:
+                ids = resolve(key, v1, v2)
+                if not ids:
+                    unresolved_text[label_of(key, v1)] += 1
+                    continue
+                text_refs["resolved"] += 1
+                for vid in ids:
+                    n_before = len(xref[vid])
+                    add_xref(vid, "L", r["id"], idx, cat)
+                    text_refs["passagesAlsoInTheFields" if len(xref[vid]) == n_before else "passagesOnlyInTheText"] += 1
+                    seen_in_seg.add(vid)
+                    if vid not in refs:
+                        refs.append(vid)
+                        text_refs["talkVersePairsOnlyInTheText"] += 1
+        text_refs["talkVersePairsInTheFields"] += in_fields
         for ref in r["ll"]:
             pr = parse_ref(ref)
             if pr == "other":
@@ -1571,14 +1600,28 @@ def main():
             if key not in sp_keys:
                 sp_keys.append(key)
         n_qa = 0
+        tr_of_refs = None
         for q in r["qa_items"]:
-            if kinds.get(q[2], "generic") in ("junk", "weak"):
+            # the translation of a verse of the talk, read aloud without the word "Translation": its question mark is the verse's
+            cut = q[3].rfind("?")
+            sent = q[3][:cut]
+            sent = sent[max(sent.rfind(". "), sent.rfind("? "), sent.rfind("! "), sent.rfind('" '), sent.rfind("” ")) + 1:]
+            sw = re.findall(r"[a-z]{4,}", fold(sent))
+            if len(sw) >= 6 and re.search("[\"“]", q[3][:cut]):
+                if tr_of_refs is None:
+                    tr_of_refs = [tr_words(vid) for vid in refs]
+                if any(sum(1 for w in sw if w in tw) >= 0.8 * len(sw) for tw in tr_of_refs):
+                    qa_read += 1
+                    continue
+            # a name the transcript gives once only has no person page; its question is listed all the same, unless
+            # the words under it begin like the middle of a sentence ("**Yogarddhim:** here is the speciality of …")
+            if kinds.get(q[5], "generic") == "weak" and q[6]:
+                qa_weak += 1
                 continue
             n_qa += 1
             qa_all.append({"id": q[0], "lec": r["id"], "seg": q[1], "d": d, "_y": year, "loc": name, "cat": cat, "who": q[2],
-                           "_k": sp_slug_by_name.get(q[2]), "q": q[3], "a": q[4]})
-        for i in range(3):
-            qa_stat[i] += r["qa_stat"][i]
+                           "_k": sp_slug_by_name.get(q[5]), "q": q[3], "a": q[4]})
+        qa_stat.update(r["qa_stat"])
         row = {"id": r["id"], "col": r["col"], "t": r["t"], "d": d, "loc": name, "place": slug, "cat": cat,
                "wc": r["wc"], "ns": r["ns"], "refs": refs, "qa": n_qa > 0, "sp": sp_keys}
         if dp:
@@ -1632,7 +1675,7 @@ def main():
         parts = person_parts(raw_to)
         keys = [person_add(nm, "T", r["id"], d) for nm in parts]
         to_disp = squash(re.split(r"\s+[—–]\s+", raw_to)[0]) or "Unknown"
-        row = {"id": r["id"], "d": d, "loc": name, "place": slug, "to": to_disp, "_k": keys[0], "wc": r["wc"],
+        row = {"id": r["id"], "d": d, "loc": name, "place": slug, "to": to_disp, "_k": keys[0], "_ks": keys, "wc": r["wc"],
                "sn": r["sn"], "refs": refs}
         if dp:
             row["dp"] = dp
@@ -1704,7 +1747,7 @@ def main():
             nm, c = item
             return (c * (3 if any(ord(ch) > 127 for ch in nm) else 1), c, nm)
         name = max(p["names"].items(), key=weight)[0]
-        slug = slugify(p["bases"].get(name, name)) or slugify(name) or key or "unknown"
+        slug = PERSON_SLUG.get(key) or slugify(p["bases"].get(name, name)) or slugify(name) or key or "unknown"
         base_slug, i = slug, 2
         while slug in used:
             slug = "%s-%d" % (base_slug, i)
@@ -1716,6 +1759,9 @@ def main():
         row["sp"] = [key_slug[k] for k in row["sp"]]
     for row in letter_rows:
         row["toSlug"] = key_slug[row.pop("_k")]
+        all_slugs = list(dict.fromkeys(key_slug[k] for k in row.pop("_ks")))
+        if all_slugs != [row["toSlug"]]:
+            row["toSlugs"] = all_slugs      # every person the letter is listed under, the first-named first
     for q in qa_all:
         k = q.pop("_k")
         q["whoSlug"] = key_slug.get(k) if k else None
@@ -1955,7 +2001,9 @@ def main():
     for y, rows in qa_by_year.items():
         rows.sort(key=lambda r: (r["d"] or "9999", r["lec"], r["seg"], r["id"]))
         write_json("qa/%s.json" % y, rows)
-    write_json("qa/index.json", {"total": len(qa_all), "years": {y: len(qa_by_year[y]) for y in sorted(qa_by_year)}})
+    asked_by = Counter(q["whoSlug"] for q in qa_all if q["whoSlug"])
+    write_json("qa/index.json", {"total": len(qa_all), "years": {y: len(qa_by_year[y]) for y in sorted(qa_by_year)},
+                                 "people": {k: n for k, n in sorted(asked_by.items(), key=lambda kv: (-kv[1], kv[0]))}})
 
     # ------------------------------------------------------------------ SHA256SUMS + raw file browser
     write_text("SHA256SUMS.txt", "".join("%s  %s\n" % (sha, rel) for sha, rel in sums))
@@ -2082,6 +2130,8 @@ def main():
             "malformedLectureRefs": {"distinct": len(malformed), "occurrences": sum(malformed.values()), "top": malformed.most_common(25)},
             "otherScriptureLectureRefs": {"distinct": len(other_scripture), "occurrences": sum(other_scripture.values()), "top": other_scripture.most_common(25)},
         },
+        "talkTextRefs": dict(text_refs, unresolved={"distinct": len(unresolved_text), "occurrences": sum(unresolved_text.values()),
+                                                    "top": unresolved_text.most_common(25)}),
         "xref": {"versesCited": len(cites), "entries": sum(cites.values()),
                  "byKind": dict(Counter(e[0] for es in xref.values() for e in es))},
         "dates": {"invalidLectureDatesSetToNull": bad_dates["lectures"], "invalidLetterDatesSetToNull": bad_dates["letters"],
@@ -2100,13 +2150,25 @@ def main():
         "qa": {"total": len(qa_all), "withPersonPage": sum(1 for q in qa_all if q["whoSlug"]), "duplicatesDropped": qa_dupes,
                "talksWithQa": sum(1 for r in lecture_rows if r["qa"]),
                "endingWithQuestionMark": sum(1 for q in qa_all if q["q"].rstrip(" \"'”’)").endswith("?")),
-               "turnsHoldingSeveralSpeakers": qa_stat[0], "ofWhichUsableAfterSplitting": qa_stat[1], "statementsDropped": qa_stat[2]},
+               "readFrom": "segments[].text: a turn runs from one speaker mark of the transcript to the next",
+               "speakerMarksRead": qa_stat["marks"], "wordsBeforeTheFirstMark": qa_stat["wordsBeforeTheFirstMark"],
+               "marksInDevanagari": qa_stat["marksInDevanagari"], "marksOfTwoSpeakers": qa_stat["marksOfTwoSpeakers"],
+               "marksOfPrabhupadaWithOthers": qa_stat["marksOfPrabhupadaWithOthers"],
+               "turnsWithQuestionMarkAnsweredByPrabhupada": qa_stat["askedAndAnswered"],
+               "notTaken": {"aStatementOrAnEcho": qa_stat["not:statement"], "aTextReadAloud": qa_stat["not:reading"] + qa_read,
+                            "aLongTurnThatDoesNotEndWithTheQuestion": qa_stat["not:long"],
+                            "theRecordingBreaksBetweenQuestionAndAnswer": qa_stat["not:break"],
+                            "saidToTheAudience": qa_stat["not:room"], "tooShort": qa_stat["not:none"],
+                            "prabhupadaAsksBackHmm": qa_stat["not:askedBack"], "answerNotTranscribed": qa_stat["not:noWords"],
+                            "notASpeakerMark": qa_weak},
+               "idsKeptFromTheSource": sum(1 for q in qa_all if not re.search(r"_S\d+_Q\d+", q["id"])),
+               "notOnePieceOfTheTranscript": qa_stat["notOnePieceOfTheTranscript"]},
         "lectures": {"files": len(lecture_rows), "filesSharingAnInternalIdWithAnotherFile": dup_lecture_files,
                      "duplicateRecordings": len(dup_of), "duplicatePairs": sorted(dup_pairs)[:400],
                      "categoryInferred": cat_inferred, "withTopicVerses": sum(1 for r in lecture_rows if r.get("tv"))},
         "speakers": {"distinctLabels": len(sp_class), "generic": sum(1 for c in sp_class.values() if c == "generic"),
-                     "droppedAsParserArtefacts": {"distinct": len(junk_speakers), "turns": sum(junk_speakers.values()),
-                                                  "top": junk_speakers.most_common(25)}},
+                     "namedOnceWithoutAPage": {"distinct": len(junk_speakers), "turns": sum(junk_speakers.values()),
+                                               "top": junk_speakers.most_common(25)}},
         "slokas": sloka_total, "dictWords": len(dic),
     })
 

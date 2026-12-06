@@ -36,7 +36,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { to: to.qa(), label: "Q&A", desc: "Questions asked, and how they were answered", icon: MessageCircleQuestion, tone: "accent" },
       { to: to.letters(), label: "Letters", desc: "Three decades of correspondence", icon: Mail, tone: "letters" },
       { to: to.people(), label: "People", desc: "Disciples, guests and correspondents", icon: Users, tone: "accent" },
-      { to: to.network(), label: "Network", desc: "Who is connected to whom", icon: Waypoints, tone: "accent" },
+      { to: to.network(), label: "Network", desc: "Who spoke in the same talks, and who received letters", icon: Waypoints, tone: "accent" },
     ],
   },
   {

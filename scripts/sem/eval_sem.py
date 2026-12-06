@@ -9,6 +9,11 @@
     python3 scripts/sem/eval_sem.py --work DIR twin [--out F]      write 500 random passages + their Python tokens for the
                                                                    tokenizer twin test (node scripts/sem/twin_test.mjs F)
     python3 scripts/sem/eval_sem.py --work DIR testset             show the question test
+    python3 scripts/sem/eval_sem.py --work DIR page [--dir D]      what the page does with the ranking, on the same two
+                                                                   tests: one card per work and the collections in turn
+                                                                   (arrange in src/features/sem/core.ts), and the share
+                                                                   of a thought's words under which the page says "No
+                                                                   close passage" (COVER_FLOOR in engine.ts)
 
 DIR is the --work folder of scripts/sem/build_sem.py (units, tokens, word vectors; the test sets are cached there too).
 
@@ -518,9 +523,104 @@ def candidates(work):
         print("xref %-22s %s" % (name, "  ".join(res)), flush=True)
 
 
+# --------------------------------------------------------------------------------------------------------------------
+# what the page does with the ranking (twins: arrange in src/features/sem/core.ts, search() in src/features/sem/engine.ts)
+# --------------------------------------------------------------------------------------------------------------------
+def arrange(order, scores, card, kind, close=None):
+    """[[head unit, score, [units folded under it]]]: one card per work, in the order of the ranking; with `close`, the
+       collections take turns while the best remaining card of a collection is within `close` of the best remaining
+       card of all (the collection that has had fewest cards goes first; equal: the better card)."""
+    groups, at = [], {}
+    for i, s in zip(order, scores):
+        c = card[i]
+        if c in at:
+            groups[at[c]][2].append(i)
+        else:
+            at[c] = len(groups)
+            groups.append([i, s, []])
+    if close is None:
+        return groups
+    q = [[g for g in groups if kind[g[0]] == k] for k in range(len(B.KINDS))]
+    dealt, out = [0] * len(B.KINDS), []
+    while any(q):
+        best = max(x[0][1] for x in q if x)
+        cand = [k for k in range(len(B.KINDS)) if q[k] and q[k][0][1] >= close * best]
+        k = min(cand, key=lambda k: (dealt[k], -q[k][0][1]))
+        out.append(q[k].pop(0))
+        dealt[k] += 1
+    return out
+
+
+def page_measures(d, work, closes=(0.95, 0.9, 0.85, 0.8), floors=(0.3, 0.4, 0.5, 0.6)):
+    U, tests, pairs, para = load(work)
+    S = Shipped(d)
+    L = B.read_json(os.path.join(d, "labels.json"))
+    units = B.label_units(L)
+    works = B.label_works(L, units)
+    kind = [k for k, _, _ in units]
+    card = [works[i] if k in (1, 3) else "u%d" % i for i, k in enumerate(kind)]       # a talk, a chapter; else the unit
+
+    def top(q, k=50):
+        s = S.scores(q)
+        o = np.argsort(-s, kind="stable")[:k].tolist()
+        return o, [float(s[i]) for i in o]
+    t0 = time.time()
+    tq = [(top(q), {int(x) for x in t}) for q, _, t in tests]
+    tp = [(top(q), rel) for _, q, rel in para]
+    log("ranked %d questions and %d thoughts in %.0f s" % (len(tq), len(tp), time.time() - t0))
+    print("one card per work, the collections in turn — %d questions: is the passage on the first screen of ten ('with "
+          "folded': also when it is listed under its work's card); %d paraphrase thoughts: P@10 of the cards" % (len(tq), len(tp)))
+    for name, cards, close in [("as ranked, no cards", False, None), ("one card per work", True, None)] + [
+            ("… and in turn at %.2f" % c, True, c) for c in closes]:
+        r10, fold10, kinds10, p10 = [], [], [], []
+        for (o, sc), tg in tq:
+            if not cards:
+                r10.append(any(i in tg for i in o[:10]))
+                fold10.append(r10[-1])
+                kinds10.append(len({kind[i] for i in o[:10]}))
+                continue
+            g = arrange(o, sc, card, kind, close)[:10]
+            r10.append(any(x[0] in tg for x in g))
+            fold10.append(any(x[0] in tg or tg & set(x[2]) for x in g))
+            kinds10.append(len({kind[x[0]] for x in g}))
+        for (o, sc), rel in tp:
+            heads = o[:10] if not cards else [x[0] for x in arrange(o, sc, card, kind, close)[:10]]
+            p10.append(np.mean([i in rel for i in heads]))
+        print("  %-24s R@10 %5.2f%%  with folded %5.2f%%  collections on the first screen %.2f  paraphrase P@10 %5.2f%%" % (
+            name, 100 * np.mean(r10), 100 * np.mean(fold10), np.mean(kinds10), 100 * np.mean(p10)), flush=True)
+    # the floor: how much of the thought's weight the best of the first three passages holds (engine.ts: cover, close)
+    Lc = S.L.tocsc()
+    colmax = np.array([Lc.data[Lc.indptr[j]:Lc.indptr[j + 1]].max() if Lc.indptr[j + 1] > Lc.indptr[j] else 0.0
+                       for j in range(S.n_stems)])                                   # = scale × 255, the stem's weight
+    Lr = S.L.tocsr()
+
+    def cover(q, hits):
+        stems, _, unknown = S.parse(q)
+        w = [float(colmax[s]) for s in stems]
+        terms = [(s, x) for s, x in zip(stems, w) if x > 0]
+        every = sum(x for _, x in terms)
+        whole = every + (every / len(terms) if terms else 1.0) * len(set(unknown))
+        out = []
+        for i in hits:
+            row = set(Lr.indices[Lr.indptr[i]:Lr.indptr[i + 1]].tolist())
+            out.append(sum(x for s, x in terms if s in row) / whole if whole > 0 else 0.0)
+        return out
+    rows = np.array([(max(cover(q, o[:3]) or [0.0]), float(np.mean([i in rel for i in o[:10]])))
+                     for (_, q, rel), ((o, _), _) in zip(para, tp)])
+    print("the floor — the share of the thought's weight held by the best of its first three passages; %d paraphrase thoughts" % len(rows))
+    for f in floors:
+        low = rows[:, 0] < f
+        print("  below %.1f: %2d thoughts, P@10 %s · at or above: %2d thoughts, P@10 %5.1f%%" % (
+            f, low.sum(), ("%5.1f%%" % (100 * rows[low, 1].mean())) if low.any() else "    —", (~low).sum(), 100 * rows[~low, 1].mean()))
+    for q in ("how do I configure my wifi router and install printer drivers", "quantum computing error correction",
+              "best pizza toppings for a birthday party", "how to control the mind", "why should we not eat meat"):
+        o, _ = top(q, 3)
+        print("  %-64s best of three %.2f" % (q, max(cover(q, o) or [0.0])))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=["shipped", "candidates", "read", "twin", "testset"])
+    ap.add_argument("mode", choices=["shipped", "candidates", "read", "twin", "testset", "page"])
     ap.add_argument("--work", required=True)
     ap.add_argument("--dir", default=os.path.join(B.INDEX, "sem"))
     ap.add_argument("--out", default=None)
@@ -529,6 +629,8 @@ if __name__ == "__main__":
         r = evaluate(a.dir, None, a.work)
     elif a.mode == "candidates":
         candidates(a.work)
+    elif a.mode == "page":
+        page_measures(a.dir, a.work)
     elif a.mode == "testset":
         from collections import Counter
         U, tests, pairs, para = load(a.work)

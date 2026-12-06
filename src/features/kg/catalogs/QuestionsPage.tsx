@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, CornerDownRight, Loader2, MessageCircleQuestion, Search, X } from "lucide-react";
 import { Inline } from "@/components/RichText";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { kgTo } from "@/lib/kg";
+import { getJSON } from "@/lib/data";
+import { kgTo, kgUrl, type CatalogItem } from "@/lib/kg";
 import { fold } from "@/lib/refs";
+import { QuestionSwitch } from "@/features/lectures/QuestionSwitch";
 import { useSeen } from "../asked/viz";
 import { ExplorerShell, useExplorer, type Explorer } from "./Explorer";
 import { CardFoot, CardShell, CardTitle, VirtualGrid, useCatalogCtx } from "./parts";
@@ -122,7 +125,7 @@ function spread(rows: Row[], n: number, seed: number): Row[] {
 /** The first view: the twelve largest subjects with four questions each. A subject's file is read when its section
     comes near the screen — and not at all where the index itself carries a few of its questions (review finding
     A9c-04: this page used to read all 34 files, 1.66 MB compressed, to show these 48 questions). */
-function Subjects({ ex, samples }: { ex: Explorer; samples: Map<string, Row[]> }) {
+function Subjects({ ex, samples, hold }: { ex: Explorer; samples: Map<string, Row[]>; /** the file of samples is on its way: no domain file is asked for meanwhile */ hold: boolean }) {
   const seed = useRef(Math.random()).current;
   const L = ex.loaded;
   const byShard = useMemo(() => {
@@ -133,15 +136,16 @@ function Subjects({ ex, samples }: { ex: Explorer; samples: Map<string, Row[]> }
   return (
     <div className="space-y-9">
       <p className="text-sm text-muted">Not sure where to begin? Here are a few questions from each of the larger subjects.</p>
-      {L.order.slice(0, 12).map((s) => <Subject key={s.key} ex={ex} s={s} rows={byShard.get(s.key) ?? samples.get(s.key)} seed={seed} />)}
+      {L.order.slice(0, 12).map((s) => <Subject key={s.key} ex={ex} s={s} rows={byShard.get(s.key) ?? samples.get(s.key)} seed={seed} hold={hold} />)}
     </div>
   );
 }
-function Subject({ ex, s, rows, seed }: { ex: Explorer; s: ShardInfo; rows: Row[] | undefined; seed: number }) {
+function Subject({ ex, s, rows, seed, hold }: { ex: Explorer; s: ShardInfo; rows: Row[] | undefined; seed: number; hold: boolean }) {
   const { want, retry, status, countOf } = ex.loaded;
   const have = !!rows?.length;
+  const reading = status.get(s.key) === "load";   // its file is on the way (a section further down is not asked for yet)
   const [ref, seen] = useSeen<HTMLElement>("250px");
-  useEffect(() => { if (seen && !have) want(s.key); }, [seen, have, want, s.key]);
+  useEffect(() => { if (seen && !have && !hold) want(s.key); }, [seen, have, hold, want, s.key]);
   return (
     <section ref={ref} aria-label={s.label}>
       <div className="mb-3 flex items-baseline justify-between gap-3 border-b border-line pb-2">
@@ -158,8 +162,8 @@ function Subject({ ex, s, rows, seed }: { ex: Explorer; s: ShardInfo; rows: Row[
         <p role="alert" className="py-6 text-sm text-muted">The questions of this subject could not be read. <button type="button" onClick={retry} className="inline-flex min-h-11 items-center text-accent hover:underline sm:min-h-6">Try again</button></p>
       ) : (
         /* placeholders as tall as the cards they stand for, so that only the sections really near the screen are read */
-        <div role="status" className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <span className="sr-only">Bringing the questions of {s.label}…</span>
+        <div role={reading ? "status" : undefined} className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {reading && <span className="sr-only">Bringing the questions of {s.label}…</span>}
           {[0, 1, 2, 3].map((i) => <div key={i} aria-hidden className={cn("card h-64 animate-pulse bg-raised/40 motion-reduce:animate-none lg:h-60", i === 3 && "hidden lg:block")} />)}
         </div>
       )}
@@ -224,15 +228,20 @@ export default function QuestionsPage() {
   // nothing is read at once: a subject when its section is near the screen, all of them when the reader asks or filters
   const ex = useExplorer("questions", { strictTitle: true, eager: 0 });
   const tokens = useMemo(() => contentTokens(tokenize(ex.dq)), [ex.dq]);
-  /** the few questions per subject that the index may carry (asked of the generator, request A9c-04) */
+  const subjects = !ex.shard && !ex.needAll;
+  /** a few questions of each of the larger subjects, in a small file the index may name (asked of the generator, request
+      A9c-04): with it the first view reads no domain file at all; without it a subject's file is read when its section is near */
+  const named = ex.index?.samples;
+  const samplesPath = typeof named === "string" && /^[a-z0-9_-]+\.json$/.test(named) ? `catalog/questions/${named}` : null;
+  const samplesQ = useQuery({ queryKey: ["kg", samplesPath], queryFn: () => getJSON<Record<string, CatalogItem[]>>(kgUrl(samplesPath!)), enabled: !!samplesPath && subjects, staleTime: Infinity, retry: 0 });
   const samples = useMemo(() => {
     const m = new Map<string, Row[]>();
-    for (const s of ex.index?.shards ?? []) if (Array.isArray(s.sample) && s.sample.length) { const rows = rowsOf(s.sample, s.key); if (rows.length) m.set(s.key, rows); }
+    const d = samplesQ.data;
+    if (d && typeof d === "object") for (const [key, items] of Object.entries(d)) if (Array.isArray(items) && items.length) { const rows = rowsOf(items, key); if (rows.length) m.set(key, rows); }
     return m;
-  }, [ex.index]);
-  const subjects = !ex.shard && !ex.needAll;
+  }, [samplesQ.data]);
   return (
-    <ExplorerShell ex={ex} search={false} progress={false} rail={!!ex.shard || !ex.view.searched} hero={<AskBox ex={ex} samples={samples} />} card={(r) => <QuestionCard row={r} />}
+    <ExplorerShell ex={ex} search={false} progress={false} rail={!!ex.shard || !ex.view.searched} hero={<>{/* the three lists of questions, told apart (talks-ui, A10b-16) */}<QuestionSwitch here="answered" carry={{ q: ex.sp.get("q") }} className="mb-5" /><AskBox ex={ex} samples={samples} /></>} card={(r) => <QuestionCard row={r} />}
       bare={subjects} heading={!!ex.shard}>
       {ex.shard ? (
         <div className="mx-auto max-w-4xl">
@@ -240,7 +249,7 @@ export default function QuestionsPage() {
           <VirtualGrid key={ex.viewKey} items={ex.view.list} gap={14} getKey={(r) => r.id}
             estimate={(r) => 250 + Math.ceil((r.it.text?.length ?? 0) / 70) * 27} render={(r) => <QuestionCard row={r} tokens={tokens} />} />
         </div>
-      ) : subjects ? <Subjects ex={ex} samples={samples} /> : <Grouped ex={ex} tokens={tokens} />}
+      ) : subjects ? <Subjects ex={ex} samples={samples} hold={!!samplesPath && samplesQ.isLoading} /> : <Grouped ex={ex} tokens={tokens} />}
     </ExplorerShell>
   );
 }

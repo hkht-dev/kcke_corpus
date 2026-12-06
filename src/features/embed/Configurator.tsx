@@ -101,7 +101,7 @@ function Snippet({ title, hint, code }: { title: string; hint: ReactNode; code: 
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div>
+    <div className="min-w-0 max-w-full">
       <div className="mb-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-faint">{label}</div>
       {children}
     </div>
@@ -165,7 +165,8 @@ export function Configurator({ target, className }: { target: EmbedTarget; class
           </Field>
           {verseLike && (
             <Field label="Show">
-              <div className="flex flex-wrap gap-1.5">
+              {/* on a phone: one row that scrolls sideways (design rule R12) */}
+              <div className="flex flex-wrap gap-1.5 max-sm:-m-1 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:p-1 max-sm:[scrollbar-width:none] max-sm:*:shrink-0 max-sm:*:whitespace-nowrap max-sm:[&::-webkit-scrollbar]:hidden">
                 {layerLabels.map((l) => { const on = opts.layers.includes(l.key); return <button key={l.key} type="button" aria-pressed={on} onClick={() => toggleLayer(l.key)} className={pill(on)}>{l.label}</button>; })}
               </div>
             </Field>

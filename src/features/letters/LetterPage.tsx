@@ -131,7 +131,7 @@ export default function LetterPage() {
   return (
     <Page wide>
       <PageHeader
-        crumbs={[{ label: "Letters", to: to.letters() }, ...(year !== "undated" ? [{ label: year, to: `${to.letters()}?year=${year}` }] : []), { label: clip(`To ${shown}`, 36) }]}
+        crumbs={[{ label: "Letters", to: to.letters() }, ...(year !== "undated" ? [{ label: year, to: `${to.letters()}?year=${year}` }] : []), { label: clip(`To ${shown}`, 26) }]}
         eyebrow={<>Letter{place ? <> · {place}</> : null}</>}
         title={(
           // R9: the display face holds two lines. A long addressee is set a size smaller; what still does not fit is cut

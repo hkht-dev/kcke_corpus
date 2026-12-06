@@ -30,8 +30,8 @@ export default [
       await opens.first().waitFor();
       t.expect((await opens.count()) === entry.v.length, `${entry.v.length} verses listed (dictionary index)`, await opens.count(), "src/features/language/WordPage.tsx");
       const text = (await page.locator("main").innerText()).replace(/\s+/g, " ");
-      t.expect(text.includes(nf(entry.n)), `${nf(entry.n)} occurrences shown`, text.slice(0, 200), "src/features/language/WordPage.tsx");
-      const top = entry.m?.[0]?.[0];
+      t.expect(text.includes(nf(entry.n)), `the number of verses that give the word, ${nf(entry.n)}, shown`, text.slice(0, 200), "src/features/language/WordPage.tsx");
+      const top = entry.m?.[0]?.[0]?.replace(/\*/g, "");      // the page draws the source's *emphasis* in italics, without the markers
       if (top) t.expect(text.includes(top), `the most frequent meaning “${top}”`, "not shown", "src/features/language/WordPage.tsx");
       t.step("open the first verse listed");
       const href = await opens.first().getAttribute("href");

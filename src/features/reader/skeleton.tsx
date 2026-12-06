@@ -49,6 +49,11 @@ export function useReadingFonts(script: ReadingScript = false, maxWait = 2500): 
 }
 
 const FILL = "min-h-[calc(100svh-var(--header-h,3.5rem)-4rem)]";
+/** For the `<Page>` of a reading page (`className`): the page is never shorter than the window under the site header.
+ *  So the site footer stays below the fold in every state of the page — while it loads, when the text is in, and when
+ *  the page turns out to be a short one (a verse that does not exist, a chapter that is only a title). A footer that
+ *  shows under a short loading state and is pushed away, or jumps up under a short page, is a layout shift (A1a-03). */
+export const PAGE_FILL = "min-h-[calc(100svh-var(--header-h,3.5rem))]";
 const bar = (w: string, h = "h-3.5") => <span className={cn("skeleton block", h)} style={{ width: w }} />;
 /** Grey lines standing in for running text (centred for verse lines). */
 export function TextSkeleton({ lines, centered, className }: { lines: number; centered?: boolean; className?: string }) {

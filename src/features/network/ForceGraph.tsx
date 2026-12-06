@@ -10,6 +10,9 @@ import type { Shape } from "./lib";
 /** A node of the canvas graph. `color` is a CSS custom property name (e.g. "--c-letters") so the graph follows the theme. */
 export interface FGNode {
   id: string; label: string; sub?: string; r: number; color: string; shape?: Shape; hollow?: boolean;
+  /** what the node is called on the picture when that differs from its name: shortened, or with its date where several
+      nodes carry the same name. Not cut again here. The pointer's note keeps `label` and `sub`. */
+  short?: string;
   /** target position (layout "target"): the node glides there */
   tx?: number; ty?: number;
   /** a "+N more" affordance: drawn as a dashed ring with the label inside */
@@ -330,6 +333,13 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
       }
     }
     const minR = p.labelMinR ?? 9;
+    // the marks themselves, in screen space: an ordinary label keeps off its neighbours' marks as well as off other labels
+    const marks: [number, number, number, number, SNode][] = [];
+    for (const n of snodes) {
+      const [mx, my] = t.apply([n.x ?? 0, n.y ?? 0]), mr = n.d.r * t.k + 1;
+      if (mx > -mr && mx < w + mr && my > -mr && my < h + mr) marks.push([mx - mr, my - mr, mx + mr, my + mr, n]);
+    }
+    const clear = (b: [number, number, number, number], self: SNode) => { for (const m of marks) if (m[4] !== self && b[0] < m[2] && b[2] > m[0] && b[1] < m[3] && b[3] > m[1]) return false; return true; };
     const cands: { n: SNode; pr: number }[] = [];
     for (const n of snodes) {
       const alpha = alphaOf.get(n.id) ?? 1;
@@ -352,14 +362,17 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
       if (drawn > 140 && pr < 4) continue;
       const big = pr >= 5;
       const font = `${big ? 600 : 500} ${big ? 13 : 12}px ${sans}`; ctx.font = font;
-      const text = n.d.label.length > 30 ? `${n.d.label.slice(0, 29)}…` : n.d.label;
-      // under the mark; a label that would run into one already placed tries above, then right, then left of it
+      const text = n.d.short ?? (n.d.label.length > 30 ? `${n.d.label.slice(0, 29)}…` : n.d.label);
+      // under the mark; a label that would run into one already placed tries above, then right, then left of it.
+      // An ordinary node (not hovered, chosen, or one of the largest) is named only where its label covers no other
+      // mark either: in a crowded group the labels thin out instead of lying over each other and over the marks.
+      // (In the free layout such a label stands under its mark or not at all.)
       const tw = measure(font, text), rr = n.d.r * t.k * (n.d.shape === "diamond" || n.d.shape === "triangle" ? 1.25 : 1);
       const spots: [number, number][] = [[sx, sy + rr + 10], [sx, sy - rr - 10], [sx + rr + 6 + tw / 2, sy], [sx - rr - 6 - tw / 2, sy]];
       let at: [number, number] | null = null, box: [number, number, number, number] = [0, 0, 0, 0];
-      for (const [lx, ly] of pr >= 1 ? spots : spots.slice(0, 1)) {
+      for (const [lx, ly] of pr >= 1 || mode === "target" ? spots : spots.slice(0, 1)) {
         box = [lx - tw / 2 - 4, ly - 8, lx + tw / 2 + 4, ly + 8];
-        if (free(box)) { at = [lx, ly]; break; }
+        if (free(box) && (pr >= 1 || clear(box, n))) { at = [lx, ly]; break; }
       }
       if (!at) { if (pr < 4) continue; at = spots[0]; box = [sx - tw / 2 - 4, at[1] - 8, sx + tw / 2 + 4, at[1] + 8]; }
       boxes.push(box); drawn++;
