@@ -359,7 +359,7 @@ function Excerpt({ p }: { p: Passage }) {
   const { ex } = p;
   return (
     <blockquote className="measure mt-3 font-serif text-[1.02rem] leading-relaxed text-muted" data-excerpt>
-      {p.u.kind === "talk" && <span className="mr-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-faint">Śrīla Prabhupāda</span>}
+      {p.spoken && <span className="mr-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-faint">Śrīla Prabhupāda</span>}
       {ex.gapBefore[0] && <span aria-hidden className="text-faint">… </span>}
       {ex.parts.map((part, k) => (
         <Fragment key={k}>

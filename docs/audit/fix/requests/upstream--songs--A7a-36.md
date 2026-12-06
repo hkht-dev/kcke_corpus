@@ -26,3 +26,7 @@ Files (song ids): `SONG_ABHIDHEYADHIDEVA_PRANAMA`, `SONG_BORO_KRPA_KOILE_KRSNA`,
   Kānu dāsa (2) / Kanu Ramadasa Thakura (1). Finding A7a-17 is marked `needs-owner` for this decision.
 
 **State:** 07:07 — written.
+
+**Answer** (08:57 UTC, upstream): both taken into `docs/UPSTREAM_REPORT.md` § 6.12 — 123 "Song_" subtitles recounted
+(103 SONG_OBEISANCE_* + 20 named; the full list stays in this file, referred to from the report), the 62/94 names,
+764 titles and the six possible pairs (marked "not asserted", owner decision A7a-17); also A7a-16 and A7a-19 there.

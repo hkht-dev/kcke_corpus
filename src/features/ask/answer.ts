@@ -12,7 +12,16 @@
  *     A10e-01) is left out;
  *   · of a talk, only the words under his own speaker mark in the transcript, read as the talk page reads them
  *     (parseTalk, src/features/lectures/lib.ts): questions, other speakers, words with no mark, and the bracketed
- *     translations a transcriber added are left out (findings A12-05, A2a-13).
+ *     translations a transcriber added are left out (findings A12-05, A2a-13);
+ *   · of the three books that are conversations (The Science of Self-Realization, Perfect Questions, Perfect Answers,
+ *     Life Comes From Life), only what stands under his name; and in every prose book, a paragraph that speaks of him
+ *     in the third person ("Śrīla Prabhupāda is accompanied by …", "His Divine Grace A.C. Bhaktivedanta Swami
+ *     Prabhupāda …": the editors' introductions) is left out (hisProse);
+ *   · of the letters, those his secretaries wrote and he approved ("Your servant, Brahmānanda Swami, Personal
+ *     Secretary · Approved: ACBS"), the one letter written TO him, and a paragraph or postscript that reports him in the
+ *     third person ("Srila Prabhupada has requested me …") are left out (hisLetter). The source files carry his code on
+ *     all of these; a rule that leaves out a few of his own paragraphs too (where he speaks of his spiritual master as
+ *     "Srila Prabhupada") errs on the safe side.
  *
  * A passage is shown only when it holds at least half of the question's weight (the meaning search's own floor,
  * COVER_FLOOR) — counted in the words shown as his, not in the whole segment of a talk.
@@ -23,7 +32,8 @@ import { arrange, cardKey, closestSentences, type Excerpt, type SemKind } from "
 import { COVER_FLOOR, describe, loadSearch, search, textOf, type SearchCore, type SearchResult, type UnitInfo } from "@/features/sem/engine";
 import { words } from "@/features/sem/tokenize";
 import { unwiki } from "@/lib/refs";
-import type { RawLecture, RawVerse } from "@/lib/types";
+import type { RawLecture, RawLetter, RawProse, RawVerse } from "@/lib/types";
+import { hisLetter, hisProse } from "./his";
 import { prepare, type Prepared } from "./question";
 
 export type GroupId = "books" | "talks" | "letters";
@@ -55,6 +65,8 @@ export interface Passage {
   ex: Excerpt;
   /** a verse: which part of it the excerpt is from */
   part?: "Translation" | "Purport";
+  /** a talk, or a book that is a conversation: the excerpt is what he says there (the page names him above it) */
+  spoken?: boolean;
   /** the passage in its place, opened at the closest sentence (arrive.ts) */
   href: string;
   /** which of `terms` (by position) the passage holds */
@@ -174,28 +186,34 @@ async function passageOf(c: Ctx, i: number): Promise<Passage | null | "failed"> 
     if (m.cover < COVER_FLOOR) return null;
     const ex = excerpt(c, best);
     if (!ex.parts.length) return null;
-    return { i, u, ex, href: withMark(u.href, ex.best), has: m.has, cover: m.cover };
+    return { i, u, ex, spoken: true, href: withMark(u.href, ex.best), has: m.has, cover: m.cover };
   }
 
+  if (u.kind === "letter" || u.kind === "book") {
+    const { text, dialogue } = u.kind === "letter" ? { text: hisLetter(raw as RawLetter), dialogue: false } : hisProse(raw as RawProse, u.span);
+    if (!text) return null;
+    const m = score(text);
+    if (m.cover < COVER_FLOOR) return null;
+    const ex = excerpt(c, text);
+    if (!ex.parts.length) return null;
+    // a book's href may already carry the passage's first words: the closest sentence is the better landing
+    const base = u.kind === "book" ? u.href.replace(/[?&]hl=[^#&]*/, "") : u.href;
+    return { i, u, ex, spoken: dialogue || undefined, href: withMark(base, ex.best), has: m.has, cover: m.cover };
+  }
+
+  // a verse: its translation and purport
   const text = textOf(u, raw);
   const m = score(text);
   if (m.cover < COVER_FLOOR) return null;
-  if (u.kind === "verse") {
-    // the excerpt stays inside the translation or inside the purport
-    const v = raw as RawVerse;
-    const tr = unwiki((v.translation || "").trim());
-    const first = excerpt(c, text);
-    const inTr = !!tr && !!first.best && tr.includes(first.best);
-    const pur = text.slice(tr ? text.indexOf(tr) + tr.length : 0).trim();
-    const ex = inTr ? excerpt(c, tr) : pur ? excerpt(c, pur) : first;
-    if (!ex.parts.length) return null;
-    return { i, u, ex, part: inTr || !pur ? "Translation" : "Purport", href: withMark(u.href, ex.best), has: m.has, cover: m.cover };
-  }
-  const ex = excerpt(c, text);
+  // the excerpt stays inside the translation or inside the purport
+  const v = raw as RawVerse;
+  const tr = unwiki((v.translation || "").trim());
+  const first = excerpt(c, text);
+  const inTr = !!tr && !!first.best && tr.includes(first.best);
+  const pur = text.slice(tr ? text.indexOf(tr) + tr.length : 0).trim();
+  const ex = inTr ? excerpt(c, tr) : pur ? excerpt(c, pur) : first;
   if (!ex.parts.length) return null;
-  // a book's href may already carry the passage's first words: the closest sentence is the better landing
-  const base = u.href.replace(/[?&]hl=[^#&]*/, "");
-  return { i, u, ex, href: withMark(base, ex.best), has: m.has, cover: m.cover };
+  return { i, u, ex, part: inTr || !pur ? "Translation" : "Purport", href: withMark(u.href, ex.best), has: m.has, cover: m.cover };
 }
 
 /** One card: its closest passage that is his and close; for a talk or a chapter, the next of its passages otherwise. */

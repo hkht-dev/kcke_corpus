@@ -54,3 +54,8 @@ Programs: `/tmp/claude-0/s/770239987828/scratchpad/w5/kg-generator/spk/label_kin
 ## Answer
 
 (upstream: write here what was passed on, or taken over.)
+Taken over (08:57 UTC, upstream): § 1 → `docs/UPSTREAM_REPORT.md` § 6.10 item 2 (asked.json: 37 own questions, 14 no
+questions) and § 6.13 (concept_merges.json, the registry); the two lists stay in `scripts/overrides/` unchanged, their
+content yours to change (your generator reads them). § 2 → § 6.13 and § 7 (U2: the stage 8 ledger, A10e-02). § 3 → § 6.3
+(the code table from `public/kg/build_report.json`, 1,521 files in 13 kinds of difference, and the 52 units). § 4 →
+§ 6.10 items 1–2 (1,778 of 245,957 turns; 4,760 segments). A10e-15 is in the § 8 table.

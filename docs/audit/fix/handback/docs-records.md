@@ -118,3 +118,42 @@ Not yet folded in (packages still running or handed back after 08:24): search (h
 running ones — reader-verse, timeplace-days, kg-panel, index-b, gate-client, lock-server, highlights, provenance,
 shell-header, shell-features, design-css, upstream, ask, plans. Not yet applied: sem's request to `docs/SEM_NOTES.md`
 (its figures wait for the meaning index of part 2 of the data run).
+
+## Second run, continued on the second account (08:47 UTC – …)
+
+Builder on the second account (branch `claude/sleepy-bell-pi9hjz`); scratch
+`/tmp/claude-0/s/494554464780/scratchpad/b/docs-records/` (helpers `addrow.py`, `addstat.py` — append to a table row,
+re-reading the file each time and checking the column count; `cov.py` — which finding ids of each package the tracker
+names; `songcount.ts` — the song English counted with the page's `parse.ts`). Every hand-back file had mtime 08:38
+(the branch move), so "changed since" is judged from 08:47 on.
+
+State at 08:56: first pass done.
+- **SEM_NOTES**: the notes already held sem's items 1–10 and the additions of 07:53 with the figures of the set built
+  08:25:21Z. Checked against `public/index/sem/manifest.json` (rail 880 files — v 554, t 130, l 188, b 8 —, 31,085
+  works, largest `rail/t/7606.json` 89,188 B; 1,167 files, 39.8 MB; 286 listed; 21 neighbour files; first query
+  4,940,985 / 3,010,579 B; on_map 51,706; the §6.1 table and the citation figures = `eval`). One sentence of §12
+  corrected (the coordinator's run has happened). Answered in `requests/docs-guides--sem--SEM_NOTES.md`.
+- **Rows named by the coordinator**, checked in the data: 4.2 — `qa/index.json` total 15,661, 1,937 distinct talks,
+  `lectures.json` 2,036 with the flag; "19 answers" already reads 0; the "remark, not a question" figure recounted:
+  1,537 (rule: no "?" at the end, closing quotes and brackets aside; 1,532–1,539 by other rules; 1,538 at 07:37).
+  10.5 — `public/robots.txt` is `User-agent: *` / `Disallow: /`, listed in `lovable/apply_overlay.mjs`. 13.1–13.6 —
+  `public/index/songs/` 9 files; `verse_authority.json` 1,144 verses; `by_verse.json` 94 songs / 1,141 verses; the
+  English of all 10,918 stanzas counted again with `parse.ts` (08:55): own 9,965, Śrīla Prabhupāda's translation 916
+  (15 songs wholly, 40 in part), author 13, none 24 — as written. 15.2 — `stage4/summary.json` (08:07:15Z): 31,139 /
+  32,705, parts 51,801 / 53,532, 50,977 files, empty 81 files / 80 parts, lectures 64 / 63, letters 3, prose 14.
+- **Folded into the tracker** (each with what was checked): reader-verse (1.1, 1.2, 1.5, 2.1, 2.2; `citecounts.json`
+  BG_2_13 = 858, `source_notes.json` 61 entries), timeplace-days (3.1, 3.2, 3.5, 3.6; `LAST_DAY`, `/period/:range`,
+  8 flows; the small day files not yet in `public/index`), kg-panel (14.6, 14.8), index-b (2.1, 4.1, 4.3, 11.5, 11.6;
+  figures of the index of 08:05, not index-b's 06:58 ones where they moved: xref entries 50,365, Bg. 18.66 1,376,
+  people 2,308, network 523 / 2,459, toSlugs 315, postscript example 1,468 words, categoryRepaired 276), lock-server
+  (12.8, 16.1, 16.4; `docs/owner/0005_lock_rules.sql`, `supabase/tests/`, `ATTEMPTS_PER_MINUTE = 30`, the frame and
+  permissions headers), provenance (9.1, 9.2, 9.4; `changelog.py check` exit 0 at 08:51), shell-header (11.3; 16 flows),
+  shell-features (1.7, 3.2; 370 stays, 3,705 = 3,854 − 149), design-css (1.6, 10.2, 10.3; the diacritics font files,
+  `--control`), search (6.1; `vani-table.json` 08:19, 52,624 records by kind), release-ops (17.7; the stages in
+  `release.sh`).
+- **Status report**: §1 (flows 281 over 77 rows at 08:53; 33 of 43 packages handed back), §2 rows 1.1, 1.5, 1.7, 2.1,
+  2.2, 3.1, 3.2, 3.5, 3.6, 4.1, 6.1, 9.1, 9.2, 9.4, 10.2, 10.3, §3 rows access lock, design system, release tooling.
+- Change log of the tracker: entry of this run.
+
+Still to fold (running at 08:53): timeplace-days (third run), design-css, upstream, qa-flows, ask, plans; index-b and
+lock-server are "running" in the register but their hand-backs say finished.

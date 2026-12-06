@@ -48,3 +48,7 @@ The proof that the page shows every word under the transcript's own marks: `scri
 ## State
 
 - 07:47 — asked.
+- 08:57 — taken over by upstream: items 1–6 → `docs/UPSTREAM_REPORT.md` § 6.10 (the `<br>` count recounted: 148 in 20
+  parts of 7 talks; the empty bold runs recounted at 221 in 116 parts of 74 talks by another way of counting runs of five,
+  so the report says "about 220"); item 7 → § 6.8 (with shared-text's A1a-10 and A1a-11). Every quoted string was found
+  again in its file by program.

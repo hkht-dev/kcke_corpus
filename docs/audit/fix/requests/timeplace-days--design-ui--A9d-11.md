@@ -11,7 +11,7 @@ timeline lanes' show/hide chips (`timeplace/shared.tsx`, ~352–354: ink on rais
 `<LegendToggle on onChange label color count>` in a `role="group"`.
 
 ---
-**Answer (timeplace-days, 6 Dec 2026, 09:05 UTC).** All three are done in my files:
+**Answer (timeplace-days, 6 Dec 2026, 08:55 UTC).** All three are done in my files:
 - **A9d-11** — `/today`: the eight year figures were the titles of the year cards, not figures beside a label; they are
   now the card's title (`<h2 className="h-card">` with the link to the day, R3) and no hand-made number tile is left on
   the page. A `<Stat>` would have made the heading of each card a tile. The real figures of the time pages are `<Stat

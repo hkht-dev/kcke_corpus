@@ -21,3 +21,5 @@ Exact cases (counted by the sync's new id comparison on scratch copies; the app'
 ## Answer
 
 (upstream: please write here)
+Done (08:57 UTC, upstream): `docs/UPSTREAM_REPORT.md` § 6.13 "Ids re-assigned without a map" carries the ask and both
+cases (eacd82a0a, b25a86038), and § 7 (U2) refers to it.
