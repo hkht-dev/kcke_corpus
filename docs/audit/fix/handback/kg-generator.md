@@ -20,8 +20,9 @@ a usage limit; it had changed nothing in the repository — its work was a patch
   page; the validator fails otherwise — see the section below.
 - **No real run by this package** (coordinator's note, 07:04: the coordinator runs `build_all.py` once at the end). The run I
   had queued at 07:01 was withdrawn before it had the lock — nothing was written; `public/kg` is the digest of 5 Dec,
-  STALE in `build_all.py --list` (kg, kgcensus, kgdoc). Verified instead on a full scratch build against the index of
-  06:58, built over a copy of the published digest exactly as the real run will be (`out6/`, see "How it was checked").
+  STALE in `build_all.py --list` (kg, kgcensus, kgdoc). Verified instead on a full scratch build of the final code
+  against the index of 06:58, built over a copy of the published digest exactly as the real run will be (`out6/`,
+  07:05–07:41, exit 0): **validator ALL CHECKS PASSED, comparison 0 problems, 0 person ids the index does not list**.
 
 ## Judgement of the first builder's working copy
 
@@ -50,6 +51,15 @@ Read in full (2,345 lines of diff). Sound in design and kept, with these correct
 
 ## How it was checked
 
+- **Full rehearsal of the final code** (`out6/kg`, 07:05–07:41 at load 85–110, exit 0): built with `build_all.py`'s
+  arguments against the index of 06:58, over a copy of the published digest (so the swap, `gone.json` and the fingerprint
+  ran as in the real run). `scripts/kg/validate_kg.py --full` — ALL CHECKS PASSED; `cmp/compare.py` published → rehearsal
+  and 06:25 scratch build → rehearsal — 0 problems each (no key removed, 28,068 concept records and 17,251 search rows with
+  the same ids, unit counts equal); catalogue chips = rows in all 200 shards; **person ids in `kg/asked`: 8,685 links to 334
+  people, 0 the index does not list** (published digest: 111 to 28); `gone.json` 17 questions; 396.4 MiB on disk, no family
+  over its own allowance; talk passages by index-b's rule: 1,728 turns whose label is no speaker mark continue the speech
+  before them (1,328 his, 157 another speaker's, 243 "?"), and 6,859 passages now stand before a segment's first turn
+  (4,088 his, 1,842 another speaker's, 929 "?"); claims with a passage 314,485 → 329,641 against the 06:25 build. Logs: `out6/full.log`, `post.log`, `validate_full.log`.
 - Full scratch build of the ported generator before correction 5 (`out2/kg_full`, 06:01–06:25 at load 46–76, exit 0):
   `scripts/kg/validate_kg.py --full` — ALL CHECKS PASSED; `cmp/compare.py` old digest vs new — **0 problems, every change
   additive** (no key a page reads removed; manifest unit counts equal; 28,068 concept records, same ids; 17,251 search
@@ -74,11 +84,11 @@ Read in full (2,345 lines of diff). Sound in design and kept, with these correct
 
 ## What it costs (size of `public/kg`)
 
-Full scratch build: **396.4 MiB on disk** (du), 356 MB of bytes, 31,496 files — **was 241 MiB / 214 MB**; total
+Full rehearsal: **396.4 MiB on disk** (du), 356.5 MB of bytes, 31,497 files — **was 241 MiB / 214 MB**; total
 allowance 456 MiB (per family: verse units 140, talk units 112, letter units 56, chapter units 14, concepts 48, catalogues
 50, asked/timeline 32, rest 4). Where the growth is: unit files +120 MiB (each part keeps more of the extraction — talk
 segments 4,300 bytes instead of 2,300 — and carries its passages, ids, tiers, review priorities), catalogues +23.5 MiB
-(more entries: questions 21,010 → 33,854, analogies 11,929 → 19,871 …, ids and passages), concepts +11 MiB (search other
+(more entries: questions 21,010 → 33,854, analogies 11,929 → 19,863 …, ids and passages), concepts +11 MiB (search other
 names, `same`, claim passages). Per page it stays small (a verse file ≤ 12 KB, a talk part ≤ 4.3 KB; `asked/all.json`
 2.79 MB as before; `concepts/search.json` 1.16 → 1.54 MB, 413 KB gzip). The cost is in the repository and the release:
 +155 MiB of generated JSON in the next data commit, and the data pin moves (cold edge cache once). **For the coordinator /
@@ -89,7 +99,8 @@ and rebuild).
 
 - Run **kg, kgcensus and kgdoc** as `build_all.py` defines them — nothing extra to pass. kg needs the index of 06:58 (it
   reads `public/index` and, since 06:25, imports `label_kind` / `clean_label` from `scripts/build_index.py`).
-- kg takes about 20–25 min at a load of 60–90 on this machine (map phase; ~1 min on a quiet one), the parent up to ~1 GB.
+- kg took 34 min in the rehearsal at a load of 85–110 (map phase 26 min; about 1 min on a quiet machine), the parent up to
+  1.2 GB resident, the four workers about 80 MB each.
   It writes `public/kg.tmp/` and swaps it in only when complete: if it stops or is **over the total allowance (exit 2)**,
   `public/kg` stays as it was and the build report names the family that grew.
 - What the first run changes: `public/kg` 241 → ~396 MiB on disk (the U2 data; allowance 456), the new `gone.json` lists the
@@ -112,8 +123,8 @@ and `index.json` people). Result on the full rehearsal `out6/`: see "How it was 
 ## U2 step 1 (roadmap)
 
 Built in the data: every item keeps its stage 4 id (611,757 of 611,758), the passage of the source it rests on (claims
-314,485 of 342,883; `ps`/`p` in unit files, `at` on catalogue entries and concept-record claims), its tier where it differs
-from its unit's, and its review priority (`pr`); `vb: 1` marks claims that are the words of the source (13,597);
+329,641 of 342,883; `ps`/`p` in unit files, `at` on catalogue entries and concept-record claims), its tier where it differs
+from its unit's, and its review priority (`pr`); `vb: 1` marks claims that are the words of the source (13,676);
 `review_critical.json` lists the 1,073 critical claims with their passage. Contract in `src/lib/kg.ts`. Pages: request
 `requests/kg-panel--kg-generator--U2-step1.md`.
 

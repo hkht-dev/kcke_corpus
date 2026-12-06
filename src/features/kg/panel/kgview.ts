@@ -269,6 +269,28 @@ export function buildView(parts: KgPart[]): KgView {
   return v;
 }
 
+/* ------------------------------------------------------------------ in-page anchors of the full view */
+/** The lists of a part whose items carry their stage 4 id as anchor. */
+export type ItemList = "claims" | "instr" | "chains" | "analogies" | "refuted" | "stories";
+export interface PartAnchors { q: (string | undefined)[]; items: Record<ItemList, (string | undefined)[]> }
+/** The anchors of a page of several parts, decided once for the whole page in reading order: a question's anchor (the
+    hash of its wording) and an item's stage 4 id go to their first occurrence only, so that no id stands twice — the
+    same question can be answered in two segments (request A9b-22 of kg-catalogs), and the extraction repeats an item id
+    in 107 of the 30,957 texts (kg-generator's build of 6 Dec 2026). Decided here, not while drawing: a set filled while
+    drawing would find every anchor taken at the next draw. Links to a repeated question lead to its first occurrence. */
+export function pageAnchors(views: KgView[]): PartAnchors[] {
+  const taken = new Set<string>();
+  const take = (a: string | undefined) => { if (!a || taken.has(a)) return undefined; taken.add(a); return a; };
+  return views.map((v) => ({
+    q: v.questions.map((x) => take(qAnchor(x.t))),
+    // in the order the page draws the sections (SECTIONS)
+    items: {
+      claims: v.claims.map((x) => take(x.uid)), analogies: v.analogies.map((x) => take(x.uid)), chains: v.chains.map((x) => take(x.uid)),
+      refuted: v.refuted.map((x) => take(x.uid)), stories: v.stories.map((x) => take(x.uid)), instr: v.instr.map((x) => take(x.uid)),
+    },
+  }));
+}
+
 /* ------------------------------------------------------------------ sections */
 export const SECTIONS = [
   { key: "brief", label: "In brief", one: "In brief", short: "In brief" },

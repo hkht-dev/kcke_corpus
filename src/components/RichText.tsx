@@ -23,22 +23,45 @@ export function VerseRef({ id, children, className }: { id: string; children?: R
    ("*Bhagavad-gītā* 2.30", "*Śrīmad-Bhāgavatam* (1.8.35)"), so the scan runs before the emphasis split. About 1,100 more
    references in purports and prose books open in the drawer. Best effort: the drawer handles a guessed id that does not
    exist. No lookbehind (older Safari cannot parse it): group 1 is the character before the title, kept as plain text; it is
-   never "*", so an emphasised run that is a whole citation ("*Bg 4.3*") is taken as emphasis and linked inside it. */
-const T_BG = String.raw`Bhagavad-g[īi]t[āa]|Bg\.?|BG`;
+   never "*", so an emphasised run that is a whole citation ("*Bg 4.3*") is taken as emphasis and linked inside it.
+   Also (finding A1a-11): the Gītā named alone ("Gītā (18.66)", "*Śrī Gītā* (4.34)"); Śrī Īśopaniṣad ("[Īśo mantra 1]",
+   "(Īśopaniṣad 7)", "(*Śrī Īśopaniṣad*, Mantra 4)", "*Īśopaniṣad, mantra* 11"); The Nectar of Instruction by its name
+   Upadeśāmṛta ("Upadeśāmṛta (9)", "(Upadeśāmṛta 3)"); and a līlā of Caitanya-caritāmṛta named without the book
+   ("Madhya-līlā 8.227", "Ādi-līlā (10.149)", and inside brackets "(Madhya 20.108)") — but not where the words just
+   before name another life of Lord Caitanya divided the same way ("Caitanya-bhāgavata, Antya-līlā 5.318-94", in
+   Cc. Ādi 10.53): that reference stays text. A bare number ("(1.2.6)") names no book and is not linked: in a purport it
+   often belongs to the work named just before it. */
+const T_BG = String.raw`Bhagavad-g[īi]t[āa]|Bg\.?|BG|(?:Śrī\s+)?G[īi]t[āa]`;
 const T_SB = String.raw`Śrīmad-Bhāgavatam|Srimad-Bhagavatam|Bh[āa]gavatam|Bh[āa]g\.?|SB`;
 const T_CC = String.raw`(?:Śrī\s+)?Caitanya-carit[āa]mṛta|Cc\.?|CC`;
+const T_ISO = String.raw`(?:(?:Śrī|Sri)\s+)?(?:Īśopaniṣad|Isopanisad|Īśo)`;
+const T_NOI = String.raw`Upade[śs][āa]m[ṛr]ta|(?:The\s+)?Nectar of Instruction`;
+const LILA = String.raw`(Ādi|Adi|Madhya|Antya)`;
 const OPEN = String.raw`,?\s*(\(\s*)?`; // an optional comma, then an optional opening bracket
-const CITE = String.raw`(^|[^\p{L}\p{N}_*])(\*{0,2})(?:(?:${T_BG})\2${OPEN}(\d{1,2})\.(\d{1,2})|(?:${T_SB})\2${OPEN}(\d{1,2})\.(\d{1,2})\.(\d{1,3})|(?:${T_CC})\2${OPEN}(Ādi|Adi|Madhya|Antya)(?:-l[īi]l[āa])?\s*(\d{1,2})\.(\d{1,3}))`;
+const ONE = String.raw`(\d{1,2})(?!\.?\d)`; // a text or mantra of a one-chapter book: "9", never "1.2" or "123"
+const MANTRA = String.raw`(?:,?\s+[Mm]antra)?`;
+// groups: 1 the character before · 2 stars · Bg 3 ( 4 5 · SB 6 ( 7 8 9 · Cc 10 ( 11 līlā 12 13 · Īśo 14 · NoI 15 ( 16 ·
+// a līlā alone 17 līlā 18 "-līlā" 19 ( 20 21
+const CITE = String.raw`(^|[^\p{L}\p{N}_*])(\*{0,2})(?:(?:${T_BG})\2${OPEN}(\d{1,2})\.(\d{1,2})|(?:${T_SB})\2${OPEN}(\d{1,2})\.(\d{1,2})\.(\d{1,3})|(?:${T_CC})\2${OPEN}${LILA}(?:-l[īi]l[āa])?\s*(\d{1,2})\.(\d{1,3})|(?:${T_ISO})${MANTRA}\2${MANTRA}\s+${ONE}|(?:${T_NOI})\2${OPEN}${ONE}|${LILA}(-l[īi]l[āa])?\2${OPEN}(\d{1,2})\.(\d{1,3}))`;
 const CITE_ONLY = new RegExp(CITE, "gu");
-const TOKENS = new RegExp(String.raw`${CITE}|(\*\*[^*]+\*\*|\*[^*\n]+\*)`, "gu"); // group 14: **bold** or *italic*
+const TOKENS = new RegExp(String.raw`${CITE}|(\*\*[^*]+\*\*|\*[^*\n]+\*)`, "gu"); // group 22: **bold** or *italic*
+const EM = 22;
 /** What closes a bracketed citation: ")" or "-20)", ", 21)", " and 10.15.14)". */
 const CLOSE = /^(?:\s*(?:[-–,]|and)\s*\d{1,3}(?:\.\d{1,3}){0,2})*\s*\)/;
 const pad = (s: string, n: number) => String(parseInt(s, 10)).padStart(n, "0");
-/** File stems: BG_{chapter}_{verse:02}, SB_{canto}_{chapter:02}_{verse:03}, CC_{LILA}_{chapter:02}_{verse:03}. */
-function citeId(m: RegExpMatchArray): string {
+/** Another life of Lord Caitanya with the same three divisions, named in the words before a līlā reference. */
+const OTHER_LIFE = /Caitanya-(?:bh[āa]gavata|ma[ṅn]gala)[^.!?;]*$/;
+/** File stems: BG_{chapter}_{verse:02}, SB_{canto}_{chapter:02}_{verse:03}, CC_{LILA}_{chapter:02}_{verse:03}, ISO_{mantra:02},
+ *  NOI_{text:02}; null for a līlā named alone that is not linked (see above) — `s` is the text the match was found in. */
+function citeId(m: RegExpMatchArray, s: string): string | null {
   if (m[4]) return `BG_${parseInt(m[4], 10)}_${pad(m[5], 2)}`;
   if (m[7]) return `SB_${parseInt(m[7], 10)}_${pad(m[8], 2)}_${pad(m[9], 3)}`;
-  return `CC_${fold(m[11]).toUpperCase()}_${pad(m[12], 2)}_${pad(m[13], 3)}`;
+  if (m[11]) return `CC_${fold(m[11]).toUpperCase()}_${pad(m[12], 2)}_${pad(m[13], 3)}`;
+  if (m[14]) return `ISO_${pad(m[14], 2)}`;
+  if (m[16]) return `NOI_${pad(m[16], 2)}`;
+  if (!m[18] && m[1] !== "(") return null;                                  // "Madhya 20.108" only inside brackets
+  if (OTHER_LIFE.test(s.slice(Math.max(0, m.index! - 80), m.index! + m[1].length))) return null;
+  return `CC_${fold(m[17]).toUpperCase()}_${pad(m[20], 2)}_${pad(m[21], 3)}`;
 }
 /** How a piece of plain text is put on the page: as it is, or with the links of the source that stand in it (Inline). */
 type Plain = (s: string, key: string) => ReactNode;
@@ -47,7 +70,8 @@ const asIs: Plain = (s) => s;
 function pushCite(out: ReactNode[], s: string, m: RegExpMatchArray, key: string, plain: Plain = asIs): number {
   const from = m.index! + m[1].length;
   let end = m.index! + m[0].length;
-  if (m[3] ?? m[6] ?? m[10]) { const c = CLOSE.exec(s.slice(end)); if (c) end += c[0].length; }
+  const id = citeId(m, s);
+  if (id && (m[3] ?? m[6] ?? m[10] ?? m[15] ?? m[19])) { const c = CLOSE.exec(s.slice(end)); if (c) end += c[0].length; }
   if (m[1]) out.push(plain(m[1], `${key}b`));
   const text = s.slice(from, end); const stars = m[2];
   let body: ReactNode = text;
@@ -55,7 +79,7 @@ function pushCite(out: ReactNode[], s: string, m: RegExpMatchArray, key: string,
     const shut = text.indexOf(stars, stars.length); const title = text.slice(stars.length, shut);
     body = <>{stars.length === 2 ? <strong>{title}</strong> : <em>{title}</em>}{text.slice(shut + stars.length)}</>;
   }
-  out.push(<VerseRef key={key} id={citeId(m)}>{body}</VerseRef>);
+  out.push(id ? <VerseRef key={key} id={id}>{body}</VerseRef> : <Fragment key={key}>{body}</Fragment>);
   return end;
 }
 function linkCites(s: string, key: string, plain: Plain = asIs): ReactNode[] {
@@ -123,7 +147,7 @@ export function Inline({ text: raw, notes = false }: { text: string; notes?: boo
   for (const m of text.matchAll(TOKENS)) {
     if (m.index! < last) continue;
     if (m.index! > last) out.push(plain(text.slice(last, m.index), `s${i}`));
-    const em = m[14]; const key = `t${i++}`;
+    const em = m[EM]; const key = `t${i++}`;
     if (!em) { last = pushCite(out, text, m, key, plain); continue; }
     out.push(em.startsWith("**")
       ? <strong key={key}>{linkCites(em.slice(2, -2), key, plain)}</strong>

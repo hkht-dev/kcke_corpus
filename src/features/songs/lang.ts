@@ -3,7 +3,8 @@
    Bengali and Sanskrit lines with rules nearer to theirs than English ones.
 
    · Bengali or Devanagari script: "bn" / "hi" (as the talks do, src/features/lectures/Transcript.tsx, passageLang).
-   · Transliteration: words that only Bengali uses ("āmi", "tumi", "kori", "hoilo", "kabe" …) make it "bn-Latn"; words
+   · Transliteration: words that only Bengali uses ("āmi", "tumi", "kori", "hoilo", "kabe" …, Bengali spellings such as
+     "gobinda", "nitāi", a "w", a genitive in "-era") make it "bn-Latn"; words
      only Hindi or Braj uses ("mero", "hai", "kaise" …) "hi-Latn"; else, as for any verse in transliteration, "sa-Latn".
      A word both languages share ("nā", "ke", "yadi", "mama") counts for neither. */
 
@@ -17,7 +18,9 @@ const BN = new Set(("ami amar amara amare amra amay amai tumi tomar tomara tomar
   + "kabe kothay kotha ebe ebar ebara ekhon nai nahe mora more mor mui dekhi dekhiya dekhilo dekhila "
   + "boli bole bhai bhaire keno kibe kiba tabe tobe jabe yabe jodi ei sei yei jei oi yara yahe jahe "
   + "pailo paila paibe paiya diya laiya loiya ache achhe chhe chilo chila gelo gela elo ela rahilo rahila thako "
-  + "hena emon eman jemon temon kemone kemane kothai ara").split(" "));
+  + "hena emon eman jemon temon kemone kemane kothai ara "
+  // Bengali (and Brajabuli) spellings of names and words that Sanskrit spells otherwise
+  + "gobinda nitai gora jadi cao nece tuya tunhu tuhu hama").split(" "));
 /** Hindi and Braj: words that are neither Bengali nor Sanskrit. */
 const HI = new Set(("mero meri mera mere tero teri tera tere hai hain hun kaise jaise aise vaise kyon kyo nahin "
   + "mohe mohi tohe tohi hamare hamaro tumhare tumharo aur jo main mujhe tujhe diyo kiyo liyo gayo bhayo ayo saiyan "
@@ -35,7 +38,8 @@ export function lyricLang(lines: string[]): LyricLang | undefined {
   const w = words(text);
   if (w.length < 4) return undefined;
   let bn = 0, hi = 0;
-  for (const x of w) { if (BN.has(x)) bn++; else if (HI.has(x)) hi++; }
+  // a "w" is never in Sanskrit transliteration and the Bengali genitive ends in "-era" (gadādharera, kṛṣṇera)
+  for (const x of w) { if (BN.has(x) || x.includes("w") || (x.length >= 6 && x.endsWith("era"))) bn++; else if (HI.has(x)) hi++; }
   if (bn >= 2 && bn >= hi) return "bn-Latn";
   if (hi >= 2) return "hi-Latn";
   return "sa-Latn";

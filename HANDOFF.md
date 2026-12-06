@@ -274,6 +274,10 @@ its transcript, its status lines, `git diff 218e415 -- <its files>`). Every buil
 `docs/audit/fix/handback/<package>.md` current as it works (done; in progress; left), so that the next builder —
 after another limit, or in a new session — starts from the repository alone. The save loop reads the commit
 attribution from a file, so a change of model needs no restart of it.
+**The two loops of the coordinator** (run them while builders are at work): the save loop
+`LOCK_DIR=<lock folder> TRAILER_FILE=<file with the attribution lines> bash scripts/audit/save_loop.sh 115` and the shared
+type check `LOCK_DIR=<lock folder> bash scripts/ops/tsc_loop.sh 115`, both in the background. A background command of
+a session is stopped after two hours (the save loop was, at 07:44): start both again when they end.
 
 **Where it stands — always from the repository:**
 `python3 scripts/audit/progress.py` (totals; writes `docs/audit/fix/PROGRESS.md`; `--print` prints only) ·

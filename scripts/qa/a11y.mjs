@@ -11,8 +11,10 @@
  *   keys     a Tab walk in the first theme (25 stops per page): a stop without a visible focus indicator (no outline,
  *            no ring) and a stop entirely covered (the header, the tab bar) are counted; on the home page the command
  *            palette is opened (Control+K) and focus must stay inside it for 15 Tabs and leave with Escape.
+ * A page not drawn in 30 s is opened once more with 60 s; then it counts as not drawn (and is never baselined).
  * scripts/qa/a11y.baseline.json holds today's counts; a count above it fails (exit 1), a lower one is reported —
- * --update writes the new counts (after fixes, so that they can only go down). */
+ * --update writes the new counts (after fixes, so that they can only go down); with --only / --themes it replaces
+ * only the pages and themes it measured and keeps the rest. */
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";

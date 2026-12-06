@@ -55,7 +55,7 @@ was made with (section 5a).
 | `python3` | the sync guard, the links check, the run's record (standard library only) |
 | Playwright with Chromium | for the smoke test and the browser suites. It is not a dependency of the site: Node must be able to find the package `playwright` from this repository, and Playwright's Chromium must be installed. On the build machine it is installed once for all projects and found through `NODE_PATH`. One way to get the same (not tried on this machine): `npm install -g playwright`, `npx playwright install chromium`, `export NODE_PATH="$(npm root -g)"` |
 | five free local ports | `PORT_BASE` to `PORT_BASE + 4`, by default 4850–4854 |
-| time and space | each stage prints its time. Measured on 6 Dec 2026 under the audit build's load (load average about 90 on four processors), going back to release 14: export to build 1½ minutes, smoke test (82 addresses) 4, Lovable build and type check 4½, server lock 12 seconds (its 56 checks; today's 162 take about a minute), browser lock 8½ — 18½ minutes without the looks pass and the behaviour tests. A full run of today's tree (129 addresses, the looks pass, 245 flows at two sizes) has not been timed end to end: 70 flows at phone size took 14 minutes at that load, so allow well over an hour. The work folder holds about 50 MB, plus the data folders exported for the tests when the working folder's differ from the data commit (section 3: 190 MB going back to release 14) |
+| time and space | each stage prints its time. Measured on 6 Dec 2026 under the audit build's load (load average about 90 on four processors), going back to release 14: export to build 1½ minutes, smoke test (82 addresses) 4, Lovable build and type check 4½, server lock 12 seconds (its 56 checks; today's 162 take about a minute), browser lock 8½ — 18½ minutes without the looks pass and the behaviour tests. A full run of today's tree (the fidelity checks — talks alone 5 to 10 minutes —, 129 addresses, the looks pass, 245 flows at two sizes) has not been timed end to end: 70 flows at phone size took 14 minutes at that load, so allow well over an hour. The work folder holds about 50 MB, plus the data folders exported for the tests when the working folder's differ from the data commit (section 3: 190 MB going back to release 14) |
 
 `bash scripts/ops/doctor.sh` checks all of this — and the network, the live deployment and the hand-over —
 without changing anything, and prints the repair for each item that is not ready.
@@ -320,7 +320,9 @@ known and does not stop the release. `scripts/ops/sync_source.sh` runs it after 
 `FIDELITY_OUT` names a folder of its own for its reports. Exit 0 = the texts match (known faults of the source
 aside), 1 = a new difference, 2 = could not run; its last line is its summary and goes into the RESULT line. The
 checks draw the app's own page components and compare their text with the stage 3 files, word for word (letters,
-prose chapters, songs, verses; talks when they are added).
+prose chapters, songs, verses, and talks — `talks.mjs`: every word and bracket of all 3,854 talks once and in order,
+no word of another speaker under Śrīla Prabhupāda, no mark-up of the source; the longest, 5 to 10 minutes at a load
+of 70 to 100). `FIDELITY_SKIP` names checks not to run (say why).
 
 **Server lock** — `scripts/release/test_server_lock.sh`: 162 checks on 6 Dec, about a minute. It starts the bundle
 again in 17 settings (fail closed, data source, GitHub token); with `--base` (a bundle started by hand) the 71 checks

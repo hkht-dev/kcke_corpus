@@ -55,6 +55,8 @@ already received and hashed — no second request), `--pipeline--A6a-14` (decima
   (add `--mobile` for the phone; `audit-prov-source-tabs` is desktop only). The figure flows compare every marked figure
   with the indexes on disk by a rule per key; a new figure needs its rule, and an unmarked number fails.
 - `python3 scripts/changelog.py check` — exit 0 today ("nothing unexpected in either change log").
+- Last run, on a scratch build of 07:38 UTC with every change above: the eight flows plus rows 9.1, 9.2, 9.4, 11.8 —
+  15/15 pass on desktop, 13/13 on the phone (2 desktop-only skipped); whole-tree type check 0 errors (07:39).
 
 ## Left / for the coordinator
 

@@ -1,48 +1,63 @@
 # Hand-back — talks-text (talk transcripts shown whole and under the right speaker)
 
-Running record; kept current while the work goes on. Second builder of this package (the first was stopped at
-05:36 UTC by a usage limit; its work is in commit 22a5f58).
+Second builder of this package (the first was stopped at 05:36 UTC by a usage limit; its work is in commit 22a5f58,
+judged sound and finished here). Final state, 6 Dec 2026, 07:50 UTC.
 
-## State at a glance (06:51 UTC)
+## Findings
 
-- **Done**
-  - (first builder) `parseTalk` in `src/features/lectures/lib.ts` builds the page from `segments[].text` and the
-    transcript's own speaker marks; `speaker_turns` is no longer read. Port of its prototype (scratch
-    `w5/talks-text/proto/parse.mjs`); checked identical to the prototype over all 3,854 talks (speakers, words, blocks).
-  - (first builder) `Transcript.tsx`: brackets kept on notes, translations and references; a bracket with several
-    references links each; `lang` on Sanskrit / Hindi / Bengali passages.
-  - 06:0x — **regression of the half-finished port repaired**: words without a speaker mark (`speaker ""`) were
-    dropped by `SegmentView` and by the compare page (`voices.get(key)` → nothing → turn skipped). New helpers
-    `voiceOfTurn` / `showsName` in lib.ts; `TurnView` shows such words as running text with the note
-    "Speaker not marked in the transcript" (only in a talk with more than one voice); `data-voice` = P · other · none
-    on every turn; "his words only" counts hidden unmarked passages separately. Foreign file touched:
-    `src/features/reader/Compare.tsx` (two lines: voice lookup and name rule, import).
-  - 06:35–06:50 — `clean()`: `<br>` with the line break after it is one line break (the Hindi verses are verse
-    blocks again, line by line); colour tags `<span …>`/`</span>` dropped, their words kept; wiki switches
-    (`__NOTOC__`) dropped; the damaged mark `De**votees: **` repaired (index-b's note). The "=== HINDI
-    TRANSCRIPTION ===" line (30 places) is a small heading block (`head`). A bracketed translation `**[ … ]**` prints
-    its brackets outside `TalkInline` (a short one was drawn as a faint stage direction).
-  - 06:49 — rail figure on the talk page (talks-ui's `LecturePage.tsx`, 3 small Edits): "Śrīla Prabhupāda speaks N %
-    of the words" is now his share of **all** words (`wordShares`), plus "M % stand without a speaker mark in the
-    transcript" when there are such words; the bar has a grey part for them.
-- **In progress**
-  - The proof `scripts/qa/fidelity/talks.mjs` (scratch `w5/talks-text/root/scripts/qa/fidelity/talks.mjs`, shaped to
-    release-ops' stage "fidelity": no arguments, exit 0/1/2, last line the summary, FIDELITY_OUT). Full run going.
-- **Left**
-  - A12-01, A12-05 (critical): finish the proof, put it in the tree, mark.
-  - Request to release-ops (run the proof at every release); answers to index-b (speaker-marks), search (A4a-31),
-    release-ops (A12-14).
-  - Browser check of the built page; A12-08, A9b-19, A2a-20, A12-17 to check and mark.
+| ID | Status | What was done | Proof |
+|---|---|---|---|
+| A12-01 (critical) | fixed | The page is built from `segments[].text` (`parseTalk`, lib.ts); `speaker_turns` is not read. Words without a speaker mark are shown, not dropped (also on the compare page). Source mark-up that broke the text is cleaned. | `scripts/qa/fidelity/talks.mjs`: 13,212,027 words of 3,854 talks, 0 missing, 0 added, 0 moved; browser: 710923_RC1_NAIROBI S01 whole |
+| A12-05 (critical) | fixed | Who speaks comes from the transcript's own marks: a mark holds until the next (also across parts); crowd marks hold for their paragraph; reading words and sentence openings are never speakers; the Hindi rendering's heading starts anew; 5 places read by hand (`REVIEWED_MARKS`). Rail figure "Śrīla Prabhupāda speaks N %" = his share of all words, plus the share without a mark. | proof: 0 words of another speaker under him, 0 under a name that is not a person's, 0 names that differ from the mark; 8 reviewed exceptions; browser: 690505_CONV_BOSTON S03 under Puruṣottama, 730222_SB_6_1_15_AUCKLAND all his; index-b: all 15,661 Q&A rows stand on the page as in the index |
+| A12-08 | fixed | Brackets kept on notes, reference chips, translation blocks; a short bracketed translation is a translation, not a faint note; overlapping windows (5 talks) printed once. | proof counts every "[" "]": 0 missing/added; 3,266 repeated words printed once |
+| A9b-19 | partly | `lang` on verse blocks, transliterated passages, Hindi/Bengali paragraphs of talks; compare page and Q&A page (drawn by `Transcript.tsx`). Left: song lyrics, search snippets (requests below). | browser: lang on 660808 verse blocks, Hindi verses of 701229_CONV_SURAT |
+| A2a-20 | fixed | Each reference in a bracket links; references in notes link; references whose emphasis ends after the number link; "[SB. n.n.n]" links. 6 source references cannot link (listed for upstream). | all talks drawn: 45,482 linked, 0 unlinked by the shared pattern (before 38 in 34 talks); browser: drawer opens from a note, Esc closes |
+| A12-17 | fixed | No inferred speaker is shown at all; unmarked words without a name, with "Speaker not marked in the transcript" in a dialogue; a part without a mark continues the speaker marked before. | proof: 92,173 unmarked words, none under a name; browser: 700720_CONV_LOS_ANGELES |
+
+Counts: 5 fixed, 1 partly.
+
+## The proof — `scripts/qa/fidelity/talks.mjs`
+
+Bundles the app's own `parseTalk`/`voicesOf` (lib.ts) and `SegmentView` (Transcript.tsx) with rolldown, draws every
+talk with react-dom/server and compares the page word by word (and bracket by bracket) with `segments[].text`; reads
+the speaker marks by an independent rule; checks names shown against marks and the page text for source mark-up
+(A12-15: "*", "##", "===", wiki links, tags, wiki switches). Accepted differences are inside the script (`REVIEWED`,
+8 entries with exact word counts; a changed count or a stale entry fails). No arguments, root from its own place,
+`FIDELITY_OUT`, exit 0/1/2, last line the summary — release-ops' stage "fidelity" picks it up. Last full run (07:39):
+`PASS — 3,854 talks, 13,212,027 words …; 0 with a difference …; 8 reviewed exceptions (A12-05)`, 58 s of processor
+time, 5–10 min of waiting at a load of 70–100. Single talks: `node scripts/qa/fidelity/talks.mjs --only=ID --verbose`.
+
+## Changes after the 06:59 save (all checked by a full proof run and a browser run)
+
+- `clean()`: the "==== Hindi Transcription ====" heading is set apart when text runs on after it (720114_CONV_JAIPUR).
+- `Transcript.tsx`: references in notes link (`NoteText`); starred titles repaired so they link (`unstarTitles`);
+  "SB." read in brackets (`CITE_T`); the segment copy button prints as the plain number (talks-ui's request A12-13).
+- Type check (shared, 07:29:48) clean for `src/features/lectures` and `Compare`.
 
 ## Requests answered
-- `talks-text--search--A4a-31.md` — pending (done in code, see above).
-- `talks-text--index-b--speaker-marks.md` — pending (damaged mark taken over; rule changes to list).
-- `talks-text--release-ops--A12-14.md` — pending.
 
-## Requests written
-- none yet.
+- `talks-text--search--A4a-31.md` — done (06:56, 07:30).
+- `talks-text--index-b--speaker-marks.md` — damaged mark taken over; four `clean()` rules listed for the index's
+  `_MARK_REPAIR` (06:56, 07:30). index-b takes them at its next index run.
+- `talks-text--release-ops--A12-14.md` — answered 07:41.
+- `talks-text--talks-ui--A12-13.md` — done 07:32.
 
-## Foreign files touched
-- `src/features/reader/Compare.tsx` (reader-verse): `Passage` uses `voiceOfTurn` and `showsName` (no turn dropped).
-- `src/features/lectures/LecturePage.tsx` (talks-ui): import of `wordShares`; `pShare` from `wordShares`; one line of
-  text and one bar part for unmarked words (rail card "Voices in this talk").
+## Requests written (open)
+
+- `release-ops--talks-text--A12-01.md` — run the proof at every release; confirm after a rehearsal.
+- `shared-build--talks-text--A12-05.md` — the talk embed still prints `speaker_turns` names (inferred speakers).
+- `timeplace-days--talks-text--A12-05.md` — the day page's talk snippet trusts `is_authoritative_teaching`.
+- `songs--talks-text--A9b-19.md`, `search--talks-text--A9b-19.md` — `lang` on lyrics and Devanagari snippets.
+- `upstream--talks-text--A12-01.md` — the transcripts' faults for `docs/UPSTREAM_REPORT.md`.
+
+## Foreign files touched (small Edits)
+
+- `src/features/reader/Compare.tsx` (reader-verse): `voiceOfTurn` / `showsName` (no turn dropped).
+- `src/features/lectures/LecturePage.tsx` (talks-ui): `wordShares` for the rail figure and its bar.
+
+## For the coordinator
+
+- Keep `scripts/qa/fidelity/talks.mjs` in the release (saved in 875b42b); release-ops confirms it after a rehearsal.
+- Follow up the open requests above — timeplace-days had already handed back when its request was written (07:29).
+- Whoever changes `parseTalk`/`clean()` runs the proof and adds a line to `talks-text--index-b--speaker-marks.md`.
+- A9b-19 closes when songs and search answer.

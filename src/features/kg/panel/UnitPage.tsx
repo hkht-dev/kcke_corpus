@@ -12,7 +12,7 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { usePageTitle } from "@/features/shell/title";
-import { KIND_LABEL, SECTIONS, TEXT_NOUN, bookCodeOf, buildView, headline, is404, isEmptyView, isKgKind, normaliseParts, partNoun, sectionCount, sourceHref, type KgView } from "./kgview";
+import { KIND_LABEL, SECTIONS, TEXT_NOUN, bookCodeOf, buildView, headline, is404, isEmptyView, isKgKind, normaliseParts, pageAnchors, partNoun, sectionCount, sourceHref, type KgView, type PartAnchors } from "./kgview";
 import { DomainTags, LABEL, ReviewLine, SectionBody, type SectionCtx } from "./sections";
 import { ConceptMap } from "./ConceptMap";
 
@@ -197,6 +197,8 @@ function UnitView({ kind, id, info, ready, exists = null, checking = false, note
   const q = useKgUnit(kind, id);
   const parts = useMemo(() => normaliseParts(q.data?.parts), [q.data]);
   const all = useMemo(() => buildView(parts), [parts]);
+  const views = useMemo(() => parts.map((p) => buildView([p])), [parts]);
+  const plan = useMemo(() => pageAnchors(views), [views]);   // in-page anchors, each id once on the page
   const has = !!q.data && !isEmptyView(all);
   const multi = parts.length > 1;
   const noun = partNoun(kind);
@@ -288,7 +290,7 @@ function UnitView({ kind, id, info, ready, exists = null, checking = false, note
             )}
 
             <div className={cn("space-y-8", multi ? "mt-6" : "mt-8")}>
-              {parts.map((p, i) => <PartNotes key={p.seg ?? i} part={p} kind={kind} id={id} multi={multi} bookCode={info.bookCode} by={by} />)}
+              {parts.map((p, i) => <PartNotes key={p.seg ?? i} part={p} v={views[i]} plan={plan[i]} kind={kind} id={id} multi={multi} bookCode={info.bookCode} by={by} />)}
             </div>
 
             <footer className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-5 text-xs text-muted">
@@ -332,22 +334,25 @@ function Overview({ v, parts, noun, full }: { v: KgView; parts: number; noun: st
   );
 }
 
-function Block({ title, n, children }: { title: string; n?: number; children: ReactNode }) {
+/** One section of a part. Its heading is an h3 under the part's h2 ("Segment 3"); a text of one part has no such h2,
+    so there it is an h2 itself, right under the page's h1 (heading order: request A9b-22 of kg-catalogs). */
+function Block({ title, n, level = 3, children }: { title: string; n?: number; level?: 2 | 3; children: ReactNode }) {
+  const H = level === 2 ? "h2" : "h3";
   return (
     <section className="mb-6 break-inside-avoid-column">
-      <h3 className={cn(LABEL, "mb-2.5 flex items-center gap-2 text-accent")}>
+      <H className={cn(LABEL, "mb-2.5 flex items-center gap-2 text-accent")}>
         {title}{n && n > 1 ? <span className="tabular-nums text-faint">{nf(n)}</span> : null}
         <span aria-hidden className="h-px flex-1 bg-line" />
-      </h3>
+      </H>
       {children}
     </section>
   );
 }
 
 /** Every section of one part, expanded. */
-function PartNotes({ part, kind, id, multi, bookCode, by }: { part: KgPart; kind: KgKind; id: string; multi: boolean; bookCode?: string; by?: string }) {
-  const v = useMemo(() => buildView([part]), [part]);
-  const ctx: SectionCtx = { kind, id, showSeg: false, limit: Infinity, anchors: true, domains: multi, bookCode, by };   // one part: its domains are already in "At a glance"
+function PartNotes({ part, v, plan, kind, id, multi, bookCode, by }: { part: KgPart; v: KgView; plan: PartAnchors; kind: KgKind; id: string; multi: boolean; bookCode?: string; by?: string }) {
+  const ctx: SectionCtx = { kind, id, showSeg: false, limit: Infinity, anchors: true, plan, domains: multi, bookCode, by };   // one part: its domains are already in "At a glance"
+  const level = multi ? 3 : 2;
   const noun = partNoun(kind);
   const secs = SECTIONS.filter((s) => sectionCount(v, s.key) > 0);
   const brief = secs.find((s) => s.key === "brief");
@@ -364,10 +369,10 @@ function PartNotes({ part, kind, id, multi, bookCode, by }: { part: KgPart; kind
         </header>
       )}
       {secs.length === 0 && <p className="text-sm text-muted">Nothing was extracted from this {noun.toLowerCase()}.</p>}
-      {brief && <Block title={brief.label}><div className="max-w-4xl"><SectionBody k="brief" v={v} c={ctx} /></div></Block>}
+      {brief && <Block title={brief.label} level={level}><div className="max-w-4xl"><SectionBody k="brief" v={v} c={ctx} /></div></Block>}
       {rest.length > 0 && (
         <div className={cn(rest.length > 1 && "lg:columns-2 lg:gap-8")}>
-          {rest.map((s) => { const n = sectionCount(v, s.key); return <Block key={s.key} title={n === 1 ? s.one : s.label} n={n}><SectionBody k={s.key} v={v} c={ctx} /></Block>; })}
+          {rest.map((s) => { const n = sectionCount(v, s.key); return <Block key={s.key} title={n === 1 ? s.one : s.label} n={n} level={level}><SectionBody k={s.key} v={v} c={ctx} /></Block>; })}
         </div>
       )}
       <ReviewLine v={v} className={cn(!multi && "hidden")} />

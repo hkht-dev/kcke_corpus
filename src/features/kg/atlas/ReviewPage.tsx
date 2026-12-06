@@ -14,7 +14,7 @@ import { KgNotice } from "@/features/kg/KgNotice";
 import { kgTo, kgUrl, useKgManifest, useKgReview, type KgKind, type KgReview, type KgReviewCritical } from "@/lib/kg";
 import { Confidence, HBars, KIND, KIND_ORDER, KgPreparing, Section, SourceLink, SourceWords, TierMark, human, isCode, labelOf, readPassage, short, useSize, useSrcInfo, type SrcInfo } from "./shared";
 
-const pct = (n: number, d: number) => (!d ? "—" : n > 0 && n / d < 0.001 ? "under 0.1%" : `${((n / d) * 100).toFixed(n / d < 0.1 ? 1 : 0)}%`);
+const pct = (n: number, d: number) => (!d ? "—" : n > 0 && n / d < 0.001 ? "under 0.1%" : n < d && n / d > 0.999 ? "over 99.9%" : `${((n / d) * 100).toFixed(n / d < 0.1 ? 1 : 0)}%`);
 // one hue, light → dark, for the ordered shares of a single whole
 const STEPS = [1, 0.74, 0.56, 0.42, 0.32, 0.24, 0.18];
 /** How many status wordings are shown by name; the rest fold into "Other" (the full table is one click away). */

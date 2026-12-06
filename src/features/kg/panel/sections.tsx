@@ -15,7 +15,7 @@ import { Inline, VerseRef } from "@/components/RichText";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { FamilyMark } from "@/features/kg/FamilyMark";
-import { MERGED, conceptFamily, domainSlug, doorAnswer, familiesOf, humanize, onceNote, partNoun, passageHref, passagePlace, qAnchor, tierNote, type ConceptRow, type KgView, type Passage, type SectionKey } from "./kgview";
+import { MERGED, conceptFamily, domainSlug, doorAnswer, familiesOf, humanize, onceNote, partNoun, passageHref, passagePlace, qAnchor, tierNote, type ConceptRow, type ItemList, type KgView, type PartAnchors, type Passage, type SectionKey } from "./kgview";
 import { useConceptDoor, useDoors } from "./door";
 
 export interface SectionCtx {
@@ -26,6 +26,7 @@ export interface SectionCtx {
   domains?: boolean;     // false: leave the domain tags out of "In brief" (the page already shows them once, at a glance)
   bookCode?: string;     // a book chapter: the code of its book, when known (links to the chapter's passages)
   by?: string;           // the text is not Śrīla Prabhupāda's words: who wrote it (KgUnit.by)
+  plan?: PartAnchors;    // the full view: the anchors this part may use, decided once for the page (pageAnchors)
 }
 
 /** A machine code (snake_case / SCREAMING_SNAKE) rather than a written label. */
@@ -193,16 +194,19 @@ function Marks({ x }: { x: Traced }) {
   );
 }
 
+/** The anchor of an item: on the full view only, and there as the page decided it (no id twice); else its stage 4 id. */
+const anchorOf = (c: SectionCtx, list: ItemList, i: number, uid?: string) => (!c.anchors ? undefined : c.plan ? c.plan.items[list][i] : uid);
+
 /** One statement of the extraction in its box: what the AI wrote (children, in the plain face), its marks, and — opened
     by the reader — the words of the source it rests on, under it. On the full page the box carries the item's stage 4
     id as its anchor (#BG_10_01_CL_006): the stable key for a link, and later for a review decision. */
-function Item({ x, c, icon, meta, quoted, className, children }: { x: Traced; c: SectionCtx; icon?: ReactNode; meta?: ReactNode; quoted?: boolean; className?: string; children: ReactNode }) {
+function Item({ x, c, anchor, icon, meta, quoted, className, children }: { x: Traced; c: SectionCtx; anchor?: string; icon?: ReactNode; meta?: ReactNode; quoted?: boolean; className?: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const pid = useId();
   const source = !quoted && !!x.at;
   const marked = !!x.tier || x.pr === 0;
   return (
-    <li id={c.anchors ? x.uid : undefined} className={cn(NOTE, "flex scroll-mt-28 items-start gap-2.5", className)}>
+    <li id={anchor} className={cn(NOTE, "flex scroll-mt-28 items-start gap-2.5", className)}>
       {icon}
       <div className="min-w-0 flex-1">
         {children}
@@ -287,7 +291,7 @@ function KeyPoints({ v, c }: { v: KgView; c: SectionCtx }) {
         {(cl, i) => {
           const vb = cl.vb === 1;
           return (
-            <Item key={i} x={cl} c={c} quoted={vb} meta={<>
+            <Item key={i} x={cl} c={c} anchor={anchorOf(c, "claims", i, cl.uid)} quoted={vb} meta={<>
               <TypeBadge type={cl.type || "claim"} title="Kind of statement" />
               <Confidence value={cl.conf} />
               {cl.review && <ReviewMark />}
@@ -372,7 +376,7 @@ function Questions({ v, c }: { v: KgView; c: SectionCtx }) {
     <>
       <Capped items={v.questions} limit={c.limit} className="space-y-0.5">
         {(q, i) => (
-          <li key={i} id={c.anchors ? anchor[i] : undefined} className="-mx-1.5 flex scroll-mt-28 items-start gap-2 rounded-lg px-1.5 py-1 hover:bg-raised/70">
+          <li key={i} id={c.anchors ? (c.plan ? c.plan.q[i] : anchor[i]) : undefined} className="-mx-1.5 flex scroll-mt-28 items-start gap-2 rounded-lg px-1.5 py-1 hover:bg-raised/70">
             <HelpCircle aria-hidden className="mt-1.5 size-3.5 shrink-0 text-accent" />
             <Link to={`${kgTo.catalog("questions")}?q=${encodeURIComponent(q.t)}`} title="Find this question across all the teachings" className="min-w-0 flex-1 py-1 text-sm leading-snug text-ink hover:text-accent max-sm:min-h-11">{q.t}</Link>
             <span className="mt-1.5"><SegMark c={c} seg={q.seg} /></span>
@@ -390,7 +394,7 @@ function Analogies({ v, c }: { v: KgView; c: SectionCtx }) {
     <>
       <Capped items={v.analogies} limit={c.limit} className="space-y-2">
         {(a, i) => (
-          <Item key={i} x={a} c={c} icon={<Lightbulb aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />}>
+          <Item key={i} x={a} c={c} anchor={anchorOf(c, "analogies", i, a.uid)} icon={<Lightbulb aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />}>
             {a.title && <div className="text-sm font-semibold text-ink"><Inline text={a.title} /></div>}
             {a.text && <p className={cn("text-sm leading-relaxed text-ink", a.title && "mt-0.5 text-muted")}><Inline text={a.text} /></p>}
             {a.illustrates && <p className="mt-1.5 text-xs leading-relaxed text-muted"><span className={cn(LABEL, "mr-1.5")}>Illustrates</span><Inline text={a.illustrates} /></p>}
@@ -413,7 +417,7 @@ function Steps({ v, c }: { v: KgView; c: SectionCtx }) {
       {unknown && <p className="mb-2.5 text-xs text-faint">A sequence may be shortened here to its first steps — the source has all of it.</p>}
       <Capped items={v.chains} limit={c.limit} className="space-y-2">
         {(ch, i) => (
-          <Item key={i} x={ch} c={c} className="py-3" icon={<Workflow aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />}>
+          <Item key={i} x={ch} c={c} anchor={anchorOf(c, "chains", i, ch.uid)} className="py-3" icon={<Workflow aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />}>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="text-sm font-semibold text-ink"><Inline text={ch.title || "Sequence"} /></span>
               <TypeBadge type={ch.type} title="Kind of sequence" />
@@ -448,7 +452,7 @@ function Views({ v, c }: { v: KgView; c: SectionCtx }) {
     <>
       <Capped items={v.refuted} limit={c.limit} className="space-y-2">
         {(r, i) => (
-          <Item key={i} x={r} c={c} icon={<MessageSquareReply aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />}>
+          <Item key={i} x={r} c={c} anchor={anchorOf(c, "refuted", i, r.uid)} icon={<MessageSquareReply aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />}>
             <div className="text-sm font-semibold text-ink"><Inline text={r.label || "A view"} /></div>
             {r.holder && <p className="mt-0.5 text-xs text-muted"><span className={cn(LABEL, "mr-1.5")}>Held by</span>{r.holder}</p>}
             {r.text && <p className="mt-1.5 text-sm leading-relaxed text-muted"><span className={cn(LABEL, "mr-1.5")}>The view</span><Inline text={r.text} /></p>}
@@ -466,7 +470,7 @@ function Stories({ v, c }: { v: KgView; c: SectionCtx }) {
     <>
       <Capped items={v.stories} limit={c.limit} className="space-y-2">
         {(s, i) => (
-          <Item key={i} x={s} c={c} icon={<ScrollText aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />}>
+          <Item key={i} x={s} c={c} anchor={anchorOf(c, "stories", i, s.uid)} icon={<ScrollText aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />}>
             {s.title && <div className="text-sm font-semibold text-ink"><Inline text={s.title} /></div>}
             {s.text && <p className="mt-0.5 text-sm leading-relaxed text-muted"><Inline text={s.text} /></p>}
             {(s.who.length > 0 || s.where.length > 0) && (
@@ -488,7 +492,7 @@ function Instructions({ v, c }: { v: KgView; c: SectionCtx }) {
     <>
       <Capped items={v.instr} limit={c.limit} className="space-y-2">
         {(x, i) => (
-          <Item key={i} x={x} c={c} icon={<ListChecks aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />}
+          <Item key={i} x={x} c={c} anchor={anchorOf(c, "instr", i, x.uid)} icon={<ListChecks aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />}
             meta={(x.type || x.dom.length > 0) ? (
               <span className="inline-flex flex-wrap items-center gap-1.5 text-faint">
                 <TypeBadge type={x.type} title="Kind of instruction" />
