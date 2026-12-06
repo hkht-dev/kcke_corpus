@@ -9,7 +9,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 
 ## 1. In one minute
 
-- **Live and locked.** <https://vani-atlas.lovable.app>, eleventh release, published 00:14 UTC. A visitor who is not
+- **Live and locked.** <https://vani-atlas.lovable.app>, twelfth release, published 00:40 UTC. A visitor who is not
   approved sees only the sign-in page; the server refuses every data file without an access pass. Checked from
   outside after the publish, by plain requests and in a real browser at desktop and phone width.
 - **The original list: 49 ideas.** 46 are built (3 fully verified ✅, 43 built and partly verified 🟡) — the last one,
@@ -30,10 +30,10 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 - **Finished since the first version of this report** (live in release 8): the reading pages (design review done:
   steadier fonts, about 1,090 more scripture references open the verse, print, phone targets) and **Themes over time**
   (`/knowledge/time`, new), with the Question atlas checked figure by figure against the data.
-- **Being worked on now (two builders):** the speed builder's second step (a lighter home page, two time-lens
-  defects, shared parts, loading placeholders), and the talks builder's fix for two layout shifts while talks and
-  letters load on phones. Finished since the last report: **search by meaning** (`/meaning`, release 11), the first
-  search (0.6–0.9 s instead of 3–5 s) and a sign-in page without the application behind it.
+- **Being worked on now (one builder):** the talks builder's fix for two layout shifts while talks and letters load
+  on phones. Finished since the last report: **search by meaning** (`/meaning`, release 11); the speed work — the
+  first search (0.6–0.9 s instead of 3–5 s), a sign-in page without the application behind it, a lighter home page,
+  and a time lens that counts like the lists (release 12).
 - **Needs the owner:** a true content lock (the repository is public), the first readers and further
   administrators, and seven smaller decisions (§6).
 
@@ -55,7 +55,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | 2.5 | Citation flows | 🟡 | Filter by year or place; drill into the talks behind a flow. |
 | 2.6 | Often quoted together (added) | 🟡 | Spot-check each book. |
 | 3.1 | Master timeline 1947–1977 | 🟡 | Zoom only with Ctrl/⌘ + wheel; keyboard focus for the dots. |
-| 3.2 | Drag a period to filter the whole site (time lens) | 🟡 | Keep partly dated items visible; lens presets for known tours. |
+| 3.2 | Drag a period to filter the whole site (time lens) | 🟡 | Since release 12 the lens counts like the lists (each recording once; month- or year-dated items in every period that touches them) and no longer wraps or jumps on phones. Next: a phone layout for its year buttons; lens presets for known tours. |
 | 3.3 | 3D globe, travels month by month | 🟡 | A device without WebGL; travel arcs in real order. |
 | 3.4 | City pages | 🟡 | Photos and temple history if such data appears. |
 | 3.5 | A day in the life | 🟡 | Bookmark button. |
@@ -86,7 +86,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | 9.4 | Open data | 🟡 | Decide what open data means for a locked site. |
 | 9.5 | Embeddable widgets | ⏸ | Built, on hold: an embed would show text outside the lock (owner decision 7). |
 | 10.1 | Phone-first, installable, offline reading | 🟡 | Offline reading under the lock fixed (21:05). Test on a real Android phone and iPhone. |
-| 10.2 | Fast on slow connections | 🟡 🔨 | The sign-in page no longer downloads the application (live since release 8; measured from outside: 39 scripts ≈ 249 KiB, 7 fonts ≈ 343 KiB). Being worked on: a lighter home page. Left: the fonts on the sign-in page and the full Supabase client there (≈ 57 KiB; a gate-file decision). |
+| 10.2 | Fast on slow connections | 🟡 | The sign-in page no longer downloads the application (since release 8; from outside: 40 scripts ≈ 250 KiB, 7 fonts ≈ 343 KiB). The home page fetches 29 KiB of data at first instead of 626 (release 12). Left: fonts, framer-motion in the main chunk, the full Supabase client on the sign-in page (≈ 57 KiB; a gate-file decision). |
 | 10.3 | Accessible | 🟡 | An automated audit on every address, a keyboard-only walk, a screen reader. |
 | 10.4 | Link previews | ⏸ | On hold: would reveal content of a locked site (owner decision 7). |
 | 10.5 | Search-engine pages | ⏸ | Built (31,475 pre-rendered pages), on hold for the same reason. |
@@ -112,7 +112,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 |---|---|
 | Search by meaning | **Finished 00:10, live in release 11.** `/meaning`; "Close in meaning" on verse pages and prose chapters (talks and letters next); data for a map of the corpus by meaning (no map page yet) |
 | Themes over time | **Finished 23:15, live in release 8.** `/knowledge/time`; checks of the Question atlas |
-| Speed | **Step 1 handed back 23:50** (first search 0.6–0.9 s; a sign-in page without the application; ṁ/Ṁ/ṅ faces; 44 px touch areas on phones — live in progress since releases 8–9, confirmed in release 10). **Step 2 since 23:52:** a lighter home page, two time-lens defects, shared parts, full-height loading placeholders |
+| Speed | **Finished 00:20; step 2 live in release 12** (time lens counts and phone layout, a lighter home page, songs pages on the shared parts, 44 px tabs and buttons). **Step 1 handed back 23:50** (first search 0.6–0.9 s; a sign-in page without the application; ṁ/Ṁ/ṅ faces; 44 px touch areas on phones — live in progress since releases 8–9, confirmed in release 10). **Step 2 since 23:52:** a lighter home page, two time-lens defects, shared parts, full-height loading placeholders |
 | Reading pages | **Finished 23:05, live in release 8.** The design review's reader findings; smooth long chapters; no reflow when fonts arrive |
 | Knowledge and coverage | **Finished 23:41, live in release 9.** The one-line stage 4 marker; the names "Extraction coverage" and "Review status"; the review's knowledge findings |
 | Talks, time and place, My Atlas | **Finished 23:37, live in release 9.** My Atlas, the globe and the constellation; the review's findings for talks, letters, people, time, place, explore. Resumed 23:43 for two layout shifts while talks and letters load on phones (part of it in release 10) |
