@@ -1,0 +1,81 @@
+{
+ "keep": {
+  "A9a-01": [
+   "A13-06",
+   "A2a-01"
+  ],
+  "A7b-01": [
+   "A1b-01"
+  ],
+  "A12-02": [
+   "A1a-01"
+  ],
+  "A8b-01": [
+   "O-06",
+   "A8a-02"
+  ],
+  "A7b-11": [
+   "A15-09"
+  ],
+  "O-01": [
+   "A8b-04",
+   "A8b-05",
+   "A8a-16"
+  ]
+ },
+ "never": [
+  [
+   "A3b-03",
+   "A10c-13"
+  ],
+  [
+   "A7b-11",
+   "A14-04"
+  ],
+  [
+   "A12-01",
+   "A12-05"
+  ],
+  [
+   "A12-05",
+   "A2a-13"
+  ],
+  [
+   "A12-05",
+   "A2a-26"
+  ]
+ ],
+ "prefer": [
+  "A8b-01",
+  "A12-01",
+  "A12-05",
+  "A7b-01",
+  "A10e-01",
+  "A8b-02",
+  "A8a-01",
+  "A7b-11",
+  "A12-02",
+  "A9a-01",
+  "A5a-05",
+  "A9c-01",
+  "A3b-03",
+  "O-01",
+  "O-03",
+  "O-04",
+  "A10c-13",
+  "A11-02",
+  "A11-01",
+  "A8b-08"
+ ],
+ "add": {
+  "A9a-01": "A2a-01 (same cause, the other direction): Back from a talk opened far down the Talks list returns the reader near the top and not to the place left — 59,923 px → 8,260; 149,923 → 2,372; 249,923 → 23,169; on a phone 150,038 → 4,415 (nine of nine runs on the reviewed build, four of four on c2ee82182); the filters are restored, the place is not. Tracker row 11.5 says \"Back/Forward restore filters and scroll\". With the device setting 'reduce motion' the same test passes. The End key has the same weakness (3 of 6 presses stopped early). A cure for the arrival at the top is already in the code for two other lists (src/features/kg/asked/AskedList.tsx:190-191, src/features/journeys/JourneyPage.tsx:103): an instant scroll function for the Talks, Letters and People lists. It needs its own test for Back: on the Question atlas, which has that function, another reviewer measured the list coming back about 4,500 px off after a visit to a talk (A5b-22), so the place per history entry has to be kept as well.",
+  "A10c-03": "The two reviewers describe the 68 files that are not counted as chapters differently (prefaces, introductions and front matter; or other sections and the parts of split chapters) — this review did not settle which.",
+  "A10a-07": "Correction: the reviewer of that area (A4b-12) found that keyboard access to the constellation is already there through the list beside the picture; the part of the suggested fix that calls it open no longer applies.",
+  "A2a-05": "The two reviewers name different causes for the jump (the display font arriving; the Embed button loading late). Both were seen; which one accounts for how much was not measured.",
+  "A7b-11": "A15-09 (locked local copy, two runs with made-up readers): after a change of account on one browser the page sent the earlier reader's highlight and note to the highlights table under the new reader's id (answered 201) and painted it on the letter for the new reader; a bookmark planted for the earlier reader was removed without being sent, as it should be. When it happens on the real site: two readers use one browser profile (a family computer, a temple office, a borrowed phone) and the first one's highlights were still on the device — signing out leaves them there on purpose when one is unsent, and a session that ends without the Sign out button leaves all of them. Fix as bookmarks do it (src/features/me/sync.ts:128-136): when the device's recorded owner differs from the reader who signs in, empty the highlight store before the first pull.",
+  "A7b-14": "A8a-11 tried it on a scratch database built from the migration files: a waiting person and a blocked person both wrote rows to the personal tables, and a bookmark note of 100,000 characters was accepted. On the limits the two reviewers are each partly right: the highlights table limits the page address (500 characters), the marked words (1–20,000) and the note (8,000) (migration 0002); its columns anchor, prefix, suffix and title, and the bookmark table's note, title and address, have none. Anyone with a Google account can become a waiting person.",
+  "A8b-01": "A8a-02 (from the server's side): the data proxy reads the public repository without a token; what limits the exposure today is only that the repository's name appears in neither build (0 matches in the 208 files of the plain build and in the 313 public files of the published build) and that data answers name only the commit. The token path has never run against the real GitHub (docs/LOVABLE_SUPABASE.md:571) — owner check when the repository is made private.",
+  "A7b-22": "A9d-32 (from the code and the crawl): the link function to.highlights() is used in three places only — the menu (More → Highlights; the footer is built from the same list), the ⌘K palette and the selection toolbar's 'All highlights'; no page among the 1,500 crawled links to /me/highlights in its content; src/features/me/MePage.tsx:455 counts the highlights without a link. The same at c2ee82182.",
+  "A4a-04": "Correction: the words \"as on the other list pages of the site\" under 'expected' do not hold — the merged findings measured that the Talks, Letters, catalogue and coverage lists replace the history entry too; only the Question atlas and Themes over time add one. HANDOFF §6 lists \"a history entry per filter-chip click\" as a suggestion still open, so the builders know of it."
+ }
+}

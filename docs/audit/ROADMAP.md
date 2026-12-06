@@ -46,7 +46,7 @@ public repository.
    builders name the setting `GITHUB_DATA_TOKEN`). Run the two lock suites and `verify_live.sh`, then prove by hand
    that a signed-in reader still gets data — this path could not be tested by the review (owner check). What was
    already copied while the repository was public cannot be recalled; say so in the hand-over.
-2. *Then:* take GitHub out of the read path (`A8b-26`). Put the published data (stage 3 mirror, `index`, `kg`,
+2. *Then:* take GitHub out of the read path (`A10e-20`). Put the published data (stage 3 mirror, `index`, `kg`,
    `pagefind`; raw stage 4 only if the source browser is to keep showing it) in a private object store that only the
    server can read. Each release writes under its own prefix, so a release still pins its data exactly as the pinned
    commit does today. Git keeps the checksum lists and the source record, not the files. The sync uploads only what
@@ -92,7 +92,7 @@ the sentence of the source it rests on (231,579 evidence records exist in stage 
 **Proposal.** In three steps, each useful alone.
 1. *Carry the ids and the source sentence.* The digest keeps each item's id, the passage it rests on, the tier and the
    review priority. Every statement can then be opened at the sentence it was drawn from, in the passage style with
-   its reference, the AI summary beside it in the plain style (`A5a-30`).
+   its reference, the AI summary beside it in the plain style (`A10b-36`).
 2. *Show the decisions that exist.* A third mirror for the upstream decision ledger, joined by id — never by the
    ledger's text column, which has lost diacritics in 22 rows. A mark beside each item a person has ruled on;
    rejected items hidden; the review page counts real decisions. Decisions signed by a model are left out.
@@ -232,7 +232,7 @@ the pass, with range requests so that a listener can jump. (3) A player on the t
 back, the position remembered across devices in the progress table that exists. (4) Later: time codes per paragraph,
 so that a click on a paragraph plays it and the paragraph being heard is marked; the same for stanza-by-stanza
 sing-along on the songs where recordings and rights exist. The talks counted twice because a recording has two files
-(`A3b-03`, `A10b-27`, `A10b-30`) must be counted once before audio is attached.
+(`A3b-03`, `A10c-13`) must be counted once before audio is attached.
 
 **Effort.** M for the player once files are hosted; L for time codes.
 **Impact.** These are talks; hearing them is their first form.
@@ -266,7 +266,7 @@ are printed with raw markers (`A4a-31`).
 data is sent to the account. Whether it comes back on a second device could not be shown in the review: the mock
 login stores nothing, and the real service was not used (owner check). By reading the code, highlights and notes left
 on a device by one account are shown to, and can be pushed into, the next account that signs in there (`A7b-11`); a
-highlight made on AI-extracted text is kept and exported as a quotation (`A7b-01`, `A1b-01`).
+highlight made on AI-extracted text is kept and exported as a quotation (`A7b-01`).
 
 **Proposal.** (1) Make it provable: the mock keeps rows per made-up reader (`A15-07`) and the lock suite gains a
 two-device flow and a two-accounts-on-one-device flow. Local data is tied to the account that made it. A highlight
@@ -319,7 +319,7 @@ described in any document. The texts themselves are safe in two Git repositories
 **Proposal.** (1) Fail closed: a server that cannot check a pass refuses data. (2) An outside watch every fifteen
 minutes that asks what a stranger would ask — the data folders must answer 401, the page must be the sign-in page,
 the public head must not name what is inside (the checks of `verify_live.sh` plus the manifest and robots file,
-`O-07`) — and tells the owner when one fails (`A8a-18`, `A8b-23`). The address for the notice is kept in the watch
+`O-07`) — and tells the owner when one fails (`A8b-23`). The address for the notice is kept in the watch
 service's settings, never in the repository. (3) A weekly export of the readers' tables to the private store,
 encrypted, and one rehearsal of restoring it. (4) A "Data health" block for administrators: last sync of each stage,
 which generated layers are current, what the last check said (`A10c-26`). (5) Errors in readers' browsers counted by
@@ -336,7 +336,7 @@ use; the weekly export works without). Owner: who receives the notices.
 connection the first content of every page comes after 2.1 s and the largest content after 4.6 s (home), 6.8 s (a
 verse) and 12.9 s (a first search). Twelve of twenty-six routes jump while loading (layout shift 0.26–0.70 at desktop
 width, good is under 0.1) — one cause: the footer is drawn under a short loading state and then pushed down
-(`A6a-22`, `A3b-05`, `A1a-03`). A first search downloads 3.2 MB, the Question atlas 3.6 MB, a first meaning search
+(`A9c-01`, `A1a-03`). A first search downloads 3.2 MB, the Question atlas 3.6 MB, a first meaning search
 4.2 MB. Every page loads 290–500 KB of fonts. The globe keeps a slow phone's processor busy for 3.7 s. Tracker row
 10.2 ("Fast on slow connections") names no figure to hold.
 
@@ -399,7 +399,7 @@ release.
 **Proposal.** The release writes the state: a record per release and a generated "What is live" block, so that the
 hand-over, the tracker's head and the status report cannot drift apart (`A10d-26`). One generated figures file with a
 stated meaning for every headline number, used by every screen and checked at release (`A10c-22`) — the About page,
-the home page and the Talks page give three different counts of talks today (`A10c-13`, `A10b-30`). A read-only
+the home page and the Talks page give three different counts of talks today (`A10c-13`). A read-only
 pre-flight for a new session (`A10d-25`). One page for the owner: the open decisions, what each blocks today, the safe
 default (`A10d-28`). Once, a second session on a fresh machine performs a rehearsal from the documents alone
 (`A10d-29`) — this review did part of that and could set up and run every suite from the documents.
@@ -427,7 +427,6 @@ Each line is a finding of kind "idea" in `findings.jsonl`, with the problem it a
 | A1b-18 | A complete word page - every verse of a word, grouped by book, with paging and true counts | M |
 | A1b-19 | One forgiving input everywhere - Devanagari and common spellings (Krishna, Chaitanya, shastra) find the word in the dictionary and the śloka index | M |
 | A1b-20 | Find a verse by any line, across all letters - and never by its speaker line | M |
-| A1b-21 | Highlight and cite without a mouse - 'Mark this paragraph' on every paragraph, and a keyboard route to the toolbar | M |
 | A1b-22 | Highlights that know their source - a study sheet export with full references, and AI notes kept apart | M |
 
 ### Talks, letters, people
@@ -437,7 +436,6 @@ Each line is a finding of kind "idea" in `findings.jsonl`, with the problem it a
 | A2a-21 | Rebuild the Q&A index from the same turn repair the talk page uses | M |
 | A2a-22 | "Questions in this talk" on the talk page | S |
 | A2a-23 | Verse order with headings, and a history entry per filter | M |
-| A2a-24 | One doorway for the three question pages | S |
 | A2a-25 | Kind of talk from the title where the source gives only the default | S |
 | A2b-32 | A reviewed table of who is who — one page per person, other spellings and former names folded in, groups and offices marked as such | M |
 | A2b-33 | Every recipient of a letter in the index — right picker counts, a filter 'addressed to several', and 'written to together' as a second kind of tie in the network | M |
@@ -471,7 +469,6 @@ Each line is a finding of kind "idea" in `findings.jsonl`, with the problem it a
 | A4a-35 | Word search and meaning search in one place — a switch "exact words / close in meaning" on the search page and in the palette | L |
 | A4a-36 | Search from where you are — "Search in this book / these talks / letters to this person", and recent or saved searches | M |
 | A4b-27 | A map of the corpus by meaning — the data is already generated (map.bin, cluster.bin, clusters.json) and no page shows it | L |
-| A4b-28 | One search box with two answers — word search shows 'Close in meaning' under its results, and offers the thought to /meaning when it finds nothing | M |
 | A4b-29 | Let every citation picture open the talks behind it and filter by year — 'who quoted this verse, when' | M |
 | A4b-30 | Every picture state as a link — zoom, scripture, canto and view in the address, with a 'copy link to this view' button | M |
 | A4b-31 | Arrive on the sentence — carry the matched sentence in the link and mark it on the verse, talk, letter and prose page | M |
@@ -483,11 +480,9 @@ Each line is a finding of kind "idea" in `findings.jsonl`, with the problem it a
 | A5a-27 | A reviewer's tool and a real review record - senior devotees mark a statement 'checked', 'corrected' or 'withdrawn'; the digest carries it and every screen shows it | L |
 | A5a-28 | One entry per idea - a reviewed merge table (seeded mechanically) so that Kṛṣṇa is one point with 16,159 mentions, with redirects from the old ids | L |
 | A5a-29 | Search that knows every spelling and every name - transliteration-insensitive, with aliases and Sanskrit labels, grouped by idea, and shared with the ⌘K palette | M |
-| A5a-30 | Show the source sentence beside each statement - the real words in the passage style with their reference, the summary in the plain style - and land the link on that sentence | L |
 | A5a-31 | Tie concepts into the library - 'Elsewhere in the library' on each concept (person, place, dictionary, years, questions, search) and 'Ideas in this passage' that never dead-ends | M |
 | A5b-31 | Let the generator compare every extracted line and every quoted span with its source, and show the result on the card — “in the words of the source” (set as a quotation, with its reference) or “summary” (set plainly) | M |
 | A5b-32 | “Questions this person asked” on every person page, and from an asker's name in the atlas to the person | S |
-| A5b-33 | One switch across the three pages about questions — “In the speakers' words” (/qa) · “Question atlas” (/knowledge/asked) · “Questions the teachings answer” (/knowledge/questions) — each with one sentence on what it holds, carrying the search text over | S |
 | A5b-34 | Join Themes over time to the rest — “See over time” on each concept page, and from a year of a curve to that year's talks with the concept and to the questions asked that year | M |
 | A5b-35 | A standing review sample — at every release draw 20 entries of each catalogue at random, show each beside its source passage for a reviewer to mark “faithful” or “not faithful”, and publish the figure on Review status | M |
 
@@ -525,7 +520,6 @@ Each line is a finding of kind "idea" in `findings.jsonl`, with the problem it a
 
 | Id | Upgrade | Effort |
 |---|---|---|
-| A8a-18 | Watch the live lock from outside on a schedule and tell the owner when it is off | S |
 | A8a-19 | A block that takes effect at once, and 'sign out everywhere' | M |
 | A8a-20 | Show administrators when each reader last entered, and warn on unusual use | M |
 | A8a-21 | Invitations and a notice to administrators when a request is waiting | M |
@@ -533,7 +527,6 @@ Each line is a finding of kind "idea" in `findings.jsonl`, with the problem it a
 | A8b-23 | An exposure watch — one outside check that fails loudly when anything of the library becomes reachable without approval | M |
 | A8b-24 | A privacy check in the sync, and a raw viewer that hides what the check lists | M |
 | A8b-25 | One header layer for pages, data and static files (a tested Content-Security-Policy, frame rules per route, noindex everywhere) | M |
-| A8b-26 | Take GitHub out of the read path — keep the published data in a private store that only the proxy can read | L |
 | A8b-27 | A public 'Privacy and conditions' page with self-service removal, a retention rule, and a policy for people named in the letters | M |
 
 ### Shell, accessibility, speed, design rules
@@ -571,7 +564,6 @@ Each line is a finding of kind "idea" in `findings.jsonl`, with the problem it a
 | A10a-22 | Forgiving addresses — a trimmed address goes up one level, a mistyped id is offered its nearest match, and the not-found page offers the jump palette | S |
 | A10a-23 | Carry the reader's list with them — the journey bar generalised to search results, a person's letters, a place, the Q&A list and 'other classes on this verse' | M |
 | A10b-13 | Books made from talks could name their talks: 'Life Comes from Life' chapters and the morning walks they were edited from are joined only by 'Close in meaning' | M |
-| A10b-35 | One 'Connections' rail in the same place and order on every item page | L |
 | A10b-36 | Open every knowledge-layer statement at the exact sentence it rests on (231,579 evidence records with the quoted words are in stage 4 and are not carried) | L |
 | A10b-37 | 'Sanskrit words in this talk' — join talks, letters and chapters to the dictionary through the 375,667 extracted terms | M |
 | A10b-38 | One doorway to the questions — a shared switch over the three question pages, and 'Questions asked here' on talks and persons | M |
@@ -601,7 +593,6 @@ Each line is a finding of kind "idea" in `findings.jsonl`, with the problem it a
 | A11-20 | Make the verdicts of the behaviour tests trustworthy — show retries, fail on console errors and failed requests, turn mismatch warnings into failures, loosen the time limits | S |
 | A11-21 | A smoke test that knows when a page is drawn — a marker on every page, on the not-found screen and on the error screen, every route pattern, unknown ids, and the phone in light and sepia | M |
 | A11-22 | Run the checks on every push — one GitHub workflow for type check, build, smoke test and behaviour tests, plus unit tests for the pure functions and the hook lint rule | M |
-| A11-23 | Run a core set of behaviour tests on the locked build with the test reader signed in | M |
 | A11-24 | Test what readers really have — a slow phone, Safari and Firefox, and an accessibility pass | M |
 
 ### Fidelity of the texts
@@ -618,7 +609,6 @@ Each line is a finding of kind "idea" in `findings.jsonl`, with the problem it a
 
 | Id | Upgrade | Effort |
 |---|---|---|
-| A13-21 | One rule for phones - Back closes whatever is open | M |
 | A13-22 | A reading mode on phones - header and tab bar slide away while reading and return on scroll up | M |
 | A13-23 | A 'More' sheet in the talk's sticky bar - save, place, day, knowledge layer, verses cited, related talks | M |
 | A13-24 | 'Continue where you stopped' that really returns to the paragraph - for letters, book chapters and journey stops as it already does for talks and chapters | M |

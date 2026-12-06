@@ -1,0 +1,1088 @@
+{
+ "clusters": [
+  {
+   "keep": "A12-02",
+   "merge": [
+    "A1a-01",
+    "A4b-36"
+   ],
+   "why": "Same fault, same cause: a link whose label is itself bracketed ('[[bg/4/9|[Bg. 4.9] ]]') is refused by the cleaners (src/components/RichText.tsx:70; src/features/reader/Prose.tsx:129-135 unwiki), so the raw link code is printed in purports, prose chapters and stored excerpts.",
+   "add": "From A1a-01: tracker row 2.3 claims the markup 'now shows only its label' and its figure needs correcting (3,222 pieces in 1,638 files). From A4b-36: the same characters appear in book excerpts on /meaning - src/features/sem/ui.tsx prints the stored text and needs the same cleaner."
+  },
+  {
+   "keep": "A9c-01",
+   "merge": [
+    "A1b-06",
+    "A2b-01",
+    "A3a-13",
+    "A3b-05",
+    "A4b-01",
+    "A2a-03",
+    "A5a-15",
+    "A5b-17",
+    "A6a-22",
+    "A7a-20",
+    "A7b-31"
+   ],
+   "why": "Same fault, same cause: the footer is drawn under a short loading state (Layout.tsx:83 '#content' has no minimum height; short Suspense fallbacks / ui.tsx:94 Loading) and is pushed away when the content arrives. Seen by eleven reviewers on different routes.",
+   "add": "Take over the per-route figures: dictionary / word / sloka pages (word page up to 1.17 at 768 px), /day 1.29-1.34 at 768 px, Explore and constellation, /people/network still 0.13-0.80 at c2ee82182 (the other routes of A2b-01 and /lectures of A2a-03 are fixed there). HANDOFF section 7 item 9 (and section 6 for the network) list the remaining full-height placeholders as left to do."
+  },
+  {
+   "keep": "A2a-05",
+   "merge": [
+    "A2b-02"
+   ],
+   "why": "Same fault: the shared page header jumps 52 px on talk and letter pages when the action row (Embed + Save) wraps under the title after load; both report it changed at c2ee82182.",
+   "add": "A2b-02 saw it on letter pages. The residual shift of 0.129 on very short talks at 1440 px (knowledge bar drawn, then removed) is only in A2a-05 and stays open."
+  },
+  {
+   "keep": "A7b-01",
+   "merge": [
+    "A1b-01"
+   ],
+   "why": "Same fault: a sentence of the AI-extracted knowledge layer can be highlighted and is then listed, copied and exported as a quotation without the AI mark.",
+   "add": "From A1b-01: store.ts:13 has no section field although the capture knows the label (dom.ts:144-160); HighlightsPage.tsx:40-52 (toMarkdown) and :237 (citation) print it as a quotation; the JSON export carries no source; highlights already stored can be flagged when the anchored range lies inside [data-kg-panel]."
+  },
+  {
+   "keep": "A10b-10",
+   "merge": [
+    "A1a-09"
+   ],
+   "why": "Same fault: on the verse hub the citations under Books / Letters / Purports open the top of the citing page, because the cross-reference index holds no position.",
+   "add": "From A1a-09: example reference 10,791 px down LCFL_CH02; index entries have the form ['B','LCFL_CH02',null]; VerseHub.tsx:192-200; interim fix: scroll the first matching reference into view."
+  },
+  {
+   "keep": "A10c-03",
+   "merge": [
+    "A1a-14"
+   ],
+   "why": "Same fault: the site says 402 chapters where 334 files are chapters.",
+   "add": "From A1a-14: the /read card also says '18 books and 402 chapters' (Library.tsx:90); tracker row 11.7 repeats the figure."
+  },
+  {
+   "keep": "A9b-01",
+   "merge": [
+    "A1a-16",
+    "A2b-28"
+   ],
+   "why": "Same fault: the verse drawer declares aria-modal but does not trap focus (src/components/VerseDrawer.tsx:69).",
+   "add": "Also reproduced from letter pages (A2b-28) and from the reader (A1a-16); re-run at c2ee82182 at 1440 and 375 px."
+  },
+  {
+   "keep": "A9b-03",
+   "merge": [
+    "A1a-02"
+   ],
+   "why": "Same fault: with the Focus / Recitation overlay open, keyboard focus stays in the page behind it (VersePage.tsx:215-239).",
+   "add": "A1a-02 gives the reader-side steps; nothing else to add."
+  },
+  {
+   "keep": "A9b-02",
+   "merge": [
+    "A1b-09",
+    "A7a-06"
+   ],
+   "why": "Same fault: the share-card / quote-card / sing-along dialogs do not trap focus (ShareCard.tsx:37-45); A9b-02 names all three dialogs.",
+   "add": "A1b-09 is the quote card from a highlight, A7a-06 the sing-along view on song pages: two more places for the same fix."
+  },
+  {
+   "keep": "A7b-42",
+   "merge": [
+    "A1b-16"
+   ],
+   "why": "Same fault: the highlights import accepts a path beginning with '//' (store.ts:78 sanitize tests path.startsWith('/'); :172 hlHref builds the link from it).",
+   "add": "Nothing beyond the second sighting."
+  },
+  {
+   "keep": "A7b-26",
+   "merge": [
+    "A1b-24"
+   ],
+   "why": "Same fault: 'Open in context' gives no message when the highlight cannot be anchored on the page.",
+   "add": "From A1b-24: second case - the passage lies in a layer that is switched off (purport hidden), the reader lands at the top; offer 'Show purport' (SelectionToolbar.tsx:165)."
+  },
+  {
+   "keep": "A10c-13",
+   "merge": [
+    "A10b-30",
+    "A2a-10"
+   ],
+   "why": "Same fault: figures for talks count the 3,854 files, not the 3,705 recordings (second files of one recording counted as talks) on the home page, in the palette and in stats.json.",
+   "add": "From A2a-10 / A10b-30: the palette uses file counts for places and people (Los Angeles 540 vs 497; Brahmananda 241 vs 234; Tamala Krsna 419 vs 409; CommandPalette.tsx:236-246); stats.json counts files per year (1974: 455 vs 442); release 14 removed the figures from the sign-in page."
+  },
+  {
+   "keep": "A3b-03",
+   "merge": [
+    "A10b-27"
+   ],
+   "why": "Same fault: journeys count the second files of a recording as talks (definitions.ts:200-203).",
+   "add": "From A10b-27: 'year 1968' shows 182 where 156 recordings exist; lib.ts already has uniqueTalks."
+  },
+  {
+   "keep": "A2a-08",
+   "merge": [
+    "A4a-28"
+   ],
+   "why": "Same fault: the 687 talks of the conversation collection carry the default kind 'Class'.",
+   "add": "From A4a-28: it shows in search rows and in the Occasion filter; regular_class stands on 2,211 files (SB 939, Bg 455, Cc 130, CONV 687); a label-level alternative exists (CAT_LABEL in src/lib/refs.ts)."
+  },
+  {
+   "keep": "A10b-16",
+   "merge": [
+    "A2a-18",
+    "A5b-08"
+   ],
+   "why": "Same fault: the three question pages (/qa, /knowledge/questions, /knowledge/asked) neither link to nor explain each other.",
+   "add": "From A2a-18 / A5b-08: /qa goes by five names; the menu line says '16,901 questions put to Srila Prabhupada' where /qa shows 14,551; /knowledge/questions does not say that its questions were composed by the extraction."
+  },
+  {
+   "keep": "A10b-38",
+   "merge": [
+    "A2a-24",
+    "A5b-33"
+   ],
+   "why": "Ideas proposing the same thing: one three-way switch across the question pages.",
+   "add": "From A5b-33: carry ?q= across the switch."
+  },
+  {
+   "keep": "A9b-06",
+   "merge": [
+    "A2a-30",
+    "A2b-38"
+   ],
+   "why": "Same fault: select boxes with 'focus:outline-none' inside a pill that has no focus-within style, so keyboard focus is invisible.",
+   "add": "From A2b-38: the bookmark Save tint on the person page has the same loss (PersonPage.tsx:363); A2a-30 gives the talks-list selects."
+  },
+  {
+   "keep": "A2b-04",
+   "merge": [
+    "A10c-17"
+   ],
+   "why": "Same fault, same cause: letters.json 'toSlug' holds only the first-named recipient, so a letter to two people appears only on the first one's page.",
+   "add": "From A10c-17 and A2b-04 together: also wrong on the place page 'to whom' (PlacePage.tsx:179) and in the letter page thread fallback (LetterPage.tsx:52); 7,103 person-letter links; LettersExplorer.tsx:76."
+  },
+  {
+   "keep": "A10b-06",
+   "merge": [
+    "A2b-17"
+   ],
+   "why": "Same fault: a person page has no link to that person in the network / constellation; the link exists only one way, from the network side panel.",
+   "add": "From A2b-17: 471 people are nodes of the network."
+  },
+  {
+   "keep": "A12-12",
+   "merge": [
+    "A2b-19"
+   ],
+   "why": "Same fault: the place in the index differs from the place written in the file (1,254 letters, 168 talks) and the page shows both without saying which is which.",
+   "add": "From A2b-19: the letter page shows the source spelling in the eyebrow and on the postmark beside the index chip (CAWNPORE / Kanpur, 'BOMBAYH' / Bombay, 'VRNDAVANA, INDIA, AUGUST'). The two reviewers propose opposite fixes (A12-12: print the file's place and mark the normalisation; A2b-19: index name in the eyebrow, source on the postmark) - owner decision."
+  },
+  {
+   "keep": "A4b-23",
+   "merge": [
+    "A10b-03",
+    "A2b-31"
+   ],
+   "why": "Same fault, same cause: meaning results and 'Close in meaning' rows for book passages and purports open the top of the page, because the engine builds the link with to.proseChapter and drops the passage.",
+   "add": "From A10b-03 / A2b-31: the engine knows span [start,end) and chunks[].chunk_id; seen in the block on letter pages (RV_CH07, 'passage 2 of 12')."
+  },
+  {
+   "keep": "A2b-12",
+   "merge": [
+    "A8b-08"
+   ],
+   "why": "Same subject and same request: no policy or notice for letters and extracted statements that name people who may be alive. A2b-12 is kept for its evidence on what the pages show; the orchestrator's override list prefers A8b-08 as the kept id - either way the two texts belong together.",
+   "add": "From A8b-08: nothing is written in any document (the privacy texts cover readers' data only); the AI-extracted statements about named persons are included; the same data is public on GitHub (A8b-01); it proposes an open decision in HANDOFF section 8, a note on the About page and a 'report a concern' link. A2b-12 calls itself an owner question, not a defect."
+  },
+  {
+   "keep": "A3a-05",
+   "merge": [
+    "A4a-08",
+    "A3b-32",
+    "A13-17"
+   ],
+   "why": "Same fault: places that list or count dated items ignore the time lens without saying so, while the header chip says the site is limited; A3a-05 lists eleven such places.",
+   "add": "A4a-08 and A13-17 are /search (SearchPage.tsx does not read useTimeLens; '1,272 results' with and without the lens; the palette's live hits do not read it either); A13-17 adds a twelfth place, the verse page's citation list; A3b-32 is the home 'On this day' block (OnThisDay.tsx does not read the lens; its 'All 8 years' link opens a page that says 3 years)."
+  },
+  {
+   "keep": "A3a-08",
+   "merge": [
+    "A9a-36"
+   ],
+   "why": "Same fault: the time-lens panel scrolls into empty space; fixed at c2ee82182 according to both.",
+   "add": "Nothing beyond the second sighting."
+  },
+  {
+   "keep": "A3a-10",
+   "merge": [
+    "A9a-37"
+   ],
+   "why": "Same fault: the controls of the time-lens panel are under 44 px.",
+   "add": "From A9a-37: the summary line is cut off at 375 px; tracker row 11.3 names .chip but not the year grid. From the recheck of A3a-10: the new tracker row 3.2 and HANDOFF section 7 item 8 list the year buttons and period chips as not done; the 10-11 px text is not mentioned there."
+  },
+  {
+   "keep": "A9d-17",
+   "merge": [
+    "A3a-23"
+   ],
+   "why": "Same fault: the selected year in the lens panel is a solid accent block (TimeLens.tsx:548).",
+   "add": "Nothing beyond the second sighting."
+  },
+  {
+   "keep": "A3a-28",
+   "merge": [
+    "A4a-13"
+   ],
+   "why": "Same fault: the first search shows '0 results - 0 ms' and 'Nothing found' before 'Searching...'.",
+   "add": "From A4a-13: the card 'Nothing found for ...' is rendered too and announced by aria-live; fix: treat state.key !== key as loading (SearchPage.tsx lines 320 and 384)."
+  },
+  {
+   "keep": "A3a-33",
+   "merge": [
+    "A10c-18"
+   ],
+   "why": "Same fault: singular / plural wrong in the aria-labels of the year grid (TimeLens.tsx:544).",
+   "add": "A3a-33 also covers the timeline tooltip."
+  },
+  {
+   "keep": "A3b-04",
+   "merge": [
+    "A10b-31",
+    "A9d-21"
+   ],
+   "why": "Same fault: twelve journey titles read 'Prabhupada in <place>' without the honorific (definitions.ts:262).",
+   "add": "From A10b-31 / A9d-21: 7,685 stops carry the titles; add the string to the release wording check. The second half of A9d-21 (site title 'The Prabhupada Corpus', still in src/features/shell/title.ts:18 after release 14) is the fault of O-02 / A8b-22 and should be carried there."
+  },
+  {
+   "keep": "A3b-02",
+   "merge": [
+    "A9a-13"
+   ],
+   "why": "Same fault: an impossible date in the address rolls over to another day (isIso() in shared.tsx:18; DayPage.tsx:126).",
+   "add": "Nothing beyond the second sighting."
+  },
+  {
+   "keep": "A3b-17",
+   "merge": [
+    "A10b-09"
+   ],
+   "why": "Same fault: no page outside the journeys section links to a journey.",
+   "add": "Nothing beyond the second sighting."
+  },
+  {
+   "keep": "A9c-08",
+   "merge": [
+    "A3b-26"
+   ],
+   "why": "Same fault: time and place pages download the complete letters.json, lectures.json and days.json.",
+   "add": "From A3b-26: /day, /today and /journeys load 3.2-3.8 MB of JSON per cold load; it proposes shards. The globe-script half of A3b-26 is A9c-07."
+  },
+  {
+   "keep": "A4a-03",
+   "merge": [
+    "A10c-11",
+    "A9a-22"
+   ],
+   "why": "Same fault: 'Surprise me' (Home.tsx:229) does not do what its wording says.",
+   "add": "From A10c-11 / A9a-22: second files of duplicate recordings can come up; still present at c2ee82182."
+  },
+  {
+   "keep": "A9b-07",
+   "merge": [
+    "A4a-05"
+   ],
+   "why": "Same fault: single-key shortcuts cannot be turned off or remapped (WCAG 2.1.4).",
+   "add": "Nothing beyond the second sighting."
+  },
+  {
+   "keep": "A11-02",
+   "merge": [
+    "A4a-24"
+   ],
+   "why": "Same fault, same cause: the search box loses typed letters (SearchPage.tsx:213-225, lastPushed).",
+   "add": "From A4a-24: further sightings; fix: accept the address into the box only on POP navigation."
+  },
+  {
+   "keep": "A13-05",
+   "merge": [
+    "A4a-30"
+   ],
+   "why": "Same fault: on /search, Back does not restore the place or the results that were loaded.",
+   "add": "Nothing beyond the second sighting."
+  },
+  {
+   "keep": "A4b-24",
+   "merge": [
+    "A10b-12",
+    "A4a-32",
+    "A13-12"
+   ],
+   "why": "Same fault: /search never offers /meaning, not even when nothing is found. A4b-24 is kept because it is the superset (also: the palette does not know the page, the Explore hub has no card, the phone 'Search' tab is marked current on /meaning but opens word search); the first pass and the dry run had A10b-12 as the kept id.",
+   "add": "From the others: 0 links to /meaning among 114 on the results page (A10b-12); the question typed is not carried over (A13-12); SemPage.tsx:43 builds the link to /search, SearchPage.tsx has no counterpart (A4a-32). The tracker row 6.4 at c2ee82182 lists 'a link from /search to /meaning' as an improvement."
+  },
+  {
+   "keep": "A4a-14",
+   "merge": [
+    "A5b-09"
+   ],
+   "why": "Same fault: the palette's static list (CommandPalette.tsx:62-105) has no rows for existing pages.",
+   "add": "From A5b-09: missing are Search by meaning, Question atlas and Themes over time."
+  },
+  {
+   "keep": "A4b-02",
+   "merge": [
+    "A9c-14"
+   ],
+   "why": "Same fault: the stat row of the Explore hub arrives late and moves the page (ExploreHub.tsx:168-176).",
+   "add": "From A9c-14: the /dictionary letter bar and list move 32 px and the /knowledge/asked note 28 px in the same way."
+  },
+  {
+   "keep": "A10c-09",
+   "merge": [
+    "A4b-05"
+   ],
+   "why": "Same fault: '19.3M words in 32,705 files' mixes two bases.",
+   "add": "From A4b-05: the atlas counts talks as 3,854 files; songs and the knowledge layer are absent from the atlas."
+  },
+  {
+   "keep": "A10a-07",
+   "merge": [
+    "A4b-12"
+   ],
+   "why": "Same fault: tracker row 2.4 lists the constellation as 'built twice'.",
+   "add": "From A4b-12: a list alternative and 'Show N more of M' exist; caps are 24 shown, 48 per step, 250 nodes."
+  },
+  {
+   "keep": "A3a-04",
+   "merge": [
+    "A4b-37"
+   ],
+   "why": "Same fault: tracker rows 3.2 and 7.5 say a click on a year sets the lens; it only opens the timeline.",
+   "add": "From A4b-37: on the Explore hub the chart is a preview inside the Trends card."
+  },
+  {
+   "keep": "A12-13",
+   "merge": [
+    "A4b-34"
+   ],
+   "why": "Same fault: A4b-34 is one item of A12-13's list of things that print although they should not - the 'Close in meaning' block has no 'no-print' class on talk and letter pages.",
+   "add": "From A4b-34: the block is hidden in print on verse pages and prose chapters, so the class is only missing where release 13 mounted it (talk and letter pages)."
+  },
+  {
+   "keep": "A10a-03",
+   "merge": [
+    "A1a-24"
+   ],
+   "why": "Same fault: the smoke test's one prose-chapter address is the title page /books/BBD/BBD_TITLE (4 words); A10a-03 holds this and the silent shrinking of the list.",
+   "add": "From A1a-24: scripts/qa/smoke.mjs:35; pick chapters.find(c => c.n != null) and let the smoke test fail when the article text contains '[['; tracker row 11.7 says 'one chapter'."
+  },
+  {
+   "keep": "A10b-24",
+   "merge": [
+    "A2b-20"
+   ],
+   "why": "Same fault for the reply half: the chip 'Written in reply' stands on 4,691 letters and says nothing about the letter answered. A10b-24 holds this and, as a second half of its own, the recipient addresses that the page does not show (4,159 letters).",
+   "add": "From A2b-20: is_reply_to is the placeholder 'UNRESOLVED_REPLY' on all 4,691 letters (71 % of the letters) and resolves to a letter on none; the chip's only content is a tooltip that touch and keyboard cannot reach; option: drop the chip while the field is a placeholder."
+  },
+  {
+   "keep": "A5b-24",
+   "merge": [
+    "A2a-31",
+    "A9d-20"
+   ],
+   "why": "Same fault: the closed 'Knowledge layer' bar on reading pages shows figures of the AI-extracted layer ('7 main concepts · 3 key points ...') without the visible words 'AI-extracted, pending review'; the words are only in the section's accessible name and appear after opening. A5b-24 is kept because it also covers the badge on letter cards.",
+   "add": "From A9d-20: the place is src/features/kg/panel/KnowledgePanel.tsx:107 (closed strip; <KgNotice compact/> at :120 only when open), seen on verse, talk, letter and book pages, with pictures of both states at c2ee82182. From A2a-31: it stands directly under 'End of transcript' on talk pages; A2a-31 names src/components/Guarded.tsx as the file, the other two name KnowledgePanel.tsx."
+  },
+  {
+   "keep": "A2b-08",
+   "merge": [
+    "A2a-07",
+    "A5b-13",
+    "A6a-12",
+    "A4a-04"
+   ],
+   "why": "Same fault, same cause: a filter change is written to the address with 'replace', so Back leaves the page instead of undoing the last filter - on /letters, /people and person pages (A2b-08), /lectures and /qa (A2a-07), the knowledge catalogues (A5b-13), the coverage lists (A6a-12) and /search (A4a-04). All five propose the same rule: push a history entry for a discrete choice, keep replace for typing. A2b-08 is kept here for its clear statement of what works and what does not (two widths, reload, deep links); the merge applied at 03:06 keeps A4a-04 instead - then its line 'as on the other list pages of the site' needs correcting (see contradictions).",
+   "add": "Files per page: src/features/lectures/LecturesPage.tsx, src/features/letters/lib.ts, src/features/kg/catalogs/lib.ts, src/features/pipeline/parts.tsx, src/features/search/SearchPage.tsx; the Question atlas and Themes over time already push (A5b-13). From A4a-04: on /search the tab and the previous query are lost as well (push on Enter or after a pause); it is graded medium, the other four low."
+  },
+  {
+   "keep": "A4a-35",
+   "merge": [
+    "A4b-28"
+   ],
+   "why": "Ideas proposing the same thing: word search and search by meaning in one place, with 'close in meaning' passages shown under the results of /search. A4a-35 is the wider one (also a switch that keeps the query, and a palette row).",
+   "add": "From A4b-28: load the three-card strip only when the query has four or more words or finds nothing; keep /meaning as the full page."
+  },
+  {
+   "keep": "A9b-33",
+   "merge": [
+    "A1b-21"
+   ],
+   "why": "Ideas proposing the same thing for highlighting: 'Highlight this paragraph' on each paragraph's action row and a keyboard route to the selection toolbar (Shift+arrows, a shortcut). A9b-33 holds this and, in addition, keyboard paths for chart marks.",
+   "add": "From A1b-21: a small menu on the paragraph link button that calls the same store functions with the paragraph's range; a shortcut such as 'h' while a selection exists; files SelectionToolbar.tsx and src/features/reader/bits.tsx."
+  },
+  {
+   "keep": "A9a-12",
+   "merge": [
+    "A1a-06",
+    "A2b-23",
+    "A3b-07"
+   ],
+   "why": "Same fault, same cause: there is no shared 'not found' state - an unknown id shows the error card with the request path ('404 /corpus/stage3/letters/nope.json') or one grey line without heading and tab title. A9a-12 is the inventory over fourteen kinds of page and names the same places (reading pages, LetterPage.tsx, PlacePage.tsx:209, DayPage.tsx:126).",
+   "add": "From A1a-06: reading-page places Chapter.tsx:127, BookToc.tsx:29, VersePage.tsx:152, Prose.tsx:87 and 251, Compare.tsx:123; the request is tried twice (two console errors); SB 11.1.1, which is not in stage 3 yet, gets the same technical line. From A2b-23 and A3b-07: the tab title of an unknown letter shows a date taken from the id ('Letter not found · 1 January 1999') and its knowledge file is requested; place addresses are case-sensitive (/places/Los-Angeles is 'not found')."
+  },
+  {
+   "keep": "A1a-05",
+   "merge": [
+    "A1b-14"
+   ],
+   "why": "Same fault, same cause: the label helper prints an invocation as text number 0 (src/lib/refs.ts:24-34; line 30 is the ISO case) - 'SB 2.1.0' on the verse and chapter pages (A1a-05), 'Īśo 0' in the śloka index (A1b-14). The fix of A1a-05 (treat any id whose last number is 0 as an invocation in the short and the full label) serves both.",
+   "add": "From A1b-14: the śloka index row reads 'oṁ pūrṇam adaḥ pūrṇam idaṁ - Īśo 0' while the verse page says 'Īśo Invocation'."
+  },
+  {
+   "keep": "A9a-01",
+   "merge": [
+    "A13-06",
+    "A2a-01"
+   ],
+   "why": "Same cause, stated in all three: html{scroll-behavior:smooth} (src/index.css:210) turns the router's scroll reset and restore into an animation, and the window-virtualised lists cancel it while they measure their rows; all pass with 'reduce motion'. Symptoms: a new page does not start at the top (A9a-01, A13-06) and Back from a talk deep in the list returns near the top (A2a-01). The orchestrator's override list already names this merge.",
+   "add": "From A2a-01: Back from rows 758 / 1,910 / 3,194 of the Talks list returns to rows 96 / 19 / 286 (nine of nine runs; four of four at c2ee82182) although tracker row 11.5 says Back restores filters and scroll; the End key stops early in 3 of 6 presses; add a deep-Back case (row 1,500+) to flow 11.5-talks. From A13-06: /lectures opens 8,812 px down, /people 1,016, /dictionary 505, /slokas 387, knowledge catalogues open with the AI notice out of view, and Back to a catalogue lands on the wrong card."
+  },
+  {
+   "keep": "A4a-12",
+   "merge": [
+    "A13-26"
+   ],
+   "why": "Same fault, same cause for the keyboard path: on /search the filters precede the results in the markup and there is no 'skip to results', so Tab from the box crosses every filter stop before the first result (about 60 in A4a-12; more than 45 pressed in A13-26). A4a-12 also holds the tab-role fault of the kind tabs.",
+   "add": "From A13-26: measured at 1440 px with the keyboard only, still present at c2ee82182; Enter on a year bar sets a year filter; make each chart a single tab stop with arrow keys."
+  }
+ ],
+ "related": [
+  {
+   "ids": [
+    "A1a-03",
+    "A9c-01"
+   ],
+   "why": "Only the /read part of A1a-03 is the footer cause; its shifts on the compare page, title-only files and grouped verses have causes of their own."
+  },
+  {
+   "ids": [
+    "A1a-03",
+    "A2a-06"
+   ],
+   "why": "A short not-found page replaces a full-height placeholder: the reverse of A9c-01, a separate fix."
+  },
+  {
+   "ids": [
+    "A2a-04",
+    "A9c-01"
+   ],
+   "why": "The footer part of A2a-04 is gone at c2ee82182; the growth of the 'Asked by' chips that remains is its own fault."
+  },
+  {
+   "ids": [
+    "A4a-31",
+    "A12-02"
+   ],
+   "why": "Same raw link code, but in the search index: scripts/build_search.mjs plain() keeps the markup - a separate fix in the generator."
+  },
+  {
+   "ids": [
+    "A1b-11",
+    "A1b-22",
+    "A7b-01"
+   ],
+   "why": "A1b-11 and the idea A1b-22 touch the same highlight store and labels; different faults."
+  },
+  {
+   "ids": [
+    "A9b-01",
+    "A9b-02",
+    "A9b-03",
+    "A9b-31"
+   ],
+   "why": "Three dialogs without a focus trap, each its own cluster; the idea A9b-31 proposes one modal primitive that would fix all three."
+  },
+  {
+   "ids": [
+    "A10c-13",
+    "A3b-03",
+    "A3b-13",
+    "A3b-20",
+    "A10b-29"
+   ],
+   "why": "One root (second files of a recording counted as talks) in separate code paths: home / palette / stats, journeys, PlacePage.tsx:204 with places.json, OnThisDay.tsx:27, xref / VerseHub. One data decision, several fixes."
+  },
+  {
+   "ids": [
+    "A2a-25",
+    "A2a-08"
+   ],
+   "why": "Idea on the same subject as the defect (kind of the conversation talks)."
+  },
+  {
+   "ids": [
+    "A13-14",
+    "A10b-16"
+   ],
+   "why": "Same pages (questions), different fault."
+  },
+  {
+   "ids": [
+    "A2a-22",
+    "A10b-08",
+    "A10b-38"
+   ],
+   "why": "Idea and gap around the same question pages; not the same proposal."
+  },
+  {
+   "ids": [
+    "A5a-33",
+    "A7a-35",
+    "A9b-06"
+   ],
+   "why": "Focus-ring losses on other controls; partly the same pattern, own places and fixes."
+  },
+  {
+   "ids": [
+    "A2b-33",
+    "A2b-04"
+   ],
+   "why": "Idea that builds on the missing second recipient."
+  },
+  {
+   "ids": [
+    "A2b-36",
+    "A10b-06"
+   ],
+   "why": "Idea on the same subject as the missing link from a person to the network."
+  },
+  {
+   "ids": [
+    "A4b-23",
+    "A10b-10",
+    "A5a-06",
+    "A5b-03",
+    "A4a-10"
+   ],
+   "why": "Family 'lands at the top of a book chapter': all need paragraph anchors in prose chapters, but each feature holds its own data (meaning engine, xref index, concept / evidence links, search)."
+  },
+  {
+   "ids": [
+    "A3a-33",
+    "A3b-22",
+    "A2b-09",
+    "A3b-16",
+    "A6a-27"
+   ],
+   "why": "Singular / plural faults in different strings; one helper function would fix all, but each is its own line."
+  },
+  {
+   "ids": [
+    "A3b-29",
+    "A9a-21",
+    "A3b-17"
+   ],
+   "why": "Idea and a neighbouring finding about reaching journeys from elsewhere."
+  },
+  {
+   "ids": [
+    "A9c-07",
+    "A9c-02",
+    "A9c-08"
+   ],
+   "why": "Other weight findings on the same pages (globe script, bundle); separate fixes."
+  },
+  {
+   "ids": [
+    "A10a-12",
+    "A4a-14"
+   ],
+   "why": "Five Explore views missing from the palette - named as separate by its author."
+  },
+  {
+   "ids": [
+    "A4b-24",
+    "A4a-14"
+   ],
+   "why": "The palette part of A4b-24 overlaps A4a-14 (page missing from the static list)."
+  },
+  {
+   "ids": [
+    "A10c-10",
+    "A6a-01",
+    "A10c-09"
+   ],
+   "why": "Other count findings on the atlas and home figures; different numbers and causes."
+  },
+  {
+   "ids": [
+    "A2b-35",
+    "A10b-24"
+   ],
+   "why": "Idea on the same subject as the empty 'Written in reply' chip: read 'answers your letter of ...' from the first lines."
+  },
+  {
+   "ids": [
+    "A3a-06",
+    "A5b-29",
+    "A3a-34",
+    "A3a-05"
+   ],
+   "why": "Further findings about the lens being ignored or applied differently, each with a part of its own: dimmed pulse columns without explanation (A3a-06), Themes over time and its 1977 note (A5b-29, both listed as limits in row 14.11), catalogues that hide partly dated items (A3a-34)."
+  },
+  {
+   "ids": [
+    "A12-13",
+    "A1a-20",
+    "A5b-23",
+    "A1a-19"
+   ],
+   "why": "Print faults with a cause of their own: the compare page prints its controls (A1a-20); the knowledge panel is printed (A5b-23); printing from focus or recitation mode gives a page without the verse (A1a-19)."
+  },
+  {
+   "ids": [
+    "A2b-14",
+    "A10b-34",
+    "A2b-04",
+    "A2b-25",
+    "A2b-11"
+   ],
+   "why": "All come from the whole recipient field being used as one name. A2b-14: groups, offices, documents and 'Unknown' counted as people (needs a kind per entry); A10b-34: a line with several names is one 'person' and the letter is missing from each named person's page (needs splitting); A2b-04: toSlug holds only the first-named recipient; A2b-25: nine recipient lines are cut at 242 characters in the source; A2b-11: such a line as page title runs 13 lines on a phone. Five fixes, one family."
+  },
+  {
+   "ids": [
+    "A9d-21",
+    "O-02",
+    "A8b-22"
+   ],
+   "why": "The second half of A9d-21 (site title 'The Prabhupada Corpus', still in src/features/shell/title.ts:18 after release 14) is the fault of O-02 / A8b-22; if A9d-21 is merged into A3b-04, this half must be carried to O-02."
+  },
+  {
+   "ids": [
+    "A2b-08",
+    "A2a-23",
+    "A3a-19",
+    "A13-25"
+   ],
+   "why": "Ideas on the same subject as 'Back does not undo a filter': a history entry per filter (second half of A2a-23); the lens in the address so that Back undoes a change of period (A3a-19; one of the three proposals of A13-25)."
+  },
+  {
+   "ids": [
+    "A3a-19",
+    "A13-25"
+   ],
+   "why": "Both ideas put the lens period into the address; A13-25 also proposes choosing a period by two taps and a lens-aware search, so they are not the same proposal."
+  },
+  {
+   "ids": [
+    "A9a-01",
+    "A1a-21",
+    "A13-01",
+    "A13-02"
+   ],
+   "why": "Same root cause as the A9a-01 cluster (src/index.css:210, smooth scrolling applied to the router's scroll), other symptoms that each need a re-test after the fix: 'Read in chapter' lands beside the verse (A1a-21), the next page glides to the top for about a second (A13-01), a talk segment is reached through the footer (A13-02). One fix item 'make route scrolling instant' could carry all of them."
+  },
+  {
+   "ids": [
+    "A9a-01",
+    "A5b-16",
+    "A5b-22",
+    "A7a-04",
+    "A13-03",
+    "A13-05"
+   ],
+   "why": "Back does not return to the place left, on other lists and partly with other causes: virtualised lists that start from estimated heights (catalogues A5b-16, Question atlas A5b-22, songs A-Z A7a-04), scroll restored before the content exists after a reload (A13-03), search results not kept (A13-05 cluster)."
+  },
+  {
+   "ids": [
+    "A4b-27",
+    "A10b-01"
+   ],
+   "why": "The idea (A4b-27) and the gap (A10b-01) about the map of the corpus by meaning, whose data is generated and shown by no page; the documents list the map as not built (A10b-01)."
+  },
+  {
+   "ids": [
+    "A1b-19",
+    "A5a-29",
+    "A4a-07",
+    "A5a-07",
+    "A4a-26"
+   ],
+   "why": "Common English spellings and names in four different search boxes (dictionary and śloka index, concept search, word search, palette): two ideas and three gaps with separate engines and fixes; one folding table could serve all."
+  },
+  {
+   "ids": [
+    "A4b-31",
+    "A10b-36",
+    "A5a-30",
+    "A4b-23",
+    "A4a-10"
+   ],
+   "why": "Ideas to arrive on the sentence and mark it (meaning results, knowledge statements, concept pages) beside the defects 'opens at the top'; one anchor helper could serve all, the data differs per feature."
+  },
+  {
+   "ids": [
+    "A11-11",
+    "A2b-26",
+    "A3b-19",
+    "A4b-19"
+   ],
+   "why": "A11-11 is the inventory (60 of 108 tracker rows without a behaviour test; it names 2.4, 2.5, 3.3, 4.3, 7.3, 7.5); the three area findings say which flows to write for their rows. They could be folded into A11-11 as its work list."
+  },
+  {
+   "ids": [
+    "A3b-19",
+    "A10a-01",
+    "A11-08"
+   ],
+   "why": "The part of A3b-19 about /journeys/:slug missing from the smoke list is in A10a-01 and A11-08."
+  },
+  {
+   "ids": [
+    "A10a-03",
+    "A11-08"
+   ],
+   "why": "A11-08 also reports the title-page sample of the smoke test (the fault of the A10a-03 cluster), next to its route list."
+  },
+  {
+   "ids": [
+    "A4b-13",
+    "A10d-15",
+    "A10d-05",
+    "A11-13"
+   ],
+   "why": "Documents lagging behind search by meaning. A4b-13 and A10d-15 overlap on HANDOFF line 71 and section 7 item 2; A4b-13 alone has docs/SEM_NOTES.md and the code comment in CloseInMeaning.tsx; A10d-05 is RELEASING.md, A11-13 the tracker rows 17.x. Different lines, one clean-up."
+  },
+  {
+   "ids": [
+    "A4a-09",
+    "A9a-19"
+   ],
+   "why": "The builder's note 'npm run search-index' shown to readers is one of the six offline failures listed in A9a-19; A4a-09 is the specific fault (every import failure becomes 'index missing') and needs its own fix in the search loader."
+  },
+  {
+   "ids": [
+    "A4b-38",
+    "A9a-18",
+    "A14-07",
+    "A15-05"
+   ],
+   "why": "Raw technical text shown to readers in four different components (file name and status on /meaning, error screen, administrators' page, My Atlas sync line); same rule, separate fixes."
+  },
+  {
+   "ids": [
+    "A9a-12",
+    "A2a-06",
+    "A1a-04"
+   ],
+   "why": "Other faults on unknown ids: the 404 file is requested twice and the short page shifts (A2a-06; the double request is also noted in A1a-06), a bare book code gives 'Bg. NaN.NaN' and loads for ever (A1a-04)."
+  },
+  {
+   "ids": [
+    "A1b-05",
+    "A12-07"
+   ],
+   "why": "Raw asterisks of the source: in 3,992 dictionary meanings (index generator, A1b-05) and in the word-for-word of seven verses (parseSynonyms, part d of A12-07; SB 1.19.9 appears in both). Separate code paths."
+  },
+  {
+   "ids": [
+    "A1b-28",
+    "A7a-13",
+    "A7a-17"
+   ],
+   "why": "First half of A1b-28 (song author shown as 'A.C. Bhaktivedanta Swami Prabhupada', titles without diacritics) is the subject of A7a-13 and A7a-17."
+  },
+  {
+   "ids": [
+    "A1b-28",
+    "A4a-31"
+   ],
+   "why": "Second half of A1b-28 (search snippet with raw link markup) is the fault of A4a-31. A1b-28 was 'seen once, outside the area'; both halves are covered elsewhere, so it could be dropped by hand."
+  },
+  {
+   "ids": [
+    "A1b-25",
+    "A9d-03",
+    "A9d-07",
+    "A1b-09"
+   ],
+   "why": "The share dialog's off-token classes: ShareCard.tsx:159 (error text in the letters colour) is listed in A9d-03, its shadow belongs to the inventory of A9d-07; A1b-25 proposes one dialog shell that would also fix the focus trap (A1b-09)."
+  },
+  {
+   "ids": [
+    "A3b-08",
+    "A9d-12",
+    "A1a-12"
+   ],
+   "why": "Bars whose length does not follow the number printed: /today year strip cut by a flex layout (A3b-08), four charts on square-root or log scales (A9d-12), 'Often quoted together' drawn from a score (A1a-12). Different charts and causes."
+  },
+  {
+   "ids": [
+    "A2b-40",
+    "A9d-23"
+   ],
+   "why": "R12 'toolbars take one row': the person page toolbar (A2b-40) is not among the seven rows of A9d-23 and could be added to it as an eighth."
+  },
+  {
+   "ids": [
+    "A3b-23",
+    "A9d-05",
+    "A9d-06",
+    "A9d-15"
+   ],
+   "why": "The day page's small design faults are partly listed in the site-wide inventories: DayPage.tsx:180,186 in A9d-05, :160 in A9d-06, the 17 px day cells in A9d-15."
+  },
+  {
+   "ids": [
+    "A4a-06",
+    "A9d-13",
+    "A7b-23"
+   ],
+   "why": "'My dashboard' in the shortcut list (Shortcuts.tsx:57) is reported in all three; A4a-06 adds two more labels of the same list ('Questions & answers', 'Explore'), the other two findings are about other names."
+  },
+  {
+   "ids": [
+    "A2b-15",
+    "A9a-02",
+    "A9d-13"
+   ],
+   "why": "The network page's names are one of the 14 menu labels that differ from the h1 in A9a-02 and A9d-13 (which list the same 14 and look like one fault); A2b-15 adds that the palette line 'who wrote to whom' is wrong about the graph."
+  },
+  {
+   "ids": [
+    "A4b-25",
+    "A9c-10",
+    "A4b-35"
+   ],
+   "why": "Weight of search by meaning: when the 3 MB are fetched and what the page says (A4b-25), the size and missing compression of the first search (A9c-10), labels.json fetched by the 'Close in meaning' block (A4b-35). Different fixes."
+  },
+  {
+   "ids": [
+    "A2b-30",
+    "A6a-19"
+   ],
+   "why": "A route parameter is put into a file path as it is: person page (A2b-30) and source browser (A6a-19); same hardening rule, two places."
+  },
+  {
+   "ids": [
+    "A1b-04",
+    "A6a-17"
+   ],
+   "why": "A query that folds to nothing matches everything: Devanagari in the dictionary and śloka filters (A1b-04), non-Latin text in the coverage lists (A6a-17)."
+  },
+  {
+   "ids": [
+    "A1b-10",
+    "A4a-12",
+    "A6a-13",
+    "A7a-10"
+   ],
+   "why": "Tab or radio groups that announce a pattern and do not answer the arrow keys, in four components (letter tabs, search kind tabs, source view switch, songs switch)."
+  },
+  {
+   "ids": [
+    "A4a-22",
+    "A5a-21"
+   ],
+   "why": "A figure labelled 'Talks' counts passages: search tabs (A4a-22) and concept pages (A5a-21)."
+  },
+  {
+   "ids": [
+    "A12-05",
+    "A2a-13",
+    "A2a-26",
+    "A2a-16",
+    "A2a-21"
+   ],
+   "why": "Speaker attribution from the same source weakness in two code paths: the talk page (parseTalk, A12-05) and the Q&A index generator (A2a-13, A2a-26, A2a-16; idea A2a-21 proposes to reuse the talk page's repair). The orchestrator's list already keeps these apart."
+  },
+  {
+   "ids": [
+    "A6b-12",
+    "A1a-05"
+   ],
+   "why": "The 'Īśo 0' item of A6b-12 (knowledge-file page) is the label fault of the A1a-05 cluster; the rest of A6b-12 is its own."
+  },
+  {
+   "ids": [
+    "A2a-17",
+    "A10c-14"
+   ],
+   "why": "Two different corrections to '14,551 questions from 1,818 talks': 1,735 recordings (A2a-17) and two entries that are not questions (A10c-14)."
+  },
+  {
+   "ids": [
+    "A3a-20",
+    "A6a-11",
+    "A7b-21",
+    "A9b-14",
+    "A3b-15",
+    "A3a-16",
+    "A2b-09",
+    "A2a-11",
+    "A4b-09",
+    "A2b-27",
+    "A9b-33"
+   ],
+   "why": "Charts and the keyboard: marks that work with a mouse only (A3a-20, A6a-11, A7b-21, A4b-09, A2b-27), every mark its own Tab stop (A3b-15, A2b-09, A2a-11), wrong roles (A9b-14, A3a-16); the idea A9b-33 proposes one roving-focus pattern for all. Separate components."
+  },
+  {
+   "ids": [
+    "A9d-15",
+    "A9b-29",
+    "A9d-14",
+    "A13-08",
+    "A1a-22",
+    "A1b-08",
+    "A2a-32",
+    "A2b-10",
+    "A3a-22",
+    "A3a-31",
+    "A4a-11",
+    "A4b-06",
+    "A4b-08",
+    "A4b-16",
+    "A13-19",
+    "A13-16"
+   ],
+   "why": "R12 (44 px): four site-wide inventories and twelve area findings that measure partly the same controls (book heat cells 16 px, verse label links 18 px, bookmark button 78x42, day strip cells, place links, selection toolbar). The pure size parts could be folded into A9d-15 / A9b-29; own faults to keep: the tap area of the chip's x that clears the lens (A3a-22), the filter panel that pushes the results off the screen (A4a-11), 'hover a row' on touch (A4b-08), the timeline hint (A3a-31)."
+  },
+  {
+   "ids": [
+    "A13-16",
+    "A3a-10",
+    "A3a-11",
+    "A3a-22"
+   ],
+   "why": "A13-16 (lens on a phone) overlaps three findings: its sizes are those of A3a-10 and A3a-22, and its own point - a two-year period cannot be chosen by taps, one year is 10.5 px on the chart - is the phone side of A3a-11."
+  },
+  {
+   "ids": [
+    "A1a-08",
+    "A2b-16",
+    "A3b-14",
+    "A4b-04",
+    "A4b-07",
+    "A4b-30",
+    "A7a-03",
+    "A13-15"
+   ],
+   "why": "View state that is not in the address and is lost on Back, reload or sharing, page by page (verse hub tab, network, /places filter, atlas zoom, heat grid canto, song search); the idea A4b-30 proposes it for all pictures. Separate fixes."
+  },
+  {
+   "ids": [
+    "A4a-03",
+    "A4a-18",
+    "A4a-19"
+   ],
+   "why": "Random picks: the key r draws from the 200 most-cited verses and never a song or chapter (A4a-18, Shortcuts.tsx, a second draw function beside Home.tsx); verse of the day from the same 200 (A4a-19)."
+  },
+  {
+   "ids": [
+    "A4a-23",
+    "A11-02"
+   ],
+   "why": "Same pending 220 ms timer on /search: it pulls the reader back from a verse opened with Enter (A4a-23) and loses typed letters (A11-02 cluster). Two symptoms, fixes in the same lines."
+  },
+  {
+   "ids": [
+    "A4a-34",
+    "A4b-26"
+   ],
+   "why": "Several passages of one talk fill the first rows: idea to group them in word search (A4a-34), the same wish for meaning results (A4b-26)."
+  }
+ ],
+ "contradictions": [
+  {
+   "ids": [
+    "A12-02",
+    "A4b-36"
+   ],
+   "what": "Number of raw link-code places in prose chapters: 291 (A12-02) against 530 (A4b-36) in the same 75 chapters."
+  },
+  {
+   "ids": [
+    "A10c-03",
+    "A1a-14"
+   ],
+   "what": "What the 68 files that are not chapters are: '68 prefaces, introductions, front and back matter' against '41 other sections plus parts of split chapters'."
+  },
+  {
+   "ids": [
+    "A2a-05",
+    "A2b-02"
+   ],
+   "what": "Cause of the 52 px header jump: the display font arriving (A2a-05) against the lazily loaded Embed button (A2b-02)."
+  },
+  {
+   "ids": [
+    "A10a-07",
+    "A4b-12"
+   ],
+   "what": "Keyboard access to the constellation: still open (A10a-07) against done through the list alternative (A4b-12)."
+  },
+  {
+   "ids": [
+    "A4a-04",
+    "A2b-08",
+    "A2a-07",
+    "A5b-13"
+   ],
+   "what": "A4a-04 expects Back to undo a filter 'as on the other list pages of the site'; A2b-08, A2a-07, A5b-13 (and A6a-12) measure that the other list pages replace the history entry too - only the Question atlas and Themes over time push (A5b-13)."
+  },
+  {
+   "ids": [
+    "A5b-16",
+    "A2a-01",
+    "A5b-22"
+   ],
+   "what": "A5b-16 expects Back to return to the card 'as the Question atlas does to the pixel', and A2a-01 proposes the atlas list's scroll function and height cache as the cure for the Talks list; A5b-22 measures that the atlas itself comes back about 4,500 px off after a visit to a talk (1,904 -> 6,396 px)."
+  }
+ ],
+ "severity_questions": [
+  {
+   "id": "A4a-04",
+   "suggest": "low",
+   "why": "The same fault (a filter change replaces the history entry) is graded low by the four other reviewers who found it, and HANDOFF section 6 lists it as a suggestion still open; this matters because the applied merge keeps A4a-04 (medium) as the one finding for the cluster."
+  },
+  {
+   "id": "A2a-26",
+   "suggest": "critical",
+   "why": "Śrīla Prabhupāda's own words are printed as a named devotee's question, with a link to that devotee's page - 'attributed wrongly' in the scale; unlike A2a-13 no speaker label stands inside the text. For the reviewers who re-try the high findings."
+  }
+ ],
+ "not_a_defect": [
+  {
+   "id": "A2b-08",
+   "why": "Says itself: HANDOFF section 6 lists 'a history entry per filter-chip click' as a suggestion still open. This holds for the whole cluster (kept as A4a-04 in the applied merge), whose other members do not all quote the line."
+  },
+  {
+   "id": "A2a-07",
+   "why": "Quotes HANDOFF section 6: 'a history entry per filter-chip click' is listed as a suggestion left."
+  },
+  {
+   "id": "A3a-13",
+   "why": "Says itself: HANDOFF section 7 item 9 lists the full-height placeholder for the time-and-place pages as left to do - 'the measured size of a documented open item, not a new defect'."
+  },
+  {
+   "id": "A2b-13",
+   "why": "Tracker row 4.1 states the limit ('matched by name only'); the finding adds the count (54 + 46 groups) and an alias table as the way on."
+  },
+  {
+   "id": "A2b-26",
+   "why": "Tracker row 4.3 says itself that no flow covers the network; everything checked by hand passed."
+  },
+  {
+   "id": "A4a-07",
+   "why": "Tracker row 5.3 lists other transliteration spellings as a limit with a later step; the finding adds the measured figures (Krishna 3,711 against 29,330) and that 'find nothing' is inexact."
+  },
+  {
+   "id": "A4a-32",
+   "why": "Its whole content is the missing link from /search to /meaning, which tracker row 6.4 (at c2ee82182) lists as an improvement and HANDOFF section 7 item 2 as a next step; the kept finding A4b-24 has further parts that are not documented."
+  }
+ ],
+ "read": {
+  "lines_of_the_list": 903,
+  "findings_opened_in_full": 256
+ }
+}

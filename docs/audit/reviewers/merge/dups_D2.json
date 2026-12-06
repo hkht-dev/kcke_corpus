@@ -1,0 +1,1212 @@
+{
+ "clusters": [
+  {
+   "keep": "A9c-01",
+   "merge": [
+    "A5a-15",
+    "A5b-17",
+    "A6a-22",
+    "A7a-20",
+    "A7b-31",
+    "A3b-05",
+    "A4b-01",
+    "A3a-13",
+    "A1b-06",
+    "A2b-01"
+   ],
+   "why": "same cause: the loading state of a route is shorter than the screen, so the footer is painted at y≈269–333 and pushed out when the content arrives; one fix (min-height on #content in src/components/Layout.tsx:83 or on <main> in Page, src/components/ui.tsx:18-19, or the full-height placeholder already used for talks and letters)",
+   "add": "Also measured on /knowledge/* 0.26–0.87 incl. all 34 subject-area pages and unit pages up to 1.17 at 768 px (A5a-15, A5b-17); /pipeline, /stage4, /source, /whats-new 0.3–0.8 and /pipeline/songs 0.38–0.73 (A6a-22, A7a-20); /me 0.70 (A7b-31); globe, places, day, today, journeys 0.25–1.34 (A3b-05); Explore pictures and constellation 0.23–0.89 (A4b-01); /timeline 0.42/0.67/0.59 (A3a-13); dictionary, word and śloka pages 0.21–1.17 (A1b-06); /people/network 0.76–0.80 still present after c2ee82182 (A2b-01, the rest of that finding is fixed). HANDOFF §7 item 9 lists the full-height placeholder for the time-and-place pages and the network as left to do."
+  },
+  {
+   "keep": "A7b-01",
+   "merge": [
+    "A1b-01"
+   ],
+   "why": "same fault, same cause: a highlight made inside the AI-extracted knowledge panel is stored without its source section and is then listed, copied and exported as a quotation",
+   "add": "From A1b-01: Highlight has no section field (store.ts:13); capture() knows the section label and the store drops it (dom.ts:144-160); toMarkdown HighlightsPage.tsx:40-52 and the citation at :237; the JSON export has no source field either. Fix detail: set a flag when the range lies inside [data-kg-panel], or add the panel to IGNORE_SEL (dom.ts:24)."
+  },
+  {
+   "keep": "A5a-05",
+   "merge": [
+    "A10a-05"
+   ],
+   "why": "same fault: concept chips lead to 'Concept not found' because only part of the concepts have a record file",
+   "add": "From A10a-05 (independent link check): the only kind of link target that cannot exist among 28,493 distinct targets on 1,713 captured pages; 0 broken of 213,519 concept references inside the catalogue, atlas, domain and concept files; manifest conceptsWithRecord 28,068 of 102,170."
+  },
+  {
+   "keep": "A15-09",
+   "merge": [
+    "A7b-11"
+   ],
+   "why": "same fault: highlights that were not yet sent stay on the device at sign-out and are written into the next account that signs in (A15-09 by a run with two accounts, A7b-11 by reading the code)",
+   "add": "From A7b-11: clearPersonalData() keeps ALL highlights when any one is unsent (access.ts:337-342); if a leftover highlight already exists in the first account the upsert on conflict(id) is refused and the second reader's highlight sync fails from then on; the guard for reading time and bookmarks depends on syncedUser, which is set only after a first error-free sync; LOVABLE_SUPABASE.md:558 lists two accounts on one device as not yet verified."
+  },
+  {
+   "keep": "A11-01",
+   "merge": [
+    "A8a-06"
+   ],
+   "why": "same line, same cause: scripts/qa/flows.mjs:223 `{ ...base, status, attempts, ...last }` lets the last attempt overwrite the status 'flaky', so a flow that passed only on a retry is recorded as 'pass'",
+   "add": "From A8a-06: a Node check run twice printed 'computed: flaky  recorded: pass'; release.sh should name flaky flows in its RESULT line."
+  },
+  {
+   "keep": "A8b-04",
+   "merge": [
+    "A8a-16"
+   ],
+   "why": "same fault: no frame-ancestors / X-Frame-Options on the published site, so the administrator page can be framed by another site; one header fix (all routes except /embed/*)",
+   "add": "From A8a-16: only X-Robots-Tag is set today (__root.tsx:88); the same header middleware is where the headers of A8b-05 go."
+  },
+  {
+   "keep": "A8b-05",
+   "merge": [
+    "O-01"
+   ],
+   "why": "same fault: no Content-Security-Policy and no Permissions-Policy on the published site (O-01 names these and the framing header in one finding; its framing part is A8b-04)",
+   "add": "O-01's recheck text (state at the newest commit) should be carried over; O-01 treats the three headers as one fix in one place."
+  },
+  {
+   "keep": "O-03",
+   "merge": [
+    "A8b-14"
+   ],
+   "why": "same fault: the hosting adds its own preview picture (og:image) to the locked sign-in page instead of the repository's picture",
+   "add": "From A8b-14: the repository's /og/default.png (1200×630, generic artwork without library text, looked at; the published copy is byte-identical) is not used; twitter:card is summary_large_image; tracker row 12.10 says the picture was not looked at."
+  },
+  {
+   "keep": "O-04",
+   "merge": [
+    "A8b-19"
+   ],
+   "why": "same fault: files outside the lock are served to anyone without the noindex header, and missing files answer 200",
+   "add": "From A8b-19: /og/*, /embed.js, /robots.txt, /nitro.json and /assets/* carry no x-robots-tag; /assets/<entry>.js.map does not exist yet answers 200 text/html with `cache-control: public, max-age=31536000, immutable`; fix with a _headers file and a 404 for paths with a file extension."
+  },
+  {
+   "keep": "A9a-17",
+   "merge": [
+    "A15-11"
+   ],
+   "why": "same fault, same cause: offline, a page whose program file is not yet kept shows 'The site was updated' (RouteError.tsx:50-62, stale.ts:42) instead of saying the device is offline",
+   "add": "From A15-11: the published build is cut into 261 program files, so in the installed app most of the menu shows this screen offline; the service worker could fetch the route files in the background."
+  },
+  {
+   "keep": "A9a-15",
+   "merge": [
+    "A15-12"
+   ],
+   "why": "same fault, same cause: a verse whose file could not be fetched is announced as 'Verse not found · not in the corpus' (VersePage.tsx:143-152); 'not found' should be said only for a 404",
+   "add": "From A15-12: seen offline for Bg. 18.66 on the locked build (two runs) and on the plain build."
+  },
+  {
+   "keep": "A7b-05",
+   "merge": [
+    "A9a-20"
+   ],
+   "why": "same fault: the 'Read offline' card on /me is drawn from localStorage only; verifyOffline() is never called, so the card can claim books that the browser has dropped",
+   "add": "From A9a-20: deviceStorage() is unused as well, so the page shows neither how much is kept nor a way to clear it; the cache vani-index-v1 has no cap (the index is 80 MB); measured 10.4 MB after 15 pages and 14.2 MB after saving one book."
+  },
+  {
+   "keep": "A9d-21",
+   "merge": [
+    "A10b-31",
+    "A3b-04"
+   ],
+   "why": "same fault, same line: the twelve journey titles read 'Prabhupāda in <place>' without 'Śrīla' (definitions.ts:262)",
+   "add": "From A10b-31 / A3b-04: the title repeats in the journey bar on every stop (7,685 stops) and on the Continue card; add the bare string to a wording check. A9d-21 also names the site title (see O-02)."
+  },
+  {
+   "keep": "O-02",
+   "merge": [
+    "A8b-22"
+   ],
+   "why": "same fault: the site title 'Vāṇī Atlas — The Prabhupāda Corpus' lacks 'Śrīla'; the public title was changed at 1814c1f3c, title.ts:18/19 remains",
+   "add": "From A8b-22: the places that still carry the old wording at the newest commit, as listed in its recheck."
+  },
+  {
+   "keep": "A4a-03",
+   "merge": [
+    "A10c-11",
+    "A9a-22"
+   ],
+   "why": "same sentence, same cause: the claim under 'Surprise me' on the home page (Home.tsx:229,264) does not match what the button draws from",
+   "add": "From A10c-11: the 149 second files of duplicate recordings can be drawn. From A9a-22: still present at c2ee82182."
+  },
+  {
+   "keep": "A9d-17",
+   "merge": [
+    "A3a-23"
+   ],
+   "why": "same element: the selected year in the time lens is a solid accent block (TimeLens.tsx:548), against the rule that solid accent is for the one primary action",
+   "add": "From A3a-23: the period chip in the same panel already uses `border-accent/60 bg-accent-soft text-accent` — use the same."
+  },
+  {
+   "keep": "A9b-07",
+   "merge": [
+    "A4a-05"
+   ],
+   "why": "same fault: single-key shortcuts cannot be switched off or remapped (WCAG 2.1.4)",
+   "add": "From A4a-05: the dispatcher Shortcuts.tsx:251-312 has no off switch; keep ?, Esc and ⌘K when off; 'r' gives only a 2-second toast."
+  },
+  {
+   "keep": "A10d-03",
+   "merge": [
+    "A8a-05",
+    "A8b-11"
+   ],
+   "why": "same sentences in the same document: LOVABLE_SUPABASE.md (:79, :546-550) still says nobody has signed in and the administrator seat is free",
+   "add": ""
+  },
+  {
+   "keep": "A10c-15",
+   "merge": [
+    "A5a-14",
+    "A10e-11"
+   ],
+   "why": "same cause: docs/KG_PIPELINE.md and scripts/kg/raw_census.json are one build behind because pipeline_doc.py and raw_census.py are not called by build_all.py or sync_source.sh",
+   "add": "From A10e-11: STATUS_REPORT.md:100 and the screens use the newer figures; the same sync also left docs/STAGE4_LINKS.md (see A6b-01) and DATA_PIPELINE.md:9 (50,868 files) behind."
+  },
+  {
+   "keep": "A6b-01",
+   "merge": [
+    "A6a-08"
+   ],
+   "why": "same document, same cause: docs/STAGE4_LINKS.md describes the state before the last sync",
+   "add": "From A6a-08: the note also describes the earlier page design ('Inside stage 4', 'Loose ends', a card 'Stage 4 exists · 21 concepts · 18 claims · 14 relationships'), says the routes are mounted in src/App.tsx (they are in src/components/Site.tsx through features/pipeline/routes.tsx) and that collections use --chart-1…5 (the code uses the collection colours)."
+  },
+  {
+   "keep": "A9d-32",
+   "merge": [
+    "A7b-22"
+   ],
+   "why": "same fault: /me has no link to /me/highlights",
+   "add": "From A7b-22 (graded medium; A9d-32 low): /me counts the highlights in its data line and 'Delete my data' removes them, yet nothing leads to them; suggested card with the three latest highlights."
+  },
+  {
+   "keep": "A7b-42",
+   "merge": [
+    "A1b-16"
+   ],
+   "why": "same check: the highlights import accepts any path that starts with '/' (so '//host' passes)",
+   "add": "From A1b-16: a quotation containing `<img onerror=…>` is shown as text (good); require /^\\/[A-Za-z0-9]/."
+  },
+  {
+   "keep": "A8a-11",
+   "merge": [
+    "A7b-14"
+   ],
+   "why": "same fault: the personal tables have no length or size limits (A8a-11 by a run: a 100,000-character note was accepted; A7b-14 by reading the migrations)",
+   "add": "From A7b-14: columns without length checks (saved_items kind/item_id/title/href/note, profiles.display_name, highlights anchor/prefix/suffix/title), reading_time accepts any date, reading_progress any array size, no row cap or rate limit; proposed migration 0005. A7b-14's remark that has_role can be called for any user id belongs to A8a-12."
+  },
+  {
+   "keep": "A7a-18",
+   "merge": [
+    "A10b-04"
+   ],
+   "why": "same missing link: talks that are song purports and the songs they explain are not linked in either direction",
+   "add": "From A10b-04: the only path is /lectures?cat=song_purport; songs are not in the meaning index; write songs/purports.json and its inverse."
+  },
+  {
+   "keep": "A7a-32",
+   "merge": [
+    "A10b-22"
+   ],
+   "why": "same unused data: the first-line shards of the songs index are built (build_songs.py:387) and read by no screen",
+   "add": "From A10b-22: /slokas offers BG, SB, CC, ISO, NOI only."
+  },
+  {
+   "keep": "A6a-04",
+   "merge": [
+    "A10b-28"
+   ],
+   "why": "same cause: renderedRoute() returns null for songs and DIR_LABEL has no songs entry (SourceBrowser.tsx:23-37), so a song's source file has no 'Open rendered page'",
+   "add": "From A10b-28: also no 'read' link for the 20 sample song files on /whats-new (TOP in WhatsNew.tsx:11)."
+  },
+  {
+   "keep": "A6a-14",
+   "merge": [
+    "A10c-20"
+   ],
+   "why": "same cause: sizes are computed in units of 1,024 and labelled GB/MB (src/lib/stage4.ts:524-530), so the screen says 5.56 GB where the documents say 5.96 GB",
+   "add": "From A10c-20: 643.88 MB is affected the same way; 'KB' is written where the rest says 'kB'."
+  },
+  {
+   "keep": "A10c-01",
+   "merge": [
+    "A6b-05"
+   ],
+   "why": "same cause: the quarantine list is read from a hard-coded scratch folder (build_coverage.py:35, build_kg.py:19-22), so a build on another machine publishes an empty list",
+   "add": "From A6b-05: the published list of 19 files is right at the mirrored commit and at the source head; docs/BUILD_BRIEF.md:162 still names the folder; still present at 1814c1f3c."
+  },
+  {
+   "keep": "A8b-08",
+   "merge": [
+    "A2b-12"
+   ],
+   "why": "same open question: no policy for letters that name people who may be alive (A2b-12 is marked by its author as an owner question, not a defect)",
+   "add": "From A2b-12: the only on-screen notice is one line on letter pages (LetterPage.tsx:133-134); word counts: 1,074 letters marriage-related, 210 illness, 508 money; the source marks all 6,582 letters very_high / requires_context_check / requires_senior_review and only the first is shown; options (a)–(d)."
+  },
+  {
+   "keep": "A8b-10",
+   "merge": [
+    "A15-14"
+   ],
+   "why": "same fault, same cause: nothing in src/features/embed checks whether the site is locked, so embeds that are on hold (rows 9.5, 16.6) are still offered without a word about the lock",
+   "add": "From A15-14 (a run on a second host name): /embed itself shows three copy-paste codes and never mentions the lock; with the script variant embed.js replaces the blockquote (translation and link) by the frame, so an outside visitor sees only the notice; suggested: a notice on /embed and let embed.js keep the blockquote unless the frame reports that it could show the passage."
+  },
+  {
+   "keep": "A10d-12",
+   "merge": [
+    "A8b-12"
+   ],
+   "why": "same script, same gap: scripts/ops/verify_live.sh prints the noindex header without asserting it and asserts only enforced:true and 401 on the data paths",
+   "add": "From A8b-12: also no check of frame-ancestors / CSP / HSTS, of the pass cookie's attributes, of the public files (robots.txt, manifest, /og, /sw.js, /package.json, /nitro.json) or of the repository being readable anonymously; liveprobe.cjs does not list where the page's requests go (A8b-06)."
+  },
+  {
+   "keep": "A8b-23",
+   "merge": [
+    "A8a-18"
+   ],
+   "why": "two ideas proposing the same thing: run the outside check of the lock on a schedule and tell the owner when it fails",
+   "add": "From A8a-18: every 15 minutes from a scheduled workflow (needs no secret, it sends no pass); open an issue or send a notice; show the time of the last good check on the Access page."
+  },
+  {
+   "keep": "A3b-02",
+   "merge": [
+    "A9a-13"
+   ],
+   "why": "same fault, same cause: isIso() tests only the pattern and Date.UTC(), which rolls an impossible date over (timeplace/shared.tsx:18-19, DayPage.tsx:126); the page then shows another day under the unchanged address",
+   "add": "From A9a-13: seen twice each for /day/1970-02-30 and /day/1975-13-45 on the desktop; alternative cure: compare the parsed parts back with the address."
+  },
+  {
+   "keep": "A9a-26",
+   "merge": [
+    "A10d-21"
+   ],
+   "why": "same sentence: docs/LOVABLE_DEPLOY.md:175-178 says the theme boot script and the robots and color-scheme tags are 'not mirrored' on Lovable, while lovable/overlay/src/routes/__root.tsx (23, 96, 98, 134) has all three",
+   "add": "From A10d-21: tracker row 12.10 itself says the root page carries them since 19:27; the header X-Robots-Tag is set at __root.tsx:88; a reader of the guide would conclude that the published site lacks noindex. The second part of A9a-26 (index.html of the plain build: robots 'index, follow', noscript text) stays with it."
+  },
+  {
+   "keep": "A3a-08",
+   "merge": [
+    "A9a-36"
+   ],
+   "why": "same fault, same cause: the visually hidden table (TimeLens.tsx:566) kept its full height inside the scrolling lens panel; both rechecks say fixed at c2ee82182",
+   "add": "From A9a-36: 791 px of empty space under the buttons on the reviewed build; 504/504 and 516/516 on the newest build."
+  },
+  {
+   "keep": "A3a-10",
+   "merge": [
+    "A9a-37"
+   ],
+   "why": "same controls, same measurements: time-lens panel at 375 px — 31 year buttons 27×24 px, six period chips 28 px high, 10–11 px text (R12)",
+   "add": "From A9a-37: 32 texts at 11 px and 9 at 10 px; the summary line is cut off at this width ('…in the whole a…'); the panel has 230 px of free height at 812 px for a 6–7 column layout with 44 px buttons."
+  },
+  {
+   "keep": "A9a-02",
+   "merge": [
+    "A9d-13",
+    "A5b-10",
+    "A7b-23"
+   ],
+   "why": "same list, same rule: 14 menu labels differ from the h1 of their page without a ruling (DESIGN_RULES 'nav label = page h1'); A5b-10 and A7b-23 name four and one of them",
+   "add": "From A9d-13: also the placeholder 'why Krsna' (QaPage.tsx:330, still present at c2ee82182), 'Verse books' / 'Prose books' (Home.tsx:288,290; About.tsx:140) and the unit 'lectures & conversations' (Home.tsx:338); its 'My dashboard' in the shortcuts sheet is A4a-06. From A7b-23: for Highlights the palette and the footer use the short name too (nav.ts:79, CommandPalette.tsx:100)."
+  },
+  {
+   "keep": "A9d-08",
+   "merge": [
+    "A9a-35"
+   ],
+   "why": "same two buttons: 'Read with purport' (Home.tsx:209) and 'Surprise me' (Home.tsx:268) are both btn-primary and visible together (R6)",
+   "add": "From A9a-35: 344 px apart at 375×812 as well; the two reviewers propose opposite cures (which of the two stays primary) — the owner chooses. The other parts of A9a-35 (nine hand-made h2 on the home page, no <Stat>, tile figures in colour) are inside A9d-05 and A9d-11."
+  },
+  {
+   "keep": "A9d-16",
+   "merge": [
+    "A9b-24"
+   ],
+   "why": "same inventory: text under 12 px at 375 px (R12) — the five tab-bar labels at 11 px (MobileNav.tsx:23), footer texts at 10–11 px on every page, and the same groups in page content (Previous/Next captions, verse-hub years, letter-card dates, day strip, search badges)",
+   "add": "From A9b-24 (count that leaves out texts hidden by a transparent parent): 874 on 79 routes — 794 at 11 px, 79 at 10 px; 163 of them in page content on 18 page types; .label and .eyebrow are already raised to 12 px below 640 px (index.css:368); add 'visible text under 12 px outside svg' to the phone smoke check."
+  },
+  {
+   "keep": "A9b-29",
+   "merge": [
+    "A9d-14",
+    "A9d-15",
+    "A13-08"
+   ],
+   "why": "same site-wide inventory: standalone controls under 44 px at 375 px (R12) — footer links 16–17 px high and the time-lens button 58×42 on every page, and the same groups in page content (heat cells 16×16, '§' chips 27×16, 'Text' labels 18 px, bookmark button 78×42, dictionary words, word bubbles)",
+   "add": "From A9d-14 / A9d-15: the list by component with file names (TimeLens.tsx:158; BookToc, Chapter, VerseHub, BookmarkButton, UnitPage, ConceptMap, DayPage, SongPage, JourneyPage) and one shared cure (.touch-target or max-sm:min-h-11); the brand link is fixed at c2ee82182 (Brand.tsx:36). From A13-08: search controls ('Sort results' 111×27, 'Filters' 81×26, kind tabs 30 px), the word pop-up link 77×16, place-page day links 122×17."
+  },
+  {
+   "keep": "A9b-01",
+   "merge": [
+    "A1a-16",
+    "A2b-28"
+   ],
+   "why": "same component, same cause: VerseDrawer.tsx declares aria-modal but has no Tab trap and leaves the page behind reachable",
+   "add": "From A2b-28: the same when opened from a letter citation; at 375 px the focused control is hidden under the full-screen drawer. From A1a-16: main and #root are not inert; opening by mouse, Enter and Space, Esc, focus return, scroll lock and the backdrop click work."
+  },
+  {
+   "keep": "A9b-02",
+   "merge": [
+    "A1b-09",
+    "A7a-06"
+   ],
+   "why": "same hand-made overlays without a focus trap: the share card (ShareCard.tsx:37-45,89) and the sing-along view (SongPage.tsx:351-384); A9b-02 ran both and names the quote card as built the same way",
+   "add": "From A7a-06: after Esc in the sing-along view document.activeElement is BODY (desktop and phone, two rounds); still present at 1814c1f3c. From A1b-09: the Tab order through the share card and on into the header behind it."
+  },
+  {
+   "keep": "A9b-03",
+   "merge": [
+    "A1a-02"
+   ],
+   "why": "same overlay, same cause: the Focus / Recitation overlay (VersePage.tsx:215-239) is announced as modal but focus is never moved into it",
+   "add": "From A1a-02: Esc, f and the arrow keys still work, so the reader is not trapped; none of the sheet's own nine controls is reached with Tab."
+  },
+  {
+   "keep": "A9b-06",
+   "merge": [
+    "A2a-30",
+    "A2b-38",
+    "A7a-35"
+   ],
+   "why": "same cause: `focus:outline-none` on a <select> inside a pill label that has no focus-within style (10 selects in 8 files) and `outline-none focus-visible:bg-raised` on BookmarkButton.tsx:45 — no visible keyboard focus",
+   "add": "From A7a-35: the 'Status' link of the stage 4 marker (pipeline/embeds.tsx:106) also switches the ring off (underline only). From A2b-38: measured on two person pages of the newest build (PersonPage.tsx:361-363)."
+  },
+  {
+   "keep": "A4b-02",
+   "merge": [
+    "A9c-14"
+   ],
+   "why": "same cause: ExploreHub.tsx:168 renders the row of headline numbers only after stats.json has arrived and pushes the card grid down",
+   "add": "From A9c-14: at 375 px the grid moves from y 361 to 735 (0.256, one of three loads); the same pattern moves the letter bar and word list of /dictionary by 32 px and the study-aid note of /knowledge/asked by 28 px."
+  },
+  {
+   "keep": "A9c-08",
+   "merge": [
+    "A3b-26"
+   ],
+   "why": "same fault: time and place pages download the complete talk and letter lists (letters.json, lectures.json, days.json) to show counts, one place or one day",
+   "add": "From A3b-26: also /day/:date, /today and journey pages (3.2–3.8 MB of JSON per cold load; 15 index files for a journey stop); proposed shards places/<slug>.json, days/<yyyy>.json, months/<yyyy-mm>.json. Its remark on the 2.0 MB globe script is A9c-07."
+  },
+  {
+   "keep": "A10b-16",
+   "merge": [
+    "A5b-08",
+    "A2a-18"
+   ],
+   "why": "same fault: /qa, /knowledge/asked and /knowledge/questions do not link each other (only the atlas links to /qa) and do not say how they differ",
+   "add": "From A5b-08: /knowledge/questions does not say that its questions were written by the extraction, not asked by anyone. From A2a-18: /qa goes by five names (menu 'Q&A', shortcut list 'Questions & answers', My Atlas 'Questions', button on /lectures 'Questions people asked', its h1); the menu describes the atlas as '16,901 questions put to Śrīla Prabhupāda' beside /qa's own total."
+  },
+  {
+   "keep": "A10b-38",
+   "merge": [
+    "A2a-24",
+    "A5b-33"
+   ],
+   "why": "three ideas proposing the same thing: one shared three-way switch over the three question pages, each with its count and one line on what it holds",
+   "add": "From A5b-33: hand the search text (?q=) over between the three. From A2a-24: the tab wording. The second half of A10b-38 ('questions asked here' on talks and persons) is the ideas A2a-22 and A5b-32."
+  },
+  {
+   "keep": "A4a-14",
+   "merge": [
+    "A5b-09"
+   ],
+   "why": "same gap in the same list: CommandPalette.tsx NAV (61-106) has no entry for 'Question atlas' and 'Themes over time' (A4a-14 adds 'Search by meaning')",
+   "add": "From A5b-09: keywords for the two entries (questions asked year asker / trends years rise fall)."
+  },
+  {
+   "keep": "A9d-20",
+   "merge": [
+    "A5b-24",
+    "A2a-31"
+   ],
+   "why": "same bar: the closed knowledge panel on reading pages (KnowledgePanel.tsx:92-124) shows counts of AI-extracted material without the visible words 'AI-extracted, pending review' — they are only in the aria-label",
+   "add": "From A5b-24: the key-points badge on letter cards (KnowledgeBadge.tsx:33-40) has the words only in a title attribute and screen-reader text — there is no hover on a phone. From A2a-31: on a talk the bar stands directly under 'End of transcript'."
+  },
+  {
+   "keep": "A9d-22",
+   "merge": [
+    "A5a-20"
+   ],
+   "why": "same count, same component: YearChart (kg/atlas/shared.tsx:181-193) has no minimum — 16,689 of 28,068 concept pages draw one to four bars (R11)",
+   "add": "From A5a-20: a subject-area page as well (Avatāra-tattva: four bars); 705 of the galaxy's 4,000. Its remarks on the hub wheel (square-root scale, 13 labels cut, 24 extra tab stops) and on the review histogram are inside A9d-12 and A9d-25."
+  },
+  {
+   "keep": "A6a-01",
+   "merge": [
+    "A10c-10"
+   ],
+   "why": "same fault: /about shows 'Source files 32,705' while its collection tiles, authority tiers and verification line cover 31,139 — the 1,566 songs are not mentioned anywhere on the page",
+   "add": "From A10c-10: cause — build_index.py does not count songs in manifest.counts or stats; the verification line ('verified 20,301 · source file uploaded and parsed 10,838') leaves them out too; home page and sign-in page have no songs figure; add a builder check that the parts add up to counts.files."
+  },
+  {
+   "keep": "A6b-02",
+   "merge": [
+    "A6a-25"
+   ],
+   "why": "same document, same rows: the tracker rows for the stage 4 pages (15.x) still describe the state before the pages were rebuilt and before the sync of 21:09 (row 15.3 '94.9%: 31,051 of 32,705' is in both)",
+   "add": "From A6a-25: rows 15.3 and 15.5 also describe the earlier design (menu entry 'Stage 3 → Stage 4', tile 'Not extracted yet 1,566', the card 'Stage 4 exists · 21 concepts · 18 claims · 14 relationships', routes in src/App.tsx) and say of the list marker 'no list uses it' although the letters list does; 'the 88 letters' are 44 now."
+  },
+  {
+   "keep": "A10c-16",
+   "merge": [
+    "A6b-11",
+    "O-08",
+    "A10d-18"
+   ],
+   "why": "same fault: size and file figures typed into the documents by hand are one or two syncs behind or disagree (stage 4 50,889 / 50,868 for 50,933; index 57 MB / 3,287 for 80 MB / 3,574; digest 31,446 / 31,410 for 31,490; stage 3 701 MB and 675 MB) — tracker row 12.7, HANDOFF §2, DATA_PIPELINE.md:9",
+   "add": "From A6b-11: row 12.7 'Repository size' names no size for the repository itself (.git 917 MB as a shallow clone of 50 commits; 130,611 tracked files); still present at 1814c1f3c. From O-08: the row does not say that the repository holding the data is public (A8b-01). From A10d-18: RELEASING.md:15 and LOVABLE_DEPLOY.md:7 say 'about 1 GB' for a list that includes data/stage4 (about 7 GB in all); LOVABLE_DEPLOY.md:67."
+  },
+  {
+   "keep": "A5a-06",
+   "merge": [
+    "A5b-03"
+   ],
+   "why": "same cause: the digest holds the chunk number of a prose passage, the link builders drop it and the chapter page has no anchor per chunk — knowledge links to book chapters land at the chapter heading",
+   "add": "From A5b-03: the same from the six catalogues — 3,902 entries (questions 92, analogies 1,394, views answered 826, processes 325, instructions 561, stories 704); link builder kg/catalogs/parts.tsx:47; Prose.tsx has no id per chunk; the unit page's 'Read the original' can use the same anchor."
+  },
+  {
+   "keep": "A9a-14",
+   "merge": [
+    "A5b-12",
+    "A5b-19"
+   ],
+   "why": "same fault: knowledge pages answer an unknown id with 'The knowledge layer is being prepared' / 'notes not prepared yet' instead of 'not found' (a 404 is not told from other failures)",
+   "add": "From A5b-12: the catalogue's index already lists the valid areas, so the file need not be requested. From A5b-19: the unit page then shows two primary buttons with the same label 'Read the original' (R6) that lead to a page that does not exist; a real text without a knowledge file rightly gets the same screen."
+  },
+  {
+   "keep": "A5b-05",
+   "merge": [
+    "A5a-11",
+    "A7b-41"
+   ],
+   "why": "same fault: the extracted text the site shows names 'Prabhupāda' / 'Prabhupada' without 'Śrīla' and partly without diacritics; one normalisation in the digest generator would serve catalogues, unit files, the atlas and the concept records",
+   "add": "From A5a-11: concept records — 1,077 of 1,190 statements and 1,904 of 2,154 descriptions; 8 of his 12 entries in the galaxy are titled 'A.C. Bhaktivedanta Swami Prabhupada' (992 mentions) and should become one entry. From A7b-41: the plain spelling comes from the mirrored letter extraction itself (89 of 120 sampled letter files, against 1 of 360 in the other three sets) — to be reported upstream; the mirror is never changed."
+  },
+  {
+   "keep": "A5a-26",
+   "merge": [
+    "A10b-15",
+    "A10b-25"
+   ],
+   "why": "same missing links: a concept page does not link to the person page, the place page or the dictionary word of the same name, nor do those link back",
+   "add": "From A10b-15: 892 person-type and 274 place-type concepts match a page name (folded spelling); write a small map at digest build time and show one line on each side, with the AI notice on the person/place side. From A10b-25: about 2,024 of 17,251 concepts match a dictionary headword; the word page has no link to the concept either."
+  },
+  {
+   "keep": "A10b-36",
+   "merge": [
+    "A5a-30"
+   ],
+   "why": "two ideas proposing the same thing: lead every extracted statement to the exact sentence it rests on and mark it there",
+   "add": "From A5a-30: also show that sentence on the concept page as a quotation with its reference above the summary (settles rule 7 on these pages); if the evidence records are not carried, build_kg.py can store the span of the best-matching sentence."
+  },
+  {
+   "keep": "A10c-12",
+   "merge": [
+    "A9a-10"
+   ],
+   "why": "same literal: src/components/shell/nav.ts:70 '16,901 questions put to Śrīla Prabhupāda' is typed by hand (A10c-12 lists it with three more hand-typed figures)",
+   "add": "From A9a-10: simplest cure for the menu line — reword it without a number. The sign-in figures named in A10c-12 were removed at 1814c1f3c (recheck recorded for A8b-30)."
+  },
+  {
+   "keep": "A8a-17",
+   "merge": [
+    "A10d-04",
+    "A10d-05"
+   ],
+   "why": "same documents, same lines: docs/RELEASING.md and HANDOFF §4.2 give old counts of smoke-test addresses (74 / 75; the list has 82) and contradict themselves about the flows stage (RELEASING.md:246 against :277)",
+   "add": "From A10d-04: counts per release (75 at release 7, 76 at releases 8–9, 82 since 10/11); RELEASING.md:345 '73 of 74'; tracker 'smoke 76/76'; give smoke.mjs a --list option and drop the number from the prose. From A10d-05: RELEASING.md:273 still lists meaning search as not covered though flow 6.4-meaning exists; tracker row 17.9 holds the same contradiction in one cell."
+  },
+  {
+   "keep": "A8a-09",
+   "merge": [
+    "A8b-21"
+   ],
+   "why": "same fault (the second half of A8a-09): anyone can use up the few sign-in e-mails per hour the project may send",
+   "add": "From A8b-21: no CAPTCHA and no check against the allow-list before sending; the project's sender can be made to mail unknown people; each confirmed stranger appears in the administrator's list of requests; cure: the sign-in service's CAPTCHA, or links only for invited addresses with the same neutral message."
+  },
+  {
+   "keep": "A7b-26",
+   "merge": [
+    "A1b-24"
+   ],
+   "why": "same code path: on arrival from the highlights list (SelectionToolbar.tsx:160-172) nothing is said when the highlight cannot be anchored on the page",
+   "add": "From A1b-24: reproducible without a changed text — highlight a sentence of a purport, switch the purport layer off, press 'Open in context' (the page opens at the top, no message); offer 'Show purport' in the notice."
+  },
+  {
+   "keep": "A7b-03",
+   "merge": [
+    "A9a-23"
+   ],
+   "why": "same cause: classify() in src/features/me/paths.ts knows no song, so a song has no item for 'Recently read', 'Continue reading' or progress",
+   "add": "From A9a-23: the home card 'Continue reading' and the stored 'vani-last' do not follow a song, while verse, chapter, talk, letter and prose chapter do (5 of 5)."
+  },
+  {
+   "keep": "A9a-01",
+   "merge": [
+    "A13-06",
+    "A2a-01",
+    "A5b-16",
+    "A5b-22"
+   ],
+   "why": "same cause: html{scroll-behavior:smooth} (src/index.css:210) turns the router's scroll reset and restore into an animation, and the window-virtualised lists cancel it while they measure their rows — the new page, or the list after Back, stays at a wrong offset (A13-06 and A2a-01 are already merged here by the orchestrator)",
+   "add": "From A5b-16 / A5b-22: Back to a catalogue (VirtualGrid, kg/catalogs/parts.tsx) and to the Question atlas returns 2,000–4,500 px off, close to where the page that was left had been scrolled. The atlas list already has the instant scrollToFn (AskedList.tsx:190) and still fails after Back, so that function alone is not the cure: the router's restore has to be instant too, or the list must be given its saved offset and measured heights per history entry."
+  },
+  {
+   "keep": "A9b-10",
+   "merge": [
+    "A3a-32",
+    "A6a-37"
+   ],
+   "why": "same cause: text dimmed with opacity on top of a checked colour falls under 4.5:1; both are places A9b-10 lists itself (years without records in the time lens, TimeLens.tsx:548; the count in the selected filter chip, pipeline/parts.tsx:226)",
+   "add": "From A3a-32: about 3.0:1 in light and 3.1:1 in sepia too; the buttons are active (1948 gives '0 talks 0 letters'), so the exemption for inactive controls does not apply. From A6a-37: 3.24:1 light and 3.54:1 sepia at 12 px; it was the only text under 4.5:1 found in the main part of eight provenance pages."
+  },
+  {
+   "keep": "A2b-08",
+   "merge": [
+    "A5b-13",
+    "A6a-12",
+    "A2a-07",
+    "A4a-04"
+   ],
+   "why": "same convention everywhere: a filter chosen by a click is written to the address with replace, so Back leaves the page instead of undoing the last filter",
+   "add": "Places in code: letters/lib.ts:140, LecturesPage.tsx:113-119, kg/catalogs/lib.ts (useUrlState), pipeline/parts.tsx:313-324, SearchPage.tsx:221,228,235. From A5b-13: the Question atlas and Themes over time already push an entry for discrete choices, so the site is not uniform. From A4a-04: on the search page push after a pause or on Enter and keep replace while typing."
+  },
+  {
+   "keep": "A9a-12",
+   "merge": [
+    "A2b-23",
+    "A1a-06",
+    "A7a-31",
+    "A3b-07"
+   ],
+   "why": "same fault: an unknown id is answered with a raw technical line ('404 /corpus/stage3/…') or one bare line without heading and tab title — there is no shared not-found state; each of these pages is in A9a-12's own list",
+   "add": "From A2b-23: the tab title takes a date from an id that matched nothing and the page still asks for the knowledge file (a second 404). From A1a-06: the failing request is tried twice; a canto that is simply not in stage 3 yet gets the same technical line. From A3b-07: place addresses are case-sensitive (/places/Los-Angeles is 'not found'). From A7a-31: /songs/books and /songs/authors are read as song ids (A10a-09)."
+  },
+  {
+   "keep": "A14-10",
+   "merge": [
+    "A8a-15"
+   ],
+   "why": "same pattern in the same file: src/features/me/access.ts counts every answer of 500 and above as network trouble and tells the reader to check the connection (sign-in card :269-277, waiting screen :104-112)",
+   "add": "From A8a-15: on the screen 'Cannot verify your access' a database answer of 500 reads 'The server could not be reached. Check your connection'; the lock server's own sentence with a support code (database_unreachable) is the model."
+  },
+  {
+   "keep": "A5a-02",
+   "merge": [
+    "A5b-27"
+   ],
+   "why": "same fault across the knowledge layer: text written by the extraction is set in the serif card style that R9 keeps for quoted passages, with no label on the card",
+   "add": "From A5b-27: the Question atlas wordings (serif 17 px, AskedList.tsx:49,66), story summaries and instruction titles in the catalogues (kg/catalogs/parts.tsx), and the pull-quote rule on 'Views answered'; one rule for the whole layer — AI text in the sans face with a one-word label."
+  },
+  {
+   "keep": "A9b-33",
+   "merge": [
+    "A1b-21"
+   ],
+   "why": "two ideas proposing the same thing: 'Highlight this paragraph' in the paragraph's action row and a keyboard route to the highlight toolbar (A9b-33 adds keyboard paths for chart marks)",
+   "add": "From A1b-21: a shortcut (for example h) while a selection exists; Esc returns to the text."
+  },
+  {
+   "keep": "A9d-03",
+   "merge": [
+    "A9a-11"
+   ],
+   "why": "same uses: Home.tsx:278 (error line in the letters colour) and Home.tsx:450 (shield in the talks colour) — collection colours used for states (R2)",
+   "add": "The two other uses named in A9a-11 (NotFound.tsx:16 text-convo, home/Constellation.tsx:5 --c-convo) are in A9d-02."
+  }
+ ],
+ "related": [
+  {
+   "ids": [
+    "A9c-01",
+    "A2a-03"
+   ],
+   "why": "same fault on /lectures, already fixed at c2ee82182 (recheck) — not merged, it goes to the fixed list"
+  },
+  {
+   "ids": [
+    "A9c-01",
+    "A1a-03"
+   ],
+   "why": "A1a-03 lists four causes of movement on reading pages; only its part (b) on /read is the footer fault of A9c-01, the other three need their own fixes"
+  },
+  {
+   "ids": [
+    "A9c-01",
+    "A2a-04"
+   ],
+   "why": "footer part of A2a-04 is fixed; what remains there is a different cause (filter rows growing after load)"
+  },
+  {
+   "ids": [
+    "A9c-01",
+    "A2a-06"
+   ],
+   "why": "A2a-06 is the short not-found state plus a double request — related symptom, own cause"
+  },
+  {
+   "ids": [
+    "A9c-01",
+    "A5b-18"
+   ],
+   "why": "A5b-18: pages that move their own content while loading — different cause from the footer"
+  },
+  {
+   "ids": [
+    "A15-09",
+    "A14-04"
+   ],
+   "why": "A14-04: reading traces (vani-talk-pos, vani-reader-pos, vani-palette-recent) stay after sign-out — other keys than the highlights of A15-09, but the same place of fix (clearPersonalData / DEVICE_TRACES)"
+  },
+  {
+   "ids": [
+    "A8b-04",
+    "A8b-05",
+    "A8b-25"
+   ],
+   "why": "the two header findings share one place of fix (one header middleware); A8b-25 is the idea that goes with them. BY HAND: O-01 names all three headers — it is merged into A8b-05 here, its framing part is A8b-04; the orchestrator may prefer one entry for all headers"
+  },
+  {
+   "ids": [
+    "A9a-15",
+    "A9a-19"
+   ],
+   "why": "A9a-19 is broader (offline claim: knowledge layer not kept by the worker, no 'offline' sign) and shows the same wrong words; needs its own fix"
+  },
+  {
+   "ids": [
+    "A9a-15",
+    "A5a-16",
+    "A9a-14",
+    "A4a-09"
+   ],
+   "why": "other wrong messages for something that could not be fetched ('being prepared', search builder's note) — same family, different components"
+  },
+  {
+   "ids": [
+    "A9d-21",
+    "O-02"
+   ],
+   "why": "the second half of A9d-21 is the site title of O-02 / A8b-22. BY HAND: either keep A9d-21 for the journey titles only, or fold O-02 into it"
+  },
+  {
+   "ids": [
+    "A4a-03",
+    "A4a-18"
+   ],
+   "why": "A4a-18 is about the key r for 'Surprise me' — same feature, different fault"
+  },
+  {
+   "ids": [
+    "A7b-14",
+    "A8a-12"
+   ],
+   "why": "A7b-14 also mentions that has_role can be called for any user id — that part is A8a-12"
+  },
+  {
+   "ids": [
+    "A7a-18",
+    "A7a-26"
+   ],
+   "why": "A7a-26 is the idea built on the missing link of A7a-18"
+  },
+  {
+   "ids": [
+    "A10c-01",
+    "A10c-25"
+   ],
+   "why": "A10c-25 is the idea (mirror the quarantine list) that would remove the cause of A10c-01"
+  },
+  {
+   "ids": [
+    "A8b-08",
+    "A8b-27"
+   ],
+   "why": "A8b-27 is the idea that goes with the open question of A8b-08"
+  },
+  {
+   "ids": [
+    "A5a-12",
+    "A10e-02"
+   ],
+   "why": "both rest on the hard-coded sentence in ReviewPage.tsx:76 and on review.json having no human-review field; A5a-12's fault is the menu and palette description (nav.ts:72, CommandPalette.tsx:88), A10e-02's is that the upstream ledger (data/stage8, 227 decisions) is not mirrored — different fixes"
+  },
+  {
+   "ids": [
+    "A5a-28",
+    "A10e-15"
+   ],
+   "why": "two ideas for one reviewed merge-and-redirect table for concepts; they differ on where decisions come from (a mechanical seed reviewed in this repository vs the upstream registry and signed merge decisions); A10e-15 warns the two would contradict. BY HAND: the owner should choose one"
+  },
+  {
+   "ids": [
+    "A6a-03",
+    "A10b-21"
+   ],
+   "why": "the first item of A10b-21 (changelog_stage4.json is read by no screen) is the cause of A6a-03; A10b-21 lists three more unread records. Row 9.2 states the gap honestly, but A6a-03's on-screen 'Last synced 18:06' is wrong, so it stays a defect"
+  },
+  {
+   "ids": [
+    "A8b-10",
+    "A9a-03"
+   ],
+   "why": "the 'Embed' half of A9a-03 (menu, phone menu, footer; Footer.tsx:65) is the fault of A8b-10; its 'Open data' half (row 9.4, undecided for a locked site) is a separate decision. BY HAND: fold the embed half into A8b-10 and keep A9a-03 for 'Open data' only"
+  },
+  {
+   "ids": [
+    "A8b-23",
+    "A8b-12",
+    "A10d-12"
+   ],
+   "why": "the idea of a scheduled watch (A8b-23) builds on the script whose gaps are A10d-12 / A8b-12"
+  },
+  {
+   "ids": [
+    "A8a-26",
+    "A8b-30",
+    "A9d-02"
+   ],
+   "why": "all three name the dot 'Words' in bg-convo on the sign-in page. At 1814c1f3c the figures and tiles are gone (rechecks of A8b-30 and A9d-02; S/src-r14 Landing.tsx has no convo or text-books class), so the three colour parts of A8a-26 are fixed; its two 11 px labels remain there (the pill at Landing.tsx:160 and the divider 'or by email'). A8a-26 has no recheck recorded — BY HAND"
+  },
+  {
+   "ids": [
+    "A9a-03",
+    "A6a-06"
+   ],
+   "why": "the 'Open data' half of A9a-03 (offered in the menu though row 9.4 is undecided) and A6a-06 (label 'Open data — Download the indexes' against the h1 'Data files' and the page's own words) are about the same menu entry from two sides"
+  },
+  {
+   "ids": [
+    "A9a-02",
+    "A2b-15",
+    "A6a-06",
+    "A4a-06"
+   ],
+   "why": "name findings that need their own change beside the general list: Network (four names, a palette line that is not true, the breadcrumb), Open data (the label is untrue on a private library), the shortcut list ('My dashboard', 'Questions & answers', 'Explore')"
+  },
+  {
+   "ids": [
+    "A9a-35",
+    "A9d-05",
+    "A9d-11"
+   ],
+   "why": "the heading and <Stat> parts of A9a-35 (home page) are inside the site-wide A9d-05 (R3) and A9d-11 (R10)"
+  },
+  {
+   "ids": [
+    "A9b-29",
+    "A9d-16",
+    "A9a-05",
+    "A9a-29",
+    "A3a-10"
+   ],
+   "why": "narrower R12 lists that the two general inventories count: the phone menu sheet (Close 36 px, six catalogue chips 36 px — only measured in A9a-05), the home page (15 controls, A9a-29), the lens panel (A3a-10); each names its own cure"
+  },
+  {
+   "ids": [
+    "A9b-29",
+    "A5a-25",
+    "A5b-20",
+    "A5b-25",
+    "A5b-26",
+    "A6a-23",
+    "A6a-24",
+    "A7a-08",
+    "A7a-09",
+    "A7b-30",
+    "A8a-25"
+   ],
+   "why": "per-area lists of the same rule (R12 at 375 px) with their own components and cures. BY HAND: one R12 entry with a table by component, or the per-area findings kept beside the general one"
+  },
+  {
+   "ids": [
+    "A9b-01",
+    "A9b-02",
+    "A9b-03",
+    "A9b-31"
+   ],
+   "why": "three clusters with one root — five overlays are hand-made beside the shared useModal hook (ui.tsx:324-354); A9b-31 is the idea of one modal primitive. The orchestrator may fold the three into one entry"
+  },
+  {
+   "ids": [
+    "A9b-06",
+    "A5a-33"
+   ],
+   "why": "the first half of A5a-33 (the galaxy's 'Domain' select, GalaxyPage.tsx:122) is one of the ten selects of A9b-06; its second half (each chart is 12–24 tab stops with no way past) is a separate fault"
+  },
+  {
+   "ids": [
+    "A10b-16",
+    "A13-14"
+   ],
+   "why": "the second half of A13-14 (question catalogue and Question atlas do not link each other) is part of A10b-16; its first half (no way from a concept page to the catalogues) is its own and belongs beside A5a-26"
+  },
+  {
+   "ids": [
+    "A10b-38",
+    "A2a-22",
+    "A5b-32",
+    "A10b-07",
+    "A10b-40"
+   ],
+   "why": "the second half of A10b-38 ('questions asked here' on talks and persons) is the ideas A2a-22 and A5b-32, which answer the defects A10b-07 (person page) and A10b-40 (asker's name in the atlas is not a link)"
+  },
+  {
+   "ids": [
+    "A4a-14",
+    "A10a-12",
+    "A4b-24"
+   ],
+   "why": "the same static list in CommandPalette.tsx lacks other destinations too: the five Explore views (A10a-12, which the menu does not name either) and, inside the wider /search ↔ /meaning gap, the meaning page (A4b-24)"
+  },
+  {
+   "ids": [
+    "A9d-22",
+    "A5a-20",
+    "A9d-12",
+    "A9d-25"
+   ],
+   "why": "A5a-20 is three R11 points in one finding; its year-chart point is merged into A9d-22, its wheel and histogram points are inside A9d-12 and A9d-25"
+  },
+  {
+   "ids": [
+    "A6a-01",
+    "A10c-09",
+    "A4b-05"
+   ],
+   "why": "same root (build_index.py leaves the songs out of words and collection counts but not out of the file total): the pair '19.3M words in 32,705 files' on the Explore hub; A10c-09 and A4b-05 look like one fault between themselves (outside my ids)"
+  },
+  {
+   "ids": [
+    "A6a-20",
+    "A6b-07"
+   ],
+   "why": "the same pair of figures (64 files / 63) seen on the screen (A6a-20: the number on a link against the rows it opens; also 75 → 79 and 21 → 20) and in the tables (A6b-07: the 64th file is the stray rejected copy) — A6b-07 gives the cause of the 64 / 63 case; the cures differ (link wording against the basis in summary.json)"
+  },
+  {
+   "ids": [
+    "A6b-02",
+    "A10c-16",
+    "A10c-15",
+    "A6b-01",
+    "A5a-13",
+    "A11-13",
+    "A8a-17"
+   ],
+   "why": "one root — figures and descriptions typed into documents by hand and not regenerated by a sync or a rebuild — kept here as one entry per document: tracker rows 15.x (A6b-02), size figures (A10c-16), KG_PIPELINE.md (A10c-15), STAGE4_LINKS.md (A6b-01), tracker rows 14.x (A5a-13), tracker rows 17.x (A11-13), the release guide (A8a-17). BY HAND: fold further if the owner's list should carry one 'documents behind' entry"
+  },
+  {
+   "ids": [
+    "A5a-06",
+    "A10b-03",
+    "A4b-23",
+    "A2b-31",
+    "A1a-09",
+    "A10b-10",
+    "A4a-10",
+    "A10b-18"
+   ],
+   "why": "same missing piece — the prose chapter page has no anchor per chunk or paragraph — met from other sources of links: search by meaning and 'Close in meaning' (A10b-03, A4b-23, A2b-31), verse-hub citations (A1a-09, A10b-10), word search (A4a-10), evidence records (A10b-18); each source needs its own change once the anchors exist"
+  },
+  {
+   "ids": [
+    "A9a-14",
+    "A5a-16"
+   ],
+   "why": "the subject-area half of A5a-16 ('being prepared' for /knowledge/domain/nope) is in A9a-14; its other half (the galaxy shows a made-up concept card for any ?c=) is a separate fault"
+  },
+  {
+   "ids": [
+    "A9a-12",
+    "A9a-14",
+    "A9a-15",
+    "A10a-09"
+   ],
+   "why": "the family of wrong answers to an address that cannot be served: reading pages (A9a-12), knowledge pages (A9a-14), a verse whose file could not be fetched (A9a-15); A10a-09 is a routing fault beside them (/songs/books read as a song id)"
+  },
+  {
+   "ids": [
+    "A10b-36",
+    "A10e-19",
+    "A10b-18"
+   ],
+   "why": "the first of the three proposals of A10e-19 is the idea of A10b-36; A10b-18 is the gap behind it (231,579 evidence records not carried)"
+  },
+  {
+   "ids": [
+    "A5a-09",
+    "A5b-15",
+    "A5a-11",
+    "A5a-28",
+    "A10e-15"
+   ],
+   "why": "one idea or person under several entries: concept ids (A5a-09), cast names in the stories catalogue (A5b-15, own cure in kg/catalogs/lib.ts), twelve ids for Śrīla Prabhupāda (in A5a-11); the merge-table ideas A5a-28 / A10e-15 answer A5a-09"
+  },
+  {
+   "ids": [
+    "A5b-04",
+    "A5b-14"
+   ],
+   "why": "the 'four cut short' of the sample A5b-14 are instances of A5b-04; the rest of A5b-14 is a record of a sample (20 of 20 faithful, one dropped qualification)"
+  },
+  {
+   "ids": [
+    "A8a-17",
+    "A11-13",
+    "A10d-24"
+   ],
+   "why": "tracker rows 17.1–17.3 and 17.9 carry the same old numbers as the release guide (A11-13, another document); A10d-24 is the part that was corrected at c2ee82182"
+  },
+  {
+   "ids": [
+    "A6a-39",
+    "A8b-28"
+   ],
+   "why": "the same outdated remark about README.md stands in tracker row 11.8 (A6a-39) and row 16.6 (A8b-28, with two more rows)"
+  },
+  {
+   "ids": [
+    "A7a-17",
+    "A1b-28"
+   ],
+   "why": "the song-name half of A1b-28 (author and title without diacritics in the palette) is an instance of A7a-17; its other half (raw link markup in a search snippet) belongs with A12-02 / A1a-01"
+  },
+  {
+   "ids": [
+    "A9a-01",
+    "A13-01"
+   ],
+   "why": "same cause and the same one-line cure (index.css:210): where no virtual list interferes the new page glides from the old offset to the top for about a second. BY HAND: fold into A9a-01 if that entry is written around the cause"
+  },
+  {
+   "ids": [
+    "A13-04",
+    "A9a-08"
+   ],
+   "why": "the same behaviour (Back with a full-screen layer open leaves the page); A9a-08 is filed as an idea, A13-04 as a defect and names A9a-08 itself. BY HAND: settle the kind, then merge into A13-04"
+  },
+  {
+   "ids": [
+    "A9d-03",
+    "A9d-02",
+    "A1b-25"
+   ],
+   "why": "R2 neighbours: A9d-02 (uses of the old name --c-convo) and A1b-25 (ShareCard.tsx:159 shares one line with A9d-03 and adds shadow-2xl and the black backdrop)"
+  },
+  {
+   "ids": [
+    "A9b-10",
+    "A9b-11"
+   ],
+   "why": "counts in selected chips and tabs that miss 4.5:1 for another reason (tint on tint, --faint on --accent-soft; ui.tsx:283) — not opacity"
+  },
+  {
+   "ids": [
+    "A9b-23",
+    "A11-17",
+    "A13-11"
+   ],
+   "why": "the cut-off talk toolbar of A9b-23 (36 px with text-spacing overrides) has the same cause as A11-17 / A13-11 (the find button 7–8 px outside the pill at 375 px without any override): the segment select cannot shrink (LecturePage.tsx sticky toolbar)"
+  },
+  {
+   "ids": [
+    "A5b-29",
+    "A3a-05"
+   ],
+   "why": "the lens half of A5b-29 (/knowledge/time ignores the time lens without a word) is one of the eleven places of A3a-05; its 1977 half is its own; A5b-29 itself says both stand as limits in row 14.11"
+  },
+  {
+   "ids": [
+    "A9c-17",
+    "A15-01",
+    "A9c-09"
+   ],
+   "why": "no chunk groups in two builds: the plain build (A9c-17: 155 files, 30 one-icon chunks, repository vite.config.ts) and the published one (A15-01: 261 files, 93 under 1 KB, the published project's vite.config.ts) — the same kind of cure in two different files; A9c-09 is the weight of the shell itself"
+  },
+  {
+   "ids": [
+    "A9c-10",
+    "A4b-25"
+   ],
+   "why": "both about the cost of /meaning: its size and the uncompressed .bin files (A9c-10) against the sentence 'the first search downloads about 3.0 MB, once' when the download starts on opening the page (A4b-25)"
+  },
+  {
+   "ids": [
+    "A9a-32",
+    "A9b-31",
+    "A9b-08"
+   ],
+   "why": "A9b-08 is the defect (focus on <body> and no announcement after navigation); A9a-32 and the second half of A9b-31 are the ideas that answer it"
+  },
+  {
+   "ids": [
+    "A9b-30",
+    "A11-24"
+   ],
+   "why": "two ideas for the tests that overlap in one point (axe-core on the smoke addresses); A11-24 also asks for a slow CPU and other browsers"
+  },
+  {
+   "ids": [
+    "A5a-27",
+    "A10e-16",
+    "A10e-14"
+   ],
+   "why": "A5a-27 proposes a review table in the app's own database; A10e-16 argues against exactly that and for the upstream ledger format; A10e-14 would show the upstream decisions. BY HAND: the owner should choose one shape"
+  },
+  {
+   "ids": [
+    "A8b-26",
+    "A10e-20"
+   ],
+   "why": "two ideas that both move data from GitHub to a private object store behind the proxy — A8b-26 for the lock (all reader data), A10e-20 for growth (the two mirrors, with figures for decision 10); one owner decision"
+  },
+  {
+   "ids": [
+    "A6a-31",
+    "A10c-26",
+    "A6a-03"
+   ],
+   "why": "two ideas for /whats-new that both start from the unread changelog_stage4.json (the cause of A6a-03): one merged timeline (A6a-31), a 'data health' block (A10c-26)"
+  },
+  {
+   "ids": [
+    "A7a-28",
+    "A10b-05"
+   ],
+   "why": "the same missing link (verse → the song that sings it; canon.json, 1,141 verse ids), filed once as an idea (A7a-28) and once as not-connected (A10b-05). BY HAND: settle the kind, then merge"
+  },
+  {
+   "ids": [
+    "A7a-29",
+    "A7a-32"
+   ],
+   "why": "A7a-29 is the idea that would use the first-line shards whose non-use is A7a-32"
+  },
+  {
+   "ids": [
+    "A9a-24",
+    "O-07"
+   ],
+   "why": "same file (public/manifest.webmanifest), different faults: colours that belong to no theme and the shortcut name 'My reading' (A9a-24) against categories and shortcut names that tell a visitor what is inside (O-07)"
+  },
+  {
+   "ids": [
+    "A6a-19",
+    "A2b-30"
+   ],
+   "why": "same pattern in two places: a route parameter with an encoded '../' becomes part of a file path (source browser, person page); A6a-19 adds that the page then vouches for an AI-written file as 'Source file · shown unaltered'"
+  },
+  {
+   "ids": [
+    "A6a-17",
+    "A1b-04"
+   ],
+   "why": "same pattern in two places: a query in another script folds to an empty string and the whole list is shown (coverage lists; dictionary and śloka index)"
+  },
+  {
+   "ids": [
+    "A7b-32",
+    "A8b-06"
+   ],
+   "why": "both about the privacy sentences shown to readers: what the database keeps (A7b-32) and the hosting's statistics script (A8b-06) — different facts, one text to rewrite"
+  },
+  {
+   "ids": [
+    "A5a-07",
+    "A4a-07"
+   ],
+   "why": "everyday spellings (Krishna, Vrindavan, Chaitanya) are not matched — in the concept search (A5a-07, aliases already in the data) and in the site search (A4a-07, Pagefind); different components"
+  },
+  {
+   "ids": [
+    "A6a-24",
+    "A7a-35"
+   ],
+   "why": "the same link (the stage 4 marker's 'Status' / 'File and status', pipeline/embeds.tsx:106): 17 px high on a phone (A6a-24) and no focus ring (in A7a-35, merged into A9b-06)"
+  }
+ ],
+ "contradictions": [
+  {
+   "ids": [
+    "A10b-22",
+    "A7a-21",
+    "A7a-10"
+   ],
+   "what": "A10b-22 says /songs has only 'A–Z by title' and proposes a 'By first line' tab; A7a-21 and A7a-10 show that a 'By title / By first line' order already exists (/songs?by=az&sort=first)"
+  },
+  {
+   "ids": [
+    "A8a-11",
+    "A7b-14"
+   ],
+   "what": "A8a-11 says the highlights table has limits (migration 0002); A7b-14 says four highlights columns (anchor, prefix, suffix, title) have none (A7b-42: path ≤ 500 only)"
+  },
+  {
+   "ids": [
+    "A5b-10",
+    "A9a-02",
+    "A9d-13"
+   ],
+   "what": "A5b-10 counts 'Questions' → 'Questions the teachings answer' as a breach of the names rule; A9a-02 and A9d-13 say DESIGN_RULES allows exactly this pair by ruling"
+  },
+  {
+   "ids": [
+    "A10b-16",
+    "A2a-18"
+   ],
+   "what": "the total of /qa: 14,549 in A10b-16 and A10b-38, 14,551 in A2a-18, A2a-22 and A2a-24 (public/index/qa/index.json at the reviewed commit says 14,551)"
+  },
+  {
+   "ids": [
+    "A5b-16",
+    "A5b-22"
+   ],
+   "what": "A5b-16 gives as the model 'as the Question atlas does to the pixel'; A5b-22 (same reviewer) measures that the Question atlas returns about 4,500 px off after Back"
+  },
+  {
+   "ids": [
+    "A2a-01",
+    "A9a-01",
+    "A5b-22"
+   ],
+   "what": "A2a-01 and A9a-01 name the scrollToFn of AskedList.tsx:190 as the cure that already exists; A5b-22 measures that this very list still comes back at the wrong place after Back"
+  }
+ ],
+ "severity_questions": [
+  {
+   "id": "A15-09",
+   "suggest": "high",
+   "why": "one reader's private highlights and notes are written into another reader's account (shown by a run); A7b-11 graded the same fault high; by the strict wording of the scale (privacy breached) it could even be critical"
+  },
+  {
+   "id": "A4a-03",
+   "suggest": "low",
+   "why": "wording of one sentence under a button; two of the three reviewers who found it graded it low"
+  },
+  {
+   "id": "A3a-10",
+   "suggest": "low",
+   "why": "the project's own rule R12, not a WCAG AA failure (the year buttons are 27×24 px); the new row 3.2 and HANDOFF §7 item 8 list the year buttons and chips as not done; the second reviewer (A9a-37) graded it low"
+  }
+ ],
+ "not_a_defect": [
+  {
+   "id": "A8a-13",
+   "why": "tracker row 16.3 and HANDOFF.md:234 already list the fault as open; the finding adds the cause (0003_access.sql:150 writes note = p_note, AdminAccessPage.tsx:235 passes none) — gap matrix"
+  },
+  {
+   "id": "A5b-11",
+   "why": "says itself that the tracker lists this as open and that it is 'a gap, not a new defect'"
+  },
+  {
+   "id": "A2b-08",
+   "why": "with A5b-13, A6a-12, A2a-07, A4a-04 merged into it: HANDOFF (line 187 at c2ee82182) lists 'a history entry per filter-chip click (Back undoes the last filter, site-wide)' under 'Suggestions left' — honestly listed as not done"
+  }
+ ],
+ "read": {
+  "lines_of_the_list": 880,
+  "findings_opened_in_full": 313
+ }
+}
