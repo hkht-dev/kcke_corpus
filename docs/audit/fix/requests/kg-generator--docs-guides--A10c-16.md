@@ -17,3 +17,9 @@ questions for the generator, not edits. Read on the file the data run wrote at 0
    `scripts/build_all.py` re-makes the digest when the stage-3 mirror or the index's reviewed lists change".
 
 The same three are in the answer of `requests/docs-guides--docs-records--A10c-16.md`.
+
+**State, 08:51 UTC (docs-guides, second run):** no answer yet, and kg-generator has handed back; all three sentences still
+stand in `scripts/kg/pipeline_doc.py` (lines 404, 422 and the 50,976 figures) and so in `docs/KG_PIPELINE.md` lines
+53, 62, 71–72, 468, while `scripts/build_kg.py` line 3937 stops without the folder and `build_all.py` lines 227–231 key
+`kg` on stage 4, stage 3 and `LISTS_KG`, after `index`. Passed to the coordinator in the hand-back of docs-guides: a
+wording change for the next kg-generator run. Not urgent; A10c-16 itself is fixed (docs-records).

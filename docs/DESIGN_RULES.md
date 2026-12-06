@@ -82,7 +82,10 @@ R1–R12). Whoever adds or changes a page follows these; a rule is changed here 
   should glide asks for it (`scrollTo({ behavior: "smooth" })`). A control reached with the keyboard is scrolled clear of
   the sticky header, of a page's own sticky bar and of the phone tab bar (scroll margins on `:focus-visible`, WCAG
   2.4.11); a page that pins a bar of its own taller than about 7 rem gives its controls a larger `scroll-mt-*`. Audit
-  A9a-01, A13-01/02, A1a-21, A9b-04/05.
+  A9a-01, A13-01/02, A1a-21, A9b-04/05. With "reduce motion" nothing moves: `src/index.css` sets every transition and
+  animation to 0 s (not a short time), so a style change is in place at once and code that measures right after it
+  reads the new values; an animation still ends in its end state. A JS motion (framer-motion, a smooth `scrollTo`)
+  checks the setting itself. Never wait for `transitionend` — it does not fire for these readers.
 - **R15 print.** On paper the shell, `.no-print` and fixed layers are left out; a full-screen reading layer that is the
   text (verse focus and recitation modes) carries `.print-sheet` and prints in place; a page whose text is not from the
   BBT books names its own source with a `.print-credit` element (it replaces the closing BBT line). Audit A1a-19, A7a-14.

@@ -102,7 +102,7 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
     if (!el) return;
     // glide to nearby verses, but cut straight to far ones — animating across a whole chapter is slow and disorienting
     const far = Math.abs(el.getBoundingClientRect().top) > window.innerHeight * 3;
-    el.scrollIntoView({ behavior: far ? "instant" : behavior, block: "start" });
+    el.scrollIntoView({ behavior: far || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : behavior, block: "start" });
   }, []);
   /* The reader's own moves (the verse grid, j / k) and the time the address last changed. A change of address is
      answered a moment later (the router first puts back the place it kept for this page); a move the reader made in

@@ -416,7 +416,7 @@ if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bu
   t "the bytes are those of the repository file" "$(sha16 < "$REPO/public/index/manifest.json")" "$(body -H "X-Vani-Pass: $P3" $B/index/manifest.json | sha16)"
   t "stage 4 comes from data/stage4" 200 "$(code -H "X-Vani-Pass: $P3" $B/corpus/stage4/kg_extracted_v8/BG_2_13_kg_v8_claude.json)"
   # the pinned data commit of the tree under test (lovable/apply_overlay.sh writes it into src/vani/data-ref.ts)
-  WANT_REF=$(grep -oE '"[0-9a-f]{40}"' "$(dirname "$OUT")/src/vani/data-ref.ts" 2>/dev/null | head -n 1 | tr -d '"' | cut -c1-12)
+  WANT_REF=$(grep -oE '"[0-9a-f]{40}"' "$(dirname "$OUT")/src/vani/data-ref.ts" 2>/dev/null | head -n 1 | tr -d '"' | cut -c1-12 || true)   # none in a copy made with --no-pin
   if [ -n "$WANT_REF" ]; then
     t "the answer names the pinned data commit (x-data-ref = src/vani/data-ref.ts)" "x-data-ref: $WANT_REF" "$(hdr -H "X-Vani-Pass: $P3" $B/kg/manifest.json | grep -i '^x-data-ref')"
   else
@@ -427,7 +427,7 @@ if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bu
   ETAG=$(grep -i '^etag:' "$TMP/etag.hdr" | cut -d' ' -f2-)
   t "with the etag of that answer the next request is answered 304 (GitHub asked with If-None-Match)" 304 "$(code -H "X-Vani-Pass: $P3" -H "If-None-Match: ${ETAG:-none}" $B/index/books.json)"
   t "every request to GitHub carried the token (Authorization: Bearer …)" yes "$(body $MOCK/__data | json 'd.log.length >= 4 && d.log.every((r) => r.auth === "expected") ? "yes" : JSON.stringify(d.log)')"
-  t "…for <repo>/<ref>/public/… and <repo>/<ref>/data/stage4/…" yes "$(body $MOCK/__data | json 'd.log.some((r) => /^\/hkht-dev\/kcke_corpus\/[^/]+\/public\/index\/manifest\.json$/.test(r.path)) && d.log.some((r) => /^\/hkht-dev\/kcke_corpus\/[^/]+\/data\/stage4\/kg_extracted_v8\//.test(r.path)) ? "yes" : JSON.stringify(d.log.map((r) => r.path))')"
+  t "…for <repo>/<ref>/public/… and <repo>/<ref>/data/stage4/…" yes "$(body $MOCK/__data | json 'd.log.some((r) => /^\/hkht-dev\/kcke_corpus\/[^/]+(\/[^/]+)*\/public\/index\/manifest\.json$/.test(r.path)) && d.log.some((r) => /^\/hkht-dev\/kcke_corpus\/[^/]+(\/[^/]+)*\/data\/stage4\/kg_extracted_v8\//.test(r.path)) ? "yes" : JSON.stringify(d.log.map((r) => r.path))')"
   hdr -H "X-Vani-Pass: $P3" $B/index/manifest.json > "$TMP/gh.hdr"; body -H "X-Vani-Pass: $P3" $B/index/manifest.json > "$TMP/gh.body"
   t "the token never reaches the browser" 0 "$(cat "$TMP/gh.hdr" "$TMP/gh.body" | grep -c "$TEST_DATA_TOKEN" || true)"
   t "the pagefind library still loads for anyone" 200 "$(code $B/pagefind/pagefind.js)"

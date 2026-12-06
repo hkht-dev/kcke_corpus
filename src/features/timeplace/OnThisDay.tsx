@@ -107,7 +107,7 @@ export function OnThisDay({ limit = 4, md, className }: { limit?: number; md?: s
           {picks.map((p, i) => (
             <motion.li key={p.date} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05, duration: 0.3 }}>
               <Link to={to.day(p.date)} className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-raised/70">
-                <span className="w-12 shrink-0 font-display text-lg font-semibold tabular-nums text-accent">{p.year}</span>
+                <span className="w-12 shrink-0 font-display text-lg font-semibold tabular-nums text-ink">{p.year}</span>
                 {LANES[p.lane]
                   ? <span className="grid size-7 shrink-0 place-items-center rounded-lg" style={{ background: `color-mix(in srgb, var(${LANES[p.lane].cssVar}) 16%, transparent)`, color: `var(${LANES[p.lane].cssVar})` }}><LaneIcon lane={p.lane} className="size-3.5" /></span>
                   : <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-raised text-muted"><LaneIcon lane={p.lane} className="size-3.5" /></span>}

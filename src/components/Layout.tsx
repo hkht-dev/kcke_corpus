@@ -1,6 +1,5 @@
 import { Suspense, useEffect, useState } from "react";
 import { Outlet, ScrollRestoration, useLocation } from "react-router-dom";
-import { MotionConfig } from "framer-motion";
 import { Menu, Search, WifiOff } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { usePrefs, useUi } from "@/lib/store";
@@ -26,9 +25,14 @@ import { useKeepPlace } from "./shell/place";
 import { handOver } from "./shell/handover";
 import { useChromeAway } from "./shell/away";
 import { useOnline } from "./shell/online";
+import { followReducedMotion } from "./shell/motion";
 
 /** Said (and shown as a tooltip) while the device is offline. Nothing about what the library holds (CLAUDE.md rule 3). */
 const OFFLINE = "Offline — showing what is kept on this device";
+
+// The pages that animate with framer-motion follow the reader's "reduce motion" setting; the library is fetched here only
+// for a reader who asked for less motion, not on every page (shell/motion, A9c-09). Started as the site starts.
+followReducedMotion();
 
 // The stored theme is applied, and stale-chunk recovery switched on, when the app starts (src/App.tsx): this layout is
 // part of the site that loads only once the access gate has let the reader in (components/Site.tsx).
@@ -62,8 +66,6 @@ export function Layout() {
     el.focus({ preventScroll: true }); el.scrollIntoView({ block: "start" });
   };
   return (
-    // Every motion of the pages (framer-motion) follows the reader's "reduce motion" setting: slides and lifts become fades.
-    <MotionConfig reducedMotion="user">
     <div className="flex min-h-dvh flex-col bg-bg pb-[var(--tabbar-h)] text-ink">
       <a href="#content" onClick={skip} data-shell="skip"
         className="btn btn-primary sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-3 focus-visible:top-3 focus-visible:z-[90] focus-visible:inline-flex focus-visible:h-10 focus-visible:px-4">
@@ -122,6 +124,5 @@ export function Layout() {
       <div data-above-tabbar className="contents"><JourneyBar /></div>
       <ScrollRestoration getKey={(l) => (l.key === "default" ? l.pathname + l.search : l.key)} />
     </div>
-    </MotionConfig>
   );
 }

@@ -148,7 +148,7 @@ function newsRules(t) {
   };
   for (const e of [...L3, ...L4]) for (const [folder, n] of Object.entries(e.byFolder ?? {})) for (const kind of ["added", "changed", "removed"]) {
     const k = `entry.${kind}.${folder}`; const prev = E[k];
-    E[k] = (entry) => (byKey.get(entry) === e ? n : typeof prev === "function" ? prev(entry) : null);
+    E[k] = (entry) => (byKey.get(entry) === e ? (n?.[kind] ?? 0) : typeof prev === "function" ? prev(entry) : null);
   }
   const T = {
     "texts.syncedAt": L3[0]?.syncedAt ?? m.generatedAt, "texts.syncedAt.time": L3[0]?.syncedAt, "texts.commit": L3[0]?.commit || m.source.commit,
@@ -381,6 +381,10 @@ export default [
       const optional = [["public/index/figures.json", "/index/figures.json", m.counts.songs !== undefined], ["public/index/unresolved.json", "/index/unresolved.json", m.counts.songs !== undefined],
         ["public/index/source_notes.json", "/index/source_notes.json", m.counts.songs !== undefined],
         ["public/kg/review_critical.json", "/kg/review_critical.json", !!review?.critical?.file]];
+      // the full record of a sync (index/changes/…): shown when a change-log entry names one (its detail), with the newest as the example
+      const detail = [...(readJSON("public/index/changelog.json") ?? []), ...(readJSON("public/index/changelog_stage4.json") ?? [])]
+        .filter((e) => e?.detail).sort((a, b) => String(b.syncedAt).localeCompare(String(a.syncedAt)))[0]?.detail;
+      optional.push([`public/index/${detail}`, "/index/changes/{mirror}-{time}.json", !!detail]);
       const there = optional.filter(([, , on]) => on).map(([, p]) => p);
       await until(async () => { const p = await page.locator("main [data-path]").evaluateAll((els) => els.map((e) => e.getAttribute("data-path"))); return p.includes("/kg/manifest.json") && there.every((x) => p.includes(x)); }, `the cards${there.length ? ` of ${there.join(", ")}` : ""}`, { timeout: 10_000 });
       const paths = await page.locator("main [data-path]").evaluateAll((els) => els.map((e) => e.getAttribute("data-path")));

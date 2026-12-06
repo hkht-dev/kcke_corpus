@@ -27,6 +27,8 @@ export interface Prepared {
   alt: Record<string, string>;
   /** what the searches are given: the words and their everyday spellings */
   query: string;
+  /** each matched word as the reader typed it (for saying which words count, in the reader's own spelling) */
+  typed: Record<string, string>;
   /** the words set aside, as typed (each once) */
   setAside: string[];
   /** the question was typed in Devanagari and is read as IAST */
@@ -41,6 +43,7 @@ export function prepare(question: string): Prepared {
   const plan = planQuery(typed);
   const out: string[] = [];
   const alt: Record<string, string> = {};
+  const typedAs: Record<string, string> = {};
   const setAside: string[] = [];
   for (const { word, typed: as } of wordsAsTyped(plan.primary)) {
     const t = textsForm(word);
@@ -50,9 +53,10 @@ export function prepare(question: string): Prepared {
     }
     if (out.includes(t)) continue;
     out.push(t);
+    typedAs[t] = as;
     const e = everydayOf(t);
     const ew = e ? words(e)[0] : undefined;
     if (ew && ew !== t) alt[t] = ew;
   }
-  return { words: out, alt, query: [...out, ...Object.values(alt)].join(" "), setAside, transliterated: plan.transliterated };
+  return { words: out, alt, query: [...out, ...Object.values(alt)].join(" "), typed: typedAs, setAside, transliterated: plan.transliterated };
 }

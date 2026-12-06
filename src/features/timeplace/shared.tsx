@@ -298,13 +298,31 @@ export function LaneIcon({ lane, className }: { lane: number; className?: string
 /* ------------------------------------------------------------------ theme colours for canvas / WebGL */
 export interface ThemeColors { bg: string; surface: string; raised: string; ink: string; muted: string; faint: string; line: string; accent: string; accentSoft: string; accentInk: string; verses: string; lectures: string; letters: string; books: string; convo: string; chart1: string; chart2: string; chart3: string; dark: boolean }
 const VARS: [keyof ThemeColors, string][] = [["bg", "--bg"], ["surface", "--surface"], ["raised", "--raised"], ["ink", "--ink"], ["muted", "--muted"], ["faint", "--faint"], ["line", "--line"], ["accent", "--accent"], ["accentSoft", "--accent-soft"], ["accentInk", "--accent-ink"], ["verses", "--c-verses"], ["lectures", "--c-lectures"], ["letters", "--c-letters"], ["books", "--c-books"], ["convo", "--c-convo"], ["chart1", "--chart-1"], ["chart2", "--chart-2"], ["chart3", "--chart-3"]];
+const FORCED = "(forced-colors: active)";
+const isForced = () => typeof matchMedia === "function" && matchMedia(FORCED).matches;
+/** A CSS system colour (Canvas, CanvasText, GrayText, Highlight …) as "#rrggbb": under forced colours (a Windows contrast
+ *  theme) it resolves to the reader's palette. A canvas is never adjusted by the browser, so the timeline paints with these. */
+function systemHex(name: string) {
+  const e = document.createElement("i"); e.style.color = name; e.style.display = "none";
+  document.body.append(e); const c = getComputedStyle(e).color; e.remove();
+  const m = c.match(/\d+(\.\d+)?/g);
+  return m && m.length >= 3 ? `#${m.slice(0, 3).map((v) => Math.round(+v).toString(16).padStart(2, "0")).join("")}` : "#888888";
+}
 function readColors(): ThemeColors {
   const cs = getComputedStyle(document.documentElement);
   const o = { dark: document.documentElement.classList.contains("dark") } as ThemeColors;
   for (const [k, v] of VARS) (o as unknown as Record<string, string>)[k] = cs.getPropertyValue(v).trim() || "#888888";
+  if (isForced() && document.body) {
+    // the contrast theme's colours for ground, ink, lines and the selection; the collection colours keep their hue (A9b-18)
+    const canvas = systemHex("Canvas"), text = systemHex("CanvasText"), gray = systemHex("GrayText");
+    Object.assign(o, { bg: canvas, surface: canvas, raised: canvas, ink: text, muted: text, faint: gray, line: gray,
+      accent: systemHex("Highlight"), accentSoft: canvas, accentInk: systemHex("HighlightText") });
+    const rgb = rgbOf(canvas); o.dark = rgb ? (rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114) / 1000 < 128 : o.dark;
+  }
   return o;
 }
-/** Live theme tokens as concrete colour strings (re-read whenever the theme class on <html> changes). */
+/** Live theme tokens as concrete colour strings (re-read whenever the theme class on <html> changes, or a contrast
+ *  theme of the system is switched on or off). */
 export function useThemeColors(): ThemeColors {
   const [c, setC] = useState(readColors);
   useEffect(() => {
@@ -312,7 +330,9 @@ export function useThemeColors(): ThemeColors {
     update();
     const mo = new MutationObserver(update);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style"] });
-    return () => mo.disconnect();
+    const mq = typeof matchMedia === "function" ? matchMedia(FORCED) : null;
+    mq?.addEventListener("change", update);
+    return () => { mo.disconnect(); mq?.removeEventListener("change", update); };
   }, []);
   return c;
 }

@@ -98,3 +98,25 @@ builder has handed back; the numbers there will be these, give or take the label
       meaning covers all years and the lens does not narrow it (A13-25).
   (c) §12: splitting the first query's files so that the first answer needs less than 1 MB (roadmap U4) is deferred,
       with the plan in `sem--search--U4.md`.
+
+**Answer from docs-records (second run), 6 Dec 2026, 08:48 UTC.** The notes already carry items 1–10 and the three
+additions of 07:53 (applied while this request waited). Checked here against `public/index/sem/manifest.json` of the
+data run for release 15 (built 08:25:21Z): rail 880 files (v 554, t 130, l 188, b 8) for 31,085 works, 16,064,473
+bytes, largest 89,188 (`rail/t/7606.json`); folder 1,167 files, 39.8 MB; manifest list 286 files; 21 neighbour files;
+first query 4,940,985 / 3,010,579 bytes; `counts.on_map` 51,706; thin units 205, heading units 18, not-target 1;
+the eval table of §6.1 and the citation figures (4.6 / 1.6 / 9.9 %) equal `eval`. One sentence of §12 corrected
+("is rewritten by the coordinator's run" → was rewritten at 08:19–08:25; the figures are of that set).
+
+**Answer from docs-guides (second run), 6 Dec 2026, 08:51 UTC — done.** Items 1–10 and the three additions of 07:53 are in
+`docs/SEM_NOTES.md` (§2, §3.1–3.5, §4.6–4.7, §6, §8–§12). Checked again by program against `public/index/sem` (the set
+of 08:25:21Z) and its files, beyond the figures docs-records lists above: the folder and gzip sizes of §8 (manifest
+48,638 / 17,883; `labels.json` 1,299,020 / 214,609; `leads.json` 200,792 / 70,311; map files 298,335 / 241,510;
+postings 36,492–107,371, median 55 kB; largest neighbour file 149,526 / 127,515; rails median 17.7 kB / 6.8 kB gzip,
+largest 89,188 / 25,764); §6.3 (18 better, 4 worse, 38 equal, 18 of them both 0; every P-number quoted equals
+`per_query`); §4.7 and §10 against `model.map`, `model.clusters`, `model.neighbours` (rules, `shards`: 21);
+the generator's constants (`MODEL_MIN_COVER` 0.004, `NB_SHARD_UNITS` 2500, `--threads` 3, `--model-dir` /
+`SEM_MODEL_DIR`, `rail_pick`), `validate_sem.py` (160 kB), `build_all.py` (`LISTS_SEM`, after `index`,
+`SEM_NEEDS`), the sync workflow (pinned packages, `validate_sem.py --current`), and the page code (`COVER_FLOOR`,
+idle 1.5 s / 300 ms, `MARK_MAX` 160, prefixes 96/48/24, 12 s, `arrange` 0.9, excerpt 5 / 360 / 520, `<Page wide>`).
+§8's code sizes are the same to the byte in release 15's build of 08:45 (said so in the notes). Not re-checked: the
+1,606 twin skips (a log line of sem's scratch run, not in the manifest).

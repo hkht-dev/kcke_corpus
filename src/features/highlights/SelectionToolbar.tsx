@@ -222,7 +222,7 @@ function Highlights() {
       if (!h) return;
       const box = h.kind === "kg" ? document.querySelector<HTMLElement>(KG_SEL) : null;
       if (box) {
-        box.scrollIntoView({ block: "center", behavior: "smooth" });
+        box.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
         const closed = box.querySelector("button[aria-expanded]")?.getAttribute("aria-expanded") === "false";
         say(closed ? "This study note is in the knowledge layer box — open “Study notes” to see it marked."
           : "This study note is not in the part of the knowledge layer box shown now: it may be under another of its tabs, or its words have changed.");
