@@ -48,9 +48,7 @@ const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 /** Faults axe finds today, each reported to the owner of the file — they do not fail the flow, any other one does;
  *  an entry no longer seen is named in the flow's warnings, so that it can be taken out. */
 const AXE_KNOWN = [
-  { state: "palette", rule: "aria-required-children", why: "requests/palette--qa-flows--A11-24.md (a role=status inside the listbox)" },
-  { state: "palette", rule: "color-contrast", why: "requests/palette--qa-flows--A11-24.md (text-faint on the chosen row, 4.36:1 in dark)" },
-  { state: "palette", rule: "label-content-name-mismatch", wide: true, why: "requests/palette--qa-flows--A11-24.md (Close shows “Esc” on a wide screen)" },
+  // none today: the palette's three (requests/palette--qa-flows--A11-24.md) were mended on 6 Dec 2026 and are guarded now
 ];
 /** axe's serious and critical faults inside `scope` (a CSS selector), in the themes given: ["rule", "theme", count, first node]. */
 async function axeFaults(page, scope, themes) {

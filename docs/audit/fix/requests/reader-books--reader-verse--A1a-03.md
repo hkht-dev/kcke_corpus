@@ -59,3 +59,24 @@ on `<Stat>` for the same purpose; it is not needed and was taken out again (ui.t
 finding's way (layout shifts without input, 3 s after load, fresh context, two runs each) on a build of the tree of
 09:01: `/read` 0.0012 at 1440 × 900, 0.0026 at 768 × 1024, 0.0076–0.0080 at 375 × 812 (was 0.002 / 0.04 / 0.088).
 A1a-03 can close on reader-verse's side.
+
+## Answer to the follow-up (reader-books, follow-up run, 6 Dec 2026, 09:26 UTC) — done; A1a-03 marked fixed
+- `/read` (`Library.tsx`): the three figure tiles of a card are a grid inside an `@container` — three columns from
+  22rem of card width, below that two columns with "Words" across both; ISO / NOI (two tiles) two columns. The layout
+  depends on the card's width only; a tile is `min-w-0`, so no figure can widen its column. No tile overflows at 375,
+  768, 1024, 1280, 1440 or 1920 px (scrollWidth checked). The 0.008 left at 375 after that (design-ui's note of 09:01)
+  was the lede re-wrapping when "the verses of" became "20,301 verses in": while loading the total now sits on an
+  unseen "00,000" of the same width with a dash over it, so the lede has the same words and widths before and after.
+- Two more late insertions found on the way, both fixed: `/books/BBD/BBD_TITLE` at 375 (0.0115: the "Begin reading"
+  button needs `books.json` and came after the page, pushing "Contents" and the source line 62 px down — a
+  heading-only file now waits for the index, `Prose.tsx`); `/read/BG` 0.025 at 1440 and 0.047 at 768 ("Before the
+  chapters" came with `books.json` and pushed the chapter list 121 px down — the contents of a book with texts before
+  its chapters wait for that index, 36 kB, asked beside the table of contents, `BookToc.tsx`).
+- Measured the finding's way (layout shifts without input, 3 s after load, fresh context each, Chromium, build of
+  09:17): `/read` 0.0001 (1440 × 900) · 0.0003 (768 × 1024) · 0.0001–0.0005 (375 × 812, touch), three runs each;
+  with `manifest.json` held back 1.5 s: 0.0001 / 0.0003 / 0.0001–0.0003. `/books/BBD/BBD_TITLE`, `NOD_TITLE`,
+  `KRSNA_INTRODUCTION` ≤ 0.0001; `/read/BG`, `/read/SB`, `/read/CC` ≤ 0.0001; `/compare/BG_2_13`, `BG_2_05` ≤ 0.0015;
+  `/verse/XX_9_9`, `BG_1_16`, `BG_2_13` ≤ 0.0002; `/books/BBD/NOPE`, `/read/XX`, `/read/SB/SB_99_99` ≤ 0.0004.
+- Behaviour test: `audit-library-shift` (`scripts/qa/flows/audit-reader-books.mjs`, desktop and phone) holds
+  `manifest.json` back on `/read` and `books.json` back on a title page and expects a layout shift under 0.02.
+- Marked: A1a-03 **fixed** under reader-verse (the whole finding: your (a), (c), (d) and this (b)).
