@@ -135,7 +135,12 @@ export default function SemPage() {
     const items = Array.from(listRef.current?.querySelectorAll<HTMLAnchorElement>("a[data-hit]") ?? []);
     const i = items.indexOf(document.activeElement as HTMLAnchorElement);
     if (i < 0) return;
-    if (e.key === "ArrowDown") { e.preventDefault(); if (i === items.length - 1 && run.status === "ready" && shown < run.res.hits.length) setShown((s) => s + STEP); focusItem(i + 1); }
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      // at the last passage shown: show the next ten and move on once they are drawn
+      if (i === items.length - 1 && run.status === "ready" && shown < run.res.hits.length) { setShown((s) => s + STEP); setTimeout(() => focusItem(i + 1), 0); }
+      else focusItem(i + 1);
+    }
     else if (e.key === "ArrowUp") { e.preventDefault(); focusItem(i - 1); }
     else if (e.key === "Escape") { e.preventDefault(); inputRef.current?.focus(); }
   };
@@ -187,14 +192,16 @@ export default function SemPage() {
         which is better for exact words, names and phrases.
       </p>
 
-      <div role="group" aria-label="Collections" className="scrollbar-thin -mx-1 mt-3 flex gap-1.5 overflow-x-auto px-1 pb-0.5">
-        <button type="button" aria-pressed={!kinds.length} onClick={() => setKinds([])} className={chip(!kinds.length)} data-kind-chip="all">All</button>
-        {KINDS.map((k) => (
-          <button key={k} type="button" aria-pressed={kinds.includes(k)} onClick={() => toggleKind(k)} className={chip(kinds.includes(k))} data-kind-chip={k}>
-            <span aria-hidden className={cn("size-2 rounded-full", KIND_META[k].dot)} />{KIND_META[k].plural}
-          </button>
-        ))}
-      </div>
+      {(urlQ || !like) && (
+        <div role="group" aria-label="Collections" className="scrollbar-thin -mx-1 mt-3 flex gap-1.5 overflow-x-auto px-1 pb-0.5">
+          <button type="button" aria-pressed={!kinds.length} onClick={() => setKinds([])} className={chip(!kinds.length)} data-kind-chip="all">All</button>
+          {KINDS.map((k) => (
+            <button key={k} type="button" aria-pressed={kinds.includes(k)} onClick={() => toggleKind(k)} className={chip(kinds.includes(k))} data-kind-chip={k}>
+              <span aria-hidden className={cn("size-2 rounded-full", KIND_META[k].dot)} />{KIND_META[k].plural}
+            </button>
+          ))}
+        </div>
+      )}
 
       <section aria-label="Passages" className="mt-6 min-h-[50dvh]">
         {!urlQ && like && <Like like={like} />}

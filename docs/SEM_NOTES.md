@@ -61,7 +61,8 @@ as the scheduled sync, is not blocked; see §3.5).
     SEM_WORK=/scratch/semwork python3 scripts/build_all.py --only sem   # the same through build_all (records its state)
 
 The generator writes into `<out>.tmp`, runs the tests and the validator there, and only then swaps the folder into
-place; a failed run leaves the old files untouched. It re-runs itself with `PYTHONHASHSEED=0` and caps the numeric
+place; a failed run leaves the old files untouched. **While it runs, `public/index/sem.tmp/` exists: do not commit it**
+(a save of the tree during the build of 5 Dec 2026 caught it once; `public/index/sem.tmp/` belongs in `.gitignore`). It re-runs itself with `PYTHONHASHSEED=0` and caps the numeric
 libraries at `--threads`. Peak memory 3.1 GB (measured).
 
 Times on this machine (4 cores, 3 threads used, 15 GB), measured on a build from nothing (empty `--work`, 5 Dec 2026):
@@ -340,12 +341,17 @@ Measured in Chrome (Playwright, local QA server, this machine, 5 Dec 2026):
 
 | What | Time |
 |---|---|
-| Scoring a query (all 52,821 units, both halves, top 50), as shown on the page | 5–24 ms over 15 queries (the first ones of a visit are the slower) |
-| Enter → results on screen, index already loaded (incl. fetching new postings files locally) | 80–190 ms |
-| A link with `?q=` on a fresh profile → results on screen (download of 5.4 MB from a local server, decoding, first search) | ≈ 1.0 s; first excerpt ≈ 1.0 s |
+| Scoring a query (all 52,821 units, both halves, top 50), as shown on the page | 5–28 ms over about 30 queries (the first ones of a visit are the slower) |
+| Enter → results on screen, index already loaded (incl. fetching new postings files locally) | 70–190 ms |
+| A link with `?q=` on a fresh profile → results on screen (download of 5.4 MB from a local server, decoding, first search) | 0.5–1.0 s; first excerpt 20–50 ms later |
 | Opening `/meaning` → all first-query files in | 0.8–1.3 s (local server; on a real network add ≈ 3 MB of transfer) |
+| The rail alone (`?like=`) | requests exactly `manifest.json`, `labels.json` and one `nb/NN.bin` |
 
-Browser checks passed (scripts kept out of the repo; the list is what a behaviour flow should check, §12): heading;
+The behaviour flow `6.4-meaning` (`scripts/qa/flows/discover.mjs`; `node scripts/qa/flows.mjs --only 6.4 [--mobile]`)
+checks the main path on desktop and phone: a thought that never names Jagāi and Mādhāi finds them among the first five
+passages, the ranking time, ten passages with one marked sentence, the Letters chip, "More like this", back. It skips
+itself when `public/index/sem/manifest.json` is missing. The full browser check of 5 Dec 2026 (a scratch script)
+passed: heading;
 focus in the box; six example thoughts; the honest line; "How this works" with the manifest's numbers; `?q=` in the
 address; 10 cards, then "Show 10 more"; closest sentences with exactly one marked; ↓ from the box to the first card,
 ↓/↑ between cards, Esc back; back/forward restore the thought and its results; the Letters chip keeps letters only;
@@ -399,11 +405,13 @@ test: 508 passages (500 random + 8 hard strings), 175,073 tokens, identical.
 
 ## 12. Status, weak spots, next
 
-Done (5 December 2026): everything in §2, the data in `public/index/sem/` (generated through `build_all.py --only sem`,
-validated with `validate_sem.py --current`), the route, the browser checks of §9. Outside `src/features/sem` and
-`scripts/sem`: one import + spread in `src/components/Site.tsx` (where the app lists its pages), one `sem` entry (and
-its line in the docstring table) in `scripts/build_all.py`, `/meaning` in the route list of `scripts/qa/smoke.mjs`
-(the coordinator made it conditional on `public/index/sem/manifest.json`).
+Done (5–6 December 2026): everything in §2, the data in `public/index/sem/` (generated through
+`SEM_WORK=… build_all.py --only sem` at 23:57 UTC, validated with `validate_sem.py --current`; `build_state.json` records
+it), the route, the browser checks of §9, smoke (`/meaning`, three themes, desktop and phone: 6/6) and the flow
+`6.4-meaning` (desktop and phone: pass). Outside `src/features/sem` and `scripts/sem`: one import + spread in
+`src/components/Site.tsx` (where the app lists its pages), one `sem` entry (and its line in the docstring table) in
+`scripts/build_all.py`, `/meaning` in the route list of `scripts/qa/smoke.mjs` (the coordinator made it conditional on
+`public/index/sem/manifest.json`), the flow `6.4-meaning` in `scripts/qa/flows/discover.mjs`.
 
 Weak spots known now:
 
@@ -418,7 +426,7 @@ Next, in order of value:
 
 1. Mount `<CloseInMeaning/>` on the reading pages and add `/meaning` to the menus (coordinator; the menu only once the
    data is published).
-2. A behaviour flow for `/meaning` in `scripts/qa/flows/discover.mjs` (row 6.4), checking what §9 lists.
+2. Widen the flow `6.4-meaning` to the rest of §9's list (keyboard ↑/↓, unknown words, empty states, the rail).
 3. A map page from `map.bin` / `cluster.bin` / `clusters.json` (data ready; labels to be shown as "frequent words").
 4. Letters: let the page lean on the word half when the query holds a name or a date, or fuse per collection.
 5. Decide the sync caveat (§3.5).

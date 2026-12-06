@@ -154,20 +154,20 @@ flagged changes only.
 
 ## 5. What is live now
 
-**Release 9**, published 23:45 UTC, 5–6 Dec 2026 — Lovable deployment `bb8ce239-5de2-511e-a7e4-c766d806a002`.
-- v-atlas `3ca660d` ← app `hkht-dev/kcke_corpus@cb5f7f6`, data pinned at `d126d23`.
-- Release run (`scripts/ops/wait_and_release.sh` → `scripts/release/release.sh`): type-check, build, smoke 76/76, **behaviour tests 48/48 (the first release that ran them)**, server lock 56/56, browser lock 35/35 + 7/7, 4 min 39 s.
+**Release 10**, published 23:58:39 UTC, 5–6 Dec 2026 — Lovable deployment `51c79dc5-f193-5b33-a9aa-19028b3e942b`.
+- v-atlas `56829aa` ← app `hkht-dev/kcke_corpus@31d5f82`, data pinned at `d126d23`.
+- Release run (`scripts/ops/wait_and_release.sh` → `scripts/release/release.sh`): type-check, build, smoke 81/81, behaviour tests 48/48, server lock 56/56, browser lock 35/35 + 7/7, 3 min 32 s (second try: the first, at 23:51, stopped at the smoke test because `/meaning` was tested before its data existed; the smoke test now tests it only once `public/index/sem/manifest.json` exists).
 - From outside after publishing (`scripts/ops/verify_live.sh`): `x-deployment-id` matches; `x-robots-tag: noindex,
   nofollow`; session endpoint `{"ok":true,"enforced":true,"ready":true,"valid":false}`; 401 on `/index`,
   `/index/stage4`, `/kg`, stage 3 and stage 4 files and the search index; `/pagefind/pagefind.js` served (library
-  code, by design). Real browser signed out (`scripts/qa/liveprobe.cjs`; 1440 and 375 px; home, a verse deep link, `/knowledge/asked`): sign-in page only, 0 data requests, 0 errors, no sideways scroll; 49 requests — 39 scripts ≈ 249 KB, 7 fonts ≈ 343 KB, CSS 37 KB.
-- New in release 9: talks, letters, people, Q&A, time and place, globe, journeys, explore, network and My Atlas finished against the design review (talk transcripts open the verses they quote); the knowledge hub, galaxy, concept and subject pages, catalogues, unit view, panel and the coverage pages finished (the stage 4 marker is one quiet line; the panel holds its place while loading); the verse page's arrow keys use the new verse's neighbours at once; the speed and meaning builders' work in progress at 23:39.
+  code, by design). Real browser signed out (`scripts/qa/liveprobe.cjs`; 1440 and 375 px; home, a verse deep link, `/knowledge/asked`): sign-in page only, 0 data requests, 0 errors, no sideways scroll; 49 requests — 39 scripts ≈ 249 KiB (38 of the gate, 238 KiB, plus Lovable's own 12 KiB script), 7 fonts ≈ 343 KiB, CSS 37 KiB: the same as release 9, because the lighter sign-in page was already live (below).
+- New in release 10: the speed builder's step (a) handed back. Its changes were already live, in progress, because savepoints commit the builders' working tree: the sign-in page without the application since release 8 (`f3d2c00`), the faster first search (0.6–0.9 s), correct search counts while loading, the ṁ/Ṁ/ṅ font faces and 44 px touch areas since release 9 (`cb5f7f6`). Added by this release: the talks builder's layout work for talks and letters (in progress), and search by meaning's page and code — reachable at `/meaning` by its address only (not in the menu), showing its "being prepared" state, because its data was generated after this release.
 - Data: stage 3 32,705 files (source `b25a86038f61`); stage 4 50,933 files (source `4dae31fe7d87`); coverage: 31,095 of
   32,705 texts have their stage 4 file (95.1 %) — verses 20,301/20,301, talks 3,854/3,854, prose 402/402, letters
   6,538/6,582 (44 waiting upstream), songs 0/1,566 (no stage 4 exists for songs).
 - Source watched until 23:32 (watch stopped at the owner's request; the next session restarts it — §3 step 7): last
   move `e08b4597e` at 22:16 (reports and registry only — no stage 3/4 change, no sync).
-- Earlier releases: 1 (19:28), 2–4 (19:40, 19:55, 20:10), 5 (21:05, `53d3f562`), 6 (21:19, `ed184634`), 7 (22:21, `170caf69`), 8 (23:17, `28d0a658`).
+- Earlier releases: 1 (19:28), 2–4 (19:40, 19:55, 20:10), 5 (21:05, `53d3f562`), 6 (21:19, `ed184634`), 7 (22:21, `170caf69`), 8 (23:17, `28d0a658`), 9 (23:45, `bb8ce239`).
 
 ## 6. Work in progress (at 23:46 UTC, 5 Dec)
 
@@ -178,7 +178,7 @@ At 21:43–21:47 every builder of the third wave stopped together on a model usa
 |---|---|---|---|
 | meaning | `scripts/sem/**`, `public/index/sem/**`, `src/features/sem/**`, `docs/SEM_NOTES.md` | Search by meaning (`/meaning`), "Close in meaning" rail, map data. Measured so far: plain word search (BM25) r@10 0.367 on 3,464 extracted questions; LSA much worse (r@10 ≤ 0.094); word2vec models trained, not yet evaluated; next: hybrids + a paraphrase test. Ships only what beats word search honestly. | 4815 |
 | time | `src/features/kg/asked/**`, `src/features/kg/time/**` | **Finished 23:15**: Themes over time (`/knowledge/time`) built and checked (34 interactions, three themes, two widths); Question atlas checked (~115 checks, every figure matches the data) and fixed (phone targets, cut bar names, Back position) — tracker 14.10, 14.11. Hub tiles for both pages asked of the knowledge builder | — |
-| perf | `src/features/{search,home,shell,songs,embed}/**`, `src/components/**`, `src/App.tsx`, `src/main.tsx`, `src/index.css`; gate files for import weight only | **Step (a) handed back 23:50** (release 10): sign-in page without the app (Lovable 98 files 430 KiB → 38 files 238 KiB gzip of scripts), first search faster, search counts correct while loading, ṁ/Ṁ/ṅ faces, 44 px touch areas (`.btn`, `.input`, breadcrumbs, authority chip). **Step (b) since 23:52:** home page deferral, review §E1 leftovers, time lens defects #1 and #3, shared Tabs/Bookmark/Embed targets, full-height loading placeholders. Suggestion for the owner: a sign-in-only Supabase client (−57 KiB on the sign-in page; gate-file change) | 4817 |
+| perf | `src/features/{search,home,shell,songs,embed}/**`, `src/components/**`, `src/App.tsx`, `src/main.tsx`, `src/index.css`; gate files for import weight only | **Step (a) handed back 23:50** (live in progress since releases 8–9; confirmed in release 10): sign-in page without the app (Lovable 98 files 430 KiB → 38 files 238 KiB gzip of scripts), first search faster, search counts correct while loading, ṁ/Ṁ/ṅ faces, 44 px touch areas (`.btn`, `.input`, breadcrumbs, authority chip). **Step (b) since 23:52:** home page deferral, review §E1 leftovers, time lens defects #1 and #3, shared Tabs/Bookmark/Embed targets, full-height loading placeholders. Suggestion for the owner: a sign-in-only Supabase client (−57 KiB on the sign-in page; gate-file change) | 4817 |
 | reader | `src/features/{reader,language,provenance,highlights}/**`, VerseDrawer, RichText, Guarded, BookmarkButton | **Finished 23:05** (review §E2 done; fonts awaited, ~1,090 more references open the drawer, `/source` fixed, print, 44 px targets — tracker rows 1.1–1.6, 2.3, 5.1–5.2, 8.5, 9.1–9.4, 11.3). Its open findings went to the builders who own them: transcripts' citations and RelatedVerses targets → talks-time-me; `.btn` 44 px, breadcrumbs, authority chip, ṁ/Ṁ/ṅ fonts → perf; kg panel growing late on phones → knowledge | — |
 | knowledge | `src/features/kg/{atlas,catalogs,panel}/**`, KgNotice, `src/features/pipeline/**` | **Finished 23:41** (all in release 9): one-line stage 4 marker; coverage pages in plain words ("Extraction coverage"); review §E5; hub tiles "Across the years"; the panel holds its place (CLS 0.053 → 0); 44 px targets — tracker 14.2–14.9, 15.3–15.5. Suggestions left: one "Filters" sheet for the catalogues on phones; the generator could list the units that have notes (panel reserves space only there); `kgTo.asked()/time()` exist in `src/lib/kg.ts` for nav and smoke | — |
 | talks-time-me | `src/features/{lectures,letters,network,timeplace,journeys,explore,me}/**` (not the gate files) | **Finished 23:37**: review §E3, §E4, §E6 done; transcripts link their scripture references; RelatedVerses preview fixed; 44 px phone targets in all seven folders; My Atlas, globe and constellation finished — tracker rows 2.3, 2.4, 2.6, 3.1–3.6, 4.1, 4.2, 6.3, 7.1–7.4, 8.2, 8.3, 11.3, 11.5, 11.6. Suggestions left: a history entry per filter-chip click (Back undoes the last filter, site-wide); shared Tabs/Bookmark/Embed targets (→ perf step b) | — |
@@ -189,7 +189,7 @@ At 21:43–21:47 every builder of the third wave stopped together on a model usa
 - knowledge — **handed back 23:41**; everything was already in the release 9 commit.
 - talks-time-me (resumed 23:43) — two big load-time layout shifts at 375 px (talk 660219: CLS 0.59; letter to Mahatma
   Gandhi 1947: 0.71). Estimate ≈ 45 min → ≈ 00:30 → release.
-- perf — step (a) handed back 23:50 → release 10; step (b) started 23:52. Done in (a): signed-out split (366.5 → 192.9 KiB gzip JS locally), first search (results 0.6–0.9 s, kind links
+- perf — step (a) handed back 23:50 (its changes were live in progress since release 8 — sign-in page — and release 9 — search, fonts, touch areas; confirmed in release 10); step (b) started 23:52. Done in (a): signed-out split (366.5 → 192.9 KiB gzip JS locally), first search (results 0.6–0.9 s, kind links
   0.7–1.7 s instead of 2.1–6.3 s, CLS 0.28 → 0.0003), ṁ/Ṁ/ṅ font faces (1–2 KB each, none on the sign-in page).
   Coordinator's decision: hand back in two steps — (a) ≈ 60 min: items 1–2 + fonts + shared CSS (44 px `.btn`,
   breadcrumbs, authority chip) with Lovable build, lock suites and smoke; (b) ≈ 90 min more: home page deferral,
@@ -237,8 +237,9 @@ The tracker's "Open decisions" section has the details; the short list:
 
 ## 9. Known faults and traps
 
-- First search: fixed in release 10 (first results ≈ 0.6–0.9 s on a calm machine; `?kind=` links 0.8–1.4 s; it was 3–5 s).
-- The sign-in page: since release 10 it no longer downloads the application (38 scripts, 238 KiB gzip on Lovable); its
+- First search: fixed, live since release 9 (first results ≈ 0.6–0.9 s on a calm machine; `?kind=` links 0.8–1.4 s; it was 3–5 s).
+- The sign-in page: since release 8 it no longer downloads the application (38 scripts, 238 KiB gzip on Lovable;
+  measured from outside after release 10: 39 scripts ≈ 249 KiB with Lovable's own 12 KiB script); its
   7 font files (343 KiB) and the full Supabase client (≈ 57 KiB) are what is left (the latter is a gate-file decision).
 - After a publish, files of the previous deployment answer 404; an open tab reloads itself once (`src/features/shell/stale.ts`).
 - Lovable's free-plan badge covers part of "Email me a sign-in link" on a phone's first screen. Do not hide it with CSS
@@ -308,3 +309,4 @@ The tracker's "Open decisions" section has the details; the short list:
   and 42/42; deployment `bb8ce239`, live 23:45; checked from outside). Talks builder resumed at 23:43 for two
   load-time layout shifts on phones (≈ 45 min). Owner's instruction at 23:30: let the builders complete, release each
   result, stop the source watch (done 23:32; next session restarts it).
+- **23:47–23:59** — **Release 10** (v-atlas `56829aa` from `31d5f82`, data `d126d23`; smoke 81/81, flows 48/48, locks 56/56 and 42/42; deployment `51c79dc5`, live 23:58; checked from outside: live and locked, signed-out browser 0 data requests, 0 errors). First try 23:51 stopped at the smoke test (`/meaning` tested before its data existed; fixed in `scripts/qa/smoke.mjs`). **Correction to the records:** the speed builder's sign-in page change went live, in progress, with release 8 and its search, font and touch-area changes with release 9 (savepoints commit work in progress), so the outside page weight is the same in releases 9 and 10. Meaning builder 23:56: `public/index/sem` (286 files, 23.5 MB) written and validated by its generator; savepoint `0e83391` (23:56) caught the generator's temporary folder `public/index/sem.tmp/` (280 files) mid-run — the next save records its removal and the new folder; no release points at `0e83391` (release 10's data pin `d126d23` is older). Audit prompt for an independent review in another account: `docs/AUDIT_PROMPT.md`.

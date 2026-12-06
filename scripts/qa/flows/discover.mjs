@@ -1,5 +1,5 @@
 /* Section 6 of the feature tracker — discovery: instant search with filters, serendipity, guided journeys. */
-import { heading, nf, num, sleep, storage, until } from "./lib.mjs";
+import { SkipFlow, fold, heading, nf, num, sleep, storage, until } from "./lib.mjs";
 
 const HITS = 'main section[aria-label="Results"] a[data-hit]';
 const ITEM = /^\/(verse|lectures|letters|books|songs|read|day|people|places|dictionary|qa|knowledge)\//;
@@ -145,6 +145,67 @@ export default [
         const saved = await storage(page, "vani-journeys");
         t.expect(false, "“Continue at stop 3” after two stops read", `no such link; vani-journeys = ${JSON.stringify(saved).slice(0, 160)}`, "src/features/journeys/JourneyPage.tsx");
       });
+    },
+  },
+  {
+    id: "6.4-meaning", rows: ["6.4"], title: "Search by meaning: a thought in other words finds its passages (timed), the closest sentence marked; Letters chip, more like this, back",
+    async run(t) {
+      const { page } = t;
+      if (!t.index("public/index/sem/manifest.json")) throw new SkipFlow("the meaning index is not generated (public/index/sem)");
+      const BOX = 'main input[aria-label="A thought, in your own words"]';
+      const CARD = "main [data-unit]";
+      const results = (q) => until(async () => {
+        const r = page.locator(`main [data-sem-results]`).first();
+        return (await r.count()) && (await r.getAttribute("data-sem-results")) === q && (await r.getAttribute("data-stale")) === "0";
+      }, `the passages for “${q}”`, { timeout: 30_000 });
+      const submit = async (q) => { await page.locator(BOX).fill(q); await page.locator("main form[role=search] button[type=submit]").click(); };
+      await t.go("/meaning", { wait: BOX });
+      // a thought that never names Jagāi and Mādhāi, whose story it tells
+      const q1 = "two drunken brothers who attacked a holy man and were forgiven";
+      t.step(`search for “${q1}”`);
+      const t0 = Date.now();
+      await submit(q1);
+      await results(q1);
+      t.metric("firstResultsMs", Date.now() - t0);
+      t.expect(new URL(page.url()).searchParams.get("q") === q1, "the thought in the address (?q=)", page.url(), "src/features/sem/SemPage.tsx");
+      const status = (await page.locator("main [data-sem-status]").innerText()).replace(/\s+/g, " ");
+      const ms = num((status.match(/([\d,]+)\s*ms/) ?? [])[1]);
+      t.metric("scoringMs", ms);
+      t.expect(ms > 0 && ms < 250, "the ranking computed in under 250 ms", status, "src/features/sem/core.ts");
+      if (ms >= 50) t.warn(`ranking took ${ms} ms (aim: under 50 ms) — src/features/sem/core.ts`);
+      t.expect((await page.locator(CARD).count()) === 10, "10 passages first", await page.locator(CARD).count(), "src/features/sem/SemPage.tsx");
+      await page.locator(`${CARD} [data-excerpt] [data-best]`).first().waitFor({ timeout: 20_000 });
+      t.expect((await page.locator(CARD).first().locator("[data-best]").count()) === 1, "one marked sentence in the first passage", await page.locator(CARD).first().locator("[data-best]").count(), "src/features/sem/core.ts");
+      // a passage loads its text when it comes near the window: scroll through the first five as a reader would
+      const top5 = [];
+      for (let i = 0; i < 5; i++) {
+        const card = page.locator(CARD).nth(i);
+        await card.scrollIntoViewIfNeeded();
+        top5.push(await card.locator("[data-excerpt]").textContent({ timeout: 20_000 }));
+      }
+      t.expect(top5.some((x) => fold(x).includes("jagai")), "Jagāi and Mādhāi among the first five passages (the thought does not name them)", top5.map((x) => x.slice(0, 60)).join(" | "), "src/features/sem/engine.ts");
+      t.step("the Letters chip");
+      await page.locator('main [data-kind-chip="letter"]').click();
+      await until(async () => { const ks = await page.locator(CARD).evaluateAll((cs) => cs.map((c) => c.getAttribute("data-kind"))); return new URL(page.url()).searchParams.get("kind") === "letter" && ks.length > 0 && ks.every((k) => k === "letter"); }, "letters only, and ?kind=letter in the address", { timeout: 20_000 });
+      await page.locator('main [data-kind-chip="all"]').click();
+      await until(async () => !new URL(page.url()).searchParams.get("kind"), "all collections again");
+      t.step("More like this, under the first passage");
+      await page.locator(`${CARD} [data-more]`).first().click();
+      const nb = await until(async () => { const n = await page.locator("main [data-more-list] a[data-nb]").count(); return n >= 3 ? n : false; }, "passages close to the first one", { timeout: 20_000 });
+      t.metric("moreLikeThis", nb);
+      const q2 = "pleasure and pain come and go like summer and winter";
+      t.step(`a second thought, “${q2}”, then back`);
+      await submit(q2);
+      await results(q2);
+      await page.goBack();
+      await results(q1);
+      t.expect((await page.locator(BOX).inputValue()) === q1, "back: the first thought in the box again", await page.locator(BOX).inputValue(), "src/features/sem/SemPage.tsx");
+      if (!t.mobile) {
+        t.step("↓ from the box");
+        await page.locator(BOX).focus();
+        await page.keyboard.press("ArrowDown");
+        t.expect(await page.evaluate(() => document.activeElement?.hasAttribute("data-hit")), "the first passage focused", await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 80)), "src/features/sem/SemPage.tsx");
+      }
     },
   },
 ];

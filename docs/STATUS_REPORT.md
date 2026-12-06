@@ -1,6 +1,6 @@
 # Vāṇī Atlas — status report
 
-**As of 5 December 2026, 23:45 UTC** (first written 22:45; updated at each release). What is done, what is not, and what can be done next — measured against the
+**As of 5 December 2026, 23:58 UTC** (first written 22:45; updated at each release). What is done, what is not, and what can be done next — measured against the
 original ten-section feature list and everything added since. Details per feature: `docs/FEATURE_TRACKER.md`.
 How to continue the work: `HANDOFF.md`. This report is rewritten at the end of every working session.
 
@@ -9,7 +9,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 
 ## 1. In one minute
 
-- **Live and locked.** <https://vani-atlas.lovable.app>, ninth release, published 23:45 UTC. A visitor who is not
+- **Live and locked.** <https://vani-atlas.lovable.app>, tenth release, published 23:58 UTC. A visitor who is not
   approved sees only the sign-in page; the server refuses every data file without an access pass. Checked from
   outside after the publish, by plain requests and in a real browser at desktop and phone width.
 - **The original list: 49 ideas.** 45 are built (3 fully verified ✅, 42 built and partly verified 🟡), 1 is being
@@ -22,7 +22,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 - **The data is complete and verified**: 32,705 stage 3 files unchanged; 50,933 stage 4 files byte-identical to the
   source; 31,095 of 32,705 texts (95.1 %) have their stage 4 file — every verse, talk and book chapter; 6,538 of
   6,582 letters (44 not yet extracted upstream); songs have no stage 4 upstream.
-- **What "partly verified" means:** every page loads without errors in an automatic test of all 76 addresses
+- **What "partly verified" means:** every page loads without errors in an automatic test of all 81 addresses
   (three themes, desktop and phone), and since 23:31 a second suite **uses** the features the way a reader would:
   48 click-through tests over 47 tracker rows (🧪 in the tracker), all passing, and part of every release from now on.
   Still not covered by any automatic test: the 3D globe, constellation and concept galaxy (pictures), offline
@@ -30,9 +30,11 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 - **Finished since the first version of this report** (live in release 8): the reading pages (design review done:
   steadier fonts, about 1,090 more scripture references open the verse, print, phone targets) and **Themes over time**
   (`/knowledge/time`, new), with the Question atlas checked figure by figure against the data.
-- **Being worked on now (five builders):** search by meaning; the speed of the first search and of the sign-in page;
-  the finishing of the design review on the knowledge, coverage, talks, time-and-place and My Atlas pages; and a
-  click-through test of every feature.
+- **Being worked on now (three builders):** search by meaning (its data is generated and validated; the page is
+  reachable by its address and joins the menu in the next release); the speed builder's second step (a lighter home
+  page, two time-lens defects, shared parts, loading placeholders); and the talks builder's fix for two layout shifts
+  while talks and letters load on phones. Finished since the last report: the first search (0.6–0.9 s instead of
+  3–5 s) and a sign-in page without the application behind it.
 - **Needs the owner:** a true content lock (the repository is public), the first readers and further
   administrators, and seven smaller decisions (§6).
 
@@ -64,8 +66,8 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | 4.3 | Correspondence network | 🟡 | Count every recipient of a shared letter (undercount today). |
 | 5.1 | Sanskrit dictionary from all word-for-word pairs | 🟡 | English → Sanskrit reverse index; lemma grouping. |
 | 5.2 | Śloka index by first line | 🟡 | Skip "uvāca" lines; search any pāda. |
-| 5.3 | Forgiving search (`krsna` = `kṛṣṇa`, Devanagari input) | 🟡 🔨 | Re-test after the search speed fix. |
-| 6.1 | Instant search with filters | 🟡 🔨 | **First search takes 3–5 s — being fixed (target < 1.5 s).** Place filter. |
+| 5.3 | Forgiving search (`krsna` = `kṛṣṇa`, Devanagari input) | 🟡 | Re-test with the faster search (live since release 9). |
+| 6.1 | Instant search with filters | 🟡 | First search fixed (live since release 9): first results in ≈ 0.6–0.9 s on a calm machine, `?kind=` links 0.8–1.4 s (it was 3–6 s); counts no longer show whole-archive numbers while loading. Next: a place filter; measure signed in on the live site. |
 | 6.2 | Serendipity (verse of the day, surprise me) | 🟡 | "Because you read…" later. |
 | 6.3 | Guided journeys (71 journeys) | 🟡 | Walk one end to end on a phone. |
 | 6.4 | **Search by meaning** | 🔨 | Being built: a model trained on the corpus, running in the reader's browser (no outside service). Plain word search still wins on the first test (top-10 hit rate 0.367 vs. ≤ 0.094 for the first meaning model); it ships only if it helps honestly. |
@@ -85,7 +87,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | 9.4 | Open data | 🟡 | Decide what open data means for a locked site. |
 | 9.5 | Embeddable widgets | ⏸ | Built, on hold: an embed would show text outside the lock (owner decision 7). |
 | 10.1 | Phone-first, installable, offline reading | 🟡 | Offline reading under the lock fixed (21:05). Test on a real Android phone and iPhone. |
-| 10.2 | Fast on slow connections | 🟡 🔨 | **The sign-in page downloads most of the app first (~0.45 MB of code, 0.35 MB of fonts) — being fixed.** |
+| 10.2 | Fast on slow connections | 🟡 🔨 | The sign-in page no longer downloads the application (live since release 8; measured from outside: 39 scripts ≈ 249 KiB, 7 fonts ≈ 343 KiB). Being worked on: a lighter home page. Left: the fonts on the sign-in page and the full Supabase client there (≈ 57 KiB; a gate-file decision). |
 | 10.3 | Accessible | 🟡 | An automated audit on every address, a keyboard-only walk, a screen reader. |
 | 10.4 | Link previews | ⏸ | On hold: would reveal content of a locked site (owner decision 7). |
 | 10.5 | Search-engine pages | ⏸ | Built (31,475 pre-rendered pages), on hold for the same reason. |
@@ -102,19 +104,19 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | Talks, letters, books library, home page, About | 🟡 | Talks, letters, people, time and place, journeys, explore and My Atlas finished against the design review (23:37, release 9); talk transcripts open the verses they quote. The home page is being lightened (speed builder, step 2). |
 | Access lock: sign-in (Google, e-mail link), approval, administrators' page, server lock | ✅ lock · 🟡 flows | The lock is verified from outside after every release. Not yet tried live: a second person waiting/approved/blocked; e-mail sign-in. |
 | Design system and written design rules | 🟡 | Rules adopted after a full review (`docs/DESIGN_RULES.md`); being applied page by page. |
-| Release tooling, lock test suites, operations scripts | ✅ | In the repository; used for release 7. |
+| Release tooling, lock test suites, operations scripts | ✅ | In the repository; used for every release since release 7 (ten releases so far); since release 9 it also runs the behaviour tests. |
 | Hand-over records (`HANDOFF.md`, `CLAUDE.md`, this report) | ✅ | A new session continues from the repository alone. |
 
 ## 4. Being built right now (started 22:20 UTC; finished rows are marked)
 
 | Builder | Delivers |
 |---|---|
-| Search by meaning | `/meaning`; "Close in meaning" beside each text; data for a map of the corpus by meaning |
+| Search by meaning | `/meaning`; "Close in meaning" beside each text; data for a map of the corpus by meaning. Data generated and validated 23:56 (286 files, 23.5 MB); the page is reachable by its address since release 10 |
 | Themes over time | **Finished 23:15, live in release 8.** `/knowledge/time`; checks of the Question atlas |
-| Speed | first search under 1.5 s; a small sign-in page; a lighter home page |
+| Speed | **Step 1 handed back 23:50** (first search 0.6–0.9 s; a sign-in page without the application; ṁ/Ṁ/ṅ faces; 44 px touch areas on phones — live in progress since releases 8–9, confirmed in release 10). **Step 2 since 23:52:** a lighter home page, two time-lens defects, shared parts, full-height loading placeholders |
 | Reading pages | **Finished 23:05, live in release 8.** The design review's reader findings; smooth long chapters; no reflow when fonts arrive |
 | Knowledge and coverage | **Finished 23:41, live in release 9.** The one-line stage 4 marker; the names "Extraction coverage" and "Review status"; the review's knowledge findings |
-| Talks, time and place, My Atlas | **Finished 23:37, live in release 9.** My Atlas, the globe and the constellation; the review's findings for talks, letters, people, time, place, explore |
+| Talks, time and place, My Atlas | **Finished 23:37, live in release 9.** My Atlas, the globe and the constellation; the review's findings for talks, letters, people, time, place, explore. Resumed 23:43 for two layout shifts while talks and letters load on phones (part of it in release 10) |
 | Behaviour tests (started 22:45) | **Finished 23:31; a stage of every release since release 9.** 48 click-through tests over 47 tracker rows, all passing |
 
 Each result is released and published as soon as it passes the release tests.
