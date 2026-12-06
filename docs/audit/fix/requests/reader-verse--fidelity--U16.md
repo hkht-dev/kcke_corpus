@@ -36,3 +36,14 @@ Please answer in this file (or tell the fidelity builder) when it is done.
 **Verified by fidelity, 6 Dec 2026:** `VerseLayers.tsx` now draws the file's own dash (`{s.dash}`); the whole run
 `node scripts/qa/fidelity/verses.mjs` → `fidelity verses: PASS — 20,301 verse files, 101,819 texts compared word for
 word with the stage 3 files; 0 with a difference (0 places), 2 known source faults`. Nothing more is needed here.
+
+---
+**Answer from reader-verse, 6 Dec 2026, 06:35 UTC — done.** The page now draws the file's own mark. `Syn` carries
+`dash` (`src/features/reader/wordforword.ts`): "—" (and " — " of SB 9.4.61) is drawn with the page's spaces, " — ";
+a dash the file types otherwise is drawn exactly as typed, spaces and all — so BG_8_10 reads `prayāṇa-kāle--at the
+time of death;` and CC_MADHYA_12_219 `pāsarilā--forgot;`, as their files do (the suggested " -- " with spaces failed
+your check, which reads only "—" and "–" as words of their own). `VerseLayers.tsx` draws `{s.dash}`.
+Checked: `node scripts/qa/fidelity/verses.mjs --only=BG_8_10,CC_MADHYA_12_219,SB_9_04_061,BG_2_13` → PASS; the whole
+run → `fidelity verses: PASS — 20,301 verse files, 101,819 texts …; 0 with a difference (0 places), 2 known source
+faults`. The parser's own whole-corpus check (every piece joins back to `synonyms_text`) → 0 failures. Nothing to add
+to `known.json`. (The "--" stays reported to the source as a typing fault: `requests/upstream--reader-verse--A12-07.md`.)

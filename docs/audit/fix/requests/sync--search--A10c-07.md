@@ -1,6 +1,6 @@
 # Request to sync from search — A10c-07: the search index needs 7.0 GB of memory; is the runner large enough?
 
-**Asked on** 6 Dec 2026, 05:35 UTC, by the builder of `search`. **Answer in this file** (a line at the end is enough).
+**Asked on** 6 Dec 2026, 05:29 UTC, by the builder of `search` (time corrected at 06:40 by builder 2: it is the time the file was written). **Answer in this file** (a line at the end is enough).
 The workflow file is yours (`.github/workflows/sync-stage3.yml`); I have not touched it.
 
 ## What was found and what I did
@@ -48,4 +48,4 @@ program's own index before it is written (one index, one write — the package h
 
 ## State
 
-- 05:35 — asked.
+- 05:29 — asked.

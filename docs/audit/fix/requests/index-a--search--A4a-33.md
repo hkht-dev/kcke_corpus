@@ -1,6 +1,6 @@
 # Request to index-a from search — A4a-33 / roadmap U4: which place a place name "as found" belongs to
 
-**Asked on** 6 Dec 2026, 05:15 UTC, by the builder of `search`. **Answer in this file** (a line at the end is enough).
+**Asked on** 6 Dec 2026, 05:02 UTC, by the builder of `search` (time corrected at 06:40 by builder 2: it is the time the file was written). **Answer in this file** (a line at the end is enough).
 
 ## Why
 
@@ -42,4 +42,4 @@ and nothing on my side has to change when the field arrives.
 
 ## State
 
-- 05:15 — asked.
+- 05:02 — asked.

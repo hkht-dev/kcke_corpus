@@ -129,13 +129,24 @@ function BlockView({ b }: { b: Block }) {
           {b.cite && <figcaption className="mt-2.5 flex items-center gap-2"><span className="h-px w-6 bg-verses/50" /><CiteTag cite={b.cite} /></figcaption>}
         </figure>
       );
-    case "tr":
+    case "tr": {
+      // the brackets around the whole translation are printed here, outside <TalkInline>, which would read a short
+      // translation in its brackets as a stage direction and set it small and faint
+      const m = b.text.match(/^\[([\s\S]*)\]([.,;:]?)$/);
+      const paras = (m ? m[1].trim() : b.text).split(/\n{2,}/);
       return (
         <blockquote className="my-4 border-l-2 border-accent/50 pl-4 text-[0.94em] leading-[1.65] text-muted">
           <div data-nofind className="label mb-0.5">Translation</div>
-          {b.text.split(/\n{2,}/).map((p, i) => <p key={i} lang={paraLang(p)} className="!mb-2 last:!mb-0"><TalkInline text={p.replace(/\n/g, " ")} /></p>)}
+          {paras.map((p, i) => (
+            <p key={i} lang={paraLang(p)} className="!mb-2 last:!mb-0">
+              {m && i === 0 && "["}<TalkInline text={p.replace(/\n/g, " ")} />{m && i === paras.length - 1 && `]${m[2]}`}
+            </p>
+          ))}
         </blockquote>
       );
+    }
+    case "head":
+      return <h2 className="mb-3 mt-8 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-muted">{b.text}</h2>;
     case "note":
       return (
         <div className="my-4 flex items-center gap-3 font-sans text-xs italic text-faint" role="note">

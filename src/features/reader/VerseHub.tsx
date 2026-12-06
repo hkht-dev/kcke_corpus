@@ -23,6 +23,8 @@ const TABS: { k: Tab; param: string; label: string; icon: typeof Mic; color: str
 ];
 const PAGE = 40;
 const MAX_COMPARE = 3;
+/** a link that is the title of a row: 44 px high on a phone (R12, A1a-22) */
+const TAP = "max-sm:inline-flex max-sm:min-h-11 max-sm:items-center";
 const yearOf = (d: string | null | undefined) => (d ? d.slice(0, 4) : null);
 const plural = (n: number, one: string, many = `${one}s`) => `${nf(n)} ${n === 1 ? one : many}`;
 
@@ -132,6 +134,12 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
 
   const cur: Tab = tab && counts[tab] ? tab : (TABS.find((t) => counts[t.k])?.k ?? "L");
   const pick = (t: Tab) => { patch({ in: TABS.find((x) => x.k === t)!.param }); setLimit(PAGE); };
+  /** A year filters the talks and letters: from another tab, the list goes to the one that has that year's items. */
+  const chooseYear = (y: string | null) => {
+    const d = y ? byYear.find((b) => b.y === y) : undefined;
+    patch({ y, ...(d && cur !== "L" && cur !== "T" ? { in: d.L ? "talks" : "letters" } : {}) });
+    setLimit(PAGE);
+  };
   const inYear = <S extends { d: string | null }>(s: S | undefined) => !year || yearOf(s?.d) === year;
   const fTalks = talks.filter((t) => inYear(t.stub)), fLetters = letters.filter((t) => inYear(t.stub));
   const shown = cur === "L" ? fTalks.length : cur === "T" ? fLetters.length : cur === "B" ? chapters.length : purports.length;
@@ -176,16 +184,17 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
                   <span className="flex items-center gap-1.5"><i className="size-2 rounded-sm bg-lectures" />Talks</span>
                   <span className="flex items-center gap-1.5"><i className="size-2 rounded-sm bg-letters" />Letters</span>
                   {yearNow
-                    ? <button type="button" onClick={() => patch({ y: null })} aria-label={`Clear the year filter (${yearNow.y})`} className="ml-auto inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-accent max-sm:min-h-11"><X className="size-3" />{yearText(yearNow)}</button>
-                    : <span className="ml-auto text-faint">Select a year to filter the list</span>}
+                    ? <button type="button" onClick={() => chooseYear(null)} aria-label={`Clear the year filter (${yearNow.y})`} className="ml-auto inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-accent max-sm:min-h-11"><X className="size-3" />{yearText(yearNow)}</button>
+                    : <span className="ml-auto text-faint max-sm:hidden">Select a year to filter the list</span>}
                 </div>
+                {/* on a phone the bars are too narrow for a finger (R12): there they are a picture, and the year is chosen in the list under them */}
                 <div className="flex h-16 items-end gap-[3px]" role="group" aria-label="Talks and letters that cite this verse, by year — select a year to filter the list">
                   {byYear.map((d) => {
                     const n = d.L + d.T;
                     return (
-                      <button key={d.y} type="button" disabled={!n} onClick={() => { patch({ y: year === d.y ? null : d.y, ...(cur !== "L" && cur !== "T" ? { in: d.L ? "talks" : "letters" } : {}) }); setLimit(PAGE); }}
+                      <button key={d.y} type="button" disabled={!n} onClick={() => chooseYear(year === d.y ? null : d.y)}
                         title={yearText(d)} aria-label={yearText(d)} aria-pressed={year === d.y}
-                        className={cn("group flex h-full min-w-0 flex-1 flex-col justify-end rounded-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent", year && year !== d.y && "opacity-35")}>
+                        className={cn("group flex h-full min-w-0 flex-1 flex-col justify-end rounded-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent max-sm:pointer-events-none", year && year !== d.y && "opacity-35")}>
                         <span className="block w-full rounded-t-[2px] bg-letters transition-opacity group-hover:opacity-80" style={{ height: `${(d.T / maxYear) * 100}%` }} />
                         <span className={cn("block w-full bg-lectures transition-opacity group-hover:opacity-80", !d.T && "rounded-t-[2px]")} style={{ height: `${(d.L / maxYear) * 100}%`, minHeight: d.L ? 2 : 0 }} />
                         {!n && <span className="block h-px w-full bg-line" />}
@@ -205,6 +214,13 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
                     </span>
                   ))}
                 </div>
+                <label className="mt-3 flex items-center gap-2 text-xs text-muted sm:hidden">
+                  Year
+                  <select value={year ?? ""} onChange={(e) => chooseYear(e.target.value || null)} className="min-h-11 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 text-sm text-ink">
+                    <option value="">All years</option>
+                    {byYear.filter((d) => d.L + d.T).map((d) => <option key={d.y} value={d.y}>{yearText(d)}</option>)}
+                  </select>
+                </label>
                 <p className="mt-2 text-xs text-faint">
                   Each bar counts the talks and letters of that year that cite this verse; the tallest stands for {nf(maxYear)}.
                   {undated > 0 && <> {undated === 1 ? "One undated item is" : `${nf(undated)} undated items are`} not on the chart.</>}
@@ -234,13 +250,15 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
                     <li key={t.id} className="flex flex-col gap-1 px-4 py-3 transition-colors hover:bg-raised/50 sm:flex-row sm:items-baseline sm:gap-4 sm:px-6">
                       <span className="w-28 shrink-0 text-xs tabular-nums text-faint">{fmtDate(t.stub?.d, { year: "numeric", month: "short", day: "numeric" })}</span>
                       <span className="min-w-0 flex-1">
-                        <Link to={to.lecture(t.id, t.segs[0])} className="font-medium text-ink hover:text-accent">{t.stub?.t ?? t.id}</Link>
+                        <Link to={to.lecture(t.id, t.segs[0])} className={cn("font-medium text-ink hover:text-accent", TAP)}>{t.stub?.t ?? t.id}</Link>
                         <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
                           {t.stub?.loc && <span>{t.stub.loc}</span>}
                           {t.stub && <span className="text-lectures">{catLabel(t.stub.cat)}</span>}
+                          {/* a passage chip is 44 × 44 px on a phone, and four of them stand there before "+N" (R12) */}
                           {t.segs.length > 0 && <span className="flex flex-wrap items-center gap-1">
-                            {t.segs.slice(0, 8).map((s) => <Link key={s} to={to.lecture(t.id, s)} title={`Open at segment ${s}`} className="rounded bg-raised px-1.5 tabular-nums text-muted hover:bg-accent-soft hover:text-accent">§{s}</Link>)}
-                            {t.segs.length > 8 && <span className="text-faint">+{t.segs.length - 8}</span>}
+                            {t.segs.slice(0, 8).map((s, i) => <Link key={s} to={to.lecture(t.id, s)} title={`Open at segment ${s}`} className={cn("rounded bg-raised px-1.5 tabular-nums text-muted hover:bg-accent-soft hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:min-w-11 max-sm:items-center max-sm:justify-center", i >= 4 && "max-sm:hidden")}>§{s}</Link>)}
+                            {t.segs.length > 4 && <span className="text-faint sm:hidden">+{t.segs.length - 4}</span>}
+                            {t.segs.length > 8 && <span className="text-faint max-sm:hidden">+{t.segs.length - 8}</span>}
                           </span>}
                         </span>
                       </span>
@@ -257,7 +275,7 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
                     <li key={t.id} className="flex flex-col gap-1 px-4 py-3 transition-colors hover:bg-raised/50 sm:flex-row sm:items-baseline sm:gap-4 sm:px-6">
                       <span className="w-28 shrink-0 text-xs tabular-nums text-faint">{fmtDate(t.stub?.d, { year: "numeric", month: "short", day: "numeric" })}</span>
                       <span className="min-w-0 flex-1">
-                        <Link to={to.letter(t.id)} className="font-medium text-ink hover:text-accent">{t.stub ? `Letter to ${t.stub.to}` : t.id}</Link>
+                        <Link to={to.letter(t.id)} className={cn("font-medium text-ink hover:text-accent", TAP)}>{t.stub ? `Letter to ${t.stub.to}` : t.id}</Link>
                         {t.stub?.loc && <span className="ml-2 text-xs text-muted">{t.stub.loc}</span>}
                         {t.stub?.sn && <span className="mt-0.5 line-clamp-2 block font-serif text-sm text-muted">{t.stub.sn}</span>}
                       </span>
@@ -265,7 +283,7 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
                   ))}
                   {cur === "B" && chapters.slice(0, limit).map((c) => (
                     <li key={c.stem} className="flex flex-col gap-0.5 px-4 py-3 transition-colors hover:bg-raised/50 sm:px-6">
-                      <Link to={to.proseChapter(c.meta?.code ?? c.stem.split("_")[0], c.stem)} className="font-medium text-ink hover:text-accent">{c.meta?.title || c.stem}</Link>
+                      <Link to={to.proseChapter(c.meta?.code ?? c.stem.split("_")[0], c.stem)} className={cn("font-medium text-ink hover:text-accent", TAP)}>{c.meta?.title || c.stem}</Link>
                       <span className="text-xs text-books">{c.meta?.book ?? "Prose book"}</span>
                     </li>
                   ))}
@@ -273,8 +291,8 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
                     <li className="flex flex-wrap gap-2 px-4 py-4 sm:px-6">
                       {purports.slice(0, limit * 3).map((v) => (
                         <span key={v} className="inline-flex items-center overflow-hidden rounded-full border border-line bg-surface text-sm">
-                          <Link to={to.verse(v)} className="py-1 pl-3 pr-2 text-ink hover:text-accent">{verseLabel(v)}</Link>
-                          <button type="button" onClick={() => openVerse(v)} aria-label={`Preview ${verseLabel(v)}`} title="Preview in side panel" className="grid h-full place-items-center border-l border-line px-2 text-faint hover:bg-accent-soft hover:text-accent"><Eye className="size-3.5" /></button>
+                          <Link to={to.verse(v)} className="py-1 pl-3 pr-2 text-ink hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{verseLabel(v)}</Link>
+                          <button type="button" onClick={() => openVerse(v)} aria-label={`Preview ${verseLabel(v)}`} title="Preview in side panel" className="grid h-full place-items-center self-stretch border-l border-line px-2 text-faint hover:bg-accent-soft hover:text-accent max-sm:min-w-11"><Eye className="size-3.5" /></button>
                         </span>
                       ))}
                     </li>
@@ -285,7 +303,7 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
             ))}
             {shown > (cur === "V" ? limit * 3 : limit) && (
               <div className="border-t border-line p-3 text-center">
-                <button type="button" onClick={() => setLimit((l) => l + PAGE * 3)} className={btn}>Show more <span className="tabular-nums text-faint">({nf(shown - (cur === "V" ? limit * 3 : limit))} remaining)</span></button>
+                <button type="button" onClick={() => setLimit((l) => l + PAGE * 3)} className={cn(btn, "max-sm:min-h-11")}>Show more <span className="tabular-nums text-faint">({nf(shown - (cur === "V" ? limit * 3 : limit))} remaining)</span></button>
               </div>
             )}
           </div>

@@ -214,7 +214,7 @@ function Verse({ id }: { id: string }) {
     <Page>
       <PageHeader
         crumbs={crumbs}
-        eyebrow={<Link to={chapterHref} className="hover:underline">{chapterTitle || (ch.data?.label ?? BOOK_TITLES[book] ?? book)}</Link>}
+        eyebrow={<Link to={chapterHref} className="hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{chapterTitle || (ch.data?.label ?? BOOK_TITLES[book] ?? book)}</Link>}
         title={label}
         actions={<span className="no-print contents">{/* on paper: the text, not the controls (index.css, print) */}
           <NavArrow dir="prev" href={prev?.href} label={prev ? `Previous: ${prev.label}` : "Previous"} />

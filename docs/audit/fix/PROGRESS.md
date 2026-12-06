@@ -1,8 +1,8 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 06:34 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 06:37 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 156 fixed, 13 partly, 2 need the owner, 3 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 556 open (161 closed, 22 %).**
+**730 findings: 174 fixed, 13 partly, 2 need the owner, 3 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 538 open (179 closed, 24 %).**
 
 ## By severity
 
@@ -10,9 +10,9 @@ Written by `scripts/audit/progress.py` at 2026-12-06 06:34 UTC. Source: `docs/au
 |---|---|---|---|---|---|---|---|---|---|
 | critical | 6 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 5 |
 | high | 19 | 6 | 2 | 0 | 0 | 0 | 2 | 0 | 9 |
-| medium | 243 | 67 | 6 | 0 | 0 | 1 | 0 | 0 | 169 |
-| low | 318 | 78 | 4 | 0 | 0 | 0 | 1 | 0 | 235 |
-| upgrade ideas | 144 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 138 |
+| medium | 243 | 76 | 6 | 0 | 0 | 1 | 0 | 0 | 160 |
+| low | 318 | 86 | 4 | 0 | 0 | 0 | 1 | 0 | 227 |
+| upgrade ideas | 144 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 137 |
 
 ## By package
 
@@ -21,7 +21,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | Package | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open | Builder |
 |---|---|---|---|---|---|---|---|---|---|---|
 | talks-text | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
-| talks-ui | 19 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 05:52 |
+| talks-ui | 19 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | at work since 06 Dec 05:52 |
 | letters-people | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 05:52 |
 | reader-verse | 25 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | at work since 06 Dec 05:52 |
 | reader-books | 8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | at work since 06 Dec 05:52 |
@@ -32,11 +32,11 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | search | 28 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 26 | at work since 06 Dec 05:52 |
 | palette | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
 | sem | 14 | 9 | 1 | 0 | 0 | 0 | 0 | 0 | 4 | at work since 06 Dec 05:52 |
-| explore | 22 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | at work since 06 Dec 05:52 |
+| explore | 22 | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | at work since 06 Dec 05:52 |
 | kg-panel | 8 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
 | kg-atlas | 25 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 19 | at work since 06 Dec 05:52 |
 | kg-catalogs | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | at work since 06 Dec 05:52 |
-| kg-generator | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | at work since 06 Dec 05:52 |
+| kg-generator | 27 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | at work since 06 Dec 05:52 |
 | index-a | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | at work since 06 Dec 05:52 |
 | index-b | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 30 | at work since 06 Dec 05:52 |
 | songs | 31 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | at work since 06 Dec 05:52 |
@@ -48,11 +48,11 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | pipeline | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | at work since 06 Dec 05:52 |
 | provenance | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | at work since 06 Dec 05:53 |
 | shell-header | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | at work since 06 Dec 05:53 |
-| shell-features | 22 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | at work since 06 Dec 05:53 |
+| shell-features | 22 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | at work since 06 Dec 05:53 |
 | design-css | 16 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 05:53 |
 | design-ui | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | at work since 06 Dec 05:53 |
 | shared-text | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
-| shared-build | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
+| shared-build | 16 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | at work since 06 Dec 05:53 |
 | qa-smoke | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
 | qa-flows | 13 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 11 | at work since 06 Dec 05:53 |
 | release-ops | 19 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
@@ -60,7 +60,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | docs-records | 41 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | at work since 06 Dec 05:53 |
 | docs-guides | 9 | 6 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | at work since 06 Dec 05:53 |
 | upstream | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | at work since 06 Dec 05:53 |
-| fidelity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:53 |
+| fidelity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 06:37 |
 
 ## What the builders left for the coordinator
 
@@ -84,6 +84,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **index-a** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
 - **index-b** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
 - **songs** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **fidelity** — U16 partly: four source-fidelity checks in scripts/qa/fidelity/ (verses, prose pass; letters fail — 680 'P.S.' labels run into the next word, request to letters-people; songs fail — 1 stanza, request to songs); release-ops to run them as a release stage; 4 source faults for docs/UPSTREAM_REPORT.md
 
 ## Critical and high findings
 
@@ -122,6 +123,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | U1 | coordinator | needs-owner | Roadmap U1 (the texts out of public reach). Step 1 needs the owner's decision 1 (HANDOFF.md section 8): make hkht-dev/kcke_corpus private and add a read-only GITHUB_DATA_TOKEN in Lovable; the code path exists, and after the change both lock suites and verify_live.sh must be run and a signed-in reade |
 | U11 | coordinator | deferred | Roadmap U11 (the page's own title sent by the server, for members only; a visitor without a pass keeps the plain head, as the owner decided on 6 Dec). Not in this build: it changes the server beside the lock and needs a title table of 31,475 entries there. Order for the next wave: first the lock-sui |
 | U15 | coordinator | needs-owner | Roadmap U15 (usage figures without persons). Part 1, the privacy sentence made true (A8b-06), is in this build (gate-client, me-page). The project's own count needs the owner's decisions 8 and 11 (the hosting's statistics script and plan) and a database change. |
+| U16 | fidelity | partly | Built the release checks of U16 in scripts/qa/fidelity/: verses.mjs, letters.mjs, prose.mjs, songs.mjs (shared _lib.mjs, reviewed source faults known.json). Each draws the real page (VerseLayers, LetterPage, ProseChapter, SongPage) with react-dom/server and compares it word for word with the stage 3 |
 | U2-steps-2-3 | coordinator | needs-owner | Roadmap U2 steps 2 and 3 (show the reviewers' decisions that exist upstream; a reviewers' queue). Step 1 (item ids and the source sentence in the digest, opened from the panel) is in this build (kg-generator, kg-panel). Step 2 needs the source team to publish its decision ledger (227 decisions, 216  |
 | U3 | coordinator | deferred | Roadmap U3 (an ask box that answers only with passages of the texts, never with generated sentences). For the wave after the findings: it rests on the corrected talk text (A12-01, talks-text), the one search for words and meaning (U4, search) and the source sentences in the digest (U2 step 1, kg-gen |
 | U5 | coordinator | deferred | Roadmap U5 (what the app must be ready for when the source pipeline moves on). The four rows that need nothing from upstream are findings of this build: replaced ids said plainly instead of a silent miss (A10e-04, sync), a list of known folders that stops the sync on an unknown one (A10e-05 kg-gener |
@@ -131,6 +133,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | U9 | coordinator | deferred | Roadmap U9 (reading plans; the same place on every device). Part 1 is in this build as findings: local notes and highlights tied to the account that made them (A7b-11, highlights), a highlight knows whether its text is a passage or an AI note (A7b-01, A1b-22, highlights), the mock keeps rows per mad |
 | U9a | coordinator | needs-owner | Roadmap U9a (roles: reader, reviewer, administrator). Needs the owner's decision 2 (who administers and who reviews) and a database change that only the owner can apply in the Lovable project; the findings on the administrators' page that need no database change (A8a-19, A8a-20, A8a-21) are with gat |
 | docs-guides-x1 | docs-guides | fixed | docs/SEO.md said three more untrue things, checked against the code: (1) index.html 'default description, Open Graph and Twitter tags pointing to /og/default.png' — index.html carries the plain title/description 'A private library, by invitation.', twitter:card summary and no og:image (owner's decis |
+| docs-guides-x10 | docs-guides | fixed | docs/SEM_NOTES.md checked again after the sem builder's rail files (the re-check promised under A4b-13): §11 said the rail loads 'the manifest, labels.json and exactly one neighbour file' — for a whole work with the default 8 passages (every reading page) it now loads one small rail file rail/<v/t/l |
 | docs-guides-x2 | docs-guides | fixed | docs/LOVABLE_SUPABASE.md §1 said a visitor sees 'six key numbers about the corpus, what members find' and §6 that 'six generic share pictures' are sent to every visitor — both untrue since the owner's decision of 6 Dec: Landing.tsx shows only the name, the sign-in card and 'How you get in' (3 steps) |
 | docs-guides-x3 | docs-guides | fixed | docs/LOVABLE_SUPABASE.md §9 (request from me-page, A7b-27/A8b-06/A7b-32): the storage table now lists the four device-only keys it left out (vani-reader-pos, vani-talk-pos, vani-journeys, vani-palette-recent, none uploaded) and says vani-time keeps the seconds of the last 150 pages ('Recently read') |
 | docs-guides-x4 | docs-guides | fixed | docs/LOVABLE_DEPLOY.md read against the code: data size '~1 GB' → about 7 GB on disk, 6 GB of it stage 4 (du); diagram gains the access guard and /api/access/session; public-assets row names og/ and the hidden/.tmp/.bak/.old skips (apply_overlay.mjs PUBLIC_SKIP_DIRS, line 127); overlay row names api |

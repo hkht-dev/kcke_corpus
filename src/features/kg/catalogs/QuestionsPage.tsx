@@ -231,15 +231,22 @@ export default function QuestionsPage() {
   const subjects = !ex.shard && !ex.needAll;
   /** a few questions of each of the larger subjects, in a small file the index may name (asked of the generator, request
       A9c-04): with it the first view reads no domain file at all; without it a subject's file is read when its section is near */
+  /* the generator's shape: `sample` in each entry of the index's `shards` (read with the index, nothing more to fetch) */
+  const inline = useMemo(() => {
+    const m = new Map<string, Row[]>();
+    for (const s of ex.index?.shards ?? []) if (Array.isArray(s.sample) && s.sample.length) { const rows = rowsOf(s.sample, s.key); if (rows.length) m.set(s.key, rows); }
+    return m;
+  }, [ex.index]);
   const named = ex.index?.samples;
-  const samplesPath = typeof named === "string" && /^[a-z0-9_-]+\.json$/.test(named) ? `catalog/questions/${named}` : null;
+  const samplesPath = !inline.size && typeof named === "string" && /^[a-z0-9_-]+\.json$/.test(named) ? `catalog/questions/${named}` : null;
   const samplesQ = useQuery({ queryKey: ["kg", samplesPath], queryFn: () => getJSON<Record<string, CatalogItem[]>>(kgUrl(samplesPath!)), enabled: !!samplesPath && subjects, staleTime: Infinity, retry: 0 });
-  const samples = useMemo(() => {
+  const fromFile = useMemo(() => {
     const m = new Map<string, Row[]>();
     const d = samplesQ.data;
     if (d && typeof d === "object") for (const [key, items] of Object.entries(d)) if (Array.isArray(items) && items.length) { const rows = rowsOf(items, key); if (rows.length) m.set(key, rows); }
     return m;
   }, [samplesQ.data]);
+  const samples = inline.size ? inline : fromFile;
   return (
     <ExplorerShell ex={ex} search={false} progress={false} rail={!!ex.shard || !ex.view.searched} hero={<>{/* the three lists of questions, told apart (talks-ui, A10b-16) */}<QuestionSwitch here="answered" carry={{ q: ex.sp.get("q") }} className="mb-5" /><AskBox ex={ex} samples={samples} /></>} card={(r) => <QuestionCard row={r} />}
       bare={subjects} heading={!!ex.shard}>

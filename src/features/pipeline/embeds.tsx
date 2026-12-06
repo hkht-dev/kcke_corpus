@@ -103,7 +103,7 @@ export function Stage4Card({ kind, id, className }: { kind: S4Kind; id: string; 
     <p data-s4-marker={item.status} className={cn("no-print min-w-0 text-pretty font-sans text-sm leading-6 text-muted", className)}>
       <s.Icon aria-hidden className={cn("mr-1.5 inline-block size-3.5 align-[-0.15em]", s.text)} />
       {several ? "Knowledge files" : "Knowledge file"}: {MARKER_WORDS[item.status](kind)}{detail && <>{NB}· {detail}</>}{NB}·{" "}
-      <Link to={s4To.item(kind, id)} className="whitespace-nowrap rounded-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:underline">
+      <Link to={s4To.item(kind, id)} className="touch-target whitespace-nowrap rounded-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:underline">
         {item.exists ? (several ? "Files and status" : "File and status") : "Status"}<ArrowRight aria-hidden className="ml-1 inline-block size-3.5 align-[-0.15em]" />
       </Link>
     </p>

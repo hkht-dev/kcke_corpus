@@ -15,7 +15,7 @@ import {
   S4_COUNT_KEYS, S4_COUNT_LABELS, S4_FLAG, S4_FLAG_LABEL, S4_KIND, S4_MAIN_KEYS, S4_VERDICT_LABEL, isS4Collection, s4Bytes, s4To, useStage4Orphans,
   type S4Collection, type S4CollectionKey, type S4CountKey, type S4FlagName, type S4Kind, type S4Orphans, type S4Rows, type S4Summary,
 } from "@/lib/stage4";
-import { COLL_SHORT, Choice, DataTable, Figure, Legend, SERIES, TipRows, dateWords, useParams2, useTip } from "./parts";
+import { COLL_SHORT, COLL_UNIT, Choice, DataTable, Figure, Legend, SERIES, TipRows, dateWords, plural, useParams2, useTip } from "./parts";
 import { CoverageFigure, isMetric, type Metric } from "./CoverageGrid";
 import { listHref } from "./Gaps";
 
@@ -123,6 +123,15 @@ function Contents({ s, scope }: { s: S4Summary; scope: S4Collection | null }) {
 
 /* ───────────────────────────── extractor versions and models ───────────────────────────── */
 
+/** When a collection's files were made: the extraction (or validation) dates they carry, first to last. */
+function madeWhen(c: S4Collection): string {
+  const d = c.dates;
+  if (!c.stage4Files) return "–";
+  if (!d.first) return "not recorded";
+  const span = d.last && d.last !== d.first ? `${dateWords(d.first)} – ${dateWords(d.last)}` : dateWords(d.first);
+  return d.kind === "validated" ? `${span} (validated)` : span;
+}
+
 function Versions({ s, scope }: { s: S4Summary; scope: S4Collection | null }) {
   const colls = collsOf(s, scope);
   const self = colls.reduce((a, c) => a + c.modelSelfReports, 0);
@@ -130,9 +139,10 @@ function Versions({ s, scope }: { s: S4Summary; scope: S4Collection | null }) {
     <section aria-labelledby="m-versions" className="card min-w-0 p-4 sm:p-6 xl:col-span-2">
       <h3 id="m-versions" className="h-card">Extractor versions and models</h3>
       <p className="mt-1 max-w-3xl text-sm text-muted">As recorded inside the stage 4 files (number of files in brackets). The model is the pipeline&apos;s own <span className="font-mono text-[0.8125rem]">created_by</span> stamp{self > 0 && <>; in {nf(self)} files the model had named itself differently and the pipeline corrected it</>}.</p>
-      <DataTable className="mt-4" wrap caption="Extractor versions, prompts, models and reasoning effort per collection"
-        head={["Collection", "Extractor version", "Prompt", "Model", "Reasoning effort"]}
-        rows={colls.map((c) => [COLL_SHORT[c.key], listCounts(c.versions), listCounts(c.prompts), listCounts(c.models), listCounts(c.efforts)])} />
+      <p className="mt-1 max-w-3xl text-sm text-muted">The version string is the one the extraction wrote into each file: it does not identify the prompt — files made with different prompts carry the same string, and only the talk files name their prompt. When the files were made tells the runs apart.</p>
+      <DataTable className="mt-4" wrap caption="Version strings, prompts, models, reasoning effort and dates of the stage 4 files per collection"
+        head={["Collection", "Version string written by the extraction", "Prompt named in the file", "Model", "Reasoning effort", "Made"]}
+        rows={colls.map((c) => [COLL_SHORT[c.key], listCounts(c.versions), Object.keys(c.prompts).length ? listCounts(c.prompts) : c.stage4Files ? "not recorded" : "–", listCounts(c.models), listCounts(c.efforts), madeWhen(c)])} />
     </section>
   );
 }
@@ -277,12 +287,25 @@ function Fold({ title, term, count, tone, children }: { title: string; term: str
     </details>
   );
 }
-/** Where the quarantine list was read: the mirror leaves that folder out, so it can come from another copy than the counted files. */
-function quarantineOrigin(source: string): string | null {
-  if (source === "stage4") return null;
-  if (source === "fallback") return "The mirror of stage 4 leaves the quarantine folder out, so this list was read from a separate copy of the source repository; it can be older than the files counted on this page.";
-  if (source.startsWith("carried over")) return "The quarantine folder could not be read for this build; this list is carried over from an earlier build.";
+/** Where the quarantine list comes from: the mirror leaves that folder out, so the list is the sync's record of it, or one
+ *  read earlier and carried over from build to build (older indexes: "fallback", "carried over …"). */
+function quarantineOrigin(q: S4Orphans["quarantined"]): string | null {
+  const at = q.commit ? ` at commit ${q.commit.slice(0, 10)}` : "";
+  if (q.source === "record") return `The mirror leaves the quarantine folder out; the sync records the names, sizes and reasons of its files${at}.`;
+  if (q.carried || q.source === "fallback" || q.source.startsWith("carried over")) return `The mirror leaves the quarantine folder out; this list was read from the source repository${at} and is carried over from build to build until the sync records the folder itself. It can be older than the files counted on this page.`;
   return null;
+}
+
+/** "64 files in 63 talks": the link opens the list of texts that carry the flag; files and texts differ where a stray copy
+ *  lies beside a counted file or alias twins share one file (A6a-20). Older indexes without `flagged` name the files only. */
+function FlagLink({ c, flag, files }: { c: S4Collection; flag: S4FlagName; files: number }) {
+  const texts = c.flagged?.[flag];
+  const [one, many] = COLL_UNIT[c.key];
+  return (
+    <Link className="text-accent hover:underline" to={`${s4To.collection(c.key)}?fl=${flag}#list`}>
+      {texts == null ? `${plural(files, "file", "files")} in ${COLL_SHORT[c.key].toLowerCase()}` : `${plural(files, "file", "files")} in ${plural(texts, one, many)}`}
+    </Link>
+  );
 }
 
 function Exceptions({ s, o, scope }: { s: S4Summary; o: S4Orphans; scope: S4Collection | null }) {
@@ -305,7 +328,7 @@ function Exceptions({ s, o, scope }: { s: S4Summary; o: S4Orphans; scope: S4Coll
         {quarantined.length === 0 ? (o.quarantined.source === "not available" ? "The quarantine folder could not be read for this build, so its content is not known." : "None.") : (
           <>
             <p>Withdrawn extractions kept in <Mono>{o.quarantined.path}</Mono>. They are not counted as stage 4 and not linked from any text.</p>
-            {quarantineOrigin(o.quarantined.source) && <p className="mt-1.5">{quarantineOrigin(o.quarantined.source)}</p>}
+            {quarantineOrigin(o.quarantined) && <p className="mt-1.5">{quarantineOrigin(o.quarantined)}</p>}
             {upstreamNotes.length > 0 && <p className="mt-1.5">Upstream note: {upstreamNotes.join("; ")}.</p>}
             <ul className="mt-2 space-y-1">{quarantined.map((x) => <li key={x.batch + x.file}><Mono>{x.file}</Mono> — {x.reason} · {s4Bytes(x.bytes)}</li>)}</ul>
           </>
@@ -332,13 +355,13 @@ function Exceptions({ s, o, scope }: { s: S4Summary; o: S4Orphans; scope: S4Coll
       <Fold title="Stage 4 files that hold no concepts and no claims" term="empty files" count={empty} tone={empty ? "note" : "ok"}>
         <p>Files that exist but are empty: sources with nothing to extract, very short segments, stubs. They are counted as existing and are marked on their text.</p>
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-          {colls.filter((c) => c.empty > 0).map((c) => <Link key={c.key} className="text-accent hover:underline" to={`${s4To.collection(c.key)}?fl=empty#list`}>{nf(c.empty)} in {COLL_SHORT[c.key].toLowerCase()}</Link>)}
+          {colls.filter((c) => c.empty > 0).map((c) => <FlagLink key={c.key} c={c} flag="empty" files={c.empty} />)}
         </p>
       </Fold>
       <Fold title="Stage 4 files in which standard sections are absent" term="lacking sections" count={irregular + unreadable.length} tone={irregular + unreadable.length ? "note" : "ok"}>
         <p>Files in which one or more of the sections every extraction normally has are absent (often cut short). They exist and are counted; the file page of the text says how many sections are absent.</p>
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-          {colls.filter((c) => c.structureIssues > 0).map((c) => <Link key={c.key} className="text-accent hover:underline" to={`${s4To.collection(c.key)}?fl=irregular#list`}>{nf(c.structureIssues)} in {COLL_SHORT[c.key].toLowerCase()}</Link>)}
+          {colls.filter((c) => c.structureIssues > 0).map((c) => <FlagLink key={c.key} c={c} flag="irregular" files={c.structureIssues} />)}
         </p>
         {unreadable.length > 0 && <ul className="mt-2 space-y-1">{unreadable.map((x) => <li key={x.folder + x.file}><Mono>{x.folder}/{x.file}</Mono> could not be read: {x.error}</li>)}</ul>}
       </Fold>

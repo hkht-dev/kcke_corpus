@@ -1,6 +1,9 @@
 -- Vāṇī Atlas — optional personal layer (reading time, bookmarks & notes, reading progress).
 -- Safe to run more than once. Every table has Row Level Security: a signed-in reader can only
 -- read and write rows whose user_id is their own auth.uid(); anonymous visitors can touch nothing.
+-- Order rule: the files apply in order, 0001 to the newest. A later file may replace a function of this one (0005,
+-- prepared in docs/owner/, replaces upsert_reading_time and upsert_reading_time_batch), so after re-running this
+-- file, run every later file again, in order. Test: supabase/tests/test_rules.sh.
 
 -- ───────────────────────────────────────────────────────────── tables
 create table if not exists public.profiles (
@@ -160,25 +163,13 @@ as $$
         updated_at = now();
 $$;
 
--- "Delete my data": removes every personal row of the caller and resets the profile (the login itself remains).
-create or replace function public.delete_my_data()
-returns void
-language sql
-security invoker
-set search_path = ''
-as $$
-  delete from public.reading_time     where user_id = (select auth.uid());
-  delete from public.saved_items      where user_id = (select auth.uid());
-  delete from public.reading_progress where user_id = (select auth.uid());
-  update public.profiles set daily_goal_minutes = 15 where id = (select auth.uid());
-$$;
+-- "Delete my data" (delete_my_data) is defined in 0004_delete_my_data_highlights.sql, not here: this file used to
+-- define an older version without highlights, which a re-run of this file put back over the newer one (audit A7b-28).
 
 revoke execute on function public.handle_new_user() from public, anon, authenticated;
 revoke execute on function public.upsert_reading_time(date, text, integer) from public, anon;
 revoke execute on function public.upsert_reading_time_batch(jsonb)         from public, anon;
 revoke execute on function public.merge_reading_progress(text, jsonb)      from public, anon;
-revoke execute on function public.delete_my_data()                         from public, anon;
 grant  execute on function public.upsert_reading_time(date, text, integer) to authenticated;
 grant  execute on function public.upsert_reading_time_batch(jsonb)         to authenticated;
 grant  execute on function public.merge_reading_progress(text, jsonb)      to authenticated;
-grant  execute on function public.delete_my_data()                         to authenticated;

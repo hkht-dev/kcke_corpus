@@ -20,7 +20,8 @@
  *   public/pagefind/vani-table.json the record table of the search page: the id Pagefind gave every record, in the
  *                                   order of the list below, with what the page filters, counts and sorts by (kind,
  *                                   book, songbook, author, collection, category, date, place, the passages of each
- *                                   talk). With it the page counts and filters by itself, at once and exactly.
+ *                                   talk), and the first word of every index chunk. With it the page counts and
+ *                                   filters by itself, at once and exactly.
  *
  * Records
  *   verse    /verse/{id}                 IAST + translation + purport     filters kind=Verse,  book
@@ -471,6 +472,57 @@ function decoded(buf) {
   if (b.subarray(0, SIGNATURE.length).toString() !== SIGNATURE) throw new Error("not a Pagefind file");
   return b.subarray(SIGNATURE.length);
 }
+/** The smallest CBOR reader that reads Pagefind's meta file (maps, arrays, strings, numbers). */
+function cbor(b) {
+  let i = 0;
+  const len = (ai) => {
+    if (ai < 24) return ai;
+    const n = ai === 24 ? 1 : ai === 25 ? 2 : ai === 26 ? 4 : ai === 27 ? 8 : 0;
+    if (!n) throw new Error(`CBOR: length form ${ai}`);
+    let v = 0; for (let k = 0; k < n; k++) v = v * 256 + b[i++];
+    return v;
+  };
+  const item = () => {
+    const ib = b[i++], mt = ib >> 5, ai = ib & 31;
+    if (mt === 7) return ai === 20 ? false : ai === 21 ? true : null;
+    if (mt === 6) { len(ai); return item(); }
+    if ((mt === 4 || mt === 5) && ai === 31) {
+      const out = mt === 4 ? [] : {};
+      while (b[i] !== 0xff) { if (mt === 4) out.push(item()); else { const k = item(); out[k] = item(); } }
+      i++; return out;
+    }
+    const v = len(ai);
+    switch (mt) {
+      case 0: return v;
+      case 1: return -1 - v;
+      case 2: { const s = b.subarray(i, i + v); i += v; return s; }
+      case 3: { const s = b.subarray(i, i + v).toString("utf8"); i += v; return s; }
+      case 4: return Array.from({ length: v }, item);
+      default: { const o = {}; for (let k = 0; k < v; k++) { const key = item(); o[key] = item(); } return o; }
+    }
+  };
+  return item();
+}
+/**
+ * The first word of every index chunk of the bundle, in order (from Pagefind's meta file: [version, pages, chunks
+ * [from, to, file], …]). Pagefind loads for a word only the chunk the word itself falls in, and extends the word to
+ * longer ones that begin with it only within the chunks it has loaded — so "Krishna" counted 3,711 on a fresh page
+ * and 3,759 once a search for "krsna" had loaded the next chunk (review finding A4a-37). The page loads every chunk a
+ * word's extensions lie in before it searches (src/features/search/pagefind.ts). Empty when the file cannot be read.
+ */
+async function chunkStarts(bundle, stamp) {
+  try {
+    const meta = cbor(decoded(await fs.readFile(path.join(bundle, `pagefind.${stamp}.pf_meta`))));
+    const chunks = Array.isArray(meta) ? meta.find((x, k) => k > 0 && Array.isArray(x) && Array.isArray(x[0]) && x[0].length === 3 && x[0].every((v) => typeof v === "string")) : null;
+    if (!chunks?.length) throw new Error("no chunk list");
+    const froms = chunks.map((c) => String(c[0]));
+    for (let k = 1; k < froms.length; k++) if (!(froms[k - 1] < froms[k])) throw new Error(`chunk ${k} out of order`);
+    return froms;
+  } catch (e) {
+    console.error(`[search] note: the index chunks could not be read from the meta file (${e.message}); the page will not even out word extensions`);
+    return [];
+  }
+}
 /** address → id, for every record of a written bundle (a fragment file holds one record, or several under their ids). */
 async function readIds(bundle) {
   const dir = path.join(bundle, "fragment");
@@ -530,6 +582,7 @@ async function writeTable(bundle, generatedAt) {
     },
     song: { book: table.songs.map((r) => r.books.map((b) => songBookIds.at(b))), author: table.songs.map((r) => authors.at(r.author)), books: songBookIds.list, authors: authors.list },
     places: places.list,
+    chunks: await chunkStarts(bundle, stamp),
   };
   const file = path.join(bundle, "vani-table.json");
   await fs.writeFile(`${file}.tmp`, JSON.stringify(doc));

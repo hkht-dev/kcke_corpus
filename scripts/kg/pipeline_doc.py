@@ -505,6 +505,17 @@ def main():
         w("gets %s bytes, a book-chapter chunk %s. The build is written beside the output (`public/kg.tmp/`) and swapped in at the end." % (
             nf(ur.get("bytes_per_part", {}).get("l", 0)), nf(ur.get("bytes_per_part", {}).get("b", 0))))
         w("")
+        cu, lo = R.get("claims_in_unit_files") or {}, R.get("left_out_of_unit_files") or {}
+        if cu:
+            kn = {"v": "verses", "l": "talk segments", "t": "letters", "b": "book chapters"}
+            w("**What a reader does not see at these allowances.** A unit file shows the strongest items of each list and says how many it")
+            w("leaves out (`more` on the part — the page says \"3 of 9 shown\"). Statements shown of those extracted: " + "; ".join(
+                "%s %s of %s (%.0f %%)" % (kn[k], nf(cu[k]["shown"]), nf(cu[k]["extracted"]), 100.0 * cu[k]["shown"] / max(1, cu[k]["extracted"]))
+                for k in ("v", "l", "t", "b") if k in cu) + ".")
+            if lo:
+                w("Left out of the unit files in all (every collection): " + ", ".join("%s %s" % (nf(sum(lo[k].get(f_, 0) for k in lo)), f_) for f_ in
+                  ("summary", "concepts", "claims", "instr", "chains", "analogies", "refuted", "stories", "cites", "questions")) + ".")
+            w("")
         w("The allowances are counted in mode `%s`. `disk` counts what `du -sh public/kg` shows: every file" % b["mode"])
     elif "total_budget_bytes" in b:
         w("The folder may take **%s** as `du -sh public/kg` prints it. That is two budgets: **%s for the core families** (`--budget-mb`:" % (mib(b["total_budget_bytes"]), mib(b["budget_bytes"])))

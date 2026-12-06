@@ -44,15 +44,20 @@ const nameFromId = (id: string) => human(id.replace(/^[A-Za-z]+_/, "").replace(/
 /* ------------------------------------------------------------------ one question */
 const CHIP = "chip no-underline hover:border-accent hover:text-accent focus-visible:border-accent max-md:min-h-11 max-md:px-3";
 
-function Wording({ id, q, open, onToggle, width }: { id: string; q: string; open: boolean; onToggle: () => void; width: number }) {
+/** note: the extraction's remark on the question, a field of its own in newer data (older data has it in brackets after `q`) */
+function Wording({ id, q, note: given, open, onToggle, width }: { id: string; q: string; note?: string; open: boolean; onToggle: () => void; width: number }) {
   const ref = useRef<HTMLHeadingElement>(null);
   const [over, setOver] = useState(false);
-  const { body, note } = useMemo(() => splitWording(q), [q]);
+  const { body, note } = useMemo(() => {
+    const split = splitWording(q);
+    const extra = given?.trim();
+    return extra ? { body: split.body, note: `(${extra.replace(/^\((.*)\)$/s, "$1")})` } : split;
+  }, [q, given]);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el || open) return;
     setOver(el.scrollHeight - el.clientHeight > 2);
-  }, [q, open, width]);
+  }, [q, note, open, width]);
   return (
     <div>
       <h3 ref={ref} id={id} className={cn("font-serif text-[1.0625rem] font-normal leading-[1.6] text-ink [text-wrap:pretty]", !open && "line-clamp-6")}>
@@ -74,7 +79,9 @@ function Meta({ it }: { it: KgAskedItem }) {
               ? <Link to={to.person(it.whoSlug)} className="relative rounded-full bg-raised px-2 py-0.5 font-medium text-muted no-underline transition-colors hover:text-accent max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-2.5 max-md:after:content-['']" title={`Open the page of ${it.who}`}>{it.who}</Link>
               : <span className="rounded-full bg-raised px-2 py-0.5 font-medium text-muted" title="The transcript labels this speaker but does not name them">{it.who}</span>}
           </span>
-        : <span className="text-faint" title="The transcript does not say who asked">Asker not recorded</span>}
+        : it.own
+          ? <span className="font-medium text-muted" title="A question Śrīla Prabhupāda himself put to those present (a reviewed list)">Śrīla Prabhupāda’s own question</span>
+          : <span className="text-faint" title="The transcript does not say who asked">Asker not recorded</span>}
       <Dot />
       <span className="whitespace-nowrap tabular-nums">{talkDateLabel(it)}</span>
       {it.loc && (
@@ -133,7 +140,7 @@ const Card = memo(function Card({ table, row, open, onToggle, width, name, names
       {it ? <Meta it={it} /> : <div aria-hidden className="h-5 w-2/3 max-w-md animate-pulse rounded-full bg-raised" />}
       <div className="mt-3 grid grid-cols-1 gap-x-8 gap-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div className="min-w-0">
-          <Wording id={hid} q={it?.q ?? r[1]} open={open} onToggle={toggle} width={width} />
+          <Wording id={hid} q={it?.q ?? r[1]} note={it?.note} open={open} onToggle={toggle} width={width} />
           {it && it.concepts.length > 0 && (
             <ul aria-label="Concepts of this exchange" className="mt-3 flex flex-wrap gap-1.5">
               {it.concepts.map((c) => {

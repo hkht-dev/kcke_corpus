@@ -19,6 +19,11 @@ release.json (all values are text; times are UTC):
   log        the entry for the session log (HANDOFF §11), starting with "- **HH:MM–HH:MM** …"
   tracker_log  the line for the tracker's change log (without the date)
   headline   optional: what follows "release N live; " in HANDOFF's "Last updated" line
+  release_json  optional: the WORK_DIR/release.json the release run wrote — vatlas, app, data and checks may then be
+             left out (they are taken from it); it must record a run that released
+  verify_json   optional: the file scripts/ops/verify_live.sh wrote with VERIFY_JSON=<file> after publishing
+It also writes releases/<n>.json: the values above with the run's and the outside check's own records, one file per
+release, for scripts and for a later session (docs/RELEASING.md §5).
 """
 import datetime
 import json
@@ -43,6 +48,14 @@ def must(pattern, repl, text, what, flags=0):
 
 def main():
     d = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+    run = json.loads(pathlib.Path(d["release_json"]).read_text(encoding="utf-8")) if d.get("release_json") else None
+    if run is not None:
+        if run.get("outcome") != "released":
+            sys.exit(f"record_release: {d['release_json']} records a run that did not release ({run.get('outcome')}) — nothing was written")
+        for k in ("vatlas", "app", "data"):
+            d.setdefault(k, run.get(k) or "")
+        d.setdefault("checks", "; ".join(x for x in (run.get("summary"), run.get("elapsed")) if x))
+    verify = json.loads(pathlib.Path(d["verify_json"]).read_text(encoding="utf-8")) if d.get("verify_json") else None
     N, T = str(d["n"]), d["time"]
     dep, va, app, data = d["deployment"], d["vatlas"][:7], d["app"][:7], d["data"][:7]
     ordn = ORD[int(N)]
@@ -107,10 +120,14 @@ def main():
     r = must(r"<https://vani-atlas\.lovable\.app>, [\w-]+ release, published \d\d:\d\d UTC\.",
              f"<https://vani-atlas.lovable.app>, {ordn} release, published {T[:5]} UTC.", r, "the release named in the report")
 
+    rec = {k: d.get(k) for k in ("n", "time", "deployment", "vatlas", "app", "data", "checks", "probe", "new", "short")}
+    rec.update({"date": iso, "previous": prev, "run": run, "verify": verify})
+    (ROOT / "releases").mkdir(exist_ok=True)
     hp.write_text(s, encoding="utf-8")
     fp.write_text(t, encoding="utf-8")
     rp.write_text(r, encoding="utf-8")
-    print(f"recorded release {N} ({ordn}) in HANDOFF.md, docs/FEATURE_TRACKER.md and docs/STATUS_REPORT.md — read the diff, then save")
+    (ROOT / "releases" / f"{int(N)}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"recorded release {N} ({ordn}) in HANDOFF.md, docs/FEATURE_TRACKER.md, docs/STATUS_REPORT.md and releases/{int(N)}.json — read the diff, then save")
 
 
 if __name__ == "__main__":

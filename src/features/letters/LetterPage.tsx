@@ -444,14 +444,20 @@ function LetterBody({ text, lead }: { text: string; lead?: string | null }) {
   return (
     <div className="prose-reading text-ink">
       {blocks.map((b, i) => {
-        const first = i === 0 && lead ? <strong className="mr-1.5 font-semibold">{lead}</strong> : null;
+        // the label in front of a postscript ("P.S.", "NB:") is followed by a real space, not a margin: the page's text
+        // (copied, read aloud, found, printed) keeps the label and the first word apart, as the file does
+        const first = i === 0 && lead ? <><strong className="font-semibold">{lead}</strong>{" "}</> : null;
         if (b.kind === "verse") {
+          // a postscript that opens with a quoted verse: its label stands on the line before the verse
           return (
-            <blockquote key={i} className="my-5 border-l-2 border-accent/60 pl-4 italic text-ink/90">
-              {b.lines.map((l, j) => (/^[[(].*[\])]$/.test(l)
-                ? <div key={j} className="mb-3 mt-1 text-sm not-italic text-muted last:mb-0"><Inline text={l} /></div>
-                : <div key={j}><Inline text={l} /></div>))}
-            </blockquote>
+            <Fragment key={i}>
+              {first && <p>{first}</p>}
+              <blockquote className="my-5 border-l-2 border-accent/60 pl-4 italic text-ink/90">
+                {b.lines.map((l, j) => (/^[[(].*[\])]$/.test(l)
+                  ? <div key={j} className="mb-3 mt-1 text-sm not-italic text-muted last:mb-0"><Inline text={l} /></div>
+                  : <div key={j}><Inline text={l} /></div>))}
+              </blockquote>
+            </Fragment>
           );
         }
         if (b.kind === "lines") return <p key={i} className="leading-relaxed">{first}{b.lines.map((l, j) => <Fragment key={j}>{j > 0 && <br />}<Inline text={l} /></Fragment>)}</p>;

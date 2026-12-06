@@ -1,20 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
 import { Check, Copy, Loader2, Play } from "lucide-react";
 import { CORPUS_BASE, INDEX_BASE, useManifest, useStats } from "@/lib/data";
 import { divisionKey, rawPath, to, xrefShard } from "@/lib/refs";
-import { KG_BASE, conceptShard, useKgManifest } from "@/lib/kg";
+import { KG_BASE, conceptShard, useKgManifest, useKgReview } from "@/lib/kg";
 import { STAGE4_BASE, s4Folder, s4Shard, s4Suffix } from "@/lib/stage4";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { Page, PageHeader } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { JsonTree } from "./JsonTree";
 import { fmtBytes } from "./SourceBrowser";
-import { Fig } from "./figures";
+import { Fig, hasFiguresFile } from "./figures";
 
 /** One family of data files: its path pattern, its shape and a real example. `text`: plain text, not JSON.
- *  `optional`: a file a generator writes from now on — the card shows only when the file is there. */
+ *  `optional`: a file a generator writes from now on — the card shows only when the data says the file is there. */
 interface Endpoint { path: string; type: string; what: string; example: string; base?: string; text?: boolean; optional?: boolean }
 
 function CopyBtn({ text, label = "Copy" }: { text: string; label?: string }) {
@@ -105,21 +104,8 @@ function EndpointCard({ e, base }: { e: Endpoint; base: string }) {
   );
 }
 
-/** Which of the optional files are served here (a HEAD request each; nothing is downloaded). */
-function usePresent(urls: string[]) {
-  return useQuery({
-    queryKey: ["present", ...urls], staleTime: Infinity, retry: false,
-    queryFn: async () => {
-      const ok = await Promise.all(urls.map(async (u) => {
-        try { const r = await fetch(u, { method: "HEAD" }); return r.ok && !(r.headers.get("content-type") ?? "").includes("text/html"); } catch { return false; }
-      }));
-      return new Set(urls.filter((_, i) => ok[i]));
-    },
-  });
-}
-
-function Cards({ list, present }: { list: Endpoint[]; present: Set<string> | undefined }) {
-  const shown = list.filter((e) => !e.optional || present?.has(`${e.base ?? INDEX_BASE}/${e.example}`));
+function Cards({ list, present }: { list: Endpoint[]; present: Set<string> }) {
+  const shown = list.filter((e) => !e.optional || present.has(`${e.base ?? INDEX_BASE}/${e.example}`));
   return <ul className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">{shown.map((e) => <EndpointCard key={`${e.base ?? INDEX_BASE}/${e.path}`} e={e} base={e.base ?? INDEX_BASE} />)}</ul>;
 }
 
@@ -127,6 +113,7 @@ export default function OpenData() {
   const manifest = useManifest().data;
   const stats = useStats().data;
   const kgm = useKgManifest().data;
+  const kgReview = useKgReview().data;
   useEffect(() => { document.title = "Data files — Vāṇī Atlas"; }, []);
   // a real, canonical verse id to build working examples from
   const v = stats?.topCited[0]?.[0] ?? "BG_2_13";
@@ -222,7 +209,13 @@ export default function OpenData() {
     { path: "songs/{songId}.json", base: CORPUS_BASE, type: "raw song", example: "songs/SONG_ADHARAM_MADHURAM.json", what: "One song: its profile (title, author as found, songbooks), the full text in stanzas with lyric and translation, the stanza index and authority profiles." },
   ], [v]);
 
-  const present = usePresent(useMemo(() => [...index, ...kgList].filter((e) => e.optional).map((e) => `${e.base ?? INDEX_BASE}/${e.example}`), [index, kgList])).data;
+  // the optional files, from what the data says of them — never by asking for a file that may answer 404
+  const present = useMemo(() => {
+    const p = new Set<string>();
+    if (hasFiguresFile(manifest)) { p.add(`${INDEX_BASE}/figures.json`); p.add(`${INDEX_BASE}/unresolved.json`); }
+    if (kgReview?.critical?.file) p.add(`${KG_BASE}/${kgReview.critical.file}`);
+    return p;
+  }, [manifest, kgReview]);
 
   const iBase = abs(INDEX_BASE), cBase = abs(CORPUS_BASE);
   const js = `// Plain JSON files, no query language.

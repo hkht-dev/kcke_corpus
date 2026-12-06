@@ -89,6 +89,13 @@ print("yes" if M.record_is_current(M.load_json(sys.argv[1])) else "no")' "$1" "$
 
 command -v python3 >/dev/null || die "python3 is required"
 command -v git >/dev/null || die "git is required"
+# names that reach git and the GitHub API come from workflow inputs and dispatch payloads: plain names only
+case "$SOURCE_REF" in ""|-*|*..*|*[!A-Za-z0-9._/-]*) die "SOURCE_REF '$SOURCE_REF' is not a plain branch or tag name";; esac
+case "$SOURCE_REPO" in [A-Za-z0-9]*/[A-Za-z0-9._-]*) ;; *) die "SOURCE_REPO '$SOURCE_REPO' is not owner/name";; esac
+case "$SOURCE_REPO" in *..*|*/*/*|*[!A-Za-z0-9._/-]*) die "SOURCE_REPO '$SOURCE_REPO' is not owner/name";; esac
+for p in "$STAGE3_PATH" "$STAGE4_PATH"; do
+  case "$p" in ""|-*|/*|*..*|*[!A-Za-z0-9._/-]*) die "source path '$p' is not a plain folder inside the repository";; esac
+done
 
 # per-stage settings → S_NAME S_PATH S_MIRROR S_JSON S_SUMS S_LOG S_NOTE S_QUAR
 stage_config() {

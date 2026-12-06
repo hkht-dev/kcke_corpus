@@ -60,7 +60,7 @@ see §8 decision 1). The owner signed in with Google on 5 Dec at 19:34 and holds
 | What | Where | Notes |
 |---|---|---|
 | Source (read only) | `github.com/zelarhq/kkce-kg-poc`, branch `main` | `data/stage3` (texts), `data/stage4` (AI extractions). Never push there. |
-| This repository | `github.com/hkht-dev/kcke_corpus` (public) | Working branch **`claude/kind-dirac-nvp8a3`**, GitHub's default branch. One other branch exists, `claude/festive-meitner-5ifye5` (the review session's, last commit 03:16 on 6 Dec, 13 behind and 0 ahead of the working branch at 06:35) — not worked on. If a new session is told to use another branch, bring it to the tip of this one (§3 step 1, "Branches"), push it, and record it here: releases read the data at a pinned commit, so any pushed branch works; the data proxy's fallback branch is `DEFAULT_BRANCH` in `lovable/overlay/src/vani/server/data-proxy.ts`. |
+| This repository | `github.com/hkht-dev/kcke_corpus` (public) | Working branch **`claude/kind-dirac-nvp8a3`**, GitHub's default branch. One other branch exists, `claude/festive-meitner-5ifye5` (the review session's, last commit 03:16 on 6 Dec; at 06:39 it held no commit the working branch lacks) — not worked on. If a new session is told to use another branch, bring it to the tip of this one (§3 step 1, "Branches"), push it, and record it here: releases read the data at a pinned commit, so any pushed branch works; the data proxy's fallback branch is `DEFAULT_BRANCH` in `lovable/overlay/src/vani/server/data-proxy.ts`. |
 | Lovable repository | `github.com/hkht-dev/v-atlas`, branch `main` | What Lovable builds and hosts (TanStack Start template + our overlay). Written only by `scripts/release/release.sh` (normal pushes). Lovable itself also commits there (e.g. its Google sign-in integration) — the release fast-forwards first. |
 | Lovable project | "Vani Atlas", id `831ca51d-f84b-40e2-9c59-b730ca0ef3e9` | Editor <https://lovable.dev/projects/831ca51d-f84b-40e2-9c59-b730ca0ef3e9>; published <https://vani-atlas.lovable.app> (publish slug `vani-atlas`). Free plan (the "Edit with Lovable" badge and agent/database limits come from it). |
 | Sign-in and database | Lovable Cloud (Supabase) of that project | Tables and rules: `supabase/migrations/0001–0004` (applied live). Administrators approve readers at `/admin/access`. Everything about the lock: `docs/LOVABLE_SUPABASE.md`. |
@@ -73,9 +73,9 @@ Repository layout (the README has the full table):
 |---|---|
 | `public/corpus/stage3/` | untouched mirror of stage 3 (32,705 files, 675 MB — 701 MB on disk); `public/corpus/SOURCE.json` = source commit |
 | `data/stage4/` | untouched mirror of stage 4 (50,933 files, 5.96 GB; byte-identical to the source at `4dae31fe7d87`); `data/SOURCE_stage4.json` |
-| `public/index/` (88 MB, 4,437 files on 6 Dec 06:35) | generated indexes, incl. `stage4/` = stage 3 ↔ stage 4 links and coverage, `sem/` = the data of search by meaning |
-| `public/kg/` (241 MB) | generated knowledge digest (concepts, catalogues, units, questions asked, timeline) |
-| `public/pagefind/` (118 MB) | generated full-text search index (52,624 records) |
+| `public/index/` (88 MB, 4,437 files on 6 Dec 06:39) | generated indexes, incl. `stage4/` = stage 3 ↔ stage 4 links and coverage, `sem/` = the data of search by meaning |
+| `public/kg/` (214 MB, 31,490 files; 241 MB on disk) | generated knowledge digest (concepts, catalogues, units, questions asked, timeline) |
+| `public/pagefind/` (102 MB, 11,531 files; 119 MB on disk) | generated full-text search index (52,624 records) |
 | `src/` | the app; one folder per feature in `src/features/` |
 | `lovable/` | turns the app into the Lovable project: `apply_overlay.sh`, `overlay/` (server: data proxy + access lock) |
 | `scripts/` | generators (`build_all.py` runs the stale ones), sync, `release/` (release + lock tests), `ops/` (day-to-day operations), `qa/` (smoke test and probes), `sem/` (search by meaning: generator, validator, tests — `docs/SEM_NOTES.md`) |
@@ -356,6 +356,13 @@ The tracker's "Open decisions" section has the details; the short list:
    §1 item 9). Still open: Lovable's badge (since release 14 it covers the e-mail button only on short phones — 15 px at 360×640, clear at 375×667, 390×844 and 412×915; removable only by a paid
    plan), Lovable's visitor statistics script.
 9. A custom domain. 10. Long-term data hosting (6 GB on GitHub; a bucket/CDN?). 11. Lovable plan (free today).
+12. **Notes beside texts whose source file is faulty** — decided by the coordinator on 6 Dec (the owner asked for
+    decisions to be taken), reversible: where the source file of a verse or chapter is known to be wrong (a purport run
+    into the translation, scanning errors such as "FormerIy", garbled Sanskrit in *Beyond Birth and Death* ch. 1), the
+    page sets one quiet sentence labelled "Source file:" beside the text; the text itself is never changed. 61 notes,
+    reviewed list `scripts/overrides/source_errata.json`, report for the source team `docs/UPSTREAM_REPORT.md`. To
+    switch them off: give every entry an empty `note` and rebuild the index. Owner: send the report to the source team
+    (its §6.1, e-mail addresses in 378 files, is the urgent part).
 
 ## 9. Known faults and traps
 

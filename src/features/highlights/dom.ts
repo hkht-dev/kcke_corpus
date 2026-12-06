@@ -171,6 +171,14 @@ export const pageTitle = (root: ParentNode = document) =>
 const elOf = (node: Node): Element | null => (node.nodeType === 1 ? (node as Element) : node.parentElement);
 const has = (hay: string, needle: string) => !!needle && hay.toLowerCase().includes(needle.toLowerCase());
 const upFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** The day of a talk, from its id ("/lectures/690424_RC1_BOSTON" → "24 April 1969"); null when the id gives none. */
+function talkDate(path: string): string | null {
+  const m = path.match(/^\/lectures\/(\d{2})(\d{2})(\d{2})(?=_|$)/);
+  if (!m) return null;
+  const mo = Number(m[2]), d = Number(m[3]);
+  return mo >= 1 && mo <= 12 && d >= 1 && d <= 31 ? `${d} ${MONTHS[mo - 1]} 19${m[1]}` : null;
+}
 
 /** Nearest labelled section around a node ("Purport", "Segment 4"), lower-cased for a citation. */
 function sectionLabel(node: Node, root: Element, title: string): string | null {
@@ -231,6 +239,8 @@ function citeOf(range: Range, root: Element, title: string, section: string | nu
     const work = workOf(root, path);
     if (work && !has(head || sec || "", work)) parts.push(work);
     if (head) parts.push(head);
+    const when = talkDate(path);                                                       // a talk's title rarely says when
+    if (when && !parts.some((p) => has(p, when))) parts.push(when);
   }
   if (sec && !parts.some((p) => has(p, sec!))) parts.push(sec);
   return parts.join(", ") || null;

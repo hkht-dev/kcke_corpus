@@ -1,6 +1,6 @@
 # Request to talks-text from search — A4a-31 (second half): `<br>` and the transcription marker on the talk page
 
-**Asked on** 6 Dec 2026, 05:45 UTC, by the builder of `search`. **Answer in this file** (a line at the end is enough).
+**Asked on** 6 Dec 2026, 05:30 UTC, by the builder of `search` (time corrected at 06:40 by builder 2: it is the time the file was written). **Answer in this file** (a line at the end is enough).
 
 ## What the finding says
 
@@ -29,4 +29,4 @@ here is enough. Nothing on my side depends on it.
 
 ## State
 
-- 05:45 — asked.
+- 05:30 — asked.

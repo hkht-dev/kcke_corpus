@@ -319,7 +319,8 @@ Decisions:
 |---|---|---|
 | First query: `words.txt` 758 kB, `wvec.bin` 1,088 kB, `uvec.bin` 1,690 kB, `umeta.bin` 106 kB, `labels.json` 1,298 kB, `manifest.json` 47 kB | **4.94 MB** | **3.01 MB** |
 | + per distinct query stem, one postings file | 36–107 kB (median 55 kB) | |
-| Rail alone: `manifest.json` + `labels.json` + one neighbour file | 1.3 MB + ≤ 150 kB | ≈ 17 + 218 + ≤ 128 kB |
+| Rail for a whole work (reading pages): one `rail/…json` file — count and sizes in `manifest.json → rail` | | |
+| Rail for one talk part or another number of passages: `manifest.json` + `labels.json` + one neighbour file | 1.3 MB + ≤ 150 kB | ≈ 17 + 218 + ≤ 128 kB |
 | Map data: `map.bin` 211 kB, `cluster.bin` 53 kB, `clusters.json` 34 kB | | |
 | Whole folder: 256 postings files (15.4 MB), 21 neighbour files (2.9 MB), the rest | 23.5 MB, 286 files | |
 
@@ -352,7 +353,7 @@ Measured in Chrome (Playwright, local QA server, this machine, 5 Dec 2026):
 | Enter → results on screen, index already loaded (incl. fetching new postings files locally) | 70–190 ms |
 | A link with `?q=` on a fresh profile → results on screen (download of 5.4 MB from a local server, decoding, first search) | 0.5–1.0 s; first excerpt 20–50 ms later |
 | Opening `/meaning` → all first-query files in | 0.8–1.3 s (local server; on a real network add ≈ 3 MB of transfer) |
-| The rail alone (`?like=`) | requests exactly `manifest.json`, `labels.json` and one `nb/NN.bin` |
+| The rail alone (`?like=`), measured before the rail files existed | requested exactly `manifest.json`, `labels.json` and one `nb/NN.bin`; a whole work now needs one `rail/…json` instead (§11) |
 
 The behaviour flow `6.4-meaning` (`scripts/qa/flows/discover.mjs`; `node scripts/qa/flows.mjs --only 6.4 [--mobile]`)
 checks the main path on desktop and phone: a thought that never names Jagāi and Mādhāi finds them among the first five
@@ -405,8 +406,12 @@ test: 508 passages (500 random + 8 hard strings), 175,073 tokens, identical.
 - `<CloseInMeaning kind id [seg] [limit] />` (exported from `src/features/sem/index.ts`, lazily loaded): 6–8 passages
   from other works, nearest first, at least one other collection when one is close enough; titles with the collection
   dot, sub-line (book / kind of talk and part / date / place). Loads nothing until it is within 600 px of the window;
-  then the manifest, `labels.json` and exactly one neighbour file. Hides itself when the text is not in the index or the
-  index is missing. **Mounted** (by the coordinator, 6 Dec) at the end of four reading pages, each with the whole text:
+  then, for a whole work and the default 8 passages (as on every reading page), one small rail file
+  `rail/<v|t|l|b>/<group>.json` that holds those passages with their names (revalidated once per visit; its layout,
+  count and sizes are in `manifest.json → rail`, written by `rails()` in `scripts/sem/build_sem.py`). For one talk part,
+  another number of passages, or an index built without rail files, it falls back to the manifest, `labels.json` and
+  one neighbour file (`neighbours()` in `engine.ts`). Hides itself when the text is not in the index or the index is
+  missing. **Mounted** (by the coordinator, 6 Dec) at the end of four reading pages, each with the whole text:
   `src/features/reader/VersePage.tsx` (`kind="verse" id={id}`), `src/features/reader/Prose.tsx` (`kind="book"
   id={stem}`), `src/features/lectures/LecturePage.tsx` (`kind="talk" id={id}`, the whole talk) and
   `src/features/letters/LetterPage.tsx` (`kind="letter" id={id}`).

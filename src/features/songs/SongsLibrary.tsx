@@ -222,7 +222,7 @@ function AZ({ songs, q, sp, set }: { songs: SongStub[]; q: string; sp: URLSearch
       )}
 
       <nav aria-label="Jump to a letter" className="scrollbar-thin mt-4 flex gap-1 overflow-x-auto pb-1">
-        <button type="button" aria-pressed={!letter} onClick={() => set({ letter: null })} className={cn("h-8 shrink-0 rounded-full px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-accent max-sm:h-11", !letter ? "bg-accent-soft font-semibold text-accent" : "text-muted hover:bg-raised")}>All</button>
+        <button type="button" aria-pressed={!letter} onClick={() => set({ letter: null })} className={cn("h-8 shrink-0 rounded-full px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-accent max-sm:h-11 max-sm:min-w-11", !letter ? "bg-accent-soft font-semibold text-accent" : "text-muted hover:bg-raised")}>All</button>
         {LETTERS.concat(letterCounts._ ? ["_"] : []).map((l) => {
           const n = letterCounts[l] ?? 0;
           return (

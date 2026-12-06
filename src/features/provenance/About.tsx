@@ -9,7 +9,7 @@ import { kgTo } from "@/lib/kg";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { Page, PageHeader, Stat } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { Fig, FigN, figureOf, useFiguresFile } from "./figures";
+import { Fig, FigN, figureOf, hasFiguresFile, useFiguresFile } from "./figures";
 
 const SAMPLE_LECTURE = "660530_BG_3_21_NEW_YORK";
 const SAMPLE_LETTER = "LTR_19730109_MR_ROBERT_KEENE_001";
@@ -109,7 +109,7 @@ function useAboutFigures() {
   const people = usePeople().data;
   const places = usePlaces().data;
   const cover = useStage4Summary().data;
-  const figs = useFiguresFile().data;
+  const figs = useFiguresFile(hasFiguresFile(manifest)).data;
   return useMemo(() => {
     const c = manifest?.counts;
     const songs = c?.songs ?? figureOf(figs, "songs") ?? cover?.collections?.songs?.stage3Files;

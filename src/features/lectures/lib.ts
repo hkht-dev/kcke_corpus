@@ -225,7 +225,9 @@ export type Block =
   | { t: "p"; text: string }
   | { t: "verse"; lines: string[]; cite?: string }
   | { t: "tr"; text: string }
-  | { t: "note"; text: string };
+  | { t: "note"; text: string }
+  /** the transcript's own heading over the Hindi rendering ("=== HINDI TRANSCRIPTION ==="), without its "=" signs */
+  | { t: "head"; text: string };
 export interface Turn {
   key: string;
   /** The speaker's label as the transcript writes it ("Devotee (2)"); "Prabhupāda" for every spelling of his mark;
@@ -349,6 +351,7 @@ function mergeTranslations(paras: string[]): string[] {
 function toBlocks(paras: string[]): Block[] {
   const blocks: Block[] = [];
   for (const p of paras) {
+    if (RESTART.test(p)) { blocks.push({ t: "head", text: p.replace(/^[*=\s]+|[*=\s]+$/g, "") }); continue; }
     if (trState(p) === "complete") {
       const text = p.replace(/^\*\*\s*/, "").replace(/\s*\*\*\s*([.,;:]?)$/, "$1").trim();
       const inner = text.replace(/^\[/, "").replace(/\][.,;:]?$/, "").trim();
@@ -383,9 +386,11 @@ function overlapWords(a: string, b: string, min = 20, max = 120): number {
   return 0;
 }
 const dropWords = (s: string, k: number) => { const m = s.match(new RegExp(`^\\s*(?:\\S+\\s+){${k - 1}}\\S+\\s*`)); return m ? s.slice(m[0].length) : s; };
-/* Markup of the source that carries no word: line-break tags; three damaged bold marks ("**Prabhupāda*****: ***",
-   "***Prabhupāda:****"); "****", an empty bold run ("**Mr. ****Green:**"). */
-const clean = (s: string | null | undefined) => (s ?? "").replace(/\r/g, "").replace(/<br\s*\/?>/gi, "\n")
+/* Markup of the source that carries no word: line-break tags (a line break); the colour tags of a web page
+   (`<span style="color:…">…</span>`: their words stay); the wiki's switches ("__NOTOC__"); three damaged bold marks
+   ("**Prabhupāda*****: ***", "***Prabhupāda:****"); "****", an empty bold run ("**Mr. ****Green:**"). */
+const clean = (s: string | null | undefined) => (s ?? "").replace(/\r/g, "").replace(/<br\s*\/?>[ \t]*\n?/gi, "\n")
+  .replace(/<\/?(?:span|font|p|div|i|b|u|em|strong|sup|sub|small)\b[^<>\n]{0,200}>/gi, "").replace(/__[A-Z]{3,}__/g, "")
   .replace(/(\*\*[^*\n:]{1,60})\*{5}:\s?\*{3}/g, "$1:** ").replace(/(^|\n)\*{3}([^*\n:]{1,60}:)\*{4}\s?/g, "$1**$2** *")
   .replace(/\*{4}/g, "");
 const paragraphs = (s: string) => s.split(/\n[ \t ]*(?:\n[ \t ]*)+/).map((p) => p.trim()).filter(Boolean);

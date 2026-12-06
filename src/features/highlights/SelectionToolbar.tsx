@@ -422,7 +422,9 @@ function Bar({ barRef, snap, copied, onColor, onNote, onCopy, onShare, onSearch,
         transition={{ type: "spring", stiffness: 560, damping: 34, mass: 0.6 }}
         className={cn("flex max-w-[calc(100vw-1rem)] items-center rounded-2xl border border-line-strong bg-raised shadow-e3", t ? "p-0.5" : "p-1")}>
         {snap.quotable && <>
-          <Highlighter aria-hidden className="ml-1.5 mr-0.5 hidden size-4 text-faint sm:block" />
+          {kg
+            ? <span aria-hidden className="ml-2 mr-1 hidden whitespace-nowrap text-xs text-muted sm:block">AI study note</span>
+            : <Highlighter aria-hidden className="ml-1.5 mr-0.5 hidden size-4 text-faint sm:block" />}
           {HL_COLORS.map(({ c, name }) => (
             <button key={c} type="button" onClick={() => onColor(c)} aria-label={kg ? `Keep as a study note in ${name.toLowerCase()}` : `Highlight in ${name.toLowerCase()}`} title={kg ? `Study note · ${name}` : `Highlight · ${name}`} className={swatchBtn(t)}>
               <span className="size-[1.15rem] rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.14)] transition-transform duration-150 group-hover:scale-125 group-focus-visible:scale-125 group-active:scale-95" style={{ background: `var(--vani-hl-s${c})` }} />

@@ -157,4 +157,34 @@ export default [
       await until(async () => (await page.locator(`main button[data-year="${year}"]`).getAttribute("aria-pressed")) === "true", `the timeline open on ${year} (its year button pressed)`, { timeout: 20_000 });
     },
   },
+  {
+    id: "2.5-flows", rows: ["2.5"], title: "Citation flows: a canto's block opens the Bhāgavatam on that canto; Back returns to the diagram",
+    async run(t) {
+      const { page } = t;
+      await t.go("/explore/flows", { wait: "main h1" });
+      const blocks = page.locator('main svg g[role="link"]');
+      await until(async () => (await blocks.count()) > 3, "the blocks of the diagram (each a link)", { timeout: 20_000 });
+      const labels = await blocks.evaluateAll((gs) => gs.map((g) => g.getAttribute("aria-label") ?? ""));
+      // the canto with the most citations: "Śrīmad-Bhāgavatam · Canto 10: 1,234 citations"
+      const cantos = labels.map((l) => l.match(/ · Canto (\d+): ([\d,]+) citations/)).filter(Boolean);
+      t.expect(cantos.length > 0, "a block for a canto of the Śrīmad-Bhāgavatam", labels.slice(0, 6).join(" | "), "src/features/explore/FlowsPage.tsx");
+      const best = cantos.reduce((a, m) => (num(m[2]) > num(a[2]) ? m : a));
+      const canto = Number(best[1]);
+      t.step(`the block “${best.input}” (focus, Enter)`);
+      const block = blocks.nth(labels.indexOf(best.input));
+      await block.focus();
+      await page.keyboard.press("Enter");
+      await page.waitForURL((u) => new URL(u).pathname.startsWith("/books/") && new URL(u).searchParams.has("g"));
+      const g = new URL(page.url()).searchParams.get("g");
+      t.expect(Number((g.match(/(\d+)$/) ?? [])[1]) === canto, `the address of canto ${canto} (?g=…${canto})`, page.url(), "src/features/explore/FlowsPage.tsx");
+      const tab = page.getByRole("tablist", { name: "Cantos" }).locator('[role="tab"][aria-selected="true"]');
+      await tab.waitFor({ timeout: 20_000 });
+      const said = (await tab.innerText()).replace(/\s+/g, " ").trim();
+      t.expect(new RegExp(`(^|\\D)${canto}(\\D|$)`).test(said), `canto ${canto} chosen on the book page`, `“${said}”`, "src/features/reader/BookToc.tsx");
+      t.step("Back");
+      await page.goBack();
+      await page.waitForURL("**/explore/flows");
+      await until(async () => (await blocks.count()) > 3, "the diagram again after Back", { timeout: 20_000 });
+    },
+  },
 ];

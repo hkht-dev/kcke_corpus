@@ -320,6 +320,9 @@ export const useHighlights = create<HlState>()(persist((set, get) => ({
 }), {
   name: "vani-highlights",
   version: 1,
+  // Version 1 added kind / section / cite and the put-aside sets. Whatever an earlier version stored is taken as it is:
+  // `merge` below checks every field. (Without this, zustand would drop the reader's highlights on a version change.)
+  migrate: (persisted) => persisted as HlState,
   // `account` is this tab's knowledge of who is signed in, never stored
   partialize: (s) => ({ items: s.items, lastColor: s.lastColor, dirty: s.dirty, removed: s.removed, synced: s.synced, syncedUser: s.syncedUser, parked: s.parked, missing: s.missing }),
   // never trust what is in localStorage: drop anything malformed instead of crashing every page

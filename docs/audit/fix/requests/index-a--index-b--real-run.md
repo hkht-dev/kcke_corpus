@@ -89,4 +89,4 @@ compiles; your `source_notes` of ~06:27 untouched). Scratch test of the real fil
 byte-identical to my private copy's run; Q&A 15,661 rows, 15,660 stand on the talk page exactly as in the index. One
 later Edit (06:31): a speaker page's address drops only an abbreviated title ("Dr.", "Prof.") — "Professor Lacombe"
 keeps `professor-lacombe` as published. Run whenever you are ready; I check `public/index` (Q&A, people, letters,
-talk kinds, text references) and `public/graph` right after.
+talk kinds, text references) and the graph's `public/index/related` and `public/index/network` right after.

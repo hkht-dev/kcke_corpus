@@ -1,5 +1,7 @@
 // Route list for the design review (real ids from public/index and public/kg).
 // tier 1 = also captured in light + sepia.
+// phoneKnown: { match, why } — an open fault of another package that scripts/qa/phone_overflow.cjs reports as known
+// (the text `match` in its line), not as a failure; take it out when the fault is fixed (the check says so).
 const R = (name, route, tier = 2, opts = {}) => ({ name, route, tier, ...opts });
 module.exports = [
   R("home", "/", 1),
@@ -19,7 +21,7 @@ module.exports = [
   R("word", "/dictionary/dharma", 2),
   R("slokas", "/slokas", 2),
   R("lectures", "/lectures", 1),
-  R("talk", "/lectures/680603_BG_7_3_MONTREAL", 1),
+  R("talk", "/lectures/680603_BG_7_3_MONTREAL", 1, { phoneKnown: { match: "button[Find in this talk]", why: "request talks-ui--qa-smoke--A11-15" } }),
   R("qa", "/qa", 2),
   R("letters", "/letters", 1),
   R("letter", "/letters/LTR_19690118_SRI_BALMUKUNDJI_001", 1),

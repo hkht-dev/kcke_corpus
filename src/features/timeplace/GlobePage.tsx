@@ -2,7 +2,9 @@
    The 3D globe (WebGL, a heavy chunk) arrives after the page is up; until then — and wherever WebGL is missing — the same
    places, arcs and marker are drawn by the light SVG map. Every number on this page is counted from the records themselves:
    talks are recordings, and everything follows the site-wide time lens (months, places, arcs and the running totals).
-   The address keeps the month and the place (?m=1975-07&place=chicago); a place named there is faced when the page opens. */
+   The address keeps the month and the place (?m=1975-07&place=chicago); a place named there is faced when the page opens.
+   Play steps a month at a time, or a stay at a time (?stay=1975-07-02): the marker then moves from place to place in the
+   order of the travel record, and only the journey into the stay shown is drawn moving, from where it came to where it went. */
 import { Component, Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, Globe2, Map as MapIcon, Pause, Play, SkipBack, SkipForward, X } from "lucide-react";
@@ -57,6 +59,9 @@ export default function GlobePage() {
   const [focusN, setFocusN] = useState(0);
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
   const [follow, setFollow] = useState(true);
+  const [byStay, setByStay] = useState(() => isIso(params.get("stay")));      // step a stay at a time, not a month
+  const [stayAt, setStayAt] = useState<number | null>(null);      // the stay shown: an index into `route`
+  const wantStay = useRef<string | null>(isIso(params.get("stay")) ? params.get("stay") : null);      // ?stay= of the address, until the stays have loaded
   const [setStage, { w, h }] = useSize<HTMLDivElement>();
   const [setSlider, { w: sliderW }] = useSize<HTMLDivElement>();
 
@@ -106,6 +111,20 @@ export default function GlobePage() {
 
   /* the journey: stays, and the moves from one place to the next (dated by the first record at the new place) */
   const inLensSpan = (a: string, b: string) => !lens.active || ((!lens.to || a <= lens.to) && (!lens.from || b >= lens.from));
+  /* the stays the stay-by-stay steps walk through: inside the lens, at a place on the map, in the order of the record */
+  const route = useMemo(() => stays.filter((s) => inLensSpan(s.from, s.to) && !!geo(s.place)), [stays, lens, bySlug]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cur = byStay && !overview && stayAt != null ? route[stayAt] ?? null : null;
+  /** the first stay of the route that a month holds; `orNext`: else the next one after it */
+  const stayFor = (m: number, orNext = true): number | null => {
+    const a = `${ymOf(m)}-01`, b = lastDay(ymOf(m));
+    const i = route.findIndex((s) => s.to >= a && s.from <= b); if (i >= 0 || !orNext) return i >= 0 ? i : null;
+    const j = route.findIndex((s) => s.from > b); return j >= 0 ? j : null;
+  };
+  /** show stay i: its place, and the month it begins in */
+  const goStay = (i: number | null) => {
+    const s = i == null ? null : route[i]; if (!s) { setStayAt(null); return; }
+    setStayAt(i); setMonth(Math.max(lo, Math.min(hi, idxOf(s.from) ?? lo)));
+  };
   const monthStays = useMemo(() => stays.filter((s) => s.from <= monthEnd && s.to >= monthStart), [stays, monthStart, monthEnd]);
   const whereabouts = useMemo(() => {
     const days = new Map<string, number>();
@@ -115,12 +134,13 @@ export default function GlobePage() {
   // where the marker stands: the place with most days this month, or else the last place on record before it
   const here = useMemo(() => {
     if (overview) return null;
+    if (cur) { const p = geo(cur.place); if (p) return { p, kind: "in" }; }
     const dom = whereabouts.find(([slug]) => geo(slug));
     if (dom) return { p: geo(dom[0])!, kind: whereabouts.length > 1 ? "mostly in" : "in" };
     let last: Place | null = null;
     for (const s of stays) { if (s.from > monthEnd) break; const p = geo(s.place); if (p) last = p; }
     return last ? { p: last, kind: "last recorded in" } : null;
-  }, [whereabouts, stays, monthEnd, bySlug, overview]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [whereabouts, stays, monthEnd, bySlug, overview, cur]); // eslint-disable-line react-hooks/exhaustive-deps
   const legsAll = useMemo(() => {
     const out: { key: string; a: Place; b: Place; date: string; km: number }[] = []; let prev: Place | null = null;
     for (const s of stays) {
@@ -133,20 +153,23 @@ export default function GlobePage() {
   const arcPool = useMemo(() => new Map<string, GArc>(), [legsAll]);
   const { arcs, legs2d, visited, legCount, km, monthLegs } = useMemo(() => {
     const seen = new Map<string, GArc>(); const visited = new Set<string>(); let legCount = 0, km = 0; const monthLegs: typeof legsAll = [];
-    for (const s of stays) { if (s.from > monthEnd) break; if (inLensSpan(s.from, s.to)) visited.add(s.place); }
+    const edge = cur ? cur.from : monthEnd;      // a stay shown: the journey so far ends with the arrival there
+    for (const s of stays) { if (s.from > edge) break; if (inLensSpan(s.from, s.to)) visited.add(s.place); }
     for (const l of legsAll) {
-      if (l.date > monthEnd) break;
+      if (l.date > edge) break;
       if (!lens.test(l.date)) continue;
       legCount++; km += l.km;
       let a = arcPool.get(l.key);
       if (!a) arcPool.set(l.key, (a = { key: l.key, a: { lat: l.a.lat!, lng: l.a.lng! }, b: { lat: l.b.lat!, lng: l.b.lng! }, hot: false }));
       if (!seen.has(l.key)) { a.hot = false; seen.set(l.key, a); }
-      if (l.date >= monthStart) { monthLegs.push(l); a.hot = true; a.a = { lat: l.a.lat!, lng: l.a.lng! }; a.b = { lat: l.b.lat!, lng: l.b.lng! }; }
+      if (l.date >= monthStart) monthLegs.push(l);
+      // the journeys of the month move (a stay shown: only the one into it), drawn from where it came to where it went
+      if (cur ? l.date === cur.from : l.date >= monthStart) { a.hot = true; a.a = { lat: l.a.lat!, lng: l.a.lng! }; a.b = { lat: l.b.lat!, lng: l.b.lng! }; }
     }
     const arcs = [...seen.values()];
     const legs2d: MiniMapLeg[] = arcs.map((a) => ({ a: [a.a.lng, a.a.lat], b: [a.b.lng, a.b.lat], hot: a.hot }));
     return { arcs, legs2d, visited, legCount, km, monthLegs };
-  }, [legsAll, stays, monthStart, monthEnd, arcPool, lens]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [legsAll, stays, monthStart, monthEnd, arcPool, lens, cur]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* places: counted from the records inside the lens; until those have loaded the index's own figures size the points, without a number */
   const points = useMemo<GPoint[]>(() => (places.data ?? []).filter((p) => p.lat != null && p.lng != null).flatMap((p) => {
@@ -180,14 +203,26 @@ export default function GlobePage() {
   const firstMonth = useMemo(() => { const k = activity.a.findIndex((v) => v > 0); return lo + Math.max(0, k); }, [activity, lo]);
 
   /* play loop + URL */
+  const stayRef = useRef<number | null>(null); stayRef.current = cur ? stayAt : null;
   useEffect(() => {
     if (!playing) return;
     const id = window.setInterval(() => {
+      if (byStay) {      // stay by stay; after the last stay: the whole record again
+        const i = stayRef.current, next = i == null ? 0 : i + 1;
+        if (next >= route.length) { setStayAt(null); setMonth(null); setPlaying(false); } else goStay(next);
+        return;
+      }
       const cur = monthRef.current;
       if (cur == null) setPlaying(false); else if (cur >= hi) { setMonth(null); setPlaying(false); } else setMonth(cur + 1);      // after the last month: the whole record again
     }, STEP_MS / speed);
     return () => window.clearInterval(id);
-  }, [playing, hi, speed]);
+  }, [playing, hi, speed, byStay, route]); // eslint-disable-line react-hooks/exhaustive-deps
+  // ?stay= in the address: shown as soon as the stays are known
+  useEffect(() => {
+    const want = wantStay.current; if (!want || !route.length) return;
+    wantStay.current = null;
+    const i = route.findIndex((x) => x.from <= want && x.to >= want); if (i >= 0) goStay(i);
+  }, [route]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!overview && (follow || !playing)) setFocusN((n) => n + 1); }, [month, overview, here?.p.slug]); // eslint-disable-line react-hooks/exhaustive-deps
   /* A place named in the address (?place=…: "On the globe" on a place page, a shared link) is faced as soon as the
      places are known — choosing a place on the page turns the globe to it, and so must arriving with one. */
@@ -198,13 +233,31 @@ export default function GlobePage() {
       const next = new URLSearchParams(window.location.search);
       if (overview) next.delete("m"); else next.set("m", ym);
       if (selected) next.set("place", selected); else next.delete("place");
+      if (cur) next.set("stay", cur.from); else if (!wantStay.current) next.delete("stay");
       if (next.toString() !== new URLSearchParams(window.location.search).toString()) setParams(next, { replace: true, preventScrollReset: true });
     }, 350);
     return () => window.clearTimeout(t);
-  }, [month, overview, selected]); // eslint-disable-line react-hooks/exhaustive-deps
-  const toggle = () => { if (!playing && overview) setMonth(firstMonth); setSelected(null); setPlaying((p) => !p); };      // from the whole record, play starts at the first month that has a record
+  }, [month, overview, selected, cur?.from]); // eslint-disable-line react-hooks/exhaustive-deps
+  // from the whole record, play starts at the first month that has a record (stay by stay: at the first stay)
+  const toggle = () => {
+    if (!playing && byStay && route.length) { if (overview) goStay(0); else if (!cur) goStay(stayFor(month) ?? 0); }
+    else if (!playing && overview) setMonth(firstMonth);
+    setSelected(null); setPlaying((p) => !p);
+  };
   const pick = (slug: string) => { setPlaying(false); setSelected(slug); setFocusN((n) => n + 1); };
-  const step = (d: number) => { setPlaying(false); setMonth(overview ? (d < 0 ? hi : null) : month + d > hi ? null : Math.max(lo, month + d)); };
+  const step = (d: number) => {
+    setPlaying(false);
+    if (byStay && route.length) {
+      if (overview) { if (d < 0) goStay(route.length - 1); return; }
+      if (stayAt == null || !cur) { const k = stayFor(month); if (k == null) { if (d > 0) setMonth(null); else goStay(route.length - 1); } else goStay(d > 0 ? k : Math.max(0, k - 1)); return; }
+      if (stayAt + d >= route.length) { setStayAt(null); setMonth(null); } else goStay(Math.max(0, stayAt + d));
+      return;
+    }
+    setMonth(overview ? (d < 0 ? hi : null) : month + d > hi ? null : Math.max(lo, month + d));
+  };
+  /** a month chosen on the scrubber; stay by stay, its first stay is shown (a month without one is shown as a month) */
+  const toMonth = (m: number | null) => { setPlaying(false); setMonth(m); setStayAt(m != null && byStay ? stayFor(m, false) : null); };
+  const stepBy = (k: "month" | "stay") => { setByStay(k === "stay"); setStayAt(k === "stay" && !overview ? stayFor(month, false) : null); };
   useEffect(() => { if (mode !== "3d" || failed) setReady3d(false); }, [mode, failed]);
 
   const error = places.error ?? journey.error;
@@ -235,7 +288,9 @@ export default function GlobePage() {
   }, [lo, hi, stops, sliderW]);
   const at = (i: number) => `calc(8px + (100% - 16px) * ${(i - lo) / stops})`;
   const wholeName = lens.active ? "Whole period" : "All years";
-  const nowLabel = overview ? (lens.active ? `All of ${lens.label}` : "All years, 1947–1977") : `${monthName} ${year}${here ? `, ${here.kind} ${here.p.name}` : ""}`;
+  const nowLabel = overview ? (lens.active ? `All of ${lens.label}` : "All years, 1947–1977")
+    : cur && here ? `${fmtRange(cur.from, cur.to)}, in ${here.p.name}` : `${monthName} ${year}${here ? `, ${here.kind} ${here.p.name}` : ""}`;
+  const stayNo = cur ? (() => { const inMonth = route.filter((x) => x.from <= monthEnd && x.to >= monthStart); return { n: inMonth.indexOf(cur) + 1, of: inMonth.length }; })() : null;
   const outside = lens.active && ((!!lens.to && monthStart > lens.to) || (!!lens.from && monthEnd < lens.from));
 
   return (
@@ -279,6 +334,7 @@ export default function GlobePage() {
                     <div className="font-display text-4xl font-semibold tabular-nums leading-none text-ink sm:text-5xl">{year}</div>
                     <div className="mt-1 text-sm font-medium uppercase tracking-[0.18em] text-accent">{monthName}</div>
                     {here && <div className="mt-2 text-sm text-muted">{here.kind} <span className="font-medium text-ink">{here.p.name}</span></div>}
+                    {cur && <div className="mt-0.5 text-xs tabular-nums text-faint">{fmtRange(cur.from, cur.to)}</div>}
                   </>
                 )}
               </div>
@@ -288,11 +344,13 @@ export default function GlobePage() {
                 <div><dd className="inline font-semibold text-ink">{nf(legCount)}</dd> <dt className="inline">{legCount === 1 ? "journey" : "journeys"} between them</dt></div>
                 {km >= 1 && <div><dd className="inline font-semibold text-ink">{nf(km < 1000 ? Math.round(km / 10) * 10 : Math.round(km / 1000) * 1000)} km</dd> <dt className="inline">in straight lines</dt></div>}
               </dl>
-              {(monthLegs.length > 0 || keyDates.length > 0) && (
+              {(monthLegs.length > 0 || keyDates.length > 0 || cur) && (
                 <ul className="pointer-events-none absolute bottom-3 left-3 max-w-[min(26rem,calc(100%-4.5rem))] space-y-0.5 rounded-xl border border-line bg-surface/85 px-3 py-2 text-xs text-muted shadow-sm backdrop-blur-sm" aria-label={`In ${monthName} ${year}`}>
                   {keyDates.map((k) => <li key={k.date}><span className="tabular-nums text-faint">{dayMonth(k.date)}</span> <span className="font-medium text-ink">{k.label}</span> <span className="text-faint">· from the biography</span></li>)}
-                  {monthLegs.slice(0, 3).map((l, i) => <li key={l.date + i}><span className="tabular-nums text-faint">{dayMonth(l.date)}</span> <span className="font-medium text-ink">{l.a.name} → {l.b.name}</span> <span className="tabular-nums text-faint">· {nf(Math.round(l.km / 10) * 10)} km</span></li>)}
-                  {monthLegs.length > 3 && <li className="text-faint">and {nf(monthLegs.length - 3)} more {monthLegs.length - 3 === 1 ? "journey" : "journeys"} this month</li>}
+                  {cur && stayNo && here && <li><span className="font-medium text-ink">{here.p.name}</span> <span className="tabular-nums">{fmtRange(cur.from, cur.to)}</span> <span className="tabular-nums text-faint">· stay {nf(stayNo.n)} of {nf(stayNo.of)} this month</span></li>}
+                  {/* a stay shown: the journeys of the month so far, the latest — the one into the stay — first */}
+                  {(cur ? [...monthLegs].reverse() : monthLegs).slice(0, 3).map((l, i) => <li key={l.date + i} className={cn(cur && l.date !== cur.from && "opacity-70")}><span className="tabular-nums text-faint">{dayMonth(l.date)}</span> <span className="font-medium text-ink">{l.a.name} → {l.b.name}</span> <span className="tabular-nums text-faint">· {nf(Math.round(l.km / 10) * 10)} km</span></li>)}
+                  {monthLegs.length > 3 && <li className="text-faint">and {nf(monthLegs.length - 3)} more {monthLegs.length - 3 === 1 ? "journey" : "journeys"} this month{cur ? " so far" : ""}</li>}
                 </ul>
               )}
             </div>
@@ -300,26 +358,30 @@ export default function GlobePage() {
             {/* time machine */}
             <div className="border-t border-line p-3 sm:p-4">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
-                <button type="button" className={iconBtn} aria-label={overview ? "Last month of the period" : "Previous month"} onClick={() => step(-1)} disabled={!overview && month <= lo}><SkipBack className="size-4" /></button>
+                <button type="button" className={iconBtn} aria-label={byStay ? (overview ? "Last stay of the period" : "Previous stay") : overview ? "Last month of the period" : "Previous month"} onClick={() => step(-1)} disabled={!overview && (byStay && route.length ? stayAt === 0 && !!cur : month <= lo)}><SkipBack className="size-4" /></button>
                 <button type="button" onClick={toggle} aria-label={playing ? "Pause" : overview ? "Play the journey from its first month" : "Play the journey from this month"} className="btn btn-primary btn-icon btn-lg">
                   {playing ? <Pause className="size-5" /> : <Play className="size-5 translate-x-px" />}
                 </button>
-                <button type="button" className={iconBtn} aria-label={!overview && month >= hi ? wholeName : "Next month"} onClick={() => step(1)} disabled={overview}><SkipForward className="size-4" /></button>
+                <button type="button" className={iconBtn} aria-label={byStay ? (cur && stayAt === route.length - 1 ? wholeName : "Next stay") : !overview && month >= hi ? wholeName : "Next month"} onClick={() => step(1)} disabled={overview}><SkipForward className="size-4" /></button>
                 <div className="min-w-0 flex-1 pl-1 text-sm leading-snug text-muted sm:hidden">{nowLabel}</div>
                 {/* the scrubber: its own row on a phone */}
                 <div ref={setSlider} className="relative h-12 min-w-0 basis-full sm:ml-1 sm:flex-1 sm:basis-0">
                   <svg className="absolute top-0 h-7" style={{ left: `calc(8px - (100% - 16px) / ${2 * stops})`, width: "calc(100% - 16px)" }} viewBox={`0 0 ${stops} 28`} preserveAspectRatio="none" aria-hidden>
                     {activity.a.map((v, k) => v > 0 && <rect key={k} x={k + 0.12} width={0.76} y={28 - Math.max(1.5, (v / activity.max) * 27)} height={Math.max(1.5, (v / activity.max) * 27)} fill={!overview && lo + k === month ? "var(--ink)" : overview || lo + k < month ? "var(--accent)" : "var(--faint)"} opacity={overview || lo + k <= month ? 0.95 : 0.4} />)}
                   </svg>
-                  <input type="range" min={lo} max={hi + 1} step={1} value={overview ? hi + 1 : month} onChange={(e) => { setPlaying(false); const v = +e.target.value; setMonth(v > hi ? null : v); }}
+                  <input type="range" min={lo} max={hi + 1} step={1} value={overview ? hi + 1 : month} onChange={(e) => { const v = +e.target.value; toMonth(v > hi ? null : v); }}
                     aria-label={`Month; the last stop is ${wholeName.toLowerCase()}`} aria-valuetext={nowLabel} className="absolute inset-x-0 top-2 h-10 w-full cursor-pointer accent-[var(--accent)] max-sm:top-1 max-sm:h-11" />
                   <div className="absolute inset-x-0 bottom-0 h-3.5 text-[11px] tabular-nums text-faint" aria-hidden>
-                    {ticks.map((t) => <button key={t.i} type="button" tabIndex={-1} onClick={() => { setPlaying(false); setMonth(t.i); }} className="absolute top-0 -translate-x-1/2 whitespace-nowrap hover:text-accent" style={{ left: at(t.i) }}>{t.label}</button>)}
-                    <button type="button" tabIndex={-1} onClick={() => { setPlaying(false); setMonth(null); }} className={cn("absolute right-0 top-0 whitespace-nowrap hover:text-accent", overview && "font-semibold text-accent")}>{wholeName}</button>
+                    {ticks.map((t) => <button key={t.i} type="button" tabIndex={-1} onClick={() => toMonth(t.i)} className="absolute top-0 -translate-x-1/2 whitespace-nowrap hover:text-accent" style={{ left: at(t.i) }}>{t.label}</button>)}
+                    <button type="button" tabIndex={-1} onClick={() => toMonth(null)} className={cn("absolute right-0 top-0 whitespace-nowrap hover:text-accent", overview && "font-semibold text-accent")}>{wholeName}</button>
                   </div>
                 </div>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-muted">
+                <div role="group" aria-label="Step of the journey" className="flex items-center gap-0.5">
+                  <span aria-hidden className="mr-1.5">Step</span>
+                  {(["month", "stay"] as const).map((k) => <button key={k} type="button" aria-pressed={byStay === (k === "stay")} onClick={() => stepBy(k)} className={cn("tab justify-center px-2.5 py-1 text-xs max-sm:min-h-11", byStay === (k === "stay") && "is-active")}>{k === "month" ? "Month" : "Stay"}</button>)}
+                </div>
                 <div role="group" aria-label="Speed of the journey" className="flex items-center gap-0.5">
                   <span aria-hidden className="mr-1.5">Speed</span>
                   {SPEEDS.map((v) => <button key={v} type="button" aria-pressed={speed === v} aria-label={`${v}× speed`} onClick={() => setSpeed(v)} className={cn("tab justify-center px-2.5 py-1 text-xs tabular-nums max-sm:min-h-11 max-sm:min-w-11", speed === v && "is-active")}>{v}×</button>)}
@@ -328,6 +390,7 @@ export default function GlobePage() {
               </div>
               <p className="mt-2 text-xs leading-snug text-faint">
                 Bars: talks and letters per month (tallest {nf(activity.max)}). Journeys are read from where consecutive dated records were made; distances are great-circle lines between those places.
+                {" "}Step “Stay” moves from stay to stay in the order of the record: the marker goes to each place in turn, and only the journey into the stay shown moves along its line, from where it came.
                 {overview && offJourney > 0 && <> {nf(offJourney)} of the {nf(points.length)} places shown {offJourney === 1 ? "is" : "are"} faint: something was recorded there, but the journey has no stay there{lens.active ? " in this period" : ""}. A stay is made of days, a day belongs to the place where the most was recorded on it, and a record without a full date belongs to no day.</>}
                 {failed === "webgl" && <> This device cannot draw the 3D globe, so the flat map is shown; everything else on the page works the same.</>}
                 {failed === "load" && <> The 3D globe could not be loaded, so the flat map is shown; reload the page to try again.</>}

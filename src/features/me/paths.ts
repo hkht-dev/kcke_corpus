@@ -1,7 +1,7 @@
 /** Pathname → section / item classification for the reading-time tracker and progress recorder. */
 import { BOOK_TITLES, divisionLabel, verseLabel } from "@/lib/refs";
 import { dateOfId } from "./stats";
-import type { Section } from "./store";
+import { useSaved, type Section } from "./store";
 
 export interface PathItem {
   kind: "verse" | "chapter" | "lecture" | "letter" | "song";
@@ -94,11 +94,13 @@ export function drawerItem(id: string | null | undefined): PathItem | null {
 
 const SITE = "Vāṇī Atlas";
 /**
- * The name of a text, the same everywhere on /me: the title its page gives its bookmark button (so "Recently read",
- * "Continue reading" and "Bookmarks" agree), else the page's document title (site name stripped), else a label made
- * from the id.
+ * The name of a text, the same everywhere on /me ("Recently read", "Continue reading" and "Bookmarks" agree; review
+ * finding A7b-35): the title of its bookmark when it has one, else the title its page gives its bookmark button, else
+ * the page's document title (site name stripped), else a label made from the id.
  */
 export function titleFor(item: PathItem): string {
+  const saved = useSaved.getState().items.find((i) => i.href === item.href);
+  if (saved?.title.trim()) return saved.title;
   if (item.fixedTitle) return item.fixedTitle;
   if (typeof document === "undefined") return item.fallbackTitle;
   for (const el of document.querySelectorAll<HTMLElement>("[data-bookmark-href]")) {
@@ -127,7 +129,8 @@ function placeSpec(item: PathItem): { sel: string; re: RegExp } | null {
 }
 /** "#p12" for the place the reader has reached (the last one whose top has passed a quarter of the window), or "". */
 export function placeOf(item: PathItem): string {
-  if (typeof document === "undefined" || item.fixedTitle) return "";
+  // at the top of the text there is no place to return to
+  if (typeof document === "undefined" || item.fixedTitle || window.scrollY < 200) return "";
   const spec = placeSpec(item);
   if (!spec) return "";
   const line = window.innerHeight * 0.25;

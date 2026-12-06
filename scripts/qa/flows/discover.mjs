@@ -89,10 +89,17 @@ export default [
     id: "6.2-surprise", rows: ["6.2"], title: "Surprise me opens a real item, not the same one each time; “A verse” opens a verse; r opens something at random; the verse of the day",
     async run(t) {
       const { page } = t;
-      // the verse of the day: stats.json topCited[day number % its length] (src/features/home/Home.tsx), the device's
-      // clock set to a day: the same verse all that day, the next one the day after
-      const top = t.index("public/index/stats.json")?.topCited ?? [];
-      const dayVerse = (iso) => { const d = new Date(iso); return top.length ? top[Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 86_400_000) % top.length][0] : null; };
+      // the verse of the day (src/features/home/Home.tsx, VerseOfTheDay): the verses cited elsewhere (index/citecounts.json,
+      // by id), each once in as many days in an order scattered by cycleIndex; without that file the most-cited verses
+      // of stats.json in turn. The device's clock is set to a day: the same verse all that day, another the day after
+      const cites = t.index("public/index/citecounts.json");
+      const cited = cites ? Object.entries(cites).filter(([, n]) => n > 0).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)) : [];
+      const top = cited.length ? cited : (t.index("public/index/stats.json")?.topCited ?? []);
+      const cycleIndex = (day, n) => { const gcd = (a, b) => (b ? gcd(b, a % b) : a); const step = [7919, 6007, 4999, 3001, 1009, 101, 1].find((p) => gcd(p, n) === 1) ?? 1; return ((day % n) * step) % n; };
+      const dayVerse = (iso) => {
+        const d = new Date(iso), day = Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 86_400_000);
+        return top.length ? top[cited.length ? cycleIndex(day, top.length) : day % top.length][0] : null;
+      };
       const shown = async () => { const a = page.locator("main article", { hasText: "Verse of the day" }).locator('h2 a[href^="/verse/"]').first(); await a.waitFor({ timeout: 15_000 }); return (await a.getAttribute("href")).replace(/^\/verse\//, ""); };
       const DAY1 = "2028-03-10T08:00:00Z", DAY2 = "2028-03-11T08:00:00Z";
       await page.clock.setFixedTime(new Date(DAY1));
@@ -101,7 +108,7 @@ export default [
       if (top.length > 1) {
         t.step(`the verse of the day on ${DAY1.slice(0, 10)}`);
         const v1 = await shown();
-        t.expect(v1 === dayVerse(DAY1), `the verse of the day of ${DAY1.slice(0, 10)}, ${dayVerse(DAY1)} (stats.json topCited)`, v1, "src/features/home/Home.tsx");
+        t.expect(v1 === dayVerse(DAY1), `the verse of the day of ${DAY1.slice(0, 10)}, ${dayVerse(DAY1)} (${cited.length ? "citecounts.json" : "stats.json topCited"})`, v1, "src/features/home/Home.tsx");
       }
       const seen = [];
       for (const [name, re, times] of [["Surprise me", ITEM, 3], ["A verse", /^\/verse\//, 1]]) {

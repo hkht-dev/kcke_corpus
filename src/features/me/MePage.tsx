@@ -797,7 +797,7 @@ function HighlightsSection() {
                   </span>
                   {/* a passage of the source is set as a quotation; an AI-extracted study note is not (rule 7) */}
                   <span className={cn("mt-1 line-clamp-3 text-[15px] leading-relaxed text-ink", !ai && "font-serif")}>
-                    {ai && <span className="sr-only">Study note, AI-extracted, pending review: </span>}
+                    {ai && <span className="sr-only">Study note: </span>}
                     <span className="rounded-[0.2em] box-decoration-clone px-0.5" style={{ background: `var(--vani-hl-${h.color})` }}>{h.quote}</span>
                   </span>
                 </Link>

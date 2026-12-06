@@ -98,7 +98,9 @@ export function useStanzaSource(s: Stanza, canon: SongCanon | undefined, authori
       : s.sameAs ? "The text of this stanza is kept with the primary version of this song."
         : /preserved in source/.test(s.headNote ?? "") ? "The lyric of this stanza is not in the song file; it is preserved on the original page."
           : /neither lyric nor translation/.test(s.headNote ?? "") ? "The source has neither lyric nor translation for this stanza."
-            : s.headNote ? "The lyric of this stanza is not in the song file." : null;
+            // a remark on the "Stanza N" line, or a word for word or an English with no lyric to go with them (10 stanzas
+            // of the collection, e.g. SONG_OBEISANCE_42 stanza 2): the lyric was lost on the way into the file
+            : s.headNote || s.wordForWord || s.translation.length || s.extended.length ? "The lyric of this stanza is not in the song file." : null;
   return {
     english, lyric, ownLyric, verseId,
     from: verseId ? `${BOOK_TITLES[verseBook(verseId)] ?? "the verse"} (${verseLabel(verseId)})` : null,
@@ -203,7 +205,7 @@ export function StanzaBlock({ s, songId, view, columns, wfw, canon, authority, s
         {englishSide && (
           <div className={cn("min-w-0", two && "lg:col-start-2")}>
             {kind === "own" && (
-              <div data-cite-label={`stanza ${s.n}, reference translation, translator unnamed`}>
+              <div data-cite-label={`stanza ${s.n}, reference translation`}>
                 <div className="label mb-2">{englishLabel("own")}</div>
                 <div className="prose-reading text-ink/90">
                   {s.translation.map((para, i) => <p key={i} className={i === s.translation.length - 1 && !s.extended.length ? "!mb-0" : undefined}><SongText text={para} /></p>)}
@@ -265,7 +267,7 @@ export function SingStanza({ s, canon, authority, sourceUrl, english, current, o
         </div>
       )}
       {english && kind === "own" && (
-        <div data-cite-label={`stanza ${s.n}, reference translation, translator unnamed`} className={cn(small, "mx-auto mt-[0.9em] max-w-[46rem] text-muted")}>
+        <div data-cite-label={`stanza ${s.n}, reference translation`} className={cn(small, "mx-auto mt-[0.9em] max-w-[46rem] text-muted")}>
           <div className="mb-1 text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-faint">{englishLabel("own")}</div>
           {s.translation.map((para, i) => <p key={i} className="mt-1"><SongText text={para} /></p>)}
           {s.extended.map((para, i) => <p key={`x${i}`} className="mt-1"><SongText text={para} /></p>)}

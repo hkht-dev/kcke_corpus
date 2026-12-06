@@ -367,7 +367,8 @@ export default function DayPage() {
                   <div className="label flex items-center gap-1.5"><MapPin className="size-3.5 text-accent" aria-hidden />{after ? (total === 1 ? "Place of the record" : "Place of the records") : "Where he was"}</div>
                   <div className="h-card mt-1 text-xl">{placeName ?? "Not known"}</div>
                   {place?.country && <div className="text-sm text-muted">{place.country}</div>}
-                  {stay && <p className="mt-2 text-sm text-muted">Stay: {fmtRange(stay.from, stay.to)}{stayLen > 1 ? ` · ${nf(stayLen)} days` : ""}</p>}
+                  {/* the stay opens on the place page, told from its first day (PlacePage ?stay=) */}
+                  {stay && <p className="mt-2 text-sm text-muted">Stay: {place ? <Link to={`${to.place(place.slug)}?stay=${stay.from}`} className="text-ink underline decoration-accent/50 underline-offset-4 hover:text-accent">{fmtRange(stay.from, stay.to)}</Link> : fmtRange(stay.from, stay.to)}{stayLen > 1 ? ` · ${nf(stayLen)} days` : ""}</p>}
                   {elsewhere.length > 0 && <p className="mt-2 text-sm text-muted">Also named in the records of this day: {elsewhere.map((e, k) => <span key={e.slug}>{k > 0 && ", "}<Link to={to.place(e.slug)} className="text-accent hover:underline">{e.name}</Link></span>)}</p>}
                   {place && <Link to={to.place(place.slug)} className={cn(cardLink, "mt-3 text-sm")}>Everything from {place.name} <ArrowRight className="size-3.5" aria-hidden /></Link>}
                 </div>

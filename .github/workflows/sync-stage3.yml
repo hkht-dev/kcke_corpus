@@ -1,12 +1,24 @@
 name: Sync corpus (stage 3 + stage 4)
 
-# Mirrors two folders of the knowledge-graph POC repository byte for byte, rebuilds everything generated from them and
-# commits the result to the branch the workflow runs on:
+# Mirrors two folders of the source repository byte for byte, rebuilds everything generated from them and commits the
+# result to the branch the workflow runs on:
 #   data/stage3 → public/corpus/stage3   (the texts)
 #   data/stage4 → data/stage4            (AI-extracted knowledge graph, pending review)
-# Triggers: every 6 hours, manually, or instantly from the POC repo via repository_dispatch (docs/DATA_PIPELINE.md).
-# Scheduled and dispatched runs always use the workflow file and the code of the DEFAULT branch, whatever its name;
-# a manual run uses (and commits to) the branch chosen in the "Run workflow" menu.
+# Triggers: by hand (Actions → this workflow → Run workflow), from the source repository via repository_dispatch
+# (docs/DATA_PIPELINE.md), and every 6 hours — but only once the repository variable SYNC_SCHEDULE is "on".
+#
+# Before the first run (the owner's decisions, HANDOFF §8):
+#   1. the secret SOURCE_REPO_TOKEN: read access to the source repository (Settings → Secrets and variables → Actions).
+#      Without it a private source cannot be read and the run stops at its first step with that message.
+#   2. the branch: scheduled and dispatched runs use the workflow file and the code of the DEFAULT branch and commit
+#      there; a run by hand uses (and commits to) the branch chosen in the "Run workflow" menu.
+#   3. the schedule: off until the repository variable SYNC_SCHEDULE is set to "on" (same settings page, Variables).
+#      While this repository is public, every scheduled run publishes what arrived without a person looking first.
+# A run refuses — commits nothing and fails with the reason in its log — when the source holds an unknown top-level
+# folder (a new kind of content), when it would delete a large part of a collection, when the source is older than
+# the mirror, and when new or changed files hold personal or secret data that scripts/privacy_allow.json does not
+# accept (PRIVACY_STRICT). Values found by the privacy check are never printed.
+# No secret is written anywhere: expressions reach the scripts only through environment variables.
 
 on:
   schedule:
@@ -30,7 +42,7 @@ on:
     types: [corpus-updated, stage3-updated, stage4-updated]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: sync-corpus-${{ github.ref }}
@@ -48,18 +60,31 @@ jobs:
   # A few seconds: asks GitHub which commit last touched each source folder and whether any builder is stale.
   # Only the scripts and the small record files are checked out — not the 6 GB of mirrored data.
   check:
+    if: github.event_name != 'schedule' || vars.SYNC_SCHEDULE == 'on'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
     outputs:
       run: ${{ steps.decide.outputs.run }}
     steps:
       - name: Only a branch can receive the result
         if: github.ref_type != 'branch'
+        env:
+          REF: ${{ github.ref }}
         run: |
-          echo "::error::Run this workflow on a branch (got ${{ github.ref }})."
+          echo "::error::Run this workflow on a branch (got $REF)."
           exit 1
-      - uses: actions/checkout@v4
+      - name: Is the token for the source repository set?
+        env:
+          HAS_TOKEN: ${{ secrets.SOURCE_REPO_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TOKEN" != "true" ]; then
+            echo "::warning::The secret SOURCE_REPO_TOKEN is not set. That works only while the source repository ($SOURCE_REPO) is public; for a private source add a token with read access under Settings → Secrets and variables → Actions."
+          fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
+          persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /scripts/
@@ -79,10 +104,15 @@ jobs:
         run: python3 scripts/build_all.py --check --no-outputs || true
       - name: Decide
         id: decide
+        env:
+          SOURCE_STALE: ${{ steps.upstream.outputs.stale }}
+          SOURCE_STAGES: ${{ steps.upstream.outputs.stages }}
+          BUILDERS_STALE: ${{ steps.builders.outputs.stale }}
+          BUILDERS: ${{ steps.builders.outputs.builders }}
         run: |
-          if [ "${{ steps.upstream.outputs.stale }}" = "true" ] || [ "${{ steps.builders.outputs.stale }}" = "true" ] || [ "$FORCE" = "1" ]; then
+          if [ "$SOURCE_STALE" = "true" ] || [ "$BUILDERS_STALE" = "true" ] || [ "$FORCE" = "1" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "Sync needed — source: '${{ steps.upstream.outputs.stages }}', builders: '${{ steps.builders.outputs.builders }}', force: $FORCE" >> "$GITHUB_STEP_SUMMARY"
+            echo "Sync needed — source: '$SOURCE_STAGES', builders: '$BUILDERS', force: $FORCE" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
             echo "Everything is up to date." >> "$GITHUB_STEP_SUMMARY"
@@ -93,39 +123,72 @@ jobs:
     if: needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    permissions:
+      contents: write   # commit the result to the branch of this run
+      actions: write    # start the two verify workflows: a push made with this run's token starts no workflow
     steps:
-      - name: Free disk space (the checkout holds about 7 GB of mirrored data)
+      - name: Free disk space and add swap (about 7 GB of mirrored data; the search index needs about 7 GB of memory)
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          if sudo fallocate -l 8G /mnt/sync.swap 2>/dev/null; then SWAP=/mnt/sync.swap; else sudo fallocate -l 8G /sync.swap; SWAP=/sync.swap; fi
+          sudo chmod 600 "$SWAP" && sudo mkswap "$SWAP" >/dev/null && sudo swapon "$SWAP" || echo "::warning::no extra swap"
           df -h / | tail -n 1
+          free -g
 
-      - uses: actions/checkout@v4      # the branch this run was started on: the default branch for schedule/dispatch
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0 — the branch of this run
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
         with:
-          python-version: "3.12"
+          python-version: "3.13"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
         with:
           node-version: "22"
           cache: npm
 
       - run: npm ci
 
+      - name: Python packages of the reading-by-meaning layer (the versions of the shipped set, docs/SEM_NOTES.md §3.1)
+        run: |
+          python3 -m pip install --disable-pip-version-check --no-input numpy==2.5.3 scipy==1.18.1 gensim==4.4.0 \
+            scikit-learn==1.9.1 umap-learn==0.6.0 numba==0.68.1 pynndescent==0.8.0 snowballstemmer==3.0.1
+
       - name: Mirror both stages and rebuild what changed
         env:
           SOURCE_REPO_TOKEN: ${{ secrets.SOURCE_REPO_TOKEN }}
           FORCE_BUILD: ${{ inputs.force && '1' || '0' }}
-        run: bash scripts/sync_corpus.sh
+          PRIVACY_STRICT: "1"   # personal or secret data nobody accepted yet stops the run (scripts/privacy_allow.json)
+        run: |
+          free -g
+          bash scripts/sync_corpus.sh
+          free -g
 
       - name: Verify both mirrors against their SHA-256 lists
         run: python3 scripts/verify_mirror.py
 
+      - name: Check the knowledge layer and the reading-by-meaning layer
+        run: |
+          python3 scripts/kg/validate_kg.py --full
+          python3 scripts/sem/validate_sem.py --current
+
       - name: Commit and push
+        id: commit
+        env:
+          BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python3 scripts/ci_commit.py --branch "${{ github.ref_name }}"
+          python3 scripts/ci_commit.py --branch "$BRANCH"
+
+      - name: Start the mirror checks on the pushed commit
+        if: steps.commit.outputs.commits != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          for wf in verify-mirror.yml verify-stage4.yml; do
+            gh workflow run "$wf" --ref "$BRANCH" || echo "::warning::$wf could not be started (it needs a workflow_dispatch trigger)"
+          done
 
       - name: Summary
         if: always()
@@ -137,5 +200,12 @@ jobs:
             for f in public/corpus/SOURCE.json data/SOURCE_stage4.json; do
               [ -f "$f" ] && python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(sys.argv[1], '→', d.get('path'), '@', str(d.get('commit'))[:12], d.get('commitDate'), '·', d.get('files'), 'files')" "$f"
             done
+            [ -f public/index/privacy.json ] && python3 -c "
+          import json
+          d = json.load(open('public/index/privacy.json'))
+          for name, st in sorted(d.get('stages', {}).items()):
+              a = (st.get('arrivals') or [{}])[0]
+              print('privacy', name, '— last arrivals:', a.get('byKind') or 'nothing found', '· not accepted:', a.get('unaccepted', 0), '(values are never shown)')
+          " || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

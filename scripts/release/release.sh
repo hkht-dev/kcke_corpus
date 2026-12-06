@@ -117,7 +117,7 @@ fi
 if [ -f "$REPO/scripts/changelog.py" ]; then
   rc=0; python3 -B "$REPO/scripts/changelog.py" check > "$LOGS/sync-guard.log" 2>&1 || rc=$?
   case "$rc" in
-    0) say "sync guard — $(grep -v '^[[:space:]]*$' "$LOGS/sync-guard.log" | tail -n 1)" ;;
+    0) say "$(grep -v '^[[:space:]]*$' "$LOGS/sync-guard.log" | tail -n 1)" ;;        # "sync guard: nothing unexpected …"
     3) show_tail "$LOGS/sync-guard.log" 30
        die "the sync guard stops the release: a source sync did something a release must not carry unseen (above; log: $LOGS/sync-guard.log). Look at it; then write 'sync-ack <source commit>' in the HANDOFF.md session log entry that says what was looked at, and run again" ;;
     *) show_tail "$LOGS/sync-guard.log" 20

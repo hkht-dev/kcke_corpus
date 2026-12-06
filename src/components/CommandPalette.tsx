@@ -22,7 +22,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Command } from "cmdk";
 import {
   AArrowDown, AArrowUp, Activity, ArrowDownAZ, ArrowRight, BookMarked, BookOpen, CalendarDays, CalendarRange, CalendarX, Check, CornerDownLeft, Dices, Grid3x3, House,
-  Keyboard, Languages, LayoutGrid, Library, Lightbulb, LoaderCircle, Mail, MapPin, Maximize2, MicVocal, Minimize2, Moon, Music, Palette, RotateCcw, Search, ShieldCheck, Sun,
+  Keyboard, Languages, LayoutGrid, Library, Lightbulb, LoaderCircle, Mail, MapPin, Maximize2, MicVocal, Minimize2, Moon, Music, Palette, RotateCcw, Route, Search, ShieldCheck, Sun,
   TextSearch, Type, User, Users, Waypoints, X,
 } from "lucide-react";
 import { usePrefs, useTimeLens, useUi, type Theme } from "@/lib/store";
@@ -42,10 +42,12 @@ import { NoteChip } from "@/components/shell/NoteChip";
 import * as shortcuts from "@/features/shell/Shortcuts";
 import { lensLabel, openTimeLens } from "@/features/shell/TimeLens";
 import { accessRequired, useAccess } from "@/features/me/access";
+import { useJourneys } from "@/features/journeys/useJourneys";
+import type { Journey } from "@/features/journeys/definitions";
 
-type IconKey = "nav" | "verse" | "chapter" | "day" | "person" | "place" | "book" | "talk" | "letter" | "song" | "search" | "concept";
+type IconKey = "nav" | "verse" | "chapter" | "day" | "person" | "place" | "book" | "talk" | "letter" | "song" | "search" | "concept" | "journey";
 type Icon = ComponentType<{ className?: string }>;
-const ICONS: Record<IconKey, Icon> = { nav: ArrowRight, verse: BookOpen, chapter: Library, day: CalendarDays, person: User, place: MapPin, book: BookMarked, talk: MicVocal, letter: Mail, song: Music, search: TextSearch, concept: Lightbulb };
+const ICONS: Record<IconKey, Icon> = { nav: ArrowRight, verse: BookOpen, chapter: Library, day: CalendarDays, person: User, place: MapPin, book: BookMarked, talk: MicVocal, letter: Mail, song: Music, search: TextSearch, concept: Lightbulb, journey: Route };
 const KIND_ICON: Record<Kind, IconKey> = { Verse: "verse", Talk: "talk", Letter: "letter", Book: "book", Song: "song" };
 const nf = (n: number) => n.toLocaleString("en-US");
 const plural = (n: number, one: string, many: string) => `${nf(n)} ${n === 1 ? one : many}`;
@@ -129,8 +131,8 @@ const WORDS: Record<string, Pick<Page, "also" | "keywords">> = {
   "/knowledge/asked": { also: ["questions asked", "question map"], keywords: "year kind theme asker who asked" },
   "/knowledge/time": { also: ["themes", "concepts over time"], keywords: "years rise fall subject areas trends" },
   [kgTo.review()]: { also: ["review", "knowledge review"], keywords: "checked pending reviewers" },
-  [to.me()]: { also: ["me", "my library", "dashboard", "bookmarks", "notes", "history"], keywords: "saved reading time streak continue account" },
-  [to.highlights()]: { also: ["my highlights", "quote cards", "marked passages"], keywords: "quotes share" },
+  [to.me()]: { also: ["me", "my library", "dashboard", "bookmarks", "history"], keywords: "saved reading time streak continue account notes" },
+  [to.highlights()]: { also: ["my highlights", "notes", "my notes", "quote cards", "marked passages"], keywords: "quotes share" },
   [to.whatsNew()]: { also: ["changelog", "updates", "news"], keywords: "recent additions sync" },
   [to.sources()]: { also: ["sources", "json", "raw files"], keywords: "stage 3 provenance original untouched" },
   [to.pipeline()]: { also: ["coverage", "pipeline", "stage 4"], keywords: "knowledge files extraction waiting" },
@@ -305,6 +307,11 @@ const PLACE_ALSO: Record<string, string[]> = {
 const BOOK_ALSO: Record<string, string[]> = { KRSNA: ["Kṛṣṇa book", "KB"], NOD: ["Bhakti-rasāmṛta-sindhu"], BG_FRONT_MATTER: ["Gītā introduction", "Gītā preface"] };
 /** A song's best-known name, where the file keeps it only inside a longer one. These count as the title itself. */
 const SONG_ALSO: Record<string, string[]> = { SONG_SAMSARA_DAVANALA_LIDHA_LOKA: ["Gurv-aṣṭakam", "Gurvastakam", "Guru-aṣṭakam"] };
+/**
+ * Talks at a place as the place page counts them: recordings (`talks`, requested from the index: two files of one
+ * recording are one talk). Until the index has the field, `lectures` — which counts files — stands in.
+ */
+const talksAt = (p: Place) => (p as Place & { talks?: number }).talks ?? p.lectures;
 /** The song files spell the author as their source does; where the site itself speaks, it says Śrīla Prabhupāda. */
 const songAuthor = (a: string | undefined) => (a && /Bhaktivedanta Swami Prabhup[aā]da/i.test(a) ? "Śrīla Prabhupāda" : a ?? "");
 
@@ -355,9 +362,9 @@ function findNames(src: NameSources, t: Typed): NameGroup[] {
   const out: NameGroup[] = [];
   const add = <T,>(kind: NameKind, got: { best: number; list: T[] }, entry: (x: T) => Entry) => { if (got.list.length) out.push({ kind, heading: HEADING[kind], best: got.best, entries: got.list.map(entry) }); };
   add("book", pick(src.books, (x) => (may(x.hay, t) ? best(x.n, t) : 0), (x) => x.b.words, 4), ({ b }) => ({ id: `book:${b.code}`, label: b.title, href: to.proseBook(b.code), icon: "book", sub: plural(b.chapters.length, "chapter", "chapters") }));
-  add("place", pick(src.places, (x) => (may(x.hay, t) ? best(x.n, t) : 0), (x) => x.p.lectures + x.p.letters, 4), ({ p }) => ({
+  add("place", pick(src.places, (x) => (may(x.hay, t) ? best(x.n, t) : 0), (x) => talksAt(x.p) + x.p.letters, 4), ({ p }) => ({
     id: `place:${p.slug}`, label: p.name, href: to.place(p.slug), icon: "place",
-    sub: [p.country, p.lectures ? plural(p.lectures, "talk", "talks") : "", p.letters ? plural(p.letters, "letter", "letters") : ""].filter(Boolean).join(" · ") || undefined,
+    sub: [p.country, talksAt(p) ? plural(talksAt(p), "talk", "talks") : "", p.letters ? plural(p.letters, "letter", "letters") : ""].filter(Boolean).join(" · ") || undefined,
   }));
   add("person", pick(src.people, (x) => (may(x.hay, t) ? best(x.n, t) : 0), (x) => x.p.letters + x.p.talks, 5), ({ p }) => ({
     id: `person:${p.slug}`, label: p.name, href: to.person(p.slug), icon: "person",

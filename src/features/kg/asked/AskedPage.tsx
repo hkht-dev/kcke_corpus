@@ -18,7 +18,7 @@ import { Tally } from "@/features/letters/parts";
 import { KgPreparing, Section, Skeleton, labelOf, useMedia } from "../atlas/shared";
 import { AskedList } from "./AskedList";
 import { AnswerLegend, BarList, YearStack, type BarRow } from "./charts";
-import { UNNAMED, UNRECORDED, anyFilter, kindOfTalkLabel, readFilters, typeGroupsOf, typeLabel, typeTotals, useCounts, useFacets, type Counts, type FacetState, type FilterKey, type Filters, type Person } from "./data";
+import { OWN, UNNAMED, UNRECORDED, anyFilter, kindOfTalkLabel, readFilters, typeGroupsOf, typeLabel, typeTotals, useCounts, useFacets, type Counts, type FacetState, type FilterKey, type Filters, type Person } from "./data";
 import { ChartCard, useSeen } from "./viz";
 
 type Patch = Partial<Record<FilterKey | "sort", string | null>>;
@@ -142,7 +142,7 @@ export default function AskedPage() {
     <>
       <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Question atlas" }]} eyebrow="Knowledge layer" title="Question atlas"
         lede={index.data
-          ? <>The questions put to Śrīla Prabhupāda in the recorded talks, {yearSpan(index.data)}: {nf(index.data.total)} questions from {nf(index.data.talks)} talks, as the knowledge layer lists them. The wording of each question and the points of each answer are notes, not quotations, and the list also holds some questions he himself put to those present — use the charts to narrow the list, then read the exchange itself in the talk.</>
+          ? <>The questions put to Śrīla Prabhupāda in the recorded talks, {yearSpan(index.data)}: {nf(index.data.total)} questions from {nf(index.data.talks)} talks, as the knowledge layer lists them. The wording of each question and the points of each answer are notes, not quotations, and the list also holds some questions he himself put to those present{index.data.own ? <> ({nf(index.data.own)} of them are marked as his own)</> : null} — use the charts to narrow the list, then read the exchange itself in the talk.</>
           : <>The questions put to Śrīla Prabhupāda in the recorded talks, as the knowledge layer lists them. The wording of each question and the points of each answer are notes, not quotations.</>}
         actions={<Link to={to.qa()} className="btn max-sm:h-11"><MessageCircleQuestion aria-hidden className="size-4" />Questions people asked</Link>} />
       <KgNotice className="mb-6" />
@@ -229,13 +229,13 @@ const yearSpan = (ix: KgAskedIndex) => {
 const share = (n: number, of: number) => (of ? `${Math.round((n / of) * 100)}%` : "0%");
 
 function Stats({ ix }: { ix: KgAskedIndex }) {
-  const unnamed = ix.named - ix.withPerson, unrecorded = ix.total - ix.named;
+  const own = ix.own ?? 0, unnamed = ix.named - ix.withPerson, unrecorded = ix.total - ix.named - own;
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       <Stat label="Questions" value={nf(ix.total)} sub={`${yearSpan(ix)} · in ${nf(ix.talks)} talks`} tone="lectures" />
       <Stat label="Answer point extracted" value={nf(ix.answered)} sub={`${share(ix.answered, ix.total)} of the questions`} />
       <Stat label="No answer point extracted" value={nf(ix.unanswered)} sub="read the exchange in the talk" />
-      <Stat label="Asked by a named person" value={nf(ix.withPerson)} sub={`${nf(unnamed)} not named · ${nf(unrecorded)} not recorded`} />
+      <Stat label="Asked by a named person" value={nf(ix.withPerson)} sub={`${nf(unnamed)} not named · ${nf(unrecorded)} not recorded${own ? ` · ${nf(own)} his own` : ""}`} />
     </div>
   );
 }
@@ -256,6 +256,8 @@ function Atlas({ ix, counts, filters, facets, lensOn, toggle, desktop, chart, se
   const groups = typeGroupsOf(ix);
   const narrowed = anyFilter(filters) || lensOn;
   const topN = desktop ? 12 : 8;
+  /* his own questions (a reviewed list): a group of their own under "Who asked" when the data marks them */
+  const ownTotal = ix.own ?? 0;
 
   /* kind of question — from the index while nothing narrows the list, from the year files otherwise */
   const typeN = counts.type ?? (!narrowed ? typeTotals(ix) : null);
@@ -283,7 +285,7 @@ function Atlas({ ix, counts, filters, facets, lensOn, toggle, desktop, chart, se
     if (!people || !n) return null;
     const ranked = people.map((p, i) => ({ p, n: n[i] })).filter((r) => r.n > 0).sort((a, b) => b.n - a.n || b.p.n - a.p.n);
     const top = ranked.slice(0, topN);
-    if (filters.who && filters.who !== UNNAMED && filters.who !== UNRECORDED && !top.some((r) => r.p.slug === filters.who)) {
+    if (filters.who && filters.who !== UNNAMED && filters.who !== UNRECORDED && filters.who !== OWN && !top.some((r) => r.p.slug === filters.who)) {
       const i = facets.facets!.slugIndex.get(filters.who);
       if (i !== undefined) top.push({ p: people[i], n: n[i] });
     }
@@ -345,6 +347,10 @@ function Atlas({ ix, counts, filters, facets, lensOn, toggle, desktop, chart, se
                 className={cn(pressable, filters.who === UNNAMED && "is-active border-accent/40")}>Not named<span className={cn("tabular-nums", filters.who !== UNNAMED && "text-faint")}>{nf(counts.unnamed)}</span></button>
               <button type="button" aria-pressed={filters.who === UNRECORDED} onClick={() => toggle("who", UNRECORDED, filters.who)} title="The transcript does not say who asked (most talks before 1972 are not split by speaker)"
                 className={cn(pressable, filters.who === UNRECORDED && "is-active border-accent/40")}>No asker recorded<span className={cn("tabular-nums", filters.who !== UNRECORDED && "text-faint")}>{nf(counts.unrecorded)}</span></button>
+              {(ownTotal > 0 || filters.who === OWN) && (
+                <button type="button" aria-pressed={filters.who === OWN} onClick={() => toggle("who", OWN, filters.who)} title="Questions Śrīla Prabhupāda himself put to those present (a reviewed list)"
+                  className={cn(pressable, filters.who === OWN && "is-active border-accent/40")}>Śrīla Prabhupāda’s own<span className={cn("tabular-nums", filters.who !== OWN && "text-faint")}>{nf(counts.own)}</span></button>
+              )}
             </div>
             <Tail summary={`All people · ${nf(who.rest.length)} more`} items={who.rest} selected={filters.who} onPick={(k) => toggle("who", k, filters.who)} />
           </>
@@ -385,8 +391,8 @@ function ActiveFilters({ filters, people, onRemove, onClear }: { filters: Filter
   if (filters.cat) chips.push({ key: "cat", label: <>Kind of talk: {b(kindOfTalkLabel(filters.cat))}</> });
   if (filters.tag) chips.push({ key: "tag", label: <>Theme: {b(labelOf(filters.tag))}</> });
   if (filters.who) {
-    const name = filters.who === UNNAMED ? "someone not named" : filters.who === UNRECORDED ? null : people?.find((p) => p.slug === filters.who)?.name ?? filters.who;
-    chips.push({ key: "who", label: name ? <>Asked by: {b(name)}</> : b("No asker recorded") });
+    const name = filters.who === UNNAMED ? "someone not named" : filters.who === UNRECORDED || filters.who === OWN ? null : people?.find((p) => p.slug === filters.who)?.name ?? filters.who;
+    chips.push({ key: "who", label: name ? <>Asked by: {b(name)}</> : b(filters.who === OWN ? "Śrīla Prabhupāda’s own questions" : "No asker recorded") });
   }
   if (filters.ans != null) chips.push({ key: "ans", label: b(filters.ans ? "Answer point extracted" : "No answer point extracted") });
   if (filters.q.trim()) chips.push({ key: "q", label: <>Wording has: {b(filters.q.trim())}</> });

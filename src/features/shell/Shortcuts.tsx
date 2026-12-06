@@ -482,9 +482,9 @@ const Keys = ({ s, off }: { s: { keys: readonly string[]; also?: readonly (reado
   <span className="flex shrink-0 items-center gap-1">
     {[s.keys, ...(s.also ?? [])].map((seq, i) => (
       <Fragment key={i}>
-        {i > 0 && <span className="px-0.5 text-[10px] text-faint">or</span>}
+        {i > 0 && <span className="px-0.5 text-[10px] text-faint max-sm:text-xs">or</span>}
         <span className={cn("flex items-center gap-1", off && isCharacterSequence(seq) && "opacity-45")}>
-          {seq.map((k, j) => <Fragment key={j}>{j > 0 && <span className="text-[10px] text-faint">then</span>}<kbd className="kbd">{k}</kbd></Fragment>)}
+          {seq.map((k, j) => <Fragment key={j}>{j > 0 && <span className="text-[10px] text-faint max-sm:text-xs">then</span>}<kbd className="kbd">{k}</kbd></Fragment>)}
         </span>
       </Fragment>
     ))}
@@ -543,13 +543,13 @@ function HelpOverlay({ onClose, onRun }: { onClose: () => void; onRun: (s: Short
           <div className="gap-x-6 sm:columns-2">
             {here.length > 0 && (
               <section aria-label="On this page" className="mb-4 break-inside-avoid">
-                <h3 className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">On this page</h3>
-                <ul>{here.map((k) => <li key={k.label} className={ROW}><span className="min-w-0 truncate">{k.label}</span><Keys s={k} off={off} /></li>)}</ul>
+                <h3 className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent max-sm:text-xs">On this page</h3>
+                <ul>{here.map((k) => <li key={k.label} className={ROW}><span className="min-w-0 text-pretty">{k.label}</span><Keys s={k} off={off} /></li>)}</ul>
               </section>
             )}
             {groups.map(({ group, items }) => (
               <section key={group} aria-label={group} className="mb-4 break-inside-avoid">
-                <h3 className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-faint">{group}</h3>
+                <h3 className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-faint max-sm:text-xs">{group}</h3>
                 <ul>
                   {items.map((s) => (
                     <li key={s.id}>
@@ -565,7 +565,7 @@ function HelpOverlay({ onClose, onRun }: { onClose: () => void; onRun: (s: Short
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-4 py-2 text-[11px] text-faint">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-4 py-2 text-[11px] text-faint max-sm:text-xs">
           <span className="flex items-center gap-1.5"><kbd className="kbd">g</kbd> waits a moment for its second key</span>
           <span className="hidden sm:inline">Shortcuts pause while you type · a row runs when clicked</span>
           {first && <span className="ml-auto flex items-center gap-1.5"><kbd className="kbd">↵</kbd> runs “{first.label}”</span>}

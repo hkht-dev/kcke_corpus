@@ -267,13 +267,14 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     await setUser('pending', { status: 'pending' });
     // the connection drops while a decision is sent
     await page.getByRole('tab', { name: /requests/i }).first().click().catch(() => {});
-    await page.waitForTimeout(700);
+    const approve = page.getByRole('button', { name: /^approve pending@/i }).first();
+    await approve.waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
     await page.route('**/rest/v1/rpc/admin_set_access', (r) => r.abort('internetdisconnected'));
-    await page.getByRole('button', { name: /^approve pending@/i }).first().click({ timeout: 5000 }).catch(() => {});
-    const lost = await waitText(page, /could not be reached|failed to fetch|typeerror|network/i, 10000);
+    const clicked = await approve.click({ timeout: 10000 }).then(() => 'clicked', (e) => 'NOT clicked: ' + String(e).split('\n')[0].slice(0, 100));
+    const lost = await waitText(page, /could not be reached|failed to fetch|typeerror/i, 15000);
     await page.unroute('**/rest/v1/rpc/admin_set_access');
     const still = (await people()).pending?.status;
-    t('admin: a decision lost to the connection is told in a plain sentence', lost.took >= 0 && /could not be reached/i.test(lost.body) && !/typeerror|failed to fetch/i.test(lost.body) && still === 'pending', (lost.body.match(/(not saved[^.]*\.|typeerror[^|]{0,40})/i)?.[0] ?? lost.body.slice(0, 100)) + ` · status ${still}`);
+    t('admin: a decision lost to the connection is told in a plain sentence', lost.took >= 0 && /could not be reached/i.test(lost.body) && !/typeerror|failed to fetch/i.test(lost.body) && still === 'pending', `${clicked} · ` + (lost.body.match(/(not saved[^.]*\.|typeerror[^|]{0,40})/i)?.[0] ?? lost.body.slice(0, 100)) + ` · status ${still}`);
     // pre-approving an address that is already on the list
     await page.getByRole('tab', { name: /emails/i }).first().click().catch(() => {});
     await page.waitForTimeout(700);

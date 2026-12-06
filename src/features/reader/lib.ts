@@ -69,8 +69,9 @@ export const shortLabel = (id: string) => {
   const p = id.split("_");
   return p[0] === "ISO" ? "Īśo Invocation" : `SB ${parseInt(p[1], 10)}.${parseInt(p[2], 10)} Invocation`;
 };
-/** The label of a chapter-index entry after "Text": "2.13", "1.16–18" — and for an invocation its name. */
-export const textLabel = (s: Pick<VerseStub, "id" | "label">) => (isInvocation(s.id) ? "Invocation" : `Text ${s.label}`);
+/** The label of a chapter-index entry: "Text 2.13", "Text 1.16–18" — and an invocation by its name, with the canto
+ *  it opens ("SB 2.1 Invocation"; the link from SB 1.19.40 crosses into Canto 2), never "Text 2.1.0" (A1a-05). */
+export const textLabel = (s: Pick<VerseStub, "id" | "label">) => (isInvocation(s.id) ? shortLabel(s.id) : `Text ${s.label}`);
 /** "Bg. 1.16–18" when the file is a range, else the plain label. `v`: the verse file, or — before it has arrived —
  *  its entry in the chapter index, which already knows the range. */
 export function fullLabel(id: string, v?: RawVerse | Pick<VerseStub, "id" | "label"> | null): string {

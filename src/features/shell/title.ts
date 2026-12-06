@@ -12,7 +12,8 @@
  * After a link inside the site has opened another page (not after Back or Forward, not for a link to a place on a
  * page), focus moves to the new page's heading as soon as it is there, so that a screen reader says where the reader
  * has arrived and the next Tab starts at the top of the new page (WCAG 2.4.3). Focus that the page or the reader has
- * already put somewhere is left alone. After Back and Forward the new title is announced instead.
+ * already put somewhere (a search box, a link of the header that stays on screen) is left alone, and the new page is
+ * announced instead (a polite live region, WCAG 4.1.3) — as it is after Back and Forward.
  *
  * The layout calls `useTabTitle(location.key)`; nothing else is needed.
  */
@@ -118,10 +119,16 @@ let lastPath: string | null = null;
 const focusIsLost = () => { const a = document.activeElement; return !a || a === document.body || !a.isConnected; };
 function arrive() {
   if (!arriving) return;
-  if (currentPath() !== arriving.path || performance.now() > arriving.until || !focusIsLost()) { arriving = null; return; }
+  if (currentPath() !== arriving.path || performance.now() > arriving.until) { arriving = null; return; }
   const h1 = document.querySelector<HTMLElement>("main h1");
   if (!h1) return;                                   // not there yet: the next change of the page calls again
   arriving = null;
+  if (!focusIsLost()) {
+    // focus stayed where it was (a link of the header, which stays on screen) or the page put it somewhere itself (a
+    // search box): it is not moved, and the page that opened is said instead
+    window.setTimeout(() => announce(`${titleWithoutSite()} — page opened`), 300);
+    return;
+  }
   if (!h1.hasAttribute("tabindex")) {
     // focusable for this visit only, without a ring (it is not a control); both go again when focus moves on
     h1.setAttribute("tabindex", "-1");

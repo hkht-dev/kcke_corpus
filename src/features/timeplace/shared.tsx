@@ -172,7 +172,7 @@ export const stayOn = (stays: Stay[] | undefined, date: string): Stay | null => 
    procession. No spoken transcript.]" — or a speaker's name with nothing after it. The index lists them as talks of
    their kind ("Class", 9 words). These pages do not say of such a file that something was spoken: it is a recording
    without a transcript, and the note is shown as the source gives it. Counted over all 3,854 talk files (6 Dec 2026):
-   none of the sixteen has more than 14 words, so only the files of up to NOTE_MAX_WORDS words (27) are opened to see. */
+   none of the sixteen has more than 14 words, so only the files of up to NOTE_MAX_WORDS words (27 files) are opened to see. */
 export const NOTE_MAX_WORDS = 40;
 const BRACKETED = /\[[^[\]]*\]|\([^()]*\)/g;
 /** The source's note when a talk file holds no transcript ("" when it holds a speaker's name and nothing else);
