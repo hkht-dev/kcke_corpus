@@ -4,7 +4,7 @@ This file lets anyone — a person, or a Claude session on any account — pick 
 It is kept current: **append to the session log (§11) at every release and whenever work starts or stops**, and
 update §5–§7 when they change. Times are UTC.
 
-Last updated: **6 December 2026, 01:58 UTC** (release 14 live; nothing running — §6).
+Last updated: **6 December 2026, 04:34 UTC** (release 14 live; the audit build is running — §6).
 
 ---
 
@@ -48,6 +48,9 @@ The owner (the Bhaktivedanta Book Trust side of the project) holds the rights to
    get in". The figures may live inside (they do: the home page). The coordinator applied the same rule to what a
    link preview or a signed-out browser can read (page title, description, install manifest, preview pictures) —
    release 14. More AI features are planned.
+10. (6 Dec, after the independent review) "Everything is in `docs/audit/` … **Build everything simultaneously and keep
+   it updated so that we can anytime start in another session with the handoff file. Run multiple background agents
+   up to 100 and complete this as soon as possible.**" — the audit build, §6.
 
 Facts the owner set: `hkht-dev/kcke_corpus` was made **public** by the owner (this conflicts with a true content lock:
 see §8 decision 1). The owner signed in with Google on 5 Dec at 19:34 and holds the administrator's seat.
@@ -176,10 +179,39 @@ flagged changes only.
   move `e08b4597e` at 22:16 (reports and registry only — no stage 3/4 change, no sync).
 - Earlier releases: 1 (19:28), 2–4 (19:40, 19:55, 20:10), 5 (21:05, `53d3f562`), 6 (21:19, `ed184634`), 7 (22:21, `170caf69`), 8 (23:17, `28d0a658`), 9 (23:45, `bb8ce239`), 10 (23:58, `51c79dc5`), 11 (00:14, `c6866b03`), 12 (00:40, `ba527dbc`), 13 (01:01, `1adc8bcd`).
 
-## 6. Work in progress (at 01:58 UTC, 6 Dec): none — every builder has finished and its work is live (release 14)
+## 6. Work in progress (from 04:34 UTC, 6 Dec): the audit build — one builder per package, all at the same time
 
-Nothing is running. The table below is the record of the last wave (who owned which folders, what each delivered);
-the open ends each builder left are in §7. A new wave starts from §7 and the status report's recommendations.
+**What is running.** The independent review (`docs/audit/`: 730 findings — 6 critical, 19 high, 243 medium, 318 low,
+144 upgrade ideas — and a roadmap) was brought into this branch at 04:34 (fast-forward from the reviewer's branch
+`claude/festive-meitner-5ifye5`, commit `c425ae2`; it changed nothing outside `docs/audit/`). Every finding is assigned
+to exactly one of 41 work packages with files of its own (`docs/audit/fix/packages.json`, rules in
+`scripts/audit/assign.py`), and one background builder per package was started. The builders follow
+`docs/audit/fix/BUILDER_BRIEF.md`; they record each finding as they close it.
+
+**Where it stands — always from the repository:**
+`python3 scripts/audit/progress.py --print` (totals; it also writes `docs/audit/fix/PROGRESS.md`) ·
+`python3 scripts/audit/slice.py --list` (open findings per package) · `docs/audit/fix/handback/<package>.md` (each
+builder's closing report) · `docs/audit/fix/requests/` (what one builder needs from another).
+
+**How to continue in a new session** (`docs/audit/fix/README.md` says the same): for every package that still has open
+findings start one builder with its package name, a scratch folder and two ports of its own, the lock folder, and
+"Read docs/audit/fix/BUILDER_BRIEF.md and docs/BUILD_BRIEF.md, then run python3 scripts/audit/slice.py <package>
+--open". Save every ten minutes (`scripts/ops/savepoint.sh`); release when a batch has handed back (§4.2). Work that
+was in progress when a session ended is in the tree as it stood at the last save: type-check first
+(`npx tsc --noEmit -p .`), then let the package's new builder finish or revert the half-done change.
+
+**Roadmap items given out with the packages:** U16 texts checked against the source at every release (`fidelity`,
+`talks-text`); U12 tests on every push, U13 outside watch, back-ups and a way back, U17 a hand-over that proves itself
+(`release-ops`); U14 speed budgets (`qa-smoke`); U2 step 1, item ids and the source sentence in the digest
+(`kg-generator`, `kg-panel`); U4 one search for words and meaning (`search`, `sem`, after their findings).
+**Not built, and why:** U1 (private repository, token, data hosting) and U9a (roles), U15 (usage figures): the
+owner's decisions 1, 5, 8; U2 steps 2–3 (the upstream review ledger carries reviewers' names: the owner and the
+source team decide whether it is mirrored); U5, U6 (waiting for the source pipeline); U7 audio and U8 other languages
+(no data); U11 per-page titles from the server (against §1 item 9). U3 ("ask" box) and U9 (reading plans) are for the
+next wave.
+
+The table below is the record of the wave before (wave 4: who owned which folders, what each delivered); the open
+ends each of those builders left are in §7.
 
 At 21:43–21:47 every builder of the third wave stopped together on a model usage limit; their edits were committed
 (`df4022b`, one type error fixed by the coordinator). At 22:20 six builders were started again to continue, and at 22:45 a seventh for behaviour tests:
@@ -363,3 +395,4 @@ The tracker's "Open decisions" section has the details; the short list:
 - **00:20–00:41** — Speed builder handed back step (b) at 00:20 (two hours early; tracker 3.2, 10.2, 11.3, 11.8, 13.2, 13.3; its R12 leftovers in §7 item 8). **Release 12** (v-atlas `ea28535` from `2a5b449`, data `f35218a`; smoke 82/82, flows 49/49, locks 56/56 and 42/42, first try, 3 min 16 s; deployment `ba527dbc`, live 00:40; checked from outside: live and locked, signed-out browser 0 data requests, 0 errors). Stale 🔨 marks cleared on rows 5.3, 10.2, 11.2, 11.4 and 13.5 (their builders had finished). Running now: only the talks builder (layout shifts while talks and letters load on phones).
 - **00:45–01:02** — Talks builder handed back (00:45; its layout fix was already in release 12: every talk and letter measured 0.000 at 375 and 1440 px — tracker 11.5, 11.6; open ends in §7 item 9). Coordinator mounted "Close in meaning" on talks and letters and measured layout shift with it (≤ 0.0008 on eleven pages, both widths). **Release 13** (v-atlas `ed32a2c` from `4c3f0eb`, data `f35218a`; smoke 82/82, flows 49/49, locks 56/56 and 42/42, first try, 3 min 14 s; deployment `1adc8bcd`, live 01:01; checked from outside: live and locked; the meaning data answers 401 without a pass — now part of `scripts/ops/verify_live.sh`). **Every builder of this wave has finished; nothing is running.**
 - **01:26–02:05** — 01:26: the owner relayed the independent review's status (live site signed out: locked, 20 data paths 401; on its copy smoke 491/492, flows 47/49) and asked how to review behind the lock; answered with three ways — the locked app run locally with mock users (`scripts/release/locktest.sh`, `mock_login_backend.mjs`), an owner walkthrough checklist, an automated run on the owner's computer with a reader account — and offered signed-in smoke/flows in every release plus `docs/LIVE_CHECKLIST.md` (awaiting the owner; §7 item 10). 01:41: the owner asked that the sign-in page give no insight into what is inside (§1 item 9). Coordinator: `Landing.tsx` (gate file), the overlay's `__root.tsx` and `index.tsx`, `index.html`, `public/manifest.webmanifest`, `lovable/apply_overlay.mjs` (skips `public/og/`); checked locally at 1440, 820 and 390 px. **Release 14** (v-atlas `4c23cd2` from `58fbba3`, data `f35218a`; smoke 82/82, flows 49/49, locks 56/56 and 42/42, first try, 4 min 06 s; deployment `1e32b151`, live 01:58:43; checked from outside: live and locked, signed-out browser 0 data requests, 0 errors, no old wording; head, preview tags, manifest and `/og/` checked by hand). Records: CLAUDE.md rule 3; §1 item 9, §5, §6, §7 items 7 and 10, §8 item 8, §9; tracker 16.2, 12.6, open decision 8; status report §1, §6.
+- **03:2x–04:34** — The owner asked for everything in the independent review to be built at once, with up to 100 background builders, and for the hand-over to stay current (§1 item 10). Coordinator: brought `docs/audit/` into the branch (fast-forward to `c425ae2`); wrote `scripts/audit/{assign,slice,mark,progress}.py`, `docs/audit/fix/{README,BUILDER_BRIEF}.md`, `scripts/ops/with_data_lock.sh` (a generator run holds the save lock, so a save never catches data half written); `scripts/qa/flows.mjs` now picks up `scripts/qa/flows/audit-*.mjs` by name. 730 findings → 41 packages (`docs/audit/fix/packages.json`). Builders started at 04:34: §6.

@@ -9,7 +9,7 @@ import path from "node:path";
 import http from "node:http";
 import { spawn, execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadIds } from "./flows/ids.mjs";
 import { FlowError, SkipFlow, sleep } from "./flows/lib.mjs";
 import reading from "./flows/reading.mjs";
@@ -28,6 +28,19 @@ import coverage from "./flows/coverage.mjs";
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const FLOWS = [...reading, ...connections, ...timeplace, ...language, ...discover, ...explore, ...me, ...trust, ...lists, ...songs, ...knowledge, ...coverage];
+// Flow files named scripts/qa/flows/audit-<package>.mjs are picked up by their name, so that several builders can add
+// tests at the same time without editing the list above (the audit build, docs/audit/fix/). A file that cannot be
+// loaded becomes a failing flow: a broken test file must never pass unnoticed.
+for (const name of fs.readdirSync(path.join(ROOT, "scripts/qa/flows")).filter((n) => /^audit-[\w-]+\.mjs$/.test(n)).sort()) {
+  try {
+    const mod = await import(pathToFileURL(path.join(ROOT, "scripts/qa/flows", name)).href);
+    if (!Array.isArray(mod.default)) throw new Error("its default export is not a list of flows");
+    FLOWS.push(...mod.default);
+  } catch (e) {
+    FLOWS.push({ id: `load-${name.replace(/\.mjs$/, "")}`, rows: [], title: `the flow file ${name} loads`,
+      async run() { throw new FlowError(`scripts/qa/flows/${name} could not be loaded: ${String(e && e.message || e).split("\n")[0]}`); } });
+  }
+}
 
 const HELP = `Behaviour tests of Vāṇī Atlas — each feature used as a reader would, pass / fail per feature-tracker row.
 
