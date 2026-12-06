@@ -58,9 +58,10 @@ export default [
       const total = await seconds(page);
       t.expect(total >= 140 && total <= 160, "about 150 s counted", `${total} s`, TRACKER);
       const mins = Math.floor(total / 60);
-      const me = page.getByRole("link", { name: /^Today's reading: \d+ of \d+ minutes\. Open My Atlas$/ }).first();
+      // the link's name begins with the figure it shows, "2m" (finding A9b-12)
+      const me = page.getByRole("link", { name: /^\d+(h \d+)?m read today, of a \d+-minute goal\. Open My Atlas$/ }).first();
       const label = await me.getAttribute("aria-label");
-      t.expect(label.startsWith(`Today's reading: ${mins} of`), `the header to say ${mins} minutes today`, label, TRACKER);
+      t.expect(label.startsWith(`${mins}m read today`), `the header to say ${mins} minutes today`, label, TRACKER);
       t.step("open My Atlas from the header");
       await me.click();
       await page.waitForURL("**/me");
@@ -72,12 +73,12 @@ export default [
       await page.getByRole("heading", { name: "Recently read" }).waitFor();
       await until(async () => (await page.locator(`main a[href="/letters/${letter.id}"]`).count()) > 0, "the letter under “Recently read”");
       t.step("raise the daily goal by 5 minutes; reload");
-      const goal0 = Number((label.match(/of (\d+) minutes/) ?? [])[1]);
+      const goal0 = Number((label.match(/of a (\d+)-minute goal/) ?? [])[1]);
       await page.getByRole("group", { name: "Daily goal" }).getByRole("button", { name: /^Raise/ }).click();
       await page.reload({ waitUntil: "domcontentloaded" });
       await page.locator("main h1").first().waitFor();
-      const label2 = await page.getByRole("link", { name: /^Today's reading:/ }).first().getAttribute("aria-label");
-      t.expect(label2.includes(`of ${goal0 + 5} minutes`), `a goal of ${goal0 + 5} minutes kept after a reload`, label2, "src/features/me/store.ts");
+      const label2 = await page.getByRole("link", { name: /^\d+(h \d+)?m read today, of a/ }).first().getAttribute("aria-label");
+      t.expect(label2.includes(`of a ${goal0 + 5}-minute goal`), `a goal of ${goal0 + 5} minutes kept after a reload`, label2, "src/features/me/store.ts");
     },
   },
   {

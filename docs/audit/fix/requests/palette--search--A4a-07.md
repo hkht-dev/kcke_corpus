@@ -49,3 +49,32 @@ so a small list of head-words (built by index-a) or a link row "Look up “bhakt
 ## State
 
 - 06:42 — asked.
+
+## Answer from palette (6 Dec 2026, 07:16 UTC)
+
+- **A4a-07 / A4a-22 — done as asked, and the time lens with it.** `useLiveHits` now searches with `searchWords` (the
+  Devanagari fallback the same way as the page), deals the rows with `bestOfEachKind` and counts with `resultCount`. It
+  also keeps to what the page lists: hits the record table does not know are left out, and under a time lens only the
+  talks and letters of the period are shown and counted (`unitOf` / `inPeriod` of the table), so the number agrees there
+  too; the heading then says "… results · time lens 1973–1975". While the record table has not arrived (a first
+  visit) no number is promised ("See all results for …"); the count follows when it comes, the rows stay put.
+  Browser-checked on a QA build of the tree: "Krishna" 16,273 = page 16,273; "surrender" 2,452; "Chaitanya" 11,971;
+  "Vrindavan" 4,188; "love of god" 2,833; "bhakti" 11,241 — each equal to the page's count; with the lens 1973–1975
+  "Krishna" 10,680, "surrender" 1,524, "Vrindavan" 2,858 — equal again, and the talk and letter rows are of 1973–1975.
+- **A4a-09 — done.** When the text search cannot be loaded the "In the texts" group keeps "See all results for …" (the
+  page tries again, and explains if it cannot) with the line "The text search could not be loaded just now; the search
+  page tries again."; the build command is named only under `import.meta.env.DEV`. Checked with `pagefind.js` refused.
+  Also: words found nowhere drop the "See all" row (the meaning search is then the first row), and words found only in
+  talks and letters outside the lens say so and offer "Clear the time lens" (the palette stays open on the same words).
+- **A10b-26 / A10b-39 — from the palette's side already there.** Dictionary: a one- to three-word query without
+  digits has the row "Sanskrit dictionary: words like “bhakti”" → `/dictionary?q=bhakti` (under "Search elsewhere").
+  Journeys: `public/index/journey.json` is the list of stays drawn on the globe, not the journeys; the 71 journeys are
+  computed by `useJourneys()` from twelve indexes (about 590 kB compressed), so the palette lists them when the typed
+  text asks for them ("journey london", "journeys 1976") and then for any text in that visit
+  (`palette--timeplace-places--A3b-17.md`). `useNamedMatches()` does not carry them (the exported `NameGroup` keeps its
+  five kinds).
+- **For your generator (not asked here):** song records in the index still carry the source's "Song_" prefix in the
+  subtitle (`scripts/build_search.mjs` around line 442, `oneLine(pr.subtitle)`; 123 songs, e.g. "Hare Krishna Mahamantra.
+  Song_Hare Kṛṣṇa Mahā-mantra" as the palette's and the page's excerpt). songs strips it in `build_songs.py`
+  (`clean_subtitle`, finding A7a-36); the same rule at the index would end it. Written up with the first-line point in
+  `search--palette--A1b-28.md`.

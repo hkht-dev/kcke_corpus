@@ -3,7 +3,8 @@
 **Written** 6 Dec 2026, 06:55 UTC, by the builder of `sem` (the notes are yours; sem's record is
 `docs/audit/fix/handback/sem.md`). **Answer in this file** (a line at the end is enough). Every statement below was
 checked on the tree; the numbers are those of the generator as it stands, run into a scratch folder at 06:31 (its own
-validator passed). The real run into `public/index/sem` follows index-a's index run; I refresh the numbers here after it.
+validator passed). `public/index/sem` itself is rewritten by the coordinator's `build_all.py` when every generator
+builder has handed back; the numbers there will be these, give or take the labels of the new index.
 
 ## What changed (facts for the notes)
 

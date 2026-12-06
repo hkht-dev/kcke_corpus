@@ -156,8 +156,11 @@ export function ShareCard({ verse, id, onClose }: { verse: RawVerse; id: string;
               <svg aria-hidden viewBox="0 0 200 200" className="pointer-events-none absolute -bottom-16 left-1/2 size-[340px] -translate-x-1/2 text-accent opacity-[0.07]" fill="none" stroke="currentColor" strokeWidth="0.6">
                 {Array.from({ length: 12 }, (_, i) => <ellipse key={i} cx="100" cy="100" rx="28" ry="92" transform={`rotate(${i * 15} 100 100)`} />)}
               </svg>
-              {/* the text: centred while it fits; measured, and never larger than its box (--k is set by the fitting above) */}
-              <div ref={body} data-share-body className="relative flex min-h-0 flex-1 flex-col items-center justify-center-safe overflow-hidden px-12 pb-5 pt-12 text-center">
+              {/* the text: centred while it fits; measured, and never larger than its box (--k is set by the fitting above).
+                  No transitions inside: for a reader who asked for less motion every element has a 0.01 ms transition
+                  (src/index.css), and a size that is still "in transition" measures as the old one — the fitting would
+                  then cut the text at the wrong size, or not at all */}
+              <div ref={body} data-share-body className="relative flex min-h-0 flex-1 flex-col items-center justify-center-safe overflow-hidden px-12 pb-5 pt-12 text-center [&_*]:transition-none">
                 <div className="font-sans text-[10px] font-semibold uppercase tracking-[0.34em] text-accent">{reference}</div>
                 <svg aria-hidden viewBox="0 0 24 12" className="mt-3 h-2.5 w-5 shrink-0 text-accent/80" fill="currentColor"><path d="M12 0l4 6-4 6-4-6z" /><circle cx="2.5" cy="6" r="1.3" /><circle cx="21.5" cy="6" r="1.3" /></svg>
                 {showScript && (

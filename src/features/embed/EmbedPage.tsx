@@ -224,7 +224,7 @@ function EmbedStudio() {
             ))}
           </ol>
           <div className="card min-w-0 overflow-hidden">
-            <div className="scrollbar-thin overflow-x-auto">
+            <div className="scrollbar-thin overflow-x-auto" tabIndex={0} role="region" aria-label="Options of the embed script (the table moves sideways on a narrow screen)">
               <table className="w-full min-w-[34rem] text-left text-sm">
                 <caption className="sr-only">Options of the embed script and the matching address parameters</caption>
                 <colgroup><col className="w-[12rem]" /><col className="w-[10.5rem]" /><col /></colgroup>
@@ -248,12 +248,12 @@ function EmbedStudio() {
           <div className="card p-4 sm:p-5">
             <h3 className="font-semibold text-ink">Pages that load content later</h3>
             <p className="mt-1 text-pretty text-sm leading-relaxed text-muted">The script upgrades the quotes it finds when it loads. If your site inserts posts afterwards (a single-page app, infinite scroll), call it again; quotes that are already cards are left alone.</p>
-            <pre className="scrollbar-thin mt-3 overflow-x-auto rounded-xl border border-line bg-raised/50 p-3 text-[12px] leading-relaxed text-ink"><code className="font-mono">{`VaniEmbed.load();            // whole page\nVaniEmbed.load(container);   // or just one element`}</code></pre>
+            <pre tabIndex={0} role="region" aria-label="Code sample: load the script again" className="scrollbar-thin mt-3 overflow-x-auto rounded-xl border border-line bg-raised/50 p-3 text-[12px] leading-relaxed text-ink"><code className="font-mono">{`VaniEmbed.load();            // whole page\nVaniEmbed.load(container);   // or just one element`}</code></pre>
           </div>
           <div className="card p-4 sm:p-5">
             <h3 className="font-semibold text-ink">Your own iframe</h3>
             <p className="mt-1 text-pretty text-sm leading-relaxed text-muted">Without the script, a card is simply a page under <code className={code}>/embed/…</code>. It posts its height to the parent window whenever it changes; add <code className={code}>?id=</code> to tell several frames apart.</p>
-            <pre className="scrollbar-thin mt-3 overflow-x-auto rounded-xl border border-line bg-raised/50 p-3 text-[12px] leading-relaxed text-ink"><code className="font-mono">{`addEventListener("message", (e) => {\n  if (e.origin !== "${origin}") return;\n  if (e.data.type === "vani-embed-height")\n    document.getElementById(e.data.id).style.height = e.data.height + "px";\n});`}</code></pre>
+            <pre tabIndex={0} role="region" aria-label="Code sample: your own iframe" className="scrollbar-thin mt-3 overflow-x-auto rounded-xl border border-line bg-raised/50 p-3 text-[12px] leading-relaxed text-ink"><code className="font-mono">{`addEventListener("message", (e) => {\n  if (e.origin !== "${origin}") return;\n  if (e.data.type === "vani-embed-height")\n    document.getElementById(e.data.id).style.height = e.data.height + "px";\n});`}</code></pre>
           </div>
         </div>
         <p className="mt-6 max-w-3xl text-pretty text-sm text-faint">The texts are © The Bhaktivedanta Book Trust International, Inc. and are shown unaltered; every card carries that credit and a link to its source here.</p>

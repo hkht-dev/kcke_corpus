@@ -357,17 +357,21 @@ export default function PlacePage() {
   const shownStays = allStays ? stay.rows : stay.rows.slice(0, FIRST_STAYS);
   const pickStay = (from: string | null) => { byHand.current = from != null; patch({ stay: from }); };
   const dt = "label mb-1", dd = "text-sm leading-relaxed text-muted";
-  // An entry that is a country, beside the towns of that country: the records filed here name no town.
-  const sameCountry = place.name === place.country ? (places.data ?? []).filter((p) => p.country === place.country && p.slug !== place.slug).length : 0;
+  // An entry that names only a country, a state or a district (places.json `kind`; without it: a name equal to its country
+  // beside towns of that country): the records filed here name no town, and it has no point on the map.
+  const others0 = (places.data ?? []).filter((p) => p.country === place.country && p.slug !== place.slug).length;
+  const only = place.kind ?? (place.region || (place.name === place.country && others0 > 0) ? "country" : null);
+  const sameCountry = only ? others0 : 0;
   const journeyTitle = `Śrīla Prabhupāda in ${place.name}`;
 
   return (
     <Page wide>
       <PageHeader crumbs={[{ label: "Places", to: to.places() }, { label: place.name }]} eyebrow={place.country || "Place"} title={place.name}
-        lede={(first && last) || sameCountry > 0 ? (
+        lede={(first && last) || only ? (
           <>
             {first && last && `The records from ${place.name} span ${first.d === last.d ? fmtDate(first.d) : fmtRange(first.d, last.d)}.`}
-            {sameCountry > 0 && <>{first && last && " "}They are filed under the country only: no town is named. <Link to={`${to.places()}?q=${encodeURIComponent(place.country)}&by=country`} className="text-accent underline-offset-4 hover:underline">{plural(sameCountry, "place")} in {place.country}</Link> {sameCountry === 1 ? "has a page" : "have pages"} of {sameCountry === 1 ? "its" : "their"} own.</>}
+            {only && <>{first && last && " "}They are filed under the {only} only: no town is named.</>}
+            {sameCountry > 0 && <> <Link to={`${to.places()}?q=${encodeURIComponent(place.country)}&by=country`} className="text-accent underline-offset-4 hover:underline">{plural(sameCountry, "place")} in {place.country}</Link> {sameCountry === 1 ? "has a page" : "have pages"} of {sameCountry === 1 ? "its" : "their"} own.</>}
           </>
         ) : undefined}
         actions={<div className="flex flex-wrap items-center gap-2">
@@ -389,10 +393,10 @@ export default function PlacePage() {
           <div className="mb-8 grid grid-cols-1 items-start gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
             <div className="card overflow-hidden">
               {hasGeo ? <MiniMap height={typeof window !== "undefined" && window.innerWidth < 640 ? 280 : 364} places={others} activeSlug={place.slug} center={{ lat: place.lat!, lng: place.lng! }} className="rounded-none" unit={TALKS_LETTERS} ariaLabel={`Globe view centred on ${place.name}`} />
-                : <div className="grid h-40 place-items-center px-6 text-center text-sm text-faint">This place has not been located on the map yet.</div>}
+                : <div className="grid h-40 place-items-center px-6 text-center text-sm text-faint">{only ? `${place.name} is a ${only}, not a town: it has no single point on the map.` : "This place has not been located on the map yet."}</div>}
               <div className="flex items-center justify-between border-t border-line px-4 py-2.5 text-xs text-muted">
-                <span className="tabular-nums">{hasGeo ? `${Math.abs(place.lat!).toFixed(2)}°${place.lat! >= 0 ? "N" : "S"}, ${Math.abs(place.lng!).toFixed(2)}°${place.lng! >= 0 ? "E" : "W"}` : "No coordinates"}</span>
-                <Link to={`${to.globe()}?place=${place.slug}`} className="font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:gap-1">On the globe <ArrowRight className="inline size-3.5" aria-hidden /></Link>
+                <span className="tabular-nums">{hasGeo ? `${Math.abs(place.lat!).toFixed(2)}°${place.lat! >= 0 ? "N" : "S"}, ${Math.abs(place.lng!).toFixed(2)}°${place.lng! >= 0 ? "E" : "W"}` : only ? `A ${only}: no point` : "No coordinates"}</span>
+                {hasGeo && <Link to={`${to.globe()}?place=${place.slug}`} className="font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:gap-1">On the globe <ArrowRight className="inline size-3.5" aria-hidden /></Link>}
               </div>
             </div>
             <section className="card p-5 sm:p-6" aria-labelledby="place-years">

@@ -343,7 +343,7 @@ export default function DayPage() {
                   {n === 0 ? <span className="h-px bg-line" /> : <span className="flex min-h-0.5 flex-col gap-px overflow-hidden rounded-sm" style={{ height: `${(n / stripMax) * 100}%` }}>{s.T > 0 && <span className="bg-letters" style={{ flex: s.T }} />}{quiet > 0 && <span className="bg-lectures/40" style={{ flex: quiet }} />}{s.nL - quiet > 0 && <span className="bg-lectures" style={{ flex: s.nL - quiet }} />}</span>}
                 </span>
                 <span className={cn("mt-1 text-[11px] tabular-nums max-sm:text-xs", cur ? "font-semibold text-accent" : n ? "text-ink" : "text-faint")}>{+s.d.slice(8)}</span>
-                <span aria-hidden className="text-[11px] uppercase text-faint max-sm:text-xs">{fmtDate(s.d, { weekday: "short" }).slice(0, 2)}</span>
+                <span aria-hidden className={cn("text-[11px] uppercase max-sm:text-xs", cur ? "text-muted" : "text-faint")}>{fmtDate(s.d, { weekday: "short" }).slice(0, 2)}</span>
               </Link>
             );
           })}

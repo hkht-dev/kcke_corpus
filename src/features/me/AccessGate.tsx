@@ -20,7 +20,7 @@ import { BrandMark } from "@/components/shell/Brand";
 import { applyTheme } from "@/components/shell/theme";
 import { Spinner } from "@/components/shell/Splash";
 import { usePrefs } from "@/lib/store";
-import { accessRequired, checkAccess, rememberReturnPath, signOut, takeReturnPath, useAccess, watchAccess, type AccessStatus } from "./access";
+import { accessRequired, canLeave, checkAccess, deleteMyAccount, rememberReturnPath, signOut, takeReturnPath, useAccess, watchAccess, type AccessStatus } from "./access";
 import { Landing, PrivacyNote, ThemeButton, Wordmark } from "./Landing";
 
 const SITE = "Vāṇī Atlas";
@@ -194,6 +194,7 @@ function Waiting({ status }: { status: "pending" | "blocked" | "error" }) {
         </div>
 
         <p role="status" aria-live="polite" className="mt-4 min-h-4 text-xs text-faint">{busy ? "Checking…" : ago ? `Last checked ${ago}${lastAnswer}` : ""}</p>
+        {status !== "error" && <Leave key={status} status={status} />}
       </div>
       {status === "pending" && (
         <div className="mt-4 space-y-1 text-center text-xs text-faint">
@@ -203,5 +204,68 @@ function Waiting({ status }: { status: "pending" | "blocked" | "error" }) {
       )}
       <PrivacyNote className="mx-auto mt-6 w-full max-w-sm" />
     </Shell>
+  );
+}
+
+const LEAVE = {
+  pending: {
+    open: "Withdraw my request", ask: "Your request and your e-mail address are removed. You can ask again later.", go: "Withdraw the request", keep: "Keep my request",
+    done: "Your request has been withdrawn and your e-mail address removed.",
+    missing: "Withdrawing a request is not possible here yet. To have it removed, tell the person who invited you.",
+  },
+  blocked: {
+    open: "Delete my account", ask: "Your account and your e-mail address are removed. Signing in again later counts as a new request.", go: "Delete the account", keep: "Keep it",
+    done: "Your account has been deleted, with your e-mail address.",
+    missing: "Deleting an account is not possible here yet. To have it removed, tell the person who invited you.",
+  },
+};
+
+/**
+ * "Withdraw my request" (waiting) or "Delete my account" (blocked) — finding A8b-13. Asked first, in place; then the
+ * account goes and this device is signed out. While the database cannot do it yet (the owner's update 0005 is not
+ * applied) it says so quietly, once, and is offered no more on this page — never as an error.
+ */
+function Leave({ status }: { status: "pending" | "blocked" }) {
+  const [stage, setStage] = useState<"idle" | "asking" | "working" | "missing">("idle");
+  const [error, setError] = useState<string | null>(null);
+  const [offered] = useState(canLeave);
+  const openRef = useRef<HTMLButtonElement>(null);
+  const keepRef = useRef<HTMLButtonElement>(null);
+  const noteRef = useRef<HTMLParagraphElement>(null);
+  const first = useRef(true);
+  const t = LEAVE[status];
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    if (stage === "asking") keepRef.current?.focus();
+    else if (stage === "idle") openRef.current?.focus();
+    else if (stage === "missing") noteRef.current?.focus();
+  }, [stage]);
+  if (!offered) return null;
+  const go = async () => {
+    setStage("working"); setError(null);
+    const answer = await deleteMyAccount();
+    if (answer.result === "done") { await signOut(t.done); return; }
+    if (answer.result === "missing") { setStage("missing"); return; }
+    setError(answer.error); setStage("asking");
+  };
+  return (
+    <div className="mt-5 border-t border-line pt-4 text-sm">
+      {stage === "missing" ? (
+        <p ref={noteRef} tabIndex={-1} role="status" className="text-pretty text-muted outline-none">{t.missing}</p>
+      ) : stage === "idle" ? (
+        <button ref={openRef} type="button" className="btn btn-ghost btn-sm text-muted" onClick={() => setStage("asking")}>{t.open}</button>
+      ) : (
+        <div role="group" aria-label={t.open}>
+          <p className="text-pretty text-muted">{t.ask}</p>
+          {error && <p role="alert" className="mt-2 text-pretty text-danger">{error}</p>}
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:justify-center">
+            <button type="button" className="btn border-danger/40 bg-danger/12 text-danger shadow-none hover:border-danger/70 hover:bg-danger/20" disabled={stage === "working"} aria-busy={stage === "working" || undefined} onClick={() => void go()}>
+              {stage === "working" ? "Removing…" : t.go}
+            </button>
+            <button ref={keepRef} type="button" className="btn" disabled={stage === "working"} onClick={() => { setError(null); setStage("idle"); }}>{t.keep}</button>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

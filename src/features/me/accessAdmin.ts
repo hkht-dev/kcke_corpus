@@ -30,9 +30,10 @@ export const ADMIN_KEYS = {
  * network    the database could not be reached (no connection, an error page, no answer)
  * not-admin  the caller is no longer an administrator
  * session    the sign-in is no longer accepted
+ * missing    the database does not have this function yet (an update the owner applies: docs/owner/0005_lock_rules.sql)
  * refused    the database refused this action; the message is its own sentence
  */
-export type AdminFailure = "network" | "not-admin" | "session" | "refused";
+export type AdminFailure = "network" | "not-admin" | "session" | "missing" | "refused";
 export class AdminCallError extends Error {
   readonly reason: AdminFailure;
   constructor(reason: AdminFailure, message: string) { super(message); this.name = "AdminCallError"; this.reason = reason; }
@@ -41,6 +42,7 @@ export const ADMIN_TEXT: Record<Exclude<AdminFailure, "refused">, string> = {
   network: "The database could not be reached. Check the connection and try again.",
   "not-admin": "Your account is no longer an administrator.",
   session: "Your sign-in is no longer accepted.",
+  missing: "The database cannot do this yet: the owner has still to apply its update.",
 };
 export const failureOf = (e: unknown): AdminFailure | null => (e instanceof AdminCallError ? e.reason : null);
 
@@ -52,7 +54,10 @@ type DbError = { message?: string; code?: string } | null;
 /** The reason for a failed call, from the database's code and the HTTP status (0 = the request never got an answer). */
 function reasonOf(error: NonNullable<DbError>, status: number | undefined): AdminFailure {
   const message = error.message ?? "";
-  if (error.code === "42501" || /administrators only/i.test(message)) return "not-admin";
+  // 42501 is also the code of refusals written for people ("The library would be left without an administrator"):
+  // only the role check's own sentence, or a bare refusal, means that the role is gone
+  if (/administrators only|permission denied/i.test(message) || (error.code === "42501" && !message)) return "not-admin";
+  if (status === 404 || error.code === "PGRST202") return "missing";
   if (status === 401 || /^PGRST30[0-3]$/.test(error.code ?? "") || /\bjwt\b/i.test(message)) return "session";
   if (!status || status >= 500 || status === 408 || /failed to fetch|networkerror|load failed|network request failed|fetch failed|aborted/i.test(message)) return "network";
   return "refused";
@@ -148,6 +153,16 @@ export async function allowEmails(emails: string[], note?: string | null): Promi
     failed.push({ email, reason: e.message });
   }
   return { added, failed };
+}
+
+/**
+ * Remove a person for good (finding A8b-13): their sign-in, access record, every row and any role go; their address
+ * leaves the allow-list and is blanked in the history (admin_remove_person, docs/owner/0005_lock_rules.sql). Until
+ * the owner applies that update the call fails with the reason "missing".
+ */
+export async function removePerson(userId: string): Promise<void> {
+  const r = await client().rpc("admin_remove_person", { p_user: userId });
+  raise(r.error, r.status);
 }
 
 export async function removeEmail(email: string): Promise<void> {

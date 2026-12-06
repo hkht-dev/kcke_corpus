@@ -129,7 +129,8 @@ function Hero({ manifest, talks, quick, failed, onRetry }: { manifest: T.Manifes
         </motion.p>
 
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.25 }} className="mx-auto mt-9 max-w-2xl">
-          <button type="button" onClick={() => setPalette(true)} aria-label="Search the corpus or jump to a verse, talk or letter"
+          {/* named by the words it shows (WCAG 2.5.3 Label in Name, finding A9b-12) */}
+          <button type="button" onClick={() => setPalette(true)} aria-keyshortcuts="Meta+K Control+K"
             className="group flex w-full items-center gap-3 rounded-2xl border border-line bg-surface/90 px-4 py-4 text-left shadow-[0_18px_60px_-28px_var(--accent)] backdrop-blur transition hover:border-accent/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-5 sm:py-5">
             <Search className="size-5 shrink-0 text-accent" />
             <span className="min-w-0 flex-1 truncate text-base text-faint sm:text-lg">Search, or jump to “Bg. 2.13”, a place, a person…</span>

@@ -372,7 +372,7 @@ function Questions({ v, c }: { v: KgView; c: SectionCtx }) {
     <>
       <Capped items={v.questions} limit={c.limit} className="space-y-0.5">
         {(q, i) => (
-          <li key={i} id={c.anchors ? anchor[i] : undefined}className="-mx-1.5 flex scroll-mt-28 items-start gap-2 rounded-lg px-1.5 py-1 hover:bg-raised/70">
+          <li key={i} id={c.anchors ? anchor[i] : undefined} className="-mx-1.5 flex scroll-mt-28 items-start gap-2 rounded-lg px-1.5 py-1 hover:bg-raised/70">
             <HelpCircle aria-hidden className="mt-1.5 size-3.5 shrink-0 text-accent" />
             <Link to={`${kgTo.catalog("questions")}?q=${encodeURIComponent(q.t)}`} title="Find this question across all the teachings" className="min-w-0 flex-1 py-1 text-sm leading-snug text-ink hover:text-accent max-sm:min-h-11">{q.t}</Link>
             <span className="mt-1.5"><SegMark c={c} seg={q.seg} /></span>

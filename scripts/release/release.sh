@@ -25,8 +25,9 @@
 #   COMMIT_TRAILER  optional extra lines for the end of the commit message (e.g. Co-Authored-By: …)
 #   SMOKE_CONCURRENCY  how many pages the smoke test opens at once, default 3 (use 1 or 2 on a small machine)
 #   TESTS_FROM   commit (default): the tests (scripts/qa: smoke test, behaviour tests, links and fidelity checks, the
-#                QA server) are those of the released commit, run against this repository's data folders — scripts,
-#                expected numbers and build are one commit, also when an earlier commit is released again.
+#                QA server; scripts/release: the two lock suites) are those of the released commit, run against this
+#                repository's data folders — scripts, expected numbers and build are one commit, also when an earlier
+#                commit is released again.
 #                tree: the tests of the working folder (e.g. when an earlier commit's own tests are broken)
 #   LINKS=0 · FIDELITY=0 · DB_RULES=0 · FLOWS=0 · FLOWS_MOBILE=0 · SMOKE_LOOKS=0   skip that stage or part (say why)
 #   SMOKE_LOOKS  the themes of the second smoke pass, default light,sepia (desktop and phone width)
@@ -215,8 +216,9 @@ fi
 
 # ---- the tests: those of the released commit (TESTS_FROM=commit) or of the working folder (TESTS_FROM=tree) ---------
 # QA is the folder the tests run from. For "commit" it is the export with this repository's data folders linked in:
-# scripts/qa is COPIED (the scripts find the data from their own location, and Node would follow a link back into the
-# export), everything else is linked. The data is the working folder's, as for every test here (docs/RELEASING.md §4).
+# scripts/qa and scripts/release (the lock suites) are COPIED (the scripts find the data from their own location, and
+# Node would follow a link back into the export), everything else is linked. The data is the working folder's, as for
+# every test here (docs/RELEASING.md §4).
 if [ "$TESTS_FROM" = commit ]; then
   QA="$WORK_DIR/tests"
   rm -rf "$QA"; mkdir -p "$QA/scripts" "$QA/public" "$QA/data"
@@ -226,7 +228,7 @@ if [ "$TESTS_FROM" = commit ]; then
   done
   for e in "$REL"/scripts/* "$REL"/public/* "$REL"/data/*; do
     [ -e "$e" ] || continue
-    case "$e" in "$REL/scripts/qa") cp -R "$e" "$QA/scripts/qa" ;; *) ln -s "$e" "$QA/${e#"$REL"/}" ;; esac
+    case "$e" in "$REL/scripts/qa"|"$REL/scripts/release") cp -R "$e" "$QA/${e#"$REL"/}" ;; *) ln -s "$e" "$QA/${e#"$REL"/}" ;; esac
   done
   for p in "${DATA_PATHS[@]}"; do ln -s "$REPO/$p" "$QA/$p"; done
   QA_FROM="the tests of commit ${COMMIT:0:12}"
@@ -487,15 +489,22 @@ sub() {
   SUB="${SUB#RESULT: }"
   return "$rc"
 }
+# the lock suites come from the same place as the other tests (TESTS_FROM): an earlier commit released again is
+# checked by its own suites, not by checks written after it
+LOCKS="$QA/scripts/release"; LOCKS_FROM="$QA_FROM"
+if ! { [ -f "$LOCKS/test_server_lock.sh" ] && [ -f "$LOCKS/locktest.sh" ] && [ -f "$LOCKS/lib.sh" ]; }; then
+  LOCKS="$HERE"; LOCKS_FROM="the working folder (${QA_FROM} have no lock suites)"
+fi
+say "lock suites: $LOCKS_FROM"
 stage "server lock" "test_server_lock.sh on $LOVABLE_DIR/.output"
-if ! sub "$LOGS/server-lock.log" "$HERE/test_server_lock.sh" "$LOVABLE_DIR/.output"; then
+if ! sub "$LOGS/server-lock.log" "$LOCKS/test_server_lock.sh" "$LOVABLE_DIR/.output"; then
   { grep '^FAIL' "$LOGS/server-lock.log" | head -n 20 | sed 's/^/    /'; } || true
   die "the server lock does not hold on this build: ${SUB:-no result} (log: $LOGS/server-lock.log)"
 fi
 SERVER_LOCK="$SUB"
 say "server lock — $SERVER_LOCK"
 stage "browser lock" "locktest.sh on a copy of the clone, built against the mock login backend"
-if ! sub "$LOGS/locktest.log" "$HERE/locktest.sh"; then
+if ! sub "$LOGS/locktest.log" "$LOCKS/locktest.sh"; then
   { grep -E '^    FAIL' "$LOGS/locktest.log" | head -n 20; } || true
   die "the lock fails in the browser: ${SUB:-no result} (log: $LOGS/locktest.log)"
 fi

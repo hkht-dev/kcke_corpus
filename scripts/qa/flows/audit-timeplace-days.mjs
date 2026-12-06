@@ -179,6 +179,8 @@ export default [
       t.expect(head.includes(`${nf(loose)} dated to a month or a year only`), `the list headed “Not on the axis ${nf(loose)} dated to a month or a year only”`, head, TIMELINE);
       const rows = await page.locator("#not-on-the-axis ul > li").count();
       t.expect(rows === loose, `${nf(loose)} records in the list`, rows, TIMELINE);
+      // a whole year in view also offers the search narrowed to it (request of the search package, A4a-36)
+      t.expect(await page.locator(`main a[href="/search?year=${year}"]`, { hasText: "Search this year" }).count() > 0, `a link “Search this year” → /search?year=${year}`, "none", TIMELINE);
       if (year >= firstTalkYear) {
         t.step(`The year ${year}, a guided journey`);
         const j = page.locator(`main a[href="/journeys/year-${year}"]`);

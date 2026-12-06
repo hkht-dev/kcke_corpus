@@ -25,7 +25,8 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
   with written rules, and release tooling that tests the lock before anything is published.
 - **The data is complete and verified**: 32,705 stage 3 files unchanged; 50,933 stage 4 files byte-identical to the
   source; 31,095 of 32,705 texts (95.1 %) have their stage 4 file — every verse, talk and book chapter; 6,538 of
-  6,582 letters (44 not yet extracted upstream); songs have no stage 4 upstream.
+  6,582 letters (the source added the last 44 at 04:43 on 6 Dec; not mirrored yet — a sync is due); songs have no
+  stage 4 upstream.
 - **What "partly verified" means:** in every release each address of the smoke list loads without errors in a real
   browser, in dark at desktop width (82 addresses in releases 11–14; the review ran them in three themes at desktop and
   phone width: 491 of 492 loads passed), and since 23:31 a second suite **uses** the features the way a reader would:
@@ -50,42 +51,42 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 
 | # | Idea | State | What is missing or next |
 |---|---|---|---|
-| 1.1 | Layered verse page (Devanagari, IAST, word-for-word, translation, purport) | 🟡 | Bengali script font (21:19). Checked 23:05 on a production build in three themes and two widths: keys, focus mode, print (3 pages instead of 6), no reflow when fonts arrive within 2.5 s. Next: the same on the live site signed in; a font for ṁ/Ṁ/ṅ. |
-| 1.2 | Living word-for-word (tap a word: meaning and every other verse) | 🟡 | Split sandhi for the last 4 % of words; page through all verses of a word. |
+| 1.1 | Layered verse page (Devanagari, IAST, word-for-word, translation, purport) | 🟡 | Bengali script font (21:19). Checked 23:05 on a production build in three themes and two widths: keys, focus mode, print (3 pages instead of 6), no reflow when fonts arrive within 2.5 s. Next: the same on the live site signed in. |
+| 1.2 | Living word-for-word (tap a word: meaning and every other verse) | 🟡 | Split sandhi for the last 1.4 % of words (3,404 of 242,778); page through all verses of a word. |
 | 1.3 | Jump anywhere (⌘K: `bg 2.13`, a name, a date) | 🟡 | Commands above "See all results"; natural-language dates later. |
 | 1.4 | Chapter as one scroll with a minimap, position remembered | 🟡 | Keep the position in the account across devices. |
 | 1.5 | Shareable verse cards and "copy with citation" | 🟡 | Re-check on a phone. |
 | 1.6 | Light, dark, sepia; font size; keyboard | 🟡 | One pass in Safari and Firefox. |
-| 1.7 | Keyboard shortcuts with a help overlay (added) | 🟡 | Test key by key; a footer link to the overlay. |
+| 1.7 | Keyboard shortcuts with a help overlay (added) | 🟡 | Every key of the list checked by the review of 6 Dec; the overlay opens from `?`, the footer and the palette. Next: a way to switch single-key shortcuts off (WCAG 2.1.4); the keys only some pages have; a link on phones. |
 | 2.1 | Verse hub: every talk, letter and chapter that quotes the verse | 🟡 | Show the quoting sentence inline; rank by how central the verse is. |
 | 2.2 | Side-by-side lectures on the same verse | 🟡 | Take "class on this verse" from the index instead of guessing. |
-| 2.3 | Context drawer for any quoted verse | 🟡 | About 1,090 more references open it since release 8 (5,404 in purports and prose); mouse, Enter, Space and Esc checked. Next: talk transcripts (about 6,263 forms; with the talks builder). |
-| 2.4 | Constellation view around a verse, person or place | 🟡 | Being reworked (design review: weakest page group); merge the two views. |
+| 2.3 | Context drawer for any quoted verse | 🟡 | About 1,090 more references open it since release 8 (5,404 in purports and prose); mouse, Enter, Space and Esc checked; talk transcripts open the verses they quote too (release 9). |
+| 2.4 | Constellation view around a verse, person or place | 🟡 | One view since 22:13 on 5 Dec (the Explore address leads to it). Next: keyboard access to the nodes. |
 | 2.5 | Citation flows | 🟡 | Filter by year or place; drill into the talks behind a flow. |
 | 2.6 | Often quoted together (added) | 🟡 | Spot-check each book. |
-| 3.1 | Master timeline 1947–1977 | 🟡 | Zoom only with Ctrl/⌘ + wheel; keyboard focus for the dots. |
-| 3.2 | Drag a period to filter the whole site (time lens) | 🟡 | Since release 12 the lens counts like the lists (each recording once; month- or year-dated items in every period that touches them) and no longer wraps or jumps on phones. Next: a phone layout for its year buttons; lens presets for known tours. |
-| 3.3 | 3D globe, travels month by month | 🟡 | A device without WebGL; travel arcs in real order. |
+| 3.1 | Master timeline 1947–1977 | 🟡 | Keyboard focus for the dots. |
+| 3.2 | Drag a period to filter the whole site (time lens) | 🟡 | Since releases 11–12 the lens counts like the lists (each recording once; month- or year-dated items in every period that touches them) and no longer wraps or jumps on phones. Next: a phone layout for its year buttons; lens presets for known tours. |
+| 3.3 | 3D globe, travels month by month | 🟡 | Travel arcs in real order. |
 | 3.4 | City pages | 🟡 | Photos and temple history if such data appears. |
 | 3.5 | A day in the life | 🟡 | Bookmark button. |
 | 3.6 | On this day | 🟡 | — |
 | 4.1 | Person pages (letters + conversations in one timeline) | 🟡 | Alias table for spiritual vs. legal names. |
 | 4.2 | Questions people asked Śrīla Prabhupāda | 🟡 | Now also the **Question atlas** (16,901 questions by year, kind and asker; live since 22:21; every figure checked against the data at 23:15). Group similar questions. |
-| 4.3 | Correspondence network | 🟡 | Count every recipient of a shared letter (undercount today). |
+| 4.3 | Correspondence network | 🟡 | The network and the person pages count every recipient of a shared letter; the letters list and its recipient filter still know only the first (row 11.6). Later: reply chains. |
 | 5.1 | Sanskrit dictionary from all word-for-word pairs | 🟡 | English → Sanskrit reverse index; lemma grouping. |
 | 5.2 | Śloka index by first line | 🟡 | Skip "uvāca" lines; search any pāda. |
 | 5.3 | Forgiving search (`krsna` = `kṛṣṇa`, Devanagari input) | 🟡 | Re-test with the faster search (live since release 9). |
 | 6.1 | Instant search with filters | 🟡 | First search fixed (live since release 9): first results in ≈ 0.6–0.9 s on a calm machine, `?kind=` links 0.8–1.4 s (it was 3–6 s); counts no longer show whole-archive numbers while loading. Next: a place filter; measure signed in on the live site. |
 | 6.2 | Serendipity (verse of the day, surprise me) | 🟡 | "Because you read…" later. |
-| 6.3 | Guided journeys (71 journeys) | 🟡 | Walk one end to end on a phone. |
+| 6.3 | Guided journeys (70 journeys) | 🟡 | Walk one end to end on a phone. |
 | 6.4 | **Search by meaning** | 🟡 | **Built (release 11; on talks and letters since release 13).** Runs in the reader's browser with a model trained on the corpus (no outside service). Measured: the right passage in the top 10 for 38.6 % of 3,464 questions vs 36.8 % for word search; thoughts in other words 21.3 vs 18.5; letters are better served by word search (said on the page). "Close in meaning" on every reading page. Next: a map of the corpus by meaning; a link from word search. |
 | 7.1 | Corpus atlas | ✅ | Add songs and the knowledge layer to the picture. |
 | 7.2 | Verse heat grids | 🟡 | Keyboard access; split by who quoted. |
 | 7.3 | Trends | ✅ | Topic trends, and since release 8 **Themes over time** (`/knowledge/time`): subjects and concepts that rose and fell, divided by what each year holds. |
 | 7.4 | Sanskrit words picture (added) | 🟡 | Light and sepia by eye. |
 | 7.5 | Explore hub and corpus pulse (added) | ✅ | — |
-| 8.1 | Reading-time tracking (active time only) | 🟡 | Test the cut-offs. |
-| 8.2 | Private dashboard — **My Atlas** | 🟡 🔨 | New year calendar and time-by-section bars live; being finished. |
+| 8.1 | Reading-time tracking (active time only) | 🟡 | The cut-offs are tested in every release (flow `8.1-time`). Next: two windows at once, a session across midnight, the songs pages. |
+| 8.2 | Private dashboard — **My Atlas** | 🟡 | Year calendar and time-by-section bars live (release 9). Not checked: signed-in sync. |
 | 8.3 | Carry-over between device and account | 🟡 | One full test with one account on two devices. |
 | 8.4 | Reading progress, bookmarks, notes, continue reading | 🟡 | Export to PDF; study groups later. |
 | 8.5 | Highlights and notes (added) | 🟡 | Test on a phone; keyboard route for the toolbar. |
@@ -95,7 +96,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | 9.4 | Open data | 🟡 | Decide what open data means for a locked site. |
 | 9.5 | Embeddable widgets | ⏸ | Built, on hold: an embed would show text outside the lock (owner decision 7). |
 | 10.1 | Phone-first, installable, offline reading | 🟡 | Offline reading under the lock fixed (21:05). Test on a real Android phone and iPhone. |
-| 10.2 | Fast on slow connections | 🟡 | The sign-in page no longer downloads the application (since release 8; from outside: 40 scripts ≈ 250 KiB, 7 fonts ≈ 343 KiB). The home page fetches 29 KiB of data at first instead of 626 (release 12). Left: fonts, framer-motion in the main chunk, the full Supabase client on the sign-in page (≈ 57 KiB; a gate-file decision). |
+| 10.2 | Fast on slow connections | 🟡 | The sign-in page no longer downloads the application (since release 8; from outside: 40 scripts ≈ 250 KiB, 7 fonts ≈ 343 KiB). The home page fetches 29 KiB of data at first instead of 626 (release 11). Left: fonts, framer-motion in the main chunk, the full Supabase client on the sign-in page (≈ 57 KiB; a gate-file decision). |
 | 10.3 | Accessible | 🟡 | An automated audit on every address, a keyboard-only walk, a screen reader. |
 | 10.4 | Link previews | ⏸ | On hold: would reveal content of a locked site (owner decision 7). |
 | 10.5 | Search-engine pages | ⏸ | Built (31,475 pre-rendered pages), on hold for the same reason. |
@@ -104,16 +105,16 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 
 | Area | State | Notes |
 |---|---|---|
-| Songs (1,566; 93 authors; 26 songbooks; sing-along mode) | 🟡 | No knowledge layer (none exists upstream); translations are marked "translator unnamed, reference only" (owner decision 6). |
+| Songs (1,566; 93 authors; 26 songbooks; sing-along mode) | 🟡 | No knowledge layer yet (none upstream; the source has specified one for songs — HANDOFF §7); since the audit build also pages per rāga and mood. Translations are marked "translator unnamed, reference only" (owner decision 6). |
 | Knowledge layer: hub, concept galaxy (4,000 concepts), concept and subject pages, six catalogues, unit view, panel on reading pages | 🟡 | On the real digest (102,170 concepts, 342,883 claims, 308,060 questions answered …); always labelled "AI-extracted, pending review". Finished against the design review (23:41, release 9); the panel no longer pushes the page. |
 | Question atlas (`/knowledge/asked`) | 🟡 | Live since 22:21; about 115 scripted checks and every figure matched against the data (23:15); phone targets, cut-off names and the Back position fixed (release 8). |
 | Themes over time (`/knowledge/time`) | 🟡 | New in release 8: what each year holds, subject areas rising / steady / fading, concepts that rose and fell, compare up to five concepts. 34 scripted checks in three themes and two widths. |
 | Stage 3 ↔ stage 4 coverage for every file ("Extraction coverage") | ✅ data · ✅ pages | The owner's request: every text shows whether its knowledge file exists and links to it, with summary statistics per collection. Since release 9 the marker is one quiet line from the real index ("Knowledge file: extracted · 21 concepts · File and status →"), and every number on the coverage pages was checked against the tables. |
-| Talks, letters, books library, home page, About | 🟡 | Talks, letters, people, time and place, journeys, explore and My Atlas finished against the design review (23:37, release 9); talk transcripts open the verses they quote. The home page is being lightened (speed builder, step 2). |
+| Talks, letters, books library, home page, About | 🟡 | Talks, letters, people, time and place, journeys, explore and My Atlas finished against the design review (23:37, release 9); talk transcripts open the verses they quote. The home page was lightened: 29 KiB of data at first load instead of 626 (speed builder, step 2; release 11). |
 | Access lock: sign-in (Google, e-mail link), approval, administrators' page, server lock | ✅ lock · 🟡 flows | The lock is verified from outside after every release. Not yet tried live: a second person waiting/approved/blocked; e-mail sign-in. |
 | Design system and written design rules | 🟡 | Rules adopted after a full review (`docs/DESIGN_RULES.md`); being applied page by page. |
-| Release tooling, lock test suites, operations scripts | ✅ | In the repository; used for every release since release 7 (ten releases so far); since release 9 it also runs the behaviour tests. |
-| Hand-over records (`HANDOFF.md`, `CLAUDE.md`, this report) | ✅ | A new session continues from the repository alone. |
+| Release tooling, lock test suites, operations scripts | ✅ | In the repository; used for every release since release 7; since release 9 it also runs the behaviour tests. |
+| Hand-over records (`HANDOFF.md`, `CLAUDE.md`, this report) | 🟡 | Written so that a new session continues from the repository alone; not yet proven by any session but the one that wrote them (tracker 17.8 has the test that would prove it). |
 
 ## 4. The last wave of builders (22:20 – 00:45 UTC): all finished
 
@@ -121,7 +122,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 |---|---|
 | Search by meaning | **Finished 00:10, live in release 11.** `/meaning`; "Close in meaning" on verse pages and prose chapters, and on talks and letters since release 13; data for a map of the corpus by meaning (no map page yet) |
 | Themes over time | **Finished 23:15, live in release 8.** `/knowledge/time`; checks of the Question atlas |
-| Speed | **Finished 00:20; step 2 live in release 12** (time lens counts and phone layout, a lighter home page, songs pages on the shared parts, 44 px tabs and buttons). **Step 1 handed back 23:50** (first search 0.6–0.9 s; a sign-in page without the application; ṁ/Ṁ/ṅ faces; 44 px touch areas on phones — live in progress since releases 8–9, confirmed in release 10) |
+| Speed | **Finished 00:20; step 2 live in releases 11–12** (a savepoint gave release 11 the lighter home page, the songs pages on the shared parts, the 44 px tabs and buttons and most of the time lens work; release 12 the rest of the time lens). **Step 1 handed back 23:50** (first search 0.6–0.9 s; a sign-in page without the application; ṁ/Ṁ/ṅ faces; 44 px touch areas on phones — live in progress since releases 8–9, confirmed in release 10) |
 | Reading pages | **Finished 23:05, live in release 8.** The design review's reader findings; smooth long chapters; no reflow when fonts arrive |
 | Knowledge and coverage | **Finished 23:41, live in release 9.** The one-line stage 4 marker; the names "Extraction coverage" and "Review status"; the review's knowledge findings |
 | Talks, time and place, My Atlas | **Finished 23:37, live in release 9.** My Atlas, the globe and the constellation; the review's findings for talks, letters, people, time, place, explore. Resumed 23:43 for the layout shifts while talks and letters load: **finished 00:45, live in release 12** (0.59–0.93 → 0.000 on every talk and letter measured; `/qa` at 1440 px left) |
@@ -133,11 +134,12 @@ What each builder left open is listed in `HANDOFF.md` §7 (items 8–9) and in t
 ## 5. What can be done next (recommendations, in order)
 
 1. ~~A click-through test of every feature, inside every release.~~ **Done 23:31**: 48 flows over 47 tracker rows (49 over 48 since release 11),
-   all passing, a stage of every release (`scripts/qa/flows.mjs`; tracker 17.9). Next for it: a flow for the knowledge
-   panel, and a phone run in every release (`FLOWS_MOBILE=1`).
+   all passing, a stage of every release (`scripts/qa/flows.mjs`; tracker 17.9). The flow for the knowledge panel
+   (`14.8-panel`) and a phone run in every release are in the audit build.
 2. ~~Finish what is in flight (§4) and publish it.~~ **Done 00:45–01:01** (releases 9–13). Next, the small open ends
    the builders left (`HANDOFF.md` §7 items 8–9): `/qa` still moves while it loads at desktop width; phone layouts
-   for the time lens year grid and the song toolbar; 44 px chips; a map of the corpus by meaning (its data exists).
+   for the time lens year grid and the song toolbar; 44 px chips (the song toolbar and the mood chips are 44 px in the
+   audit build); a map of the corpus by meaning (its data exists).
 3. **Prove the lock with real people** (with the owner): approve a second reader; try an e-mail sign-in link; block
    and restore someone; open the site on a real iPhone and Android phone and in Safari and Firefox.
 4. **A reviewer's tool for the knowledge layer.** Everything from stage 4 is "pending review". A simple page where
@@ -149,28 +151,36 @@ What each builder left open is listed in `HANDOFF.md` §7 (items 8–9) and in t
 6. **Reading continuity.** Position, progress and notes follow the reader to every device; "continue reading" on
    the sign-in-complete screen; reading plans with a gentle daily reminder (for approved readers).
 7. **Data quality:** show partly dated items with their year or month instead of "undated"; mark duplicate
-   recordings; count every recipient of shared letters; a manual alias table for names.
+   recordings; every recipient of shared letters in the letters list too (the network and person pages count them
+   already); a manual alias table for names. Bring in the 44 letter extractions the source added at 04:43 on 6 Dec.
 8. **Per-page titles on the hosting** (each address gets its own title in the first response, not only after the app
    starts).
-9. **Operations:** a `main` branch and the read token for the scheduled sync (owner decision 4), so new source content
-   arrives without a session running; later a GitHub workflow that runs the release tests on every push.
+9. **Operations:** the read token, the branch and the schedule switch for the scheduled sync (owner decision 4), so
+   new source content arrives without a session running; later a GitHub workflow that runs the release tests on every push.
 10. **Audio**, if recordings can be provided: the talks are transcripts today; synchronised audio would be the
     single biggest addition to the reading experience.
 
 ## 6. Decisions for the owner
 
-1. **True content lock**: make `hkht-dev/kcke_corpus` private again and add a read-only `GITHUB_DATA_TOKEN` in
-   Lovable. Until then every file can be read on GitHub, whatever the site shows.
-2. Who else becomes an administrator, and who are the first readers to approve?
-3. Sign-in: Google only, or e-mail links as well?
-4. A `main` branch and the `SOURCE_REPO_TOKEN` secret for the scheduled sync.
-5. May approved readers see the AI-extracted layer as it is, labelled "pending review"?
-6. Song translations (translator unnamed): show with that label, or hide?
-7. Embeds, link previews, search-engine pages: drop them, or allow a small public surface (e.g. a verse of the day)?
-8. ~~What the sign-in page shows everyone~~ — decided (6 Dec): nothing about the inside (release 14). Still open:
-   Lovable's badge (since release 14 it covers the e-mail button only on short phones — 15 px at 360×640, clear at 375×667, 390×844 and 412×915; removable only with a paid plan); Lovable's visitor
-   statistics.
-9. A custom domain. 10. Long-term data hosting (6 GB on GitHub, or a bucket/CDN). 11. Lovable plan.
+The same numbers as `HANDOFF.md` §8 and the tracker's "Open decisions" (details there). For each: what it holds up
+today, what stays in place until it is decided, and what happens on the day.
+
+| # | Decision | Holds up today | Until decided | On the day | To undo |
+|---|---|---|---|---|---|
+| 1 | **True content lock**: repository private + read-only `GITHUB_DATA_TOKEN` | the texts are private only on the site: every file can be read on GitHub (tracker 16.5) | the repository stays public | the owner, in this order (`docs/LOVABLE_SUPABASE.md` §6): token with read access to this repository only → Lovable secret `GITHUB_DATA_TOKEN`, re-publish → `/admin/access` says "Server lock on" → make the repository private → check that raw GitHub addresses answer 404 and the site still reads. Never rehearsed | make the repository public again (the token may stay) |
+| 2 | Further administrators; the first readers | the waiting, approval and blocking screens have never been seen working with a second real person (17.5) | the owner is the only reader and administrator | the person signs in, the owner approves at `/admin/access` | block at `/admin/access` |
+| 3 | Google only, or e-mail links too | the e-mail link is untried with a real account | both are offered | Google only: a change to the sign-in page (gate files; both lock suites) and a release | release again |
+| 4 | The scheduled sync: secret, branch, switch | new source content arrives only when a person syncs (the 44 letter extractions of 04:43 are waiting) | schedule off (`SYNC_SCHEDULE` unset); sync by hand (`scripts/ops/sync_source.sh` or Actions → Run workflow) | secret `SOURCE_REPO_TOKEN`; the branch the robot commits to (a new `main` also needs `DEFAULT_BRANCH` in the data proxy and a release); variable `SYNC_SCHEDULE=on` | unset the variable |
+| 5 | The AI-extracted layer for approved readers | — | shown, always labelled "AI-extracted, pending review" | hiding it or limiting it to reviewers is a code change and a release | release again |
+| 6 | Song translations (translator unnamed) | — | shown with the source's label ("translator unnamed, reference only") | hiding them is a code change and a release | release again |
+| 7 | Embeds, link previews, search-engine pages | tracker 9.5, 10.4, 10.5 on hold | off on the locked site (since the audit build no embed is offered) | drop the code, or build a small public surface (e.g. a verse of the day) | — |
+| 8 | Lovable's badge and visitor statistics (the sign-in page itself was decided: nothing about the inside, release 14) | the badge covers the e-mail button on short phones (15 px at 360×640) | both stay | the badge goes only with a paid plan (with 11) | — |
+| 9 | A custom domain | — | `vani-atlas.lovable.app` | Lovable's domain settings and DNS; then the checks from outside on the new address | keep the old address |
+| 10 | Long-term data hosting | risk: GitHub limits file requests (12.7) | the site reads its data from GitHub through the proxy | copy the data to a bucket or CDN, set `DATA_ORIGIN`, release | unset `DATA_ORIGIN` |
+| 11 | Lovable plan | agent credits, database-tool limits, the badge | free plan | upgrade in Lovable | — |
+| 12 | Notes beside texts whose source file is faulty — *decided by the coordinator (6 Dec), reversible* | — | 61 quiet "Source file:" notes; the texts never changed | the owner sends `docs/UPSTREAM_REPORT.md` to the source team | empty every `note` in `scripts/overrides/source_errata.json`, rebuild the index |
+| 13 | Letters and the people named in them (draft, nothing decided), incl. whether a letter page may show where the letter was sent (town and country only?) | the towns on the place pages and the globe (planned, not built) | as today; nothing of the address is shown | per `docs/LETTERS_AND_PEOPLE.md` | — |
+| 14 | What the sync's privacy check accepts | — | two known cases accepted (`scripts/privacy_allow.json`); anything new stops the unattended sync | confirm, or ask the source team to remove both | edit the file |
 
 ## 7. How this report was made
 

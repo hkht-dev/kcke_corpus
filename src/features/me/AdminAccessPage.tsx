@@ -2,7 +2,8 @@
  * /admin/access — who may read Vāṇī Atlas. Administrators only: everyone else sees a short notice, and the
  * database refuses every call anyway (supabase/migrations/0003_access.sql).
  *   Requests   people waiting, with Approve / Refuse… (refusing is asked first, with an optional reason)
- *   People     everyone who ever signed in — search, filter, block, restore, move back to waiting, make or remove administrators
+ *   People     everyone who ever signed in — search, filter, block, restore, move back to waiting, make or remove
+ *              administrators, remove a person for good (once the database can: docs/owner/0005_lock_rules.sql)
  *   Emails     the pre-approved list (approve an address before its owner signs up; paste many at once), what each
  *              address will do before it is sent, and an invitation to copy afterwards
  *   History    the audit trail of every decision
@@ -21,14 +22,15 @@ import { cn } from "@/lib/cn";
 import { accessRequired, checkAccess, useAccess } from "./access";
 import { serverLock } from "./pass";
 import {
-  ADMIN_KEYS, ADMIN_TEXT, AUDIT_PAGE, allowEmails, failureOf, listAllowed, listAudit, listMembers, parseEmails, planEmails, removeEmail, setAccess, setAdmin,
+  ADMIN_KEYS, ADMIN_TEXT, AUDIT_PAGE, allowEmails, failureOf, listAllowed, listAudit, listMembers, parseEmails, planEmails, removeEmail, removePerson, setAccess, setAdmin,
   type AdminFailure, type AllowedEmail, type AuditEntry, type EmailPlan, type Member, type MemberStatus,
 } from "./accessAdmin";
 
 type TabId = "requests" | "people" | "emails" | "history";
 type Filter = "all" | MemberStatus | "admins";
-type Notice = { tone: "ok" | "error"; text: string; undo?: () => void } | null;
-type Ask = { kind: "refuse" | "block" | "admin" | "unadmin"; member: Member } | null;
+/** "note": not an error — something the database cannot do yet */
+type Notice = { tone: "ok" | "error" | "note"; text: string; undo?: () => void } | null;
+type Ask = { kind: "refuse" | "block" | "admin" | "unadmin" | "remove"; member: Member } | null;
 /** Runs one action: `key` marks it as in flight; the confirmation is `done`, or the sentence the action itself returns. */
 type Run = (key: string, fn: () => Promise<unknown>, done?: string, undo?: () => void) => Promise<boolean>;
 type Decide = (m: Member, status: MemberStatus, note?: string) => Promise<void>;
@@ -52,6 +54,7 @@ const NOT_SAVED: Record<AdminFailure, ((e: unknown) => string)> = {
   network: () => `Not saved — ${ADMIN_TEXT.network.charAt(0).toLowerCase()}${ADMIN_TEXT.network.slice(1)}`,
   "not-admin": () => "Not saved — your account is no longer an administrator.",
   session: () => "Not saved — your sign-in is no longer accepted. Checking it again…",
+  missing: () => "Not possible yet — the database has not been updated for this. The owner applies that update; until then nothing was changed.",
   refused: (e) => (e instanceof Error ? e.message : String(e)),
 };
 const notSaved = (e: unknown) => NOT_SAVED[failureOf(e) ?? "refused"](e);
@@ -91,6 +94,8 @@ function AdminAccess({ crumbs }: { crumbs: { label: string; to?: string }[] }) {
   const [working, setWorking] = useState<string | null>(null);
   const [ask, setAsk] = useState<Ask>(null);
   const [revoked, setRevoked] = useState(false);
+  // "Remove…" is offered until the database answers that it cannot remove people yet (A8b-13)
+  const [removable, setRemovable] = useState(true);
   const noticeRef = useRef<HTMLParagraphElement>(null);
 
   const members = useQuery({ queryKey: ADMIN_KEYS.members, queryFn: listMembers, refetchInterval: 30_000, staleTime: 10_000, enabled: !revoked });
@@ -131,7 +136,7 @@ function AdminAccess({ crumbs }: { crumbs: { label: string; to?: string }[] }) {
       setNotice({ tone: "ok", text: done ?? (typeof said === "string" ? said : "Done."), undo });
       ok = true;
     } catch (e) {
-      setNotice({ tone: "error", text: notSaved(e) });
+      setNotice({ tone: failureOf(e) === "missing" ? "note" : "error", text: notSaved(e) });
       if (lostRights(e)) { setWorking(null); revoke(); return false; }
     }
     setWorking(null);
@@ -194,7 +199,7 @@ function AdminAccess({ crumbs }: { crumbs: { label: string; to?: string }[] }) {
       <div aria-live="polite" className="mt-4 min-h-6">
         {notice && (
           <p ref={noticeRef} tabIndex={-1} role={notice.tone === "error" ? "alert" : "status"}
-            className={cn("flex items-center gap-2 rounded-xl border px-3.5 py-1.5 text-sm text-ink", notice.tone === "error" ? "border-danger/40 bg-danger/10" : "border-success/40 bg-success/10")}>
+            className={cn("flex items-center gap-2 rounded-xl border px-3.5 py-1.5 text-sm text-ink", notice.tone === "error" ? "border-danger/40 bg-danger/10" : notice.tone === "note" ? "border-line bg-raised" : "border-success/40 bg-success/10")}>
             <span className="min-w-0 flex-1 break-words py-1">{notice.text}</span>
             {notice.undo && (
               <button type="button" className="shrink-0 rounded-full px-2.5 py-1 font-medium text-accent underline-offset-4 hover:underline disabled:opacity-50 max-sm:min-h-11" disabled={working !== null}
@@ -213,7 +218,7 @@ function AdminAccess({ crumbs }: { crumbs: { label: string; to?: string }[] }) {
             <Requests list={list} working={working} onDecide={decide} onAsk={setAsk} />
           </TabPanel>
           <TabPanel idBase={IDS} id="people" active={tab === "people"} className="mt-2 rounded-xl">
-            <People list={list} me={me} working={working} onDecide={decide} onAsk={setAsk} />
+            <People list={list} me={me} working={working} onDecide={decide} onAsk={setAsk} removable={removable} />
           </TabPanel>
         </>
       )}
@@ -233,6 +238,16 @@ function AdminAccess({ crumbs }: { crumbs: { label: string; to?: string }[] }) {
           if (!ask) return;
           const m = ask.member;
           if (ask.kind === "block" || ask.kind === "refuse") { await decide(m, "blocked", note); setAsk(null); return; }
+          if (ask.kind === "remove") {
+            // no Undo: the account and everything of it are gone
+            const near = neighbours(m.user_id);
+            await run(`${m.user_id}:remove`, async () => {
+              try { await removePerson(m.user_id); } catch (e) { if (failureOf(e) === "missing") setRemovable(false); throw e; }
+            }, `${who(m)} was removed from the atlas: the account, its access and everything it saved are gone.`);
+            setAsk(null);
+            refocus([m.user_id, ...near]); // removed: a neighbour; not possible yet: the same row
+            return;
+          }
           await run(`${m.user_id}:admin`, () => setAdmin(m.user_id, ask.kind === "admin"), ask.kind === "admin" ? `${who(m)} is now an administrator.` : `${who(m)} is no longer an administrator.`);
           setAsk(null);
           refocus(around(m));
@@ -287,8 +302,8 @@ function StatusBadge({ status }: { status: MemberStatus }) {
   return status === "approved" ? <Badge tone="success" dot className={BADGE}>Approved</Badge> : status === "blocked" ? <Badge tone="danger" dot className={BADGE}>Blocked</Badge> : <Badge tone="warn" dot className={BADGE}>Waiting</Badge>;
 }
 
-function MemberRow({ m, self, working, onDecide, onAsk, compact, approveIsPrimary }: {
-  m: Member; self: boolean; working: string | null; onDecide: Decide; onAsk: (a: Ask) => void; compact?: boolean; approveIsPrimary?: boolean;
+function MemberRow({ m, self, working, onDecide, onAsk, compact, approveIsPrimary, removable }: {
+  m: Member; self: boolean; working: string | null; onDecide: Decide; onAsk: (a: Ask) => void; compact?: boolean; approveIsPrimary?: boolean; removable?: boolean;
 }) {
   const busy = (k: string) => working === `${m.user_id}:${k}`;
   const idle = working === null;
@@ -332,6 +347,7 @@ function MemberRow({ m, self, working, onDecide, onAsk, compact, approveIsPrimar
               <Button size="sm" variant="ghost" icon={<Hourglass />} loading={busy("pending")} disabled={!idle} onClick={() => void onDecide(m, "pending")} aria-label={`Move ${who(m)} back to waiting`}>Move back to waiting</Button>
             </>
           )}
+          {removable && !compact && <Button size="sm" variant="ghost" icon={<Trash2 />} loading={busy("remove")} disabled={!idle} onClick={() => onAsk({ kind: "remove", member: m })} aria-label={`Remove ${who(m)} from the atlas`}>Remove…</Button>}
         </div>
       )}
     </li>
@@ -354,7 +370,7 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: "all", label: "All" }, { value: "approved", label: "Approved" }, { value: "pending", label: "Waiting" }, { value: "blocked", label: "Blocked" }, { value: "admins", label: "Admins" },
 ];
 
-function People({ list, me, working, onDecide, onAsk }: { list: Member[]; me: string | null; working: string | null; onDecide: Decide; onAsk: (a: Ask) => void }) {
+function People({ list, me, working, onDecide, onAsk, removable }: { list: Member[]; me: string | null; working: string | null; onDecide: Decide; onAsk: (a: Ask) => void; removable: boolean }) {
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const [limit, setLimit] = useState(100);
@@ -378,7 +394,7 @@ function People({ list, me, working, onDecide, onAsk }: { list: Member[]; me: st
       {shown.length ? (
         <>
           <ul className="card mt-2 divide-y divide-line">
-            {shown.slice(0, limit).map((m) => <MemberRow key={m.user_id} m={m} self={m.user_id === me} working={working} onDecide={onDecide} onAsk={onAsk} />)}
+            {shown.slice(0, limit).map((m) => <MemberRow key={m.user_id} m={m} self={m.user_id === me} working={working} onDecide={onDecide} onAsk={onAsk} removable={removable} />)}
           </ul>
           {shown.length > limit && <div className="mt-4 text-center"><Button onClick={() => setLimit(limit + 100)}>Show 100 more</Button></div>}
         </>
@@ -392,13 +408,16 @@ function ConfirmDialog({ ask, busy, onClose, onConfirm }: { ask: Ask; busy: bool
   const m = ask?.member;
   const text: Record<NonNullable<Ask>["kind"], { title: string; body: ReactNode; action: string; cancel: string }> = {
     refuse: { title: "Refuse this request?", body: <>They will see that access is switched off for their account. You can move them back to waiting, or let them in, later on the People tab.</>, action: "Refuse", cancel: "Leave waiting" },
-    block: { title: "Block this person?", body: <>They are signed out of the atlas within a few minutes and cannot come back until an administrator restores their access.</>, action: "Block", cancel: "Cancel" },
+    // as the lock really is (A8a-10): a pass already handed out stays valid for at most 15 minutes, and what the person
+    // saved for offline reading stays on their device for up to 30 days
+    block: { title: "Block this person?", body: <>They lose access within 15 minutes and cannot come back until an administrator restores it. What is already saved on their device stays readable offline for up to 30 days.</>, action: "Block", cancel: "Cancel" },
     admin: { title: "Make this person an administrator?", body: <>Administrators can approve and block people, pre-approve addresses and appoint other administrators.</>, action: "Make administrator", cancel: "Cancel" },
     unadmin: { title: "Remove the administrator role?", body: <>They keep reading the atlas but can no longer decide who else may.</>, action: "Remove role", cancel: "Cancel" },
+    remove: { title: "Remove this person?", body: <>Their sign-in, their access and everything they saved are deleted, and their address leaves the pre-approved list. The history keeps what happened, without the address. This cannot be undone; if they sign in again, that is a new request.</>, action: "Remove", cancel: "Cancel" },
   };
   const t = ask ? text[ask.kind] : null;
   const withReason = ask?.kind === "block" || ask?.kind === "refuse";
-  const danger = withReason;
+  const danger = withReason || ask?.kind === "remove";
   const close = () => { setNote(""); onClose(); };
   // a form, so that Enter in the reason field confirms
   const submit = (e: FormEvent) => { e.preventDefault(); if (!busy && ask) void onConfirm(note).then(() => setNote("")); };
@@ -610,6 +629,12 @@ function sentence(a: AuditEntry): { text: string; tone: "neutral" | "success" | 
     case "set_admin": return a.detail === "granted"
       ? { text: `${actor} made ${target} an administrator`, tone: "accent" }
       : { text: `${actor} removed the administrator role from ${target}`, tone: "neutral" };
+    // the address of a removed person is blanked in the history (docs/owner/0005_lock_rules.sql)
+    case "remove_account": return a.detail === "by the person"
+      ? { text: "A person removed their own account (or withdrew their request)", tone: "neutral" }
+      : /^request not answered/.test(a.detail ?? "")
+        ? { text: `A request was removed: ${a.detail}`, tone: "neutral" }
+        : { text: `${actor} removed a person from the atlas`, tone: "neutral" };
     default: return { text: `${actor}: ${a.action} ${target}${a.detail ? ` — ${a.detail}` : ""}`, tone: "neutral" };
   }
 }

@@ -80,9 +80,16 @@ Repository layout (the README has the full table):
 | `lovable/` | turns the app into the Lovable project: `apply_overlay.sh`, `overlay/` (server: data proxy + access lock) |
 | `scripts/` | generators (`build_all.py` runs the stale ones), sync, `release/` (release + lock tests), `ops/` (day-to-day operations), `qa/` (smoke test and probes), `sem/` (search by meaning: generator, validator, tests — `docs/SEM_NOTES.md`) |
 | `supabase/migrations/` | the database: readers' own data and access control |
+| `.github/workflows/` | what GitHub runs (§9): the two mirror checks, the sync, app checks, the live watch |
+| `releases/` | one `<n>.json` per release, written by `scripts/ops/record_release.py` (none yet: the next release writes the first) |
 | `docs/` | the guides (§10) |
 
 ## 3. Setting up a new session
+
+**First** (once the clones of step 1 exist): `bash scripts/ops/doctor.sh` — read only; one line per item, "ready" or
+"NOT READY" with the exact repair (repositories and branches, tools, dependencies, network hosts, clone depth, other
+sessions' recent pushes, what is live); it also runs `scripts/ops/check_handoff.py`, which checks that every command
+and file this document names exists. Last line `RESULT: ready` or `RESULT: N item(s) not ready`.
 
 1. **Repositories**: attach `hkht-dev/kcke_corpus` (push), `hkht-dev/v-atlas` (push) and `zelarhq/kkce-kg-poc` (read).
    Clone them side by side, e.g. `/home/user/kcke_corpus`, `/home/user/v-atlas`, `/home/user/kkce-kg-poc`. This
@@ -126,17 +133,28 @@ All commands run from this repository's top folder. Locks: give every script the
 ```bash
 COMMIT_TRAILER="<your session's attribution lines>" bash scripts/ops/savepoint.sh "wip: what changed"
 ```
-Commits everything and pushes the current branch (never force). Builders never run git commands that write.
+Commits everything and pushes the current branch (never force). Builders never run git commands that write. It says
+`NOT COMMITTED: …` (exit 1) when `git add` or `git commit` failed, and `NOT PUSHED: …` (exit 1) when every push failed;
+a push refused because origin has commits this checkout lacks is followed by a clean merge and a second push (never a
+rebase or a force). When the shared type check covers the saved tree it adds a `Type-check: clean | N errors` line to
+the commit; the commits that can be released: `git log --format='%h %(trailers:key=Type-check,valueonly)'`.
 
 ### 4.2 Release, publish, check
 ```bash
 LOVABLE_DIR=../v-atlas bash scripts/ops/wait_and_release.sh "<message here>" "<message for the Lovable repository>"
 ```
 Waits for a moment when the tree type-checks, commits + pushes it, and runs `scripts/release/release.sh` on exactly
-that commit: export → type-check → build → smoke test of every route (75 today) → sync onto the Lovable clone pinned
-to the data commit → Lovable build + type-check → server lock tests (56) → browser lock tests (35 + 7 without the pass
-cookie) → commit + push v-atlas. It stops at the first failure and pushes nothing. Rehearsal: `PUSH=0`. Full guide:
-`docs/RELEASING.md`. If the tree is quiet, `LOVABLE_DIR=../v-atlas bash scripts/release/release.sh "<message>"` does
+that commit, with the tests of that commit (`TESTS_FROM=commit`): sync guard (`scripts/changelog.py check`) → export
+→ type-check (and the globe module check) → build → links (every reference in the data, `scripts/qa/links.py`) →
+fidelity (`scripts/qa/fidelity/`) → database rules (a throwaway PostgreSQL 16; `DB_RULES=0` where it is missing) →
+smoke test (every address of the list in `scripts/qa/smoke.mjs`, dark, desktop) → looks (the reading pages and lists in
+light and sepia, desktop and phone) → behaviour tests (desktop and phone) → sync onto the Lovable clone pinned to the
+data commit → Lovable build + type-check → server lock tests → browser lock tests → commit + push v-atlas (its record:
+`WORK_DIR/release.json`). It stops at the first failure and pushes nothing. Rehearsal: `PUSH=0`. Switches (say why in
+the notes): `FIDELITY_SKIP="letters songs"` while a known page fault the fidelity checks find is being fixed; a flow
+that passes on its retry does not stop a release unless `FLOWS_FAIL_ON_FLAKY=1`; `EXTRA_CHECKS` (design, strict,
+phone, budgets, a11y) once their baselines are regenerated after the audit build. Full guide: `docs/RELEASING.md`
+(going back to an earlier release: its §5a). If the tree is quiet, `LOVABLE_DIR=../v-atlas bash scripts/release/release.sh "<message>"` does
 the same for the head of the pushed branch.
 
 Then **publish** (Lovable connector):
@@ -144,15 +162,20 @@ Then **publish** (Lovable connector):
    commit (usually within a minute).
 2. `deploy_project(project_id …, name "vani-atlas")` → note the `deployment_id`.
 3. `bash scripts/ops/verify_live.sh <deployment_id>` — waits until the site sends that id in `x-deployment-id`, then
-   checks noindex, the session endpoint ("enforced, ready, not valid" without a pass) and 401 on every data folder.
+   fails unless: every page says noindex; the session endpoint answers exactly "enforced, ready, not valid" without a
+   pass; every data folder answers 401; the public head (title, description, link preview) and the install manifest
+   say only "Vāṇī Atlas" / "A private library, by invitation." (§1 item 9). It also notes whether the data repository
+   answers an anonymous request (public today; `PRIVATE_REPO=1` makes that a failure once it is private). After a
+   publication by hand there is no id to give: `bash scripts/ops/verify_live.sh -` checks what is live and prints its id.
 4. `node scripts/qa/liveprobe.cjs <out dir>` — a real browser, signed out: only the sign-in page, no data request,
-   no console error.
-5. Check the public page head by hand (title, description, link preview, install manifest say nothing about the
-   inside — §1 item 9): `curl -s https://vani-atlas.lovable.app/ | grep -io '<title>[^<]*\|name="description"[^>]*'`.
+   no console error. (On GitHub, `.github/workflows/live-watch.yml` runs step 3 every two hours and step 4 once a day.)
+5. Signed in, once per release where possible: paste `scripts/ops/edge_check.js` into the browser console (finding
+   A15-17; not yet run).
 6. Record the release: write the facts into a small JSON file and run `python3 scripts/ops/record_release.py
-   <file>` (the fields are listed at the top of the script). It rewrites §5, the "Last updated" line and appends to
-   §11 here, and the release lines of `docs/FEATURE_TRACKER.md` and `docs/STATUS_REPORT.md`; it refuses to write when
-   a place it expects is not there. Read the diff, then save (4.1).
+   <file>` (the fields are listed at the top of the script; `"release_json"` names the release's
+   `WORK_DIR/release.json`). It rewrites §5, the "Last updated" line and appends to §11 here, and the release lines of
+   `docs/FEATURE_TRACKER.md` and `docs/STATUS_REPORT.md`, and writes `releases/<n>.json` (what each release can be
+   gone back to); it refuses to write when a place it expects is not there. Read the diff, then save (4.1).
 
 ### 4.3 New content in the source repository
 ```bash
@@ -170,7 +193,8 @@ of one collection, or every file of a folder (`ALLOW_MASS_DELETE=1` after a look
 `PRIVACY_STRICT=1`, which the GitHub workflow sets — personal or secret data in new files that
 `scripts/privacy_allow.json` does not accept (§8 item 14). Its summary lists every changed or removed path; the full
 lists go to `public/index/changes/<stage>-<time>.json` (named in the changelog entry), the privacy report to
-`public/index/privacy.json` (where personal data sits, never a value; written by the first sync with the check), the
+`privacy.json` in `public/index/` (where personal data sits, never a value; not there yet: the first sync with the
+check writes it), the
 names of the files the source set aside to `data/stage4_quarantine.json` (`docs/DATA_PIPELINE.md`).
 
 ### 4.4 Quality checks
@@ -380,10 +404,10 @@ The tracker's "Open decisions" section has the details; the short list:
     reviewed list `scripts/overrides/source_errata.json`, report for the source team `docs/UPSTREAM_REPORT.md`. To
     switch them off: give every entry an empty `note` and rebuild the index. Owner: send the report to the source team
     (its §6.1, e-mail addresses in 378 files, is the urgent part).
-13. **May a letter page show where the letter was sent** — the town and country only (findings A10b-24, A2b-37; the
-    index builder prepared it and left it off). Letters were written to people, some still living: the owner decides.
-13. **Letters and the people named in them** (finding A8b-08; draft, nothing decided): which letters are shown, whether
-    former legal names in brackets stay, a standing notice on /letters and /people (inside the lock), whether the
+13. **Letters and the people named in them** (findings A8b-08, A10b-24, A2b-37; draft, nothing decided): which letters
+    are shown; whether a letter page may show where the letter was sent — the proposal is the town and country only,
+    never the street (letters were written to people, some still living; nothing of the address is shown or written
+    today, and the plan for the place pages and the globe waits on this); whether former legal names in brackets stay, a standing notice on /letters and /people (inside the lock), whether the
     source's "requires senior review" mark is shown, how machine-extracted statements about named persons are treated
     (with 5), and how a person asks for a correction or removal — the channel is the owner's and is never written into
     the repository. Facts and options: `docs/LETTERS_AND_PEOPLE.md`.
@@ -423,6 +447,12 @@ The tracker's "Open decisions" section has the details; the short list:
 - Any change under `public/index/` (even `build_state.json`) moves the data pin at the next release (cold edge cache).
 - Machine limits: four cores shared by all builders; `vite dev` watchers hit file limits — always test production builds.
 - Never run two coordinators (two writers to git, two releases) at once.
+- **GitHub runs this repository's workflows** — the default branch is the working branch, so scheduled ones fire too.
+  "Verify stage-3 mirror" runs on every push, "Verify stage-4 mirror" on pushes that touch `data/`; "App checks"
+  (`.github/workflows/app-checks.yml`) when a save carries a new `releases/<n>.json`, or by hand; "Live watch" every two
+  hours (§4.2 step 3; step 4's signed-out browser once a day); "Sync corpus" by hand only until the owner switches the schedule on (§8 item
+  4 — its one scheduled run, 00:12 on 6 Dec, failed for want of `SOURCE_REPO_TOKEN`). The results stay on GitHub
+  (`gh run list -R hkht-dev/kcke_corpus`): look after a push that touched `data/` and after each release.
 - The catch-all route in `src/App.tsx` puts the whole path into `useParams()["*"]` for pages under it. A page that
   reads `"*"` gets the wrong value; `/source` broke this way (fixed 23:05: it reads its path from the address).
 - Never copy or move anything onto `/dev/null`: at 22:41 a builder's stray `cp -r … /dev/null` replaced the device
@@ -503,3 +533,13 @@ The tracker's "Open decisions" section has the details; the short list:
   20 new builders on Opus 5.5, each told where its predecessor stopped; the other 21 packages started at the same time
   in 11 workflows. All 41 packages at work from 05:53 (§6). Save loop: attribution read from a file; type-check loop
   restarted for four hours.
+- **05:54–07:20** — Builders at work (38 of 41 at 07:20; handed back: fidelity, upstream, index-b). index-a made
+  the real index run at 06:58 (`8bf2a62`). Save at 07:10 (`1e540a2`): 343 findings fixed, 79 partly. Coordinator: owner
+  decision 13 added (§8: may a letter page show where it was sent, town and country only); requests left by index-b
+  sent on to letters-people (A12-12) and home-journeys-network (A10c-13); the knowledge, meaning and search builders
+  told that the coordinator brings all stale data up to date once (`scripts/build_all.py`) after the generator
+  builders hand back. Release 15 (the first audit batch) is prepared: the four text-fidelity checks pass on the tree
+  (verses, letters, songs; prose after nine reviewed source faults — the next chapter's heading at the end of BBD_CH01–04
+  and EKC_CH01–05, UPSTREAM_REPORT §6.4 — were listed in `scripts/qa/fidelity/known.json`); the links check fails
+  only because `public/kg` predates the new index (111 links in `kg/asked` to speaker labels the index no longer lists
+  as people) — the knowledge rebuild clears it, then the release runs.

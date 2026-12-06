@@ -18,6 +18,8 @@ import {
 import { COLL_SHORT, COLL_UNIT, Choice, DataTable, Figure, Legend, SERIES, TipRows, dateWords, plural, useParams2, useTip } from "./parts";
 import { CoverageFigure, isMetric, type Metric } from "./CoverageGrid";
 import { listHref } from "./Gaps";
+import { useChangelogStage4, utcDay } from "@/features/provenance/figures";
+import { NeedsALook, type GuardedEntry } from "@/features/provenance/syncGuard";
 
 const sum = (o: Record<string, number>) => Object.values(o).reduce((a, b) => a + b, 0);
 const listCounts = (o: Record<string, number>): ReactNode => {
@@ -394,6 +396,22 @@ function Flags({ scope, rows }: { scope: S4Collection; rows: S4Rows }) {
   );
 }
 
+/** What the latest sync of the knowledge files did that a sync is not expected to do (index/changelog_stage4.json, newest
+ *  first, written by scripts/changelog.py), as What's new shows it — review idea A6a-34. Nothing when the log is missing
+ *  or that sync raised nothing. */
+function SyncExceptions() {
+  const log = useChangelogStage4();
+  const latest = (log.data as GuardedEntry[] | null | undefined)?.[0];
+  if (!latest?.unexpected?.length) return null;
+  const day = utcDay(latest.syncedAt);
+  return (
+    <div className="mt-4 text-sm text-muted">
+      <p>The latest sync of the knowledge files{day ? ` (${dateWords(day)}, source commit ` : " (source commit "}<Mono>{latest.commit.slice(0, 10)}</Mono>) reported:</p>
+      <NeedsALook items={latest.unexpected} className="mt-2" />
+    </div>
+  );
+}
+
 /* ───────────────────────────── the section ───────────────────────────── */
 
 function Body({ s, scope, rows }: { s: S4Summary; scope: S4Collection | null; rows?: S4Rows }) {
@@ -416,6 +434,7 @@ function Body({ s, scope, rows }: { s: S4Summary; scope: S4Collection | null; ro
         <div className="mt-3">
           {orphans.data ? <Exceptions s={s} o={orphans.data} scope={scope} /> : orphans.isError ? <ErrorState error={orphans.error} title="The list of exceptions is not available." onRetry={() => orphans.refetch()} /> : <Loading label="Loading the exceptions…" className="py-8" />}
         </div>
+        <SyncExceptions />
       </section>
       {scope && rows && <Flags scope={scope} rows={rows} />}
       <Folders s={s} scope={scope} />

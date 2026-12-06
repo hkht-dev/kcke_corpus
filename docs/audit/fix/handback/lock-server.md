@@ -1,32 +1,98 @@
-# lock-server — hand-back (running record)
+# lock-server — hand-back
 
 Package: the server lock, the data proxy, the database rules, the server lock suite and its mock login.
 Owns `lovable/**`, `supabase/**`, `scripts/release/{test_server_lock.sh,mock_login_backend.mjs,harness.mjs,harness.env.example}`.
 
-## State
-- **In progress:** marking A15-13, A8a-09; next the database migration 0005 (A7b-14, A8a-07, A8a-12, A8a-13, A8b-13,
-  A7b-28) tested on a scratch PostgreSQL, then O-01/A8b-25 headers, A15-07 browser round trip, the rest.
-- **Done (marked):** A8a-01 fixed · A8a-14 fixed · A8a-03 fixed · A8b-01 needs-owner (token path prepared and tested
-  against a stand-in) · request `lock-server--pipeline--A8b-02` answered (done: stage 4 addresses withheld by the proxy).
-- **Code in place (in the repository):** `lovable/overlay/src/vani/server/access.ts` (fail closed; header-or-cookie;
-  exact Pagefind library list; refusal page for navigations; refused sign-in attempts limited per address),
-  `lovable/overlay/src/vani/server/data-proxy.ts` (breaker per source after 3 refusals in a row; GitHub 404 hint;
-  stage 4 e-mail addresses withheld), `scripts/release/{test_server_lock.sh,harness.mjs,mock_login_backend.mjs}`
-  (152 checks; GitHub stand-in; mock keeps rows per reader), `lovable/overlay/.env.example`,
-  `docs/LOVABLE_SUPABASE.md` §5/§7 (lock table, status line, settings row — docs-records' file, three exact edits).
+## State — finished (6 Dec 2026, 07:35 UTC)
 
-## How to test (exactly what I ran)
-- Throwaway Lovable copy: `/tmp/claude-0/s/770239987828/scratchpad/w5/lock-server/v-atlas` (tar copy of
-  /home/user/v-atlas without node_modules/.output; node_modules linked entry by entry). Server files copied in from
-  `lovable/overlay/src/vani/server/`, plus `src/features/pipeline/redact.ts`; `bunx vite build` (≈60 s); `bunx tsc --noEmit` (exit 0).
-- Data server: `node scripts/qa/serve.mjs --dist <scratch>/empty --port 5346 --host 127.0.0.2` (a second loopback
-  address, so that only my two ports are used).
-- `WORK_DIR=<scratch>/work PORT_BASE=5344 DATA_ORIGIN=http://127.0.0.2:5346 bash scripts/release/test_server_lock.sh <copy>/.output`
-  → mock on 127.0.0.1:5346, harness on 127.0.0.1:5347. Result **152 passed, 0 failed** (≈50 s on the loaded machine).
-- The same suite on the released bundle of release 14 (`/home/user/v-atlas/.output`, read only): 55 failures — the
-  faults of A8a-01, A8a-03, A8a-09, A8a-14, A15-13 reproduced.
+All 26 findings have a status line: **4 fixed · 6 partly · 10 needs-owner · 6 deferred** (`slice.py lock-server --open`
+shows only the six `partly`). Requests to lock-server: all three answered.
+
+| Status | Findings |
+|---|---|
+| fixed | A8a-01 (lock fails closed), A8a-03 (Pagefind exemption exact; breaker per source), A8a-14 (header or cookie), A7b-28 (0001 no longer redefines delete_my_data; order rule) |
+| partly | A15-13 (refusal page for people; Download buttons → provenance, pipeline), A8a-09 (attempt limit; e-mail form → owner §4), A8a-04 (server + database suites; browser suite → gate-client), A15-07 (mock keeps rows; browser flow → qa-flows), O-01 (frame-ancestors + Permissions-Policy; full CSP deferred), A8a-10 (dialog wording → gate-client) |
+| needs-owner | A8b-01 (decision 1: private repository + token), A7b-14, A8a-07, A8a-12, A8a-13, A8b-13 (database update 0005), O-03 (look at the injected picture; code prepared), O-04 (host build files), A15-15 (Lovable's src/server.ts), A10e-20 (decision 10) |
+| deferred | A9c-10, A7b-36, A8a-19, A8a-20, A8a-21, A8b-25 (plans in the status lines) |
+
+## What is in the repository
+
+- `lovable/overlay/src/vani/server/access.ts` — fail closed (on unless `VANI_REQUIRE_ACCESS=0`, and on even then while
+  `GITHUB_DATA_TOKEN` is set; a missing or blank database setting refuses data: 503, or 401 while passes can still be
+  checked); a pass is accepted from the header **or** the cookie; only `pagefind.js` and `pagefind-worker.js` are
+  public; a person who opens a data address gets a short refusal page (no script, nothing about the inside); refused
+  sign-in attempts limited to 30 a minute per address (`cf-connecting-ip`).
+- `lovable/overlay/src/vani/server/data-proxy.ts` — breaker per data source after 3 refusals in a row; the
+  GitHub-404 hint in the log; e-mail addresses in stage 4 JSON withheld (pipeline's request A8b-02).
+- `lovable/overlay/src/routes/__root.tsx` — every page: `Content-Security-Policy: frame-ancestors 'self'
+  https://lovable.dev https://*.lovable.dev`, `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(),
+  usb=()` (O-01). `lovable/overlay/src/routes/index.tsx` — the home page names the app icon as its preview picture
+  (O-03). `lovable/overlay/.env.example` — the lock and token texts.
+- `scripts/release/test_server_lock.sh` — **162 checks** (was 56): fail closed in 17 bundle starts, data source and
+  breaker, GitHub token path (stand-in), refusal page, attempt limit, page headers, preview picture, data headers
+  (x-data-ref = pinned commit, x-data-cache, 304), the stand-in's rows. `harness.mjs` — `GITHUB_RAW_STANDIN` (tests
+  only). `mock_login_backend.mjs` — keeps the personal tables per made-up reader; GitHub raw stand-in with token, ETag
+  and 304; `MOCK_MIGRATION_0005=1` imitates a database with 0005.
+- **Database:** `docs/owner/0005_lock_rules.sql` — prepared, **not applied** (only the owner can; the package note
+  said to put it under docs/ rather than supabase/migrations/ until then; the coordinator moves it once applied).
+  Only approved readers write personal rows; size and row limits; songs/knowledge reading time; has_role about
+  oneself only; restore keeps the reason; one change at a time and never without an administrator;
+  delete_my_account / admin_remove_person / admin_remove_old_requests; delete_my_data clears the profile name. The
+  site works before and after it (the client already handles both states; the requested buttons hide while the
+  functions are missing).
+- `supabase/migrations/0001_init.sql` — delete_my_data removed (0004 defines it), order rule in the header (A7b-28).
+- `supabase/tests/{test_rules.sh,checks.sql,seed.sql,supabase_shim.sql}` — the database rules on a throwaway
+  PostgreSQL 16, socket only.
+- `docs/OWNER_STEPS_LOCK_SERVER.md` — six sections for the owner (decision 1, applying 0005, retention, e-mail form,
+  preview picture, host files) and the release note.
+
+## How it was checked (exactly)
+
+- Throwaway Lovable copy `/tmp/claude-0/s/770239987828/scratchpad/w5/lock-server/v-atlas` (tar copy of
+  /home/user/v-atlas without node_modules/.output; node_modules linked), overlay server and route files copied in,
+  `bunx vite build`, `bunx tsc --noEmit` → exit 0.
+- `WORK_DIR=<scratch>/work PORT_BASE=5344 DATA_ORIGIN=http://127.0.0.2:5346 bash scripts/release/test_server_lock.sh
+  <copy>/.output` (data server `node scripts/qa/serve.mjs --host 127.0.0.2 --port 5346`, so only ports 5346/5347 were
+  used) → **162 passed, 0 failed**. The same suite on the released bundle of release 14 → 55 failures (the faults).
+- `WORK_DIR=<scratch>/pgtest bash supabase/tests/test_rules.sh` → **100 passed, 0 failed** (≈50 s);
+  `SKIP_0005=1` → 59 failed (on 0001–0004: a waiting person writes, has_role leaks, the note is erased, two
+  administrators removing each other leave 0).
+- A15-15 reproduced on the copy under the harness: `/verse/%E0%A4%A`, `/letters/%ZZ` → 400 JSON.
+
+## Foreign files touched (small exact edits)
+
+- `docs/LOVABLE_SUPABASE.md` (docs-guides): §5/§7 lock table, status line, settings row (fail closed); §8 the order
+  rule and the prepared 0005 (two bullets).
+- Request files answered in place: `lock-server--pipeline--A8b-02.md`, `lock-server--qa-smoke--A15-06.md`,
+  `lock-server--release-ops--A15-17.md`.
+
+## Requests written
+
+- release-ops: `release-ops--lock-server--A8b-01.md` (verify_live checks; RELEASING.md for 162 checks; the database
+  stage `supabase/tests/test_rules.sh` in release.sh; release note).
+- gate-client: `gate-client--lock-server--A8b-13.md` (withdraw / delete account / remove person),
+  `--A8a-10.md` (Block dialog wording), `--A8a-04.md` (browser suite gaps), `--A8a-09.md` (e-mail form, only if the
+  owner chooses), `--A15-06.md` (qa-smoke's locktest stage, passed on: locktest.sh is gate-client's).
+- me-page: `me-page--lock-server--A8b-13.md` ("Delete my account" on /me).
+- qa-flows: `qa-flows--lock-server--A15-07.md` (the round-trip flow).
+- provenance and pipeline: `provenance--lock-server--A15-13.md`, `pipeline--lock-server--A15-13.md` (Download buttons).
+
+## Not checked
+
+- The browser lock suite (`locktest.sh`, gate-client's): not run here (no ports for it); run it at the release — the
+  bundle files changed are access.ts, data-proxy.ts, routes/__root.tsx, routes/index.tsx.
+- The real GitHub with a real token (no token may be made here); the Lovable editor preview under the new
+  frame-ancestors (if it stops showing the site, the editor runs on another origin: add it); whether Lovable Cloud lets
+  the migration's owner delete from auth.users (a check query is in the owner steps); the live host.
+
+## Next
+
+The owner's six sections (above all §1 and §2); then A8a-19 (immediate block) and A8b-25 (full CSP, Report-Only first).
 
 ## Log
 - 05:50 start: scratch folder created; ports 5346, 5347.
 - 06:12 A8a-01, A8a-14, A8a-03 fixed and ported; A8b-01 marked needs-owner.
 - 06:40 stage 4 e-mail redaction in the proxy (pipeline's request) ported; 152/152.
+- 07:00 0005 written and tested on a scratch PostgreSQL (100/100; 59 faults without it); 0001 order fix.
+- 07:20 page headers, preview picture, stand-in rows, data headers (release-ops' request); 162/162; requests answered.
+- 07:35 every finding marked; data server and scratch database stopped; hand-back complete.

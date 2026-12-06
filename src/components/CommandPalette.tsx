@@ -352,7 +352,8 @@ function useNameSources(enabled: boolean, deep: boolean) {
     // The extraction often made several concepts of one name: the most used one stands for them here.
     for (const row of [...(kg.data ?? [])].sort((a, b) => b[3] - a[3])) {
       const m = /^(.*?)\s*\(([^)]+)\)\s*$/.exec(row[1]);      // "Devotional service (bhakti)" answers to both
-      const n = (m ? [m[1], m[2]] : [row[1]]).map(nameOf), key = n[0].w.join(" ");
+      // … and to its other names when the digest lists them (a fifth field, "|" between them: "partha" finds Arjuna, A5a-29)
+      const n = [...(m ? [m[1], m[2]] : [row[1]]), ...(row[4] ?? "").split("|").filter((a) => a.trim())].map(nameOf), key = n[0].w.join(" ");
       if (!key || seen.has(key)) continue;
       seen.add(key);
       out.push({ row, n, hay: hayOf(n) });
@@ -705,8 +706,7 @@ function PaletteDialog() {
           {nothing && (
             <p className="px-3 py-8 text-center text-sm text-muted">
               {live.status === "missing"
-                // on the site this is a dropped connection or an expired pass, never a missing build (A4a-09)
-                ? <>No match in names or sections. <span className="text-faint">The text search could not be loaded just now.{import.meta.env.DEV && " Development: the index is built with npm run search-index."}</span></>
+                ? <>No match in names or sections.</>
                 : lensHidesAll
                   ? <>Nothing for “{query}” in the time lens {lensLabel(lensFrom, lensTo, true)}.</>
                   : <>Nothing found for “{query}”.</>}
@@ -742,6 +742,12 @@ function PaletteDialog() {
                 <span className="min-w-0 flex-1 truncate">{counted ? (live.total === 1 ? "See the one result for " : `See all ${nf(live.total)} results for `) : "See all results for "}<b className="font-semibold text-ink">“{query}”</b>{plan.transliterated && <span className="text-faint"> · from Devanagari</span>}</span>
                 <CornerDownLeft className="size-3.5 shrink-0 text-faint" aria-hidden />
               </Command.Item>
+            )}
+            {live.status === "missing" && (
+              // on the site this is a dropped connection or an expired pass, never a missing build (A4a-09)
+              <p className="px-3 py-1.5 text-xs text-faint">
+                The text search could not be loaded just now; the search page tries again.{import.meta.env.DEV && " Development: the index is built with npm run search-index."}
+              </p>
             )}
             {lensHidesAll && (
               // the palette stays open: the same words, all years

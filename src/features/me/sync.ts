@@ -37,6 +37,26 @@ const MAX_ROWS = 20_000;
 let busy = false;
 let lastPull = 0;
 let lastFresh = 0;
+
+/**
+ * When this browser last read the account in full, last looked at today's and yesterday's figures, and last synced
+ * without an error — whichever window or page load did it. A page load, or a second window, does not read the account
+ * again within PULL_EVERY / FRESH_EVERY (finding A15-02: every page load used to read every table). The marks hold
+ * times only; they count for the account whose first sync on this device is done (`syncedUser`), as any other account
+ * is read in full at its first sync here anyway.
+ */
+const MARKS_KEY = "vani-sync-at";
+interface Marks { pulled: number; looked: number; synced: number }
+function readMarks(): Marks {
+  const at = (x: unknown) => (typeof x === "number" && Number.isFinite(x) && x > 0 && x <= Date.now() + 60_000 ? x : 0);
+  try {
+    const v = JSON.parse(localStorage.getItem(MARKS_KEY) ?? "null") as Partial<Marks> | null;
+    return { pulled: at(v?.pulled), looked: at(v?.looked), synced: at(v?.synced) };
+  } catch { return { pulled: 0, looked: 0, synced: 0 }; }
+}
+function noteMarks(m: Partial<Marks>): void {
+  try { localStorage.setItem(MARKS_KEY, JSON.stringify({ ...readMarks(), ...m })); } catch { /* not kept: the next page load reads again */ }
+}
 /** whether the account took time on songs and knowledge pages in this session (null: not tried yet) */
 let newAccepted: boolean | null = null;
 /** moves on when the record on this device is replaced (another account; "Delete my data") */
@@ -117,7 +137,7 @@ async function lookAtDays(run: Run, fresh: boolean): Promise<{ wiped: boolean }>
     rows.push(...((data ?? []) as TimeRow[]));
   }
   check(run);
-  if (fresh) lastFresh = Date.now();
+  if (fresh) { lastFresh = Date.now(); noteMarks({ looked: lastFresh }); }
   return useTime.getState().mergeRemote(rows, { days: list });
 }
 
@@ -337,8 +357,12 @@ export async function syncNow(opts: { pull?: boolean; fresh?: boolean } = {}): P
     useTime.getState().markAllDirty(); useSaved.getState().markAllDirty(); useProgress.getState().markAllDirty();
   }
   const started = Date.now();
-  let pull = !!opts.pull || firstForUser || started - lastPull > PULL_EVERY;
-  const fresh = !pull && !!opts.fresh && started - lastFresh > FRESH_EVERY;
+  // what this browser already read for this account, in this window or another, or before this page was loaded
+  const marks: Marks = firstForUser ? { pulled: 0, looked: 0, synced: 0 } : readMarks();
+  if (marks.synced && useSyncStatus.getState().lastSyncAt === null) useSyncStatus.setState({ lastSyncAt: marks.synced });
+  const pulledAt = Math.max(lastPull, marks.pulled);
+  let pull = !!opts.pull || firstForUser || started - pulledAt > PULL_EVERY;
+  const fresh = !pull && !!opts.fresh && started - Math.max(lastFresh, marks.looked, pulledAt) > FRESH_EVERY;
   const t = useTime.getState(); const s = useSaved.getState(); const p = useProgress.getState();
   const retryHeld = t.heldDays.length > 0 && mayTryNew(t.refusedAt);
   const nothingToPush = !t.dirtyDays.length && !t.goalDirty && !retryHeld && !s.dirty.length && !s.removed.length && !p.dirty.length;
@@ -369,7 +393,9 @@ export async function syncNow(opts: { pull?: boolean; fresh?: boolean } = {}): P
       await forgetTraces();
     }
     if (!errors.length && !stale) {
-      if (pull) lastPull = Date.now();
+      const at = Date.now();
+      if (pull) lastPull = at;
+      noteMarks(pull ? { pulled: at, synced: at } : { synced: at });
       if (firstForUser) useTime.setState({ syncedUser: uid });
     }
   } finally {

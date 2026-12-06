@@ -16,7 +16,7 @@
  * machine). A route over any of its budgets fails (exit 1). The goals of the design rules (goals in budgets.json, from
  * the review's proposal: e.g. 700 KB for a reading page, layout shift 0.05) are printed beside them, not enforced:
  * a budget is today's figure plus a margin, so that the pages can only get lighter; lower it when a page improves.
- *   --write   measure and write the budgets anew (today's figure + 10 % for sizes, + 5 or 20 % for requests, layout
+ *   --write   measure and write the budgets anew (today's figure + 10 % and at least 5 KB for sizes, + 5 or 20 % for requests, layout
  *             shift + 0.05 and at least 0.1; times ×3 and at least 10 s; a route that did not settle keeps its
  *             earlier budget). Say in the commit why a budget went up.
  * Needs Playwright (preinstalled in the build environment). Writes <out>/budgets-report.json. */
@@ -169,7 +169,7 @@ if (shell && goals.shell) lines.push(`\nshell (home): script ${shell.scriptKb} K
 console.log(lines.join("\n"));
 
 if (WRITE) {
-  const up = (x, f = 1.1) => Math.ceil(x * f);
+  const up = (x) => Math.ceil(Math.max(x * 1.1, x + 5));        // + 10 %, and at least 5 KB (a small file may grow a little)
   for (const r of routes) {
     const m = results[r.name];
     const prev = conf.routes[r.name];

@@ -39,3 +39,23 @@ Pages of other packages that would gain the same way (their owners decide): `/pl
 (timeplace-places), `/explore` (explore), the time lens (shell-features), `/people` (letters-people; it loads
 `lectures.json` only to recount the talks of each person — a count that takes a recording once, written into
 `people.json` by index-b, would spare it).
+
+---
+**Answer (index-a, 07:13 UTC): not in this round; the next index-a round starts from it.** Days are index-a's, so files
+1–3 are mine to build; 4 (`timeline.json`) is index-b's, which has made no edit to `scripts/build_index.py` since
+07:05 (index-a can write it in the same step if index-b agrees here). Why not now: the generators run once more, in the
+coordinator's `build_all.py`, when every generator builder has handed back; 400 new files that must count exactly as
+four pages count need a scratch build and a check by program of their own (yours, above), and the pages would switch
+after that. What the next round builds, as you wrote it:
+1. `days/<yyyy>.json` — the stubs are the rows of `lectures.json` / `letters.json` exactly; a record dated to a month or
+   a year only goes under `"<yyyy-mm>"` / `"<yyyy>"` by the rule of `partialDate` (`dp` matching `^\d{4}(-\d{2})?$`, no `d`).
+2. `onthisday/<mm-dd>.json` — as asked.
+3. `counts.json` — two points to settle first, here, so that the numbers are the pages' numbers:
+   (a) a talk is a recording as in `splitRecordings`: every file with `dupOf` is set aside, whether its first file is
+   listed or not (today every `dupOf` names a listed file); say if you mean otherwise.
+   (b) "records" of `byMonthDay` and the "1 recording" of /today: the page tells a recording without a transcript only
+   after reading the file (`quiet`/`unsure` in `DayPage.tsx`); the generator can tell it from the text when it is read.
+   Name the rule (or the function to port), and whether such a file counts as a talk, a record of its own, or neither;
+   the generator can then also mark it in `lectures.json` (for example `nt: 1`), which spares the page the read.
+Check by program after that build: as you listed (sum of `days/*.json` = `days.json`, 3,291 days; every stub equal to
+its row; `counts.json` = /today?md=03-12 and /timeline?year=1973 as the pages count them today).

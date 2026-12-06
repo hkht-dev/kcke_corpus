@@ -27,9 +27,12 @@ a `TABLE_ONLY=1` run over an unchanged bundle left `vani-table.json` byte for by
 and after; the log says "the same data as the file already there, which was kept byte for byte"); the writer alone
 was tried on new, unchanged and changed data (new time only when the data changed).
 
-The Pagefind bundle itself: **not checked**. The two copies on this machine (the tree's and a scratch one) are one
-build copied, so they prove nothing; a second full build (about 7 GB of memory, 5 minutes) would tell. The generator
-sends the records in a fixed order (the sorted source lists) and Pagefind names its files by content hash, so a rebuild
-from the same mirror is expected to be byte-identical — but that is not yet seen. The record table's `stamp` is the
-bundle's own hash (`pagefind-entry.json` → `languages.en.hash`): if a rebuild ever changes the bundle, the stamp
-changes with it and the table is rewritten, as it must be.
+The Pagefind bundle itself: **not byte-identical from one run to the next** (corrected 07:16 — the first version of
+this answer said "expected to be"). `docs/SEARCH_NOTES.md` records it from an earlier build: "Output is not byte-stable
+between runs (records are added concurrently), so a rebuild rewrites most files." The script sends the records to the
+Pagefind program 48 at a time (`IN_FLIGHT`; one at a time is about 50 times slower on a busy machine), and Pagefind
+numbers and bundles them in the order they arrive; the bundle's hash (`pagefind-entry.json` → `languages.en.hash`, the
+record table's `stamp`) changes with them, and so does the table (it holds Pagefind's ids). Not re-measured today
+(a full build needs about 7 GB; the machine has less free). So for the release's data pin: **a full search build always
+changes `public/pagefind`** — run it only when the stage-3 mirror changed (what `build_all.py` does: the step is run
+only when stale); `writeKept()` makes a `TABLE_ONLY=1` run over an unchanged bundle change nothing.

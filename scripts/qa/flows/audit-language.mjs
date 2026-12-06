@@ -407,4 +407,52 @@ export default [
       t.expect(h1 === cap, `the page of ${cap}`, h1, WORD);
     },
   },
+  {
+    id: "5.3-everyday", rows: ["5.3", "5.1"], title: "An everyday spelling (Krishna, Brindavan, shri) typed into the dictionary or the śloka index finds the word or the line as the texts spell it, and says so; the address /dictionary/Krishna opens kṛṣṇa",
+    async run(t) {
+      const { page } = t; const watch = watchIndex(page);
+      // spellings of search's list (src/features/search/deva.ts) and the word the texts write; only those in this index
+      const pairs = [["Krishna", "kṛṣṇa"], ["Brindavan", "vṛndāvana"], ["Chaitanya", "caitanya"]].filter(([, w]) => own(t.index(`public/index/dict/${shardOf(w)}.json`), w));
+      if (!pairs.length) throw new SkipFlow("none of kṛṣṇa, vṛndāvana, caitanya is in the dictionary index");
+      await t.go("/dictionary", { wait: "main h1" });
+      for (const [typed, w] of pairs) {
+        t.step(`type “${typed}” into the dictionary`);
+        await page.getByLabel(DICT_BOX).fill(typed);
+        await waitLine(page, `words under ${letterName(shardOf(w))}`, DICT);
+        await until(async () => decodeURIComponent((await page.locator(`${DICT_LIST} a`).first().getAttribute("href").catch(() => "")) ?? "") === `/dictionary/${w}`, `${w} first in the list`, { timeout: 8000 })
+          .catch(async (e) => { e.detail = { expected: `/dictionary/${w}`, actual: decodeURIComponent((await page.locator(`${DICT_LIST} a`).first().getAttribute("href").catch(() => "")) ?? "") || "no list", file: DICT }; throw e; });
+        const note = ((await page.locator("main [data-loose]").first().innerText().catch(() => "")) ?? "").replace(/\s+/g, " ");
+        t.expect(note.includes(`“${typed}”`) && /spelling of the texts/.test(note), `a line saying that “${typed}” was read as the texts spell it`, note || "no line", SHARED);
+      }
+      t.step("type a word as the texts spell it: no such line");
+      await page.getByLabel(DICT_BOX).fill(pairs[0][1]);
+      await waitLine(page, `words under ${letterName(shardOf(pairs[0][1]))}`, DICT);
+      t.expect((await page.locator("main [data-loose]").count()) === 0, "no line about everyday spellings when the word is found as typed", "the line is shown", DICT);
+
+      // the śloka index: a first line of the index that begins "vande śrī-kṛṣṇa", typed in everyday spelling
+      const sl = t.index("public/index/slokas/v.json") ?? [];
+      const line = sl.find(([l]) => squash(l).startsWith("vandesrikrsna"));
+      if (!line) t.warn("no first line of this index begins with “vande śrī-kṛṣṇa” — the śloka part was not run");
+      else {
+        await t.go("/slokas", { wait: "main h1" });
+        t.step("type “vande shri krishna” into the śloka index");
+        await page.getByLabel(SLOKA_BOX).fill("vande shri krishna");
+        await waitLine(page, "first lines under V", SLOKAS);
+        const first = ((await page.locator(`${SLOKA_LIST} a[href^="/verse/"]`).first().innerText().catch(() => "")) ?? "").replace(/\s+/g, " ").trim();
+        t.expect(squash(first).startsWith("vandesrikrsna"), `a first line “vande śrī-kṛṣṇa…” first (as ${line[1]})`, first || "no list", SLOKAS);
+        t.expect((await page.locator("main [data-loose]").count()) === 1, "the line saying that the text was read as the texts spell it", "no line", SLOKAS);
+      }
+
+      // the address: what the selection toolbar sends for a name chosen in a letter
+      const [typed, w] = pairs[0];
+      await t.go(`/dictionary/${typed}`, { wait: "main h1" });
+      await until(async () => decodeURIComponent(here(page)) === `/dictionary/${w}`, `/dictionary/${typed} to open /dictionary/${w}`, { timeout: 15_000 })
+        .catch((e) => { e.detail = { expected: `/dictionary/${w}`, actual: decodeURIComponent(here(page)), file: WORD }; throw e; });
+      const h1 = (await page.locator("main h1").first().innerText()).trim();
+      t.expect(h1 === w, `the page of ${w}`, h1, WORD);
+      const said = ((await page.locator("main [data-also]").first().innerText().catch(() => "")) ?? "").replace(/\s+/g, " ");
+      t.expect(said.includes(`“${typed}”`) && said.includes(w), `a line saying that “${typed}” is written ${w} in the texts`, said || "no line", WORD);
+      t.expect(!watch.failed.length, "no failed request for a file of the index", watch.failed.join(", "), DICT);
+    },
+  },
 ];

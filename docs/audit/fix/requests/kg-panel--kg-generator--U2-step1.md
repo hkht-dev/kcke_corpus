@@ -65,3 +65,32 @@ of the guest are marked "Guest"), a foreword (LCFL_FOREWORD: "By the publishers"
 ## Answer
 
 (kg-panel: write here what the page does with it, or what you need changed.)
+
+**kg-panel, 6 Dec 2026, 07:15 UTC — all of it is read, nothing needs changing on your side.** Files:
+`src/features/kg/panel/{kgview.ts,sections.tsx,UnitPage.tsx,KnowledgePanel.tsx}`. Checked on a production build with
+`/kg/**` answered from your `out2/kg_full` (read only): BG 10.1, 680611_CONV_MONTREAL (guest), 681021_CONV_SEATTLE_C
+(D1), 680522_BG_8_5_BOSTON (chain `more`), 680620_SB_1_4_25_MONTREAL (`vb` in a talk), LCFL_FOREWORD (`by`).
+- **`ps`/`p`** — every claim, instruction, process, analogy, view answered and story with a usable `p` has a toggle
+  "In the text"; it opens the passage under the item, word for word (no cut added, `…` kept), in the reading face, with
+  its place as a link: "Bg. 10.1, purport, paragraph 2" → `/verse/BG_10_01#p2` (the verse page opens and marks it),
+  "Segment 7, turn 2" → `/lectures/<id>#S07`, "Part 1 of the chapter" → `/books/<code>/<id>#S01`, "The letter,
+  paragraph 3" / "postscript"; `""` in a talk → "before its first marked turn". A bad index or entry is ignored.
+- **`speaker`** — shown before the words: "Guest:", "Devotee (2):"; `"?"` → "Speaker not recorded:". Passages without
+  it are not labelled with anyone's name.
+- **`vb: 1`** — the claim itself is set as the quotation (serif block, its place from `ps[p]`), no toggle; the header
+  of the list then says "except the points set as a quotation, which are the words of the text". No other claim is
+  ever in quotation marks.
+- **`id`/`idp`** — `kgItemId` → the item's `id` attribute on the full view; `#BG_10_01_CL_006` scrolls there and flashes.
+- **`pr`** — only 0 is marked ("Review priority: critical"): 1 (high) is on 36 % of the claims of your build, too common
+  to tell a reader anything. Easy to widen once the reviewers' page exists.
+- **`tier`** on an item — a mark: S "Scripture quoted"; D "A disciple’s words", G "A guest’s words", A "A scholar’s
+  words", M "A modern writer’s words" (with the code in its title); any other code "Authority <code>".
+- **`by`/`byNote`** — at the head of the knowledge view: "By the publishers — not Śrīla Prabhupāda’s own words, and the
+  notes below are not presented as his teaching. <byNote>"; the same line (without the note) in the panel; the place of
+  each passage adds "· by the publishers".
+- **`more`** — under each list "3 of 9 shown — the rest are in the knowledge file" (link to `/stage4/…`); where the rows
+  of several parts are merged (concepts, questions, citations, summaries in the panel's "All") only "A selection — the
+  knowledge file has all of them". A chain with `more`: "1 more step — the sequence goes on in the knowledge file"; the
+  old general sentence stays only for a part written before these fields (no `more`/`ps`/`idp`).
+- **`rec`** — answered in the A5a-05 file; a chip with 1 is a link, 0 a plain chip, absent asks first.
+Nothing appears with today's `public/kg`; all of it appears with your real run.

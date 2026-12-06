@@ -11,6 +11,7 @@ import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/u
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
 import { KgNotice } from "@/features/kg/KgNotice";
+import { usePageTitle } from "@/features/shell/title";
 import { KIND_LABEL, SECTIONS, TEXT_NOUN, bookCodeOf, buildView, headline, is404, isEmptyView, isKgKind, normaliseParts, partNoun, sectionCount, sourceHref, type KgView } from "./kgview";
 import { DomainTags, LABEL, ReviewLine, SectionBody, type SectionCtx } from "./sections";
 import { ConceptMap } from "./ConceptMap";
@@ -18,6 +19,8 @@ import { ConceptMap } from "./ConceptMap";
 /** What we know about the source text itself (from the stage-3 indexes). */
 interface SourceInfo {
   title: string; meta: string[];
+  /** a talk or a letter: its date as the head shows it — also in the tab, since 440 talks are called "Room Conversation" */
+  date?: string;
   href: string;                       // the original text
   /** the same bookmark the reading page of this text saves (kind + id), so a text is saved once wherever it is saved from */
   bookmark: { kind: string; id: string; href: string; title?: string } | null;
@@ -76,6 +79,7 @@ function TalkUnit({ id }: { id: string }) {
   const second = typeof cameFrom === "string" && cameFrom !== id ? map.data?.get(cameFrom) : undefined;
   return <UnitView kind="l" id={id} ready info={{
     title: l?.t || id.replace(/_/g, " "), meta: l ? [dateLabel(l.d, l.dp), l.loc ?? "", catLabel(l.cat)].filter(Boolean) : [],
+    date: l ? dateLabel(l.d, l.dp) : undefined,
     href: to.lecture(id), bookmark: { kind: "lecture", id, href: to.lecture(id) },
   }} note={second?.dupOf === id ? (
     <p role="note" data-second-file={second.id} className="mb-6 flex max-w-3xl items-start gap-2.5 rounded-xl border border-dashed border-line px-3.5 py-2.5 text-sm text-muted">
@@ -110,10 +114,13 @@ function LetterUnit({ id }: { id: string }) {
   const recipient = l?.to ?? m?.recipient_name?.split(/\s+[—–]\s+/)[0].trim();
   // no such letter: its own file is not there, and the index (when it could be read) does not list it either
   const exists = map.data?.has(id) || own.data ? true : own.isError && is404(own.error) ? false : null;
+  const date = l ? dateLabel(l.d, l.dp) : m ? dateLabel(m.date_written) : undefined;
+  // headed as the letter page, its knowledge file page and its embed are: "To Satsvarupa" (request A10a-10 of pipeline)
   return <UnitView kind="t" id={id} ready={now !== null} exists={exists} info={{
-    title: recipient ? `Letter to ${recipient}` : id.replace(/_/g, " "),
+    title: recipient ? `To ${recipient}` : id.replace(/_/g, " "),
     meta: l ? [dateLabel(l.d, l.dp), l.loc ?? ""].filter(Boolean) : m ? [dateLabel(m.date_written)] : [],
-    href: to.letter(id), bookmark: { kind: "letter", id, href: to.letter(id) },
+    date,
+    href: to.letter(id), bookmark: { kind: "letter", id, href: to.letter(id), title: recipient ? `Letter to ${recipient}${date ? `, ${date}` : ""}` : undefined },
   }} />;
 }
 function ChapterUnit({ id }: { id: string }) {
@@ -196,6 +203,10 @@ function UnitView({ kind, id, info, ready, exists = null, checking = false, note
   // a piece somebody else wrote (a foreword, an introduction: the reviewed list scripts/overrides/authorship.json)
   const by = typeof q.data?.by === "string" && q.data.by.trim() ? q.data.by.trim() : undefined;
   const byNote = by && typeof q.data?.byNote === "string" ? q.data.byNote.trim() : "";
+  // the tab: the text's name, the date of a talk or a letter (two talks called "Room Conversation" must not share a tab
+  // title — request A10a-10 of pipeline), then the section
+  usePageTitle(exists === false ? "No text with this id" : ready ? info.title : null,
+    exists !== false && ready && info.date && info.date !== "Undated" ? info.date : null, "Knowledge");
 
   // deep links (#part-3, #q-…, #BG_10_01_CL_006 — an item by its stage 4 id): the content arrives after the navigation,
   // so scroll to the target ourselves; a question or an item is centred and flashed once

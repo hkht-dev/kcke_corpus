@@ -3,16 +3,17 @@
 import { useMemo, useState, type PointerEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import * as d3 from "d3";
-import { useManifest, useStats } from "@/lib/data";
+import { useLetters, useManifest, useStats } from "@/lib/data";
 import { to } from "@/lib/refs";
+import { useTimeLens } from "@/lib/store";
 import { ErrorState, Loading, Page, PageHeader, compact, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import type { Manifest, Stats } from "@/lib/types";
+import type { LectureStub, LetterStub, Manifest, Stats } from "@/lib/types";
 import { CAT_GROUPS, TALK_KIND_COLOR, type CatGroup } from "@/features/lectures/lib";
-import { LensBanner, useLensFilter, type LensFilter } from "@/features/shell/TimeLens";
-import { TALK_KIND_PLURAL } from "@/features/timeplace/shared";
+import { LensBanner, lensLabel, useLensFilter, type LensFilter } from "@/features/shell/TimeLens";
+import { TALK_KIND_PLURAL, useRecordings, yearOfRecord } from "@/features/timeplace/shared";
 import { topRound } from "./CorpusPulse";
-import { AXIS_FROM, EARLY_LABEL, ExploreNav, Legend, MILESTONES, Tip, TipHint, TipRow, TipTitle, VizCard, columnInLens, earlyAxis, earlyHref, foldEarly, lensHint, otherKinds, useBox, useTip, useYearSeries, yearHref, yearInLens, type YearPoint, type YearSeries } from "./viz";
+import { AXIS_FROM, EARLY_LABEL, ExploreNav, Legend, MILESTONES, Tip, TipHint, TipRow, TipTitle, ViewFoot, VizCard, columnInLens, earlyAxis, earlyHref, foldEarly, lensHint, otherKinds, useBox, useTip, useViewState, useYearSeries, yearHref, yearInLens, type YearPoint, type YearSeries } from "./viz";
 
 const TALKS = "var(--c-lectures)", LETTERS = "var(--c-letters)";
 const tnum = { fontVariantNumeric: "tabular-nums" } as const;
@@ -275,6 +276,147 @@ function FiguresTable({ series }: { series: YearSeries }) {
   );
 }
 
+/* ------------------------------------------------------------------ two periods side by side */
+const SPAN_MIN = 1947, SPAN_MAX = 1977;
+type Span = readonly [number, number];
+/** with no choice yet: the twelve years of the recorded talks, in two halves */
+const DEFAULT_A: Span = [1966, 1971], DEFAULT_B: Span = [1972, 1977];
+/** "1968-1969" (or "1968") in the address; anything else is the default */
+function readSpan(s: string | null, fallback: Span): Span {
+  const m = s?.match(/^(\d{4})(?:-(\d{4}))?$/);
+  if (!m) return fallback;
+  const lo = Math.min(+m[1], +(m[2] ?? m[1])), hi = Math.max(+m[1], +(m[2] ?? m[1]));
+  return lo >= SPAN_MIN && hi <= SPAN_MAX ? [lo, hi] : fallback;
+}
+const spanText = ([a, b]: Span) => (a === b ? String(a) : `${a}–${b}`);
+const spanKey = ([a, b]: Span) => (a === b ? String(a) : `${a}-${b}`);
+const inSpan = (y: number | null, [a, b]: Span) => y != null && y >= a && y <= b;
+type Top = { name: string; slug: string | null; n: number }[];
+interface Period { span: Span; years: number; talks: number; kinds: Record<CatGroup, number>; letters: number; words: number; places: Top; recipients: Top }
+/** One period, counted as the charts above count (the same year rows): one recording is one talk, a record dated to a
+    month or a year only is counted in its year, an undated one in no period. */
+function periodOf(span: Span, series: YearSeries, talks: LectureStub[], letters: LetterStub[]): Period {
+  const rows = series.rows.filter((r) => inSpan(r.year, span));
+  const top = <T,>(items: T[], name: (x: T) => string | null, slug: (x: T) => string | null): Top => {
+    const m = new Map<string, { slug: string | null; n: number }>();
+    for (const x of items) { const k = name(x); if (!k) continue; const e = m.get(k) ?? { slug: slug(x), n: 0 }; e.n++; m.set(k, e); }
+    return [...m].sort((p, q) => q[1].n - p[1].n || p[0].localeCompare(q[0])).slice(0, 5).map(([k, e]) => ({ name: k, slug: e.slug, n: e.n }));
+  };
+  return {
+    span, years: span[1] - span[0] + 1,
+    talks: d3.sum(rows, (r) => r.talks), letters: d3.sum(rows, (r) => r.letters), words: d3.sum(rows, (r) => r.wTalks + r.wLetters),
+    kinds: Object.fromEntries(CAT_GROUPS.map((g) => [g, d3.sum(rows, (r) => r.kinds[g])])) as Record<CatGroup, number>,
+    places: top(talks.filter((t) => inSpan(yearOfRecord(t), span)), (t) => t.loc, (t) => t.place),
+    recipients: top(letters.filter((l) => inSpan(yearOfRecord(l), span)), (l) => l.to, (l) => l.toSlug),
+  };
+}
+const perYear = (n: number, years: number) => (years > 1 ? `${nf(Math.round(n / years))} a year` : null);
+const share = (n: number, of: number) => (of ? `${Math.round((100 * n) / of)}%` : "–");
+
+function ComparePeriods({ series }: { series: YearSeries }) {
+  const rec = useRecordings(), letterList = useLetters();
+  const lens = useLensFilter(), setLens = useTimeLens((s) => s.setLens);
+  // the two periods are in the address (?a=1968-1969&b=1975-1976): a reload or a copied link compares the same years
+  const [sp, write] = useViewState();
+  const A = readSpan(sp.get("a"), DEFAULT_A), B = readSpan(sp.get("b"), DEFAULT_B);
+  const pa = useMemo(() => (rec.talks && letterList.data ? periodOf(A, series, rec.talks, letterList.data) : null), [A[0], A[1], series, rec.talks, letterList.data]);      // eslint-disable-line react-hooks/exhaustive-deps
+  const pb = useMemo(() => (rec.talks && letterList.data ? periodOf(B, series, rec.talks, letterList.data) : null), [B[0], B[1], series, rec.talks, letterList.data]);      // eslint-disable-line react-hooks/exhaustive-deps
+  const years = Array.from({ length: SPAN_MAX - SPAN_MIN + 1 }, (_, i) => SPAN_MIN + i);
+  const lensSpan: Span | null = lens.active ? [lens.from ? +lens.from.slice(0, 4) : SPAN_MIN, lens.to ? +lens.to.slice(0, 4) : SPAN_MAX] : null;
+  const choose = (key: "a" | "b", span: Span) => write({ [key]: spanKey(span) });
+  const kinds = CAT_GROUPS.filter((g) => (pa?.kinds[g] ?? 0) + (pb?.kinds[g] ?? 0) > 0);
+  const sel = "min-h-9 rounded-lg border border-line bg-surface px-2 text-sm tabular-nums text-ink max-sm:min-h-11";
+  const picker = (key: "a" | "b", name: string, s: Span) => (
+    <fieldset className="min-w-0">
+      <legend className="label mb-1">{name}</legend>
+      <div className="flex flex-wrap items-center gap-1.5">
+        <select aria-label={`${name}: first year`} value={s[0]} onChange={(e) => { const v = +e.target.value; choose(key, [v, Math.max(v, s[1])]); }} className={sel}>
+          {years.map((y) => <option key={y} value={y}>{y}</option>)}
+        </select>
+        <span aria-hidden className="text-faint">–</span>
+        <select aria-label={`${name}: last year`} value={s[1]} onChange={(e) => { const v = +e.target.value; choose(key, [Math.min(s[0], v), v]); }} className={sel}>
+          {years.map((y) => <option key={y} value={y}>{y}</option>)}
+        </select>
+        <button type="button" onClick={() => setLens(`${s[0]}-01-01`, `${s[1]}-12-31`)} title={`Set the time lens to ${spanText(s)}: every list of the site then shows the talks and letters of these years`}
+          className="btn btn-sm max-sm:min-h-11">Set as time lens</button>
+      </div>
+    </fieldset>
+  );
+  const cell = (n: number, sub: string | null) => <><span className="text-ink">{nf(n)}</span>{sub && <span className="block text-xs text-faint">{sub}</span>}</>;
+  const tops = (title: string, pick: (p: Period) => Top, unit: [string, string], href: (slug: string) => string) => (
+    <div className="grid grid-cols-2 gap-x-4">
+      {[pa, pb].map((p, i) => p && (
+        <div key={i} className="min-w-0">
+          <h3 className="label mb-1">{title}, {spanText(p.span)}</h3>
+          {pick(p).length === 0 ? <p className="text-sm text-faint">None recorded</p> : (
+            <ol className="space-y-0.5 text-sm">
+              {pick(p).map((x) => (
+                <li key={x.name} className="flex items-baseline justify-between gap-2">
+                  {x.slug ? <Link to={href(x.slug)} className="min-w-0 truncate text-ink hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{x.name}</Link> : <span className="min-w-0 truncate text-ink">{x.name}</span>}
+                  <span className="shrink-0 tabular-nums text-muted">{nf(x.n)}<span className="sr-only"> {x.n === 1 ? unit[0] : unit[1]}</span></span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+  return (
+    <VizCard title="Two periods side by side" sub="Choose two spans of years: their talks by kind, their letters and words, where the talks were given and to whom the letters were written, next to each other."
+      footer={<ViewFoot>Counted as the charts above count: one recording is one talk; a talk or letter dated to a month or a year only is counted in its year, and an undated one in neither period. “A year” is the period's figure divided by its number of years, so that periods of different lengths compare. “Set as time lens” narrows every list of the site to those years.</ViewFoot>}>
+      <div className="mb-4 flex flex-wrap items-end gap-x-6 gap-y-3">
+        {picker("a", "Period A", A)}
+        {picker("b", "Period B", B)}
+        {lensSpan && spanKey(lensSpan) !== spanKey(B) && (
+          <button type="button" onClick={() => choose("b", lensSpan)} className="btn btn-sm max-sm:min-h-11">Period B: the time lens ({lensLabel(lens.from, lens.to, true)})</button>
+        )}
+      </div>
+      {!pa || !pb ? <Loading label="Counting the two periods…" /> : (
+        <div className="space-y-5">
+          <div className="scrollbar-thin overflow-x-auto">
+            <table className="w-full text-right text-sm tabular-nums">
+              <caption className="sr-only">Talks by kind, letters and words of period A ({spanText(A)}) and period B ({spanText(B)})</caption>
+              <thead>
+                <tr className="border-b border-line">
+                  <th scope="col" className="label py-2 text-left font-medium">Counted</th>
+                  <th scope="col" className="label px-2 py-2 font-medium">A · {spanText(A)}</th>
+                  <th scope="col" className="label px-2 py-2 font-medium">B · {spanText(B)}</th>
+                </tr>
+              </thead>
+              <tbody className="[&>tr]:border-b [&>tr]:border-line/60">
+                <tr><th scope="row" className="py-1.5 text-left font-medium text-ink">Talks (recordings)</th><td className="px-2 py-1.5">{cell(pa.talks, perYear(pa.talks, pa.years))}</td><td className="px-2 py-1.5">{cell(pb.talks, perYear(pb.talks, pb.years))}</td></tr>
+                {kinds.map((g) => (
+                  <tr key={g}>
+                    <th scope="row" className="py-1 pl-3 text-left font-normal text-muted"><span aria-hidden className="mr-1.5 inline-block size-2 rounded-full" style={{ background: TALK_KIND_COLOR[g] }} />{TALK_KIND_PLURAL[g]}</th>
+                    <td className="px-2 py-1">{cell(pa.kinds[g], `${share(pa.kinds[g], pa.talks)} of the talks`)}</td>
+                    <td className="px-2 py-1">{cell(pb.kinds[g], `${share(pb.kinds[g], pb.talks)} of the talks`)}</td>
+                  </tr>
+                ))}
+                <tr><th scope="row" className="py-1.5 text-left font-medium text-ink">Letters</th><td className="px-2 py-1.5">{cell(pa.letters, perYear(pa.letters, pa.years))}</td><td className="px-2 py-1.5">{cell(pb.letters, perYear(pb.letters, pb.years))}</td></tr>
+                <tr><th scope="row" className="py-1.5 text-left font-medium text-ink">Words of the talks and letters</th><td className="px-2 py-1.5">{cell(pa.words, perYear(pa.words, pa.years))}</td><td className="px-2 py-1.5">{cell(pb.words, perYear(pb.words, pb.years))}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          {/* the mix of the kinds of talk, as two bars of the same length: the shares, whatever the number of talks */}
+          <div className="space-y-1.5" aria-hidden>
+            {[pa, pb].map((p, i) => (
+              <div key={i} className="flex items-center gap-3 text-xs text-muted">
+                <span className="w-24 shrink-0 tabular-nums">{i ? "B" : "A"} · {spanText(p.span)}</span>
+                <div className="flex h-3 min-w-0 flex-1 overflow-hidden rounded-full bg-raised">
+                  {kinds.map((g) => p.talks > 0 && p.kinds[g] > 0 && <span key={g} title={`${TALK_KIND_PLURAL[g]}: ${share(p.kinds[g], p.talks)}`} style={{ width: `${(100 * p.kinds[g]) / p.talks}%`, background: TALK_KIND_COLOR[g] }} />)}
+                </div>
+              </div>
+            ))}
+          </div>
+          {tops("Places of the most talks", (p) => p.places, ["talk", "talks"], (slug) => to.place(slug))}
+          {tops("Most letters to", (p) => p.recipients, ["letter", "letters"], (slug) => to.person(slug))}
+        </div>
+      )}
+    </VizCard>
+  );
+}
+
 /* ------------------------------------------------------------------ page */
 export default function TrendsPage() {
   const stats = useStats();
@@ -308,6 +450,7 @@ export default function TrendsPage() {
             <YearMini title="The record grows" sub="Words of the dated talks and letters, added up year by year" unit="Words so far" series={both} pts={minis.grown} mode="area" kind="timeline" />
           </div>
           <p className="-mt-2 text-xs text-faint">On the three small charts the first column gathers the eighteen years 1947–{AXIS_FROM - 1}, when only a few letters survive; from {AXIS_FROM} on, each column is one year.{series.undatedLetters > 0 ? ` ${nf(series.undatedLetters)} letters without a date are on no chart.` : ""}</p>
+          <ComparePeriods series={series} />
           {stats.data && <Open stats={stats.data} manifest={manifest.data} series={series} />}
           <FiguresTable series={series} />
         </div>

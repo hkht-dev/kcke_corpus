@@ -162,7 +162,7 @@ export default function ReviewPage() {
                         {flags.named.length > 14 && (
                           <details className="mt-2 text-sm">
                             <summary className="flex min-h-11 cursor-pointer items-center text-accent hover:underline sm:min-h-0">All {nf(flags.named.length)} topics</summary>
-                            <ul className="scrollbar-thin mt-3 flex max-h-64 flex-wrap gap-1.5 overflow-y-auto">
+                            <ul tabIndex={0} aria-label={`All ${nf(flags.named.length)} topics with their flags`} className="scrollbar-thin mt-3 flex max-h-64 flex-wrap gap-1.5 overflow-y-auto">
                               {flags.named.map(([t, n]) => <li key={t} className="chip">{topicName(t, areas)} <span className="tabular-nums text-faint">{nf(n)}</span></li>)}
                             </ul>
                           </details>

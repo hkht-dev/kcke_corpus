@@ -140,7 +140,7 @@ export function Configurator({ target, className }: { target: EmbedTarget; class
             options={[{ value: "light", label: "White page" }, { value: "dark", label: "Dark page" }]} />
         </div>
         {/* Stacked layouts cap the preview, so the options and the code stay within reach below it. */}
-        <div className="rounded-2xl border border-line px-3 py-6 transition-colors duration-300 max-lg:max-h-[60vh] max-lg:overflow-y-auto sm:px-6" style={{ background: host.bg }}>
+        <div tabIndex={0} role="region" aria-label="Live preview" className="rounded-2xl border border-line px-3 py-6 transition-colors duration-300 max-lg:max-h-[60vh] max-lg:overflow-y-auto sm:px-6" style={{ background: host.bg }}>
           <div className="mx-auto" style={{ maxWidth: EMBED_MAX_WIDTH }}>
             <div aria-hidden className="mb-5 space-y-2.5 px-1.5">{bar("92%")}{bar("78%")}</div>
             <EmbedPreview target={target} opts={opts} onHeight={setHeight} title={`Preview: ${fb.title}`} />

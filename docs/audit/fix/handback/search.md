@@ -45,10 +45,25 @@ Builder 1 worked until 05:36 UTC (stopped by a usage limit); builder 2 took over
   badge and year counts 12 px, a shorter hint in the box; "few texts hold these words — add the passages close in
   meaning" at the end of a short list (A4a-35); spellings both ways ("krsna" also searched as an everyday spelling).
 
+- 07:02 — the reverse spellings measured in the browser (for each texts' spelling, how many records each everyday
+  spelling adds: krishna +2,887 to krsna, vrindaban +1,416 to vrndavana, swami +7,070 to svami; 52 kept, those adding
+  fewer than ten left out) → `COMMON` in `deva.ts`, `everydayOf()`; the page says "Also searched as krishna — the
+  everyday spelling, which some letters use".
+- 07:06 — the router put the page back at the top at every change of the address (undoing the lift of the box on a
+  phone): every write now uses `preventScrollReset`, and a new list brings its top back under the box only when the
+  reader was down in the old one. Measured at 375 × 450: box 62 px, count 137 px, first result 303 px (was 172 / 247 /
+  413 with the page back at the top).
+- 07:07 — "Search here" on the place page (`src/features/timeplace/PlacePage.tsx`, one line; owner timeplace-places).
+  The place filter now matches by every spelling as found (index-a added `as` to places.json at 06:58).
+- 07:10 — sorted by date with nothing dated left: the empty state names the reason and offers "Sort by best match"
+  (A4a-02). Requests written: sem (A13-13 on /meaning), reader-books, talks-ui, timeplace-days (A4a-36 scoped links).
+- 07:12 — marked fixed: A4a-01, A4a-22, A3a-28, A4a-23, A4a-04, A11-02, A4a-21, A3a-05, A10b-12, A4a-10, A4a-33;
+  partly: A1b-19, A4a-36.
+
 ## In progress
 
-- 07:00 — measuring which everyday spelling adds most to each texts' spelling (for the "both ways" list), then a
-  scratch build and the checks again; then marking.
+- 07:20 — last scratch build; checks of A4a-02 (empty state), A4a-09 (palette), A4a-35, A4a-36 (recent), A9c-05
+  (requests and bytes), then the behaviour flows (desktop and --mobile), then the remaining marks.
 
 ## Left
 

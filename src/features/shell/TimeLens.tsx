@@ -186,8 +186,10 @@ export function TimeLensChip() {
       <button ref={btn} type="button" onClick={() => setOpen(!open)} aria-haspopup="dialog" aria-expanded={open}
         aria-label={active ? `Time lens: ${label}. Change the period` : "Time lens: all years. Limit the site to a period"}
         title="Time lens — limit the whole site to a period"
-        className={cn("flex h-full min-w-11 items-center justify-center gap-1.5 rounded-full pl-2.5 lg:min-w-0", active ? "pr-0.5" : "pr-2.5 sm:pr-3")}>
-        <CalendarRange aria-hidden className="size-4 shrink-0" />
+        className={cn("flex h-full min-w-11 items-center justify-center gap-1.5 rounded-full pl-2.5 lg:min-w-0", active ? "pr-0.5 max-sm:pl-3" : "pr-2.5 sm:pr-3")}>
+        {/* on a phone a set lens shows its period alone (the tinted chip and its × say what it is): the header's row of
+            44 px controls has no room for the icon as well at 320 px */}
+        <CalendarRange aria-hidden className={cn("size-4 shrink-0", active && "max-sm:hidden")} />
         <span className="hidden whitespace-nowrap tabular-nums md:inline">{label}</span>
         <span className="whitespace-nowrap tabular-nums md:hidden">{lensShort(from, to)}</span>
       </button>

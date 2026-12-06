@@ -173,7 +173,9 @@ export function Tracker() {
     if (!uid) return;
     // what is on this device belongs to one account: settle whose it is before anything is shown or sent
     claimDevice(uid);
-    void syncNow({ pull: true });
+    // a page load reads the account only when this browser has not read it lately (sync.ts, finding A15-02); the first
+    // sync for an account on this device always reads all of it
+    void syncNow({ fresh: true });
     const timer = window.setInterval(() => void syncNow(), 60_000);
     let lastFlush = 0;
     const flush = () => { const now = Date.now(); if (now - lastFlush < 5_000) return; lastFlush = now; flushBeacon(); };
@@ -237,8 +239,9 @@ export function HeaderMe() {
   const isAdmin = useAccess((s) => s.isAdmin);
   const { user, configured } = useSession();
   const name = displayName(user);
-  // the same whole minutes as the figure beside the ring and on /me (see fmtDur in ./store)
-  const label = `Today's reading: ${Math.floor(today / 60)} of ${goal} minutes. Open My Atlas`;
+  // the same whole minutes as the figure beside the ring and on /me (see fmtDur in ./store); the name begins with the
+  // figure the link shows, so that "click 12m" works by voice (WCAG 2.5.3, finding A9b-12)
+  const label = `${fmtDur(today)} read today, of a ${goal}-minute goal. Open My Atlas`;
   return (
     <>
       {accessRequired && isAdmin && <AdminLink />}

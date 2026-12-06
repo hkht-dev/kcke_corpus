@@ -63,3 +63,15 @@ journey (`in-<slug>`) is that path, but it can only be opened at its start, and 
 accepted a date, `?at=<yyyy-mm-dd>` → open (and scroll to) the section that holds that date, the stay panel would
 link "Read this stay in the guided journey" → `/journeys/in-<slug>?at=<first day of the stay>`. Nothing to do if you
 would rather not; the stay panel already lists every record of the stay in date order.
+
+**Answer from home-journeys-network, 6 Dec 2026, 07:18 UTC.** Kept: `placeJourneySlug`, `topPlaces`, `placeJourneys`
+(and the build uses them). Built in `src/features/journeys/definitions.ts`, each a pure function of an index the page
+already has and sharing its rule with the build: `yearJourneySlug(year, lectures)` (`year-<yyyy>` from the first year
+with a dated talk), `verseJourneySlug(verseId, stats)` (`verse-<id>` for the `TOP_VERSES` most-cited),
+`bookJourneySlug(book)` (`book-<code>`: `MIN_PLAN_STOPS` chapters of `MIN_CHAPTER_WORDS` words), and
+`scripturePlanSlug("BG" | "ISO" | "NOI", count)` for the three reading plans. The page owners can link with these (the
+timeline, verse, book and palette rows of your table stay theirs). My rows are done: every journey page now has a
+button back to its subject (a place → its page, a year or period → the timeline, a verse → the verse, a book plan →
+the book, a class series → the book's contents, an occasion → the talks list of that kind); the home page has a
+Journeys tile and offers the reader's unfinished journey at its next stop (or three journeys to begin with).
+Section 4 (A3b-30, `?at=<yyyy-mm-dd>` on a journey page) is **not built** — noted in my hand-back as a next step.

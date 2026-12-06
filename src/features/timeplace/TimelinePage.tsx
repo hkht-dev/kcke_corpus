@@ -784,8 +784,9 @@ export default function TimelinePage() {
   const loading = rec.isLoading || letters.isLoading; const error = rec.error ?? letters.error;
   const spanDays = day1 - day0 + 1;
   const activeYear = new Date(day0 * DAY).getUTCFullYear() === new Date(day1 * DAY).getUTCFullYear() ? new Date(day0 * DAY).getUTCFullYear() : null;
-  /** the calendar year in view when the view is exactly one whole year (1 January to 31 December) and that year has a journey */
-  const oneYear = activeYear != null && fromIso === `${activeYear}-01-01` && toIso === `${activeYear}-12-31` && journeyYears.has(String(activeYear)) ? activeYear : null;
+  /** the calendar year in view when the view is exactly one whole year (1 January to 31 December); `oneYear` when that year has a journey */
+  const wholeYear = activeYear != null && fromIso === `${activeYear}-01-01` && toIso === `${activeYear}-12-31` ? activeYear : null;
+  const oneYear = wholeYear != null && journeyYears.has(String(wholeYear)) ? wholeYear : null;
   const pxDayNow = W > 0 ? W / ((range[1] - range[0]) / DAY) : 0; const mode = modeOf(pxDayNow);
   const isFullRange = range[0] <= FULL[0] + DAY / 2 && range[1] >= FULL[1] - DAY / 2;
   const lensOn = !!(lens.from || lens.to); const lensHere = lens.from === fromIso && lens.to === toIso;
@@ -842,6 +843,8 @@ export default function TimelinePage() {
                   {spanDays === 1 && <> · <Link to={to.day(fromIso)} className="font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Open the day <ArrowRight className="inline size-3" aria-hidden /></Link></>}
                   {/* exactly one calendar year in view: its guided journey, where the year has one */}
                   {oneYear && <> · <Link to={to.journey(`year-${oneYear}`)} className="font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">The year {oneYear}, a guided journey <ArrowRight className="inline size-3" aria-hidden /></Link></>}
+                  {/* and the search, narrowed to that year (search reads ?year= and counts talks and letters by the year of their date) */}
+                  {wholeYear && <> · <Link to={`${to.search()}?year=${wholeYear}`} className="font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Search this year</Link></>}
                 </div>
               </div>
               <DateJump value={fromIso} onPick={goDate} label="Go to a date: opens a week around it" />

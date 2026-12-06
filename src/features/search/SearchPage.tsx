@@ -36,7 +36,7 @@ import {
 } from "./pagefind";
 import { FACETS, UNDATED, datedIn, emptySelection, loadTable, tableInMemory, type Facet, type FacetCounts, type Period, type SearchTable, type Selection } from "./table";
 import { parseRef, resolveRef, useRefsFile, type RefTarget } from "./refparse";
-import { planQuery } from "./deva";
+import { planQuery, spellingsOf } from "./deva";
 
 const PAGE_SIZE = 12;
 const SORTS = { relevance: "Best match", oldest: "Oldest first", newest: "Newest first" } as const;
@@ -283,6 +283,14 @@ interface MeaningData {
   close: boolean;
   excerptOf: (info: UnitInfo, raw: unknown) => Excerpt;
 }
+/**
+ * What the meaning index is asked: its words are the texts' own, so Devanagari goes in as IAST and an everyday name in
+ * the texts' spelling ("Krishna consciousness" → "krsna consciousness"; roadmap U4: the input folded before matching).
+ */
+function meaningText(q: string): string {
+  const p = planQuery(q).primary;
+  return spellingsOf(p) ?? p;
+}
 function useMeaning(q: string, enabled: boolean) {
   return useQuery({
     queryKey: ["search-page", "meaning", q],
@@ -291,7 +299,7 @@ function useMeaning(q: string, enabled: boolean) {
     queryFn: async (): Promise<MeaningData> => {
       // loaded only when the switch asks for it: a word search never fetches the meaning index
       const [E, C] = await Promise.all([import("@/features/sem/engine"), import("@/features/sem/core")]);
-      const [core, res] = await Promise.all([E.loadSearch(), E.search(q, { k: 60 })]);
+      const [core, res] = await Promise.all([E.loadSearch(), E.search(meaningText(q), { k: 60 })]);
       const cards = C.arrange(res.hits, (i) => C.cardKey(core.table, i), (i) => core.table.kind[i]).map((c) => {
         const info = E.describe(core.table, c.head.i);
         return { i: c.head.i, info, kind: SEM_KIND[info.kind], path: pathOf(info.href), more: c.more.length };

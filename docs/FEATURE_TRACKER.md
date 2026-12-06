@@ -33,10 +33,11 @@ statement, the row says that too.
 - **Data.** Stage 3: 32,705 files, unchanged since the first sync (source `b25a8603`). Stage 4: 50,933 files, 5.96 GB,
   byte-identical to the source at `4dae31fe7d87` (44 new letter files at 21:08). Coverage: 31,095 of 32,705 texts have
   their stage 4 file (95.1 %): verses 20,301/20,301, talks 3,854/3,854, book chapters 402/402, letters 6,538/6,582
-  (44 waiting upstream), songs 0/1,566 (none extracted upstream). Knowledge digest: 31,490 files, validator passed
-  (21:12). The source moved again at 22:16 (`e08b4597`), in reports and registry files only: nothing to sync. The watch
+  (44 waiting), songs 0/1,566 (none extracted upstream). Knowledge digest: 31,490 files, validator passed
+  (21:12). The source moved at 22:16 (`e08b4597`) in reports and registry files only; **at 04:43 on 6 Dec it added the
+  44 waiting letter extractions** (`3026e50e`, seen 06:52; stage 3 unchanged): a sync is due (15.1). The watch
   on the source (`scripts/ops/watch_source.sh`) was stopped at 23:32 at the owner's request; the next session
-  restarts it (`HANDOFF.md` §3 step 7). Both mirrors verified again byte for byte at 06:04 on 6 Dec
+  restarts it (`HANDOFF.md` §3 step 7). Both mirrors verified again byte for byte at 06:04 and 06:51 on 6 Dec
   (`scripts/verify_mirror.py`: 32,705 and 50,933 files, OK).
 - **Tooling and records in the repository.** The release (`scripts/release/`, `docs/RELEASING.md`) was rehearsed on a
   throwaway copy (all stages passed) and has made every release since the seventh. Day-to-day scripts in `scripts/ops/`
@@ -347,8 +348,10 @@ No real person has signed in yet, and nobody has opened the published address fr
 12. **Notes beside texts whose source file is faulty.** Decided by the coordinator on 6 Dec, reversible: one quiet
     "Source file:" sentence beside the text, the text never changed; 61 notes in `scripts/overrides/source_errata.json`
     (HANDOFF §8 item 12). For the owner: send `docs/UPSTREAM_REPORT.md` to the source team.
-13. **Letters and the people named in them** (draft, nothing decided; finding A8b-08). Which letters are shown,
-    whether former legal names in brackets stay, a standing notice on the letters and people pages (inside the lock),
+13. **Letters and the people named in them** (draft, nothing decided; findings A8b-08, A10b-24, A2b-37). Which letters
+    are shown; whether a letter page may show where the letter was sent — proposal: the town and country only, never
+    the street (recipients may be living; nothing of the address is shown or written today, and the plan to show the
+    towns on the place pages and the globe waits on this); whether former legal names in brackets stay, a standing notice on the letters and people pages (inside the lock),
     whether the source's "requires senior review" mark is shown, how machine-extracted statements about named persons
     are treated (with decision 5), and how a person asks for a correction or removal — the channel is the owner's and
     is never written into the repository. Facts and options: `docs/LETTERS_AND_PEOPLE.md`.

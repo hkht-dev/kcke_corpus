@@ -59,7 +59,7 @@ export default [
       if (Date.now() - t0tab > 800) t.warn(`after choosing Letters the tab showed another number than the ${nf(letters.n)} results for about ${Math.round((Date.now() - t0tab) / 100) / 10} s — src/features/search/SearchPage.tsx`);
       t.step("choose the busiest year in the filters");
       const years = page.locator('main aside[aria-label="Filters"] [role="checkbox"][aria-label$=" results"]:not([disabled])');
-      if (t.mobile) await page.getByRole("button", { name: /Filters/ }).first().click().catch(() => {});
+      if (t.mobile) await page.getByRole("button", { name: /Filters/ }).first().tap().catch(() => {});
       // the year boxes come with the counts of this search ("Updating counts…" while aria-busy): wait for them, not a clock
       await until(async () => (await years.count()) > 0 && (await page.locator('main aside[aria-label="Filters"] [aria-busy="true"]').count()) === 0, "the year filters with this search's counts", { timeout: 30_000 });
       // the year counts are worked out after the results: until they describe the letters shown, they add up to more
@@ -76,7 +76,9 @@ export default [
       if (lag > 800) t.warn(`after choosing the Letters tab the year filters showed the counts of the previous search for about ${Math.round(lag / 100) / 10} s — src/features/search/SearchPage.tsx`);
       const best = labels.reduce((a, l) => (num(l.split(":")[1]) > num(a.split(":")[1]) ? l : a), labels[0]);
       const [y, yn] = [best.split(":")[0], num(best.split(":")[1])];
-      await page.locator(`main aside[aria-label="Filters"] [role="checkbox"][aria-label="${best}"]`).click();
+      // a phone shows the filters in a sheet (the aside beside the results is hidden there): tap the year in it
+      if (t.mobile) await page.locator(`[role="checkbox"][aria-label="${best}"]`).filter({ visible: true }).first().tap();
+      else await page.locator(`main aside[aria-label="Filters"] [role="checkbox"][aria-label="${best}"]`).click();
       let inYear = null;
       await until(async () => { inYear = await count(page); return inYear.n === yn; }, `the results of ${y}`, { timeout: 20_000 }).catch((e) => { if (e?.name !== "FlowError") throw e; });
       t.expect(inYear?.n === yn, `${nf(yn)} results, the number the ${y} filter showed`, inYear ? nf(inYear.n) : "no count", "src/features/search/SearchPage.tsx");

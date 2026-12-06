@@ -291,7 +291,7 @@ const FeedCard = memo(function FeedCard({ it, layer, name }: { it: Item; layer?:
         <h3 className="line-clamp-2 font-sans text-base font-semibold leading-snug text-ink">
           <Link to={to.lecture(it.id)} className="outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-accent">{t?.t || it.id}</Link>
         </h3>
-        <div className="mt-1 flex min-w-0 items-center gap-1.5 text-xs text-muted">
+        <div className="mt-2 flex min-w-0 items-center gap-1.5 text-xs text-muted">
           {isFullDate(it.d) ? <Link to={to.day(it.d)} className="relative z-10 -my-1 shrink-0 py-1 font-medium tabular-nums hover:text-accent">{niceDate(it.d, true)}</Link> : <span className="shrink-0 font-medium">{niceDate(it.d, true)}</span>}
           {t?.loc && <MapPin className="ml-1 size-3 shrink-0 text-faint" aria-hidden />}
           {t?.loc && (t.place ? <Link to={to.place(t.place)} className="relative z-10 -my-1 truncate py-1 hover:text-accent">{t.loc}</Link> : <span className="truncate">{t.loc}</span>)}

@@ -276,6 +276,21 @@ export function scripturePlanSlug(book: "BG" | "ISO" | "NOI", count: number): st
   if (book === "ISO") { const n = Math.min(7, count); return n === 7 ? "isopanisad-in-a-week" : `isopanisad-in-${n}-days`; }
   return `nectar-of-instruction-in-${count}-sittings`;
 }
+/** The year paths start with the first year that has a dated talk (1966 when none is dated). */
+const firstTalkYearOf = (lectures: Pick<LectureStub, "d">[]) => {
+  const y = lectures.reduce<string>((m, l) => (l.d && l.d.slice(0, 4) < m ? l.d.slice(0, 4) : m), LATE);
+  return y === LATE ? "1966" : y;
+};
+/** "The year <y>": a path for each year from the first year with a dated talk on that holds a dated talk or letter (as
+ *  every year the timeline shows does). Needs the talks index only. */
+export function yearJourneySlug(year: number, lectures: Pick<LectureStub, "d">[] | undefined): string | null {
+  return lectures?.length && String(year) >= firstTalkYearOf(lectures) ? `year-${year}` : null;
+}
+/** "<verse> through the years": a path for each of the TOP_VERSES most-cited verses (stats.json → topCited). */
+const topVerses = (stats: Pick<Stats, "topCited"> | undefined) => (stats?.topCited ?? []).slice(0, TOP_VERSES);
+export function verseJourneySlug(verseId: string, stats: Pick<Stats, "topCited"> | undefined): string | null {
+  return topVerses(stats).some(([vid]) => vid === verseId) ? `verse-${verseId}` : null;
+}
 
 /* ================================================================== all journeys */
 export function buildJourneys(c: Corpus): Journey[] {
@@ -331,9 +346,9 @@ export function buildJourneys(c: Corpus): Journey[] {
      A talk or letter dated to a month or a year only belongs to its year, as in the lists and the time lens. */
   const byYearMap = new Map<string, Stop[]>();
   for (const s of timed) { const y = yearKey(s); const a = byYearMap.get(y); if (a) a.push(s); else byYearMap.set(y, [s]); }
-  const firstTalkYear = talks.reduce<string>((m, s) => (s.date && s.date.slice(0, 4) < m ? s.date.slice(0, 4) : m), LATE);
+  const firstTalkYear = firstTalkYearOf(lectures);
   for (const [y, sel] of [...byYearMap].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
-    if (y < (firstTalkYear === LATE ? "1966" : firstTalkYear)) continue;
+    if (y < firstTalkYear) continue;
     const { stops, left } = path(sel);
     out.push(journey({
       slug: `year-${y}`, group: "time", family: "Year by year", title: `The year ${y}`, unit: "month", chrono: true,
@@ -408,7 +423,7 @@ export function buildJourneys(c: Corpus): Journey[] {
     (k) => ({ label: ccGroup.get(k) ?? LILA_LABEL[k.split("_")[1]] ?? k }));
 
   /* ---------- 7. Through the books: the most-cited verses, talk by talk ---------- */
-  for (const [vid, cites] of (c.stats?.topCited ?? []).slice(0, TOP_VERSES)) {
+  for (const [vid, cites] of topVerses(c.stats)) {
     const { stops: cited, left } = path(lectures.flatMap((l, i) => (l.refs.includes(vid) ? [talks[i]] : [])));
     const its = [...cited].sort(chrono);
     if (!its.length) continue;

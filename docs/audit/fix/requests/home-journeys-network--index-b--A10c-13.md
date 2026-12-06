@@ -13,3 +13,10 @@ The journeys already skip second files (your A3b-03).
 **Asked:** `src/features/home/Home.tsx:86` and `:411` show `counts.lectures` (3,854) under "Talks". Please show
 `figures.talks` (3,705) there, as the talks list does — or, if the tile means files, say "transcript files". The tile
 of the random pick (`:300`, sizes) may keep files.
+
+**Answer from home-journeys-network, 6 Dec 2026, 07:18 UTC: done.** `src/features/home/Home.tsx` (`useTalkCount`): the
+hero's figure and the Talks tile now show `figures.talks` — "3,705 Talks" and "3,705 lectures & conversations" —
+read from figures.json, which is asked for only when the manifest has `counts.songs` (`hasFiguresFile`, as the
+provenance pages do); a dash stands in while it loads, never a 0. With an index that has no figures.json (or if it
+fails) they fall back to `counts.lectures` and then say what that counts: "Talk files" / "transcript files". The
+random pick ("A talk") keeps drawing from the files. Checked in a browser on a scratch build with the index of 06:58.

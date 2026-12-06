@@ -40,8 +40,8 @@ pushed commit → sync guard → export → type-check (and the globe module) �
 ```
 
 The tests that run are those **of the released commit** (`TESTS_FROM=commit`, section 3): its smoke list, its
-behaviour tests, its checks — so an earlier commit can be released again with the tests it was made with
-(section 5a).
+behaviour tests, its checks and its two lock suites — so an earlier commit can be released again with the tests it
+was made with (section 5a).
 
 ## 2. Prerequisites
 
@@ -119,7 +119,7 @@ Settings, all optional except the first:
 | `COMMIT_TRAILER` | none | extra lines for the end of the commit message in the Lovable repository |
 | `SMOKE_CONCURRENCY` | `3` | how many pages the smoke test opens at once |
 | `LOVABLE_BRANCH` | `main` | the branch Lovable builds; the clone must be on it |
-| `TESTS_FROM` | `commit` | `commit`: the tests (`scripts/qa`) of the released commit, run against this repository's data folders — an earlier commit is tested with its own address list and flows. `tree`: the tests of the working folder (when an earlier commit's own tests are broken) |
+| `TESTS_FROM` | `commit` | `commit`: the tests (`scripts/qa`) and the lock suites (`scripts/release/test_server_lock.sh`, `locktest.sh`) of the released commit, run against this repository's data folders — an earlier commit is tested with its own address list, flows and lock checks (a commit without lock suites: those of the working folder, and the run says so). `tree`: the tests of the working folder (when an earlier commit's own tests are broken) |
 | `LINKS` | `1` | `0` skips the links check (say why in the release notes) |
 | `FIDELITY` | `1` | `0` skips the fidelity checks (say why in the release notes) |
 | `DB_RULES` | `1` | `0` skips the database rules (where PostgreSQL 16 is missing; say why) |
@@ -141,8 +141,8 @@ The work folder (safe to delete when no run is using it):
 WORK_DIR/
   src/            the exported commit, without the data folders
   dist/           its production build
-  tests/          the tests of the commit (TESTS_FROM=commit): its scripts/qa copied, every other file of the
-                  commit linked, and this repository's data folders linked in
+  tests/          the tests of the commit (TESTS_FROM=commit): its scripts/qa and scripts/release copied, every
+                  other file of the commit linked, and this repository's data folders linked in
   links/          map.json: what links to what, what nothing links to, every broken reference
   fidelity/       one folder of reports per fidelity check
   smoke/          report.json of the smoke test;  smoke-looks/  the same for the looks pass

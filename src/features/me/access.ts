@@ -79,7 +79,16 @@ function writePass(p: Pass) { try { localStorage.setItem(PASS_KEY, JSON.stringif
 function dropPass() { try { localStorage.removeItem(PASS_KEY); } catch { /* ignore */ } }
 
 const base: AccessState = { status: "checking", isAdmin: false, userId: null, email: null, checkedAt: null, okAt: null, busy: false, offline: false, error: null, problem: null, notice: null };
-export const useAccess = create<AccessState>(() => (accessRequired ? base : { ...base, status: "approved" }));
+/**
+ * A sentence for the sign-in page after a sign-out that reloads the page ("Your request has been withdrawn"): kept in
+ * this tab's sessionStorage for that one load and read once. Only this site's code writes it — never an address.
+ */
+const FAREWELL_KEY = "vani-farewell";
+const farewell: string | null = (() => {
+  if (!hasWindow) return null;
+  try { const v = sessionStorage.getItem(FAREWELL_KEY); sessionStorage.removeItem(FAREWELL_KEY); return v && v.length <= 200 ? v : null; } catch { return null; }
+})();
+export const useAccess = create<AccessState>(() => (accessRequired ? { ...base, notice: farewell } : { ...base, status: "approved" }));
 
 /** The sign-in page has shown the notice (or the visitor started to sign in again): it goes. */
 export function dismissNotice(): void { if (useAccess.getState().notice) useAccess.setState({ notice: null }); }
@@ -520,9 +529,10 @@ const personalDirty = () => {
  * their own account. Anything that could not be synced stays (and is only ever pushed for the same account).
  * The reading places and recent pages that are never synced (DEVICE_TRACES) always go.
  */
-async function clearPersonalData(): Promise<void> {
+async function clearPersonalData(all = false): Promise<void> {
   clearDeviceTraces();
-  if (!personalDirty()) {
+  // `all`: the account itself is gone, so nothing could ever be pushed to it — what is left here goes as well
+  if (all || !personalDirty()) {
     useTime.getState().reset(); useSaved.getState().reset(); useProgress.getState().reset();
     useTime.setState({ syncedUser: null }); // nothing of this account is left here to keep apart from the next one
   }
@@ -530,7 +540,7 @@ async function clearPersonalData(): Promise<void> {
     // highlights are another feature's store; emptied the same way, but never through its clear() (that deletes them from the account)
     const { useHighlights } = await import("@/features/highlights/store");
     const h = useHighlights.getState();
-    if (!Object.keys(h.dirty).length && !Object.keys(h.removed).length) useHighlights.setState({ items: [], dirty: {}, removed: {}, synced: {}, syncedUser: null });
+    if (all || (!Object.keys(h.dirty).length && !Object.keys(h.removed).length)) useHighlights.setState({ items: [], dirty: {}, removed: {}, synced: {}, syncedUser: null });
   } catch { /* the feature is not part of this build */ }
 }
 
@@ -538,8 +548,10 @@ async function clearPersonalData(): Promise<void> {
  * Sign out of this device. On the locked site this also removes the pass, everything cached for reading
  * (service-worker caches, books saved for offline), the reading places and recent pages, the address the gate
  * remembered and — once synced — the reader's personal data, then reloads so that nothing of the app stays in memory.
+ * `farewell`: the account has just been removed — nothing is synced to it, nothing of it stays, and the sign-in page
+ * says this sentence once.
  */
-export async function signOut(): Promise<void> {
+export async function signOut(farewell?: string): Promise<void> {
   if (!supabase) return;
   leaving = true;
   forgetReturnPath();
@@ -550,17 +562,48 @@ export async function signOut(): Promise<void> {
   }
   useAccess.setState({ busy: true });
   try {
-    if (getSession() && !(typeof navigator !== "undefined" && navigator.onLine === false)) {
+    if (!farewell && getSession() && !(typeof navigator !== "undefined" && navigator.onLine === false)) {
       const syncs: Promise<unknown>[] = [syncNow()];
       syncs.push(import("@/features/highlights/sync").then((m) => m.syncHighlights()).catch(() => undefined));
       await Promise.race([Promise.allSettled(syncs), sleep(5_000)]);
     }
-    await clearPersonalData();
+    await clearPersonalData(!!farewell);
     await supabase.auth.signOut({ scope: "local" }).catch(() => undefined);
     await lockDevice(true);
   } finally {
     useAccess.setState({ ...base, status: "signed-out", checkedAt: Date.now() });
     forgetReturnPath();
+    if (farewell && hasWindow) { try { sessionStorage.setItem(FAREWELL_KEY, farewell); } catch { /* the page simply says nothing */ } }
     if (hasWindow) window.location.replace(import.meta.env.BASE_URL || "/");
   }
+}
+
+/* ------------------------------------------------------------------ leaving for good */
+
+/**
+ * The person removes their own account (finding A8b-13) — while waiting this withdraws the request: the sign-in, the
+ * access record, the e-mail address and every row of theirs go (delete_my_account in docs/owner/0005_lock_rules.sql).
+ * Until the owner has applied that update the database does not know the function: "missing", and the screens then
+ * offer it no more on this page — that is not an error of the person's.
+ */
+export type LeaveAnswer = { result: "done" } | { result: "missing" } | { result: "failed"; error: string };
+let leaveMissing = false;
+/** False once the database has answered that it cannot remove an account yet. */
+export const canLeave = (): boolean => accessRequired && !leaveMissing;
+export async function deleteMyAccount(): Promise<LeaveAnswer> {
+  if (!supabase) return { result: "failed", error: "Sign-in is not switched on for this site." };
+  let r: Awaited<ReturnType<typeof callLeave>> | typeof TIMED_OUT;
+  try { r = await within(callLeave(supabase), ASK_TIMEOUT_MS); } catch (e) { r = { error: { message: String(e) }, status: 0 }; }
+  if (r === TIMED_OUT) return { result: "failed", error: "Not done — the service did not answer in time. Please try again." };
+  if (!r.error) return { result: "done" };
+  const code = String((r.error as { code?: string }).code ?? "");
+  if (r.status === 404 || code === "PGRST202") { leaveMissing = true; return { result: "missing" }; }
+  console.warn("delete_my_account:", r.error.message);
+  if (deviceOffline(r.error, r.status)) return { result: "failed", error: "Not done — the service could not be reached. Check the connection and try again." };
+  if (r.status === 401 || /^PGRST30[0-3]$/.test(code)) return { result: "failed", error: "Not done — your sign-in is no longer accepted. Sign out, sign in again and try once more." };
+  return { result: "failed", error: "Not done — the service could not do it just now. Please try again in a moment." };
+}
+async function callLeave(sb: SupabaseClient): Promise<{ error: { message: string; code?: string } | null; status: number }> {
+  const { error, status } = await sb.rpc("delete_my_account");
+  return { error, status };
 }

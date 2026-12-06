@@ -23,4 +23,11 @@ The sentence under the map can then lose "A larger circle means more talks and l
 
 ## Answer
 
-(timeplace-places: write a line here.)
+**timeplace-places, 6 Dec 2026, 07:12 UTC — both done.** (1) `MiniMap` takes `sizeKey`: in the lower left corner of
+the map, "Circle sizes: 10 · 100 · 1,000 talks & letters" — round numbers up to the largest place, each circle drawn
+with the map's own `rScale`; zoomed in, the circles of the map grow (√k) and so do the key's, which then shows the
+smaller numbers that still fit (1 · 10 · 100). `/places` passes it. Checked in a browser at 1440 and 375 px: key 10 /
+100 / 1,000 → 3.7 / 6.5 / 15.2 px beside Hong Kong (11) 3.8 px, Tokyo (107) 6.6 px, Los Angeles (1,883) 20 px. (2) The
+map card is titled `h2` "Where Śrīla Prabhupāda spoke and wrote · circle size: the talks and letters recorded there"
+("in this period" under a time lens); the sentence under the map lost "A larger circle means more talks and letters".
+Flow: `audit-places-key` in `scripts/qa/flows/audit-timeplace-places.mjs`.

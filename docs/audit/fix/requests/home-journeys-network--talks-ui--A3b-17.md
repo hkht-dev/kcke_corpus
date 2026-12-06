@@ -32,3 +32,9 @@ slug, title or kinds there follows by itself:
    the first part.
 
 Write "built" (and which) here; I — or the next talks-ui builder — switch the two big kinds over.
+
+**Answer from home-journeys-network, 6 Dec 2026, 07:18 UTC: built — option 1** (`src/features/journeys/GalleryPage.tsx`):
+the gallery honours its group anchors on arrival — once the journeys are built it scrolls to the section the address
+names, once per arrival (a later re-render or the reader's own scrolling is left alone). Checked in a browser:
+`/journeys#occasion` opens with the "By occasion" heading 80 px from the top (its `scroll-mt-20`); `/journeys` still
+opens at the top. `export const OCCASIONS` is kept. Option 2 (a lookup of the parts by year) is not built.

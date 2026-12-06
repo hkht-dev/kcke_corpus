@@ -42,6 +42,20 @@ Checked by the second builder in Chromium on the scratch build (port 5324) and m
 - **fixed** A4b-30 (picture state as a link): built by the first builder; checked here on all four pictures — the
   copied link opened in a fresh browser shows the same choices and heading. Probe `b8.cjs` (1440, 375).
 
+06:45–07:12 UTC:
+- **fixed** A4b-29 (who quoted it, when): Citation flows — a ribbon, or a number of the Matrix (now buttons: keyboard and
+  phone), opens under the picture the talks / letters / book chapters / purports behind it (`?from=&to=`, Back returns),
+  each once, oldest first, with the verses each quotes; "Citations by year" bars (a select on phones) narrow to one year
+  (`?y=`); a canto/līlā choice narrows the scripture; "Most quoted here" links each verse to its page (which lists every
+  place by year). The Flows picture now honours the time lens (counted again from the 16 xref files and the dates of
+  lectures.json/letters.json; purports and books carry no date and are left out, said so — as on the heat grid). Both
+  citation pictures carry a "Years: all / 1973–1975" button (`PeriodButton`, `viz.tsx`) that opens the time lens.
+  Every figure is the index's own: checked against counts straight from `public/index` (probe `b9.cjs`, `b9b.cjs`).
+- Behaviour tests: new `scripts/qa/flows/audit-explore.mjs` — `audit-explore-ribbon`, `audit-explore-flows-lens`,
+  `audit-explore-link` (A4b-30), `audit-explore-map` (A4b-27): pass on desktop and `--mobile`. Existing `2.5-flows`
+  failed on phones (the first builder made the Matrix the phone default): it now opens `?view=flows` (2 lines in
+  `scripts/qa/flows/explore.mjs`). 7.1–7.5 pass on desktop and phone.
+
 ## Foreign files touched
 
 By the first builder (small Edits): `src/features/lectures/LecturesPage.tsx`, `src/features/lectures/QaPage.tsx`,
@@ -52,7 +66,9 @@ By the first builder (small Edits): `src/features/lectures/LecturesPage.tsx`, `s
 By the second builder: `src/features/sem/SemPage.tsx` (one class on the "How this works" summary: `max-sm:-my-3
 max-sm:py-3`), `src/features/timeplace/OnThisDay.tsx` (7 lines: filter the groups by `useLensFilter().test`, the line
 "Within the time lens (…)", "within the time lens" in the empty message), `src/features/provenance/SourceBrowser.tsx`
-(one class on the action row — since replaced by the provenance builder's own one-row version).
+(one class on the action row — since replaced by the provenance builder's own one-row version),
+`scripts/qa/flows/explore.mjs` (2 lines: flow `2.5-flows` opens `/explore/flows?view=flows` and waits for the path on
+Back — the phone default is the Matrix).
 
 ## Requests
 

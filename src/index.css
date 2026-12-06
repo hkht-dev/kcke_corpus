@@ -235,8 +235,10 @@
      landing (scroll-mt-* utilities win over this base rule). Audit A9b-04, A9b-05. */
   :focus-visible { scroll-margin-top: calc(var(--header-h) + 0.75rem); scroll-margin-bottom: calc(var(--tabbar-h) + 0.75rem); }
   main:has(.sticky) :focus-visible { scroll-margin-top: calc(var(--header-h) + 7rem); }
-  /* a control that is itself in a stuck or fixed bar (or in the shell) is on screen already: the window must not move */
-  main:has(.sticky) :is(.sticky, .fixed) :focus-visible, :is(.sticky, .fixed, [data-shell]) :focus-visible { scroll-margin: 0; }
+  /* a control in a bar that sticks to the top is on screen once the bar is stuck (the window must not move for it; the
+     tab bar still counts while the bar is in the flow lower down); one in a fixed layer or in the shell, always */
+  .sticky :focus-visible, main:has(.sticky) .sticky :focus-visible { scroll-margin-top: 0; }
+  [data-shell]:focus-visible, :is(.fixed, [data-shell]:not([data-shell="footer"])) :focus-visible, main:has(.sticky) .fixed :focus-visible { scroll-margin: 0; }
   ::placeholder { color: var(--faint); opacity: 1; }
   hr { border-color: var(--line); }
   /* refined overlay-style scrollbars for engines without scrollbar-color */

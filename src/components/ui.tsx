@@ -427,7 +427,7 @@ export function Segmented<T extends string>({ options, value, onChange, size = "
         return (
           <button key={o.value} type="button" role="radio" data-rove={o.value} aria-checked={on} title={o.title} tabIndex={on ? 0 : -1} onClick={() => onChange(o.value)}
             className={cn("relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-medium transition-colors",
-              size === "sm" ? "h-7 px-2.5 text-xs" : "h-8 px-3 text-[0.8125rem]", full && "flex-1", on ? "text-accent" : "text-muted hover:text-ink")}>
+              size === "sm" ? "h-7 px-2.5 text-xs" : "h-8 px-3 text-[0.8125rem]", full && "flex-1", on ? "text-accent [&_.text-faint]:text-muted" : "text-muted hover:text-ink")}>
             {on && <motion.span layoutId={`${id}-seg`} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 560, damping: 42 }} className="absolute inset-0 rounded-full bg-accent-soft" />}
             <span className="relative inline-flex items-center gap-1.5 [&>svg]:size-3.5">{o.icon}{o.label}</span>
           </button>

@@ -22,3 +22,10 @@ On the timeline and the year views (`src/features/timeplace/TimelinePage.tsx`; a
 ## State
 
 - 07:14 — asked.
+
+**Answer from timeplace-days, 6 Dec 2026, 07:18 UTC — done.** `src/features/timeplace/TimelinePage.tsx`: when the view
+is exactly one calendar year (the year button, `?year=1973`, or `?from=1973-01-01&to=1973-12-31`), the line under the
+period ends "· Search this year" → `/search?year=1973` (quiet text link, 44 px high on phones); any other view shows
+none. Checked on a production build: /timeline?year=1973 → /search?year=1973 opens "865 texts" with the box focused;
+?year=1965 shows it too; a year minus one day and a month show none. The flow `audit-timeline-partial` checks the link.
+The day page keeps its "All talks of <year>" / "All letters of <year>" links (no third year link there).

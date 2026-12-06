@@ -71,8 +71,12 @@ export default function PlacesPage() {
     for (const p of all) { const t = tallies.get(p.slug) ?? NO_TALLY; const total = t.talks + t.letters; if (total > 0 || !lens.active) out.push({ p, t, total }); }
     return out;
   }, [all, tallies, lens.active]);
-  // an entry that names a whole country beside towns of that country ("India", "Germany"): the source gives no town for those records
-  const countryOnly = useMemo(() => { const n = new Map<string, number>(); for (const p of all) n.set(p.country, (n.get(p.country) ?? 0) + 1); return new Set(all.filter((p) => p.name === p.country && (n.get(p.country) ?? 0) > 1).map((p) => p.slug)); }, [all]);
+  // an entry that names only a country, a state or a district ("India", "West Bengal", "Nadia"): the source gives no town for
+  // those records (places.json `kind`; without it: a name equal to its country beside towns of that country)
+  const onlyKind = useMemo(() => {
+    const n = new Map<string, number>(); for (const p of all) n.set(p.country, (n.get(p.country) ?? 0) + 1);
+    return new Map(all.flatMap((p) => { const k = p.kind ?? (p.region || (p.name === p.country && (n.get(p.country) ?? 0) > 1) ? "country" : null); return k ? [[p.slug, k] as const] : []; }));
+  }, [all]);
   const list = useMemo(() => {
     const f = fold(q.trim());
     return rows.filter((r) => !f || fold(r.p.name).includes(f) || fold(r.p.country ?? "").includes(f))
@@ -108,7 +112,7 @@ export default function PlacesPage() {
         {/* the name is the link; its hit area is the whole row */}
         <Link to={to.place(p.slug)} onFocus={() => setHover(p.slug)} onBlur={() => setHover(null)}
           className="block truncate font-medium text-ink after:absolute after:inset-0 group-hover:text-accent focus-visible:text-accent focus-visible:outline-none focus-visible:after:rounded-sm focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent">{p.name}</Link>
-        <span className="block truncate text-xs text-muted">{countryOnly.has(p.slug) ? "The country only: no town is named" : p.country || "—"}{p.lat == null && <span className="text-faint"> · not on the map</span>}</span>
+        <span className="block truncate text-xs text-muted">{onlyKind.has(p.slug) ? `The ${onlyKind.get(p.slug)} only: no town is named` : p.country || "—"}{p.lat == null && !onlyKind.has(p.slug) && <span className="text-faint"> · not on the map</span>}</span>
       </div>
       <div role="cell" className="w-16 text-right tabular-nums text-ink sm:w-20">{t.talks ? nf(t.talks) : <span className="text-faint">—</span>}</div>
       <div role="cell" className="w-16 text-right tabular-nums text-ink sm:w-20">{t.letters ? nf(t.letters) : <span className="text-faint">—</span>}</div>
@@ -187,7 +191,7 @@ export default function PlacesPage() {
                 </div>
               )) : <div role="rowgroup">{list.map(row)}</div>}
           </div>
-          <p className="mt-3 text-xs text-faint">A recording that the source holds in two files is counted once. Talks and letters whose place is not known are not in this table. The line under a row shows its talks and letters as a share of the place with the most.{countryOnly.size > 0 && " Where the source names a country and no town, the country stands in the list as a place of its own."}</p>
+          <p className="mt-3 text-xs text-faint">A recording that the source holds in two files is counted once. Talks and letters whose place is not known are not in this table. The line under a row shows its talks and letters as a share of the place with the most.{onlyKind.size > 0 && " Where the source names only a country, a state or a district and no town, that stands in the list as a place of its own, with no point on the map."}</p>
         </>
       )}
     </Page>

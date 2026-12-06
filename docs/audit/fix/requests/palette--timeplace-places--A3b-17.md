@@ -27,3 +27,7 @@
 2. **A3b-13 — ready for the new field.** The place row now reads `talks` (recordings) when the row has it, else
    `lectures`; the ranking weight uses the same number. If index-a makes `lectures` itself count recordings, nothing
    more is needed either. Until then London reads "204 talks" in the palette and "196 talks" in its journey.
+
+**07:15 UTC — A3b-13 settled.** index-a has made `lectures` in `places.json` count recordings (with `talkFiles` for the
+files): the palette now reads London "196 talks" (browser-checked on the QA build) and Los Angeles 497, as the place
+pages and journeys do. Nothing more is needed on either side.

@@ -53,6 +53,9 @@ for the song itself opens it at the top.
   bundle's hash (`stamp`) and is only valid for that bundle; `TABLE_ONLY=1 node scripts/build_search.mjs` writes it
   again for the bundle in place (about 80 s, run it through `scripts/ops/with_data_lock.sh`), and stops when bundle and
   sources do not agree.
+- The three files keep the time of the run that made them when nothing else in them changed (`writeKept()`, review
+  findings A10c-04/A10c-23): a `TABLE_ONLY=1` run over an unchanged bundle leaves them byte for byte as they were
+  (`vani-refs.json` also keeps its `memory` and `seconds`). The bundle itself is not byte-stable (last line below).
 
 ## Measured
 
@@ -154,9 +157,13 @@ that origin sends CORS headers; Pagefind then runs without its web worker, on th
   "Krishna" counted 3,711 on a fresh page and 3,759 once "krsna" had loaded the next chunk. Before a word search the page
   preloads every chunk the word's longer forms lie in (at most 8; words of three letters or more; not inside quotes),
   found with the table's `chunks`.
-- **Everyday spellings.** "Krishna", "Chaitanya", "Vrindavan", "shastra" … are searched together with the texts'
-  spelling (`spellingsOf` in `deva.ts`; the two lists merged by score, each record once). `looseKey()` makes a typed
-  word and a head-word meet for the dictionary and the śloka index (offered to the language package).
+- **Everyday spellings, both ways.** "Krishna", "Chaitanya", "Vrindavan", "shastra" … are searched together with the
+  texts' spelling (`spellingsOf` in `deva.ts`; the two lists merged by score, each record once), and the texts'
+  spelling together with the everyday one that adds most (`everydayOf`: krsna → krishna, which adds 2,887 records,
+  mostly letters; vrndavana → vrindaban 1,416; svami → swami 7,070 — the list `COMMON` was measured on the bundle of
+  6 Dec 2026 and holds only spellings that add ten records or more). "Krishna", "krsna" and "kṛṣṇa" therefore give
+  the same count (16,273 results). `looseKey()` makes a typed word and a head-word meet for the dictionary and the
+  śloka index (offered to the language package).
 - Cold start for a query downloads `pf_meta` (0.5 MiB), the wasm, the record table (252 kB, in parallel) and one to
   four index chunks (≤ 0.85 MiB each), more for a short word whose longer forms fill several chunks; each page of 12
   results then fetches up to 12 fragment bundles (~8 kB each). The meaning index is fetched only when the switch asks
