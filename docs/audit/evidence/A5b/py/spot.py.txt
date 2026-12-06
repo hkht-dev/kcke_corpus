@@ -1,0 +1,56 @@
+import sys; sys.path.insert(0,'/tmp/claude-0/s/691897617006/scratchpad/audit/agents/A5b/py')
+from common import *
+import random, re
+STOP=set("the a an of to in on is are am do does did be it we i and or for by at as can should would will one what why how who when where which that this there with from about my me you your if so has have was were not his her their its he she they them these those than then into such also but only very more most all any no".split())
+def passage(src):
+    k,i,part=src[0],src[1],(src[2] if len(src)>2 else None)
+    p=s3path(i)
+    if not p: return None,'NO FILE'
+    d=J(p)
+    if k=='v': return (d.get('translation','')+'\n\nPURPORT: '+(d.get('purport_full') or '')), 'verse'
+    if k=='l':
+        segs=d['segments']
+        s=[x for x in segs if x['segment_index']==part]
+        return (s[0]['text'] if s else '\n\n'.join(x['text'] for x in segs)), f'talk seg {part}/{len(segs)}'
+    if k=='t': return d.get('body_text','')+('\nPS: '+d['postscript'] if d.get('postscript') else ''), 'letter'
+    if k=='b':
+        ch=d.get('chunks') or []
+        if part is not None:
+            c=[x for x in ch if (x.get('chunk_index')==part or x.get('index')==part)]
+            if c: return (c[0].get('text') or c[0].get('chunk_text') or ''), f'chapter chunk {part}/{len(ch)}'
+        return d.get('full_chapter_text',''), f'chapter (part={part}, chunks={len(ch)})'
+def window(text, query, size=1500):
+    toks=[t for t in re.split(r'[^a-z0-9]+', fold(query)) if len(t)>3 and t not in STOP]
+    ft=fold(text)
+    if len(text)<=size: return text, len(toks), sum(1 for t in set(toks) if t in ft)
+    best=(-1,0)
+    step=200
+    for st in range(0, max(1,len(ft)-size+1), step):
+        w=ft[st:st+size]
+        sc=sum(1 for t in set(toks) if t in w)
+        if sc>best[0]: best=(sc,st)
+    st=best[1]
+    return ('…' if st>0 else '')+text[st:st+size]+('…' if st+size<len(text) else ''), len(set(toks)), sum(1 for t in set(toks) if t in ft)
+if __name__=='__main__':
+    seed=int(sys.argv[1]) if len(sys.argv)>1 else 20261206
+    plan=dict(questions=4,analogies=4,refuted=3,chains=3,instructions=3,stories=3)
+    only=sys.argv[2] if len(sys.argv)>2 else None
+    rnd=random.Random(seed)
+    n=0
+    for name,k in plan.items():
+        idx=J(f'{KG}/catalog/{name}/index.json')
+        allitems=[]
+        for sh in idx['shards']:
+            for j,it in enumerate(J(f'{KG}/catalog/{name}/{sh["key"]}.json')): allitems.append((sh['key'],j,it))
+        picks=rnd.sample(allitems,k)
+        for sh,j,it in picks:
+            n+=1
+            if only and str(n) not in only.split(','): continue
+            print('='*110); print(f'#{n} [{name}/{sh} #{j}] src={it["src"]} d={it.get("d")}')
+            print('TITLE:',it.get('title')); print('TEXT :',it.get('text')); print('EXTRA:',it.get('extra')); print('CONCEPTS:',it.get('concepts'))
+            txt,what=passage(it['src'])
+            if txt is None: print('!! source file missing'); continue
+            q=' '.join([it.get('title') or '', it.get('text') or '', ' '.join(it.get('extra') or [])])
+            size=int(sys.argv[3]) if len(sys.argv)>3 else 1500
+            w,nt,hit=window(txt,q,size)
+            print(f'--- SOURCE ({what}; {len(txt)} chars; content tokens {hit}/{nt} found in passage) ---'); print(w)

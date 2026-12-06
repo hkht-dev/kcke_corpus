@@ -4,8 +4,8 @@ Reviewed commit `4274632bd` on my own build (`http://127.0.0.1:4913`); the main 
 at 02:27 UTC were run on the newest plain build (`:4931`, commit `1814c1f3c`). `src/features/songs/**`,
 `scripts/build_songs.py`, the songs index and the stage 3 song files are byte-identical in both commits (`diff -rq`
 against `S/src-new`); the release 12 text in tracker rows 13.2 / 13.3 describes code that was already in the reviewed
-commit. Every finding carries `recheck`. All evidence is in `S/agents/A7a/`. Result: 33 findings (1 high, 15 medium,
-17 low; 5 of them ideas).
+commit. Every finding carries `recheck`. All evidence is in `S/agents/A7a/`. Result: 36 findings (1 critical — A7a-01,
+rated so by the brief's wording "sacred text attributed wrongly" — 16 medium, 19 low; 5 of them ideas).
 
 ## (a) What I checked
 
@@ -22,10 +22,10 @@ commit. Every finding carries `recheck`. All evidence is in `S/agents/A7a/`. Res
 | Bookmark → `/me`, highlight (saved, repainted after reload), copy with citation, print | `t_connect.cjs`, `t_hl.cjs` | `res_connect_*.json`, `res_highlight.json`, `shots/song-print.*` |
 | Newest build: 8 findings re-run; unknown ids (8 addresses); palette (4 titles); `/search` Songs tab (title, lyric line → `#st2`); home teaser (1440, 375); coverage pages (1440, 375); colours by computed style in three themes; **all 26 songbook and all 94 author pages** opened and counted | `t_final.cjs` | `res_final_*.json`, `res_pages.json`, `final.log` |
 | Newest build: 8 special pages (marked duplicate, no text, author not named, Śrīla Prabhupāda's author page, "Other songs", 104-stanza song, English poem, verse-linked song) at 375 dark and 1440 sepia | `t_special.cjs` | `res_special.json`, `shots/sp.*.png` |
-| Share card from a song; Tab order on a song page | `t_share.cjs` | `res_share.json`, `shots/sharecard.*.png` |
+| Share card from a song; Tab order and focus ring on a song page (1440, 375) | `t_share.cjs`, `t_walk.cjs` | `res_share.json`, `res_walk.json`, `shots/sharecard.*.png`, `shots/focus-bookmark.*.png` |
 | Doubled songs (every pair), author variants, purport talks ↔ songs | `dupall.py`, `dupsim.py`, `purports.py` | `dupall.json`, `dups_authors.json`, `purports.json` |
 
-Screens looked at by eye (about 25): library, authors, A–Z, songbook, author, song, long title, sing-along, coverage,
+Screens looked at by eye (about 30): library, authors, A–Z, songbook, author, song, long title, sing-along, coverage,
 status page, print, unknown song, home teaser, duplicate notice — across 1440 / 768 / 375 px and the three themes.
 
 Passes worth recording: counts on screen = index = files everywhere; "kṛṣṇa" = "krsna" (197 songs); Devanagari
@@ -59,6 +59,8 @@ planned"; search by meaning says "songs are not included".
 - Sing-along says `aria-modal` but does not hold the focus and does not give it back (A7a-06) — re-run on the newest build.
 - The songs' own switch is a `radiogroup` without arrow keys (A7a-10).
 - Unknown songbook / author pages have no h1 and keep the general tab title (A7a-31).
+- “Save” and the marker's “Status” link switch the focus ring off (A7a-35). At 375 px a control focused by keyboard can
+  sit partly under the bottom bar (“Word for word” at 742–778 px of 812) — seen once, not raised.
 - Lyrics carry no language mark (`lang`), so a screen reader reads the transliteration by English rules — not raised
   as a finding (the data does not name the language of every song).
 
@@ -73,8 +75,9 @@ planned"; search by meaning says "songs are not included".
   2 marked duplicates, 2 not extracted); 22 have no translation of their own; none is title-only.
 - Word-for-word in 669 songs: 54,154 pairs — 23,002 with "—", 18,700 with " - ", 3,743 with "–", 8,709 with none.
 - Doubled text: 39 pairs share ≥ 3 lyric lines and ≥ half of the shorter song; at least 12 are the same song twice.
-- Titles: 764 of 1,566 without diacritics. Hindi title missing on 51 songs. 235 songs marked "(attributed)".
-- Verse links: 1,141 verse units linked from songs, all resolve. Every source address is on one outside site.
+- Titles: 764 of 1,566 without diacritics; 823 songs have a subtitle, 123 of them with the raw prefix "Song_". Hindi title missing on 51 songs. 235 songs marked "(attributed)".
+- Verse links: 1,141 verse units linked from songs, all resolve; the 930 links that supply a translation point into
+  Bhagavad-gītā As It Is (574), Śrīmad-Bhāgavatam 1–10.10 (324) and Śrī Caitanya-caritāmṛta (32). Every source address is on one outside site.
 - Stage 4: 0 of 1,566 songs have a knowledge file; 19 are marked "not planned".
 - Talks: 12 of kind `song_purport`; about 40 titles with "Purport to" / "Bhajan" / "Prayers"; at least 16 songs match.
 - CLS (newest build, 1440 px): `/pipeline/songs` 0.38; `/stage4/s/:id` 0.19 and 0.18; song pages 0.00–0.04.

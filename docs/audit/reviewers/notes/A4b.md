@@ -19,13 +19,18 @@ the constellation and the meaning page are byte-identical in both commits (check
   list, links).
 - **Constellation**: `/explore/constellation(/:id)` → redirect; `/constellation`, `/constellation/:kind/:id` for
   verse, person, place, talk, letter; code read in full; behaviour run `const.cjs`.
-- **Search by meaning** `/meaning`: path through the menu; ten everyday questions with their first three passages;
+- **Search by meaning** `/meaning`: path through the menu (desktop; on phones 'Open menu' → Explore); the six example
+  thoughts (each sets `?q=` and gives on-topic passages); ten everyday questions with their first three passages;
   empty, one word, common words, very long, diacritics / plain letters, Devanāgarī, markup, nonsense, off-topic;
   chips; show more; more like this; keyboard; `?q=`/`?kind=` deep link, reload, Back/Forward; where the three kinds
   of link land; "being prepared" (manifest missing, manifest answered as HTML); requests and bytes of the first
   load; the claims of the page, the tracker and `docs/SEM_NOTES.md` against `public/index/sem/manifest.json`;
   `scripts/sem/validate_sem.py` run read-only (ok). Comparison of six thoughts with `/search`.
-- **"Close in meaning"** block: verse page and prose chapter (4274632bd), talk and letter pages (c2ee82182).
+- **"Close in meaning"** block: two verse pages and a prose chapter (4274632bd; absent there on talks and letters),
+  two talks and two letters at 1440 and 375 px (c2ee82182, :4934): label, note, items, landing of links, Back,
+  requests, layout shift, print; hidden when the index is missing.
+- **Second runs in fresh contexts** for every defect (scripts `atlas2.cjs`, `heat.cjs` twice, `batch.cjs`,
+  `final.cjs`); about 30 screenshots looked at (list in the findings' evidence).
 - **Numbers against the index files** (three or more per chart): see (d).
 - **Documents**: tracker rows 7.1–7.5, 2.4, 2.5, 6.4 (old and new), HANDOFF §2, §5–§7, `docs/SEM_NOTES.md`.
 
@@ -101,7 +106,7 @@ the constellation and the meaning page are byte-identical in both commits (check
   drag and zoom of the canvas; behaviour at 375 px (screenshots only).
 - The pictures under an active time lens (the pulse dims the years outside the lens by code; not exercised).
 - The phone menu's entry "Search by meaning" was seen in the list (present), not tapped.
-- `?like=` addresses of /meaning (the code and one matrix screenshot only).
+- `?like=` addresses of /meaning: one address by screenshot (`/meaning?like=verse:BG_2_13` shows the block for Bg. 2.13); no behaviour test.
 - The error state of /meaning was provoked once (posting files answered with 500); a failing excerpt source could not
   be provoked reliably (the build's service worker fetched the file past the test's interception).
 - Sepia and light were looked at for every address of the area at 1440 px and for part of them at 375 px

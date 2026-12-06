@@ -484,6 +484,11 @@ Each line is a finding of kind "idea" in `findings.jsonl`, with the problem it a
 | A5a-29 | Search that knows every spelling and every name - transliteration-insensitive, with aliases and Sanskrit labels, grouped by idea, and shared with the ⌘K palette | M |
 | A5a-30 | Show the source sentence beside each statement - the real words in the passage style with their reference, the summary in the plain style - and land the link on that sentence | L |
 | A5a-31 | Tie concepts into the library - 'Elsewhere in the library' on each concept (person, place, dictionary, years, questions, search) and 'Ideas in this passage' that never dead-ends | M |
+| A5b-31 | Let the generator compare every extracted line and every quoted span with its source, and show the result on the card — “in the words of the source” (set as a quotation, with its reference) or “summary” (set plainly) | M |
+| A5b-32 | “Questions this person asked” on every person page, and from an asker's name in the atlas to the person | S |
+| A5b-33 | One switch across the three pages about questions — “In the speakers' words” (/qa) · “Question atlas” (/knowledge/asked) · “Questions the teachings answer” (/knowledge/questions) — each with one sentence on what it holds, carrying the search text over | S |
+| A5b-34 | Join Themes over time to the rest — “See over time” on each concept page, and from a year of a curve to that year's talks with the concept and to the questions asked that year | M |
+| A5b-35 | A standing review sample — at every release draw 20 entries of each catalogue at random, show each beside its source passage for a reviewer to mark “faithful” or “not faithful”, and publish the figure on Review status | M |
 
 ### Coverage and provenance
 
@@ -607,6 +612,16 @@ Each line is a finding of kind "idea" in `findings.jsonl`, with the problem it a
 | A12-16 | Character-for-character tests of letters, songs and the word-for-word field as a stage of every release | M |
 | A12-17 | Show a speaker the source only inferred as uncertain, not as fact | M |
 | A12-18 | "report a difference with the source" beside "View source JSON", and a line that says when the text was last checked against its file | M |
+
+### Walkthroughs on phone and tablet
+
+| Id | Upgrade | Effort |
+|---|---|---|
+| A13-21 | One rule for phones - Back closes whatever is open | M |
+| A13-22 | A reading mode on phones - header and tab bar slide away while reading and return on scroll up | M |
+| A13-23 | A 'More' sheet in the talk's sticky bar - save, place, day, knowledge layer, verses cited, related talks | M |
+| A13-24 | 'Continue where you stopped' that really returns to the paragraph - for letters, book chapters and journey stops as it already does for talks and chapters | M |
+| A13-25 | Time lens by two taps, carried in the address, and honoured (or explicitly declined) by Search | M |
 
 ### Signed-in reader on the locked copy
 
