@@ -12,6 +12,7 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { VerseRef } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
+import { CloseInMeaning } from "@/features/sem";
 import { continuesChord, isWidgetTarget } from "@/features/shell/dom";
 import { CHIP_ON, CITED_VERSE, Holding, RAIL, RailCard, useBothIn } from "@/features/letters/parts";
 import { NameChip, RefContext, SegmentView, voiceName } from "./Transcript";
@@ -569,6 +570,8 @@ export default function LecturePage() {
                 </Link>
               )}
             </nav>
+            {/* passages from other works closest in wording (search by meaning); loads only near the window */}
+            <CloseInMeaning key={`m-${id}`} kind="talk" id={id} className="mt-10" />
           </div>
         </div>
 

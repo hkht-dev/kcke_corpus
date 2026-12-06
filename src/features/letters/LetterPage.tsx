@@ -12,6 +12,7 @@ import { Inline, VerseRef } from "@/components/RichText";
 import { AuthorityBadge } from "@/components/AuthorityBadge";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
+import { CloseInMeaning } from "@/features/sem";
 import { isWidgetTarget } from "@/features/shell/dom";
 import { CITED_VERSE, Holding, RAIL, RailCard, useBothIn } from "./parts";
 import { addressParts, byDate, dateParts, isFullDate, niceDate, parseLetter, plural, reflow, snippet, titleCase, withDates, yearOf, MONTHS } from "./lib";
@@ -201,6 +202,8 @@ export default function LetterPage() {
             <Neighbour dir="next" l={next} />
           </nav>
           {pos >= 0 && <p className="mx-auto mt-3 max-w-[46rem] text-center text-xs text-faint">Letter <span className="tabular-nums">{nf(pos + 1)}</span> of <span className="tabular-nums">{nf(sorted.length)}</span> in date order<span className="hidden lg:inline"> · use ← → to turn the page</span></p>}
+          {/* passages from other works closest in wording (search by meaning); loads only near the window */}
+          <CloseInMeaning key={`m-${id}`} kind="letter" id={id} className="mx-auto mt-10 max-w-[46rem]" />
         </div>
 
         <aside className={RAIL} aria-label="Connections">
