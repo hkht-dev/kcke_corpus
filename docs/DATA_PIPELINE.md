@@ -60,8 +60,8 @@ collection (step 4 below).
    * **Known collections only.** Every top-level folder of a stage must be listed in `KNOWN_FOLDERS`
      (`scripts/mirror_tool.py`) as "mirror" or "skip" (today: stage 3 `verses`, `lectures`, `letters`, `other_texts`,
      `songs`; stage 4 the four `kg_extracted_*` folders; nothing under "skip"). An unknown one — a new kind of
-     content, such as the pastime corpus being prepared upstream under `data/stage3/pastimes` — stops the run before
-     anything is copied (exit 2), for every stage of the run. Adding it is the owner's decision (whether it belongs in
+     content, for example the books about Śrīla Prabhupāda by other authors that upstream prepares under
+     `data/stage3/pastimes` — stops the run before anything is copied (exit 2), for every stage of the run. Adding it is the owner's decision (whether it belongs in
      the library, who may read it, how it is labelled); `sync_corpus.sh` deliberately has no switch that bypasses the
      list. A known folder that is gone upstream is only warned about; the deletion limits below decide.
    * Files in the mirror that upstream does not have are deleted only if this tool mirrored them earlier (they are in
@@ -88,15 +88,17 @@ collection (step 4 below).
    `scripts/privacy_allow.json` does not accept (by stage, key and kind; where an entry gives `"distinct"`, a value the
    mirror did not hold before that raises the count is a new case) is reported, and with `PRIVACY_STRICT=1` (set by
    the workflow) it stops the run with nothing placed (exit 2). The files themselves are never edited. The ids inside
-   every changed or removed JSON file are compared with the old version (gone, new, edited, re-assigned to another
-   meaning, moved to another file), for the changelog.
+   every changed or removed JSON file (`id`, `*_id`, unique within the file) are compared with the new version: gone,
+   new, edited (same id, other content), re-assigned (now holding what another id held), moved to another file — saved
+   links to such an id may now lead elsewhere.
 6. **Prove it**: the new files are renamed into place and the files upstream removed are deleted; then the whole
    mirror is read again: every blob id must equal upstream's and there must be no extra file. Otherwise the run fails
    and nothing is recorded.
 7. **Record**: the SHA-256 list, the SOURCE json and, when files changed, a changelog entry
-   `{syncedAt, commit, commitDate, added, changed, removed, total, samples, byFolder, unexpected, before, detail[, ids]}`
-   (newest first, 500 kept), where `detail` names `public/index/changes/<stage>-<time>.json` with every added, changed
-   and removed path and the id changes per file (removed with its entry); then the privacy report and, for stage 4,
+   `{syncedAt, commit, commitDate, added, changed, removed, total, samples, byFolder, unexpected, detail}` (+ `before`,
+   the coverage counts before the sync, and `ids`, when there are any; newest first, 500 kept), where `detail` names
+   `public/index/changes/<stage>-<time>.json` with every added, changed and removed path and the id changes per file
+   (it goes when its entry is no longer kept); then the privacy report and, for stage 4,
    `data/stage4_quarantine.json` (names, sizes and reasons of the files the source set aside in `_quarantine`, the
    reasons from that folder's own notes — never the files' content).
 8. **Rebuild**: `python3 scripts/build_all.py` (below). `SKIP_BUILD=1` stops before this step.
@@ -126,15 +128,29 @@ mirror is redirected.
   `ref`, `path`, `commit` + `commitDate` (the commit that last touched the folder), `syncedAt`, `head` + `headDate`
   (branch head at sync time), `tree` (git tree id of the folder), `trees` (tree id of each top-level folder that is
   mirrored — only when the clone lists them), `files`, `bytes`, `excluded` (upstream `_*` folders that were skipped),
-  `verified: true`, and for stage 4 the `note` "AI-extracted … pending review". A later run that finds the trees
-  unchanged only refreshes `commit`/`head`/`tree`, adds `trees` and `checkedAt`, and keeps the rest.
-  **The two records differ today:** `data/SOURCE_stage4.json` has the full form above (without `trees`);
-  `public/corpus/SOURCE.json` was written by an earlier version of the tool and holds only `repo`, `ref`, `commit`,
-  `commitDate`, `path`, `syncedAt`, `head`, `headDate`, `tree` — the next stage 3 sync that copies files (or one run
-  with `FORCE=1`) rewrites it in the full form.
+  `excludedFiles` (how many upstream files they hold), `excludedBytes` (when every size is known), `excludedFolders`
+  (`{folder, files, bytes}` each), `collections` (the known folders the source holds), `verified: true`, and for
+  stage 4 the `note` "AI-extracted … pending review". A later run that finds the trees unchanged only refreshes
+  `commit`/`head`/`tree`, adds `trees` and `checkedAt`, and keeps the rest. A record in an older format (without
+  `files`, `bytes`, `excluded`, `excludedFolders` or `verified`, or with a date not in UTC) makes its stage stale once:
+  the next sync rewrites it without touching a mirrored file. Both records are in the present form since the runs of
+  6 Dec (stage 3 at 07:52, files unchanged; stage 4 at 08:03, 44 letter files added).
 * `SHA256SUMS.txt` / `stage4.SHA256SUMS.txt`: `sha256sum` format, `<hex>  <path relative to the mirror>`, sorted by
-  path. `cd data/stage4 && sha256sum -c ../stage4.SHA256SUMS.txt` works.
-* `changelog.json` (stage 3) and `changelog_stage4.json` (stage 4) in `public/index/`: lists of `SyncEntry`.
+  path. `cd data/stage4 && sha256sum -c ../stage4.SHA256SUMS.txt` works. `scripts/verify_mirror.py` also checks that
+  a record's `files` equals the number of lines of its list, and `verified` (out of step = an interrupted sync: run it
+  again).
+* `changelog.json` (stage 3) and `changelog_stage4.json` (stage 4) in `public/index/`: lists of `SyncEntry`; the
+  detail files in `public/index/changes/`.
+* `data/stage4_quarantine.json`: `{about, stage, path, commit, commitDate, files: [{path, folder, file, bytes, gitBlob,
+  reason}], notes, writtenAt}` — 19 files on 6 Dec, with the folder's own note; `build_coverage.py` reads it (which
+  stage 4 files count as held back upstream).
+* `public/index/privacy.json`: `{schema, about, kinds, stages: {stage3, stage4}, hideKeys}`; per stage the last full
+  scan and the last arrivals (`byKind`, `byKey` with files and different values, `hide`) — never a value. On 6 Dec
+  stage 3 has no case; stage 4 has e-mail addresses in 378 files (2 different) under
+  `source_record.input_file_trace.input_file_supplied_by` and one user folder in 7,727 files under
+  `extraction_metadata.extraction_cli_version`, both accepted for now in `scripts/privacy_allow.json` ("to be confirmed
+  by the owner"). No page reads the report yet: the raw-file viewer withholds e-mail addresses by its own rules
+  (`src/features/pipeline/redact.ts`).
 
 ### Measured (4 cores)
 

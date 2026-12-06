@@ -845,6 +845,8 @@ export default function TimelinePage() {
                   {oneYear && <> · <Link to={to.journey(`year-${oneYear}`)} className="font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">The year {oneYear}, a guided journey <ArrowRight className="inline size-3" aria-hidden /></Link></>}
                   {/* and the search, narrowed to that year (search reads ?year= and counts talks and letters by the year of their date) */}
                   {wholeYear && <> · <Link to={`${to.search()}?year=${wholeYear}`} className="font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Search this year</Link></>}
+                  {/* the period in view as a page of its own: figures, stays, people, verses, every record (A3a-24) */}
+                  {!isFullRange && spanDays > 1 && <> · <Link to={periodPath(fromIso, toIso)} className="font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">About this period</Link></>}
                 </div>
               </div>
               <DateJump value={fromIso} onPick={goDate} label="Go to a date: opens a week around it" />
