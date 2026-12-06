@@ -1,5 +1,14 @@
 # Hand-back — timeplace-days (day pages, /today, "On this day", timeline)
 
+## Second run — in progress (third builder, started 08:47 UTC)
+Done by the builder of the session that ended about 08:25 UTC (found in the tree, type check clean 08:47): **A12-05**
+on the day page (`opening.ts`, request answered 07:56), **A9c-08** day/today/home block switched to the small files
+with a fallback (`dayData.ts`, marked `partly` 08:16), **A3a-24** the period page (`PeriodPage.tsx`, `period.ts`, flow
+audit-period; marked `fixed` 08:30).
+In progress now: design-ui's request A9d-11 / A9d-06 / A9d-18 (TodayPage year tiles → `<Stat size="sm" to>`, small caps
+→ `.label`, lane chips → `<LegendToggle>`); then design-css's A9b-18 (timeline canvas in forced colours); then the
+timeline's switch to `timeline.json` (A9c-08, left item 2).
+
 **Finished, 6 Dec 2026 07:19 UTC (second builder, started 05:50 UTC).** The first builder was stopped at 05:36 UTC by
 a usage limit; its edits are in commit 22a5f58 (DayPage, TodayPage, OnThisDay, TimelinePage, shared.tsx, two lines of
 src/lib/store.ts; it marked no finding). All 25 findings of the package now have a status line
