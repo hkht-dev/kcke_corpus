@@ -353,6 +353,51 @@ export default [
     },
   },
   {
+    id: "4.3-network-letters", rows: ["4.3"], title: "Network, second kind of tie: “were written to together” draws ties from letters addressed to two people, and the number beside a partner lists exactly those letters",
+    async run(t) {
+      const { page } = t;
+      const net = peopleNet(t);
+      const letters = t.index("public/index/letters.json") ?? [];
+      if (!letters.length) throw new SkipFlow("no letters.json");
+      // the heaviest pair from the index: people with three letters or more (always in the network), counted per letter
+      const ok = new Set(net.nodes.filter((n) => n.letters >= 3).map((n) => n.id));
+      const pairs = new Map();
+      for (const l of letters) {
+        const to = [...new Set(l.toSlugs?.length ? l.toSlugs : [l.toSlug])].filter((s) => ok.has(s)).sort();
+        for (let i = 0; i < to.length; i++) for (let j = i + 1; j < to.length; j++) { const k = `${to[i]}|${to[j]}`; pairs.set(k, (pairs.get(k) ?? 0) + 1); }
+      }
+      const top = [...pairs.entries()].sort((x, y) => y[1] - x[1])[0];
+      if (!top || top[1] < 2) throw new SkipFlow("no two people written to together twice");
+      const [a, b] = top[0].split("|");
+      const nameOf = new Map(net.nodes.map((n) => [n.id, n.name]));
+      await t.go(`/people/network?p=${encodeURIComponent(a)}`, { wait: "#net-by", timeout: 30_000 });
+      await panelHead(page, nameOf.get(a));
+      t.step("choose “were written to together”");
+      await page.selectOption("#net-by", "letters");
+      await page.waitForURL((u) => new URL(u).searchParams.get("by") === "letters");
+      t.expect((await page.locator("#net-w option").allInnerTexts()).every((o) => /letters$/.test(o)), "the threshold counts letters", "", NET);
+      t.step(`the number beside ${b}`);
+      const count = page.locator("main aside li button[aria-label^='List the'][aria-label$='letters addressed to both']").first();
+      await count.waitFor({ timeout: 30_000 });
+      const label = (await count.getAttribute("aria-label")) ?? "";
+      const n = num(label.match(/^List the ([\d,]+) letters?/)?.[1]);
+      t.expect(n === top[1], `the first partner's number is the ${nf(top[1])} letters addressed to ${a} and ${b}`, label, "src/features/network/lib.ts");
+      await count.click();
+      await until(async () => (await page.locator("main aside h2").first().innerText()).includes(" and "), "the letters the two share");
+      // the first partner is b, or one with as many letters
+      const w = new URL(page.url()).searchParams.get("with") ?? "";
+      t.expect(pairs.get([a, w].sort().join("|")) === n, "the second person in the address, written to together with the first as often as the number said", here(page), NET);
+      const ids = await page.locator("main aside ul a[href^='/letters/']").evaluateAll((as) => as.map((a) => decodeURIComponent((a.getAttribute("href") ?? "").split("/")[2]?.split(/[?#]/)[0] ?? "")));
+      t.expect(ids.length === n, `${nf(n)} letters listed, as the number said`, ids.length, NET);
+      const byId = new Map(letters.map((l) => [l.id, l]));
+      const bad = ids.filter((id) => { const l = byId.get(id); const to = l ? (l.toSlugs?.length ? l.toSlugs : [l.toSlug]) : []; return !(to.includes(a) && to.includes(w)); });
+      t.expect(bad.length === 0 && new Set(ids).size === ids.length, "every letter listed once and addressed to both", bad.slice(0, 3).join(", "), "src/features/network/lib.ts");
+      t.step("back to “spoke together”");
+      await page.selectOption("#net-by", "talks");
+      await page.waitForURL((u) => !new URL(u).searchParams.has("by") && !new URL(u).searchParams.has("with"));
+    },
+  },
+  {
     id: "4.3-network-names", rows: ["4.3"], title: "One name, “Network”, for the page (heading, tab, breadcrumb, constellation button); no name in the table of recipients is cut",
     async run(t) {
       const { page } = t;

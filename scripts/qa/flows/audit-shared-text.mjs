@@ -349,13 +349,23 @@ export default [
       await page.locator("main h1").first().waitFor();
       const all = await label();
       t.expect(/all years/.test(all), "the lens off at the start", all, STORE);
-      await page.evaluate(() => window.scrollTo(0, 600)); await page.waitForTimeout(300);
-      const y0 = await page.evaluate(() => Math.round(window.scrollY));
       t.step("/lectures: choose a year, Apply; then another year, Apply");
       const first = await choose(1 / 3);
       const second = await choose(2 / 3);
       const s2 = await stored();
       t.expect(first !== second && !!s2?.from, "two different periods chosen", `${first} / ${second}`, STORE);
+      if (t.mobile) {
+        t.step("phone: open the panel, pick a year, press Back — the panel closes, the period stays");
+        const len = await page.evaluate(() => history.length);
+        await chip().click(); await panel.waitFor();
+        await panel.locator('[aria-label^="Single years"] button').first().click();
+        await back();
+        await until(async () => (await panel.count()) === 0, "Back to close the lens panel");
+        t.expect((await label()) === second, `the period still “${second}”`, await label(), STORE);
+        t.expect(await page.evaluate((l) => history.length === l + 1, len), "the panel's own entry left behind as forward history only", String(await page.evaluate(() => history.length)), STORE);
+      }
+      await page.evaluate(() => window.scrollTo(0, 600)); await page.waitForTimeout(400);
+      const y0 = await page.evaluate(() => Math.round(window.scrollY));
       t.step("Back: the first period again, on the same page");
       await back();
       await until(async () => (await label()) === first, `the chip to read “${first}” after Back`).catch(async () => t.expect(false, `the chip to read “${first}” after Back`, await label(), STORE));
