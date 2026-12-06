@@ -240,6 +240,26 @@ function bestStanza(d: PagefindDoc): string | null {
 
 /** An excerpt as plain text (Pagefind escapes < and > of the text and wraps the matches in <mark>). */
 export const excerptText = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+/** The source's spellings of Śrīla Prabhupāda's name as a song's author ("A.C. Bhaktivedanta Swami Prabhupada"). */
+const PRABHUPADA_AS_AUTHOR = /Bhaktivedanta\s+Swami\s+Prabhup[aā]da/i;
+const reEsc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/**
+ * A hit's excerpt as the site shows it. A song's record carries its author line as the source spells it, and Pagefind
+ * takes it into excerpts ("Haiya Ekatra. A.C. Bhaktivedanta Swami Prabhupada. Gitar Gan. ei sthāne…"); where the site
+ * speaks of the author it says Śrīla Prabhupāda (songs' authorName, the hit's own author line), so the excerpt does
+ * too — marked when a word of the name was what was searched. Everything else is shown as indexed.
+ */
+export function siteExcerpt(d: PagefindDoc): string {
+  const html = d.excerpt ?? "";
+  const a = d.meta.author?.trim();
+  if (!a || !PRABHUPADA_AS_AUTHOR.test(a) || kindOf(d) !== "Song") return html;
+  const words = a.split(/\s+/).map((w) => `(?:<mark>)?${reEsc(w)}(?:</mark>)?`);
+  const gap = "(?:\\s|</?mark>)+";
+  // the whole name, or (where the excerpt ends inside it) its first two words or more up to the end
+  const alts = words.map((_, i) => words.slice(0, words.length - i).join(gap) + (i ? "(?=\\s*$)" : "")).slice(0, Math.max(1, words.length - 1));
+  return html.replace(new RegExp(alts.join("|"), "i"), (m) => (m.includes("<mark>") ? "<mark>Śrīla Prabhupāda</mark>" : "Śrīla Prabhupāda"));
+}
+
 /**
  * The words a link carries so that the reading page opens at the passage and marks it (src/features/sem/arrive.ts):
  * from a few words before the first match on. An excerpt without a match (a list browsed without words) carries none.
@@ -325,11 +345,11 @@ export const bestOfEachKind = (hits: PagefindHit[], index: KindIndex, kinds: Kin
 /* ------------------------------------------------------------------ kinds & labels */
 /** One colour per collection (verses, talks, letters, books, songs): the badge and the dot carry it, nothing else on a card. */
 export const KIND_META: Record<Kind, { label: string; plural: string; text: string; badge: string; dot: string }> = {
-  Verse: { label: "Verse", plural: "Verses", text: "text-verses", badge: "bg-verses/15 text-verses border-verses/30", dot: "bg-verses" },
-  Talk: { label: "Talk", plural: "Talks", text: "text-lectures", badge: "bg-lectures/15 text-lectures border-lectures/30", dot: "bg-lectures" },
-  Letter: { label: "Letter", plural: "Letters", text: "text-letters", badge: "bg-letters/15 text-letters border-letters/30", dot: "bg-letters" },
-  Book: { label: "Book", plural: "Books", text: "text-books", badge: "bg-books/15 text-books border-books/30", dot: "bg-books" },
-  Song: { label: "Song", plural: "Songs", text: "text-songs", badge: "bg-songs/15 text-songs border-songs/30", dot: "bg-songs" },
+  Verse: { label: "Verse", plural: "Verses", text: "text-verses", badge: "bg-verses/10 text-verses border-verses/30", dot: "bg-verses" },
+  Talk: { label: "Talk", plural: "Talks", text: "text-lectures", badge: "bg-lectures/10 text-lectures border-lectures/30", dot: "bg-lectures" },
+  Letter: { label: "Letter", plural: "Letters", text: "text-letters", badge: "bg-letters/10 text-letters border-letters/30", dot: "bg-letters" },
+  Book: { label: "Book", plural: "Books", text: "text-books", badge: "bg-books/10 text-books border-books/30", dot: "bg-books" },
+  Song: { label: "Song", plural: "Songs", text: "text-songs", badge: "bg-songs/10 text-songs border-songs/30", dot: "bg-songs" },
 };
 /** "song", "SONG", "Songs" → "Song" (URL parameters are forgiving); null for anything that is not a kind. */
 export const asKind = (v: string): Kind | null => KINDS.find((k) => k.toLowerCase() === v.trim().toLowerCase().replace(/s$/, "")) ?? null;

@@ -31,7 +31,7 @@ import { withMark } from "@/features/sem/arrive";
 import type { Excerpt, SemKind } from "@/features/sem/core";
 import type { UnitInfo } from "@/features/sem/engine";
 import {
-  COLLECTION_LABEL, FACET_TITLE, KINDS, KIND_META, SearchIndexMissing, asKind, exactTitleFirst, facetLabel, hitHref, inTurn, kindOf, loadPagefind, recordsOfKind, searchWords,
+  COLLECTION_LABEL, FACET_TITLE, KINDS, KIND_META, SearchIndexMissing, asKind, exactTitleFirst, facetLabel, hitHref, inTurn, kindOf, loadPagefind, recordsOfKind, searchWords, siteExcerpt,
   type Kind, type PagefindDoc, type PagefindHit,
 } from "./pagefind";
 import { FACETS, UNDATED, datedIn, emptySelection, loadTable, tableInMemory, type Facet, type FacetCounts, type Period, type SearchTable, type Selection } from "./table";
@@ -825,7 +825,7 @@ function KindTabs({ value, counts, all, onPick, dateSorted, meaning, pending }: 
             {k ? KIND_META[k].plural : "All"}
             {pending
               ? <span aria-hidden data-count-pending className="skeleton h-2 w-6 rounded-full" />
-              : n !== undefined && <span className="text-xs tabular-nums text-faint" data-tab-count={n}>{nf(n)}</span>}
+              : n !== undefined && <span className={cn("text-xs tabular-nums", on ? "text-muted" : "text-faint")} data-tab-count={n}>{nf(n)}</span>}
           </button>
         );
       })}
@@ -950,8 +950,8 @@ function ResultCard({ doc, why, passages, scope, open, onToggle, onOpen }: {
           </div>
         )}
         {doc.excerpt && (
-          <p lang={translitLang(doc.excerpt)} className="measure mt-2.5 font-serif text-[calc(1.02rem*var(--reading-scale,1))] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-ink"
-            dangerouslySetInnerHTML={{ __html: `…${withLang(doc.excerpt, kind)}…` }} />
+          <p lang={translitLang(siteExcerpt(doc))} className="measure mt-2.5 font-serif text-[calc(1.02rem*var(--reading-scale,1))] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-ink"
+            dangerouslySetInnerHTML={{ __html: `…${withLang(siteExcerpt(doc), kind)}…` }} />
         )}
       </Link>
       {why && <Why why={why} />}

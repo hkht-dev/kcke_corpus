@@ -80,6 +80,8 @@ export default [
       t.step("Select a sentence of the translation and highlight it");
       const tr = await select(page, "main section[aria-label='Translation']", { minLen: 30, len: 40 });
       await bar.waitFor({ timeout: 6000 });
+      // the study-note toolbar fades out for up to 0.18 s (highlights' presence.ts): wait for the translation's own one
+      await bar.getByRole("button", { name: "Share as a quote card" }).waitFor({ timeout: 6000 }).catch(() => {});
       t.expect((await bar.getByRole("button", { name: "Share as a quote card" }).count()) === 1, "the translation can be shared as a quote card", "no share button", TOOLBAR);
       await bar.getByRole("button", { name: /Highlight in/ }).nth(1).click();
       await t.go("/me/highlights");

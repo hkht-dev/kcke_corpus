@@ -206,6 +206,31 @@ export default [
     },
   },
   {
+    id: "audit-search-dict-word", rows: ["6.1", "5.3"], title: "A word typed as Sanskrit (with its diacritics) shows its dictionary entry above the text hits; an English word fetches no dictionary file (A10b-39)",
+    async run(t) {
+      const { page } = t;
+      const dict = t.index("public/index/dict/index.json");
+      const hit = (dict?.top ?? []).find(([w]) => w.length >= 4 && /^[^\s']+$/.test(w) && /[āīūṛṅñṭḍṇśṣṁḥ]/.test(w));
+      if (!hit) throw new SkipFlow("no dictionary word with diacritics in public/index/dict/index.json");
+      const [word, n] = hit;
+      const dictFiles = [];
+      page.on("request", (r) => { if (/\/index\/dict\//.test(r.url())) dictFiles.push(r.url()); });
+      await search(t, word);
+      const entry = page.locator("main [data-dict-word] a[data-dict-entry]");
+      await entry.waitFor({ timeout: 30_000 });
+      const href = await entry.getAttribute("href");
+      t.expect(href === `/dictionary/${encodeURIComponent(word)}`, `a link to the word's page /dictionary/${word}`, href, PAGE);
+      const text = await entry.innerText();
+      t.expect(text.includes(word) && /Given in [\d,]+ verses?/.test(text), `the word and the number of verses (${n} uses in the index)`, text.replace(/\s+/g, " "), PAGE);
+      const box = await page.locator("main [data-dict-word]").boundingBox(), first = await page.locator(HIT).first().boundingBox();
+      t.expect(box && first && box.y < first.y, "the entry above the text hits", `entry at ${box?.y}, first hit at ${first?.y}`, PAGE);
+      dictFiles.length = 0;
+      await search(t, "surrender");
+      await sleep(800);
+      t.expect((await page.locator("main [data-dict-word]").count()) === 0 && dictFiles.length === 0, "no dictionary entry and no dictionary file for an English word", dictFiles.join(" ") || "an entry shown", PAGE);
+    },
+  },
+  {
     id: "audit-search-filters", rows: ["6.1"], desktop: true, title: "Place filter; several years at once, each with its number (A4a-33, A4a-21)",
     async run(t) {
       const { page } = t;
