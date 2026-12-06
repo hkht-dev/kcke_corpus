@@ -375,7 +375,8 @@ export default [
       t.step("choose “were written to together”");
       await page.selectOption("#net-by", "letters");
       await page.waitForURL((u) => new URL(u).searchParams.get("by") === "letters");
-      t.expect((await page.locator("#net-w option").allInnerTexts()).every((o) => /letters$/.test(o)), "the threshold counts letters", "", NET);
+      const opts = () => page.locator("#net-w option").evaluateAll((os) => os.map((o) => o.textContent ?? ""));
+      await until(async () => (await opts()).every((o) => /letters$/.test(o)), "the threshold counts letters").catch(async () => t.expect(false, "the threshold counts letters", (await opts()).join(" / "), NET));
       t.step(`the number beside ${b}`);
       const count = page.locator("main aside li button[aria-label^='List the'][aria-label$='letters addressed to both']").first();
       await count.waitFor({ timeout: 30_000 });

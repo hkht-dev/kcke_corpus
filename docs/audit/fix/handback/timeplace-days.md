@@ -1,18 +1,32 @@
 # Hand-back — timeplace-days (day pages, /today, "On this day", timeline)
 
-## Second run — in progress (third builder, started 08:47 UTC)
-Done by the builder of the session that ended about 08:25 UTC (found in the tree, type check clean 08:47): **A12-05**
-on the day page (`opening.ts`, request answered 07:56), **A9c-08** day/today/home block switched to the small files
-with a fallback (`dayData.ts`, marked `partly` 08:16), **A3a-24** the period page (`PeriodPage.tsx`, `period.ts`, flow
-audit-period; marked `fixed` 08:30).
-In progress now: design-ui's request A9d-11 / A9d-06 / A9d-18 (TodayPage year tiles → `<Stat size="sm" to>`, small caps
-→ `.label`, lane chips → `<LegendToggle>`); then design-css's A9b-18 (timeline canvas in forced colours); then the
-timeline's switch to `timeline.json` (A9c-08, left item 2).
-
-**Finished, 6 Dec 2026 07:19 UTC (second builder, started 05:50 UTC).** The first builder was stopped at 05:36 UTC by
-a usage limit; its edits are in commit 22a5f58 (DayPage, TodayPage, OnThisDay, TimelinePage, shared.tsx, two lines of
-src/lib/store.ts; it marked no finding). All 25 findings of the package now have a status line
-(`python3 scripts/audit/slice.py timeplace-days`): **20 fixed, 3 partly, 2 deferred** — nothing open.
+## Second run — finished 09:15 UTC (builders of two sessions: the first to about 08:25 UTC, the second from 08:47 UTC)
+Status of the package: **21 fixed, 4 partly** (A3b-18, A3b-28, A3b-31 as below; A9c-08), nothing open.
+- **A12-05** (talks-text's finding, done for them; request answered 07:56): the day page's talk card quotes only
+  paragraphs under Śrīla Prabhupāda's own mark in the transcript (`parseTalk`), in `src/features/timeplace/opening.ts`;
+  nothing here reads `speaker_turns` any more. Checked over all 3,854 talks (20 cards had quoted another speaker).
+- **A3a-24 fixed** — the period page `/period/:range` (`PeriodPage.tsx`, `period.ts`; flow audit-period; smoke route).
+- **A9c-08 partly** — every page of this package reads the small files once `manifest.json` says `"timeFiles": 1`, the
+  complete lists until then or when a file fails: /day, /today, home block, /period (`dayData.ts`, first session);
+  **/timeline (this session)**: `useTimelineRecords()` reads `timeline.json` + `counts.json`; each row is a stand-in
+  record; a record's full row comes from its year file only when a list row, a tooltip/keyboard line (conversations,
+  other talks) or a download needs it; the rows "Not on the axis" only near the screen. Cold /timeline ≈ 187 KB gzip
+  instead of ≈ 594. Checked against a fixture of the agreed shapes (scratch script, written from public/index):
+  text, counts, list rows, spoken line and CSV identical on both paths, 0 console errors. Left: the generator port
+  (index-b's `time_files()` is not yet in `scripts/build_index.py`), and other owners' pages.
+- **Requests**: design-ui A9d-11 / A9d-06 / A9d-18 — done (the /today years are card titles `.h-card`, not tiles; the
+  home block's year now ink; no hand-written uppercase left; lane chips are `<LegendToggle>`); answered in the file.
+  design-css A9b-18 — done: the timeline canvas (and the globe, same hook) takes the system colours under forced
+  colours (`readColors()` in shared.tsx, re-read on change); answered in the file.
+- Checked: production builds served on :5500 (lists) and :5501 (same build + the fixture); Playwright probes in
+  `/tmp/claude-0/s/494554464780/scratchpad/b/timeplace-days/probes/`; flows 3.1-timeline, 3.2-lens, 3.5-day,
+  3.5-day-edges, 3.6-today, audit-timeline-partial, audit-timeline-types, audit-period, audit-day-recording,
+  audit-today-md 10/10 on both paths, timeline flows 4/4 `--mobile` on the files path; smoke /timeline, /today dark and
+  light 4/4 on the files path; forced colours light/dark measured on the canvas; `tsc` no error in the folder (09:14).
+- Not checked: the files path on the real generator output (not generated yet — the fixture follows the agreed
+  shapes and gives index-b's counts); no behaviour test for the files path (the release build has no small files).
+- Next: A "Questions" link in `TalkRow` (A3b-18); when the real files exist, re-run the probe
+  `probes/tl.cjs` against them.
 
 ## The first builder's unfinished step — judged sound, finished
 "A single item on the timeline is named for what it is (tooltip, keyboard, download), and sums are called records":

@@ -113,6 +113,7 @@ function Contents({ book }: { book: string }) {
   const all = useMemo(() => (toc?.groups ?? []).flatMap((g) => g.divisions), [toc]);
   const max = useMemo(() => Math.max(0, ...all.map((d) => d.cites)), [all]);
   const scale = useMemo(() => heatScale(max), [max]);
+  const phone = usePhone();
   const totals = useMemo(() => all.reduce((s, d) => ({ v: s.v + d.count, w: s.w + d.words, c: s.c + d.cites }), { v: 0, w: 0, c: 0 }), [all]);
 
   if (q.isLoading) return <PageSkeleton label="Opening the contents…" />;

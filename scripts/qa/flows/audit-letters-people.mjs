@@ -400,7 +400,7 @@ export default [
     },
   },
   {
-    id: "audit-letters-passage", rows: ["11.6", "14.1"],
+    id: "audit-letters-passage", rows: ["11.6", "14.6"],
     title: "A13-24 / kg-panel — a passage a study note quotes (#b3: the file's 3rd paragraph, #ps: its postscript) opens the letter there and marks it; every passage of every letter is found",
     async run(t) {
       const { page } = t;

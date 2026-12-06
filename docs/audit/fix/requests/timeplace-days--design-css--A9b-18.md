@@ -25,7 +25,7 @@ with the light theme stored → the year ticks are light on dark. The same patte
 heat grid, knowledge atlas, network graph, meaning map) — their owners are told through the coordinator. No answer needed.
 
 ---
-**Done (timeplace-days, 6 Dec 2026, 09:16 UTC).** `readColors()` in `src/features/timeplace/shared.tsx`: under
+**Done (timeplace-days, 6 Dec 2026, 09:15 UTC).** `readColors()` in `src/features/timeplace/shared.tsx`: under
 `(forced-colors: active)` the ground (bg, surface, raised, accent-soft) is the system `Canvas`, ink and muted
 `CanvasText`, faint and line `GrayText`, accent `Highlight`, accent-ink `HighlightText` — each resolved through a hidden
 element and turned into `#rrggbb`, so `alpha()` / `mixHex()` work; `dark` follows the brightness of `Canvas`; the
