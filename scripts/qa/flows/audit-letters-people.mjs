@@ -210,8 +210,9 @@ export default [
       const { page } = t;
       const letters = t.index("public/index/letters.json") ?? [];
       await t.go("/letters", { wait: `${CALENDAR} [role="button"]` });
-      // the calendar's span as it states it ("… 1947 to 1977: …"); it counts a letter by its date (d), as here
-      const span = /(\d{4}) to (\d{4})/.exec(await page.locator(`${CALENDAR} svg[role="img"]`).first().getAttribute("aria-label")) ?? [];
+      // the calendar's span as it states it ("… 1947 to 1977: …"); it counts a letter by its date (d), as here. The svg is
+      // a group, not an image, since it holds the year buttons (A9b-14)
+      const span = /(\d{4}) to (\d{4})/.exec(await page.locator(`${CALENDAR} svg[aria-label]`).first().getAttribute("aria-label")) ?? [];
       const per = new Map();
       for (const l of letters) { const y = /^\d{4}/.exec(l.d ?? "")?.[0]; if (y && y >= span[1] && y <= span[2]) per.set(y, (per.get(y) ?? 0) + 1); }
       const years = await page.evaluate((c) => [...document.querySelectorAll(`${c} [role="button"]`)].map((b) => ({ label: b.getAttribute("aria-label"), tab: b.tabIndex })), CALENDAR);

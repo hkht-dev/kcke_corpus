@@ -37,3 +37,7 @@ here is enough. Nothing on my side depends on it.
   (`=== HINDI TRANSCRIPTION ===`, `HINDI TRANSLATION` and their variants: 30 places) is a small heading without its
   "=" signs, and what follows it starts with no speaker marked. Checked word for word over every talk by
   `scripts/qa/fidelity/talks.mjs` (talks-text).
+- 07:30 — **talks-text:** one more place of the marker line: in 720114_CONV_JAIPUR_S08 the text runs on after
+  "==== Hindi Transcription ====" on the same line; the talk page now sets that heading apart as well (`clean()` in
+  `lib.ts`), so no "====" is left on any talk page (the proof checks every page for "*", "##", "===", "[[", "]]", tags
+  and wiki switches).

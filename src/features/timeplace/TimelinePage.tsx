@@ -835,7 +835,7 @@ export default function TimelinePage() {
           <div className="card overflow-hidden p-3 sm:p-4">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <div className="min-w-0 flex-1 basis-full sm:basis-0">
-                <h2 className="font-display text-xl font-semibold tabular-nums text-ink sm:text-2xl">{fmtRange(fromIso, toIso)}</h2>
+                <h2 className="h-section tabular-nums">{fmtRange(fromIso, toIso)}</h2>
                 <div className="text-xs text-muted tabular-nums">
                   {countWords} · {nf(spanDays)} {spanDays === 1 ? "day" : "days"} · {mode === "bars" ? `each bar counts ${binLabel(binDaysFor(pxDayNow || 0.1))}` : mode === "dots" ? "each dot is one record" : "each label is one record"}
                   {/* a record dated to a month or a year only has no day on the axis: the count above cannot hold it, so it is named here */}
@@ -943,7 +943,7 @@ export default function TimelinePage() {
 
           {(looseHere.length > 0 || (isFullRange && loose.undatedLetters + loose.undatedTalks > 0)) && (
             <section id="not-on-the-axis" className="card mt-4 scroll-mt-24 p-4" aria-label="Records without a full date">
-              <h2 className="font-display text-lg font-semibold text-ink">Not on the axis{looseHere.length > 0 && <span className="ml-2 text-sm font-normal tabular-nums text-muted">{nf(looseHere.length)} dated to a month or a year only</span>}</h2>
+              <h2 className="h-card">Not on the axis{looseHere.length > 0 && <span className="ml-2 text-sm font-normal tabular-nums text-muted">{nf(looseHere.length)} dated to a month or a year only</span>}</h2>
               <p className="mt-1 text-xs text-muted">The axis holds records with a full date. {looseHere.length > 0 ? `Where the source gives only a month or a year, the record is listed here whenever that period is in view.` : "No record dated to a month or a year only falls in this view."}</p>
               {looseHere.length > 0 && (
                 <ul className="mt-2 grid grid-cols-1 gap-x-4 sm:grid-cols-2">
@@ -962,7 +962,7 @@ export default function TimelinePage() {
 
           <section className="mt-8" aria-label="Items in the selected period">
             <div className="mb-3 flex flex-wrap items-center gap-2">
-              <h2 className="mr-2 font-display text-2xl font-semibold text-ink"><span className="tabular-nums">{nf(feed.list.length)}</span> <span className="text-muted">in view</span></h2>
+              <h2 className="mr-2 h-section"><span className="tabular-nums">{nf(feed.list.length)}</span> <span className="text-muted">in view</span></h2>
               {/* on a phone the lane chips are one row that scrolls sideways (design rule R12); from sm up the wrapper makes no box and the row is as before */}
               <div className="flex items-center gap-2 max-sm:-m-1 max-sm:w-[calc(100%+0.5rem)] max-sm:overflow-x-auto max-sm:p-1 max-sm:[scrollbar-width:none] max-sm:*:shrink-0 max-sm:*:whitespace-nowrap max-sm:[&::-webkit-scrollbar]:hidden sm:contents">
               {LANES.map((l, i) => (

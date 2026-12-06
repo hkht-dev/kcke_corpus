@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
 import * as d3 from "d3";
 import { useDictIndex } from "@/lib/data";
@@ -48,6 +48,18 @@ export default function WordsPage() {
   }, [words, width, H]);
   const list = ranked.slice(0, 30);
   const listMax = list[0]?.[1] ?? 1;
+  // One Tab stop for the whole picture (roving focus): the arrow keys move from word to word, most frequent first,
+  // Home and End to the first and the last, Enter opens the word; each word is named as the focus reaches it.
+  const [cur, setCur] = useState(0);
+  const marks = useRef<(HTMLAnchorElement | null)[]>([]);
+  const at = Math.min(cur, Math.max(0, leaves.length - 1));
+  const onKey = (e: KeyboardEvent) => {
+    const last = leaves.length - 1;
+    const i = e.key === "ArrowRight" || e.key === "ArrowDown" ? Math.min(last, at + 1) : e.key === "ArrowLeft" || e.key === "ArrowUp" ? Math.max(0, at - 1) : e.key === "Home" ? 0 : e.key === "End" ? last : null;
+    if (i == null) return;
+    e.preventDefault();
+    setCur(i); marks.current[i]?.focus();
+  };
   const tipOf = (w: string, n: number | undefined) => <><TipTitle><span className="font-serif italic">{w}</span></TipTitle><TipRow color={pal.verses} label="Occurrences" value={nf(n)} /><TipHint>Open the dictionary entry</TipHint></>;
 
   return (
@@ -68,13 +80,14 @@ export default function WordsPage() {
               )}</ViewFoot>}>
             <div ref={ref} className="w-full">
               {width > 0 && (
-                <svg width={width} height={H} role="group" aria-label={`Bubble chart of the ${nf(words.length)} most frequent words${lean ? ", without pronouns and particles" : ""}`} className="block">
-                  {leaves.map((l) => {
+                <svg width={width} height={H} role="group" onKeyDown={onKey}
+                  aria-label={`Bubble chart of the ${nf(words.length)} most frequent words${lean ? ", without pronouns and particles" : ""}. One stop for the keyboard: the arrow keys move from word to word, most frequent first; Enter opens the word.`} className="block">
+                  {leaves.map((l, i) => {
                     const w = l.data.w ?? "", fs = Math.min(22, l.r * 0.8, (l.r * 2 - 8) / (Math.max(2, [...w].length) * 0.56)), fits = fs >= 11;
                     return (
-                      <Link key={w} to={to.word(w)} aria-label={`${w}, ${nf(l.data.n)} occurrences`} className="group/w outline-none"
+                      <Link key={w} to={to.word(w)} ref={(el) => { marks.current[i] = el; }} tabIndex={i === at ? 0 : -1} aria-label={`${w}, ${nf(l.data.n)} occurrences, ${i + 1} of ${nf(leaves.length)}`} className="group/w outline-none"
                         onPointerMove={(e) => { setHot(w); show(e, tipOf(w, l.data.n)); }} onPointerLeave={() => { setHot(null); hide(); }}
-                        onFocus={(e) => { setHot(w); if (!fits) show(focusPoint(e.currentTarget), tipOf(w, l.data.n)); }} onBlur={() => { setHot(null); hide(); }}>
+                        onFocus={(e) => { setCur(i); setHot(w); if (!fits) show(focusPoint(e.currentTarget), tipOf(w, l.data.n)); }} onBlur={() => { setHot(null); hide(); }}>
                         {/* the circle that has the keyboard focus wears a ring of the focus colour, not only a deeper tint */}
                         <circle cx={l.x} cy={l.y} r={l.r} fill={pal.verses} fillOpacity={hot === w ? 0.38 : 0.16} stroke={pal.verses} strokeOpacity={hot === w ? 0.95 : 0.4} style={{ transition: "fill-opacity 160ms, stroke-opacity 160ms" }}
                           className="group-focus-visible/w:[stroke-opacity:1] group-focus-visible/w:[stroke-width:3] group-focus-visible/w:[stroke:var(--ring)]" />

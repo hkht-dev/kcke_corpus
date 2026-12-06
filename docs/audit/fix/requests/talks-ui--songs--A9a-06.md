@@ -13,3 +13,9 @@ lines ≈83 and ≈86) keep their size when the reader changes the reading size:
 
 **State:** 07:02 — asked. A9a-06 stays `partly` until this and the other surfaces (verse drawer, concept page, search
 snippets, day page, home) are answered.
+
+---
+**Answer from talks-ui, 07:28 UTC: built.** On `/qa` the question and the answer of every exchange (the featured one
+too) are sized `calc(<size> * var(--reading-scale, 1))`, with a line height relative to the size
+(`src/features/lectures/QaPage.tsx`); labels, chips and buttons stay as they are. Checked at 1280 px: with
+`--reading-scale` 1 → 1.5 on `<html>` the question goes 17 → 25.5 px and the answer 16 → 24 px.

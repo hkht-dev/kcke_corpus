@@ -20,9 +20,10 @@ export type Sort = "date" | "-date";
 export interface Filters {
   y: number | null; type: string | null; cat: CatGroup | null; tag: string | null; who: string | null; ans: 0 | 1 | null;
   q: string; sort: Sort;
+  /** the questions of one talk (its id; a talk page links here: talks-ui's request A10b-08) */ talk: string | null;
 }
-export type FilterKey = "y" | "type" | "cat" | "tag" | "who" | "ans" | "q";
-export const FILTER_KEYS: FilterKey[] = ["y", "type", "cat", "tag", "who", "ans", "q"];
+export type FilterKey = "y" | "type" | "cat" | "tag" | "who" | "ans" | "q" | "talk";
+export const FILTER_KEYS: FilterKey[] = ["y", "type", "cat", "tag", "who", "ans", "q", "talk"];
 
 export function readFilters(sp: URLSearchParams): Filters {
   const y = Number(sp.get("y")), cat = sp.get("cat"), ans = sp.get("ans");
@@ -35,9 +36,10 @@ export function readFilters(sp: URLSearchParams): Filters {
     ans: ans === "1" ? 1 : ans === "0" ? 0 : null,
     q: sp.get("q") ?? "",
     sort: sp.get("sort") === "-date" ? "-date" : "date",
+    talk: sp.get("talk") || null,
   };
 }
-export const anyFilter = (f: Filters) => f.y != null || !!f.type || !!f.cat || !!f.tag || !!f.who || f.ans != null || !!f.q.trim();
+export const anyFilter = (f: Filters) => f.y != null || !!f.type || !!f.cat || !!f.tag || !!f.who || f.ans != null || !!f.q.trim() || !!f.talk;
 
 /* ------------------------------------------------------------------ labels */
 export const kindOfTalkLabel = (g: CatGroup) => (g === "other" ? "Other occasions" : catLabel(g));
@@ -264,6 +266,7 @@ export function countAtlas(t: Table, index: KgAskedIndex, facets: Facets | null,
   // a person the data does not know matches nothing (-4)
   const fw = !f.who ? NONE : f.who === UNNAMED ? -1 : f.who === UNRECORDED ? -2 : f.who === OWN ? -3 : facets ? facets.slugIndex.get(f.who) ?? -4 : NONE;
   const pending = !facets && !!(f.type || f.who);
+  const ftalk = f.talk;
 
   const { year, ans, rows } = t, catOf = t.cat;
   const out = new Int32Array(t.n);
@@ -272,6 +275,7 @@ export function countAtlas(t: Table, index: KgAskedIndex, facets: Facets | null,
     if (mask && !mask[i]) continue;
     inLens++;
     if (hay) { const h = hay[i]; let ok = true; for (const tok of tokens) if (!h.includes(tok)) { ok = false; break; } if (!ok) continue; }
+    if (ftalk && rows[i][3] !== ftalk) continue;   // one talk: every figure is of its questions
     let m = 0;
     if (fy != null && year[i] !== fy) m |= Y;
     if (fa != null && ans[i] !== fa) m |= A;

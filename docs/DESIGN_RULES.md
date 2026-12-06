@@ -38,11 +38,14 @@ R1–R12). Whoever adds or changes a page follows these; a rule is changed here 
 - **R6 buttons.** `.btn` (+ `btn-sm`, `btn-lg`). The primary action is `btn btn-primary` — ONE per view. Hand-made
   `bg-accent …` buttons go (list in D6). A row of equal actions ("Try it" ×28) is `btn btn-sm`, not primary.
 - **R7 selected state.** One look for "this option among its peers": the `.tab` look (accent text on `--accent-soft`).
-  Solid accent is for the primary button only.
+  Solid accent is for the primary button only. `Tabs` and `Segmented` (ui.tsx) carry it. The one other pattern is
+  show/hide of a legend ("many of many": timeline lanes, chart series): `<LegendToggle>` — a colour dot and the name;
+  hidden = faded dot and struck-through name.
 - **R8 AI notice.** Only `<KgNotice/>` (full sentence, or compact: "AI-extracted, pending review"). No other wording.
 - **R9 measure.** Purport and prose chapter text: `.measure`. Quoted passages in cards: serif 16–17 px; the display face
   never runs beyond two lines.
-- **R10 stat tiles.** `<Stat>`; the number in ink, the collection shown by `tone`.
+- **R10 stat tiles.** `<Stat>`; the number in ink, the collection shown by `tone`. Inside a card or a list of tiles,
+  `<Stat size="sm">`; a tile that leads somewhere takes `to`.
 - **R11 charts.** Title, unit and legend; lengths on a linear scale (log only for colour, with labelled steps); no chart
   with fewer than 5 marks; no chart that only repeats the list beside it. A chart opens on its most telling state.
 - **R12 phones.** Standalone controls at least 44 px; text at least 12 px (chart ticks may be 11); toolbars take one row.

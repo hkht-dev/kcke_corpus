@@ -414,6 +414,20 @@ function parseSongText(text) {
 }
 /** Latin part of "Name · देवनागरी (attributed)". */
 const latinName = (a) => oneLine(String(a ?? "").replace(/\s*\(attributed\)\s*$/i, "").split(" · ").filter((p) => !/[\u0900-\u097f]/.test(p)).join(" · "));
+/** The subtitle without the file-name prefix "Song_" (123 songs), and nothing when only the title is left: the rule of
+ *  clean_subtitle in scripts/build_songs.py, so that a hit reads as the song page does (finding A1b-28). */
+const songSubtitle = (sub, title) => {
+  const s = oneLine(sub).replace(/^Song_\s*/, "");
+  return s.length > 1 && foldStr(s).toLowerCase() !== foldStr(title).toLowerCase() ? s : "";
+};
+/** The first line of each song as the songs pages show it: `first` in public/index/songs/index.json, made by
+ *  first_lyric_line in scripts/build_songs.py (a short opening call — "hari he" — or a speaker's line is joined to the
+ *  next with " / "). build_all.py runs the songs step before this one. Without that file, or for a song it has no line
+ *  for, the first lyric line that is not in parentheses (finding A1b-28). */
+const songFirst = new Map();
+try {
+  for (const s of JSON.parse(readFileSync(path.join(ROOT, "public/index/songs/index.json"), "utf8")).songs ?? []) if (s?.id && s.first) songFirst.set(s.id, oneLine(s.first));
+} catch { log("  (no public/index/songs/index.json: the first line of a song is its first lyric line)"); }
 log("songs…");
 const songBooks = {};
 const songList = [];
@@ -433,13 +447,14 @@ const songList = [];
     const aka = [...new Set((pr.also_known_as ?? []).map(oneLine).filter((a) => a && a.toLowerCase() !== title.toLowerCase()))];
     const stanzas = parseSongText(sng.full_chapter_text);
     const lyricLines = (st) => st.lyric.map((l) => l.replace(/\s{2,}|\t+/g, " ").trim()).filter(Boolean);
-    const first = stanzas.flatMap(lyricLines).find((l) => !/^\(.*\)$/.test(l)) ?? "";
+    const first = songFirst.get(id) || (stanzas.flatMap(lyricLines).find((l) => !/^\(.*\)$/.test(l)) ?? "");
+    const sub = songSubtitle(pr.subtitle, title);
     const html = [
       `<html lang="en"><head><title>${esc(title)}</title></head><body>`,
       `<span data-pagefind-meta="kind:Song" data-pagefind-filter="kind:Song"></span>`,
       ...books.map(([bid]) => `<span data-pagefind-filter="book:${esc(bid)}"></span>`),
       `<h1 data-pagefind-weight="5">${esc(title)}</h1>`,
-      [...aka, pr.subtitle, pr.title_hi].some(Boolean) ? `<p data-pagefind-weight="3">${esc([...aka, oneLine(pr.subtitle), oneLine(pr.title_hi)].filter(Boolean).join(" · "))}</p>` : "",
+      [...aka, sub, pr.title_hi].some(Boolean) ? `<p data-pagefind-weight="3">${esc([...aka, sub, oneLine(pr.title_hi)].filter(Boolean).join(" · "))}</p>` : "",
       author ? `<p data-pagefind-weight="2" data-pagefind-meta="author" data-pagefind-filter="author">${esc(author)}</p>` : "",
       books.length ? `<p data-pagefind-weight="1.5" data-pagefind-meta="sub">${esc(books.map(([, t]) => t).join(" · "))}</p>` : "",
       first ? `<span data-pagefind-ignore data-pagefind-meta="first">${esc(first)}</span>` : "",

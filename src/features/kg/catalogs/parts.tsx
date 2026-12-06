@@ -181,11 +181,13 @@ export function CardShell({ children, className, accent }: { children: ReactNode
 export const Eyebrow = ({ children, className }: { children: ReactNode; className?: string }) => (
   <div className={cn("label flex items-center gap-1.5", className)}>{children}</div>
 );
-const SERIF_TITLE = "font-serif text-[1.0625rem] font-normal leading-snug text-ink";
+/* AI-written text is set in the sans face; the serif card style is kept for passages of the texts (R9; kg-atlas's request A5a-02) */
+const TEXT_TITLE = "font-sans text-base font-medium leading-snug text-ink";
 /** The title of a catalogue card. Design rule R9: the display face never runs beyond two lines. So a title that is a
-    sentence (a view, a question) is set in the reading serif from the start, and a name (an analogy, a process, a
-    story) keeps the display face only while it fits on two lines of its card: it is measured where it stands, at
-    every width, and changes to the serif when it would need a third line. No word is ever cut. */
+    sentence (a view, a question) is set in the text face (sans: it is AI-written, not a passage of the texts) from the
+    start, and a name (an analogy, a process, a story) keeps the display face only while it fits on two lines of its
+    card: it is measured where it stands, at every width, and changes to the text face when it would need a third line.
+    No word is ever cut. */
 export function CardTitle({ children, sentence, className }: { children: ReactNode; sentence?: boolean; className?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
   const [long, setLong] = useState(false);
@@ -199,7 +201,7 @@ export function CardTitle({ children, sentence, className }: { children: ReactNo
     ro.observe(el);
     return () => ro.disconnect();
   }, [sentence, long]);
-  return <h3 ref={ref} className={cn(sentence || long ? SERIF_TITLE : "h-card text-balance", "[overflow-wrap:anywhere]", className)}>{children}</h3>;
+  return <h3 ref={ref} className={cn(sentence || long ? TEXT_TITLE : "h-card text-balance", "[overflow-wrap:anywhere]", className)}>{children}</h3>;
 }
 export function Facet({ active, onClick, children, count, dot, title }: { active: boolean; onClick: () => void; children: ReactNode; count?: number; dot?: string; title?: string }) {
   return (

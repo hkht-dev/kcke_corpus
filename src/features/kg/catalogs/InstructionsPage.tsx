@@ -30,7 +30,7 @@ function Item({ row, last, app, onApp }: { row: Row; last: boolean; app: string;
       <div className="flex gap-3">
         <CircleCheck className="mt-0.5 size-5 shrink-0 text-accent/70" aria-hidden />
         <div className="min-w-0 flex-1">
-          <h3 className="font-serif text-[1.0625rem] leading-snug text-ink [overflow-wrap:anywhere]">{soft(it.title)}</h3>
+          <h3 className="font-sans text-base font-medium leading-snug text-ink [overflow-wrap:anywhere]">{soft(it.title)}</h3>
           <Situation text={it.text} title={it.title} className="mt-1 text-sm" />
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {apps.slice(0, 5).map((a, i) => (
@@ -58,7 +58,7 @@ export function InstructionCard({ row }: { row: Row }) {
       <div className="mt-2 flex gap-3">
         <CircleCheck className="mt-1 size-5 shrink-0 text-accent/70" aria-hidden />
         <div className="min-w-0">
-          <h3 className="font-serif text-[1.0625rem] leading-snug text-ink [overflow-wrap:anywhere]">{soft(it.title)}</h3>
+          <h3 className="font-sans text-base font-medium leading-snug text-ink [overflow-wrap:anywhere]">{soft(it.title)}</h3>
           <Situation text={it.text} title={it.title} className="mt-1.5" />
         </div>
       </div>

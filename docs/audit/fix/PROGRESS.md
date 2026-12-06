@@ -1,8 +1,8 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 07:20 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 07:25 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 371 fixed, 83 partly, 20 need the owner, 13 upstream, 35 deferred, 0 left as they are, 0 not reproduced, 208 open (439 closed, 60 %).**
+**730 findings: 382 fixed, 87 partly, 20 need the owner, 13 upstream, 36 deferred, 0 left as they are, 0 not reproduced, 192 open (451 closed, 61 %).**
 
 ## By severity
 
@@ -10,9 +10,9 @@ Written by `scripts/audit/progress.py` at 2026-12-06 07:20 UTC. Source: `docs/au
 |---|---|---|---|---|---|---|---|---|---|
 | critical | 6 | 1 | 0 | 0 | 0 | 1 | 2 | 0 | 2 |
 | high | 19 | 13 | 1 | 0 | 0 | 0 | 3 | 0 | 2 |
-| medium | 243 | 137 | 31 | 0 | 0 | 7 | 3 | 2 | 63 |
-| low | 318 | 182 | 22 | 0 | 0 | 7 | 4 | 7 | 96 |
-| upgrade ideas | 144 | 38 | 29 | 0 | 0 | 5 | 1 | 26 | 45 |
+| medium | 243 | 140 | 32 | 0 | 0 | 7 | 3 | 2 | 59 |
+| low | 318 | 190 | 24 | 0 | 0 | 7 | 4 | 8 | 85 |
+| upgrade ideas | 144 | 38 | 30 | 0 | 0 | 5 | 1 | 26 | 44 |
 
 ## By package
 
@@ -21,7 +21,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | Package | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open | Builder |
 |---|---|---|---|---|---|---|---|---|---|---|
 | talks-text | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
-| talks-ui | 19 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | at work since 06 Dec 05:52 |
+| talks-ui | 19 | 17 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | at work since 06 Dec 05:52 |
 | letters-people | 14 | 11 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
 | reader-verse | 25 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | at work since 06 Dec 05:52 |
 | reader-books | 8 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
@@ -35,7 +35,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | explore | 22 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | at work since 06 Dec 05:52 |
 | kg-panel | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
 | kg-atlas | 25 | 21 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
-| kg-catalogs | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | at work since 06 Dec 05:52 |
+| kg-catalogs | 12 | 11 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
 | kg-generator | 27 | 8 | 11 | 0 | 0 | 1 | 1 | 6 | 0 | at work since 06 Dec 05:52 |
 | index-a | 15 | 7 | 4 | 0 | 0 | 0 | 2 | 2 | 0 | at work since 06 Dec 05:52 |
 | index-b | 30 | 10 | 6 | 0 | 0 | 2 | 2 | 10 | 0 | handed back 06 Dec 07:03 |
@@ -50,8 +50,8 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | shell-header | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | at work since 06 Dec 05:53 |
 | shell-features | 22 | 20 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | at work since 06 Dec 05:53 |
 | design-css | 16 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 05:53 |
-| design-ui | 17 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 05:53 |
-| shared-text | 16 | 2 | 2 | 0 | 0 | 0 | 1 | 0 | 11 | at work since 06 Dec 05:53 |
+| design-ui | 17 | 5 | 2 | 0 | 0 | 0 | 0 | 0 | 10 | at work since 06 Dec 05:53 |
+| shared-text | 16 | 3 | 2 | 0 | 0 | 0 | 1 | 0 | 10 | at work since 06 Dec 05:53 |
 | shared-build | 16 | 9 | 4 | 0 | 0 | 1 | 2 | 0 | 0 | at work since 06 Dec 05:53 |
 | qa-smoke | 16 | 11 | 3 | 0 | 0 | 0 | 0 | 1 | 1 | at work since 06 Dec 05:53 |
 | qa-flows | 13 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:53 |
@@ -152,6 +152,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | language-x2 | language | fixed | Nothing of the dictionary or the śloka index moves when the index files arrive late. Measured with the Layout Instability API while one file at a time was held back for 1.3 s: (1) the letter row reserves the line of its counts from the first paint (LetterTabs 'counting'), and each letter is px-1 ins |
 | language-x3 | language | fixed | Page side of A1b-03 (index-a's finding): the word page and the dictionary read the new dictionary contract that src/lib/types.ts declares (DictEntry b, u, mn, f; DictWordFile), so that their figures stay exact when index-a's generator lands, and say honestly what they are based on until then. With b |
 | language-x4 | language | fixed | A word typed or addressed exactly now finds exactly that word. (1) In the dictionary box, of the words that match once diacritics, hyphens and spaces are dropped, the word typed exactly now comes first, then the same letters in another case, then the same letters with other punctuation: 'nṝṇām' list |
+| language-x5 | language | fixed | Page side of A1b-19 (search's idea, request answered): an everyday spelling finds the word or the line as the texts spell it, with search's looseKey (src/features/search/deva.ts) on both sides. Dictionary box: when nothing under the letter is written as typed, the list compares the forgiving keys —  |
 
 ## Needs the owner
 

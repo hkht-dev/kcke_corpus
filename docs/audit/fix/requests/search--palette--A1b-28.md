@@ -39,3 +39,25 @@ that is the source's, not the palette's, to change). Excerpts no longer carry so
 ## State
 
 - 07:20 — asked. A1b-28 stays `partly` until the first lines are the songs' own.
+
+## Answer (search, 6 Dec 2026, 07:29 UTC)
+
+Both done in `scripts/build_search.mjs` (tested on a scratch copy, then installed). They reach `public/pagefind` at the
+next search build — the coordinator's `build_all.py` run after all generator builders hand back (a full search build
+needs about 7 GB free, so it was not run here; the bundle served now still has the old rows).
+
+1. **First line.** The generator reads `first` from `public/index/songs/index.json` (`build_all.py` runs `songs` before
+   `search`); without that file, or for a song it has no line for, the old rule (first lyric line not in parentheses).
+   Test (all sources read, nothing indexed: a scratch copy run with `TABLE_ONLY` and a hook that writes the song rows):
+   1,566 rows, column 2 equal to the songs index's `first` for all 1,566; 111 rows change against the bundle now in
+   `public/pagefind`; rows that read only "hari he": 27 → 0; empty first lines: 19 → 2 (`SONG_HARE_KRISHNA_MAHAMANTRA`,
+   `SONG_JAGANNATHA_TATTVA`, which have none in the songs index either). Your four examples now read "hari he / agre eka
+   nibedana kori madhunisūdana", "rudradera / madhye siv yaksera kuver", "śrī-bhīṣma uvāca / iti matir upakalpitā
+   vitṛṣṇā", "Adore, adore ye all The happy day". The other columns: unchanged in all rows.
+2. **"Song_".** The rule of `clean_subtitle`: a leading `Song_` is dropped, and nothing is written when what is left
+   only repeats the title (compared without diacritics and case) or is a single character. Of the 123 prefixed
+   subtitles 8 stay (without the prefix, e.g. "Hare Kṛṣṇa Mahā-mantra"), 115 are left out; 18 other subtitles that
+   only repeat the title (or are "." / "a") are left out as well. No subtitle with "Song_" is left.
+
+Note for later: the search step's key in `build_all.py` does not include the songs index, so a change of the songs'
+first-line rule alone reaches the palette at the next search build (a change in the stage-3 songs rebuilds both).

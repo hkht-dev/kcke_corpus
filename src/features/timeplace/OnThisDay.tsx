@@ -88,7 +88,7 @@ export function OnThisDay({ limit = 4, md, className }: { limit?: number; md?: s
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent"><CalendarDays className="size-3.5" aria-hidden />On this day</div>
-          <h2 className="mt-1 font-display text-2xl font-semibold text-ink sm:text-3xl">{mdLabel(key)}</h2>
+          <h2 className="mt-1 h-section">{mdLabel(key)}</h2>
         </div>
         {!isLoading && groups.length > 0 && <div className="text-right text-xs tabular-nums text-muted"><div><span className="font-semibold text-ink">{groups.length}</span> year{groups.length === 1 ? "" : "s"}</div><div>{nf(total)} record{total === 1 ? "" : "s"}</div></div>}
       </div>

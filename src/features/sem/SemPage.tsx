@@ -301,7 +301,7 @@ export default function SemPage() {
 
 const chip = (on: boolean) => cn(
   "flex h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent sm:h-9",
-  on ? "border-accent bg-accent-soft text-ink" : "border-line bg-surface text-muted hover:text-ink",
+  on ? "border-accent/50 bg-accent-soft text-accent [&_.text-faint]:text-muted" : "border-line bg-surface text-muted hover:text-ink",
 );
 
 function Loading({ label }: { label: string }) {

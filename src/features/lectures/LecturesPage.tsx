@@ -217,6 +217,14 @@ export default function LecturesPage() {
   const topPlaces = view.places.slice(0, 8);
   const placeMax = topPlaces[0]?.[1] ?? 1;
   const activeCount = [col, cat, year, place, qa ? "1" : null, tv, urlQ || null].filter(Boolean).length;
+  /** /search narrowed to the talks of this collection, occasion and place — the filters the search page also has. */
+  const searchHref = useMemo(() => {
+    const p = new URLSearchParams({ kind: "Talk" });
+    if (col) p.set("collection", col);
+    if (cat && cat !== "other") p.set("category", cat);
+    if (place) p.set("place", place);
+    return col || (cat && cat !== "other") || place ? `/search?${p.toString()}` : null;
+  }, [col, cat, place]);
   const clear = () => { setText(""); set({ q: null, col: null, cat: null, y: null, place: null, qa: null, tv: null }); };
   // the chosen topic and the levels above it, outermost first: SB › Canto 1 › Ch. 2 › SB 1.2.6
   const trail = useMemo(() => { const out: string[] = []; for (let k: string | null = tv; k; k = topicParent(k)) out.unshift(k); return out; }, [tv]);
@@ -391,8 +399,10 @@ export default function LecturesPage() {
           </FacetRow>
         )}
         {activeCount > 0 && (
-          <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-muted">
-            <button type="button" onClick={clear} className="inline-flex items-center gap-1 text-accent hover:underline"><X className="size-3" />Clear {activeCount} filter{activeCount === 1 ? "" : "s"}</button>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-muted">
+            <button type="button" onClick={clear} className="inline-flex items-center gap-1 text-accent hover:underline max-sm:min-h-11"><X className="size-3" />Clear {activeCount} filter{activeCount === 1 ? "" : "s"}</button>
+            {/* the full-text search, narrowed the same way (search's request, A4a-36): the reader types words there */}
+            {searchHref && <Link to={searchHref} className="inline-flex items-center gap-1 text-accent hover:underline max-sm:min-h-11"><Search className="size-3" aria-hidden />Search the words of these talks</Link>}
           </div>
         )}
         {/* how the total is counted, and the one switch that changes it */}

@@ -370,7 +370,7 @@ function StartSearch({ className }: { className?: string }) {
               {g.items.map((p) => (
                 <Link key={nid(p.kind, p.id)} data-pick to={toConstellation(p.kind, p.id)} onClick={shut} className={cn(ROW, "focus-visible:bg-raised")}>
                   <Glyph kind={p.kind} className="mt-1 max-sm:mt-0" />
-                  <span className="min-w-0 flex-1"><span className="block truncate text-sm text-ink group-hover:text-accent">{p.label}</span>{p.sub && <span className="block truncate text-xs text-muted">{p.sub}</span>}</span>
+                  <span className="min-w-0 flex-1"><span className="block text-sm text-ink [overflow-wrap:anywhere] group-hover:text-accent">{p.label}</span>{p.sub && <span className="block text-xs text-muted [overflow-wrap:anywhere]">{p.sub}</span>}</span>
                 </Link>
               ))}
             </div>
@@ -527,7 +527,7 @@ function Ego({ kind, id, landing }: { kind: Kind; id: string; landing: boolean }
                 {i > 0 && <ChevronRight className="size-3.5 text-faint" aria-hidden />}
                 <button type="button" disabled={last} aria-current={last ? "true" : undefined} onClick={() => go(e.kind, e.id)}
                   className={cn("chip max-w-52 !py-1 !text-sm max-sm:min-h-11 max-sm:!px-3", last ? CHIP_ON : "hover:!border-line-strong hover:!text-ink")}>
-                  <Glyph kind={e.kind} /><span className="truncate">{e.label ?? labelOf(e.kind, e.id)}</span>
+                  <Glyph kind={e.kind} /><span className="truncate" title={e.label ?? labelOf(e.kind, e.id)}>{e.label ?? labelOf(e.kind, e.id)}</span>
                 </button>
               </span>
             );
@@ -569,8 +569,8 @@ function Ego({ kind, id, landing }: { kind: Kind; id: string; landing: boolean }
                     <div className="mt-3 flex items-start justify-between gap-2 rounded-xl bg-raised/50 p-3">
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 text-xs text-muted"><Glyph kind={leafItem.kind} />{KIND_STYLE[leafItem.kind].label}</div>
-                        <div className="truncate font-medium text-ink">{leafItem.label}</div>
-                        {leafItem.sub && <div className="truncate text-xs text-muted">{leafItem.sub}</div>}
+                        <div className="font-medium text-ink [overflow-wrap:anywhere]">{leafItem.label}</div>
+                        {leafItem.sub && <div className="text-xs text-muted [overflow-wrap:anywhere]">{leafItem.sub}</div>}
                         {leafItem.href && <Link to={leafItem.href} className="mt-1 inline-flex items-center gap-1 text-sm text-accent hover:underline max-sm:min-h-11">Open page<ArrowUpRight className="size-3.5" /></Link>}
                       </div>
                       <button type="button" aria-label="Dismiss" onClick={() => setLeaf(null)} className="grid size-7 shrink-0 place-items-center rounded-full text-faint hover:text-ink max-sm:size-11"><X className="size-4" /></button>
@@ -590,7 +590,7 @@ function Ego({ kind, id, landing }: { kind: Kind; id: string; landing: boolean }
                           const body = (
                             <>
                               <Glyph kind={it.kind} className="mt-1 max-sm:mt-0" />
-                              <span className="min-w-0 flex-1"><span className="block truncate text-sm text-ink group-hover:text-accent">{it.label}</span>{it.sub && <span className="block truncate text-xs text-muted">{it.sub}</span>}</span>
+                              <span className="min-w-0 flex-1"><span className="block text-sm text-ink [overflow-wrap:anywhere] group-hover:text-accent">{it.label}</span>{it.sub && <span className="block text-xs [overflow-wrap:anywhere] text-muted">{it.sub}</span>}</span>
                             </>
                           );
                           return (

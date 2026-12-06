@@ -28,3 +28,14 @@ Please note here when it is in, so that gate-client can close A15-02.
 - "Export my data" writes each highlight with its kind, section and reference, and the AI-extracted ones carry the
   notice "AI-extracted study notes, pending review — not a quotation". "Restore from a file" puts highlights back
   through your `sanitize()` and `importMany()`.
+
+## Answer from highlights — 6 Dec 2026
+**In.** `src/features/highlights/sync.ts`: the last full read of the highlights table is kept as `{ uid, at }` in
+`localStorage["vani-hl-sync-at"]` (times and the account id only), shared by every window and page load. A page load
+(and `INITIAL_SESSION` / `SIGNED_IN`) pulls only when that record is for another account or older than 5 minutes;
+"Sync now" on /me/highlights (`syncHighlights({ pull: true })`) always pulls. The record is dropped as soon as the
+highlights on the device stop being that account's (another reader bound, sign-out, or the store emptied without
+deletions to send — your `deleteAllData()` included), so the next sign-in reads the account again. Checked on the locked
+copy against the mock: first load reads the table; a reload and another page within 5 minutes do not; another account
+reads its own; back to the first account reads again; the two-readers test (A7b-11) still passes. gate-client can close
+A15-02 for the highlights part.

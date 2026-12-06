@@ -199,13 +199,18 @@ run on the same source, built for the mock.
 **Limits — what no stage can tell you:**
 
 1. **The login backend is a mock** (`scripts/release/mock_login_backend.mjs`): four made-up people and fake tokens.
-   There is no real Google sign-in, no real e-mailed link, and no real database, so the row-level security and the
-   database functions that decide who is approved are not exercised. A mistake there is invisible here.
+   There is no real Google sign-in and no real e-mailed link. The database rules (row-level security, the functions
+   that decide who is approved) are checked by the stage "db rules" on a throwaway PostgreSQL with a stand-in for
+   Supabase — not on the real database of Lovable Cloud: whether the migrations there are those of the repository
+   (and the owner's 0005) is not seen here.
 2. **The server bundle runs under Node** through `scripts/release/harness.mjs`, not on Lovable's servers. Their
-   cache, their compression and whatever else they add are not part of the test.
-3. **The data comes from your working folder**, through `scripts/qa/serve.mjs`, not from GitHub at the recorded
-   commit — also for the tests of an earlier commit. The script tells you when the two differ. The path through GitHub (a missing file, a token, the rate
-   limit) is not exercised.
+   cache, their compression and whatever else they add are not part of the test (`scripts/ops/edge_check.js`, run
+   signed in on the live site, shows them: section 5).
+3. **The data comes from this repository**, through `scripts/qa/serve.mjs` — with `TESTS_FROM=commit` (the
+   default) the data commit's files, a folder that differs in the working folder being exported from that commit; with
+   `tree` the working folder's — not from GitHub.
+   The path through GitHub (a missing file, a token, the rate limit) is exercised only against the GitHub stand-in
+   of the server lock suite.
 4. **One browser:** headless Chromium. The smoke test runs in the dark theme at desktop size, the looks pass in
    light and sepia at desktop and phone width, the behaviour tests at desktop and phone size. A real phone, touch,
    and other browsers are not tested.
@@ -337,7 +342,7 @@ reader's rows.
 | Signed out | 9 | a deep link shows the landing page, not the verse; no data request leaves the browser; no page error; clean console; a data request made by hand is refused; the sign-in page names nothing inside and carries the privacy note; a deep link comes back with its #fragment after sign-in; words carried in a sign-in link's address are not shown; inside an embed frame, one line that leads to the site — nothing inside, no data |
 | Waiting | 5 | the waiting screen; no data served; no page error; no promise of approval, and whom to tell; "Withdraw my request" asks first, then removes the request — or, while the database cannot (owner's update 0005 not applied), says so quietly, without an error |
 | Blocked | 3 | the blocked screen; no data served; no page error |
-| Approved | 13 | the app renders and loads data; requests carry the pass header; the pass is asked for once on a page load; no page error; clean console; the pass cookie is set and HttpOnly; the note kept for offline use holds no address and no role; a verse page renders; search returns results (it waits up to 20 seconds and prints the time); every request for the search index succeeds; the cookie alone opens data; `/me` has a sign-out control |
+| Approved | 13 | the app renders and loads data; requests carry the pass header; the pass is asked for once on a page load; no page error; clean console; the pass cookie is set and HttpOnly; the note kept for offline use holds no address and no role; a verse page renders; search returns results (it waits up to 45 seconds and prints the time); every request for the search index succeeds; the cookie alone opens data; `/me` has a sign-out control |
 | Sign-out | 5 | back at the landing page; the pass cookie is gone; data is refused again; no return address is left; reading places and recent pages are gone from the device |
 | Outages | 4 | database down while the device remembers an approval → "cannot verify", not the app; database never answers → "cannot verify" with Retry and Sign out; token refused → renewed once, then the sign-in page says the sign-in ran out; a stored sign-in that ran out → the sign-in page says so |
 | Administrator | 4 | the waiting request is listed; the people tab lists everyone; no page error; clean console |
@@ -355,7 +360,7 @@ the cookie, as an embedded preview does when the browser refuses third-party coo
 | Group | Checks | What is checked |
 | --- | --- | --- |
 | The app | 2 | it renders; a request without the header is refused, which shows that the cookie really is gone |
-| Search | 3 | it returns results (waits up to 20 seconds, prints the time); every request for the search index carries the header and succeeds; Pagefind did not start a worker |
+| Search | 3 | it returns results (waits up to 45 seconds, prints the time); every request for the search index carries the header and succeeds; Pagefind did not start a worker |
 | Clean | 2 | no page error; clean console — the one refusal allowed is the probe's own request without the header, by its address |
 
 **Flows behind the lock** — between the two suites, while the first harness and its mock still run, `locktest.sh`
@@ -363,6 +368,11 @@ runs ten core behaviour flows of `scripts/qa/flows.mjs` as the approved reader (
 segment, a letter, a book chapter, a song, a knowledge page and the catalogues, the time lens, word search and search
 by meaning — finding A11-12), all through the pass-protected data route. A failed flow fails the lock suite. It adds
 two to six minutes, depending on how busy the machine is.
+
+**The published build's own settings** — before any browser starts, `locktest.sh` stops when the Lovable clone's own
+`.env` (the one Lovable builds the published site with, not the test values of the copy) lacks `VITE_SUPABASE_URL` or
+`VITE_SUPABASE_PUBLISHABLE_KEY`, or sets `VITE_REQUIRE_ACCESS=0`: the published pages would then open with the gate off
+in the browser (finding A8a-04). Only the names are read out; no value is printed.
 
 ### Behaviour tests
 
@@ -477,7 +487,7 @@ Look at the `RESULT:` line first, then at the log it names.
 | `sign-out: back at the landing` fails; the reader is signed in again after the reload | the test wrote the login on every page load, so the reload after the sign-out signed the reader back in | plant the login once per tab, as `open()` does |
 | `no cookie: every index request carries the header and succeeds` or `Pagefind did not start a worker` fails | Pagefind fetched its index from a web worker. A worker does not go through the page's `fetch`, so it cannot send the pass header, and without the cookie its requests are refused | `src/features/search/pagefind.ts` must switch the worker off when `passNeedsHeader()` (`src/features/me/pass.ts`) says so |
 | `POST pending → expected [403 …] got [200 …]` | the mock was not fresh: another test had approved the waiting person in it | only possible with a mock started by hand — start a new one. The scripts never use a mock they did not start |
-| `search returns results` fails although search works, or prints `(SLOW)` | a reader's first search also builds an index, which can take some seconds | the checks wait up to 20 seconds. `(SLOW)` above 4 seconds is a note, not a failure; a failure means no result in 20 seconds |
+| `search returns results` fails although search works, or prints `(SLOW)` | a reader's first search also builds an index, which can take some seconds | the checks wait up to 45 seconds (a busy machine). `(SLOW)` above 4 seconds is a note, not a failure; a failure means no result in 45 seconds |
 | `another run is using <WORK_DIR> (process N)` | a run is in progress there, or the process id written in `WORK_DIR/lock` now belongs to another program | wait; or use another `WORK_DIR` and `PORT_BASE`; or, if process N is not a release, remove `WORK_DIR/lock`. A lock left by a killed run is taken over by the next run |
 | `port 4850 is already in use` | another program listens there, or a run was killed with `kill -9` and could not stop its servers | `lsof -nP -iTCP:4850 -sTCP:LISTEN` shows the process. Stop it yourself, or choose another `PORT_BASE` |
 | `pages ask not to be indexed (header)` fails when `test_server_lock.sh` runs on its own | the build in the clone is older than the overlay that sets the header (`lovable/overlay/src/routes/__root.tsx`) | sync and build first, or run the rehearsal |

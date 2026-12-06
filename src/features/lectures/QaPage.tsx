@@ -7,7 +7,7 @@ import { getJSON, indexUrl, useQaIndex } from "@/lib/data";
 import { catLabel, fmtDate, fold, to } from "@/lib/refs";
 import { inLens, useTimeLens } from "@/lib/store";
 import { LensNotice } from "@/features/explore/LensNotice";
-import type { LectureStub, QaItem } from "@/lib/types";
+import type { LectureStub, Place, QaItem } from "@/lib/types";
 import { Empty, ErrorState, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
@@ -159,6 +159,9 @@ export default function QaPage() {
   // the file of the talk's year, so that year is read even when the address does not name it.
   const talk = sp.get("talk");
   const talkYear = talk ? yearOfTalkId(talk) : null;
+  // `?place=<slug>` (a place page's "Questions asked here"): the questions of the talks given there — by the place index's
+  // slug, which the talk index gives each talk (a row's own `loc` is a display name and does not always match it).
+  const place = sp.get("place");
   // The page opens on every year. `?y=1973` narrows it to one; anything else (also the old `?y=all`) means all years.
   const yParam = sp.get("y");
   const y = yParam && indexYears.some(([k]) => k === yParam) ? yParam : talkYear && indexYears.some(([k]) => k === talkYear) ? talkYear : "all";
@@ -180,7 +183,11 @@ export default function QaPage() {
 
   // The talk index is read only for `?talk=`: for the talk's title, and because the archive keeps some recordings under
   // two file names — the questions are filed under one of the two, and either address must find them.
-  const talks = useQuery({ queryKey: ["index", "lectures.json"], queryFn: () => getJSON<LectureStub[]>(indexUrl("lectures.json")), staleTime: Infinity, gcTime: 30 * 60_000, retry: 1, enabled: !!talk });
+  const talks = useQuery({ queryKey: ["index", "lectures.json"], queryFn: () => getJSON<LectureStub[]>(indexUrl("lectures.json")), staleTime: Infinity, gcTime: 30 * 60_000, retry: 1, enabled: !!talk || !!place });
+  const places = useQuery({ queryKey: ["index", "places.json"], queryFn: () => getJSON<Place[]>(indexUrl("places.json")), staleTime: Infinity, gcTime: 30 * 60_000, retry: 1, enabled: !!place });
+  const placeIds = useMemo(() => (place ? new Set((talks.data ?? []).filter((l) => l.place === place).map((l) => l.id)) : null), [place, talks.data]);
+  const placeName = place ? places.data?.find((p) => p.slug === place)?.name ?? place.replace(/-/g, " ") : null;
+  const waitingPlace = !!place && !talks.data && !talks.isError;
   const talkStub = useMemo(() => (talk ? talks.data?.find((l) => l.id === talk) : undefined), [talk, talks.data]);
   const talkIds = useMemo(() => {
     if (!talk) return null;
@@ -233,7 +240,7 @@ export default function QaPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [shardKey]);
   const loadingMore = settled < wanted.length;
-  const loading = items.length === 0 && loadingMore;
+  const loading = (items.length === 0 && loadingMore) || waitingPlace;
   const failedYears = wanted.filter((_, i) => shards[i]?.isError);
   const failed = wanted.length > 0 && failedYears.length === wanted.length;
   // a year's bar shows the questions listed for it once its file is read, the index's own count until then
@@ -243,7 +250,7 @@ export default function QaPage() {
     const terms = fold(q).split(/\s+/).filter(Boolean);
     const lensed = { from: lensFrom, to: lensTo };
     const isAsker = (it: QaItem) => askerBase(it.who) === who || (!!it.whoSlug && it.whoSlug === whoParam);
-    const base = items.filter((it) => (!talkIds || talkIds.has(it.lec)) && inLens(it.d, lensed) && (terms.length === 0 || terms.every((t) => hayOf(it).includes(t))));
+    const base = items.filter((it) => (!talkIds || talkIds.has(it.lec)) && (!placeIds || placeIds.has(it.lec)) && inLens(it.d, lensed) && (terms.length === 0 || terms.every((t) => hayOf(it).includes(t))));
     const cats = new Map<string, number>(), askers = new Map<string, number>(), spellings = new Map<string, number>();
     let slug: string | null = null;
     for (const it of base) {
@@ -261,12 +268,12 @@ export default function QaPage() {
       /** the person page of the chosen asker, when there is one: it travels to the Question atlas */
       slug,
     };
-  }, [items, q, cat, who, whoParam, talkIds, sort, lensFrom, lensTo]);
+  }, [items, q, cat, who, whoParam, talkIds, placeIds, sort, lensFrom, lensTo]);
   const rows = view.rows;
 
   /* progressive wall */
   const [limit, setLimit] = useState(PAGE);
-  useEffect(() => { setLimit(PAGE); }, [y, q, cat, who, talk, sort]);
+  useEffect(() => { setLimit(PAGE); }, [y, q, cat, who, talk, place, sort]);
   const wallRef = useRef<HTMLDivElement>(null);
   const ncol = useColumns(wallRef, !!index.data);
   const sentinel = useRef<HTMLDivElement>(null);
@@ -303,7 +310,7 @@ export default function QaPage() {
     setPick(next);
     if (scroll) spotRef.current?.scrollIntoView({ behavior: reduce ? "instant" : "smooth", block: "center" });
   };
-  const filtered = !!(cat || who || urlQ || talk);
+  const filtered = !!(cat || who || urlQ || talk || place);
 
   /* The occasion chips keep their places while the year files arrive: the five named kinds of talk stand from the first
      paint (at 0, and dimmed, until a question of that kind is read), the smaller occasions join after them. */
@@ -367,7 +374,7 @@ export default function QaPage() {
             <span className="sr-only">Search questions and answers</span>
             <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-faint" aria-hidden />
             <input type="search" value={text} onChange={(e) => { setText(e.target.value); set({ q: e.target.value }, true); }}
-              placeholder={talk ? "Search the questions of this talk…" : y === "all" ? "Search every question: “soul”, “why Kṛṣṇa”, “death”…" : `Search the questions of ${yearName(y)}…`}
+              placeholder={talk ? "Search the questions of this talk…" : placeName ? `Search the questions asked in ${placeName}…` : y === "all" ? "Search every question: “soul”, “why Kṛṣṇa”, “death”…" : `Search the questions of ${yearName(y)}…`}
               className={cn(field, "w-full pl-10 pr-9 placeholder:text-faint focus:border-accent focus:outline-none [&::-webkit-search-cancel-button]:hidden")} />
             {text && <button type="button" aria-label="Clear search" onClick={() => { setText(""); set({ q: null }); }} className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink"><X className="size-3.5" /></button>}
           </label>
@@ -379,7 +386,7 @@ export default function QaPage() {
           </label>
           {/* the tally keeps its width while the number grows, so that the search box and the menu beside it stay where they are */}
           <Tally n={rows.length} noun="question" className="max-sm:basis-full sm:ml-auto sm:min-w-[12.5rem] sm:whitespace-nowrap sm:text-right">
-            {talk ? <> in this talk</> : y !== "all" && <> of {yearName(y)}</>}
+            {talk ? <> in this talk</> : <>{placeName && <> asked in {placeName}</>}{y !== "all" && <> of {yearName(y)}</>}</>}
           </Tally>
         </div>
       </div>
@@ -394,6 +401,14 @@ export default function QaPage() {
               <span className="truncate">{talkName}</span><X className="size-3 shrink-0" aria-hidden /><span className="sr-only">(remove)</span>
             </button>
             <Link to={to.lecture(talk)} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-medium text-accent hover:underline max-sm:min-h-11">Open the talk<ArrowRight className="size-3.5" aria-hidden /></Link>
+          </FacetRow>
+        )}
+        {place && (
+          <FacetRow label="Place" className={ONE_LINE_ROW}>
+            <button type="button" aria-pressed onClick={() => set({ place: null })} title="Show the questions of every place again" className={cn(chip, CHIP_ON, "min-w-0 !shrink")}>
+              <span className="truncate">{placeName}</span><X className="size-3 shrink-0" aria-hidden /><span className="sr-only">(remove)</span>
+            </button>
+            <Link to={to.place(place)} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-medium text-accent hover:underline max-sm:min-h-11">Open the place<ArrowRight className="size-3.5" aria-hidden /></Link>
           </FacetRow>
         )}
         {/* on a phone the bars above are too narrow to aim at: the same years as chips of full size */}
@@ -436,7 +451,7 @@ export default function QaPage() {
         </FacetRow>
         {(filtered || (y !== "all" && !!text && !talk)) && (
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-muted">
-            {filtered && <button type="button" onClick={() => { setText(""); set({ q: null, cat: null, who: null, talk: null }); }} className="inline-flex items-center gap-1 text-accent hover:underline max-sm:min-h-11"><X className="size-3" aria-hidden />Clear filters</button>}
+            {filtered && <button type="button" onClick={() => { setText(""); set({ q: null, cat: null, who: null, talk: null, place: null }); }} className="inline-flex items-center gap-1 text-accent hover:underline max-sm:min-h-11"><X className="size-3" aria-hidden />Clear filters</button>}
             {y !== "all" && text && !talk && <button type="button" onClick={() => set({ y: null })} className="text-accent hover:underline max-sm:min-h-11">Search every year instead of {yearName(y)} alone</button>}
           </div>
         )}

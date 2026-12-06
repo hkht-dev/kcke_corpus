@@ -135,11 +135,16 @@ export default [
 
       t.step("the whole list, scrolled far down");
       await t.go("/songs?by=az", { wait: 'main a[href^="/songs/SONG_"]' });
-      await page.evaluate(() => window.scrollTo(0, Math.min(6000, document.documentElement.scrollHeight - window.innerHeight)));
-      const target = await until(() => page.evaluate(() => {
-        for (const a of document.querySelectorAll('main a[href^="/songs/SONG_"]')) { const r = a.getBoundingClientRect(); if (r.top > 140 && r.bottom < window.innerHeight - 40) return a.getAttribute("href"); }
-        return null;
-      }), "a song of the list on screen after scrolling down");
+      // scrolled as a reader scrolls (the wheel): the page's own return to a place kept for this address earlier in the
+      // session (a load counts as a return) gives way to the reader at once, as it does to a finger or a key
+      await page.mouse.move(180, 420);
+      const target = await until(async () => {
+        if (await page.evaluate(() => window.scrollY) < 5000) { await page.mouse.wheel(0, 1500); return null; }
+        return page.evaluate(() => {
+          for (const a of document.querySelectorAll('main a[href^="/songs/SONG_"]')) { const r = a.getBoundingClientRect(); if (r.top > 140 && r.bottom < window.innerHeight - 40) return a.getAttribute("href"); }
+          return null;
+        });
+      }, "a song of the list on screen after scrolling down", { every: 300 });
       const y1 = await page.evaluate(() => Math.round(window.scrollY));
       if (y1 < 1000) throw new SkipFlow(`the list is too short to scroll (${y1} px)`);
       const tid = target.split(/[?#]/)[0].slice("/songs/".length);

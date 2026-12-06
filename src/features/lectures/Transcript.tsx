@@ -15,6 +15,8 @@ export { VERSE_CHIP };
 export const RefContext = createContext<RefResolver>(stemRef);
 
 const BRACKET = /(\[[^[\]\n]{1,140}\])/g;
+/** The shared reference pattern, which also takes "SB." in a bracket ("[SB. 1.14.43]"); its groups are the same. */
+const CITE_T = new RegExp(CITE_RE.source.replace("(SB|", "(SB\\.?|"), "g");
 const TIME = /^\d{1,2}:\d{2}(?::\d{2})?$/;
 const unbracket = (s: string) => s.replace(/^\[/, "").replace(/\]\.?$/, "").trim();
 
@@ -84,7 +86,7 @@ export function TalkInline({ text }: { text: string }) {
         if (i % 2 === 1) {
           const inner = part.slice(1, -1).trim();
           const plain = inner.replace(/\*/g, "").replace(/\s+/g, " ");
-          const cites = [...plain.matchAll(CITE_RE)];
+          const cites = [...plain.matchAll(CITE_T)];
           if (cites.length === 1) return <VerseRef key={i} id={resolve(citeToId(cites[0]))} className={cn("mx-0.5 whitespace-nowrap", CITE_CHIP, "no-underline hover:underline")}>[{plain}]</VerseRef>;
           if (cites.length > 1) return <span key={i} className={cn("mx-0.5", CITE_CHIP)}>[<CiteLinks plain={plain} cites={cites} resolve={resolve} />]</span>;
           if (TIME.test(plain)) return <span key={i} className="mx-1 rounded bg-raised px-1.5 py-px font-sans text-[0.68em] not-italic tabular-nums text-faint" title="Position in the recording">[{plain}]</span>;
@@ -120,7 +122,7 @@ function CiteLinks({ plain, cites, resolve }: { plain: string; cites: RegExpMatc
 function CiteTag({ cite }: { cite: string }) {
   const resolve = useContext(RefContext);
   const plain = cite.replace(/\*/g, "").replace(/\s+/g, " ");
-  const cites = [...plain.matchAll(CITE_RE)];
+  const cites = [...plain.matchAll(CITE_T)];
   if (cites.length === 1) return <VerseRef id={resolve(citeToId(cites[0]))} className="font-sans text-xs font-medium not-italic text-accent">{plain}</VerseRef>;
   if (cites.length > 1) return <span className="font-sans text-xs font-medium not-italic text-muted"><CiteLinks plain={plain} cites={cites} resolve={resolve} /></span>;
   return <span className="font-sans text-xs not-italic text-muted"><Md text={cite} /></span>;
@@ -131,7 +133,7 @@ function CiteTag({ cite }: { cite: string }) {
 function NoteText({ text }: { text: string }) {
   const resolve = useContext(RefContext);
   const plain = text.replace(/\*/g, "").replace(/\s+/g, " ");
-  const cites = [...plain.matchAll(CITE_RE)];
+  const cites = [...plain.matchAll(CITE_T)];
   return cites.length ? <span><CiteLinks plain={plain} cites={cites} resolve={resolve} /></span> : <span><Md text={text} /></span>;
 }
 
@@ -260,8 +262,8 @@ export const SegmentView = memo(function SegmentView({ seg, turns, refs, voices,
       className={cn("-mx-3 scroll-mt-32 rounded-3xl px-3 pb-2 transition-[background-color,box-shadow] duration-700 sm:-mx-5 sm:px-5", flash ? "bg-accent-soft/70 shadow-[0_0_0_1px_var(--accent)]" : "bg-transparent")}>
       <header data-nofind className="group flex flex-wrap items-center gap-x-3 gap-y-1 pb-3 pt-7 font-sans">
         <button type="button" onClick={copy} aria-label={`${copied ? "Copied" : anchor}: copy link to segment ${n}`} title="Copy link to this segment"
-          className="flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-semibold tabular-nums tracking-wider text-muted hover:border-accent hover:text-accent max-sm:min-h-11 max-sm:px-3">
-          {copied ? <Check className="size-3" /> : <Link2 className="size-3" />}{copied ? "Copied" : anchor}
+          className="flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-semibold tabular-nums tracking-wider text-muted hover:border-accent hover:text-accent max-sm:min-h-11 max-sm:px-3 print:border-0 print:bg-transparent print:px-0">
+          {copied ? <Check className="size-3 print:hidden" /> : <Link2 className="size-3 print:hidden" />}{copied ? "Copied" : anchor}
         </button>
         <span className="h-px min-w-6 flex-1 bg-line" />
         {refs.slice(0, 6).map((r) => <VerseRef key={r} id={r} className={cn(VERSE_CHIP, "max-sm:min-h-11 max-sm:items-center max-sm:px-3")}>{verseLabel(r)}</VerseRef>)}

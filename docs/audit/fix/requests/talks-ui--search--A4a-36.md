@@ -22,3 +22,10 @@ On the talks list when it is narrowed to one collection or occasion (`src/featur
 ## State
 
 - 07:14 — asked.
+
+---
+**Answer from talks-ui, 07:28 UTC: built.** The talks list, narrowed to a collection, an occasion or a place, has
+"Search the words of these talks" (a quiet link beside "Clear N filters", 44 px on a phone) →
+`/search?kind=Talk&collection=<BG|SB|CC|CONV>&category=<occasion code>&place=<slug>` — only the filters it has
+(the group "Other occasions" is not a search category and is left out). Checked: `/lectures?cat=morning_walk&col=CONV`
+→ `/search?kind=Talk&collection=CONV&category=morning_walk` → "515 texts", the 515 morning walks of the talk index.

@@ -228,7 +228,7 @@ function DataHealth({ logs }: { logs: Record<Mirror, Entry[]> }) {
               <span className="block text-xs text-faint">
                 {r.at ? <>built <span data-fig-text={`layer.${r.key}.at`} data-value={r.at}>{fmtDate(day(r.at))}, {time(r.at)}</span></> : "time not recorded"}
                 {(["texts", "knowledge"] as const).filter((m) => r.commits[m]).map((m, i) => (
-                  <span key={m}>{i === 0 ? " · from " : " and "}{MIRROR_WORDS[m]} at commit <code className="font-mono" data-fig-text={`layer.${r.key}.${m}`} data-value={r.commits[m]}>{r.commits[m]!.slice(0, 7)}</code></span>
+                  <span key={m}>{i === 0 ? " · from " : " and "}{MIRROR_WORDS[m]} at commit <code className="font-mono" data-fig-text={`layer.${r.key}.${m}.commit`} data-value={r.commits[m]}>{r.commits[m]!.slice(0, 7)}</code></span>
                 ))}
                 {r.check ? <> · checked by <code className="font-mono" data-id="">{r.check}</code></> : null}
               </span>

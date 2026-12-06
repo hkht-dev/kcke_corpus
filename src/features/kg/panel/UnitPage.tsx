@@ -250,7 +250,7 @@ function UnitView({ kind, id, info, ready, exists = null, checking = false, note
 
       <div className="-mt-3 mb-6 flex flex-wrap items-center gap-x-4 gap-y-3">
         {original}
-        <span className="max-w-md text-sm text-muted">These are study notes <em>about</em> the text — the words of Śrīla Prabhupāda are in the original.</span>
+        <span className="max-w-md text-sm text-muted">These are study notes <em>about</em> the text — {by ? "its own words" : "the words of Śrīla Prabhupāda"} are in the original.</span>
       </div>
 
       {note}

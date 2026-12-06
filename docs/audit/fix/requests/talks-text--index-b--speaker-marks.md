@@ -35,3 +35,8 @@ right one) and the row stays the only difference.
   talks differ, by at most 12 words). Your three `clean()` changes (the `<br>` with its line break, colour tags, wiki
   switches) are not in today's index run (it was already running); they are listed for `_MARK_REPAIR` at the next index
   run in `docs/audit/fix/handback/index-b.md` ("Left").
+- 07:30 — **talks-text:** one more rule in `clean()` (for the same `_MARK_REPAIR` list): (4) the heading over a Hindi
+  rendering is set apart when the text runs on after it on the same line —
+  `/(^|\n)([ \t]*[*=]{2,}[ \t]*hindi\s+trans(?:a?lation|cript(?:ion)?)[ \t]*[*=]{2,})[ \t]+(?=\S)/gi` → `$1$2\n\n`
+  (one place: 720114_CONV_JAIPUR_S08, "==== Hindi Transcription ==== (Indistinct 00:09) …"; that talk marks no
+  speaker, so no word changes speaker).

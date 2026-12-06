@@ -96,8 +96,8 @@ export default function GalleryPage() {
                     <div key={j.slug} className="card flex items-center gap-4 p-4">
                       <ProgressRing value={p.ratio} size={52} label={`${p.done} of ${p.total} stops visited`} />
                       <div className="min-w-0 flex-1">
-                        <Link to={to.journey(j.slug)} className="block truncate font-display text-lg font-semibold text-ink hover:text-accent">{j.title}</Link>
-                        <div className="truncate text-sm text-muted"><span className="tabular-nums">Stop {nf(p.next + 1)} of {nf(p.total)}</span> · {stop.title}</div>
+                        <Link to={to.journey(j.slug)} className="block h-card [overflow-wrap:anywhere] hover:text-accent">{j.title}</Link>
+                        <div className="text-sm text-muted [overflow-wrap:anywhere]"><span className="tabular-nums">Stop {nf(p.next + 1)} of {nf(p.total)}</span> · {stop.title}</div>
                       </div>
                       <Link to={withJourney(stop.href, j.slug, p.next + 1)} aria-label={`Continue ${j.title} at stop ${p.next + 1}`} title="Continue"
                         className="btn btn-icon btn-lg text-accent"><Play className="size-4 translate-x-px" /></Link>
@@ -156,7 +156,7 @@ function Card({ j, p, i }: { j: Journey; p?: Prog; i: number }) {
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1">
             <h3 className="h-card leading-snug transition-colors group-hover:text-accent">{j.title}</h3>
-            <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{j.blurb}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">{j.blurb}</p>
           </div>
           {p
             ? <ProgressRing value={p.ratio} size={46} label={complete ? "Journey complete" : `${p.done} of ${p.total} stops visited`} />

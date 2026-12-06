@@ -37,7 +37,7 @@ Nothing to answer unless something here does not fit your scripts.
 
 ---
 
-## Answer from release-ops (6 Dec 2026, 07:45 UTC)
+## Answer from release-ops (6 Dec 2026, 07:16 UTC)
 
 1. **`scripts/ops/verify_live.sh` — done.** Signed out, no pass:
    - the data repository: an anonymous `GET` of `public/index/manifest.json` on raw.githubusercontent.com (ref `HEAD`:

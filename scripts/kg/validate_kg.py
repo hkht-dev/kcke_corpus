@@ -460,6 +460,8 @@ def main():
     ap.add_argument("--corpus", default=os.path.join(ROOT, "public", "corpus", "stage3"))
     ap.add_argument("--index", default=os.path.join(ROOT, "public", "index"), help="stage-3 index (talk dates, titles, people) the asked family and the timeline are checked against")
     ap.add_argument("--full", action="store_true", help="parse every unit file (default: every 9th)")
+    ap.add_argument("--doc", default=None, help="the pipeline document that should describe this build (default: docs/KG_PIPELINE.md, "
+                    "checked only when --out is public/kg)")
     a = ap.parse_args()
     out = a.out
     verse_ids = set()
@@ -753,6 +755,24 @@ def main():
         spot("Concept_Krishna is in shard '%s' with %d related, %d sources, n=%d" % (concept_shard("Concept_Krishna"), len(k["related"]), len(k["sources"]), k["n"]), bool(k["related"]) and bool(k["sources"]))
     else:
         warns.append("Concept_Krishna not found")
+    # A10c-15: the pipeline document and the census of the raw files describe this build (build_all.py regenerates both after
+    # every digest it makes: kgdoc, kgcensus). A warning, not an error: they are maintainers' records, never shown to a reader.
+    dp_ = a.doc or (os.path.join(ROOT, "docs", "KG_PIPELINE.md") if os.path.abspath(out) == os.path.join(ROOT, "public", "kg") else None)
+    if dp_ and os.path.isfile(dp_):
+        with open(dp_, encoding="utf-8") as fh:
+            m_ = re.search(r"Generated (\S+) by `scripts/build_kg.py` from `([^@`]+)@([^:`]+):", fh.read(4000))
+        if not m_:
+            warns.append("%s names no build ('Generated … from …') — run python3 scripts/kg/pipeline_doc.py" % dp_)
+        elif (m_.group(1), m_.group(3)) != (man.get("generatedAt"), (man.get("source") or {}).get("commit")):
+            warns.append("%s describes the build of %s from %s, not this one (%s from %s) — run python3 scripts/kg/pipeline_doc.py"
+                         % (dp_, m_.group(1), m_.group(3)[:10], man.get("generatedAt"), str((man.get("source") or {}).get("commit"))[:10]))
+    cp_, rp2_ = os.path.join(ROOT, "scripts", "kg", "raw_census.json"), os.path.join(out, "build_report.json")
+    if (a.doc or os.path.abspath(out) == os.path.join(ROOT, "public", "kg")) and os.path.isfile(cp_) and os.path.isfile(rp2_):
+        c_, r_ = load(cp_), load(rp2_)
+        nc_, nr_ = sum(v for v in (c_.get("files") or {}).values() if isinstance(v, int)), (r_.get("input") or {}).get("files")
+        if isinstance(nr_, int) and not r_.get("limit") and nc_ != nr_:
+            warns.append("scripts/kg/raw_census.json counted %s stage 4 files (%s), the digest read %s: a census of another mirror — run "
+                         "python3 scripts/kg/raw_census.py" % (nc_, c_.get("measuredAt"), nr_))
     for w in warns:
         print("  warn " + w)
     if errors:

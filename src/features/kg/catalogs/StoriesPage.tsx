@@ -42,7 +42,7 @@ export function StoryCard({ row, who, onWho, alias }: { row: Row; who?: string; 
           {cast.length > 8 && <span className="text-xs text-faint">+{cast.length - 8}</span>}
         </div>
       )}
-      {it.text && <p className="mt-3 font-serif text-base leading-relaxed text-muted"><Inline text={it.text} /></p>}
+      {it.text && <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted"><Inline text={it.text} /></p>}
       <CardFoot row={row} cta="Read the telling in the source" />
     </CardShell>
   );

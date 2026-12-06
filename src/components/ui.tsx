@@ -3,7 +3,7 @@
  * Stable since wave 1: Page, PageHeader, Loading, ErrorState, Empty, Stat, Chip, nf, compact (props unchanged; new props are optional).
  * Added: Button, IconButton, Tabs (+TabPanel), Segmented, Tooltip, Badge, Dialog, Sheet, Kbd, SectionTitle, Skeleton, Spinner.
  * Added (audit build, 6 Dec 2026): NotFoundState, loadFailure / isNotFound, useModal, useBackCloses, usePrefetchOnIntent /
- * prefetchRoute; Stat `size="sm"` and `to`.
+ * prefetchRoute, LegendToggle (show/hide chip); Stat `size="sm"` and `to`.
  */
 import {
   cloneElement, isValidElement, useCallback, useContext, useEffect, useId, useRef, useState,
@@ -434,6 +434,23 @@ export function Segmented<T extends string>({ options, value, onChange, size = "
         );
       })}
     </div>
+  );
+}
+
+/** A show/hide chip of a legend — "many of many", the second pattern of R7 beside the `.tab` look of one-of-many: a dot
+ *  in the series' colour and its name; when hidden, the dot fades and the name is struck through. Several of them sit in
+ *  a `role="group"` with a name ("Show lanes"). */
+export function LegendToggle({ on, onChange, label, color, count, className }: {
+  on: boolean; onChange: (on: boolean) => void; label: ReactNode; color?: string; count?: number; className?: string;
+}) {
+  return (
+    <button type="button" aria-pressed={on} onClick={() => onChange(!on)}
+      className={cn("inline-flex min-h-8 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium transition-colors max-sm:min-h-11",
+        on ? "border-line bg-surface text-ink hover:border-line-strong" : "border-dashed border-line text-muted line-through decoration-1 hover:text-ink", className)}>
+      <span aria-hidden className={cn("size-2.5 shrink-0 rounded-full transition-opacity", !on && "opacity-35")} style={{ background: color ?? "var(--accent)" }} />
+      {label}
+      {count != null && <span className="tabular-nums text-muted no-underline">{nf(count)}</span>}
+    </button>
   );
 }
 

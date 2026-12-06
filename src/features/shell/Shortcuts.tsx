@@ -525,7 +525,7 @@ function HelpOverlay({ onClose, onRun }: { onClose: () => void; onRun: (s: Short
         <div className="flex items-center gap-3 border-b border-line px-4 py-3">
           <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><Keyboard aria-hidden className="size-4" /></span>
           <div className="min-w-0 shrink-0">
-            <h2 id={titleId} className="font-display text-lg font-semibold leading-tight tracking-tight">Keyboard shortcuts</h2>
+            <h2 id={titleId} className="h-card leading-tight">Keyboard shortcuts</h2>
             <p className="hidden text-xs text-faint sm:block">Press a key anywhere outside a text field</p>
           </div>
           <label className="ml-auto flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-surface px-3 text-sm text-muted transition-colors focus-within:border-[var(--ring,var(--accent))] sm:max-w-56">

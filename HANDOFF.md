@@ -97,7 +97,7 @@ and file this document names exists. Last line `RESULT: ready` or `RESULT: N ite
    from the working tree, and a shallow clone is not enough for a release (it stops with "too shallow to find the
    data commit" and names the repair: `git fetch --deepen=500` or `--unshallow`).
    **Branches.** This repository: the working branch of §2. The Lovable clone: `main` — Lovable builds `main` only,
-   and `release.sh` pushes whatever branch the clone is on to that branch's upstream. A cloud session starts each
+   and `release.sh` stops when the clone is on any other branch (unless `LOVABLE_BRANCH` names it on purpose). A cloud session starts each
    clone on its own session branch (often a single-branch clone), without an upstream and possibly behind; put them
    right before anything else — in each clone `git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
    && git fetch origin`, then in v-atlas `git checkout -B main origin/main` and here
@@ -206,7 +206,8 @@ names of the files the source set aside to `data/stage4_quarantine.json` (`docs/
 ### 4.4 Quality checks
 - Production build without copying the data: `BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build --outDir <dir> --emptyOutDir`
 - Serve it with the data: `node scripts/qa/serve.mjs --dist <dir> --port <port>`
-- Smoke test of every route: `node scripts/qa/smoke.mjs --base http://127.0.0.1:<port> [--themes dark,light,sepia] [--mobile] [--only /a,/b] --out <dir>`
+- Smoke test of the address list (129 addresses on 6 Dec 07:30, opening all 90 route patterns of the app; `--list`
+  prints them and names any pattern left unopened): `node scripts/qa/smoke.mjs --base http://127.0.0.1:<port> [--themes dark,light,sepia] [--mobile] [--only /a,/b] --out <dir>`
 - What sticks out at 375 px: `node scripts/qa/phone_overflow.cjs <base> <out.json>` (routes in `scripts/qa/design_routes.cjs`)
 - Screenshots: `node scripts/qa/shots.cjs <base> <out dir> /route@1440 /route@375`
 - What a built entry pulls in: `python3 scripts/qa/chunkgraph.py <assets dir> '<entry regex>' [--dyn '<regex>']`
@@ -389,6 +390,10 @@ The full comparison with the feature list is `docs/STATUS_REPORT.md`. In short, 
 The tracker's "Open decisions" section has the details; the short list:
 1. **A real content lock**: make `hkht-dev/kcke_corpus` private again and add a read-only `GITHUB_DATA_TOKEN` in
    Lovable — today every file can be read on GitHub whatever the site does.
+   **Step by step for the owner, with the other lock steps the audit build prepared** (apply the database update
+   `docs/owner/0005_lock_rules.sql` through Lovable — tested 100/100 by `supabase/tests/test_rules.sh`; how long
+   unanswered access requests are kept; protecting the e-mail sign-in form; a look at the link-preview picture; two
+   settings only the host can change): `docs/OWNER_STEPS_LOCK_SERVER.md`.
 2. Further administrators and the first readers to approve (also proves the waiting/approval flow live).
 3. Google only, or e-mail sign-in links as well (e-mail not yet tried with a real account).
 4. The scheduled GitHub sync: the secret `SOURCE_REPO_TOKEN` (read access to the source), the branch it commits to
@@ -432,6 +437,12 @@ The tracker's "Open decisions" section has the details; the short list:
 17. **Back-ups** (roadmap U13): the database (approvals, the readers' own data) lives in Lovable Cloud; whether and how
     it is backed up cannot be seen from here. The app and the data are in git (both repositories), and from the next
     release on each release is recorded in `releases/<n>.json`.
+18. **The corpus of pastimes and memoirs being prepared upstream** (findings A10e-17, A10e-06): books about Śrīla
+    Prabhupāda by other authors, many in copyright (of 83 books, 48 answered "permission yes" upstream, 30 "no").
+    Whether approved readers may see them at all, and which books. Until then nothing of it can arrive unseen: the sync
+    stops on a new top folder until it is listed (`KNOWN_FOLDERS`, `scripts/mirror_tool.py`), and the index takes only
+    the five folders it knows and holds back any other, with a warning. If yes: a separate collection, clearly labelled
+    as devotees' memories; words they attribute to Śrīla Prabhupāda are never shown as his quotation.
 
 ## 9. Known faults and traps
 
@@ -560,3 +571,15 @@ The tracker's "Open decisions" section has the details; the short list:
   and EKC_CH01–05, UPSTREAM_REPORT §6.4 — were listed in `scripts/qa/fidelity/known.json`); the links check fails
   only because `public/kg` predates the new index (111 links in `kg/asked` to speaker labels the index no longer lists
   as people) — the knowledge rebuild clears it, then the release runs.
+- **07:20–07:45** — Handed back: timeplace-days (20 fixed, 3 partly, 2 deferred), index-a (7 fixed, 4 partly,
+  2 upstream, 2 deferred), lock-server (4 fixed, 6 partly, 10 needs-owner, 6 deferred — the server lock now fails
+  closed; server suite 162/162; owner's steps `docs/OWNER_STEPS_LOCK_SERVER.md`, linked from §8 item 1), pipeline (16
+  fixed, 5 partly, 2 upstream, 1 deferred), language (all 10 fixed). Their follow-ups went to the owning packages as
+  request files (`docs/audit/fix/requests/*--coordinator--*`); owner decisions 15 (morning note, A3b-31) and 18 (the
+  pastimes corpus, A10e-17) added to §8. An independent security review of the lock-server change (read only) is
+  running before release 15. Second wave started: **index-b, second run** (the generator changes the first index
+  builders left for the next index run — titles, talk kinds, recipient lists, one name per person in the questions,
+  the talk-text line-break repair — and the new small files for the time pages, A9c-08); it works on a private copy
+  and ports into `scripts/build_index.py` only after the coordinator's data run for release 15 ("port window open").
+  The index is stale again (reader-verse's A1a-05/A10b-29 in the generator since 07:20, no real run): release 15
+  needs the full `build_all.py` run.

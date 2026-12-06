@@ -29,7 +29,7 @@ One record per song, added as HTML (`addHTMLFile`) so that Pagefind's element we
 | Part of the record | Weight |
 |---|---:|
 | Title | 5 |
-| Other names (`also_known_as`), subtitle, Devanagari title | 3 |
+| Other names (`also_known_as`), subtitle (without the file-name prefix "Song_"; left out when it only repeats the title, as on the song page), Devanagari title | 3 |
 | Author (not indexed when "Unknown") | 2 |
 | Lyrics, one paragraph per stanza with `id="st{n}"` | 2 |
 | Songbook titles | 1.5 |
@@ -44,7 +44,9 @@ for the song itself opens it at the top.
 - `vani-refs.json` (27 kB, 6 kB gzipped): every verse file that exists, as runs per chapter (so "bg 1.17" resolves to
   the `BG_1_16` file that covers 16–18), prose-book and songbook titles, and the build statistics below.
 - `vani-songs.json` (230 kB, 79 kB gzipped): `[id, title, first line, author, …other names]` for each song. The ⌘K
-  palette loads it when it opens and uses it to jump to a song by title, other name or first line.
+  palette loads it when it opens and uses it to jump to a song by title, other name or first line. The first line is
+  the one the songs pages show (`first` in `public/index/songs/index.json`, made by `build_songs.py`, which
+  `build_all.py` runs before this step: "hari he / agre eka nibedana…"); without that file, the first lyric line.
 - `vani-table.json` (639 kB, 252 kB gzipped): the record table. The id Pagefind gave every record, in a fixed order
   (verses, letters, book chapters, talk passages talk after talk, songs), with kind, book or songbook, author,
   collection, category, date, the place as the source writes it, how many passages each talk has, and (`chunks`, since

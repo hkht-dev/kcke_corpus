@@ -21,7 +21,7 @@ export function DebateCard({ row }: { row: Row }) {
           {/* a view is a sentence: the reading serif (design rule R9) */}
           <CardTitle sentence className="mt-2 text-pretty">{soft(it.title)}</CardTitle>
           {holders.length > 0 && <p className="mt-3 text-sm text-muted [overflow-wrap:anywhere]"><span className="label">Held by </span>{holders.join(" · ")}</p>}
-          {notes.map((n, i) => <p key={i} className="mt-2 font-serif text-base leading-relaxed text-muted"><Inline text={n} /></p>)}
+          {notes.map((n, i) => <p key={i} className="mt-2 text-[0.9375rem] leading-relaxed text-muted"><Inline text={n} /></p>)}
         </div>
         <div className="relative grid h-px place-items-center bg-line md:h-auto md:w-px" aria-hidden>
           <span className="absolute grid size-9 place-items-center rounded-full border border-line bg-surface text-muted shadow-e1"><Scale className="size-4" /></span>
@@ -29,7 +29,7 @@ export function DebateCard({ row }: { row: Row }) {
         <div role="group" className="p-4 pt-7 sm:p-6 sm:pt-8 md:pl-9 md:pt-6" aria-label="The reply">
           <Eyebrow>The reply</Eyebrow>
           {it.text
-            ? <p className="mt-2 border-l-2 border-accent pl-3.5 font-serif text-[1.0625rem] leading-relaxed text-ink"><Inline text={it.text} /></p>
+            ? <p className="mt-2 text-base leading-relaxed text-ink"><Inline text={it.text} /></p>
             : <p className="mt-2 text-sm text-muted">No summary of the reply was extracted — read the passage itself.</p>}
           <p className="mt-2 text-xs text-faint">A summary of how the passage answers this view, not its wording.</p>
         </div>

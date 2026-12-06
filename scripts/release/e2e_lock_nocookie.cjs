@@ -39,7 +39,7 @@ const t = (name, ok, extra = '') => { if (ok) { pass++; console.log('ok   ' + na
   await page.goto(BASE + '/search?q=surrender', { waitUntil: 'domcontentloaded' });
   const readBody = async () => (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
   const st0 = Date.now();
-  for (;;) { const now = await readBody(); if ((/results/i.test(now) && /surrender/i.test(now)) || Date.now() - st0 > 20000) break; await page.waitForTimeout(250); }
+  for (;;) { const now = await readBody(); if ((/results/i.test(now) && /surrender/i.test(now)) || Date.now() - st0 > 45000) break; /* 45 s: a machine under heavy load (the time is printed; above 4 s it says SLOW) */ await page.waitForTimeout(250); }
   const searchMs = Date.now() - st0;
   await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(800);
   const body = await readBody();

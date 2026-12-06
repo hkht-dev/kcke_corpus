@@ -11,8 +11,9 @@
  */
 import { Component, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ErrorInfo, type ReactNode } from "react";
 import { useLocation, useRouteError } from "react-router-dom";
-import { ArrowLeft, House, RefreshCw } from "lucide-react";
+import { ArrowLeft, House, RefreshCw, RotateCcw } from "lucide-react";
 import { usePrefs } from "@/lib/store";
+import { resetSiteStorage } from "@/features/me/store";
 import { isReloading, isStaleChunkError, reloadOnce } from "@/features/shell/stale";
 import { BrandMark } from "./shell/Brand";
 import { LoadingLine } from "./shell/Splash";
@@ -45,6 +46,21 @@ const technical = (err: unknown): string => {
   const text = typeof err === "string" ? err : typeof e?.message === "string" ? e.message : "";
   return typeof window === "undefined" ? text : text.split(window.location.origin).join("");
 };
+
+/**
+ * The last way out (review finding A7b-08): when a value this site keeps in the browser breaks a page, "Reload" reads it
+ * again. After the reader confirms, everything the site keeps here goes except the reading record and the sign-in
+ * (features/me/store `resetSiteStorage`), and the page loads afresh. The standalone screen can stand in front of the
+ * gate, where a visitor not let in may see it: its question names nothing inside.
+ */
+function resetAndReload(standalone?: boolean) {
+  const ask = standalone
+    ? "Reset this site's settings in this browser?\n\nYour sign-in and what you have saved are kept."
+    : "Reset this site's settings in this browser?\n\nYour reading time, bookmarks, notes, progress and highlights are kept, and so is your sign-in. The look of the site, the places reached in texts, recent searches, the time lens and other settings are cleared.";
+  if (!window.confirm(ask)) return;
+  resetSiteStorage();
+  window.location.reload();
+}
 
 /** The error screen for `error`. `standalone`: drawn without the site's header and footer (it themes the page itself). */
 export function ErrorScreen({ error, standalone }: { error: unknown; standalone?: boolean }) {
@@ -103,6 +119,7 @@ export function ErrorScreen({ error, standalone }: { error: unknown; standalone?
             <>
               <button type="button" onClick={() => window.location.reload()} className="btn btn-primary"><RefreshCw aria-hidden className="size-4" />Reload</button>
               <a href="/" className="btn"><House aria-hidden className="size-4" />Go home</a>
+              {!stale && <button type="button" onClick={() => resetAndReload(standalone)} className="btn btn-ghost"><RotateCcw aria-hidden className="size-4" />Reset settings</button>}
             </>
           )}
         </div>

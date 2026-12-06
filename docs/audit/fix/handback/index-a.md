@@ -30,7 +30,7 @@ logs, the comparison programs `cmp_index.py`, `cmp_real.py`, `cmp_t4.py`).
    "not recorded" and stays stale (rerun it); a failed check leaves its builder stale and the run exits non-zero.
 2. **After the run:** `python3 scripts/build_all.py --check` → exit 0. Index checks (stage 3 and the lists unchanged):
    `verses/ch/SB_2_01.json` labels start `['Invocation', '2.1.1']`; `xref/SB_7.json → SB_7_05_023` has 255 talk files;
-   `figures.json → citations` 50,365; `build_report.json → xref.secondFilesOfARecordingFolded` {355, 958, 122}.
+   `figures.json → citations` 50,365; `build_report.json → xref.secondFilesOfARecordingFolded` = verses 355, passages 958, talkFiles 122.
    Optional proof: `TMPDIR=<a scratch folder> python3 scripts/build_all.py --verify` (index, songs, graph, coverage;
    copies `public/index`, about 110 MB, into `$TMPDIR`; about 15 min) → exit 0. The release now stops while any
    shipped builder is stale (`--check`, release-ops' stage "data check"); `DATA_VERIFY=1` adds `--verify` to a release

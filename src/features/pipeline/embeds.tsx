@@ -161,7 +161,7 @@ export function PipelineTeaser({ className }: { className?: string }) {
         <div aria-hidden className="mt-3 space-y-3"><span className="skeleton block h-7 w-4/5" /><span className="skeleton block h-4 w-full" /><span className="skeleton block h-4 w-2/3" /><span className="skeleton mt-5 block h-3 w-full" /></div>
       ) : (
         <>
-          <h2 className="mt-1 text-balance font-display text-2xl font-semibold text-ink">Study notes cover {s4Pct(s.totals.complete, s.totals.stage3Files)} of the source texts</h2>
+          <h2 className="mt-1 text-balance h-section">Study notes cover{s4Pct(s.totals.complete, s.totals.stage3Files)} of the source texts</h2>
           <p className="mt-2 text-pretty text-sm leading-relaxed text-muted">
             <span className="tabular-nums text-ink">{nf(s.totals.complete)}</span> of the <span className="tabular-nums text-ink">{nf(s.totals.stage3Files)}</span> texts have their knowledge file, from which the study notes are drawn.
             {waiting.length > 0 ? <> Still waiting: {listWords(waiting)}.</> : <> None is waiting.</>}

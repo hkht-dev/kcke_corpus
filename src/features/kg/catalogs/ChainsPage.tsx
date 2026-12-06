@@ -28,7 +28,7 @@ export function Stepper({ steps }: { steps: string[] }) {
                 {i < n - 1 && <ChevronRight className="absolute -right-2 top-1/2 z-10 size-4 -translate-y-1/2 text-accent/80" aria-hidden />}
                 <Node n={i + 1} />
               </div>
-              <p className="mt-2.5 text-balance font-serif text-base leading-snug text-ink [overflow-wrap:anywhere]">{s}</p>
+              <p className="mt-2.5 text-balance text-[0.9375rem] leading-snug text-ink [overflow-wrap:anywhere]">{s}</p>
             </li>
           ))}
         </ol>
@@ -40,7 +40,7 @@ export function Stepper({ steps }: { steps: string[] }) {
             <li key={i} className="relative flex gap-3.5 pb-4 last:pb-0">
               {i < n - 1 && <span className="absolute bottom-0 left-4 top-8 w-px -translate-x-1/2 bg-gradient-to-b from-accent/60 to-accent/15" aria-hidden />}
               <Node n={i + 1} />
-              <p className="min-w-0 pt-1 font-serif text-base leading-snug text-ink [overflow-wrap:anywhere]">
+              <p className="min-w-0 pt-1 text-[0.9375rem] leading-snug text-ink [overflow-wrap:anywhere]">
                 {label && <span className="font-sans text-[0.9375rem] font-semibold">{label}<span className="text-faint"> — </span></span>}
                 <span className={label ? "text-muted" : undefined}>{rest}</span>
               </p>
@@ -68,7 +68,7 @@ export function ChainCard({ row }: { row: Row }) {
         {type && <span className="chip !py-0">{type}</span>}
       </div>
       <CardTitle className="mt-2">{soft(it.title)}</CardTitle>
-      {!type && it.text && <p className="mt-2 font-serif text-base leading-relaxed text-muted"><Inline text={it.text} /></p>}
+      {!type && it.text && <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted"><Inline text={it.text} /></p>}
       {steps.length > 0 ? <Stepper steps={steps} /> : <p className="mt-3 text-sm text-faint">The individual steps were not extracted for this one — follow it in the source.</p>}
       {steps.length >= STEP_CAP && <p className="mt-3 text-xs text-faint">The catalogue lists at most {STEP_CAP} steps — this process may go on. Follow it in the source.</p>}
       <CardFoot row={row} cta="Follow the steps in the source" />

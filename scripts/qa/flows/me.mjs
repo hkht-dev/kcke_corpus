@@ -1,8 +1,21 @@
 /* Section 8 of the feature tracker — the reader's own record: reading time (active time only), My Atlas, bookmarks and
  * notes, continue reading, highlights. Reading time is tested with Playwright's clock: minutes pass in milliseconds. */
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
 import { storage, until, sleep } from "./lib.mjs";
 
 const TRACKER = "src/features/me/Tracker.tsx";
+/* How long a reader counts as active after the last touch while on a text (a talk, a letter, a verse …): the tracker's
+   READING_ACTIVE_MS — 3 minutes since 6 Dec 2026 ("a purport is read without touching the screen"); elsewhere ACTIVE_MS,
+   1 minute. Read from the tracker so that a retuned window moves the test with it; the test still fails when the count
+   does not stop at all. */
+const textWindow = (() => {
+  try {
+    const src = fs.readFileSync(fileURLToPath(new URL(`../../../${TRACKER}`, import.meta.url)), "utf8");
+    const ms = Number((src.match(/\bREADING_ACTIVE_MS\s*=\s*([\d_]+)/) ?? [])[1]?.replace(/_/g, ""));
+    return ms >= 30_000 && ms <= 600_000 ? ms / 1000 : 180;
+  } catch { return 180; }
+})();
 const today = () => new Date().toISOString().slice(0, 10);      // the browser runs in UTC (timezoneId), like the tracker's day key
 const seconds = async (page) => { const s = await storage(page, "vani-time"); const d = s?.state?.days ?? {}; return Object.values(d).reduce((a, x) => a + (x.total ?? 0), 0); };
 const near = (x, want, slack = 6) => Math.abs(x - want) <= slack;
@@ -28,10 +41,11 @@ export default [
       await page.clock.runFor(30_000);
       const s1 = await seconds(page);
       t.expect(near(s1 - s0, 30), "about 30 s counted for 30 s of reading", `${s1 - s0} s`, TRACKER);
-      t.step("no activity for 3 minutes");
-      await page.clock.runFor(180_000);
+      // on a text the reader counts as active for `textWindow` seconds after the last touch, then the count stops
+      t.step(`no activity: let ${textWindow + 30} s more pass`);
+      await page.clock.runFor((textWindow + 30) * 1000);
       const s2 = await seconds(page);
-      t.expect(near(s2 - s0, 60), "the count to stop 60 s after the last activity (about 60 s in all)", `${s2 - s0} s`, TRACKER);
+      t.expect(near(s2 - s0, textWindow), `the count to stop ${textWindow} s after the last activity on a text (about ${textWindow} s in all; ${TRACKER} READING_ACTIVE_MS)`, `${s2 - s0} s`, TRACKER);
       t.step("hide the tab, move the mouse, let 30 s pass");
       await page.evaluate(() => { Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" }); document.dispatchEvent(new Event("visibilitychange")); });
       await activity(page);

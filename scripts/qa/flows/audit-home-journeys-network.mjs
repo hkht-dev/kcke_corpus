@@ -14,7 +14,9 @@ async function galleryCards(t) {
   const { page } = t;
   await t.go("/journeys", { wait: 'main section a.card[href^="/journeys/"]', timeout: 30_000 });
   const raw = await page.locator('main section a.card[href^="/journeys/"]').evaluateAll((as) => as.map((a) => ({
-    slug: decodeURIComponent(a.getAttribute("href").split("/")[2] ?? ""), title: a.querySelector("h3")?.innerText.trim() ?? "", text: a.innerText.replace(/\s+/g, " "),
+    // the card's words without its bar strip (whose caption says "highest 46" beside the key "talks")
+    slug: decodeURIComponent(a.getAttribute("href").split("/")[2] ?? ""), title: a.querySelector("h3")?.innerText.trim() ?? "",
+    text: (a.querySelector("figure") ? a.innerText.replace(a.querySelector("figure").innerText, " ") : a.innerText).replace(/\s+/g, " "),
   })));
   const all = (text, re) => [...text.matchAll(re)].map((m) => num(m[1]));
   return new Map(raw.map((c) => [c.slug, {
@@ -348,7 +350,7 @@ export default [
     },
   },
   {
-    id: "4.3-network-names", rows: ["4.3"], title: "One name, “Network”, for the page (heading, tab, breadcrumb, constellation button); names cut in the table of recipients end in an ellipsis",
+    id: "4.3-network-names", rows: ["4.3"], title: "One name, “Network”, for the page (heading, tab, breadcrumb, constellation button); no name in the table of recipients is cut",
     async run(t) {
       const { page } = t;
       peopleNet(t);
@@ -358,8 +360,9 @@ export default [
       const crumbs = (await page.locator('nav[aria-label="Breadcrumb"]').first().innerText().catch(() => "")).replace(/\s+/g, " ");
       t.expect(/Letters.*People.*Network/.test(crumbs), "the breadcrumb Letters › People › Network", crumbs, NET);
       const cut = await page.evaluate(() => [...(document.querySelector("#corr-h")?.closest("section")?.querySelectorAll("tbody th a > span") ?? [])]
-        .filter((s) => s.scrollWidth > s.clientWidth + 1 && getComputedStyle(s).textOverflow !== "ellipsis").map((s) => s.textContent));
-      t.expect(cut.length === 0, "every recipient's name that does not fit ends in an ellipsis", cut.slice(0, 4).join(", "), NET);
+        .filter((s) => s.scrollWidth > s.clientWidth + 1).map((s) => s.textContent));
+      // a long name wraps (WCAG 1.4.12: nothing is lost with wider text spacing either)
+      t.expect(cut.length === 0, "every recipient's name shown whole (a long one wraps)", cut.slice(0, 4).join(", "), NET);
       await t.go("/constellation", { wait: "main h1", timeout: 30_000 });
       t.expect((await page.locator("main").getByRole("link", { name: /^Network$/ }).count()) === 1, "the constellation's button to the network called “Network”", await page.locator("main header a, main a.btn").allInnerTexts().then((a) => a.join(" | ")), "src/features/network/ConstellationPage.tsx");
     },

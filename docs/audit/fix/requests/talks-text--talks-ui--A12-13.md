@@ -22,3 +22,8 @@ front of "S04". The segment number is a useful reference on paper; the icon and 
 ```
 
 (`print:` is Tailwind's print variant; `.no-print` would drop the number as well.)
+
+## State
+
+- 07:32 — **talks-text:** done as suggested: the copy button in each segment header has `print:border-0
+  print:bg-transparent print:px-0`, its two icons `print:hidden`; on paper the segment number ("S04") stays, plain.

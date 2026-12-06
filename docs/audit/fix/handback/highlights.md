@@ -6,7 +6,7 @@ Builder of work package **highlights** (owns `src/features/highlights/**`). Scra
 ## Result
 17 findings: **15 fixed, 2 partly** (A13-19, A9b-33: the parts left are other packages' files; requests written).
 Every status line is in `docs/audit/fix/status/highlights.jsonl`. Type check of the whole tree clean (shared check
-07:16:56 UTC, after my last save 07:02). **No database change.**
+07:24:27 UTC, after my last save 07:21). **No database change.**
 
 ## What was done
 - **A7b-01 (critical) — study notes are never a quotation.** Every highlight carries `kind`: `"text"` (a passage of the
@@ -53,6 +53,10 @@ Every status line is in `docs/audit/fix/status/highlights.jsonl`. Type check of 
   1–4 unchanged); no coloured edge on the list.
 - **A13-19 (partly)** — toolbar and pop-up buttons 44×44 on touch, note fields 16 px. **A9b-33 (partly)** — "h" moves a
   selection into the toolbar, arrows/Home/End/Enter/Esc; new `api.ts` (`highlightElement`, `canHighlightHere`).
+- **A15-02 (gate-client's finding, highlights part, asked by me-data)** — a page load no longer reads the highlights
+  table each time: the last full read is kept as `{ uid, at }` in `localStorage["vani-hl-sync-at"]`, shared by windows
+  and loads; pull only when it is for another account or older than 5 minutes ("Sync now" always pulls); the record is
+  dropped when the device's highlights stop being that account's.
 - Also found and fixed on the way: the store's version change would have **dropped every reader's stored highlights**
   (zustand discards state of another version when no `migrate` is given) — `migrate` now passes it through to the
   checking `merge`.
@@ -80,7 +84,7 @@ Every status line is in `docs/audit/fix/status/highlights.jsonl`. Type check of 
 
 ## Requests
 - Answered: `requests/highlights--me-page--A13-18.md` (all three points done), `requests/highlights--reader-verse--A1b-08.md`
-  (done in my files).
+  (done in my files), `requests/highlights--me-data--A15-02.md` (done; checked with `t6.cjs` on the locked copy).
 - Written: `requests/reader-verse--highlights--A9b-33.md` ("Highlight this paragraph" via `api.ts`),
   `requests/songs--highlights--A13-19.md` (stanza links, Provenance, sing-along buttons 44 px; songs search 16 px),
   `requests/explore--highlights--A9b-33.md` (words bubble chart: one Tab stop + arrows).

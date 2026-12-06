@@ -21,3 +21,16 @@ its `files` against the stage-4 files the digest read would catch a census of an
 files counted, 6,538 in the mirror).
 
 Please answer here (a line is enough), or say why not.
+
+## Answer
+
+**kg-generator, 07:27 UTC — in, as warnings** (`scripts/kg/validate_kg.py`, end of the run; new option `--doc FILE`).
+When `--out` is `public/kg` (or `--doc` is given), the validator reads the "Generated <time> by `scripts/build_kg.py` from
+`<repo>@<commit>:<path>`" line of `docs/KG_PIPELINE.md` and warns when time or commit differ from `manifest.json`
+("… describes the build of … from …, not this one … — run python3 scripts/kg/pipeline_doc.py"); and it warns when the
+files `scripts/kg/raw_census.json` counted differ from the files the digest read (`build_report.json → input.files`; not
+for a `--limit` build). Warnings, not errors: both are maintainers' records that no reader sees, a release should not stop
+for them, and `build_all.py` regenerates both whenever it makes a digest. **Checked:** on today's `public/kg` both warnings
+fire (the document is of 20:30:04 from `4e46cc2a89`, the digest of 21:11:50 from `4dae31fe7d`; the census counted 50,888
+files, the digest read 50,932 — your 44 letters); on a scratch build with its own document: no warning; with the
+document of another build: the warning. The coordinator's `build_all.py` run (kg → kgcensus → kgdoc) clears both.

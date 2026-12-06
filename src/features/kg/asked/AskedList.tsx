@@ -60,7 +60,7 @@ function Wording({ id, q, note: given, open, onToggle, width }: { id: string; q:
   }, [q, note, open, width]);
   return (
     <div>
-      <h3 ref={ref} id={id} className={cn("font-serif text-[1.0625rem] font-normal leading-[1.6] text-ink [text-wrap:pretty]", !open && "line-clamp-6")}>
+      <h3 ref={ref} id={id} className={cn("font-sans text-base font-medium leading-relaxed text-ink [text-wrap:pretty]", !open && "line-clamp-6")}>
         <Inline text={body} />{note && <span className="font-sans text-[0.8125rem] text-muted"> {note}</span>}
       </h3>
       {(over || open) && <button type="button" aria-expanded={open} onClick={onToggle} className="mt-1 inline-flex items-center py-1 text-xs font-medium text-accent hover:underline max-md:min-h-11">{open ? "Less" : "More"}</button>}

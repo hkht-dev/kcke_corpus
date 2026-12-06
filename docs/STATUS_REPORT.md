@@ -26,7 +26,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 - **The data is complete and verified**: 32,705 stage 3 files unchanged; 50,933 stage 4 files byte-identical to the
   source; 31,095 of 32,705 texts (95.1 %) have their stage 4 file — every verse, talk and book chapter; 6,538 of
   6,582 letters (the source added the last 44 at 04:43 on 6 Dec; not mirrored yet — a sync is due); songs have no
-  stage 4 upstream.
+  stage 4 upstream yet (specified there: `HANDOFF.md` §7 item 5).
 - **What "partly verified" means:** in every release each address of the smoke list loads without errors in a real
   browser, in dark at desktop width (82 addresses in releases 11–14; the review ran them in three themes at desktop and
   phone width: 491 of 492 loads passed), and since 23:31 a second suite **uses** the features the way a reader would:
@@ -184,6 +184,7 @@ today, what stays in place until it is decided, and what happens on the day.
 | 15 | A morning note by e-mail ("on this day") | — | not built | a server function behind the lock, the readers' addresses kept for it, a mail service key added in Lovable | — |
 | 16 | A test runner and a lint step | unit tests, the hooks lint rule (A11-07, A11-22) | none in `package.json` | add them as development dependencies; a step in `.github/workflows/app-checks.yml` | remove them |
 | 17 | Back-ups | — | the database's back-up in Lovable Cloud is not visible from here; app and data in git; releases recorded in `releases/<n>.json` from the next release | the owner checks or sets back-ups in Lovable | — |
+| 18 | The corpus of pastimes and memoirs being prepared upstream (books by other authors, many in copyright) | — | nothing arrives unseen: the sync stops on a new top folder | list the folder, build a separate, labelled collection | remove it from the list |
 
 ## 7. How this report was made
 

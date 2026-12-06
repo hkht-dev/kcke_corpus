@@ -11,7 +11,8 @@ import { SkipFlow, storage, until } from "./lib.mjs";
 const TRACKER = "src/features/me/Tracker.tsx", STORE = "src/features/me/store.ts", PATHS = "src/features/me/paths.ts";
 /** The tracker's day key; the flows' browser runs in UTC (timezoneId), so does this. */
 const dayKey = (d = new Date()) => d.toISOString().slice(0, 10);
-const ring = (page) => page.locator('a[href="/me"][aria-label^="Today"]').first().getAttribute("aria-label");
+/** The header link's name, "2m read today, of a 15-minute goal. Open My Atlas" (it begins with what it shows, A9b-12). */
+const ring = (page) => page.locator('a[href="/me"][aria-label*="read today, of a"]').first().getAttribute("aria-label");
 
 async function plant(t, values) {
   await t.ctx.addInitScript((d) => {
@@ -39,7 +40,7 @@ export default [
       const h1 = await page.locator("main h1").first().innerText();
       t.expect(!/Something went wrong/i.test(h1), "the verse page, not the error screen", h1, STORE);
       const label = await ring(page);
-      t.expect(/10 of 20 minutes/.test(label ?? ""), "the record saved under version 0 kept: 10 of 20 minutes today", label, STORE);
+      t.expect(/^10m read today, of a 20-minute goal/.test(label ?? ""), "the record saved under version 0 kept: 10 of 20 minutes today", label, STORE);
       t.step("open /me");
       await t.go("/me");
       t.expect(/My Atlas/.test(await page.locator("main h1").first().innerText()), "My Atlas, not the error screen", "", STORE);
@@ -137,10 +138,10 @@ export default [
       await t.go("/me");
       await page.clock.runFor(2000);
       const before = await ring(page);
-      t.expect(/2 of 15 minutes/.test(before ?? ""), "2 of 15 minutes before midnight", before, TRACKER);
+      t.expect(/^2m read today, of a 15-minute goal/.test(before ?? ""), "2 of 15 minutes before midnight", before, TRACKER);
       await page.clock.runFor(25_000);
       const after = await ring(page);
-      t.expect(/0 of 15 minutes/.test(after ?? ""), "0 of 15 minutes after midnight, without a touch", after, TRACKER);
+      t.expect(/^0m read today, of a 15-minute goal/.test(after ?? ""), "0 of 15 minutes after midnight, without a touch", after, TRACKER);
     },
   },
   {

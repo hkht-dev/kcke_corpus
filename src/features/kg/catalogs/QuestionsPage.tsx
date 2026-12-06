@@ -48,9 +48,9 @@ export function QuestionCard({ row, tokens = [], className }: { row: Row; tokens
         <CardTitle sentence className="min-w-0 self-center text-pretty">{highlight(it.title, tokens)}</CardTitle>
         <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2">
           {it.text && (
-            <p className="mt-2.5 flex gap-2 font-serif text-base leading-relaxed text-muted">
+            <p className="mt-2.5 flex gap-2 text-[0.9375rem] leading-relaxed text-muted">
               <CornerDownRight className="mt-1.5 size-4 shrink-0 text-faint" aria-hidden />
-              <span className="min-w-0"><span className="label mr-1.5 font-sans">In brief</span><Inline text={it.text} /></span>
+              <span className="min-w-0"><span className="label mr-1.5">In brief</span><Inline text={it.text} /></span>
             </p>
           )}
           <CardFoot row={row} cta="Read the answer in context" />

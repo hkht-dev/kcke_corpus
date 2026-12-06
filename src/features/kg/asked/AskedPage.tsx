@@ -8,7 +8,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { MessageCircleQuestion, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { to } from "@/lib/refs";
-import { kgTo, useKgAskedAll, useKgAskedIndex, type KgAskedIndex } from "@/lib/kg";
+import { kgTo, useKgAsked, useKgAskedAll, useKgAskedIndex, type KgAskedIndex } from "@/lib/kg";
 import { Empty, ErrorState, Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { QuestionSwitch } from "@/features/lectures/QuestionSwitch";
@@ -18,7 +18,7 @@ import { Tally } from "@/features/letters/parts";
 import { KgPreparing, Section, Skeleton, labelOf, useMedia } from "../atlas/shared";
 import { AskedList } from "./AskedList";
 import { AnswerLegend, BarList, YearStack, type BarRow } from "./charts";
-import { OWN, UNNAMED, UNRECORDED, anyFilter, kindOfTalkLabel, readFilters, typeGroupsOf, typeLabel, typeTotals, useCounts, useFacets, type Counts, type FacetState, type FilterKey, type Filters, type Person } from "./data";
+import { OWN, UNNAMED, UNRECORDED, anyFilter, itemOf, kindOfTalkLabel, readFilters, typeGroupsOf, typeLabel, typeTotals, useCounts, useFacets, type Counts, type FacetState, type FilterKey, type Filters, type Person, type Table } from "./data";
 import { ChartCard, useSeen } from "./viz";
 
 type Patch = Partial<Record<FilterKey | "sort", string | null>>;
@@ -124,7 +124,7 @@ export default function AskedPage() {
   };
   const dropText = () => { window.clearTimeout(timer.current); setText(""); written.current = ""; };
   const remove = (key: FilterKey) => { if (key === "q") dropText(); set({ [key]: null }); };
-  const clearAll = () => { dropText(); set({ y: null, type: null, cat: null, tag: null, who: null, ans: null, q: null }); };
+  const clearAll = () => { dropText(); set({ y: null, type: null, cat: null, tag: null, who: null, ans: null, q: null, talk: null }); };
 
   // the kind of question and the asker: two columns of the table when the generator has written them (nothing more is
   // read); otherwise they are only in the year files, which are read once one of their charts is near or a filter needs them
@@ -132,6 +132,7 @@ export default function AskedPage() {
   const onNear = useCallback(() => setNear(true), []);
   const facets = useFacets(all.data, index.data, near || !!filters.type || !!filters.who);
   const res = useCounts(all.data, index.data, facets.facets, filters, lens);
+  const talkTitle = useTalkTitle(res?.table, filters.talk);
   const desktop = useMedia("(min-width: 768px)");
   const { key: entry } = useLocation();
   const [chart, setChart] = useState<ChartId>(() => chartOfEntry.get(entry) ?? "year");
@@ -200,7 +201,7 @@ export default function AskedPage() {
             ? <Tally n={total} noun="question" of={active || lens.active ? ix.total : null} className="max-sm:basis-full sm:ml-auto">{!active && !lens.active ? <>, by date</> : null}</Tally>
             : <p role="status" className="min-w-0 text-sm text-muted max-sm:basis-full sm:ml-auto">{all.isError ? "—" : "Counting…"}</p>}
         </div>
-        {active && <ActiveFilters filters={filters} people={facets.facets?.people} onRemove={remove} onClear={clearAll} />}
+        {active && <ActiveFilters filters={filters} people={facets.facets?.people} talkTitle={talkTitle} onRemove={remove} onClear={clearAll} />}
       </div>
 
       <div className="mt-4">
@@ -383,7 +384,15 @@ function Atlas({ ix, counts, filters, facets, lensOn, toggle, desktop, chart, se
 }
 
 /* ------------------------------------------------------------------ the row of active filters */
-function ActiveFilters({ filters, people, onRemove, onClear }: { filters: Filters; people: Person[] | undefined; onRemove: (key: FilterKey) => void; onClear: () => void }) {
+/** The title of the talk of `?talk=`, from the year file of its first question (the file its cards read too); null while
+    that file is on its way or when the table holds no question of that talk. */
+function useTalkTitle(table: Table | undefined, talk: string | null): string | null {
+  const i = useMemo(() => { if (!table || !talk) return -1; for (let j = 0; j < table.n; j++) if (table.rows[j][3] === talk) return j; return -1; }, [table, talk]);
+  const shard = useKgAsked(table && i >= 0 ? table.shardIds[table.shard[i]] : undefined);
+  return table && i >= 0 ? itemOf(shard.data, table.rows[i][0], table.pos[i])?.title || null : null;
+}
+
+function ActiveFilters({ filters, people, talkTitle, onRemove, onClear }: { filters: Filters; people: Person[] | undefined; talkTitle: string | null; onRemove: (key: FilterKey) => void; onClear: () => void }) {
   const chips: { key: FilterKey; label: ReactNode }[] = [];
   const b = (x: ReactNode) => <b className="font-semibold">{x}</b>;
   if (filters.y != null) chips.push({ key: "y", label: <>Year: {b(filters.y)}</> });
@@ -396,6 +405,7 @@ function ActiveFilters({ filters, people, onRemove, onClear }: { filters: Filter
   }
   if (filters.ans != null) chips.push({ key: "ans", label: b(filters.ans ? "Answer point extracted" : "No answer point extracted") });
   if (filters.q.trim()) chips.push({ key: "q", label: <>Wording has: {b(filters.q.trim())}</> });
+  if (filters.talk) chips.push({ key: "talk", label: <>Talk: {b(talkTitle ?? filters.talk)}</> });
   return (
     <div role="group" aria-label="Filters in use" className="scrollbar-thin -mx-1 mt-2 flex items-center gap-1.5 overflow-x-auto px-1 pb-0.5">
       <span aria-hidden className="label shrink-0">Filters</span>

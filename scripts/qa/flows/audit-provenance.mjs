@@ -160,19 +160,40 @@ function newsRules(t) {
     const k = `unexpected.${u.kind}`; const prev = T[k];
     T[k] = (entry) => (byKey.get(entry) === e ? u.say : typeof prev === "function" ? prev(entry) : null);
   }
-  // each generated layer by the record it keeps of its own source (the build state keeps only input keys)
+  // each generated layer by the record of its own source: the layer's own files where it keeps one, else
+  // build_state.json `from` (scripts/build_all.py); what each reads mirrors the `inputs` of build_all.py
   const kgm = readJSON("public/kg/manifest.json"), sem = t.index("public/index/sem/manifest.json");
-  Object.assign(T, {
-    "layer.index.at": m.generatedAt, "layer.index.commit": m.source.commit,
-    "layer.coverage.at": cov?.generatedAt, "layer.coverage.commit": cov?.source?.commit,
-    "layer.kg.at": kgm?.generatedAt, "layer.kg.commit": kgm?.source?.commit, "layer.sem.at": sem?.built,
-  });
-  const judge = (last, commit) => (!commit || !last?.commit ? "none" : commit === last.commit ? "current" : "older");
-  const status = {
-    index: judge(L3[0], m.source.commit), coverage: judge(L4[0], cov?.source?.commit), kg: judge(L4[0], kgm?.source?.commit),
-    sem: !sem?.built || !L3[0] ? "none" : Date.parse(sem.built) >= Date.parse(L3[0].syncedAt) ? "current" : "older",
+  const READS = { index: { texts: "*" }, songs: { texts: ["songs"] }, graph: { texts: "*" }, coverage: { texts: "*", knowledge: "*" },
+    kg: { texts: "*", knowledge: "*" }, search: { texts: "*" }, sem: { texts: "*" } };
+  const own = { index: { at: m.generatedAt, c: { texts: m.source.commit } }, coverage: cov && { at: cov.generatedAt, c: cov.source?.commit ? { knowledge: cov.source.commit } : {} },
+    kg: kgm && { at: kgm.generatedAt, c: kgm.source?.commit ? { knowledge: kgm.source.commit } : {} }, sem: sem?.built && { at: sem.built, c: {} } };
+  const logs = { texts: [...L3].sort((a, b) => Date.parse(b.syncedAt) - Date.parse(a.syncedAt)), knowledge: [...L4].sort((a, b) => Date.parse(b.syncedAt) - Date.parse(a.syncedAt)) };
+  const touches = (e, reads) => (reads === "*" ? e.added + e.changed + e.removed > 0 : !e.byFolder ? null : reads.some((f) => { const c = e.byFolder[f]; return !!c && (c.added ?? 0) + (c.changed ?? 0) + (c.removed ?? 0) > 0; }));
+  const judge = (mir, commit, reads) => {
+    const log = logs[mir];
+    if (!log.length) return "none";
+    if (commit === log[0].commit) return "current";
+    const i = log.findIndex((e) => e.commit === commit);
+    if (i < 0) return "none";
+    const later = log.slice(0, i).map((e) => touches(e, reads));
+    return later.includes(true) ? "older" : later.includes(null) ? "none" : "current";
   };
-  const layers = ["index", ...(cov ? ["coverage"] : []), ...(kgm ? ["kg"] : []), ...(sem?.built ? ["sem"] : [])];
+  const status = {}, layers = [];
+  for (const [k, reads] of Object.entries(READS)) {
+    const rec = state[k], o = own[k];
+    if (!o && !rec) continue;
+    const c = { ...(rec?.from ?? {}), ...(o?.c ?? {}) };
+    const have = Object.keys(reads).filter((x) => c[x]);
+    if (o?.at) T[`layer.${k}.at`] = o.at;
+    for (const x of have) T[`layer.${k}.${x}.commit`] = c[x];
+    if (have.length) {
+      const res = have.map((x) => judge(x, c[x], reads[x]));
+      status[k] = res.includes("older") ? "older" : res.includes("none") ? "none" : "current";
+    } else if (o?.at && Object.keys(reads).length === 1 && reads.texts) {
+      status[k] = !logs.texts.length ? "none" : Date.parse(o.at) >= Date.parse(logs.texts[0].syncedAt) ? "current" : "older";
+    } else continue;
+    layers.push(k);
+  }
   return { E, T, L3, L4, state, status, layers };
 }
 
@@ -205,7 +226,8 @@ export default [
       const { E, T, L3, L4, status, layers } = newsRules(t);
       await t.go("/whats-new", { wait: "main h1" });
       const want = L3.length + L4.length;
-      const need = ["syncs", "texts.total", ...(L4.length ? ["knowledge.total", "knowledge.syncedAt"] : []), ...layers.map((k) => `layer.${k}.at`)];
+      const need = ["syncs", "texts.total", ...(L4.length ? ["knowledge.total", "knowledge.syncedAt"] : []),
+        ...layers.flatMap((k) => Object.keys(T).filter((x) => x.startsWith(`layer.${k}.`)))];
       const got = await settled(t, need, 3);
       check(t, got, E, T, NEWS);
       const rows = await t.page.locator("main [data-layer]").evaluateAll((els) => els.map((e) => [e.getAttribute("data-layer"), e.getAttribute("data-status"), e.textContent.replace(/\s+/g, " ")]));

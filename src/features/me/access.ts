@@ -233,9 +233,11 @@ async function ask(): Promise<void> {
   const signedOut = (notice?: string) => useAccess.setState({ status: "signed-out", isAdmin: false, userId: null, email: null, checkedAt: at, offline: false, error: null, problem: null, ...(notice ? { notice } : {}) });
 
   let session: Session | null = null; let sessionError: unknown = null;
+  askedFor = undefined;
   const got = await within(sb.auth.getSession(), ASK_TIMEOUT_MS).catch((e: unknown) => { sessionError = e; return null; });
   if (got === TIMED_OUT) { fail("timeout", withCode(TEXT.timeout, "session_timeout"), null, null); return; }
   if (got) { session = got.data.session; sessionError = got.error; }
+  askedFor = session?.user.id ?? null;
 
   if (!session) {
     if (sessionError && deviceOffline(sessionError)) {
@@ -342,22 +344,30 @@ if (accessRequired) {
 }
 
 let running = false; let again = false;
+/** accounts a sign-in event asked about while a round ran (`forUser`), and the account that round looked at */
+const againFor = new Set<string | null>();
+let askedFor: string | null | undefined;
 let retried = false; let retryTimer: ReturnType<typeof setTimeout> | undefined;
-/** Ask the server whether this reader may enter. Calls made while one is in flight are folded into one more round. */
-export async function checkAccess(): Promise<void> {
+/**
+ * Ask the server whether this reader may enter. Calls made while one is in flight are folded into one more round —
+ * except a sign-in event (`forUser`) about the very account the running round has just looked at: a page load
+ * restores the stored sign-in while its first check runs, and that check already answers it (finding A15-02).
+ */
+export async function checkAccess(forUser?: string | null): Promise<void> {
   if (!accessRequired) return;
-  if (running) { again = true; return; }
+  if (running) { if (forUser === undefined) again = true; else againFor.add(forUser); return; }
   running = true;
   if (retryTimer !== undefined) { clearTimeout(retryTimer); retryTimer = undefined; }
   useAccess.setState({ busy: true });
   try {
-    do {
-      again = false;
+    for (;;) {
+      again = false; againFor.clear();
       try { await ask(); } catch (e) {
         console.warn("access check:", e);
         useAccess.setState({ status: "error", error: TEXT.refused, problem: "unavailable", checkedAt: Date.now() });
       }
-    } while (again);
+      if (!again && ![...againFor].some((u) => askedFor === undefined || u !== askedFor)) break;
+    }
   } finally {
     running = false;
     useAccess.setState({ busy: false });
@@ -378,7 +388,7 @@ function pollAfter(status: AccessStatus, soon: boolean): number {
 export function watchAccess(): () => void {
   if (!accessRequired || !hasWindow) return () => undefined;
   void checkAccess();
-  const offUser = onUserChange(() => void checkAccess());
+  const offUser = onUserChange((id) => void checkAccess(id));
   const due = (soon: boolean) => {
     const { status, checkedAt } = useAccess.getState();
     if (status === "checking" || status === "signed-out") return false;

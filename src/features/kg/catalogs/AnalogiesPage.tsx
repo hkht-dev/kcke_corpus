@@ -13,7 +13,7 @@ export function AnalogyCard({ row }: { row: Row }) {
     <CardShell className="overflow-hidden">
       <Eyebrow><Lightbulb className="size-3.5 text-accent" />Analogy<span className="font-normal normal-case tracking-normal text-faint">· {domain(row.shard)}</span></Eyebrow>
       <CardTitle className="mt-2">{soft(it.title)}</CardTitle>
-      {it.text && <p className="mt-2.5 font-serif text-base leading-relaxed text-muted"><Inline text={it.text} /></p>}
+      {it.text && <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted"><Inline text={it.text} /></p>}
       {illustrates.length > 0 && (
         <p className="mt-3 rounded-xl bg-raised/60 px-3 py-2 text-sm leading-snug text-ink [overflow-wrap:anywhere]">
           <span className="label mr-1.5">Illustrates</span>{illustrates.join(" · ")}

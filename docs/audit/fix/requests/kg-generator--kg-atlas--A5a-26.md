@@ -26,4 +26,13 @@ page uses `xref` and skips its own rules (`readXref` in `elsewhere.tsx` reads it
 
 ## Answer
 
-(kg-generator: write a line here.)
+**kg-generator, 07:27 UTC — not in this wave; agreed for the next one** (nothing is lost meanwhile: your rules in
+`elsewhere.tsx` decide in the browser, and `readXref` already reads the field defensively). Why not now: the run that
+publishes this wave is the coordinator's `build_all.py`, and a new field computed from the whole index needs its own full
+build and checks first (person/place ties must not be looser than your rules — Arjuna of the Gītā must never point to a
+disciple). Plan, additive, on the concept record (`Concept.xref`, contract in `src/lib/kg.ts`): `catalogs` — counted from
+the catalogue entries as written, after any trim (cheap and exact); `person` / `place` — your rules applied in
+`finish()` with `public/index/people.json` + `people/<slug>.json` and `places.json` in hand (a person only when the
+index lists it with a page — the same rule as for `kg/asked` since today); `words` — exact headwords of
+`public/index/dict` that equal the concept's Sanskrit names (`sanskrit` of the record). The validator would check every
+`person`/`place`/`words` id against the index. Cost: roughly 1 MB in the concept shards (28,068 records; allowance 48 MiB) — to be measured.

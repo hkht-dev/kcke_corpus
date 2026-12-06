@@ -66,7 +66,7 @@ function PersonRow({ name, sub, value, max, color, onClick, onCount, countLabel 
       <button type="button" onClick={onClick} className={cn("group flex items-center gap-3 rounded-lg px-2 py-1.5 text-left hover:bg-raised max-sm:min-h-11", onCount ? "min-w-0 flex-1" : "w-full")}>
         <span className="size-2.5 shrink-0 rounded-full" style={{ background: `var(${color})` }} aria-hidden />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm text-ink group-hover:text-accent">{name}</span>
+          <span className="block text-sm text-ink [overflow-wrap:anywhere] group-hover:text-accent">{name}</span>
           <span className="mt-1 block h-1 overflow-hidden rounded-full bg-raised" aria-hidden><span className="block h-full rounded-full bg-muted/60" style={{ width: `${Math.max(4, (value / Math.max(1, max)) * 100)}%` }} /></span>
         </span>
         {!onCount && <span className="shrink-0 text-right text-xs tabular-nums text-muted">{count}</span>}
@@ -135,7 +135,7 @@ function AllPeople({ nodes, ties, minW, sel, onChoose }: { nodes: NetNode[]; tie
                   <tr key={n.id} className={cn(n.id === sel && "bg-accent-soft")}>
                     <th scope="row" className="max-w-0 border-b border-line/50 p-0 text-left font-normal">
                       <button type="button" onClick={() => onChoose(n.id)} aria-current={n.id === sel ? "true" : undefined}
-                        className="flex min-h-9 w-full items-center pl-4 pr-2 text-left text-ink hover:text-accent max-sm:min-h-11 max-sm:py-1"><span className="min-w-0 break-words sm:truncate">{n.name}</span></button>
+                        className="flex min-h-9 w-full items-center pl-4 pr-2 text-left text-ink hover:text-accent max-sm:min-h-11 max-sm:py-1"><span className="min-w-0 [overflow-wrap:anywhere]">{n.name}</span></button>
                     </th>
                     <td className="border-b border-line/50 px-2 text-right tabular-nums text-muted max-sm:px-1.5">{nf(n.letters)}</td>
                     <td className="border-b border-line/50 px-2 text-right tabular-nums text-muted max-sm:px-1.5">{nf(n.talks)}</td>
@@ -279,8 +279,8 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
   const talkRow = ({ talk }: { talk: LectureStub }) => (
     <li key={talk.id}>
       <Link to={to.lecture(talk.id)} className="group block rounded-lg px-2 py-1.5 hover:bg-raised max-sm:flex max-sm:min-h-11 max-sm:flex-col max-sm:justify-center">
-        <span className="block truncate text-sm text-ink group-hover:text-accent">{talk.t}</span>
-        <span className="block truncate text-xs text-muted">{talkDateLabel(talk, "short")}{talk.loc ? ` · ${talk.loc}` : ""}</span>
+        <span className="block text-sm text-ink [overflow-wrap:anywhere] group-hover:text-accent">{talk.t}</span>
+        <span className="block text-xs text-muted [overflow-wrap:anywhere]">{talkDateLabel(talk, "short")}{talk.loc ? ` · ${talk.loc}` : ""}</span>
       </Link>
     </li>
   );
@@ -304,7 +304,7 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
               {matches.map((n) => (
                 <li key={n.id}>
                   <button type="button" onClick={() => chooseAndShow(n.id)} className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-1.5 text-left text-sm hover:bg-surface max-sm:min-h-11">
-                    <span className="truncate text-ink">{n.name}</span><span className="shrink-0 text-xs tabular-nums text-faint">{nf(n.letters)} letters · {nf(n.talks)} talks</span>
+                    <span className="min-w-0 text-ink [overflow-wrap:anywhere]">{n.name}</span><span className="shrink-0 text-xs tabular-nums text-faint">{nf(n.letters)} letters · {nf(n.talks)} talks</span>
                   </button>
                 </li>
               ))}
@@ -351,7 +351,7 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
               <div className="border-b border-line p-4">
                 <div className="flex items-start justify-between gap-2">
                   <button type="button" onClick={() => setAndShow({ with: null })} className="-ml-1 inline-flex min-w-0 items-center gap-1 rounded-md px-1 text-sm text-muted hover:text-accent max-sm:min-h-11">
-                    <ArrowLeft className="size-4 shrink-0" aria-hidden /><span className="truncate">{person.name}</span>
+                    <ArrowLeft className="size-4 shrink-0" aria-hidden /><span className="min-w-0 [overflow-wrap:anywhere]">{person.name}</span>
                   </button>
                   <button type="button" aria-label="Close person panel" onClick={() => setAndShow({ p: null, with: null })} className="grid size-8 shrink-0 place-items-center rounded-full text-faint hover:bg-raised hover:text-ink max-sm:size-11"><X className="size-4" /></button>
                 </div>
@@ -378,7 +378,7 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="label">Person</div>
-                    <h2 className="h-card mt-0.5 truncate">{person.name}</h2>
+                    <h2 className="h-card mt-0.5 [overflow-wrap:anywhere]">{person.name}</h2>
                   </div>
                   <button type="button" aria-label="Close person panel" onClick={() => setAndShow({ p: null, with: null })} className="grid size-8 shrink-0 place-items-center rounded-full text-faint hover:bg-raised hover:text-ink max-sm:size-11"><X className="size-4" /></button>
                 </div>
@@ -460,11 +460,11 @@ const StripRow = memo(function StripRow({ row, rank, years, lo, hi, place, onTip
           {/* a phone gives the place of the rank to the name */}
           <span className="w-5 shrink-0 text-right text-xs tabular-nums text-faint max-sm:hidden">{rank}</span>
           <span className="min-w-0 flex-1">
-            {/* on a phone the link is a flex box (44 px high), and a flex box draws no ellipsis: the name truncates in a box of its own */}
+            {/* on a phone the link is a flex box (44 px high); the name sits in a box of its own and wraps — never cut, also with wider text spacing (WCAG 1.4.12) */}
             <Link to={to.person(row.slug)} onClick={(e) => e.stopPropagation()} title={row.name} className="block text-sm text-ink hover:text-accent group-hover:text-accent max-sm:flex max-sm:min-h-11 max-sm:items-center">
-              <span className="block min-w-0 truncate">{row.name}</span>
+              <span className="block min-w-0 [overflow-wrap:anywhere]">{row.name}</span>
             </Link>
-            {place && <span className="hidden truncate text-xs text-faint lg:block">mostly from {place}</span>}
+            {place && <span className="hidden text-xs text-faint [overflow-wrap:anywhere] lg:block">mostly from {place}</span>}
           </span>
         </div>
       </th>

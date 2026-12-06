@@ -154,7 +154,7 @@ export function YearCategoryChart({ rows, year, cat, onPick }: {
       <div className="mt-3 flex flex-wrap gap-1.5 max-sm:-m-1 max-sm:mt-2 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:p-1 max-sm:[scrollbar-width:none] max-sm:*:shrink-0 max-sm:*:whitespace-nowrap max-sm:[&::-webkit-scrollbar]:hidden" role="group" aria-label="Categories" onKeyDown={roveKeys}>
         {legend.map((g) => (
           <button key={g} type="button" data-rove tabIndex={g === tabGroup ? 0 : -1} onFocus={() => setAtGroup(g)} aria-pressed={selGroup === g} onClick={() => onPick(year, selGroup === g ? null : g)}
-            className={cn("chip transition-colors hover:text-ink max-sm:min-h-11 max-sm:!px-3", selGroup === g && "!border-accent !bg-accent-soft !text-ink", !!selGroup && selGroup !== g && "opacity-60")}>
+            className={cn("chip transition-colors hover:text-ink max-sm:min-h-11 max-sm:!px-3", selGroup === g && "!border-accent/50 !bg-accent-soft !text-accent [&_.text-faint]:text-muted",!!selGroup && selGroup !== g && "opacity-60")}>
             <span className="size-2 rounded-sm" style={{ background: talkKindColor(g) }} />{groupLabel(g)}<span className="tabular-nums text-faint">{nf(totals[g])}</span>
           </button>
         ))}

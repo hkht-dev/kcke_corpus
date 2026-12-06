@@ -3,13 +3,16 @@
    "codes" table that is opened on purpose (review finding A5a-24). */
 import { useEffect, useId, useMemo, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Braces } from "lucide-react";
+import { cn } from "@/lib/cn";
 import { BOOK_TITLES, fmtDate, fold, to } from "@/lib/refs";
-import { useBooks } from "@/lib/data";
+import { getJSON, useBooks } from "@/lib/data";
 import { Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
+import { Inline } from "@/components/RichText";
 import { KgNotice } from "@/features/kg/KgNotice";
-import { kgTo, kgUrl, useKgManifest, useKgReview, type KgReview } from "@/lib/kg";
-import { HBars, KIND, KIND_ORDER, KgPreparing, Section, human, isCode, labelOf, short, useSize } from "./shared";
+import { kgTo, kgUrl, useKgManifest, useKgReview, type KgKind, type KgReview, type KgReviewCritical } from "@/lib/kg";
+import { Confidence, HBars, KIND, KIND_ORDER, KgPreparing, Section, SourceLink, SourceWords, TierMark, human, isCode, labelOf, readPassage, short, useSize, useSrcInfo, type SrcInfo } from "./shared";
 
 const pct = (n: number, d: number) => (!d ? "—" : n > 0 && n / d < 0.001 ? "under 0.1%" : `${((n / d) * 100).toFixed(n / d < 0.1 ? 1 : 0)}%`);
 // one hue, light → dark, for the ordered shares of a single whole
@@ -39,6 +42,15 @@ function readReviewed(r?: KgReview): Reviewed | null {
   const o = x as Record<string, unknown>; const num = (v: unknown) => (typeof v === "number" && v >= 0 ? v : 0);
   return { decisions: num(o.decisions), items: num(o.items), units: num(o.units) };
 }
+/** The newer figures of review.json (6 Dec 2026 on: requests/kg-atlas--kg-generator--A5a-03.md §3), read with care: an
+    older digest has none of them, and the page shows only what is there. */
+const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : 0);
+const nums = (v: unknown, n: number) => Array.from({ length: n }, (_, i) => num(Array.isArray(v) ? v[i] : 0));
+/** the extraction's priority for review: [P0 … P3, none] */
+const PRIORITY = ["Critical", "High", "Medium", "Low", "None given"];
+const FAMILIES: [key: keyof NonNullable<KgReview["priorities"]>, label: string][] = [
+  ["claims", "Claims"], ["instructions", "Instructions"], ["chains", "Processes"], ["analogies", "Analogies"], ["refuted", "Views answered"], ["stories", "Stories"],
+];
 const GROUP_ORDER = ["Verses", "Lectures", "Letters", "Books"];
 function collectionNote(key: string, prose: Map<string, string>): string | null {
   const [group, code] = key.split(" · ");
@@ -82,12 +94,38 @@ export default function ReviewPage() {
     return { model: rows.filter(([w]) => !w.startsWith("PIPELINE:")), build: rows.filter(([w]) => w.startsWith("PIPELINE:")) };
   }, [r]);
   const sums = collections.reduce((a, [, c]) => ({ units: a.units + c.units, claims: a.claims + c.claims, flagged: a.flagged + c.flagged, conf: a.conf + c.avgConf * c.claims }), { units: 0, claims: 0, flagged: 0, conf: 0 });
+  // stage 4 folders the digest has no reader for: a collection is then missing from the whole knowledge layer (A10e-05)
+  const notRead = (Array.isArray(r?.notRead) ? r.notRead : []).filter((x) => Array.isArray(x) && typeof x[0] === "string").map(([f, n]) => [f, num(n)] as [string, number]);
+  const trace = r?.trace && typeof r.trace === "object" && num(r.trace.claims) > 0 ? r.trace : null;
+  const notHis = r?.notHisWords && typeof r.notHisWords === "object" ? { units: num(r.notHisWords.units), parts: num(r.notHisWords.parts) } : null;
+  const prio = useMemo(() => {
+    const p = r?.priorities; if (!p || typeof p !== "object") return null;
+    const rows = FAMILIES.filter(([k]) => Array.isArray(p[k])).map(([k, label]) => ({ key: k, label, n: nums(p[k], 5) }));
+    return rows.length ? rows : null;
+  }, [r]);
+  const critical = r?.critical && typeof r.critical.file === "string" && num(r.critical.claims) > 0 ? { n: num(r.critical.claims), file: r.critical.file } : null;
+  const gaps = useMemo(() => {
+    const g = r?.gaps; if (!g || typeof g !== "object" || !num(g.total)) return null;
+    const rows = (Array.isArray(g.byType) ? g.byType : []).filter((x) => Array.isArray(x) && typeof x[0] === "string")
+      .map(([type, n, byKind, byP]) => ({ type, n: num(n), byKind: KIND_ORDER.map((k) => num((byKind as Record<string, unknown> | undefined)?.[k])), byP: nums(byP, 5) }));
+    const other = nums(g.otherTypes, 2);
+    return { total: num(g.total), types: num(g.types), byKind: KIND_ORDER.map((k) => num(g.byKind?.[k])), byP: nums(g.byPriority, 5), rows, other };
+  }, [r]);
 
   return (
     <Page wide className="pb-14">
       <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Review status" }]} eyebrow="Knowledge layer" title="Review status"
         lede="Where the extraction stands: how much of the corpus has been read, how confident the extraction is, and what is waiting for review by senior devotees." />
       <KgNotice className="mb-6" />
+      {notRead.length > 0 && (
+        <div role="note" className="mb-6 rounded-xl border border-warn/45 bg-warn/10 p-4 text-sm sm:p-5">
+          <p className="font-semibold text-ink">Part of the extraction is not in this library</p>
+          <p className="mt-1 max-w-3xl text-muted">
+            The knowledge digest has no reader yet for {notRead.length === 1 ? "one folder" : `${nf(notRead.length)} folders`} of the extraction files, so what they hold is missing from every knowledge page:{" "}
+            {notRead.map(([f, n], i) => <span key={f}>{i > 0 && ", "}<code className="break-all text-xs text-ink">{f}</code> ({nf(n)} {n === 1 ? "file" : "files"})</span>)}.
+          </p>
+        </div>
+      )}
       {review.isLoading || manifest.isLoading ? <Loading label="Reading the review report…" /> : review.isError && manifest.isError ? <KgPreparing what="The review report" /> : (
         <>
           {m && (
@@ -147,6 +185,20 @@ export default function ReviewPage() {
             </Section>
           )}
 
+          {trace && (
+            <Section title="Traced to the text" hint="How far the statements can be checked against the words of the source">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <Stat label="Claims resting on a passage" value={pct(num(trace.claimsWithPassage), num(trace.claims))} sub={`${nf(num(trace.claimsWithPassage))} of ${nf(num(trace.claims))} claims`} />
+                <Stat label="Claims in the words of the source" value={pct(num(trace.claimsInSourceWords), num(trace.claims))} sub={`${nf(num(trace.claimsInSourceWords))} found there word for word`} />
+                <Stat label="Items that carry their id" value={pct(num(trace.itemsWithId), num(trace.items))} sub={`${nf(num(trace.itemsWithId))} of ${nf(num(trace.items))} extracted items`} />
+              </div>
+              <p className="mt-3 max-w-3xl text-sm text-muted">
+                A claim is the extraction’s own statement. Where the digest has found the passage of the text a claim rests on, the passage is shown with it, in the words of the source; a claim found there word for word is shown as a quotation. The id of an item in the extraction files is the key a review decision will name.
+                {notHis && notHis.units + notHis.parts > 0 && <> The digest knows {nf(notHis.units)} pieces by other authors and {nf(notHis.parts)} parts whose words are not Śrīla Prabhupāda’s: what the extraction drew from them is never presented as his teaching.</>}
+              </p>
+            </Section>
+          )}
+
           {review.isError ? <KgPreparing what="The detailed pipeline report" className="mt-10" /> : r && (
             <>
               <div className="grid grid-cols-1 gap-x-6 lg:grid-cols-2">
@@ -178,6 +230,34 @@ export default function ReviewPage() {
                   </div>
                 </Section>
               </div>
+
+              {prio && (
+                <Section id="priority" className="scroll-mt-20" title="Priority for review" hint="What the extraction asks senior devotees to read first">
+                  <div className="card scrollbar-thin overflow-x-auto" role="region" aria-label="Priority for review (the table moves sideways on a narrow screen)" tabIndex={0}>
+                    <table className="w-full min-w-[640px] text-sm">
+                      <caption className="sr-only">Items per priority for review, by kind of item</caption>
+                      <thead>
+                        <tr className="border-b border-line text-left label">
+                          <th scope="col" className="px-4 py-3 font-semibold">Kind of item</th>
+                          {PRIORITY.map((p) => <th key={p} scope="col" className="px-4 py-3 text-right font-semibold">{p}</th>)}
+                          <th scope="col" className="px-4 py-3 text-right font-semibold">All</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {prio.map((row) => (
+                          <tr key={row.key} className="border-b border-line/60 last:border-0">
+                            <th scope="row" className="px-4 py-2.5 text-left font-medium text-ink">{row.label}</th>
+                            {row.n.map((n, i) => <td key={i} className={cn("px-4 py-2.5 text-right tabular-nums", i === 0 && n > 0 ? "font-semibold text-warn" : "text-ink")}>{nf(n)}</td>)}
+                            <td className="px-4 py-2.5 text-right tabular-nums text-muted">{nf(row.n.reduce((a, b) => a + b, 0))}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="mt-2 max-w-3xl text-xs leading-relaxed text-faint">The priority the extraction gave each item it wrote — its own judgement of how much a reading by a senior devotee matters, not a review.</p>
+                  {critical && <CriticalList file={critical.file} total={critical.n} />}
+                </Section>
+              )}
 
               {collections.length > 0 && (
                 <Section title="By collection" hint={`${nf(collections.length)} collections`}>
@@ -231,6 +311,8 @@ export default function ReviewPage() {
                 </Section>
               )}
 
+              {gaps && <GapTable gaps={gaps} />}
+
               {warn.model.length > 0 && (
                 <Section title="Common warnings" hint="Notes the extraction attached to its own output, most frequent first">
                   <WarningList rows={warn.model} cap={20} label="Common warnings" />
@@ -252,6 +334,127 @@ export default function ReviewPage() {
         </>
       )}
     </Page>
+  );
+}
+
+/** The claims the extraction marked critical for review (kg/review_critical.json), each with the passage it rests on — a
+    list for senior devotees. Read only when it is opened; shown a page at a time (A10b-20). */
+const CRITICAL_PAGE = 24;
+function CriticalList({ file, total }: { file: string; total: number }) {
+  const [open, setOpen] = useState(false);
+  const [kind, setKind] = useState<KgKind | null>(null);
+  const [shown, setShown] = useState(CRITICAL_PAGE);
+  const q = useQuery({ queryKey: ["kg", file], queryFn: () => getJSON<KgReviewCritical>(kgUrl(file)), enabled: open, staleTime: Infinity, retry: 0 });
+  const info = useSrcInfo();
+  const all = useMemo(() => (Array.isArray(q.data?.claims) ? q.data.claims : []).filter((x) => x && Array.isArray(x.src) && typeof x.t === "string" && KIND[x.src[0]]), [q.data]);
+  const byKind = useMemo(() => KIND_ORDER.map((k) => [k, all.filter((x) => x.src[0] === k).length] as [KgKind, number]).filter(([, n]) => n > 0), [all]);
+  const rows = kind ? all.filter((x) => x.src[0] === kind) : all;
+  return (
+    <details id="critical" className="mt-4 scroll-mt-20 text-sm" onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <summary className="flex min-h-11 cursor-pointer items-center text-accent hover:underline sm:min-h-0">The {nf(total)} claims marked critical, each with the passage it rests on</summary>
+      <div className="mt-3">
+        {q.isLoading ? <Loading label="Reading the list…" /> : q.isError ? <p className="text-muted">The list could not be read. <a href={kgUrl(file)} target="_blank" rel="noreferrer" className="text-accent hover:underline">Open the file</a>.</p> : (
+          <>
+            {byKind.length > 1 && (
+              <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label="Show the claims of one kind of text">
+                {[[null, all.length] as [KgKind | null, number], ...byKind].map(([k, n]) => (
+                  <button key={k ?? "all"} type="button" aria-pressed={kind === k} onClick={() => { setKind(k); setShown(CRITICAL_PAGE); }}
+                    className={cn("rounded-full border px-3 py-1 text-xs max-sm:min-h-11", kind === k ? "border-accent bg-accent-soft text-ink" : "border-line text-muted hover:border-accent")}>
+                    {k ? KIND[k].many : "All"} <span className="tabular-nums text-faint">{nf(n)}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+            <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+              {rows.slice(0, shown).map((x, i) => <CriticalCard key={`${x.id}-${i}`} x={x} info={info(x.src)} />)}
+            </ul>
+            {rows.length > shown && (
+              <button type="button" onClick={() => setShown((n) => n + CRITICAL_PAGE)} className="mt-3 min-h-11 px-1 text-sm text-accent hover:underline sm:min-h-0">
+                Show {nf(Math.min(CRITICAL_PAGE, rows.length - shown))} more <span className="text-muted">({nf(shown)} of {nf(rows.length)} shown)</span>
+              </button>
+            )}
+            <p className="mt-3 text-xs text-faint"><a href={kgUrl(file)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 hover:text-accent sm:min-h-0"><Braces className="size-4" aria-hidden />The list as a file (JSON)</a></p>
+          </>
+        )}
+      </div>
+    </details>
+  );
+}
+function CriticalCard({ x, info }: { x: KgReviewCritical["claims"][number]; info: SrcInfo }) {
+  const at = readPassage(x.at);
+  return (
+    <li id={x.id || undefined} className="card flex scroll-mt-24 flex-col justify-between gap-3 p-4">
+      <div className="space-y-3">
+        <div>
+          <div className="label">Summary</div>
+          <p className="mt-1 text-pretty text-[0.9375rem] leading-relaxed text-ink"><Inline text={x.t} /></p>
+        </div>
+        {at && <SourceWords at={at} info={info} part={x.src[2]} label="Rests on" />}
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-muted">
+        <SourceLink info={info} />
+        <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
+          {x.tier && <TierMark code={x.tier} />}<Confidence value={x.conf} />
+          {x.id && <code className="break-all text-[0.6875rem] text-faint" title="The claim’s id in the extraction files">{x.id}</code>}
+        </span>
+      </div>
+    </li>
+  );
+}
+
+/** The extraction's notes on the source files it read (source_gap_report), by kind of note: in which kind of text, and
+    at which priority. The kinds of note are its own; they are written in words, the code in the title (A10b-20). */
+interface Gaps { total: number; types: number; byKind: number[]; byP: number[]; rows: { type: string; n: number; byKind: number[]; byP: number[] }[]; other: number[] }
+function GapTable({ gaps }: { gaps: Gaps }) {
+  const td = "px-3 py-2 text-right tabular-nums";
+  return (
+    <Section title="Notes on the source files" hint={`${nf(gaps.total)} notes of ${nf(gaps.types)} kinds`}>
+      <p className="mb-3 max-w-3xl text-sm text-muted">
+        What the extraction noted about the source files it read — something it found missing there or could not settle — counted by kind of note, with the kind of text and the priority it gave each note. They describe the files, not the teachings.
+      </p>
+      <div className="card scrollbar-thin max-h-[32rem] overflow-auto" role="region" aria-label="Notes on the source files, by kind of note (the table moves sideways on a narrow screen)" tabIndex={0}>
+        <table className="w-full min-w-[860px] text-sm">
+          <caption className="sr-only">Notes on the source files, by kind of note, kind of text and priority</caption>
+          <thead className="sticky top-0 z-[1] bg-raised">
+            <tr className="text-left label">
+              <th scope="col" rowSpan={2} className="px-3 py-2 align-bottom font-semibold">Kind of note</th>
+              <th scope="col" rowSpan={2} className="px-3 py-2 text-right align-bottom font-semibold">Notes</th>
+              <th scope="colgroup" colSpan={4} className="border-l border-line px-3 pt-2 text-center font-semibold">In</th>
+              <th scope="colgroup" colSpan={5} className="border-l border-line px-3 pt-2 text-center font-semibold">Priority</th>
+            </tr>
+            <tr className="border-b border-line text-left label">
+              {KIND_ORDER.map((k, i) => <th key={k} scope="col" className={cn("px-3 py-2 text-right font-semibold", i === 0 && "border-l border-line")}>{KIND[k].many}</th>)}
+              {PRIORITY.map((p, i) => <th key={p} scope="col" className={cn("px-3 py-2 text-right font-semibold", i === 0 && "border-l border-line")}>{p}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {gaps.rows.map((row) => (
+              <tr key={row.type} className="border-b border-line/60">
+                <th scope="row" className="px-3 py-1.5 text-left font-normal text-ink" title={row.type}>{human(row.type)}</th>
+                <td className={cn(td, "text-ink")}>{nf(row.n)}</td>
+                {row.byKind.map((n, i) => <td key={`k${i}`} className={cn(td, i === 0 && "border-l border-line/60", n ? "text-ink" : "text-faint")}>{n ? nf(n) : "–"}</td>)}
+                {row.byP.map((n, i) => <td key={`p${i}`} className={cn(td, i === 0 && "border-l border-line/60", !n ? "text-faint" : i === 0 ? "font-semibold text-warn" : "text-ink")}>{n ? nf(n) : "–"}</td>)}
+              </tr>
+            ))}
+            {gaps.other[0] > 0 && (
+              <tr className="border-b border-line/60">
+                <th scope="row" className="px-3 py-1.5 text-left font-normal text-muted">{nf(gaps.other[0])} other kinds</th>
+                <td className={cn(td, "text-ink")}>{nf(gaps.other[1])}</td>
+                <td colSpan={9} className="border-l border-line/60 px-3 py-1.5 text-xs text-faint">not counted separately</td>
+              </tr>
+            )}
+          </tbody>
+          <tfoot>
+            <tr className="border-t border-line bg-raised/40 font-medium">
+              <th scope="row" className="px-3 py-2 text-left text-ink">All notes</th>
+              <td className={cn(td, "text-ink")}>{nf(gaps.total)}</td>
+              {gaps.byKind.map((n, i) => <td key={`k${i}`} className={cn(td, i === 0 && "border-l border-line/60", "text-ink")}>{nf(n)}</td>)}
+              {gaps.byP.map((n, i) => <td key={`p${i}`} className={cn(td, i === 0 && "border-l border-line/60", "text-ink")}>{nf(n)}</td>)}
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </Section>
   );
 }
 

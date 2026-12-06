@@ -408,14 +408,16 @@ function Portrait({ p, lensOn, letters, talks, asked }: {
 
 function TallyCard({ title, aside, rows, color, unit, more = "more place" }: { title: string; aside: ReactNode; rows: TallyRow[]; color: string; unit: string; more?: string }) {
   const top = rows[0]?.n ?? 1; const shown = rows.slice(0, 6);
+  // R11: bars only for five rows or more; under that the names and their numbers say it (like the month chart, A9d-22)
+  const bars = rows.length >= 5;
   return (
     <section className="card p-4" aria-label={title}>
       <SectionTitle aside={aside}>{title}</SectionTitle>
       <ol className="space-y-1.5">
         {shown.map((r) => (
-          <li key={r.key} className="grid grid-cols-[minmax(0,9.5rem)_minmax(0,1fr)_2.5rem] items-center gap-2 text-sm">
+          <li key={r.key} className={cn("grid items-center gap-2 text-sm", bars ? "grid-cols-[minmax(0,9.5rem)_minmax(0,1fr)_2.5rem]" : "grid-cols-[minmax(0,1fr)_2.5rem]")}>
             {r.href ? <Link to={r.href} className="truncate text-ink hover:text-accent max-sm:py-3">{r.label}</Link> : <span className="truncate text-ink">{r.label}</span>}
-            <span aria-hidden className="h-2 rounded-r-[4px]" style={{ width: `${Math.max(2, (r.n / top) * 100)}%`, background: color }} />
+            {bars && <span aria-hidden className="h-2 rounded-r-[4px]" style={{ width: `${Math.max(2, (r.n / top) * 100)}%`, background: color }} />}
             <span className="text-right tabular-nums text-muted">{nf(r.n)}<span className="sr-only"> {r.n === 1 ? unit : `${unit}s`}</span></span>
           </li>
         ))}

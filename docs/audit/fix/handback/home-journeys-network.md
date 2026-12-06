@@ -1,26 +1,88 @@
 # Hand-back — home-journeys-network (home page, guided journeys, people network)
 
-**Running record — kept current while the work goes on.** If this line still says "in progress", the builder was
-stopped: the status lines in `python3 scripts/audit/slice.py home-journeys-network` are the truth for each finding,
-this file says what was in hand.
+**State: done — 6 Dec 2026, 07:50 UTC** (second builder, from ~05:50 UTC; the first builder was stopped at 05:36 UTC by
+a usage limit, its edits are in commit 22a5f58 and were judged and finished here). The status lines
+(`python3 scripts/audit/slice.py home-journeys-network`) are the truth for each finding; this file says how.
 
-**State: in progress (second builder, started 06 Dec 2026 ~05:50 UTC).** The first builder was stopped at 05:36 UTC
-by a usage limit, in the middle of the network page (its edits are in commit 22a5f58).
+**20 findings: 17 fixed, 2 partly (A3b-29, A9a-33), 1 deferred with a plan (A10a-23).**
 
-## Where things stand
+## What is fixed
 
-| finding | status | note |
+| finding | what was done | how it was checked |
 |---|---|---|
-| A3b-03 | fixed (builder 1) | journeys count each recording once; request to index-b written |
-| A3b-04 | fixed (builder 1) | "Śrīla Prabhupāda in <place>" |
-| A3b-11 | fixed (builder 1) | final year = last 12 months; book plans from 3 chapters |
-| A3b-25 | fixed (builder 1) | journey bar: Next does not mark; bar only on its own stop |
-| A2b-15, A2b-16, A2b-27, A2b-29, A4b-32 | fixed (builder 2, 06:10) | builder 1's network rewrite checked and finished: keyboard follows the panel, short live line instead of a live panel, phone year heads, chapter parts and group headings on the constellation; flows 4.3-network-address/-list/-tie/-names |
-| A2b-36 | in hand | address + talks behind a tie done; partners on the person page still to decide |
-| A4a-03, A9a-16, A9a-21, A9b-26, A9d-03, A9d-08, A4a-19, A9a-33 | open | home page |
-| A10a-23, A3b-29 | open | journey ideas |
+| A3b-03 | every journey holds a recording once (a second file of a recording is left out, said in the note) | program over all 70 journeys against lectures.json/letters.json; flow 6.3-journey-once |
+| A3b-04 | the place journeys are "Śrīla Prabhupāda in <place>" | browser; flow 6.3-journey-names |
+| A3b-11 | "The final year" = the last twelve months of the record; book plans need three chapters | program over all journeys; browser |
+| A3b-25 | the journey bar: "Next" does not mark a stop read; the bar only on its own stop | browser script; flows 6.3-journey-bar/-focus |
+| A2b-15, A2b-16, A2b-27, A2b-29 | network: one name "Network"; the view in the address (`?p=&w=&from=&to=&sort=`); every person reachable by keyboard (list under the graph, focus kept in the panel); names on a phone | browser 1360/375 px, keyboard walk; flows 4.3-network-address/-list/-tie/-names |
+| A4b-32 | constellation labels tell items apart and do not overlap | screenshots before/after |
+| A2b-36 | person page ↔ network: `/network?p=<slug>` ("See in the network" on the person page); the person page lists the people most often in the same talks (`network/Partners.tsx`, each recording once), each count opening the network on the two of them, with the talks behind the tie | flow 4.3-person-partners (count on the person page = talks listed in the network's tie panel, e.g. Hari-śauri/Satsvarūpa 59) |
+| A4a-03 | "Surprise me" draws from all five collections — a verse, a talk, a letter, a book chapter, a song — each text as likely as any other (kind in proportion to its files; a second file of a recording, a heading-only page, a song printed twice are drawn again); five "one of a kind" buttons | `draw.cjs` (30 draws: every kind reached, every page opened has its h1); flow 6.2-home-surprise |
+| A9a-16 | index failing: one alert line under the hero with "Try again" (figures come back), the verse of the day says it could not be chosen (ErrorState with retry) | flow 11.8-home-index-fails (index requests made to fail, then allowed) |
+| A9a-21 | twelve tiles incl. Songs and Journeys; an "Also" row: Places, Network, Constellation, Śloka index, Search page, Search by meaning, My Atlas; heading without a number | flow 11.8-home-ways-in |
+| A9b-26 | the hero constellation comes to rest after ~5.7 s (drift 4.5 s + 1.2 s ease); the globe's turning stops after 5 s (`Globe3D.tsx`, timer, owner told) | flow 10.3-home-rest (0 % pixel change in 1.5 s, 8 s after opening, motion allowed); globe: rotation seen to decay and stop (software WebGL), 0 % with reduced motion |
+| A9d-03 | collection colours only for collections: Surprise error line `text-danger`, provenance shield `text-accent` (Home); What's new removed-line underline `decoration-danger/50` ×2; About D1 tier `text-muted` (ShareCard was fixed by its owner) | grep; browser |
+| A9d-08 | one primary button on the home page ("Surprise me"; "Read with purport" a plain `btn`); every home h2 `.h-section`, "Start here" with `.eyebrow`/`.h-card`, "Also" a `.label`; the figures of the tiles and of "Most discussed" in ink (R10), the collection shown by the icon/bar | flow 6.2-home-verse-of-the-day (one `btn-primary`); browser measurement of h2 sizes |
+| A4a-19 | verse of the day from every verse cited at least once (citecounts.json: 2,313 — BG 551, SB 977, CC 764, ISO 16, NOI 5), each once in a scattered cycle (step coprime with the count); the card says how it is chosen; its text follows the reading size | flow 6.2-home-verse-of-the-day; browser: reading size 1 → 1.4 gives 24→33.6 / 16→22.4 / 20→28 px |
+
+Also done for other packages' findings (their requests): A10c-13 (index-b) — "Talks" on the home page is
+`figures.talks` (3,705 recordings), falling back to "Talk files"/"transcript files" with an older index; A9a-06 (songs)
+— the verse of the day follows the reading size, hero line 12 px; A9d-25/A9d-22 (kg-atlas) — journey strips: ≥5 filled
+bars that differ, unit and highest value on screen, colour key (67 strips of 70 remain); A3b-17 (talks-ui) — the gallery
+honours `/journeys#<group>` on arrival; A3b-17 (timeplace-places) — exported lookups `yearJourneySlug`,
+`verseJourneySlug`, `bookJourneySlug`, `scripturePlanSlug` next to `placeJourneys`.
+
+## What is not done, and why
+
+- **A9a-33 (partly)** — done: "Start here" for a first visit (three journeys + "How the library is organised"); for a
+  returning reader "Continue reading" (last text) and the next stop of the journey last walked. Left: "continue each
+  kind of reading", "today's goal", "what is new since the last visit" — they need a per-kind reading history and a
+  last-visit time (me-data/me-page stores); plan: a row of up to four cards fed by those stores, new-since from
+  changelog.json against a `vani-last-visit` time.
+- **A3b-29 (partly)** — done: every journey page links back to its subject (place, year/timeline, verse, book contents,
+  classes in the talks list, occasion of one kind); the home page has a Journeys tile and the reader's next stop; the
+  lookups for other pages are exported (place page uses `placeJourneys`; talks list links the occasions). Left: "On this
+  day" as a year-long journey — plan: a journey `on-this-day` with 366 sections (one per calendar day, its talks and
+  letters across the years), opened at today's section from the home "On this day" block; and the links from the
+  timeline, verse, book pages and the palette (their owners; requests from timeplace-places point to the lookups).
+- **A10a-23 (deferred)** — plan: generalise `JourneyBar` into a list bar fed by the address (`?list=<kind>:<key>&i=<n>`)
+  for a person's letters and a place first (lists rebuilt from the indexes), then search results and the Q&A list (the
+  list kept in sessionStorage), then "other classes on this verse"; the list pages add the parameter to their links.
+- timeplace-places' A3b-30 wish (`?at=<yyyy-mm-dd>` on a journey page) — not built (next step).
+
+## Foreign files touched (small exact Edits; owners told)
+
+- `src/components/shell/nav.ts` — A2b-15 (builder 1): menu name "Network".
+- `scripts/qa/flows/discover.mjs` — A3b-25 (builder 1).
+- `src/features/letters/PersonPage.tsx` — A2b-36: import and `<NetworkPartners …/>` under the "on the maps" nav;
+  builder 1: "See in the network" → `/network?p=<slug>` (letters-people's request file answered).
+- `src/features/provenance/WhatsNew.tsx`, `src/features/provenance/About.tsx` — A9d-03 colours (note to provenance,
+  answered "kept").
+- `src/features/timeplace/Globe3D.tsx` — A9b-26: the `settle` timer, 2 lines (note to timeplace-places, answered "kept").
 
 ## Requests
-- Written: `docs/audit/fix/requests/index-b--home-journeys-network--A3b-03.md` (first file of six duplicated SB classes).
-- Received: `home-journeys-network--letters-people--A10b-06.md` (keep `NODE_MIN_ITEMS` exported — kept);
-  `home-journeys-network--timeplace-places--A3b-17.md` (keep `placeJourneys` export; lookups for year/verse/book paths).
+
+- Written: `index-b--home-journeys-network--A3b-03.md` (built by index-b, 07:01); `provenance--home-journeys-network--A9d-03.md`
+  and `timeplace-places--home-journeys-network--A9b-26.md` (notes; both answered "kept").
+- Answered (to me): index-b A10c-13; kg-atlas A9d-25; songs A9a-06; talks-ui A3b-17 ("built", option 1);
+  timeplace-places A3b-17 (lookups; `?at=` not built) and A3b-24 (kept); letters-people A10b-06 (kept).
+
+## How it was checked
+
+Scratch copy of the working tree built with vite into my scratch folder (no prerender), served by
+`scripts/qa/serve.mjs` with today's `public/index` (index-a's run of 06:58 UTC); `npx tsc --noEmit` (no error in these
+files); Chromium through Playwright scripts (figures read from the page, font sizes and positions measured, pixel change
+of the hero canvas, keyboard focus, screenshots at 1360/375/320 px, dark and light); behaviour tests in
+`scripts/qa/flows/audit-home-journeys-network.mjs` — 17 flows: RESULTS_HERE.
+
+## Not checked
+
+The prerendered pages and the live (Lovable) site; Firefox/Safari; a screen reader (only names and roles read by
+script); the globe's motion on real GPU WebGL (software WebGL runs at under 1 frame a second here: the stop is read from
+the code and seen as a decaying turn); its pulse ring and moving legs appear only after the reader picks a month or a
+stay (read from `GlobePage.tsx`, not measured).
+
+## Next
+
+A10a-23 list bar; "On this day" as a journey; the rest of the returning reader's row; `?at=` on journey pages; the
+timeline, verse, book and palette links to journeys (owners, with the exported lookups).

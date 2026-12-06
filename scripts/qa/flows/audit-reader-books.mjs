@@ -49,7 +49,7 @@ const lowestContrast = (page, sel) => page.evaluate((sel) => {
 
 export default [
   {
-    id: "audit-prose-text", rows: ["11.7"], title: "A12-11 — a prose chapter shows its text as the file has it: a verse named after its first line keeps that line; a reference label is not re-written",
+    id: "audit-prose-text", rows: ["11.7"], title: "A12-11 — a prose chapter shows its text as the file has it: a verse named after its first line keeps that line; a reference label is not re-written; another chapter's heading at the end is left out and said (A12-06); a known fault of the source file is said at the head (A1a-15)",
     async run(t) {
       const { page } = t;
       const all = proseFiles(t);
@@ -94,6 +94,26 @@ export default [
         t.expect(col.endsWith(ends), `the text of ${tail.c.id} to end with its last paragraph, not with “${tail.heading}”`, col.slice(-60), TEXT);
         const note = await page.locator("main article").first().innerText();
         t.expect(note.includes(`ends this chapter with the heading “${tail.heading}” of the next chapter`), `a note under the text naming “${tail.heading}”`, "absent", PROSE);
+      }
+      /* A1a-15: a known fault of a chapter's source file (index/source_notes.json, written with counts.songs) is said once,
+         at the head of the text, in small print and outside it; a chapter without an entry has no such note */
+      const notes = t.index("public/index/source_notes.json");
+      const known = notes && t.index("public/index/manifest.json")?.counts?.songs !== undefined ? all.find((f) => typeof notes[f.c.id] === "string") : null;
+      if (known) {
+        t.step(`${known.c.id}: the note on its source file`);
+        const headNote = async () => page.evaluate(() => {
+          const first = document.querySelector("main article")?.firstElementChild;
+          return first && first.tagName === "P" && !first.closest("[data-p]") && /^Source file:/.test(first.textContent ?? "") ? { text: first.textContent, size: getComputedStyle(first).fontSize } : null;
+        });
+        await t.go(`/books/${known.code}/${known.c.id}`, { wait: "main article [data-p]" });
+        const got = await headNote();
+        t.expect(got?.text === `Source file: ${notes[known.c.id]}`, `the sentence of source_notes.json at the head of ${known.c.id}`, got?.text ?? "absent", PROSE);
+        if (got) t.expect(parseFloat(got.size) <= 13, "the note in small print, not in the type of the text", got.size, PROSE);
+        const other = all.find((f) => !(f.c.id in notes) && !headingOnly(f.c) && f.c.wc > 200);
+        if (other) {
+          await t.go(`/books/${other.code}/${other.c.id}`, { wait: "main article [data-p]" });
+          t.expect((await headNote()) === null, `no note at the head of ${other.c.id} (no entry)`, "a note", PROSE);
+        }
       }
     },
   },

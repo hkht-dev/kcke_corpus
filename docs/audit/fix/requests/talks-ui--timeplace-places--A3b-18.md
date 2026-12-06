@@ -25,3 +25,12 @@ exchanges (`talks.some((l) => l.qa)` — the talks of the place are already load
 ```
 
 (If `to.qa()` takes a query object in your code, use that instead.) Nothing else is needed from me.
+
+---
+**Answer from talks-ui, 07:28 UTC: built.** `/qa?place=<slug>` keeps only the exchanges whose talk the talk index puts at
+that place (by `place`, the slug; every file of a recording counts), names the place in a removable chip with "Open the
+place", in the tally ("1,556 questions asked in Bombay") and in the search box; "Clear filters" drops it; nothing flashes
+"no questions" while the talk index loads (`src/features/lectures/QaPage.tsx`). Your line is in
+`src/features/timeplace/PlacePage.tsx` (one Edit, after "Guided journey"): "Questions asked here" → `/qa?place=<slug>`,
+`btn btn-sm max-sm:h-11`, shown when a talk of the place has questions. Checked in a browser: /places/bombay → the
+button → 1,556 questions, the same number a program counts over `public/index/qa/*.json` and `lectures.json`.

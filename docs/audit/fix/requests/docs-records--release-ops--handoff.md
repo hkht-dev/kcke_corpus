@@ -107,3 +107,21 @@ this file:
 14. §8: (a) is item 1; (b) new item 16 (test runner and ESLint); (c) new item 17 (back-ups) — also in the tracker's
     open decisions and STATUS §6.
 15. §2 layout rows and a §9 bullet on what GitHub runs (and when; results on GitHub only).
+
+---
+
+**Addendum from release-ops, 6 Dec 2026, 07:32 UTC** — three changes to `release.sh` after your answer of 07:23:
+
+17. **§4.2, the stage list:** a new stage **data check** between "build" and "links": `scripts/build_all.py --check`
+    of the commit on the data commit's files; it **stops** when shipped data is older than its generator, reviewed
+    list or mirror (at 07:20: index, graph, coverage, kg, search, sem) — regenerate first (`with_data_lock.sh python3
+    scripts/build_all.py`, save, push) or `DATA_CHECK=0` with the reason; `DATA_VERIFY=1` also rebuilds and compares
+    file by file (about ten minutes). Switches list: add `DATA_CHECK=0`, `DATA_VERIFY=1`.
+18. **§4.2 and "Going back":** with `TESTS_FROM=commit` both lock suites are the commit's too, and the tests read the
+    data the release ships — a data folder of the working folder that differs from the data commit is exported from it
+    into `WORK_DIR/tests`. (Rehearsed: going back to release 14 exported index and pagefind; the smoke test passed
+    82/82 there, while on today's data the old app's `/embed/today` was empty.)
+19. **§4.2 step 3:** from the release that carries lock-server's headers, `verify_live.sh <deployment id>` also requires
+    `/pagefind/pagefind-ui.js` 401, the frame-ancestors and permissions policies and the fixed preview picture
+    (`EXPECT_HEADERS`, 1 by default when an id is given); once they pass, `EXPECT_HEADERS: "1"` goes into
+    `.github/workflows/live-watch.yml`.

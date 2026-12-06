@@ -190,7 +190,7 @@ function EmbedStudio() {
               <header className="flex items-start gap-3">
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent [&>svg]:size-5" aria-hidden>{w.icon}</span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-display text-xl font-semibold text-ink">{w.name}</h3>
+                  <h3 className="h-card">{w.name}</h3>
                   <p className="mt-1 text-pretty text-sm text-muted">{w.text}</p>
                 </div>
               </header>

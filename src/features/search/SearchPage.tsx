@@ -1070,7 +1070,7 @@ export function GoTo({ target }: { target: RefTarget }) {
 /** The index could not be loaded: said plainly, with a way to try again (review finding A4a-09). */
 function Unavailable({ onRetry }: { onRetry: () => void }) {
   return (
-    <div className="card p-6 sm:p-8" role="alert" data-search-unavailable>
+    <div className="card p-6" role="alert" data-search-unavailable>
       <p className="font-display text-xl text-ink">Search is not available at the moment</p>
       <p className="mt-2 max-w-2xl text-sm text-muted">
         The search index could not be loaded — the connection may have dropped. Try again in a moment; if it keeps failing, reload the page.
@@ -1091,7 +1091,7 @@ function NothingFound({ q, mode, narrowed, lens, meaningLink, onClearFilters, on
   if (undated > 0) {
     // the real reason, not "try other words" (review finding A4a-02)
     return (
-      <div className="card p-6 text-center sm:p-8" data-nothing="undated">
+      <div className="card p-6 text-center" data-nothing="undated">
         <p className="font-display text-xl text-ink">None of the {nf(undated)} {q ? (undated === 1 ? "result" : "results") : undated === 1 ? "text" : "texts"} carries a date</p>
         <p className="mx-auto mt-2 max-w-md text-sm text-muted">Sorted by date, only talks and letters are listed: verses, book chapters and songs carry no date.</p>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
@@ -1101,7 +1101,7 @@ function NothingFound({ q, mode, narrowed, lens, meaningLink, onClearFilters, on
     );
   }
   return (
-    <div className="card p-6 text-center sm:p-8" data-nothing>
+    <div className="card p-6 text-center" data-nothing>
       <p className="font-display text-xl text-ink">{q ? <>Nothing found for “{q}”</> : "Nothing to list with these filters"}</p>
       <p className="mx-auto mt-2 max-w-md text-sm text-muted">
         {narrowed ? "The filters leave out everything that was found. " : ""}
@@ -1122,7 +1122,7 @@ const EXAMPLES = ["bg 2.13", "sb 1.2.6", "cc madhya 20.108", "chant Hare Kṛṣ
 function Welcome({ onPick, table }: { onPick: (q: string) => void; table: SearchTable | null }) {
   const [recent, setRecent] = useState(readRecent);
   return (
-    <div className="card p-6 sm:p-8" data-welcome>
+    <div className="card p-6" data-welcome>
       <p className="font-display text-2xl text-ink">What are you looking for?</p>
       <p className="mt-2 max-w-2xl text-muted">Type a few words, a Sanskrit line (Roman or Devanagari), a line of a song, an exact phrase in quotes, or a reference. Results update as you type; use ↓ ↑ to walk through them and Enter to open. A tab or a filter, with nothing typed, lists what it holds.</p>
       {recent.length > 0 && (

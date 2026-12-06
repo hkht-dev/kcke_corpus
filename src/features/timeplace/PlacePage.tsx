@@ -382,13 +382,14 @@ export default function PlacePage() {
         lede={(first && last) || only ? (
           <>
             {first && last && (first.d === last.d ? `Everything recorded at ${place.name} is dated ${fmtDate(first.d)}.` : `The records from ${place.name} span ${fmtRange(first.d, last.d)}.`)}
-            {only && <>{first && last && " "}They are filed under the {only} only: no town is named.</>}
+            {only && <>{first && last && " "}{first && last && first.d !== last.d ? "They" : "The records"} are filed under the {only} only: no town is named.</>}
             {sameCountry > 0 && <> <Link to={`${to.places()}?q=${encodeURIComponent(place.country)}&by=country`} className="text-accent underline-offset-4 hover:underline">{plural(sameCountry, "place")} {inCountry(place.country)}</Link> {sameCountry === 1 ? "has a page" : "have pages"} of {sameCountry === 1 ? "its" : "their"} own.</>}
           </>
         ) : undefined}
         actions={<div className="flex flex-wrap items-center gap-2">
           <ConstellationLink kind="place" id={place.slug} button>Constellation<span className="sr-only">: everything tied to {place.name}</span></ConstellationLink>
           {journey && <Link to={to.journey(journey)} className="btn btn-sm" title={`Guided journey: ${journeyTitle}`}><Route aria-hidden className="size-4" />Guided journey<span className="sr-only">: {journeyTitle}</span></Link>}
+          {allTalks.some((l) => l.qa) && <Link to={`${to.qa()}?place=${encodeURIComponent(place.slug)}`} className="btn btn-sm max-sm:h-11">Questions asked here<span className="sr-only">: in the talks given in {place.name}</span></Link>}
           {allTalks.length + allLets.length > 0 && <Link to={`/search?place=${encodeURIComponent(place.slug)}`} className="btn btn-sm" data-search-place>Search here<span className="sr-only">: the talks and letters from {place.name}</span></Link>}
           <BookmarkButton kind="place" id={place.slug} title={place.name} href={to.place(place.slug)} />
         </div>} />

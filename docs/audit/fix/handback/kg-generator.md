@@ -123,12 +123,17 @@ index-a A10e-01 (authorship list: tier, left out of catalogues and records, `by`
 A5a-05 (`rec` on chips: 56,927 without a record) · kg-atlas A5a-07 (fifth element `otherNames`) · kg-catalogs A2a-26
 (`own` from the reviewed list, `whoIx −3`), A5b-02 (no identifier titles, no repeats), A5b-15 (cast: labels, never cut,
 `extraIds`), A9c-04 (`types`/`people` and three row columns; `kinds`/`years`/`sample`) · letters-people A5b-32
-(`asked/index.json → people`). All built. Later (06:45–07:04): index-a A10c-04, sync A10c-25 and A10e-04, pipeline
-A10c-01, qa-flows A5b-30 — built; kg-atlas A10e-02 — contract field, the data waits for the owner.
+(`asked/index.json → people`). All built. Later (06:45–07:27): index-a A10c-04, sync A10c-25 and A10e-04, pipeline
+A10c-01, qa-flows A5b-30 — built; index-a A10c-15 — the validator warns when `docs/KG_PIPELINE.md` or
+`scripts/kg/raw_census.json` describe another build (warnings: maintainers' records, never shown to a reader; both fire on
+today's `public/kg` until the coordinator's run makes kgcensus and kgdoc); kg-atlas A10e-02 — contract field, the data
+waits for the owner; kg-atlas A5a-26 (`xref` on concept records) — not in this wave, plan in the file.
 
 ## Requests written
 
 - `kg-panel--kg-generator--U2-step1.md` — show passages, `vb` as quotation, ids as anchors, `pr`, `tier`/`by`, `more`.
+  **Answered 07:15 by kg-panel: all of it is read** (checked on a production build against `out2/kg_full`); it appears
+  with the coordinator's run.
 - `kg-catalogs--kg-generator--A10e-03.md` — key saved items and `?pick=` by `id`; `w`/`note`/`own` on question cards; `at`.
 - `kg-atlas--kg-generator--A5a-03.md` — `vb`/`at` claims on the concept page, `same`, redirects; the review page's gap
   table, critical list and `notRead`.

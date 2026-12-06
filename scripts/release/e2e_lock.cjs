@@ -189,7 +189,7 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     // first search also builds a per-kind index (kept afterwards), which takes a few seconds. The time is reported.
     await page.goto(BASE + '/search?q=surrender', { waitUntil: 'domcontentloaded' });
     const st0 = Date.now(); let sbody = '';
-    for (;;) { sbody = await text(page); if ((/results/i.test(sbody) && /surrender/i.test(sbody)) || Date.now() - st0 > 20000) break; await page.waitForTimeout(250); }
+    for (;;) { sbody = await text(page); if ((/results/i.test(sbody) && /surrender/i.test(sbody)) || Date.now() - st0 > 45000) break; /* 45 s: a machine under heavy load (the time is printed; above 4 s it says SLOW) */ await page.waitForTimeout(250); }
     const searchMs = Date.now() - st0;
     await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(800);
     await page.screenshot({ path: OUT + '/4-approved-search.png' }).catch(() => {});

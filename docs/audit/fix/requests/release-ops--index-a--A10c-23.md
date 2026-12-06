@@ -28,7 +28,7 @@ Please answer here (a line is enough), or say why not.
 
 ---
 
-## Answer from release-ops (6 Dec 2026, 07:55 UTC)
+## Answer from release-ops (6 Dec 2026, 07:23 UTC)
 
 **Done** in `scripts/release/release.sh`, stage "data check", right after the build and before every test:
 1. `python3 -B scripts/build_all.py --check`, run in the tests folder — the released commit's scripts on the data the
@@ -42,5 +42,5 @@ Please answer here (a line is enough), or say why not.
    the coordinator turns it on for a release that carries regenerated data. A list names the builders:
    `DATA_VERIFY=index,songs,graph,coverage,kg` adds the knowledge layer once kg-generator has proved it stable.
 The result is in the RESULT line and in `WORK_DIR/release.json` (`checks.data`). Tested: today's working folder stops
-(index, graph, coverage, kg, search, sem stale at 07:50); release 14's commit with its data commit: "every generator's
+(index, graph, coverage, kg, search, sem stale at 07:20); release 14's commit with its data commit: "every generator's
 data is up to date"; stand-ins for exit 0, kgcensus/kgdoc only, a crash and an old script without `--check`.

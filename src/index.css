@@ -40,6 +40,7 @@
    Status: success / warn / danger.  Aurora (decorative only): aurora-rose / aurora-violet / aurora-teal.
    Charts: chart-1 … chart-8 — a colour-blind-safe categorical order; assign in order, never cycle.
    Raw CSS variables for SVG / canvas: var(--c-verses) …, var(--chart-1) …, var(--grad-accent), var(--grad-aurora).
+   Control edge: border-control / bg-control (--control, ≥ 3:1: text fields, select pills, checkbox boxes, switch tracks).
 
    Elevation: shadow-e1 / shadow-e2 / shadow-e3, shadow-glow, shadow-glow-aurora.
    Component classes (all in @layer components, so any Tailwind utility on the same element wins):
@@ -64,6 +65,7 @@
   --color-faint: var(--faint);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-control: var(--control);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-ink: var(--accent-ink);
@@ -93,6 +95,15 @@
   --shadow-e1: var(--elev-1);
   --shadow-e2: var(--elev-2);
   --shadow-e3: var(--elev-3);
+  /* R5: Tailwind's own shadow steps are the same three elevations, so a shadow-sm … shadow-2xl left in a page still
+     follows the theme (audit A9d-07): xs/sm → e1, md/lg → e2, xl/2xl → e3 */
+  --shadow-2xs: var(--elev-1);
+  --shadow-xs: var(--elev-1);
+  --shadow-sm: var(--elev-1);
+  --shadow-md: var(--elev-2);
+  --shadow-lg: var(--elev-2);
+  --shadow-xl: var(--elev-3);
+  --shadow-2xl: var(--elev-3);
   --shadow-glow: var(--glow-accent);
   --shadow-glow-aurora: var(--glow-aurora);
 
@@ -102,11 +113,15 @@
 
 /* ─────────────────────────────── Themes ───────────────────────────────
    The un-classed root is the dark theme (the site default), so nothing flashes light before the app mounts.
-   Text pairs are WCAG AA: ink ≥ 11:1, muted ≥ 6:1, faint / accent / collection colours ≥ 4.5:1 on bg, surface and raised. */
+   Text pairs are WCAG AA: ink ≥ 11:1, muted ≥ 6:1, faint / accent / collection colours ≥ 4.5:1 on bg, surface and raised.
+   --line / --line-strong are dividers and card edges (1.2–1.9:1, decoration only). --control is the edge that shows where a
+   form control is — text field, select pill, checkbox box, switch track: ≥ 3:1 on bg, surface, raised and accent-soft
+   (WCAG 1.4.11, audit A9b-27). Inside a field, select, checkbox or switch the line utilities (border-line, bg-line) take
+   --control on their own (base layer below), so a hand-made control is covered too. */
 :root, .dark {
   color-scheme: dark;
   --bg: #0a0b14; --surface: #11131f; --raised: #1a1d2e;
-  --ink: #f3efe6; --muted: #b9b5c6; --faint: #8d8aa0; --line: #262a41; --line-strong: #3a3f5e;
+  --ink: #f3efe6; --muted: #b9b5c6; --faint: #8d8aa0; --line: #262a41; --line-strong: #3a3f5e; --control: #71708a;
   --accent: #f6b94c; --accent-soft: #33270f; --accent-ink: #1a1204;
   --c-verses: #f6b94c; --c-lectures: #3dd6c6; --c-letters: #ff8fab; --c-books: #93abff; --c-convo: #c4a3ff; --c-songs: #c4a3ff;
   --success: #4ade80; --warn: #fbbf24; --danger: #ff7a7a;
@@ -133,7 +148,7 @@
 .light {
   color-scheme: light;
   --bg: #fbf8f1; --surface: #fffefb; --raised: #f3eee2;
-  --ink: #16131f; --muted: #524d5e; --faint: #6b6577; --line: #e5dece; --line-strong: #d0c6b0;
+  --ink: #16131f; --muted: #524d5e; --faint: #6b6577; --line: #e5dece; --line-strong: #d0c6b0; --control: #898288;
   --accent: #a65206; --accent-soft: #fbe7c6; --accent-ink: #fffaf0;
   --c-verses: #a25503; --c-lectures: #08736f; --c-letters: #b23158; --c-books: #3550b8; --c-convo: #6f41c2; --c-songs: #6f41c2;
   --success: #137a39; --warn: #975b05; --danger: #c62828;
@@ -159,7 +174,7 @@
 .sepia {
   color-scheme: light;
   --bg: #f3e9d2; --surface: #f9f1df; --raised: #e9dcbf;
-  --ink: #30251a; --muted: #5a4a36; --faint: #6c5b42; --line: #d8c8a4; --line-strong: #c2ae84;
+  --ink: #30251a; --muted: #5a4a36; --faint: #6c5b42; --line: #d8c8a4; --line-strong: #c2ae84; --control: #8b795a;
   --accent: #8e4504; --accent-soft: #efdab0; --accent-ink: #fff8ea;
   --c-verses: #914b03; --c-lectures: #06655f; --c-letters: #a32b50; --c-books: #2f48a8; --c-convo: #63389f; --c-songs: #63389f;
   --success: #166534; --warn: #855000; --danger: #b3261e;
@@ -241,6 +256,17 @@
   [data-shell]:focus-visible, :is(.fixed, [data-shell]:not([data-shell="footer"])) :focus-visible, main:has(.sticky) .fixed :focus-visible { scroll-margin: 0; }
   ::placeholder { color: var(--faint); opacity: 1; }
   hr { border-color: var(--line); }
+  /* A form control's edge is --control (see Themes): the line utilities inside a field, a select pill, a checkbox or a
+     switch draw with it — the box of a hand-made checkbox, a switch's track, the rim of a <label> that wraps a select. */
+  :is(input:not([type="hidden"], [type="range"], [type="color"]), select, textarea, [role="checkbox"], [role="switch"], [role="combobox"], [role="searchbox"]),
+  label:has(> :is(input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="range"]), select, textarea)) { --color-line: var(--control); }
+  /* Links inside a sentence are underlined, not marked by colour alone (WCAG 1.4.1, audit A9b-16). A link styled as a
+     button, chip or tab keeps its own look; `no-underline` on a link opts out. */
+  :is(p, dd, figcaption, blockquote) a:not(.btn, .chip, .tab, [role="button"], [role="tab"]) {
+    text-decoration-line: underline; text-decoration-thickness: from-font; text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in oklab, currentColor 50%, transparent);
+  }
+  :is(p, dd, figcaption, blockquote) a:not(.btn, .chip, .tab, [role="button"], [role="tab"]):hover { text-decoration-color: currentColor; }
   /* refined overlay-style scrollbars for engines without scrollbar-color */
   @supports not (scrollbar-color: auto) {
     ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -341,11 +367,13 @@
   }
 
   .input {
-    width: 100%; height: 2.5rem; padding: 0 0.875rem; border-radius: 0.75rem; border: 1px solid var(--line);
+    width: 100%; height: 2.5rem; padding: 0 0.875rem; border-radius: 0.75rem; border: 1px solid var(--control);
     background: var(--surface); color: var(--ink); font-size: 0.9375rem; box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.04);
     transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   }
-  .input:hover { border-color: var(--line-strong); }
+  .input:hover { border-color: var(--faint); }
+  /* a chip that holds a select is a control: its rim is --control (a chosen value's accent rim still wins) */
+  .chip:has(> select) { border-color: var(--control); }
   .input:focus, .input:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 24%, transparent); }
   .input:disabled { opacity: 0.55; cursor: not-allowed; }
   textarea.input { height: auto; min-height: 5rem; padding: 0.625rem 0.875rem; line-height: 1.5; }
@@ -357,6 +385,13 @@
   }
   .tab:hover { color: var(--ink); background: var(--hover); }
   .tab[aria-selected="true"], .tab[aria-current="page"], .tab[aria-checked="true"], .tab.is-active { color: var(--accent); background: var(--accent-soft); }
+  /* R7 — the selected option is not told by colour alone: it carries a ring of the accent inside its edge (5–11:1 against
+     every surface; its neighbours have none) — the .tab look, a pressed chip (CHIP_ON), a pressed or checked option drawn
+     on the soft accent, and the sliding pill of Segmented (ui.tsx). WCAG 1.4.1 / 1.4.11, audit A9b-28. */
+  .tab:is([aria-selected="true"], [aria-current="page"], [aria-checked="true"], .is-active),
+  .chip[aria-pressed="true"],
+  :is([aria-pressed="true"], [role="radio"][aria-checked="true"], [role="switch"][aria-checked="true"], [role="tab"][aria-selected="true"]):is(.bg-accent-soft, [class~="!bg-accent-soft"]),
+  [role="radio"][aria-checked="true"] > .bg-accent-soft { box-shadow: inset 0 0 0 1.5px var(--accent); }
 
   .kbd {
     display: inline-flex; align-items: center; justify-content: center; min-width: 1.375rem; height: 1.375rem; padding: 0 0.35rem;
@@ -447,7 +482,7 @@
   :root, .dark { --muted: #dedbe8; --faint: #bdbacd; --line: #565d8a; --line-strong: #7f87b8; --accent-soft: #3d2f12; }
   .light { --muted: #2f2b38; --faint: #46414f; --line: #a1987f; --line-strong: #6f6752; --accent: #7d3c03; --ring: #7d3c03; }
   .sepia { --muted: #3d3020; --faint: #4f4130; --line: #a08d62; --line-strong: #6f5f3c; --accent: #6f3503; --ring: #6f3503; }
-  :root, .light, .sepia, .dark { --glass: var(--bg); --glass-dense: var(--bg); --glass-strong: var(--surface); --glass-border: var(--line-strong); --aurora-opacity: 0; }
+  :root, .light, .sepia, .dark { --glass: var(--bg); --glass-dense: var(--bg); --glass-strong: var(--surface); --glass-border: var(--line-strong); --aurora-opacity: 0; --control: var(--line-strong); }
   .glass, .glass-strong { -webkit-backdrop-filter: none; backdrop-filter: none; }
   :focus-visible { outline-width: 3px; }
   .card, .chip, .btn, .input { border-color: var(--line-strong); }
@@ -456,6 +491,16 @@
 @media (forced-colors: active) {
   .gradient-text, .gradient-text-aurora { background-image: none; -webkit-text-fill-color: CanvasText; color: CanvasText; }
   .aurora::before, .gradient-border::after { display: none; }
+  /* The fill that marks the selected option, the pressed chip and the current item is replaced by Canvas here, and box
+     shadows are dropped: they are marked with a Highlight outline inside their edge instead (on the sliding pill of
+     Segmented, which covers the button). While one has the keyboard focus, the focus ring is drawn (audit A9b-18). */
+  :is(.tab:is([aria-selected="true"], [aria-current="page"], [aria-checked="true"], .is-active), [role="tab"][aria-selected="true"],
+      [role="radio"][aria-checked="true"], [role="option"][aria-selected="true"], [aria-pressed="true"],
+      :is(a, button, .chip)[aria-current]:not([aria-current="false"])):not(:focus-visible),
+  [role="radio"][aria-checked="true"] > .bg-accent-soft { outline: 2px solid Highlight; outline-offset: -2px; }
+  /* colour samples keep their colour — a legend's swatch, a category dot (an empty span or i painted by its style or a
+     bg-* class); without this they are drawn as Canvas and vanish */
+  :is(span, i):empty:is([style*="background"], [class*="bg-"]) { forced-color-adjust: none; }
 }
 
 /* ─────────────────────────────── Print (reading pages) ───────────────────────────────
@@ -463,7 +508,7 @@
 @media print {
   :root, .light, .sepia, .dark {
     color-scheme: light;
-    --bg: #fff; --surface: #fff; --raised: #f3f3f3; --ink: #000; --muted: #222; --faint: #4a4a4a; --line: #c4c4c4; --line-strong: #8c8c8c;
+    --bg: #fff; --surface: #fff; --raised: #f3f3f3; --ink: #000; --muted: #222; --faint: #4a4a4a; --line: #c4c4c4; --line-strong: #8c8c8c; --control: #8c8c8c;
     --accent: #000; --accent-soft: #ececec; --accent-ink: #fff; --ring: #000;
     --c-verses: #000; --c-lectures: #000; --c-letters: #000; --c-books: #000; --c-convo: #000; --c-songs: #000;
     --grad-accent: linear-gradient(#000, #000); --grad-aurora: linear-gradient(#000, #000);

@@ -33,15 +33,17 @@ Owns `src/features/lectures/**` except `lib.ts` and `Transcript.tsx` (talks-text
 - A13-09, A13-23 fixed (07:01) — "More about this talk" sheet.
 - A12-13 fixed (07:02) — talk, letter and song pages print clean (small Edits in LetterPage, SongPage).
 - A10b-02 fixed (07:05) — the recording's file name on the talk page and in the sheet.
+- A2a-32 fixed (07:10) — 44 px targets on phones (/qa year chips, the talk page's last small links).
+- A10b-38 fixed (07:12) — switch + talk card + person link (letters-people), counts agree (1,501).
+- A9c-13 deferred (07:20) — measured; content-visibility alone breaks the part menu jumps; plan in the status line.
+- A9b-23 partly (07:24) — talk page done; texts cut on /journeys, /people/network, /constellation asked of
+  home-journeys-network.
 
 ## In progress
 
-- 07:05 — next: A2a-32 (small targets on /qa at 375 px), A9b-23 (text spacing: the talk page part is fixed and
-  measured; the truncated texts of other pages go to their owners), A10b-38 (check the three parts, then mark),
-  A9c-13 (long talk: measure long tasks first). Then the behaviour test, flows, smoke, hand-back.
-- My checks run on a COPY of the tree (`shadow.sh` in the scratch folder) because the real build fails on two other
-  builders' half-written exports (`me/sync.ts` claimDevice, `search/pagefind.ts` firstOfKind); in the copy those two
-  get no-op stand-ins. The real tree is never touched by it.
+- 07:29 — all findings have a status. Requests answered (index-b A12-12, sem A9d-09, timeplace-places A3b-17 and
+  A3b-18, songs A9a-06, search A4a-36). Next: behaviour test `scripts/qa/flows/audit-talks-ui.mjs`, the existing
+  flows of my rows, smoke test, request folder once more, stop servers, finish this file.
 
 ## Foreign files touched
 
