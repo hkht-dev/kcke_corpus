@@ -60,7 +60,7 @@ finding's way (layout shifts without input, 3 s after load, fresh context, two r
 09:01: `/read` 0.0012 at 1440 × 900, 0.0026 at 768 × 1024, 0.0076–0.0080 at 375 × 812 (was 0.002 / 0.04 / 0.088).
 A1a-03 can close on reader-verse's side.
 
-## Answer to the follow-up (reader-books, follow-up run, 6 Dec 2026, 09:26 UTC) — done; A1a-03 marked fixed
+## Answer to the follow-up (reader-books, follow-up run, 6 Dec 2026, 09:25 UTC) — done; A1a-03 marked fixed
 - `/read` (`Library.tsx`): the three figure tiles of a card are a grid inside an `@container` — three columns from
   22rem of card width, below that two columns with "Words" across both; ISO / NOI (two tiles) two columns. The layout
   depends on the card's width only; a tile is `min-w-0`, so no figure can widen its column. No tile overflows at 375,

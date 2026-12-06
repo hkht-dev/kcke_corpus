@@ -68,6 +68,11 @@ menu rename ("Talks & Letters", line ~57–58) kept.
 `home-journeys-network--design-css--A9c-03.md` (done here), `timeplace-days--design-css--A9b-18.md` (done),
 `shared-build--design-css--A9c-03.md` (new, open).
 
+## Page test
+`node scripts/qa/smoke.mjs --base http://127.0.0.1:5514 --only /,/verse/BG_2_13,/timeline,/people/network --themes dark`
+on the build of 09:00 UTC: 132/132 passed (a first run over 8 routes × 2 themes was stopped by its 10-minute limit at
+load 40; nothing had failed).
+
 ## Not checked
 Real Windows High Contrast (only Chromium's emulation); Safari/Firefox; the reduced-motion change on every animated
 component one by one (checked by probe and on the smoke routes, not each dialog/sheet); the preload plugin in a real
