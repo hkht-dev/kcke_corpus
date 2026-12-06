@@ -11,17 +11,17 @@ const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCa
 const words = (s: string) => fold(s).split(/[^a-z]+/).filter(Boolean);
 
 /** Bengali: pronouns, particles and verb forms that are not Sanskrit words (folded: no diacritics). */
-const BN = new Set(("ami amar amara amare amra amay amai tumi tomar tomara tomare tomay tomake amake tara tar tare tahe tahar tanra tanhar "
-  + "kori koro kore koriya kariya karila korilo korila koilo koila karibe koribo koribe karite korite kari "
+const BN = new Set(("ami amar amara amare amra amay amai tumi tomar tomara tomare tomay tomake amake tar tare tahe tahar tanra tanhar "
+  + "kori koro kore koriya kariya karila korilo korila koilo koila karibe koribo koribe karite korite "
   + "haila hoilo hoila hoiya haiya hoya hoy hoibe haibe habe hobe hoite haite hoile haile "
   + "kabe kothay kotha ebe ebar ebara ekhon nai nahe mora more mor mui dekhi dekhiya dekhilo dekhila "
-  + "boli bale bole bhai bhaire keno kena kibe kiba tabe tobe jabe yabe jodi ei sei yei jei oi yara jara yahe jahe "
-  + "pailo paila paibe paiya diya laiya loiya ache achhe ache chhe chilo chila gelo gela elo ela rahilo rahila thako "
-  + "hena emon eman jemon temon kare kemone kemane kothai ara").split(" "));
+  + "boli bole bhai bhaire keno kibe kiba tabe tobe jabe yabe jodi ei sei yei jei oi yara yahe jahe "
+  + "pailo paila paibe paiya diya laiya loiya ache achhe chhe chilo chila gelo gela elo ela rahilo rahila thako "
+  + "hena emon eman jemon temon kemone kemane kothai ara").split(" "));
 /** Hindi and Braj: words that are neither Bengali nor Sanskrit. */
-const HI = new Set(("mero meri mera mere tero teri tera tere hai hain hun kaise jaise aise vaise abhi kyon kyo nahin "
+const HI = new Set(("mero meri mera mere tero teri tera tere hai hain hun kaise jaise aise vaise kyon kyo nahin "
   + "mohe mohi tohe tohi hamare hamaro tumhare tumharo aur jo main mujhe tujhe diyo kiyo liyo gayo bhayo ayo saiyan "
-  + "ne ko").split(" "));
+  + "ne").split(" "));
 
 export type LyricLang = "bn" | "hi" | "bn-Latn" | "hi-Latn" | "sa-Latn";
 

@@ -60,12 +60,12 @@ const { chromium } = require("playwright");
 fs.mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
 const result = { axe: {}, keys: {}, palette: null };
-async function open(route, theme) {
+async function open(route, theme, readyMs = 30000) {
   const ctx = await browser.newContext({ viewport: { width: 1360, height: 900 }, deviceScaleFactor: 1, reducedMotion: "reduce" });
   await ctx.addInitScript((t) => { try { const k = "vani-prefs"; const cur = JSON.parse(localStorage.getItem(k) || "{}"); cur.state = { ...(cur.state || {}), theme: t }; cur.version = cur.version ?? 0; localStorage.setItem(k, JSON.stringify(cur)); } catch {} }, theme);
   const page = await ctx.newPage();
   await page.goto(BASE + route, { waitUntil: "domcontentloaded", timeout: 60000 });
-  const ok = await page.waitForFunction(drawn, null, { timeout: 30000, polling: 250 }).then(() => true, () => false);
+  const ok = await page.waitForFunction(drawn, null, { timeout: readyMs, polling: 250 }).then(() => true, () => false);
   await page.waitForTimeout(500);
   return { ctx, page, ok };
 }
@@ -75,10 +75,12 @@ console.log(`a11y: ${routes.length} pages × ${THEMES.join(",")} against ${BASE}
 await Promise.all(Array.from({ length: CONC }, async () => {
   while (jobs.length) {
     const { r, theme } = jobs.shift();
-    const { ctx, page, ok } = await open(r.route, theme);
+    let { ctx, page, ok } = await open(r.route, theme);
+    // not drawn in 30 s: once more with twice the time (a busy machine), then it counts as not drawn
+    if (!ok) { await ctx.close(); ({ ctx, page, ok } = await open(r.route, theme, 60000)); }
     const key = `${r.name}|${theme}`;
     try {
-      if (!ok) { result.axe[key] = { notDrawn: 1 }; console.log(`FAIL ${key} not drawn within 30 s`); continue; }
+      if (!ok) { result.axe[key] = { notDrawn: 1 }; console.log(`FAIL ${key} not drawn within 30 s, nor within 60 s on a second try`); continue; }
       if (AXE) {
         await page.addScriptTag({ path: AXE });
         const v = await page.evaluate(async (tags) => { const res = await window.axe.run(document, { runOnly: { type: "tag", values: tags }, resultTypes: ["violations"] }); return res.violations.map((x) => [x.id, x.nodes.length, x.impact]); }, TAGS);
@@ -125,8 +127,10 @@ const broken = Object.entries(result.axe).filter(([, v]) => v.notDrawn || v.erro
 if (flag("update") && broken.length) { console.log(`a11y: baseline NOT written — not measured: ${broken.join(", ")} (a page that was not drawn is never part of the baseline)`); process.exit(1); }
 if (flag("update")) {
   let prev = {}; try { prev = JSON.parse(fs.readFileSync(BASELINE, "utf8")).counts || {}; } catch { /* first */ }
-  // keep the axe part of the old baseline when axe was skipped in this run
-  const keep = AXE ? {} : Object.fromEntries(Object.entries(prev).filter(([k]) => k.startsWith("axe ")));
+  // keep what this run did not measure: the axe part when axe was skipped, the pages and themes left out by --only /
+  // --themes (so that a few pages can be measured again and merged)
+  const measuredNow = [...(AXE ? Object.keys(result.axe).map((k) => `axe ${k} `) : []), ...Object.keys(result.keys).map((n) => `keys ${n} `), ...(result.palette ? ["palette "] : [])];
+  const keep = Object.fromEntries(Object.entries(prev).filter(([k]) => !measuredNow.some((m) => k.startsWith(m))));
   fs.writeFileSync(BASELINE, JSON.stringify({ note: "counts of scripts/qa/a11y.mjs (axe-core violations per page, theme and rule; Tab-walk stops without a focus indicator or covered; the command palette); may only go down", at: new Date().toISOString().slice(0, 10), counts: Object.fromEntries(Object.entries({ ...keep, ...counts }).sort()) }, null, 1) + "\n");
   console.log(`a11y: baseline written (${Object.keys(counts).length} counts)`);
   process.exit(0);

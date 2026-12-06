@@ -311,11 +311,9 @@ const PLACE_ALSO: Record<string, string[]> = {
 const BOOK_ALSO: Record<string, string[]> = { KRSNA: ["Kṛṣṇa book", "KB"], NOD: ["Bhakti-rasāmṛta-sindhu"], BG_FRONT_MATTER: ["Gītā introduction", "Gītā preface"] };
 /** A song's best-known name, where the file keeps it only inside a longer one. These count as the title itself. */
 const SONG_ALSO: Record<string, string[]> = { SONG_SAMSARA_DAVANALA_LIDHA_LOKA: ["Gurv-aṣṭakam", "Gurvastakam", "Guru-aṣṭakam"] };
-/**
- * Talks at a place as the place page counts them: recordings (`talks`, requested from the index: two files of one
- * recording are one talk). Until the index has the field, `lectures` — which counts files — stands in.
- */
-const talksAt = (p: Place) => (p as Place & { talks?: number }).talks ?? p.lectures;
+/** Talks at a place as the place page counts them: `lectures` of places.json counts recordings (two files of one
+ *  recording are one talk; `talkFiles` counts the files). */
+const talksAt = (p: Place) => p.lectures;
 /** The song files spell the author as their source does; where the site itself speaks, it says Śrīla Prabhupāda. */
 const songAuthor = (a: string | undefined) => (a && /Bhaktivedanta Swami Prabhup[aā]da/i.test(a) ? "Śrīla Prabhupāda" : a ?? "");
 
