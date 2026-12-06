@@ -148,11 +148,12 @@ only").
 ### U16. Every text exactly as in the source — checked at every release
 
 **Problem.** The standing rule is "plain, respectful, exact". Reviewer A12 compared what the pages show with the
-stage 3 files and found differences that no existing test looks for: talk pages that leave out part of the transcript
-(`A12-01`), raw link code inside purports and chapters (`A12-02`, `A1a-01`), a word-for-word pair that is not shown
-(`A12-03`), words of other speakers under Śrīla Prabhupāda's name (`A12-05`, `A2a-13`), and source files that are
-themselves damaged (`A1a-15`, `A5a-34`, `A6b-08`, `A12-06`). The second look at these findings is recorded in
-`AUDIT_REPORT.md`.
+stage 3 files and found differences that no existing test looks for: talk pages that leave out about 8.8 % of the
+transcript words (`A12-01`), raw link code inside the purports of 811 verses and in 75 prose chapters (`A12-02`), a
+word-for-word pair that is not shown (`A12-03`), words of other speakers under Śrīla Prabhupāda's name (`A12-05`,
+`A2a-13`, `A2a-26`), and source files that are themselves damaged (`A1a-15`, `A5a-34`, `A6b-08`, `A12-06`,
+`A10e-01`). A second reviewer tried every one of them again with his own programs and confirmed them all; the
+gradings are in `AUDIT_REPORT.md` §4.
 
 **Proposal.** (1) A fidelity test in the release: for a fixed sample of every kind plus a random sample that changes
 each time, the text a reader sees is compared, character for character after a stated normalisation, with the stage 3
@@ -311,8 +312,8 @@ private (U1), GitHub's free allowance of minutes must be checked against a night
 ### U13. Monitoring and back-ups
 
 **Problem.** `verify_live.sh` is run by hand after a release; between releases nothing looks. If the server loses one
-of its database settings at run time, the lock switches itself off and serves data (`A8a-01`, being re-tried in the
-second look) — and nobody would be told. Readers' data and the access lists live in one database; no back-up is
+of its database settings at run time, the lock switches itself off and serves data (`A8a-01`, reproduced by a second
+reviewer in 11 combinations, a blank value included) — and nobody would be told. Readers' data and the access lists live in one database; no back-up is
 described in any document. The texts themselves are safe in two Git repositories.
 
 **Proposal.** (1) Fail closed: a server that cannot check a pass refuses data. (2) An outside watch every fifteen
