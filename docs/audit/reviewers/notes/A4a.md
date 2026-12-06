@@ -35,8 +35,8 @@ page — 5 of 5 tries at 4× and 6×, 0 of 2 at normal speed (`out/s11_last.json
 | Second looks with the processor slowed 4× and 6×: Enter on a reference, typing in bursts | 1440 | `s11_last.cjs` |
 | The newest build (`:4937`): lens, talk and letter landing, Back, palette places, occasion labels, rows 5.3 and 13.5, tabs with nothing typed, date sort | 1440 | `s9_retest.cjs` (newBuild), `s10_final.cjs` (newMore), `s12_new.cjs` |
 
-57 of the 74 screenshots in `shots/` were looked at one by one (search in three themes and three widths, the phone
-filter panel, odd input, the palette in twelve states, the overlay, zen mode, the daily-verse card at three widths,
+56 of the 74 screenshots in `shots/` were looked at one by one, and one of A11's (search in three themes and three
+widths, the phone filter panel, odd input, the palette in fourteen states, the overlay, zen mode, the daily-verse card at three widths,
 the Surprise card, landing pages, the pictures of each defect). Not looked at: the remaining theme variants of the
 empty and result pages (their measurements are in `out/s7_matrix.json`).
 Shared results used: `S/agents/A11/smoke-all/report.json` (`/` and `/search?q=surrender` are in the smoke test),
@@ -148,7 +148,7 @@ screen reader.
   desktop, 0.093 tablet, 0.0009 phone. No sideways scroll in any of the 18 combinations; no console error.
 - Phone, filters open: the panel is 1,617 px tall and the first result starts 861 px down; the sticky block (box,
   status, tabs) is 177 px of an 812 px screen.
-- Speed: mine are not speed findings (shared machine). The page's own "· N ms": surrender 54–690 ms once the index is
+- Speed: mine are not speed findings (shared machine). The page's own "· N ms": surrender 63–690 ms once the index is
   loaded; krsna 6.3 s as the first search of a visit at load 50. Quiet machine, newest build
   (`S/shared/perf/quiet_new.json`, `/search?q=surrender`): first paint 88 ms, first results on screen 536 ms, settled
   1.7 s, CLS 0.0001, no long task.

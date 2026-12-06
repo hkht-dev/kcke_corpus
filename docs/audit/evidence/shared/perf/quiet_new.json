@@ -1,0 +1,5087 @@
+{
+ "base": "http://127.0.0.1:4931",
+ "startedAt": "2026-12-06T02:21:44.613Z",
+ "machine": {
+  "cpus": 4,
+  "loadavgAtStart": [
+   2.16,
+   3.15,
+   11.5
+  ],
+  "node": "v22.23.5"
+ },
+ "options": {
+  "phases": [
+   "cls"
+  ],
+  "concurrency": 2,
+  "clsRuns": 3,
+  "searchRuns": 3,
+  "throttleRuns": 1
+ },
+ "method": {
+  "compression": "gzip = zlib level 6, br = brotli quality 5, computed by this script from the bytes the QA server sends; fonts, images and Pagefind index pieces count raw (already compressed)",
+  "coldLoad": "fresh browser context per load (empty cache, no service worker, empty localStorage, dark theme)",
+  "cls": "sum of layout-shift entries without recent input, from navigation until network idle + 1 s",
+  "usable": "max(route's own ready marker, heading on screen, no skeleton/spinner left in <main>) in ms after navigation start",
+  "slow4G": {
+   "offline": false,
+   "latency": 562.5,
+   "downloadThroughput": 180000,
+   "uploadThroughput": 84375
+  },
+  "cpuThrottle": 4
+ },
+ "routes": {
+  "home": {
+   "route": "/",
+   "weight": {
+    "view": "desktop",
+    "wallMs": 1862,
+    "fcp": 80,
+    "lcp": {
+     "t": 208,
+     "size": 181116,
+     "element": "div#content.relative.min-w-0.flex-1 > main > section.relative.isolate.overflow-hidden > div.deva.pointer-events-none.absolute «वाणी»",
+     "tag": "div",
+     "url": ""
+    },
+    "cls": 0.042,
+    "marks": {
+     "shell": 166,
+     "h1": 166,
+     "ready": 166,
+     "lastBusy": 1862
+    },
+    "usableMs": 166,
+    "lastMutation": 1851,
+    "longTasks": {
+     "count": 1,
+     "totalMs": 75,
+     "maxMs": 75,
+     "tbtMs": 25,
+     "lastEndMs": 163
+    },
+    "domContentLoaded": 47,
+    "loadEvent": 63,
+    "h1": "Vāṇī Atlas",
+    "textLength": 4335,
+    "domNodes": 851,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "byKind": {
+     "html": {
+      "requests": 1,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823
+     },
+     "js": {
+      "requests": 5,
+      "raw": 973082,
+      "gzip": 317181,
+      "br": 296745
+     },
+     "css": {
+      "requests": 2,
+      "raw": 203582,
+      "gzip": 31956,
+      "br": 27883
+     },
+     "font": {
+      "requests": 12,
+      "raw": 511652,
+      "gzip": 511652,
+      "br": 511652
+     },
+     "serviceWorker": {
+      "requests": 11,
+      "raw": 189252,
+      "gzip": 176405,
+      "br": 175741
+     },
+     "json": {
+      "requests": 4,
+      "raw": 127136,
+      "gzip": 29780,
+      "br": 27248
+     }
+    },
+    "total": {
+     "requests": 24,
+     "raw": 1820400,
+     "gzip": 892653,
+     "br": 865351
+    },
+    "unique": {
+     "requests": 24,
+     "raw": 1820400,
+     "gzip": 892653,
+     "br": 865351
+    },
+    "repeated": [],
+    "serviceWorkerRequests": 11,
+    "files": [
+     {
+      "path": "/",
+      "kind": "html",
+      "status": 200,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823,
+      "wire": 4948
+     },
+     {
+      "path": "/assets/index-B-QpnavZ.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 418225,
+      "gzip": 132364,
+      "br": 125493,
+      "wire": 418225
+     },
+     {
+      "path": "/assets/index-Cy_EVwRi.css",
+      "kind": "css",
+      "status": 200,
+      "raw": 201185,
+      "gzip": 31566,
+      "br": 27555,
+      "wire": 201185
+     },
+     {
+      "path": "/assets/Site-iXvCv6bD.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 545850,
+      "gzip": 180729,
+      "br": 167391,
+      "wire": 545850
+     },
+     {
+      "path": "/assets/store-B4coJ7Ot.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 3994,
+      "gzip": 1722,
+      "br": 1628,
+      "wire": 3994
+     },
+     {
+      "path": "/assets/sync-DtO6jjtz.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 4000,
+      "gzip": 1778,
+      "br": 1688,
+      "wire": 4000
+     },
+     {
+      "path": "/assets/progress-BA0hm5ey.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 1013,
+      "gzip": 588,
+      "br": 545,
+      "wire": 1013
+     },
+     {
+      "path": "/assets/Site-ikT8SLmZ.css",
+      "kind": "css",
+      "status": 200,
+      "raw": 2397,
+      "gzip": 390,
+      "br": 328,
+      "wire": 2397
+     },
+     {
+      "path": "/assets/fraunces-latin-wght-normal-ukD16Tqj.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 36620,
+      "gzip": 36620,
+      "br": 36620,
+      "wire": 36620
+     },
+     {
+      "path": "/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 48256,
+      "gzip": 48256,
+      "br": 48256,
+      "wire": 48256
+     },
+     {
+      "path": "/assets/fraunces-latin-ext-wght-normal-Ca2vKHc0.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 33584,
+      "gzip": 33584,
+      "br": 33584,
+      "wire": 33584
+     },
+     {
+      "path": "/assets/noto-serif-devanagari-devanagari-600-normal-C_NPz36m.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 54944,
+      "gzip": 54944,
+      "br": 54944,
+      "wire": 54944
+     },
+     {
+      "path": "/assets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 50936,
+      "gzip": 50936,
+      "br": 50936,
+      "wire": 50936
+     },
+     {
+      "path": "/assets/source-serif-4-latin-ext-wght-normal-BVZ5su8S.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 42212,
+      "gzip": 42212,
+      "br": 42212,
+      "wire": 42212
+     },
+     {
+      "path": "/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 85068,
+      "gzip": 85068,
+      "br": 85068,
+      "wire": 85068
+     },
+     {
+      "path": "/sw.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 8685,
+      "gzip": 3418,
+      "br": 3197,
+      "wire": 0
+     },
+     {
+      "path": "/kg/manifest.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 6001,
+      "gzip": 2176,
+      "br": 2096,
+      "wire": 6001
+     },
+     {
+      "path": "/index/manifest.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 2344,
+      "gzip": 1038,
+      "br": 1004,
+      "wire": 2344
+     },
+     {
+      "path": "/index/stats.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 114316,
+      "gzip": 24981,
+      "br": 22651,
+      "wire": 114316
+     },
+     {
+      "path": "/",
+      "kind": "other",
+      "sw": true,
+      "status": 200,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823,
+      "wire": 4948
+     },
+     {
+      "path": "/manifest.webmanifest",
+      "kind": "other",
+      "sw": true,
+      "status": 200,
+      "raw": 1217,
+      "gzip": 480,
+      "br": 425,
+      "wire": 1217
+     },
+     {
+      "path": "/favicon.svg",
+      "kind": "image",
+      "sw": true,
+      "status": 200,
+      "raw": 1733,
+      "gzip": 644,
+      "br": 605,
+      "wire": 1733
+     },
+     {
+      "path": "/icons/icon-192.png",
+      "kind": "image",
+      "sw": true,
+      "status": 200,
+      "raw": 8162,
+      "gzip": 8162,
+      "br": 8162,
+      "wire": 8162
+     },
+     {
+      "path": "/corpus/stage3/verses/SB/SB_6_01_045.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 4475,
+      "gzip": 1585,
+      "br": 1497,
+      "wire": -197
+     },
+     {
+      "path": "/corpus/stage3/verses/SB/SB_6_01_045.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 4475,
+      "gzip": 1585,
+      "br": 1497,
+      "wire": 4475
+     },
+     {
+      "path": "/assets/source-serif-4-latin-wght-italic-B-rCj6ir.woff2",
+      "kind": "font",
+      "sw": true,
+      "status": 200,
+      "raw": 51576,
+      "gzip": 51576,
+      "br": 51576,
+      "wire": 51576
+     },
+     {
+      "path": "/assets/noto-serif-devanagari-devanagari-400-normal-CER7twV5.woff2",
+      "kind": "font",
+      "sw": true,
+      "status": 200,
+      "raw": 50952,
+      "gzip": 50952,
+      "br": 50952,
+      "wire": 50952
+     },
+     {
+      "path": "/assets/noto-serif-devanagari-latin-400-normal-D64Z4ILb.woff2",
+      "kind": "font",
+      "sw": true,
+      "status": 200,
+      "raw": 11920,
+      "gzip": 11920,
+      "br": 11920,
+      "wire": 11920
+     },
+     {
+      "path": "/assets/source-serif-4-latin-ext-wght-italic-B_cmBfNX.woff2",
+      "kind": "font",
+      "sw": true,
+      "status": 200,
+      "raw": 44420,
+      "gzip": 44420,
+      "br": 44420,
+      "wire": 44420
+     },
+     {
+      "path": "/assets/source-serif-4-latin-wght-italic-B-rCj6ir.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 51576,
+      "gzip": 51576,
+      "br": 51576,
+      "wire": -177
+     },
+     {
+      "path": "/assets/noto-serif-devanagari-devanagari-400-normal-CER7twV5.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 50952,
+      "gzip": 50952,
+      "br": 50952,
+      "wire": -177
+     },
+     {
+      "path": "/assets/noto-serif-devanagari-latin-400-normal-D64Z4ILb.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 11920,
+      "gzip": 11920,
+      "br": 11920,
+      "wire": -177
+     },
+     {
+      "path": "/assets/source-serif-4-latin-ext-wght-italic-B_cmBfNX.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 44420,
+      "gzip": 44420,
+      "br": 44420,
+      "wire": -177
+     },
+     {
+      "path": "/assets/vani-iast-serif-italic-400-BG1c5J_w.woff2",
+      "kind": "font",
+      "sw": true,
+      "status": 200,
+      "raw": 1164,
+      "gzip": 1164,
+      "br": 1164,
+      "wire": 1164
+     },
+     {
+      "path": "/assets/vani-iast-serif-italic-400-BG1c5J_w.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 1164,
+      "gzip": 1164,
+      "br": 1164,
+      "wire": -176
+     }
+    ],
+    "fontsLoaded": [
+     "Inter Variable 100 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Inter Variable 100 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Source Serif 4 Variable 200 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Source Serif 4 Variable 200 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Source Serif 4 Variable 200 900 italic [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Source Serif 4 Variable 200 900 italic [U+0-FF, U+131, U+152-153, U+…]",
+     "Fraunces Variable 100 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Fraunces Variable 100 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Noto Serif Devanagari 400 normal [U+900-97F, U+1CD0-1CF9, U+20…]",
+     "Noto Serif Devanagari 400 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Noto Serif Devanagari 600 normal [U+900-97F, U+1CD0-1CF9, U+20…]",
+     "Fraunces Variable 100 900 normal [U+100-24F, U+1E00-1E9F, U+1E…]",
+     "Vani IAST Serif 400 italic [U+1E40-1E41…]"
+    ],
+    "fontFacesDeclared": 43,
+    "images": 0,
+    "imagesWithoutDimensions": [],
+    "topShifts": [
+     {
+      "atMs": 225,
+      "value": 0.0278,
+      "moved": [
+       "div#content.relative.min-w-0.flex-1 > main > section.relative.isolate.overflow-hidden > div.deva.pointer-events-none.absolute «वाणी» [0,71,1440,493]→[0,57,1440,436]"
+      ]
+     },
+     {
+      "atMs": 291,
+      "value": 0.0128,
+      "moved": [
+       "div.flex.min-h-dvh.flex-col > div#content.relative.min-w-0.flex-1 > main > div.mx-auto.w-full.max-w-[1400px] «SB 6.1.45Śrīmad-Bhāgavatam» [20,706,1400,194]→[20,752,1400,148]",
+       "div#content.relative.min-w-0.flex-1 > main > section.relative.isolate.overflow-hidden > div.pointer-events-none.absolute.inset-x-0 «» [0,593,1440,112]→[0,639,1440,112]",
+       "main > section.relative.isolate.overflow-hidden > div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid «1,041Verses198Talks337Letters21Book chapters991.5KWords6Plac» [272,579,896,62]→[272,625,896,62]",
+       "main > section.relative.isolate.overflow-hidden > div.mx-auto.max-w-5xl.px-4 > div.inline-flex.items-center.gap-2 «The complete teachings · 1947–1977» [592,161,256,26]→[540,161,361,26]"
+      ]
+     },
+     {
+      "atMs": 319,
+      "value": 0.0001,
+      "moved": [
+       "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «2.8M» [887,625,122,44]→[904,625,88,44]",
+       "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «2,892» [295,625,91,44]→[290,625,99,44]",
+       "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «16» [1089,625,22,44]→[1080,625,39,44]"
+      ]
+     }
+    ]
+   },
+   "clsRuns": {
+    "desktop": [
+     {
+      "cls": 0.042,
+      "topShifts": [
+       {
+        "atMs": 225,
+        "value": 0.0278,
+        "moved": [
+         "div#content.relative.min-w-0.flex-1 > main > section.relative.isolate.overflow-hidden > div.deva.pointer-events-none.absolute «वाणी» [0,71,1440,493]→[0,57,1440,436]"
+        ]
+       },
+       {
+        "atMs": 291,
+        "value": 0.0128,
+        "moved": [
+         "div.flex.min-h-dvh.flex-col > div#content.relative.min-w-0.flex-1 > main > div.mx-auto.w-full.max-w-[1400px] «SB 6.1.45Śrīmad-Bhāgavatam» [20,706,1400,194]→[20,752,1400,148]",
+         "div#content.relative.min-w-0.flex-1 > main > section.relative.isolate.overflow-hidden > div.pointer-events-none.absolute.inset-x-0 «» [0,593,1440,112]→[0,639,1440,112]",
+         "main > section.relative.isolate.overflow-hidden > div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid «1,041Verses198Talks337Letters21Book chapters991.5KWords6Plac» [272,579,896,62]→[272,625,896,62]",
+         "main > section.relative.isolate.overflow-hidden > div.mx-auto.max-w-5xl.px-4 > div.inline-flex.items-center.gap-2 «The complete teachings · 1947–1977» [592,161,256,26]→[540,161,361,26]"
+        ]
+       }
+      ]
+     },
+     {
+      "cls": 0.0418,
+      "lcp": {
+       "t": 260,
+       "element": "div#content.relative.min-w-0.flex-1 > main > section.relative.isolate.overflow-hidden > div.deva.pointer-events-none.absolute «वाणी»"
+      },
+      "topShifts": [
+       {
+        "atMs": 255,
+        "value": 0.0278,
+        "moved": [
+         "div#content.relative.min-w-0.flex-1 > main > section.relative.isolate.overflow-hidden > div.deva.pointer-events-none.absolute «वाणी» [0,71,1440,493]→[0,57,1440,436]"
+        ]
+       },
+       {
+        "atMs": 367,
+        "value": 0.0128,
+        "moved": [
+         "div.flex.min-h-dvh.flex-col > div#content.relative.min-w-0.flex-1 > main > div.mx-auto.w-full.max-w-[1400px] «SB 6.1.45Śrīmad-Bhāgavatam» [20,706,1400,194]→[20,752,1400,148]",
+         "div#content.relative.min-w-0.flex-1 > main > section.relative.isolate.overflow-hidden > div.pointer-events-none.absolute.inset-x-0 «» [0,593,1440,112]→[0,639,1440,112]",
+         "main > section.relative.isolate.overflow-hidden > div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid «1,109Verses211Talks360Letters22Book chapters1.1MWords6Places» [272,579,896,62]→[272,625,896,62]",
+         "main > section.relative.isolate.overflow-hidden > div.mx-auto.max-w-5xl.px-4 > div.inline-flex.items-center.gap-2 «The complete teachings · 1947–1977» [592,160,256,26]→[540,160,361,26]"
+        ]
+       }
+      ]
+     },
+     {
+      "cls": 0.0422,
+      "lcp": {
+       "t": 272,
+       "element": "div#content.relative.min-w-0.flex-1 > main > section.relative.isolate.overflow-hidden > div.deva.pointer-events-none.absolute «वाणी»"
+      },
+      "topShifts": [
+       {
+        "atMs": 307,
+        "value": 0.0278,
+        "moved": [
+         "div#content.relative.min-w-0.flex-1 > main > section.relative.isolate.overflow-hidden > div.deva.pointer-events-none.absolute «वाणी» [0,71,1440,493]→[0,57,1440,436]"
+        ]
+       },
+       {
+        "atMs": 442,
+        "value": 0.0128,
+        "moved": [
+         "div.flex.min-h-dvh.flex-col > div#content.relative.min-w-0.flex-1 > main > div.mx-auto.w-full.max-w-[1400px] «SB 6.1.45Śrīmad-Bhāgavatam» [20,706,1400,194]→[20,752,1400,148]",
+         "div#content.relative.min-w-0.flex-1 > main > section.relative.isolate.overflow-hidden > div.pointer-events-none.absolute.inset-x-0 «» [0,593,1440,112]→[0,639,1440,112]",
+         "main > section.relative.isolate.overflow-hidden > div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid «0Verses0Talks0Letters0Book chapters0Words0Places» [272,579,896,62]→[272,625,896,62]",
+         "main > section.relative.isolate.overflow-hidden > div.mx-auto.max-w-5xl.px-4 > div.inline-flex.items-center.gap-2 «The complete teachings · 1947–1977» [592,160,256,26]→[540,160,361,26]"
+        ]
+       }
+      ]
+     }
+    ],
+    "phone": [
+     {
+      "cls": 0.0044,
+      "lcp": {
+       "t": 224,
+       "element": "div#content.relative.min-w-0.flex-1 > main > section.relative.isolate.overflow-hidden > div.deva.pointer-events-none.absolute «वाणी»"
+      },
+      "topShifts": [
+       {
+        "atMs": 1297,
+        "value": 0.0004,
+        "moved": [
+         "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «19,912» [49,567,98,37]→[52,567,92,37]",
+         "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «19M» [54,727,88,37]→[68,727,61,37]"
+        ]
+       },
+       {
+        "atMs": 563,
+        "value": 0.0003,
+        "moved": [
+         "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «12,591» [49,567,97,37]→[52,567,91,37]",
+         "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «12M» [57,727,82,37]→[68,727,61,37]"
+        ]
+       }
+      ]
+     },
+     {
+      "cls": 0.003,
+      "lcp": {
+       "t": 260,
+       "element": "div#content.relative.min-w-0.flex-1 > main > section.relative.isolate.overflow-hidden > div.deva.pointer-events-none.absolute «वाणी»"
+      },
+      "topShifts": [
+       {
+        "atMs": 1012,
+        "value": 0.0005,
+        "moved": [
+         "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «18M» [56,727,85,37]→[68,727,61,37]",
+         "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «6,114» [56,647,84,37]→[61,647,74,37]",
+         "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «3,580» [239,567,76,37]→[236,567,82,37]"
+        ]
+       },
+       {
+        "atMs": 878,
+        "value": 0.0004,
+        "moved": [
+         "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «17M» [54,727,88,37]→[69,727,58,37]",
+         "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «5,789» [61,647,73,37]→[58,647,79,37]"
+        ]
+       }
+      ]
+     },
+     {
+      "cls": 0.0033,
+      "lcp": {
+       "t": 252,
+       "element": "div#content.relative.min-w-0.flex-1 > main > section.relative.isolate.overflow-hidden > div.deva.pointer-events-none.absolute «वाणी»"
+      },
+      "topShifts": [
+       {
+        "atMs": 992,
+        "value": 0.0003,
+        "moved": [
+         "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «18M» [56,727,85,37]→[68,727,61,37]",
+         "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «6,111» [57,647,81,37]→[63,647,69,37]"
+        ]
+       },
+       {
+        "atMs": 1029,
+        "value": 0.0003,
+        "moved": [
+         "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «19,028» [52,567,93,37]→[49,567,98,37]",
+         "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «18.1M» [68,727,61,37]→[56,727,83,37]"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "cls": {
+    "desktop": {
+     "median": 0.042,
+     "runs": [
+      0.042,
+      0.0418,
+      0.0422
+     ],
+     "worst": [
+      {
+       "atMs": 307,
+       "value": 0.0278,
+       "moved": [
+        "div#content.relative.min-w-0.flex-1 > main > section.relative.isolate.overflow-hidden > div.deva.pointer-events-none.absolute «वाणी» [0,71,1440,493]→[0,57,1440,436]"
+       ]
+      },
+      {
+       "atMs": 442,
+       "value": 0.0128,
+       "moved": [
+        "div.flex.min-h-dvh.flex-col > div#content.relative.min-w-0.flex-1 > main > div.mx-auto.w-full.max-w-[1400px] «SB 6.1.45Śrīmad-Bhāgavatam» [20,706,1400,194]→[20,752,1400,148]",
+        "div#content.relative.min-w-0.flex-1 > main > section.relative.isolate.overflow-hidden > div.pointer-events-none.absolute.inset-x-0 «» [0,593,1440,112]→[0,639,1440,112]",
+        "main > section.relative.isolate.overflow-hidden > div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid «0Verses0Talks0Letters0Book chapters0Words0Places» [272,579,896,62]→[272,625,896,62]",
+        "main > section.relative.isolate.overflow-hidden > div.mx-auto.max-w-5xl.px-4 > div.inline-flex.items-center.gap-2 «The complete teachings · 1947–1977» [592,160,256,26]→[540,160,361,26]"
+       ]
+      }
+     ]
+    },
+    "phone": {
+     "median": 0.0033,
+     "runs": [
+      0.0044,
+      0.003,
+      0.0033
+     ],
+     "worst": [
+      {
+       "atMs": 1297,
+       "value": 0.0004,
+       "moved": [
+        "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «19,912» [49,567,98,37]→[52,567,92,37]",
+        "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «19M» [54,727,88,37]→[68,727,61,37]"
+       ]
+      },
+      {
+       "atMs": 563,
+       "value": 0.0003,
+       "moved": [
+        "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «12,591» [49,567,97,37]→[52,567,91,37]",
+        "div.mx-auto.max-w-5xl.px-4 > dl.mx-auto.mt-12.grid > div.flex.flex-col.items-center > dd.font-display.text-3xl.font-semibold «12M» [57,727,82,37]→[68,727,61,37]"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "library": {
+   "route": "/read",
+   "weight": {
+    "view": "desktop",
+    "wallMs": 1962,
+    "fcp": 76,
+    "lcp": {
+     "t": 484,
+     "size": 58135,
+     "element": "div#content.relative.min-w-0.flex-1 > main.mx-auto.w-full.px-4 > header.mb-8 > p.mt-3.max-w-3xl.text-pretty «Read 20,301 verses in five works — every one with its origin»",
+     "tag": "p",
+     "url": ""
+    },
+    "cls": 0.0001,
+    "marks": {
+     "shell": 123,
+     "h1": 433,
+     "ready": 433,
+     "contentReady": 433
+    },
+    "usableMs": 433,
+    "lastMutation": 433,
+    "longTasks": {
+     "count": 0,
+     "totalMs": 0,
+     "maxMs": 0,
+     "tbtMs": 0,
+     "lastEndMs": 0
+    },
+    "domContentLoaded": 40,
+    "loadEvent": 63,
+    "h1": "Scriptures",
+    "textLength": 2195,
+    "domNodes": 490,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "byKind": {
+     "html": {
+      "requests": 1,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823
+     },
+     "js": {
+      "requests": 7,
+      "raw": 979955,
+      "gzip": 320005,
+      "br": 299393
+     },
+     "css": {
+      "requests": 2,
+      "raw": 203582,
+      "gzip": 31956,
+      "br": 27883
+     },
+     "font": {
+      "requests": 8,
+      "raw": 406348,
+      "gzip": 406348,
+      "br": 406348
+     },
+     "serviceWorker": {
+      "requests": 8,
+      "raw": 136761,
+      "gzip": 125498,
+      "br": 124888
+     },
+     "json": {
+      "requests": 1,
+      "raw": 2344,
+      "gzip": 1038,
+      "br": 1004
+     }
+    },
+    "total": {
+     "requests": 19,
+     "raw": 1597177,
+     "gzip": 761431,
+     "br": 736451
+    },
+    "unique": {
+     "requests": 19,
+     "raw": 1597177,
+     "gzip": 761431,
+     "br": 736451
+    },
+    "repeated": [],
+    "serviceWorkerRequests": 8,
+    "files": [
+     {
+      "path": "/read",
+      "kind": "html",
+      "status": 200,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823,
+      "wire": 4948
+     },
+     {
+      "path": "/assets/index-B-QpnavZ.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 418225,
+      "gzip": 132364,
+      "br": 125493,
+      "wire": 418225
+     },
+     {
+      "path": "/assets/index-Cy_EVwRi.css",
+      "kind": "css",
+      "status": 200,
+      "raw": 201185,
+      "gzip": 31566,
+      "br": 27555,
+      "wire": 201185
+     },
+     {
+      "path": "/assets/Site-iXvCv6bD.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 545850,
+      "gzip": 180729,
+      "br": 167391,
+      "wire": 545850
+     },
+     {
+      "path": "/assets/store-B4coJ7Ot.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 3994,
+      "gzip": 1722,
+      "br": 1628,
+      "wire": 3994
+     },
+     {
+      "path": "/assets/sync-DtO6jjtz.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 4000,
+      "gzip": 1778,
+      "br": 1688,
+      "wire": 4000
+     },
+     {
+      "path": "/assets/progress-BA0hm5ey.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 1013,
+      "gzip": 588,
+      "br": 545,
+      "wire": 1013
+     },
+     {
+      "path": "/assets/Site-ikT8SLmZ.css",
+      "kind": "css",
+      "status": 200,
+      "raw": 2397,
+      "gzip": 390,
+      "br": 328,
+      "wire": 2397
+     },
+     {
+      "path": "/assets/fraunces-latin-wght-normal-ukD16Tqj.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 36620,
+      "gzip": 36620,
+      "br": 36620,
+      "wire": 36620
+     },
+     {
+      "path": "/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 48256,
+      "gzip": 48256,
+      "br": 48256,
+      "wire": 48256
+     },
+     {
+      "path": "/assets/fraunces-latin-ext-wght-normal-Ca2vKHc0.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 33584,
+      "gzip": 33584,
+      "br": 33584,
+      "wire": 33584
+     },
+     {
+      "path": "/assets/Library-BY_0QA3T.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 6573,
+      "gzip": 2594,
+      "br": 2441,
+      "wire": 6573
+     },
+     {
+      "path": "/assets/book-text-BItmJwuL.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 300,
+      "gzip": 230,
+      "br": 207,
+      "wire": 300
+     },
+     {
+      "path": "/assets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 50936,
+      "gzip": 50936,
+      "br": 50936,
+      "wire": 50936
+     },
+     {
+      "path": "/assets/source-serif-4-latin-ext-wght-normal-BVZ5su8S.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 42212,
+      "gzip": 42212,
+      "br": 42212,
+      "wire": 42212
+     },
+     {
+      "path": "/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 85068,
+      "gzip": 85068,
+      "br": 85068,
+      "wire": 85068
+     },
+     {
+      "path": "/sw.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 8685,
+      "gzip": 3418,
+      "br": 3197,
+      "wire": 0
+     },
+     {
+      "path": "/",
+      "kind": "other",
+      "sw": true,
+      "status": 200,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823,
+      "wire": 4948
+     },
+     {
+      "path": "/manifest.webmanifest",
+      "kind": "other",
+      "sw": true,
+      "status": 200,
+      "raw": 1217,
+      "gzip": 480,
+      "br": 425,
+      "wire": 1217
+     },
+     {
+      "path": "/favicon.svg",
+      "kind": "image",
+      "sw": true,
+      "status": 200,
+      "raw": 1733,
+      "gzip": 644,
+      "br": 605,
+      "wire": 1733
+     },
+     {
+      "path": "/icons/icon-192.png",
+      "kind": "image",
+      "sw": true,
+      "status": 200,
+      "raw": 8162,
+      "gzip": 8162,
+      "br": 8162,
+      "wire": 8162
+     },
+     {
+      "path": "/index/manifest.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 2344,
+      "gzip": 1038,
+      "br": 1004,
+      "wire": 2344
+     },
+     {
+      "path": "/index/manifest.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 2344,
+      "gzip": 1038,
+      "br": 1004,
+      "wire": -197
+     },
+     {
+      "path": "/assets/noto-serif-devanagari-devanagari-400-normal-CER7twV5.woff2",
+      "kind": "font",
+      "sw": true,
+      "status": 200,
+      "raw": 50952,
+      "gzip": 50952,
+      "br": 50952,
+      "wire": 50952
+     },
+     {
+      "path": "/assets/noto-serif-bengali-bengali-400-normal-C22Z11e4.woff2",
+      "kind": "font",
+      "sw": true,
+      "status": 200,
+      "raw": 58720,
+      "gzip": 58720,
+      "br": 58720,
+      "wire": 58720
+     },
+     {
+      "path": "/assets/noto-serif-devanagari-devanagari-400-normal-CER7twV5.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 50952,
+      "gzip": 50952,
+      "br": 50952,
+      "wire": -177
+     },
+     {
+      "path": "/assets/noto-serif-bengali-bengali-400-normal-C22Z11e4.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 58720,
+      "gzip": 58720,
+      "br": 58720,
+      "wire": -177
+     }
+    ],
+    "fontsLoaded": [
+     "Inter Variable 100 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Inter Variable 100 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Source Serif 4 Variable 200 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Source Serif 4 Variable 200 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Fraunces Variable 100 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Fraunces Variable 100 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Noto Serif Devanagari 400 normal [U+900-97F, U+1CD0-1CF9, U+20…]",
+     "Noto Serif Bengali 400 normal",
+     "Fraunces Variable 100 900 normal [U+100-24F, U+1E00-1E9F, U+1E…]"
+    ],
+    "fontFacesDeclared": 43,
+    "images": 0,
+    "imagesWithoutDimensions": [],
+    "topShifts": [
+     {
+      "atMs": 77,
+      "value": 0.0001,
+      "moved": [
+       "div#root > div.grid.min-h-dvh.place-items-center > div.flex.flex-col.items-center «Vāṇī AtlasOpening the library…» [664,362,112,154]→[664,362,113,154]"
+      ]
+     },
+     {
+      "atMs": 459,
+      "value": 0.0001,
+      "moved": [
+       "div.md:col-span-3.lg:col-span-2 > a.card.group.relative > div.relative.flex.items-start > div.beng.min-w-0.select-none «শ্রীচৈতন্যচরিতামৃত» [944,366,193,52]→[944,364,232,54]",
+       "div.md:col-span-3.lg:col-span-2 > a.card.group.relative > div.relative.flex.items-start > div.deva.min-w-0.select-none «श्रीमद्भागवतम्» [570,366,154,52]→[570,364,160,54]",
+       "div.md:col-span-3 > a.card.group.relative > div.relative.flex.items-start > div.deva.min-w-0.select-none «ईशोपनिषद्» [197,786,129,52]→[197,784,130,54]",
+       "div.md:col-span-3 > a.card.group.relative > div.relative.flex.items-start > div.deva.min-w-0.select-none «उपदेशामृत» [757,786,124,52]→[757,784,124,54]"
+      ]
+     }
+    ]
+   },
+   "clsRuns": {
+    "desktop": [
+     {
+      "cls": 0.0001,
+      "topShifts": [
+       {
+        "atMs": 77,
+        "value": 0.0001,
+        "moved": [
+         "div#root > div.grid.min-h-dvh.place-items-center > div.flex.flex-col.items-center «Vāṇī AtlasOpening the library…» [664,362,112,154]→[664,362,113,154]"
+        ]
+       },
+       {
+        "atMs": 459,
+        "value": 0.0001,
+        "moved": [
+         "div.md:col-span-3.lg:col-span-2 > a.card.group.relative > div.relative.flex.items-start > div.beng.min-w-0.select-none «শ্রীচৈতন্যচরিতামৃত» [944,366,193,52]→[944,364,232,54]",
+         "div.md:col-span-3.lg:col-span-2 > a.card.group.relative > div.relative.flex.items-start > div.deva.min-w-0.select-none «श्रीमद्भागवतम्» [570,366,154,52]→[570,364,160,54]",
+         "div.md:col-span-3 > a.card.group.relative > div.relative.flex.items-start > div.deva.min-w-0.select-none «ईशोपनिषद्» [197,786,129,52]→[197,784,130,54]",
+         "div.md:col-span-3 > a.card.group.relative > div.relative.flex.items-start > div.deva.min-w-0.select-none «उपदेशामृत» [757,786,124,52]→[757,784,124,54]"
+        ]
+       }
+      ]
+     },
+     {
+      "cls": 0.2189,
+      "lcp": {
+       "t": 476,
+       "element": "div#content.relative.min-w-0.flex-1 > main.mx-auto.w-full.px-4 > header.mb-8 > p.mt-3.max-w-3xl.text-pretty «Read 20,301 verses in five works — every one with its origin»"
+      },
+      "topShifts": [
+       {
+        "atMs": 499,
+        "value": 0.1668,
+        "moved": [
+         "div#root > div.flex.min-h-dvh.flex-col > footer.relative.mt-16.border-t «Read» [0,671,1440,229]→[0,0,0,0]",
+         "div.flex.min-h-dvh.flex-col > div#content.relative.min-w-0.flex-1 > main.mx-auto.w-full.px-4 > div.mt-4 «The prose books18 books and 402 chapters — Beyond Birth and » [165,469,1110,124]→[0,0,0,0]"
+        ]
+       },
+       {
+        "atMs": 450,
+        "value": 0.0519,
+        "moved": [
+         "div#root > div.flex.min-h-dvh.flex-col > footer.relative.mt-16.border-t «Read» [0,0,0,0]→[0,671,1440,229]"
+        ]
+       }
+      ]
+     },
+     {
+      "cls": 0.0001,
+      "lcp": {
+       "t": 468,
+       "element": "div#content.relative.min-w-0.flex-1 > main.mx-auto.w-full.px-4 > header.mb-8 > p.mt-3.max-w-3xl.text-pretty «Read 20,301 verses in five works — every one with its origin»"
+      },
+      "topShifts": [
+       {
+        "atMs": 76,
+        "value": 0.0001,
+        "moved": [
+         "div#root > div.grid.min-h-dvh.place-items-center > div.flex.flex-col.items-center «Vāṇī AtlasOpening the library…» [664,362,112,154]→[664,362,113,154]"
+        ]
+       },
+       {
+        "atMs": 456,
+        "value": 0.0001,
+        "moved": [
+         "div.md:col-span-3.lg:col-span-2 > a.card.group.relative > div.relative.flex.items-start > div.beng.min-w-0.select-none «শ্রীচৈতন্যচরিতামৃত» [944,366,193,52]→[944,364,232,54]",
+         "div.md:col-span-3.lg:col-span-2 > a.card.group.relative > div.relative.flex.items-start > div.deva.min-w-0.select-none «श्रीमद्भागवतम्» [570,366,154,52]→[570,364,160,54]",
+         "div.md:col-span-3 > a.card.group.relative > div.relative.flex.items-start > div.deva.min-w-0.select-none «ईशोपनिषद्» [197,786,129,52]→[197,784,130,54]",
+         "div.md:col-span-3 > a.card.group.relative > div.relative.flex.items-start > div.deva.min-w-0.select-none «उपदेशामृत» [757,786,124,52]→[757,784,124,54]"
+        ]
+       }
+      ]
+     }
+    ],
+    "phone": [
+     {
+      "cls": 0,
+      "lcp": {
+       "t": 472,
+       "element": "div#content.relative.min-w-0.flex-1 > main.mx-auto.w-full.px-4 > header.mb-8 > p.mt-3.max-w-3xl.text-pretty «Read 20,301 verses in five works — every one with its origin»"
+      },
+      "topShifts": []
+     },
+     {
+      "cls": 0,
+      "lcp": {
+       "t": 460,
+       "element": "div#content.relative.min-w-0.flex-1 > main.mx-auto.w-full.px-4 > header.mb-8 > p.mt-3.max-w-3xl.text-pretty «Read 20,301 verses in five works — every one with its origin»"
+      },
+      "topShifts": []
+     },
+     {
+      "cls": 0,
+      "lcp": {
+       "t": 428,
+       "element": "div#content.relative.min-w-0.flex-1 > main.mx-auto.w-full.px-4 > header.mb-8 > p.mt-3.max-w-3xl.text-pretty «Read 20,301 verses in five works — every one with its origin»"
+      },
+      "topShifts": []
+     }
+    ]
+   },
+   "cls": {
+    "desktop": {
+     "median": 0.0001,
+     "runs": [
+      0.0001,
+      0.2189,
+      0.0001
+     ],
+     "worst": [
+      {
+       "atMs": 499,
+       "value": 0.1668,
+       "moved": [
+        "div#root > div.flex.min-h-dvh.flex-col > footer.relative.mt-16.border-t «Read» [0,671,1440,229]→[0,0,0,0]",
+        "div.flex.min-h-dvh.flex-col > div#content.relative.min-w-0.flex-1 > main.mx-auto.w-full.px-4 > div.mt-4 «The prose books18 books and 402 chapters — Beyond Birth and » [165,469,1110,124]→[0,0,0,0]"
+       ]
+      },
+      {
+       "atMs": 450,
+       "value": 0.0519,
+       "moved": [
+        "div#root > div.flex.min-h-dvh.flex-col > footer.relative.mt-16.border-t «Read» [0,0,0,0]→[0,671,1440,229]"
+       ]
+      }
+     ]
+    },
+    "phone": {
+     "median": 0,
+     "runs": [
+      0,
+      0,
+      0
+     ],
+     "worst": []
+    }
+   }
+  },
+  "chapter": {
+   "route": "/read/BG/BG_2",
+   "weight": {
+    "view": "desktop",
+    "wallMs": 2468,
+    "fcp": 72,
+    "lcp": {
+     "t": 516,
+     "size": 53766,
+     "element": "div.lg:grid.lg:grid-cols-[minmax(0,1fr)_8.5rem].lg:gap-10 > div.mx-auto.w-full.max-w-3xl > article#v-BG_2_01.group/verse.relative.scroll-mt-32 > p.measure.mx-auto.mt-6 «Sañjaya said: Seeing Arjuna full of compassion and very sorr»",
+     "tag": "p",
+     "url": ""
+    },
+    "cls": 0.0001,
+    "marks": {
+     "shell": 131,
+     "h1": 494,
+     "ready": 494,
+     "contentReady": 494
+    },
+    "usableMs": 494,
+    "lastMutation": 506,
+    "longTasks": {
+     "count": 1,
+     "totalMs": 61,
+     "maxMs": 61,
+     "tbtMs": 11,
+     "lastEndMs": 480
+    },
+    "domContentLoaded": 41,
+    "loadEvent": 59,
+    "h1": "Contents of the Gītā Summarized",
+    "textLength": 23139,
+    "domNodes": 1637,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "byKind": {
+     "html": {
+      "requests": 1,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823
+     },
+     "js": {
+      "requests": 14,
+      "raw": 1007026,
+      "gzip": 330784,
+      "br": 309594
+     },
+     "css": {
+      "requests": 2,
+      "raw": 203582,
+      "gzip": 31956,
+      "br": 27883
+     },
+     "font": {
+      "requests": 10,
+      "raw": 444788,
+      "gzip": 444788,
+      "br": 444788
+     },
+     "serviceWorker": {
+      "requests": 9,
+      "raw": 107349,
+      "gzip": 78655,
+      "br": 77692
+     },
+     "json": {
+      "requests": 2,
+      "raw": 30488,
+      "gzip": 11751,
+      "br": 11364
+     }
+    },
+    "total": {
+     "requests": 29,
+     "raw": 1690832,
+     "gzip": 821363,
+     "br": 795452
+    },
+    "unique": {
+     "requests": 29,
+     "raw": 1690832,
+     "gzip": 821363,
+     "br": 795452
+    },
+    "repeated": [],
+    "serviceWorkerRequests": 9,
+    "files": [
+     {
+      "path": "/read/BG/BG_2",
+      "kind": "html",
+      "status": 200,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823,
+      "wire": 4948
+     },
+     {
+      "path": "/assets/index-B-QpnavZ.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 418225,
+      "gzip": 132364,
+      "br": 125493,
+      "wire": 418225
+     },
+     {
+      "path": "/assets/index-Cy_EVwRi.css",
+      "kind": "css",
+      "status": 200,
+      "raw": 201185,
+      "gzip": 31566,
+      "br": 27555,
+      "wire": 201185
+     },
+     {
+      "path": "/assets/Site-iXvCv6bD.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 545850,
+      "gzip": 180729,
+      "br": 167391,
+      "wire": 545850
+     },
+     {
+      "path": "/assets/store-B4coJ7Ot.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 3994,
+      "gzip": 1722,
+      "br": 1628,
+      "wire": 3994
+     },
+     {
+      "path": "/assets/sync-DtO6jjtz.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 4000,
+      "gzip": 1778,
+      "br": 1688,
+      "wire": 4000
+     },
+     {
+      "path": "/assets/progress-BA0hm5ey.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 1013,
+      "gzip": 588,
+      "br": 545,
+      "wire": 1013
+     },
+     {
+      "path": "/assets/Site-ikT8SLmZ.css",
+      "kind": "css",
+      "status": 200,
+      "raw": 2397,
+      "gzip": 390,
+      "br": 328,
+      "wire": 2397
+     },
+     {
+      "path": "/assets/fraunces-latin-wght-normal-ukD16Tqj.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 36620,
+      "gzip": 36620,
+      "br": 36620,
+      "wire": 36620
+     },
+     {
+      "path": "/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 48256,
+      "gzip": 48256,
+      "br": 48256,
+      "wire": 48256
+     },
+     {
+      "path": "/assets/fraunces-latin-ext-wght-normal-Ca2vKHc0.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 33584,
+      "gzip": 33584,
+      "br": 33584,
+      "wire": 33584
+     },
+     {
+      "path": "/assets/Chapter-C2-n4OSI.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 12010,
+      "gzip": 4750,
+      "br": 4547,
+      "wire": 12010
+     },
+     {
+      "path": "/assets/BookmarkButton-Dji0Wd4h.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 3717,
+      "gzip": 1652,
+      "br": 1539,
+      "wire": 3717
+     },
+     {
+      "path": "/assets/bits-Cz7kKMp2.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 8453,
+      "gzip": 2907,
+      "br": 2731,
+      "wire": 8453
+     },
+     {
+      "path": "/assets/copy-D0C8EEW5.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 266,
+      "gzip": 229,
+      "br": 205,
+      "wire": 266
+     },
+     {
+      "path": "/assets/file-braces-D0h6Qprh.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 521,
+      "gzip": 301,
+      "br": 276,
+      "wire": 521
+     },
+     {
+      "path": "/assets/minus-DJxJW9FU.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 147,
+      "gzip": 147,
+      "br": 147,
+      "wire": 147
+     },
+     {
+      "path": "/assets/plus-DtSen6SB.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 183,
+      "gzip": 168,
+      "br": 146,
+      "wire": 183
+     },
+     {
+      "path": "/assets/VerseLayers-Ct3w93vi.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 8347,
+      "gzip": 3206,
+      "br": 3041,
+      "wire": 8347
+     },
+     {
+      "path": "/assets/link-horizontal-B2-mI9wy.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 300,
+      "gzip": 243,
+      "br": 217,
+      "wire": 300
+     },
+     {
+      "path": "/assets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 50936,
+      "gzip": 50936,
+      "br": 50936,
+      "wire": 50936
+     },
+     {
+      "path": "/assets/source-serif-4-latin-ext-wght-normal-BVZ5su8S.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 42212,
+      "gzip": 42212,
+      "br": 42212,
+      "wire": 42212
+     },
+     {
+      "path": "/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 85068,
+      "gzip": 85068,
+      "br": 85068,
+      "wire": 85068
+     },
+     {
+      "path": "/sw.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 8685,
+      "gzip": 3418,
+      "br": 3197,
+      "wire": 0
+     },
+     {
+      "path": "/assets/source-serif-4-latin-ext-wght-italic-B_cmBfNX.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 44420,
+      "gzip": 44420,
+      "br": 44420,
+      "wire": 44420
+     },
+     {
+      "path": "/assets/source-serif-4-latin-wght-italic-B-rCj6ir.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 51576,
+      "gzip": 51576,
+      "br": 51576,
+      "wire": 51576
+     },
+     {
+      "path": "/",
+      "kind": "other",
+      "sw": true,
+      "status": 200,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823,
+      "wire": 4948
+     },
+     {
+      "path": "/manifest.webmanifest",
+      "kind": "other",
+      "sw": true,
+      "status": 200,
+      "raw": 1217,
+      "gzip": 480,
+      "br": 425,
+      "wire": 1217
+     },
+     {
+      "path": "/favicon.svg",
+      "kind": "image",
+      "sw": true,
+      "status": 200,
+      "raw": 1733,
+      "gzip": 644,
+      "br": 605,
+      "wire": 1733
+     },
+     {
+      "path": "/icons/icon-192.png",
+      "kind": "image",
+      "sw": true,
+      "status": 200,
+      "raw": 8162,
+      "gzip": 8162,
+      "br": 8162,
+      "wire": 8162
+     },
+     {
+      "path": "/index/verses/ch/BG_2.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 25452,
+      "gzip": 9998,
+      "br": 9711,
+      "wire": -198
+     },
+     {
+      "path": "/assets/noto-serif-devanagari-devanagari-400-normal-CER7twV5.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 50952,
+      "gzip": 50952,
+      "br": 50952,
+      "wire": -177
+     },
+     {
+      "path": "/assets/noto-serif-devanagari-devanagari-400-normal-CER7twV5.woff2",
+      "kind": "font",
+      "sw": true,
+      "status": 200,
+      "raw": 50952,
+      "gzip": 50952,
+      "br": 50952,
+      "wire": 50952
+     },
+     {
+      "path": "/index/verses/ch/BG_2.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 25452,
+      "gzip": 9998,
+      "br": 9711,
+      "wire": 25452
+     },
+     {
+      "path": "/assets/vani-iast-serif-italic-400-BG1c5J_w.woff2",
+      "kind": "font",
+      "sw": true,
+      "status": 200,
+      "raw": 1164,
+      "gzip": 1164,
+      "br": 1164,
+      "wire": 1164
+     },
+     {
+      "path": "/assets/vani-iast-serif-italic-400-BG1c5J_w.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 1164,
+      "gzip": 1164,
+      "br": 1164,
+      "wire": -176
+     },
+     {
+      "path": "/corpus/stage3/verses/BG/BG_2_01.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 5036,
+      "gzip": 1753,
+      "br": 1653,
+      "wire": -197
+     },
+     {
+      "path": "/corpus/stage3/verses/BG/BG_2_01.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 5036,
+      "gzip": 1753,
+      "br": 1653,
+      "wire": 5036
+     }
+    ],
+    "fontsLoaded": [
+     "Inter Variable 100 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Inter Variable 100 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Source Serif 4 Variable 200 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Source Serif 4 Variable 200 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Source Serif 4 Variable 200 900 italic [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Source Serif 4 Variable 200 900 italic [U+0-FF, U+131, U+152-153, U+…]",
+     "Fraunces Variable 100 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Fraunces Variable 100 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Noto Serif Devanagari 400 normal [U+900-97F, U+1CD0-1CF9, U+20…]",
+     "Fraunces Variable 100 900 normal [U+100-24F, U+1E00-1E9F, U+1E…]",
+     "Vani IAST Serif 400 italic [U+1E40-1E41…]"
+    ],
+    "fontFacesDeclared": 43,
+    "images": 0,
+    "imagesWithoutDimensions": [],
+    "topShifts": [
+     {
+      "atMs": 73,
+      "value": 0.0001,
+      "moved": [
+       "div#root > div.grid.min-h-dvh.place-items-center > div.flex.flex-col.items-center «Vāṇī AtlasOpening the library…» [664,362,112,154]→[664,362,113,154]"
+      ]
+     }
+    ]
+   },
+   "clsRuns": {
+    "desktop": [
+     {
+      "cls": 0.0001,
+      "topShifts": [
+       {
+        "atMs": 73,
+        "value": 0.0001,
+        "moved": [
+         "div#root > div.grid.min-h-dvh.place-items-center > div.flex.flex-col.items-center «Vāṇī AtlasOpening the library…» [664,362,112,154]→[664,362,113,154]"
+        ]
+       }
+      ]
+     },
+     {
+      "cls": 0.0001,
+      "lcp": {
+       "t": 520,
+       "element": "div.lg:grid.lg:grid-cols-[minmax(0,1fr)_8.5rem].lg:gap-10 > div.mx-auto.w-full.max-w-3xl > article#v-BG_2_01.group/verse.relative.scroll-mt-32 > p.measure.mx-auto.mt-6 «Sañjaya said: Seeing Arjuna full of compassion and very sorr»"
+      },
+      "topShifts": [
+       {
+        "atMs": 77,
+        "value": 0.0001,
+        "moved": [
+         "div#root > div.grid.min-h-dvh.place-items-center > div.flex.flex-col.items-center «Vāṇī AtlasOpening the library…» [664,362,112,154]→[664,362,113,154]"
+        ]
+       }
+      ]
+     },
+     {
+      "cls": 0.0001,
+      "lcp": {
+       "t": 516,
+       "element": "div.lg:grid.lg:grid-cols-[minmax(0,1fr)_8.5rem].lg:gap-10 > div.mx-auto.w-full.max-w-3xl > article#v-BG_2_01.group/verse.relative.scroll-mt-32 > p.measure.mx-auto.mt-6 «Sañjaya said: Seeing Arjuna full of compassion and very sorr»"
+      },
+      "topShifts": [
+       {
+        "atMs": 76,
+        "value": 0.0001,
+        "moved": [
+         "div#root > div.grid.min-h-dvh.place-items-center > div.flex.flex-col.items-center «Vāṇī AtlasOpening the library…» [664,362,112,154]→[664,362,113,154]"
+        ]
+       }
+      ]
+     }
+    ],
+    "phone": [
+     {
+      "cls": 0,
+      "lcp": {
+       "t": 520,
+       "element": "div.lg:grid.lg:grid-cols-[minmax(0,1fr)_8.5rem].lg:gap-10 > div.mx-auto.w-full.max-w-3xl > article#v-BG_2_01.group/verse.relative.scroll-mt-32 > div.whitespace-pre-line.text-center.font-serif «sañjaya uvāca taṁ tathā kṛpayāviṣṭam aśru-pūrṇākulekṣaṇam vi»"
+      },
+      "topShifts": []
+     },
+     {
+      "cls": 0,
+      "lcp": {
+       "t": 528,
+       "element": "div.lg:grid.lg:grid-cols-[minmax(0,1fr)_8.5rem].lg:gap-10 > div.mx-auto.w-full.max-w-3xl > article#v-BG_2_01.group/verse.relative.scroll-mt-32 > div.whitespace-pre-line.text-center.font-serif «sañjaya uvāca taṁ tathā kṛpayāviṣṭam aśru-pūrṇākulekṣaṇam vi»"
+      },
+      "topShifts": []
+     },
+     {
+      "cls": 0,
+      "lcp": {
+       "t": 532,
+       "element": "div.lg:grid.lg:grid-cols-[minmax(0,1fr)_8.5rem].lg:gap-10 > div.mx-auto.w-full.max-w-3xl > article#v-BG_2_01.group/verse.relative.scroll-mt-32 > div.whitespace-pre-line.text-center.font-serif «sañjaya uvāca taṁ tathā kṛpayāviṣṭam aśru-pūrṇākulekṣaṇam vi»"
+      },
+      "topShifts": []
+     }
+    ]
+   },
+   "cls": {
+    "desktop": {
+     "median": 0.0001,
+     "runs": [
+      0.0001,
+      0.0001,
+      0.0001
+     ],
+     "worst": [
+      {
+       "atMs": 73,
+       "value": 0.0001,
+       "moved": [
+        "div#root > div.grid.min-h-dvh.place-items-center > div.flex.flex-col.items-center «Vāṇī AtlasOpening the library…» [664,362,112,154]→[664,362,113,154]"
+       ]
+      }
+     ]
+    },
+    "phone": {
+     "median": 0,
+     "runs": [
+      0,
+      0,
+      0
+     ],
+     "worst": []
+    }
+   }
+  },
+  "verse": {
+   "route": "/verse/BG_2_13",
+   "weight": {
+    "view": "desktop",
+    "wallMs": 2295,
+    "fcp": 64,
+    "lcp": {
+     "t": 536,
+     "size": 87240,
+     "element": "article > div.mx-auto.w-full.max-w-3xl > section.mt-9 > p.text-pretty.font-serif.leading-[1.8] «dehinaḥ — of the embodied; asmin — in this; yathā — as; dehe»",
+     "tag": "p",
+     "url": ""
+    },
+    "cls": 0.0001,
+    "marks": {
+     "shell": 121,
+     "h1": 407,
+     "ready": 407,
+     "lastBusy": 2294
+    },
+    "usableMs": 407,
+    "lastMutation": 798,
+    "longTasks": {
+     "count": 0,
+     "totalMs": 0,
+     "maxMs": 0,
+     "tbtMs": 0,
+     "lastEndMs": 0
+    },
+    "domContentLoaded": 39,
+    "loadEvent": 74,
+    "h1": "Bg. 2.13",
+    "textLength": 8108,
+    "domNodes": 1276,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "byKind": {
+     "html": {
+      "requests": 1,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823
+     },
+     "js": {
+      "requests": 37,
+      "raw": 1136272,
+      "gzip": 379864,
+      "br": 356289
+     },
+     "css": {
+      "requests": 2,
+      "raw": 203582,
+      "gzip": 31956,
+      "br": 27883
+     },
+     "font": {
+      "requests": 11,
+      "raw": 456708,
+      "gzip": 456708,
+      "br": 456708
+     },
+     "serviceWorker": {
+      "requests": 34,
+      "raw": 3695424,
+      "gzip": 714935,
+      "br": 619428
+     },
+     "json": {
+      "requests": 11,
+      "raw": 3521015,
+      "gzip": 602148,
+      "br": 508918
+     }
+    },
+    "total": {
+     "requests": 62,
+     "raw": 5322525,
+     "gzip": 1472760,
+     "br": 1351621
+    },
+    "unique": {
+     "requests": 62,
+     "raw": 5322525,
+     "gzip": 1472760,
+     "br": 1351621
+    },
+    "repeated": [],
+    "serviceWorkerRequests": 34,
+    "files": [
+     {
+      "path": "/verse/BG_2_13",
+      "kind": "html",
+      "status": 200,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823,
+      "wire": 4948
+     },
+     {
+      "path": "/assets/index-B-QpnavZ.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 418225,
+      "gzip": 132364,
+      "br": 125493,
+      "wire": 418225
+     },
+     {
+      "path": "/assets/index-Cy_EVwRi.css",
+      "kind": "css",
+      "status": 200,
+      "raw": 201185,
+      "gzip": 31566,
+      "br": 27555,
+      "wire": 201185
+     },
+     {
+      "path": "/assets/Site-iXvCv6bD.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 545850,
+      "gzip": 180729,
+      "br": 167391,
+      "wire": 545850
+     },
+     {
+      "path": "/assets/store-B4coJ7Ot.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 3994,
+      "gzip": 1722,
+      "br": 1628,
+      "wire": 3994
+     },
+     {
+      "path": "/assets/sync-DtO6jjtz.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 4000,
+      "gzip": 1778,
+      "br": 1688,
+      "wire": 4000
+     },
+     {
+      "path": "/assets/progress-BA0hm5ey.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 1013,
+      "gzip": 588,
+      "br": 545,
+      "wire": 1013
+     },
+     {
+      "path": "/assets/Site-ikT8SLmZ.css",
+      "kind": "css",
+      "status": 200,
+      "raw": 2397,
+      "gzip": 390,
+      "br": 328,
+      "wire": 2397
+     },
+     {
+      "path": "/assets/fraunces-latin-wght-normal-ukD16Tqj.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 36620,
+      "gzip": 36620,
+      "br": 36620,
+      "wire": 36620
+     },
+     {
+      "path": "/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 48256,
+      "gzip": 48256,
+      "br": 48256,
+      "wire": 48256
+     },
+     {
+      "path": "/assets/fraunces-latin-ext-wght-normal-Ca2vKHc0.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 33584,
+      "gzip": 33584,
+      "br": 33584,
+      "wire": 33584
+     },
+     {
+      "path": "/assets/VersePage-1oKkARR2.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 37637,
+      "gzip": 12054,
+      "br": 11628,
+      "wire": 37637
+     },
+     {
+      "path": "/assets/book-open-text-B28Nx7ZU.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 481,
+      "gzip": 290,
+      "br": 264,
+      "wire": 481
+     },
+     {
+      "path": "/assets/focus-C5uOQWkI.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 368,
+      "gzip": 250,
+      "br": 217,
+      "wire": 368
+     },
+     {
+      "path": "/assets/BookmarkButton-Dji0Wd4h.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 3717,
+      "gzip": 1652,
+      "br": 1539,
+      "wire": 3717
+     },
+     {
+      "path": "/assets/bits-Cz7kKMp2.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 8453,
+      "gzip": 2907,
+      "br": 2731,
+      "wire": 8453
+     },
+     {
+      "path": "/assets/copy-D0C8EEW5.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 266,
+      "gzip": 229,
+      "br": 205,
+      "wire": 266
+     },
+     {
+      "path": "/assets/file-braces-D0h6Qprh.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 521,
+      "gzip": 301,
+      "br": 276,
+      "wire": 521
+     },
+     {
+      "path": "/assets/minus-DJxJW9FU.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 147,
+      "gzip": 147,
+      "br": 147,
+      "wire": 147
+     },
+     {
+      "path": "/assets/plus-DtSen6SB.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 183,
+      "gzip": 168,
+      "br": 146,
+      "wire": 183
+     },
+     {
+      "path": "/assets/VerseLayers-Ct3w93vi.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 8347,
+      "gzip": 3206,
+      "br": 3041,
+      "wire": 8347
+     },
+     {
+      "path": "/assets/link-horizontal-B2-mI9wy.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 300,
+      "gzip": 243,
+      "br": 217,
+      "wire": 300
+     },
+     {
+      "path": "/assets/book-text-BItmJwuL.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 300,
+      "gzip": 230,
+      "br": 207,
+      "wire": 300
+     },
+     {
+      "path": "/assets/Guarded-CNFL6PTY.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 3083,
+      "gzip": 1342,
+      "br": 1273,
+      "wire": 3083
+     },
+     {
+      "path": "/assets/download-dyfP7Mg3.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 262,
+      "gzip": 214,
+      "br": 186,
+      "wire": 262
+     },
+     {
+      "path": "/assets/es-CDRYsJSZ.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 12841,
+      "gzip": 5069,
+      "br": 4825,
+      "wire": 12841
+     },
+     {
+      "path": "/assets/Guarded-BspGeYg4.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 30,
+      "gzip": 30,
+      "br": 30,
+      "wire": 30
+     },
+     {
+      "path": "/assets/sem-DF2gKhva.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 626,
+      "gzip": 388,
+      "br": 350,
+      "wire": 626
+     },
+     {
+      "path": "/assets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 50936,
+      "gzip": 50936,
+      "br": 50936,
+      "wire": 50936
+     },
+     {
+      "path": "/assets/source-serif-4-latin-ext-wght-normal-BVZ5su8S.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 42212,
+      "gzip": 42212,
+      "br": 42212,
+      "wire": 42212
+     },
+     {
+      "path": "/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 85068,
+      "gzip": 85068,
+      "br": 85068,
+      "wire": 85068
+     },
+     {
+      "path": "/assets/source-serif-4-latin-ext-wght-italic-B_cmBfNX.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 44420,
+      "gzip": 44420,
+      "br": 44420,
+      "wire": 44420
+     },
+     {
+      "path": "/assets/source-serif-4-latin-wght-italic-B-rCj6ir.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 51576,
+      "gzip": 51576,
+      "br": 51576,
+      "wire": 51576
+     },
+     {
+      "path": "/sw.js",
+      "kind": "js",
+      "sw": true,
+      "raw": 8685,
+      "gzip": 3418,
+      "br": 3197
+     },
+     {
+      "path": "/",
+      "kind": "other",
+      "sw": true,
+      "status": 200,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823,
+      "wire": 4948
+     },
+     {
+      "path": "/manifest.webmanifest",
+      "kind": "other",
+      "sw": true,
+      "status": 200,
+      "raw": 1217,
+      "gzip": 480,
+      "br": 425,
+      "wire": 1217
+     },
+     {
+      "path": "/favicon.svg",
+      "kind": "image",
+      "sw": true,
+      "status": 200,
+      "raw": 1733,
+      "gzip": 644,
+      "br": 605,
+      "wire": 1733
+     },
+     {
+      "path": "/icons/icon-192.png",
+      "kind": "image",
+      "sw": true,
+      "status": 200,
+      "raw": 8162,
+      "gzip": 8162,
+      "br": 8162,
+      "wire": 8162
+     },
+     {
+      "path": "/assets/EmbedButton-C82qh11f.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 1980,
+      "gzip": 1077,
+      "br": 1026,
+      "wire": -196
+     },
+     {
+      "path": "/assets/EmbedButton-C82qh11f.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 1980,
+      "gzip": 1077,
+      "br": 1026,
+      "wire": 1980
+     },
+     {
+      "path": "/index/verses/ch/BG_2.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 25452,
+      "gzip": 9998,
+      "br": 9711,
+      "wire": -198
+     },
+     {
+      "path": "/index/citecounts.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 27049,
+      "gzip": 5755,
+      "br": 5221,
+      "wire": -198
+     },
+     {
+      "path": "/index/verses/ch/BG_2.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 25452,
+      "gzip": 9998,
+      "br": 9711,
+      "wire": 25452
+     },
+     {
+      "path": "/assets/noto-serif-devanagari-devanagari-400-normal-CER7twV5.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 50952,
+      "gzip": 50952,
+      "br": 50952,
+      "wire": -177
+     },
+     {
+      "path": "/assets/noto-serif-devanagari-devanagari-400-normal-CER7twV5.woff2",
+      "kind": "font",
+      "sw": true,
+      "status": 200,
+      "raw": 50952,
+      "gzip": 50952,
+      "br": 50952,
+      "wire": 50952
+     },
+     {
+      "path": "/index/citecounts.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 27049,
+      "gzip": 5755,
+      "br": 5221,
+      "wire": 27049
+     },
+     {
+      "path": "/corpus/stage3/verses/BG/BG_2_13.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 9196,
+      "gzip": 2570,
+      "br": 2383,
+      "wire": -197
+     },
+     {
+      "path": "/corpus/stage3/verses/BG/BG_2_13.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 9196,
+      "gzip": 2570,
+      "br": 2383,
+      "wire": 9196
+     },
+     {
+      "path": "/assets/KnowledgePanel-ChmK61P7.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 7616,
+      "gzip": 2917,
+      "br": 2765,
+      "wire": 7616
+     },
+     {
+      "path": "/assets/kgview-HgwsTZYU.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 7327,
+      "gzip": 2928,
+      "br": 2738,
+      "wire": 7327
+     },
+     {
+      "path": "/assets/sections-bskM5y7G.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 17602,
+      "gzip": 4888,
+      "br": 4639,
+      "wire": 17602
+     },
+     {
+      "path": "/assets/list-checks-CmThNTMr.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 309,
+      "gzip": 207,
+      "br": 183,
+      "wire": 309
+     },
+     {
+      "path": "/assets/FamilyMark-DQHg_bBG.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 377,
+      "gzip": 293,
+      "br": 255,
+      "wire": 377
+     },
+     {
+      "path": "/assets/pipeline-DkIaupzO.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 7298,
+      "gzip": 2595,
+      "br": 2485,
+      "wire": 7298
+     },
+     {
+      "path": "/assets/file-check-corner-v-akf_xl.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 370,
+      "gzip": 267,
+      "br": 243,
+      "wire": 370
+     },
+     {
+      "path": "/assets/stage4-BlHlbAnu.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 8592,
+      "gzip": 4032,
+      "br": 3845,
+      "wire": 8592
+     },
+     {
+      "path": "/assets/parts-BkDONSi6.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 11767,
+      "gzip": 4540,
+      "br": 4337,
+      "wire": 11767
+     },
+     {
+      "path": "/assets/circle-check-CnHu_8Zx.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 240,
+      "gzip": 206,
+      "br": 183,
+      "wire": 240
+     },
+     {
+      "path": "/assets/KnowledgePanel-ChmK61P7.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 7616,
+      "gzip": 2917,
+      "br": 2765,
+      "wire": -196
+     },
+     {
+      "path": "/assets/kgview-HgwsTZYU.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 7327,
+      "gzip": 2928,
+      "br": 2738,
+      "wire": -196
+     },
+     {
+      "path": "/assets/sections-bskM5y7G.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 17602,
+      "gzip": 4888,
+      "br": 4639,
+      "wire": -197
+     },
+     {
+      "path": "/assets/list-checks-CmThNTMr.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 309,
+      "gzip": 207,
+      "br": 183,
+      "wire": -195
+     },
+     {
+      "path": "/assets/FamilyMark-DQHg_bBG.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 377,
+      "gzip": 293,
+      "br": 255,
+      "wire": -195
+     },
+     {
+      "path": "/assets/pipeline-DkIaupzO.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 7298,
+      "gzip": 2595,
+      "br": 2485,
+      "wire": -196
+     },
+     {
+      "path": "/assets/file-check-corner-v-akf_xl.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 370,
+      "gzip": 267,
+      "br": 243,
+      "wire": -195
+     },
+     {
+      "path": "/assets/stage4-BlHlbAnu.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 8592,
+      "gzip": 4032,
+      "br": 3845,
+      "wire": -196
+     },
+     {
+      "path": "/assets/parts-BkDONSi6.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 11767,
+      "gzip": 4540,
+      "br": 4337,
+      "wire": -197
+     },
+     {
+      "path": "/assets/circle-check-CnHu_8Zx.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 240,
+      "gzip": 206,
+      "br": 183,
+      "wire": -195
+     },
+     {
+      "path": "/assets/RelatedVerses-AH9O4LPk.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 2961,
+      "gzip": 1420,
+      "br": 1322,
+      "wire": -196
+     },
+     {
+      "path": "/assets/lib-BpUNj1n3.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 2429,
+      "gzip": 1231,
+      "br": 1164,
+      "wire": -196
+     },
+     {
+      "path": "/assets/CloseInMeaning-B8OJ1rct.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 4455,
+      "gzip": 1978,
+      "br": 1866,
+      "wire": -196
+     },
+     {
+      "path": "/assets/engine-JhIVk17B.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 12305,
+      "gzip": 5384,
+      "br": 5211,
+      "wire": -197
+     },
+     {
+      "path": "/index/xref/BG.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 229295,
+      "gzip": 30513,
+      "br": 25582,
+      "wire": -199
+     },
+     {
+      "path": "/index/lectures.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 1024088,
+      "gzip": 134643,
+      "br": 118446,
+      "wire": -200
+     },
+     {
+      "path": "/index/letters.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 2111615,
+      "gzip": 395130,
+      "br": 325072,
+      "wire": -200
+     },
+     {
+      "path": "/index/books.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 34237,
+      "gzip": 9242,
+      "br": 8864,
+      "wire": -198
+     },
+     {
+      "path": "/assets/RelatedVerses-AH9O4LPk.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 2961,
+      "gzip": 1420,
+      "br": 1322,
+      "wire": 2961
+     },
+     {
+      "path": "/assets/lib-BpUNj1n3.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 2429,
+      "gzip": 1231,
+      "br": 1164,
+      "wire": 2429
+     },
+     {
+      "path": "/assets/CloseInMeaning-B8OJ1rct.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 4455,
+      "gzip": 1978,
+      "br": 1866,
+      "wire": 4455
+     },
+     {
+      "path": "/assets/engine-JhIVk17B.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 12305,
+      "gzip": 5384,
+      "br": 5211,
+      "wire": 12305
+     },
+     {
+      "path": "/index/xref/BG.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 229295,
+      "gzip": 30513,
+      "br": 25582,
+      "wire": 229295
+     },
+     {
+      "path": "/index/lectures.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 1024088,
+      "gzip": 134643,
+      "br": 118446,
+      "wire": 1024088
+     },
+     {
+      "path": "/index/letters.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 2111615,
+      "gzip": 395130,
+      "br": 325072,
+      "wire": 2111615
+     },
+     {
+      "path": "/index/books.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 34237,
+      "gzip": 9242,
+      "br": 8864,
+      "wire": 34237
+     },
+     {
+      "path": "/assets/noto-serif-devanagari-latin-400-normal-D64Z4ILb.woff2",
+      "kind": "font",
+      "sw": true,
+      "status": 200,
+      "raw": 11920,
+      "gzip": 11920,
+      "br": 11920,
+      "wire": 11920
+     },
+     {
+      "path": "/assets/vani-iast-serif-italic-400-BG1c5J_w.woff2",
+      "kind": "font",
+      "sw": true,
+      "status": 200,
+      "raw": 1164,
+      "gzip": 1164,
+      "br": 1164,
+      "wire": 1164
+     },
+     {
+      "path": "/assets/noto-serif-devanagari-latin-400-normal-D64Z4ILb.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 11920,
+      "gzip": 11920,
+      "br": 11920,
+      "wire": -177
+     },
+     {
+      "path": "/assets/vani-iast-serif-italic-400-BG1c5J_w.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 1164,
+      "gzip": 1164,
+      "br": 1164,
+      "wire": -176
+     },
+     {
+      "path": "/corpus/stage3/verses/BG/BG_2_14.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 5787,
+      "gzip": 1932,
+      "br": 1757,
+      "wire": -197
+     },
+     {
+      "path": "/corpus/stage3/verses/BG/BG_2_12.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 13149,
+      "gzip": 3231,
+      "br": 3053,
+      "wire": -198
+     },
+     {
+      "path": "/corpus/stage3/verses/BG/BG_2_14.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 5787,
+      "gzip": 1932,
+      "br": 1757,
+      "wire": 5787
+     },
+     {
+      "path": "/corpus/stage3/verses/BG/BG_2_12.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 13149,
+      "gzip": 3231,
+      "br": 3053,
+      "wire": 13149
+     },
+     {
+      "path": "/index/stage4/detail/v/BG_2.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 10274,
+      "gzip": 2532,
+      "br": 2219,
+      "wire": -198
+     },
+     {
+      "path": "/index/related/BG.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 30873,
+      "gzip": 6602,
+      "br": 6610,
+      "wire": -198
+     },
+     {
+      "path": "/index/stage4/detail/v/BG_2.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 10274,
+      "gzip": 2532,
+      "br": 2219,
+      "wire": 10274
+     },
+     {
+      "path": "/index/related/BG.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 30873,
+      "gzip": 6602,
+      "br": 6610,
+      "wire": 30873
+     }
+    ],
+    "fontsLoaded": [
+     "Inter Variable 100 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Inter Variable 100 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Source Serif 4 Variable 200 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Source Serif 4 Variable 200 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Source Serif 4 Variable 200 900 italic [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Source Serif 4 Variable 200 900 italic [U+0-FF, U+131, U+152-153, U+…]",
+     "Fraunces Variable 100 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Fraunces Variable 100 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Noto Serif Devanagari 400 normal [U+900-97F, U+1CD0-1CF9, U+20…]",
+     "Noto Serif Devanagari 400 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Fraunces Variable 100 900 normal [U+100-24F, U+1E00-1E9F, U+1E…]",
+     "Vani IAST Serif 400 italic [U+1E40-1E41…]"
+    ],
+    "fontFacesDeclared": 43,
+    "images": 0,
+    "imagesWithoutDimensions": [],
+    "topShifts": [
+     {
+      "atMs": 75,
+      "value": 0.0001,
+      "moved": [
+       "(removed node) [664,362,112,154]→[664,362,113,154]"
+      ]
+     },
+     {
+      "atMs": 564,
+      "value": 0,
+      "moved": [
+       "div.mx-auto.w-full.max-w-3xl > div.text-center.font-serif.italic > div.text-balance > span.-mx-[0.1em].rounded-[0.3em].px-[0.1em] «jarā» [336,485,768,29]→[336,485,768,29]"
+      ]
+     }
+    ]
+   },
+   "clsRuns": {
+    "desktop": [
+     {
+      "cls": 0.0001,
+      "topShifts": [
+       {
+        "atMs": 75,
+        "value": 0.0001,
+        "moved": [
+         "(removed node) [664,362,112,154]→[664,362,113,154]"
+        ]
+       },
+       {
+        "atMs": 564,
+        "value": 0,
+        "moved": [
+         "div.mx-auto.w-full.max-w-3xl > div.text-center.font-serif.italic > div.text-balance > span.-mx-[0.1em].rounded-[0.3em].px-[0.1em] «jarā» [336,485,768,29]→[336,485,768,29]"
+        ]
+       }
+      ]
+     },
+     {
+      "cls": 0.0001,
+      "lcp": {
+       "t": 536,
+       "element": "article > div.mx-auto.w-full.max-w-3xl > section.mt-9 > p.text-pretty.font-serif.leading-[1.8] «dehinaḥ — of the embodied; asmin — in this; yathā — as; dehe»"
+      },
+      "topShifts": [
+       {
+        "atMs": 81,
+        "value": 0.0001,
+        "moved": [
+         "(removed node) [664,362,112,154]→[664,362,113,154]"
+        ]
+       },
+       {
+        "atMs": 556,
+        "value": 0,
+        "moved": [
+         "div.mx-auto.w-full.max-w-3xl > div.text-center.font-serif.italic > div.text-balance > span.-mx-[0.1em].rounded-[0.3em].px-[0.1em] «jarā» [336,485,768,29]→[336,485,768,29]"
+        ]
+       }
+      ]
+     },
+     {
+      "cls": 0,
+      "lcp": {
+       "t": 604,
+       "element": "article > div.mx-auto.w-full.max-w-3xl > section.mt-9 > p.text-pretty.font-serif.leading-[1.8] «dehinaḥ — of the embodied; asmin — in this; yathā — as; dehe»"
+      },
+      "topShifts": [
+       {
+        "atMs": 620,
+        "value": 0,
+        "moved": [
+         "div.mx-auto.w-full.max-w-3xl > div.text-center.font-serif.italic > div.text-balance > span.-mx-[0.1em].rounded-[0.3em].px-[0.1em] «jarā» [336,485,768,29]→[336,485,768,29]"
+        ]
+       }
+      ]
+     }
+    ],
+    "phone": [
+     {
+      "cls": 0.0001,
+      "lcp": {
+       "t": 652,
+       "element": "article > div.mx-auto.w-full.max-w-3xl > section.mt-9 > p.text-pretty.font-serif.leading-[1.8] «dehinaḥ — of the embodied; asmin — in this; yathā — as; dehe»"
+      },
+      "topShifts": [
+       {
+        "atMs": 670,
+        "value": 0.0001,
+        "moved": [
+         "div.mx-auto.w-full.max-w-3xl > div.text-center.font-serif.italic > div.text-balance > span.-mx-[0.1em].rounded-[0.3em].px-[0.1em] «jarā» [16,509,343,29]→[16,509,343,29]"
+        ]
+       }
+      ]
+     },
+     {
+      "cls": 0.0001,
+      "lcp": {
+       "t": 528,
+       "element": "article > div.mx-auto.w-full.max-w-3xl > section.mt-9 > p.text-pretty.font-serif.leading-[1.8] «dehinaḥ — of the embodied; asmin — in this; yathā — as; dehe»"
+      },
+      "topShifts": [
+       {
+        "atMs": 553,
+        "value": 0.0001,
+        "moved": [
+         "div.mx-auto.w-full.max-w-3xl > div.text-center.font-serif.italic > div.text-balance > span.-mx-[0.1em].rounded-[0.3em].px-[0.1em] «jarā» [16,509,343,29]→[16,509,343,29]"
+        ]
+       }
+      ]
+     },
+     {
+      "cls": 0.0001,
+      "lcp": {
+       "t": 564,
+       "element": "article > div.mx-auto.w-full.max-w-3xl > section.mt-9 > p.text-pretty.font-serif.leading-[1.8] «dehinaḥ — of the embodied; asmin — in this; yathā — as; dehe»"
+      },
+      "topShifts": [
+       {
+        "atMs": 595,
+        "value": 0.0001,
+        "moved": [
+         "div.mx-auto.w-full.max-w-3xl > div.text-center.font-serif.italic > div.text-balance > span.-mx-[0.1em].rounded-[0.3em].px-[0.1em] «jarā» [16,509,343,29]→[16,509,343,29]"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "cls": {
+    "desktop": {
+     "median": 0.0001,
+     "runs": [
+      0.0001,
+      0.0001,
+      0
+     ],
+     "worst": [
+      {
+       "atMs": 75,
+       "value": 0.0001,
+       "moved": [
+        "(removed node) [664,362,112,154]→[664,362,113,154]"
+       ]
+      },
+      {
+       "atMs": 564,
+       "value": 0,
+       "moved": [
+        "div.mx-auto.w-full.max-w-3xl > div.text-center.font-serif.italic > div.text-balance > span.-mx-[0.1em].rounded-[0.3em].px-[0.1em] «jarā» [336,485,768,29]→[336,485,768,29]"
+       ]
+      }
+     ]
+    },
+    "phone": {
+     "median": 0.0001,
+     "runs": [
+      0.0001,
+      0.0001,
+      0.0001
+     ],
+     "worst": [
+      {
+       "atMs": 670,
+       "value": 0.0001,
+       "moved": [
+        "div.mx-auto.w-full.max-w-3xl > div.text-center.font-serif.italic > div.text-balance > span.-mx-[0.1em].rounded-[0.3em].px-[0.1em] «jarā» [16,509,343,29]→[16,509,343,29]"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "verse-cc": {
+   "route": "/verse/CC_ADI_01_001",
+   "weight": {
+    "view": "desktop",
+    "wallMs": 2329,
+    "fcp": 84,
+    "lcp": {
+     "t": 564,
+     "size": 116128,
+     "element": "article > div.mx-auto.w-full.max-w-3xl > section.mt-9 > p.text-pretty.font-serif.leading-[1.8] «vande — I offer respectful obeisances; gurūn — unto the spir»",
+     "tag": "p",
+     "url": ""
+    },
+    "cls": 0,
+    "marks": {
+     "shell": 138,
+     "h1": 427,
+     "ready": 427,
+     "lastBusy": 2323
+    },
+    "usableMs": 427,
+    "lastMutation": 822,
+    "longTasks": {
+     "count": 0,
+     "totalMs": 0,
+     "maxMs": 0,
+     "tbtMs": 0,
+     "lastEndMs": 0
+    },
+    "domContentLoaded": 55,
+    "loadEvent": 84,
+    "h1": "Cc. Ādi 1.1",
+    "textLength": 2876,
+    "domNodes": 746,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "byKind": {
+     "html": {
+      "requests": 1,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823
+     },
+     "js": {
+      "requests": 37,
+      "raw": 1136272,
+      "gzip": 379864,
+      "br": 356289
+     },
+     "css": {
+      "requests": 2,
+      "raw": 203582,
+      "gzip": 31956,
+      "br": 27883
+     },
+     "font": {
+      "requests": 10,
+      "raw": 452556,
+      "gzip": 452556,
+      "br": 452556
+     },
+     "serviceWorker": {
+      "requests": 31,
+      "raw": 3440061,
+      "gzip": 673248,
+      "br": 582656
+     },
+     "json": {
+      "requests": 11,
+      "raw": 3275497,
+      "gzip": 566993,
+      "br": 478564
+     }
+    },
+    "total": {
+     "requests": 61,
+     "raw": 5072855,
+     "gzip": 1433453,
+     "br": 1317115
+    },
+    "unique": {
+     "requests": 61,
+     "raw": 5072855,
+     "gzip": 1433453,
+     "br": 1317115
+    },
+    "repeated": [],
+    "serviceWorkerRequests": 31,
+    "files": [
+     {
+      "path": "/verse/CC_ADI_01_001",
+      "kind": "html",
+      "status": 200,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823,
+      "wire": 4948
+     },
+     {
+      "path": "/assets/index-B-QpnavZ.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 418225,
+      "gzip": 132364,
+      "br": 125493,
+      "wire": 418225
+     },
+     {
+      "path": "/assets/index-Cy_EVwRi.css",
+      "kind": "css",
+      "status": 200,
+      "raw": 201185,
+      "gzip": 31566,
+      "br": 27555,
+      "wire": 201185
+     },
+     {
+      "path": "/assets/Site-iXvCv6bD.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 545850,
+      "gzip": 180729,
+      "br": 167391,
+      "wire": 545850
+     },
+     {
+      "path": "/assets/store-B4coJ7Ot.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 3994,
+      "gzip": 1722,
+      "br": 1628,
+      "wire": 3994
+     },
+     {
+      "path": "/assets/sync-DtO6jjtz.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 4000,
+      "gzip": 1778,
+      "br": 1688,
+      "wire": 4000
+     },
+     {
+      "path": "/assets/progress-BA0hm5ey.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 1013,
+      "gzip": 588,
+      "br": 545,
+      "wire": 1013
+     },
+     {
+      "path": "/assets/Site-ikT8SLmZ.css",
+      "kind": "css",
+      "status": 200,
+      "raw": 2397,
+      "gzip": 390,
+      "br": 328,
+      "wire": 2397
+     },
+     {
+      "path": "/assets/fraunces-latin-wght-normal-ukD16Tqj.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 36620,
+      "gzip": 36620,
+      "br": 36620,
+      "wire": 36620
+     },
+     {
+      "path": "/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 48256,
+      "gzip": 48256,
+      "br": 48256,
+      "wire": 48256
+     },
+     {
+      "path": "/assets/fraunces-latin-ext-wght-normal-Ca2vKHc0.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 33584,
+      "gzip": 33584,
+      "br": 33584,
+      "wire": 33584
+     },
+     {
+      "path": "/assets/VersePage-1oKkARR2.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 37637,
+      "gzip": 12054,
+      "br": 11628,
+      "wire": 37637
+     },
+     {
+      "path": "/assets/book-open-text-B28Nx7ZU.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 481,
+      "gzip": 290,
+      "br": 264,
+      "wire": 481
+     },
+     {
+      "path": "/assets/focus-C5uOQWkI.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 368,
+      "gzip": 250,
+      "br": 217,
+      "wire": 368
+     },
+     {
+      "path": "/assets/BookmarkButton-Dji0Wd4h.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 3717,
+      "gzip": 1652,
+      "br": 1539,
+      "wire": 3717
+     },
+     {
+      "path": "/assets/bits-Cz7kKMp2.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 8453,
+      "gzip": 2907,
+      "br": 2731,
+      "wire": 8453
+     },
+     {
+      "path": "/assets/copy-D0C8EEW5.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 266,
+      "gzip": 229,
+      "br": 205,
+      "wire": 266
+     },
+     {
+      "path": "/assets/file-braces-D0h6Qprh.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 521,
+      "gzip": 301,
+      "br": 276,
+      "wire": 521
+     },
+     {
+      "path": "/assets/minus-DJxJW9FU.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 147,
+      "gzip": 147,
+      "br": 147,
+      "wire": 147
+     },
+     {
+      "path": "/assets/plus-DtSen6SB.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 183,
+      "gzip": 168,
+      "br": 146,
+      "wire": 183
+     },
+     {
+      "path": "/assets/VerseLayers-Ct3w93vi.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 8347,
+      "gzip": 3206,
+      "br": 3041,
+      "wire": 8347
+     },
+     {
+      "path": "/assets/link-horizontal-B2-mI9wy.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 300,
+      "gzip": 243,
+      "br": 217,
+      "wire": 300
+     },
+     {
+      "path": "/assets/book-text-BItmJwuL.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 300,
+      "gzip": 230,
+      "br": 207,
+      "wire": 300
+     },
+     {
+      "path": "/assets/Guarded-CNFL6PTY.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 3083,
+      "gzip": 1342,
+      "br": 1273,
+      "wire": 3083
+     },
+     {
+      "path": "/assets/download-dyfP7Mg3.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 262,
+      "gzip": 214,
+      "br": 186,
+      "wire": 262
+     },
+     {
+      "path": "/assets/es-CDRYsJSZ.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 12841,
+      "gzip": 5069,
+      "br": 4825,
+      "wire": 12841
+     },
+     {
+      "path": "/assets/Guarded-BspGeYg4.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 30,
+      "gzip": 30,
+      "br": 30,
+      "wire": 30
+     },
+     {
+      "path": "/assets/sem-DF2gKhva.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 626,
+      "gzip": 388,
+      "br": 350,
+      "wire": 626
+     },
+     {
+      "path": "/assets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 50936,
+      "gzip": 50936,
+      "br": 50936,
+      "wire": 50936
+     },
+     {
+      "path": "/assets/source-serif-4-latin-ext-wght-normal-BVZ5su8S.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 42212,
+      "gzip": 42212,
+      "br": 42212,
+      "wire": 42212
+     },
+     {
+      "path": "/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 85068,
+      "gzip": 85068,
+      "br": 85068,
+      "wire": 85068
+     },
+     {
+      "path": "/assets/source-serif-4-latin-ext-wght-italic-B_cmBfNX.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 44420,
+      "gzip": 44420,
+      "br": 44420,
+      "wire": 44420
+     },
+     {
+      "path": "/assets/source-serif-4-latin-wght-italic-B-rCj6ir.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 51576,
+      "gzip": 51576,
+      "br": 51576,
+      "wire": 51576
+     },
+     {
+      "path": "/sw.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 8685,
+      "gzip": 3418,
+      "br": 3197,
+      "wire": 0
+     },
+     {
+      "path": "/",
+      "kind": "other",
+      "sw": true,
+      "status": 200,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823,
+      "wire": 4948
+     },
+     {
+      "path": "/manifest.webmanifest",
+      "kind": "other",
+      "sw": true,
+      "status": 200,
+      "raw": 1217,
+      "gzip": 480,
+      "br": 425,
+      "wire": 1217
+     },
+     {
+      "path": "/favicon.svg",
+      "kind": "image",
+      "sw": true,
+      "status": 200,
+      "raw": 1733,
+      "gzip": 644,
+      "br": 605,
+      "wire": 1733
+     },
+     {
+      "path": "/icons/icon-192.png",
+      "kind": "image",
+      "sw": true,
+      "status": 200,
+      "raw": 8162,
+      "gzip": 8162,
+      "br": 8162,
+      "wire": 8162
+     },
+     {
+      "path": "/assets/EmbedButton-C82qh11f.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 1980,
+      "gzip": 1077,
+      "br": 1026,
+      "wire": 1980
+     },
+     {
+      "path": "/index/verses/ch/CC_ADI_01.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 38708,
+      "gzip": 13127,
+      "br": 12741,
+      "wire": -198
+     },
+     {
+      "path": "/index/citecounts.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 27049,
+      "gzip": 5755,
+      "br": 5221,
+      "wire": -198
+     },
+     {
+      "path": "/assets/noto-serif-bengali-bengali-400-normal-C22Z11e4.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 58720,
+      "gzip": 58720,
+      "br": 58720,
+      "wire": -177
+     },
+     {
+      "path": "/index/verses/ch/CC_ADI_01.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 38708,
+      "gzip": 13127,
+      "br": 12741,
+      "wire": 38708
+     },
+     {
+      "path": "/assets/noto-serif-bengali-bengali-400-normal-C22Z11e4.woff2",
+      "kind": "font",
+      "sw": true,
+      "status": 200,
+      "raw": 58720,
+      "gzip": 58720,
+      "br": 58720,
+      "wire": 58720
+     },
+     {
+      "path": "/index/citecounts.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 27049,
+      "gzip": 5755,
+      "br": 5221,
+      "wire": 27049
+     },
+     {
+      "path": "/corpus/stage3/verses/CC/CC_ADI_01_001.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 3083,
+      "gzip": 1177,
+      "br": 1100,
+      "wire": -197
+     },
+     {
+      "path": "/corpus/stage3/verses/CC/CC_ADI_01_001.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 3083,
+      "gzip": 1177,
+      "br": 1100,
+      "wire": 3083
+     },
+     {
+      "path": "/assets/KnowledgePanel-ChmK61P7.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 7616,
+      "gzip": 2917,
+      "br": 2765,
+      "wire": 7616
+     },
+     {
+      "path": "/assets/kgview-HgwsTZYU.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 7327,
+      "gzip": 2928,
+      "br": 2738,
+      "wire": 7327
+     },
+     {
+      "path": "/assets/sections-bskM5y7G.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 17602,
+      "gzip": 4888,
+      "br": 4639,
+      "wire": 17602
+     },
+     {
+      "path": "/assets/list-checks-CmThNTMr.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 309,
+      "gzip": 207,
+      "br": 183,
+      "wire": 309
+     },
+     {
+      "path": "/assets/FamilyMark-DQHg_bBG.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 377,
+      "gzip": 293,
+      "br": 255,
+      "wire": 377
+     },
+     {
+      "path": "/assets/pipeline-DkIaupzO.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 7298,
+      "gzip": 2595,
+      "br": 2485,
+      "wire": 7298
+     },
+     {
+      "path": "/assets/file-check-corner-v-akf_xl.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 370,
+      "gzip": 267,
+      "br": 243,
+      "wire": 370
+     },
+     {
+      "path": "/assets/stage4-BlHlbAnu.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 8592,
+      "gzip": 4032,
+      "br": 3845,
+      "wire": 8592
+     },
+     {
+      "path": "/assets/parts-BkDONSi6.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 11767,
+      "gzip": 4540,
+      "br": 4337,
+      "wire": 11767
+     },
+     {
+      "path": "/assets/circle-check-CnHu_8Zx.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 240,
+      "gzip": 206,
+      "br": 183,
+      "wire": 240
+     },
+     {
+      "path": "/assets/RelatedVerses-AH9O4LPk.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 2961,
+      "gzip": 1420,
+      "br": 1322,
+      "wire": 2961
+     },
+     {
+      "path": "/assets/lib-BpUNj1n3.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 2429,
+      "gzip": 1231,
+      "br": 1164,
+      "wire": 2429
+     },
+     {
+      "path": "/assets/CloseInMeaning-B8OJ1rct.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 4455,
+      "gzip": 1978,
+      "br": 1866,
+      "wire": 4455
+     },
+     {
+      "path": "/assets/engine-JhIVk17B.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 12305,
+      "gzip": 5384,
+      "br": 5211,
+      "wire": 12305
+     },
+     {
+      "path": "/assets/KnowledgePanel-ChmK61P7.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 7616,
+      "gzip": 2917,
+      "br": 2765,
+      "wire": -196
+     },
+     {
+      "path": "/assets/kgview-HgwsTZYU.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 7327,
+      "gzip": 2928,
+      "br": 2738,
+      "wire": -196
+     },
+     {
+      "path": "/assets/sections-bskM5y7G.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 17602,
+      "gzip": 4888,
+      "br": 4639,
+      "wire": -197
+     },
+     {
+      "path": "/assets/list-checks-CmThNTMr.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 309,
+      "gzip": 207,
+      "br": 183,
+      "wire": -195
+     },
+     {
+      "path": "/assets/FamilyMark-DQHg_bBG.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 377,
+      "gzip": 293,
+      "br": 255,
+      "wire": -195
+     },
+     {
+      "path": "/assets/pipeline-DkIaupzO.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 7298,
+      "gzip": 2595,
+      "br": 2485,
+      "wire": -196
+     },
+     {
+      "path": "/assets/file-check-corner-v-akf_xl.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 370,
+      "gzip": 267,
+      "br": 243,
+      "wire": -195
+     },
+     {
+      "path": "/assets/stage4-BlHlbAnu.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 8592,
+      "gzip": 4032,
+      "br": 3845,
+      "wire": -196
+     },
+     {
+      "path": "/assets/parts-BkDONSi6.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 11767,
+      "gzip": 4540,
+      "br": 4337,
+      "wire": -197
+     },
+     {
+      "path": "/assets/circle-check-CnHu_8Zx.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 240,
+      "gzip": 206,
+      "br": 183,
+      "wire": -195
+     },
+     {
+      "path": "/assets/RelatedVerses-AH9O4LPk.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 2961,
+      "gzip": 1420,
+      "br": 1322,
+      "wire": -196
+     },
+     {
+      "path": "/assets/lib-BpUNj1n3.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 2429,
+      "gzip": 1231,
+      "br": 1164,
+      "wire": -196
+     },
+     {
+      "path": "/assets/CloseInMeaning-B8OJ1rct.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 4455,
+      "gzip": 1978,
+      "br": 1866,
+      "wire": -196
+     },
+     {
+      "path": "/assets/engine-JhIVk17B.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 12305,
+      "gzip": 5384,
+      "br": 5211,
+      "wire": -197
+     },
+     {
+      "path": "/index/xref/CC_ADI.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 13262,
+      "gzip": 1916,
+      "br": 1644,
+      "wire": -198
+     },
+     {
+      "path": "/index/lectures.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 1024088,
+      "gzip": 134643,
+      "br": 118446,
+      "wire": -200
+     },
+     {
+      "path": "/index/letters.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 2111615,
+      "gzip": 395130,
+      "br": 325072,
+      "wire": -200
+     },
+     {
+      "path": "/index/books.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 34237,
+      "gzip": 9242,
+      "br": 8864,
+      "wire": -198
+     },
+     {
+      "path": "/index/xref/CC_ADI.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 13262,
+      "gzip": 1916,
+      "br": 1644,
+      "wire": 13262
+     },
+     {
+      "path": "/index/lectures.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 1024088,
+      "gzip": 134643,
+      "br": 118446,
+      "wire": 1024088
+     },
+     {
+      "path": "/index/letters.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 2111615,
+      "gzip": 395130,
+      "br": 325072,
+      "wire": 2111615
+     },
+     {
+      "path": "/index/books.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 34237,
+      "gzip": 9242,
+      "br": 8864,
+      "wire": 34237
+     },
+     {
+      "path": "/assets/vani-iast-serif-italic-400-BG1c5J_w.woff2",
+      "kind": "font",
+      "sw": true,
+      "status": 200,
+      "raw": 1164,
+      "gzip": 1164,
+      "br": 1164,
+      "wire": 1164
+     },
+     {
+      "path": "/assets/vani-iast-serif-italic-400-BG1c5J_w.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 1164,
+      "gzip": 1164,
+      "br": 1164,
+      "wire": -176
+     },
+     {
+      "path": "/corpus/stage3/verses/CC/CC_ADI_01_002.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 2987,
+      "gzip": 1228,
+      "br": 1142,
+      "wire": -197
+     },
+     {
+      "path": "/corpus/stage3/verses/CC/CC_ADI_01_002.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 2987,
+      "gzip": 1228,
+      "br": 1142,
+      "wire": 2987
+     },
+     {
+      "path": "/index/stage4/detail/v/CC_ADI_01.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 16155,
+      "gzip": 3222,
+      "br": 2855,
+      "wire": -198
+     },
+     {
+      "path": "/index/related/CC_ADI.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 600,
+      "gzip": 250,
+      "br": 239,
+      "wire": -196
+     },
+     {
+      "path": "/index/stage4/detail/v/CC_ADI_01.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 16155,
+      "gzip": 3222,
+      "br": 2855,
+      "wire": 16155
+     },
+     {
+      "path": "/index/related/CC_ADI.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 600,
+      "gzip": 250,
+      "br": 239,
+      "wire": 600
+     },
+     {
+      "path": "/kg/unit/v/CC_ADI_01_001.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 3713,
+      "gzip": 1303,
+      "br": 1240,
+      "wire": 3713
+     }
+    ],
+    "fontsLoaded": [
+     "Inter Variable 100 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Inter Variable 100 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Source Serif 4 Variable 200 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Source Serif 4 Variable 200 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Source Serif 4 Variable 200 900 italic [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Source Serif 4 Variable 200 900 italic [U+0-FF, U+131, U+152-153, U+…]",
+     "Fraunces Variable 100 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Fraunces Variable 100 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Noto Serif Bengali 400 normal",
+     "Fraunces Variable 100 900 normal [U+100-24F, U+1E00-1E9F, U+1E…]",
+     "Vani IAST Serif 400 italic [U+1E40-1E41…]"
+    ],
+    "fontFacesDeclared": 43,
+    "images": 0,
+    "imagesWithoutDimensions": [],
+    "topShifts": []
+   },
+   "clsRuns": {
+    "desktop": [
+     {
+      "cls": 0,
+      "topShifts": []
+     },
+     {
+      "cls": 0.0001,
+      "lcp": {
+       "t": 552,
+       "element": "article > div.mx-auto.w-full.max-w-3xl > section.mt-9 > p.text-pretty.font-serif.leading-[1.8] «vande — I offer respectful obeisances; gurūn — unto the spir»"
+      },
+      "topShifts": [
+       {
+        "atMs": 73,
+        "value": 0.0001,
+        "moved": [
+         "div#root > div.grid.min-h-dvh.place-items-center > div.flex.flex-col.items-center «Vāṇī AtlasOpening the library…» [664,362,112,154]→[664,362,113,154]"
+        ]
+       }
+      ]
+     },
+     {
+      "cls": 0,
+      "lcp": {
+       "t": 560,
+       "element": "article > div.mx-auto.w-full.max-w-3xl > section.mt-9 > p.text-pretty.font-serif.leading-[1.8] «vande — I offer respectful obeisances; gurūn — unto the spir»"
+      },
+      "topShifts": [
+       {
+        "atMs": 86,
+        "value": 0,
+        "moved": [
+         "div#root > div.grid.min-h-dvh.place-items-center > div.flex.flex-col.items-center «Vāṇī AtlasOpening the library…» [664,362,112,154]→[664,362,112,154]"
+        ]
+       }
+      ]
+     }
+    ],
+    "phone": [
+     {
+      "cls": 0,
+      "lcp": {
+       "t": 532,
+       "element": "article > div.mx-auto.w-full.max-w-3xl > section.mt-9 > p.text-pretty.font-serif.leading-[1.8] «vande — I offer respectful obeisances; gurūn — unto the spir»"
+      },
+      "topShifts": []
+     },
+     {
+      "cls": 0,
+      "lcp": {
+       "t": 520,
+       "element": "article > div.mx-auto.w-full.max-w-3xl > section.mt-9 > p.text-pretty.font-serif.leading-[1.8] «vande — I offer respectful obeisances; gurūn — unto the spir»"
+      },
+      "topShifts": []
+     },
+     {
+      "cls": 0,
+      "lcp": {
+       "t": 532,
+       "element": "article > div.mx-auto.w-full.max-w-3xl > section.mt-9 > p.text-pretty.font-serif.leading-[1.8] «vande — I offer respectful obeisances; gurūn — unto the spir»"
+      },
+      "topShifts": []
+     }
+    ]
+   },
+   "cls": {
+    "desktop": {
+     "median": 0,
+     "runs": [
+      0,
+      0.0001,
+      0
+     ],
+     "worst": [
+      {
+       "atMs": 73,
+       "value": 0.0001,
+       "moved": [
+        "div#root > div.grid.min-h-dvh.place-items-center > div.flex.flex-col.items-center «Vāṇī AtlasOpening the library…» [664,362,112,154]→[664,362,113,154]"
+       ]
+      }
+     ]
+    },
+    "phone": {
+     "median": 0,
+     "runs": [
+      0,
+      0,
+      0
+     ],
+     "worst": []
+    }
+   }
+  },
+  "talks": {
+   "route": "/lectures",
+   "weight": {
+    "view": "desktop",
+    "wallMs": 2026,
+    "fcp": 64,
+    "lcp": {
+     "t": 552,
+     "size": 35721,
+     "element": "div#content.relative.min-w-0.flex-1 > main.mx-auto.w-full.px-4 > header.mb-8 > p.mt-3.max-w-3xl.text-pretty «Every recorded class, morning walk, room conversation, inter»",
+     "tag": "p",
+     "url": ""
+    },
+    "cls": 0,
+    "marks": {
+     "shell": 118,
+     "h1": 524,
+     "ready": 524,
+     "contentReady": 524
+    },
+    "usableMs": 524,
+    "lastMutation": 536,
+    "longTasks": {
+     "count": 1,
+     "totalMs": 87,
+     "maxMs": 87,
+     "tbtMs": 37,
+     "lastEndMs": 520
+    },
+    "domContentLoaded": 40,
+    "loadEvent": 73,
+    "h1": "Talks",
+    "textLength": 5303,
+    "domNodes": 1366,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "byKind": {
+     "html": {
+      "requests": 1,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823
+     },
+     "js": {
+      "requests": 17,
+      "raw": 1142727,
+      "gzip": 375508,
+      "br": 353135
+     },
+     "css": {
+      "requests": 2,
+      "raw": 203582,
+      "gzip": 31956,
+      "br": 27883
+     },
+     "font": {
+      "requests": 6,
+      "raw": 296676,
+      "gzip": 296676,
+      "br": 296676
+     },
+     "serviceWorker": {
+      "requests": 7,
+      "raw": 1169427,
+      "gzip": 191118,
+      "br": 172373
+     },
+     "json": {
+      "requests": 2,
+      "raw": 1144682,
+      "gzip": 176330,
+      "br": 158161
+     }
+    },
+    "total": {
+     "requests": 28,
+     "raw": 2792615,
+     "gzip": 882554,
+     "br": 837678
+    },
+    "unique": {
+     "requests": 28,
+     "raw": 2792615,
+     "gzip": 882554,
+     "br": 837678
+    },
+    "repeated": [],
+    "serviceWorkerRequests": 7,
+    "files": [
+     {
+      "path": "/lectures",
+      "kind": "html",
+      "status": 200,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823,
+      "wire": 4948
+     },
+     {
+      "path": "/assets/index-B-QpnavZ.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 418225,
+      "gzip": 132364,
+      "br": 125493,
+      "wire": 418225
+     },
+     {
+      "path": "/assets/index-Cy_EVwRi.css",
+      "kind": "css",
+      "status": 200,
+      "raw": 201185,
+      "gzip": 31566,
+      "br": 27555,
+      "wire": 201185
+     },
+     {
+      "path": "/assets/Site-iXvCv6bD.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 545850,
+      "gzip": 180729,
+      "br": 167391,
+      "wire": 545850
+     },
+     {
+      "path": "/assets/store-B4coJ7Ot.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 3994,
+      "gzip": 1722,
+      "br": 1628,
+      "wire": 3994
+     },
+     {
+      "path": "/assets/sync-DtO6jjtz.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 4000,
+      "gzip": 1778,
+      "br": 1688,
+      "wire": 4000
+     },
+     {
+      "path": "/assets/progress-BA0hm5ey.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 1013,
+      "gzip": 588,
+      "br": 545,
+      "wire": 1013
+     },
+     {
+      "path": "/assets/Site-ikT8SLmZ.css",
+      "kind": "css",
+      "status": 200,
+      "raw": 2397,
+      "gzip": 390,
+      "br": 328,
+      "wire": 2397
+     },
+     {
+      "path": "/assets/fraunces-latin-wght-normal-ukD16Tqj.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 36620,
+      "gzip": 36620,
+      "br": 36620,
+      "wire": 36620
+     },
+     {
+      "path": "/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 48256,
+      "gzip": 48256,
+      "br": 48256,
+      "wire": 48256
+     },
+     {
+      "path": "/assets/fraunces-latin-ext-wght-normal-Ca2vKHc0.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 33584,
+      "gzip": 33584,
+      "br": 33584,
+      "wire": 33584
+     },
+     {
+      "path": "/assets/LecturesPage-g2D_VjuB.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 27566,
+      "gzip": 8976,
+      "br": 8655,
+      "wire": 27566
+     },
+     {
+      "path": "/assets/esm-DyLaJGcU.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 39018,
+      "gzip": 11178,
+      "br": 11046,
+      "wire": 39018
+     },
+     {
+      "path": "/assets/arrow-down-wide-narrow-B0SVNo97.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 337,
+      "gzip": 235,
+      "br": 215,
+      "wire": 337
+     },
+     {
+      "path": "/assets/book-open-text-B28Nx7ZU.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 481,
+      "gzip": 290,
+      "br": 264,
+      "wire": 481
+     },
+     {
+      "path": "/assets/clock-ByDkZLiL.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 199,
+      "gzip": 184,
+      "br": 160,
+      "wire": 199
+     },
+     {
+      "path": "/assets/d3-scale-DTOo2b-H.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 29788,
+      "gzip": 10074,
+      "br": 9721,
+      "wire": 29788
+     },
+     {
+      "path": "/assets/d3-interpolate-BiwRMGDM.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 15632,
+      "gzip": 6401,
+      "br": 6163,
+      "wire": 15632
+     },
+     {
+      "path": "/assets/d3-shape-B-9Xu5n7.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 19919,
+      "gzip": 5090,
+      "br": 4875,
+      "wire": 19919
+     },
+     {
+      "path": "/assets/copy-D0C8EEW5.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 266,
+      "gzip": 229,
+      "br": 205,
+      "wire": 266
+     },
+     {
+      "path": "/assets/stage4-BlHlbAnu.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 8592,
+      "gzip": 4032,
+      "br": 3845,
+      "wire": 8592
+     },
+     {
+      "path": "/assets/parts-DuJxeea5.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 17973,
+      "gzip": 7090,
+      "br": 6852,
+      "wire": 17973
+     },
+     {
+      "path": "/assets/lib-DP71_E-r.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 9874,
+      "gzip": 4548,
+      "br": 4389,
+      "wire": 9874
+     },
+     {
+      "path": "/assets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 50936,
+      "gzip": 50936,
+      "br": 50936,
+      "wire": 50936
+     },
+     {
+      "path": "/assets/source-serif-4-latin-ext-wght-normal-BVZ5su8S.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 42212,
+      "gzip": 42212,
+      "br": 42212,
+      "wire": 42212
+     },
+     {
+      "path": "/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 85068,
+      "gzip": 85068,
+      "br": 85068,
+      "wire": 85068
+     },
+     {
+      "path": "/sw.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 8685,
+      "gzip": 3418,
+      "br": 3197,
+      "wire": 0
+     },
+     {
+      "path": "/",
+      "kind": "other",
+      "sw": true,
+      "status": 200,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823,
+      "wire": 4948
+     },
+     {
+      "path": "/manifest.webmanifest",
+      "kind": "other",
+      "sw": true,
+      "status": 200,
+      "raw": 1217,
+      "gzip": 480,
+      "br": 425,
+      "wire": 1217
+     },
+     {
+      "path": "/favicon.svg",
+      "kind": "image",
+      "sw": true,
+      "status": 200,
+      "raw": 1733,
+      "gzip": 644,
+      "br": 605,
+      "wire": 1733
+     },
+     {
+      "path": "/icons/icon-192.png",
+      "kind": "image",
+      "sw": true,
+      "status": 200,
+      "raw": 8162,
+      "gzip": 8162,
+      "br": 8162,
+      "wire": 8162
+     },
+     {
+      "path": "/index/lectures.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 1024088,
+      "gzip": 134643,
+      "br": 118446,
+      "wire": -200
+     },
+     {
+      "path": "/index/lectures.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 1024088,
+      "gzip": 134643,
+      "br": 118446,
+      "wire": 1024088
+     },
+     {
+      "path": "/index/stage4/summary.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 120594,
+      "gzip": 41687,
+      "br": 39715,
+      "wire": -199
+     },
+     {
+      "path": "/index/stage4/summary.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 120594,
+      "gzip": 41687,
+      "br": 39715,
+      "wire": 120594
+     }
+    ],
+    "fontsLoaded": [
+     "Inter Variable 100 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Inter Variable 100 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Source Serif 4 Variable 200 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Source Serif 4 Variable 200 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Fraunces Variable 100 900 normal [U+100-2BA, U+2BD-2C5, U+2C7-…]",
+     "Fraunces Variable 100 900 normal [U+0-FF, U+131, U+152-153, U+…]",
+     "Fraunces Variable 100 900 normal [U+100-24F, U+1E00-1E9F, U+1E…]"
+    ],
+    "fontFacesDeclared": 43,
+    "images": 0,
+    "imagesWithoutDimensions": [],
+    "topShifts": []
+   },
+   "clsRuns": {
+    "desktop": [
+     {
+      "cls": 0,
+      "topShifts": []
+     },
+     {
+      "cls": 0.0001,
+      "lcp": {
+       "t": 576,
+       "element": "div#content.relative.min-w-0.flex-1 > main.mx-auto.w-full.px-4 > header.mb-8 > p.mt-3.max-w-3xl.text-pretty «Every recorded class, morning walk, room conversation, inter»"
+      },
+      "topShifts": [
+       {
+        "atMs": 84,
+        "value": 0.0001,
+        "moved": [
+         "div#root > div.grid.min-h-dvh.place-items-center > div.flex.flex-col.items-center «Vāṇī AtlasOpening the library…» [664,362,112,154]→[664,362,113,154]"
+        ]
+       }
+      ]
+     },
+     {
+      "cls": 0.0001,
+      "lcp": {
+       "t": 592,
+       "element": "div#content.relative.min-w-0.flex-1 > main.mx-auto.w-full.px-4 > header.mb-8 > p.mt-3.max-w-3xl.text-pretty «Every recorded class, morning walk, room conversation, inter»"
+      },
+      "topShifts": [
+       {
+        "atMs": 78,
+        "value": 0.0001,
+        "moved": [
+         "(removed node) [664,362,112,154]→[664,362,113,154]"
+        ]
+       }
+      ]
+     }
+    ],
+    "phone": [
+     {
+      "cls": 0,
+      "lcp": {
+       "t": 556,
+       "element": "div#content.relative.min-w-0.flex-1 > main.mx-auto.w-full.px-4 > header.mb-8 > p.mt-3.max-w-3xl.text-pretty «Every recorded class, morning walk, room conversation, inter»"
+      },
+      "topShifts": []
+     },
+     {
+      "cls": 0,
+      "lcp": {
+       "t": 548,
+       "element": "div#content.relative.min-w-0.flex-1 > main.mx-auto.w-full.px-4 > header.mb-8 > p.mt-3.max-w-3xl.text-pretty «Every recorded class, morning walk, room conversation, inter»"
+      },
+      "topShifts": []
+     },
+     {
+      "cls": 0,
+      "lcp": {
+       "t": 552,
+       "element": "div#content.relative.min-w-0.flex-1 > main.mx-auto.w-full.px-4 > header.mb-8 > p.mt-3.max-w-3xl.text-pretty «Every recorded class, morning walk, room conversation, inter»"
+      },
+      "topShifts": []
+     }
+    ]
+   },
+   "cls": {
+    "desktop": {
+     "median": 0.0001,
+     "runs": [
+      0,
+      0.0001,
+      0.0001
+     ],
+     "worst": [
+      {
+       "atMs": 84,
+       "value": 0.0001,
+       "moved": [
+        "div#root > div.grid.min-h-dvh.place-items-center > div.flex.flex-col.items-center «Vāṇī AtlasOpening the library…» [664,362,112,154]→[664,362,113,154]"
+       ]
+      }
+     ]
+    },
+    "phone": {
+     "median": 0,
+     "runs": [
+      0,
+      0,
+      0
+     ],
+     "worst": []
+    }
+   }
+  },
+  "talk-long": {
+   "route": "/lectures/770111_CONV_INDIA",
+   "weight": {
+    "view": "desktop",
+    "wallMs": 2382,
+    "fcp": 80,
+    "lcp": {
+     "t": 776,
+     "size": 46374,
+     "element": "main.mx-auto.w-full.px-4 > header.mb-8 > div.flex.flex-wrap.items-end > h1.font-display.text-3xl.sm:text-5xl «Conversation on Train to Allahabad»",
+     "tag": "h1",
+     "url": ""
+    },
+    "cls": 0.0001,
+    "marks": {
+     "shell": 138,
+     "h1": 729,
+     "ready": 729,
+     "lastBusy": 2382
+    },
+    "usableMs": 729,
+    "lastMutation": 879,
+    "longTasks": {
+     "count": 3,
+     "totalMs": 312,
+     "maxMs": 181,
+     "tbtMs": 162,
+     "lastEndMs": 812
+    },
+    "domContentLoaded": 48,
+    "loadEvent": 63,
+    "h1": "Conversation on Train to Allahabad",
+    "textLength": 129495,
+    "domNodes": 6911,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "byKind": {
+     "html": {
+      "requests": 1,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823
+     },
+     "js": {
+      "requests": 34,
+      "raw": 1170371,
+      "gzip": 390179,
+      "br": 366800
+     },
+     "css": {
+      "requests": 2,
+      "raw": 203582,
+      "gzip": 31956,
+      "br": 27883
+     },
+     "font": {
+      "requests": 9,
+      "raw": 393836,
+      "gzip": 393836,
+      "br": 393836
+     },
+     "serviceWorker": {
+      "requests": 25,
+      "raw": 2978523,
+      "gzip": 532806,
+      "br": 452419
+     },
+     "json": {
+      "requests": 5,
+      "raw": 2778360,
+      "gzip": 390623,
+      "br": 312297
+     }
+    },
+    "total": {
+     "requests": 51,
+     "raw": 4551097,
+     "gzip": 1208678,
+     "br": 1102639
+    },
+    "unique": {
+     "requests": 51,
+     "raw": 4551097,
+     "gzip": 1208678,
+     "br": 1102639
+    },
+    "repeated": [],
+    "serviceWorkerRequests": 25,
+    "files": [
+     {
+      "path": "/lectures/770111_CONV_INDIA",
+      "kind": "html",
+      "status": 200,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823,
+      "wire": 4948
+     },
+     {
+      "path": "/assets/index-B-QpnavZ.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 418225,
+      "gzip": 132364,
+      "br": 125493,
+      "wire": 418225
+     },
+     {
+      "path": "/assets/index-Cy_EVwRi.css",
+      "kind": "css",
+      "status": 200,
+      "raw": 201185,
+      "gzip": 31566,
+      "br": 27555,
+      "wire": 201185
+     },
+     {
+      "path": "/assets/Site-iXvCv6bD.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 545850,
+      "gzip": 180729,
+      "br": 167391,
+      "wire": 545850
+     },
+     {
+      "path": "/assets/store-B4coJ7Ot.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 3994,
+      "gzip": 1722,
+      "br": 1628,
+      "wire": 3994
+     },
+     {
+      "path": "/assets/sync-DtO6jjtz.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 4000,
+      "gzip": 1778,
+      "br": 1688,
+      "wire": 4000
+     },
+     {
+      "path": "/assets/progress-BA0hm5ey.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 1013,
+      "gzip": 588,
+      "br": 545,
+      "wire": 1013
+     },
+     {
+      "path": "/assets/Site-ikT8SLmZ.css",
+      "kind": "css",
+      "status": 200,
+      "raw": 2397,
+      "gzip": 390,
+      "br": 328,
+      "wire": 2397
+     },
+     {
+      "path": "/assets/fraunces-latin-wght-normal-ukD16Tqj.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 36620,
+      "gzip": 36620,
+      "br": 36620,
+      "wire": 36620
+     },
+     {
+      "path": "/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 48256,
+      "gzip": 48256,
+      "br": 48256,
+      "wire": 48256
+     },
+     {
+      "path": "/assets/fraunces-latin-ext-wght-normal-Ca2vKHc0.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 33584,
+      "gzip": 33584,
+      "br": 33584,
+      "wire": 33584
+     },
+     {
+      "path": "/assets/LecturePage-dHerMhxk.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 33224,
+      "gzip": 10883,
+      "br": 10571,
+      "wire": 33224
+     },
+     {
+      "path": "/assets/book-open-text-B28Nx7ZU.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 481,
+      "gzip": 290,
+      "br": 264,
+      "wire": 481
+     },
+     {
+      "path": "/assets/chevron-up-G4nJBqrc.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 158,
+      "gzip": 158,
+      "br": 135,
+      "wire": 158
+     },
+     {
+      "path": "/assets/clock-ByDkZLiL.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 199,
+      "gzip": 184,
+      "br": 160,
+      "wire": 199
+     },
+     {
+      "path": "/assets/copy-D0C8EEW5.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 266,
+      "gzip": 229,
+      "br": 205,
+      "wire": 266
+     },
+     {
+      "path": "/assets/minus-DJxJW9FU.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 147,
+      "gzip": 147,
+      "br": 147,
+      "wire": 147
+     },
+     {
+      "path": "/assets/plus-DtSen6SB.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 183,
+      "gzip": 168,
+      "br": 146,
+      "wire": 183
+     },
+     {
+      "path": "/assets/BookmarkButton-Dji0Wd4h.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 3717,
+      "gzip": 1652,
+      "br": 1539,
+      "wire": 3717
+     },
+     {
+      "path": "/assets/Guarded-CNFL6PTY.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 3083,
+      "gzip": 1342,
+      "br": 1273,
+      "wire": 3083
+     },
+     {
+      "path": "/assets/sem-DF2gKhva.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 626,
+      "gzip": 388,
+      "br": 350,
+      "wire": 626
+     },
+     {
+      "path": "/assets/parts-DuJxeea5.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 17973,
+      "gzip": 7090,
+      "br": 6852,
+      "wire": 17973
+     },
+     {
+      "path": "/assets/esm-DyLaJGcU.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 39018,
+      "gzip": 11178,
+      "br": 11046,
+      "wire": 39018
+     },
+     {
+      "path": "/assets/Transcript-DwE3WrNE.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 7531,
+      "gzip": 2956,
+      "br": 2776,
+      "wire": 7531
+     },
+     {
+      "path": "/assets/link-horizontal-B2-mI9wy.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 300,
+      "gzip": 243,
+      "br": 217,
+      "wire": 300
+     },
+     {
+      "path": "/assets/message-circle-CpUu__xn.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 271,
+      "gzip": 230,
+      "br": 209,
+      "wire": 271
+     },
+     {
+      "path": "/assets/lib-DP71_E-r.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 9874,
+      "gzip": 4548,
+      "br": 4389,
+      "wire": 9874
+     },
+     {
+      "path": "/assets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 50936,
+      "gzip": 50936,
+      "br": 50936,
+      "wire": 50936
+     },
+     {
+      "path": "/assets/source-serif-4-latin-ext-wght-normal-BVZ5su8S.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 42212,
+      "gzip": 42212,
+      "br": 42212,
+      "wire": 42212
+     },
+     {
+      "path": "/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "kind": "font",
+      "status": 200,
+      "raw": 85068,
+      "gzip": 85068,
+      "br": 85068,
+      "wire": 85068
+     },
+     {
+      "path": "/sw.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 8685,
+      "gzip": 3418,
+      "br": 3197,
+      "wire": 0
+     },
+     {
+      "path": "/",
+      "kind": "other",
+      "sw": true,
+      "status": 200,
+      "raw": 4948,
+      "gzip": 2084,
+      "br": 1823,
+      "wire": 4948
+     },
+     {
+      "path": "/manifest.webmanifest",
+      "kind": "other",
+      "sw": true,
+      "status": 200,
+      "raw": 1217,
+      "gzip": 480,
+      "br": 425,
+      "wire": 1217
+     },
+     {
+      "path": "/favicon.svg",
+      "kind": "image",
+      "sw": true,
+      "status": 200,
+      "raw": 1733,
+      "gzip": 644,
+      "br": 605,
+      "wire": 1733
+     },
+     {
+      "path": "/icons/icon-192.png",
+      "kind": "image",
+      "sw": true,
+      "status": 200,
+      "raw": 8162,
+      "gzip": 8162,
+      "br": 8162,
+      "wire": 8162
+     },
+     {
+      "path": "/assets/EmbedButton-C82qh11f.js",
+      "kind": "js",
+      "status": 200,
+      "raw": 1980,
+      "gzip": 1077,
+      "br": 1026,
+      "wire": 1980
+     },
+     {
+      "path": "/index/lectures.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 1024088,
+      "gzip": 134643,
+      "br": 118446,
+      "wire": -200
+     },
+     {
+      "path": "/corpus/stage3/lectures/CONV_v2/770111_CONV_INDIA.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 984757,
+      "gzip": 114049,
+      "br": 64359,
+      "wire": -199
+     },
+     {
+      "path": "/index/days.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 440275,
+      "gzip": 76094,
+      "br": 66372,
+      "wire": -199
+     },
+     {
+      "path": "/index/people.json",
+      "kind": "json",
+      "status": 200,
+      "raw": 259192,
+      "gzip": 49995,
+      "br": 47829,
+      "wire": -199
+     },
+     {
+      "path": "/index/lectures.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 1024088,
+      "gzip": 134643,
+      "br": 118446,
+      "wire": 1024088
+     },
+     {
+      "path": "/corpus/stage3/lectures/CONV_v2/770111_CONV_INDIA.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 984757,
+      "gzip": 114049,
+      "br": 64359,
+      "wire": 984757
+     },
+     {
+      "path": "/index/days.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 440275,
+      "gzip": 76094,
+      "br": 66372,
+      "wire": 440275
+     },
+     {
+      "path": "/index/people.json",
+      "kind": "json",
+      "sw": true,
+      "status": 200,
+      "raw": 259192,
+      "gzip": 49995,
+      "br": 47829,
+      "wire": 259192
+     },
+     {
+      "path": "/assets/KnowledgePanel-ChmK61P7.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 7616,
+      "gzip": 2917,
+      "br": 2765,
+      "wire": 7616
+     },
+     {
+      "path": "/assets/kgview-HgwsTZYU.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 7327,
+      "gzip": 2928,
+      "br": 2738,
+      "wire": 7327
+     },
+     {
+      "path": "/assets/sections-bskM5y7G.js",
+      "kind": "js",
+      "sw": true,
+      "status": 200,
+      "raw": 17602,
+      "gzip": 4888,
+      "br": 4639,
+      "wire": 17602
+     },
+     {
+      "path": "/assets
+… (cut by the reviewer: the file had 491520 bytes)

@@ -22,7 +22,7 @@ part: 2.3, 9.3, 14.8, 15.5, 6.4, 3.2, 6.2), `S/connections/A2a.jsonl` (3 routes)
 | Knowledge bar and stage 4 line on talk pages (also on second files) | `scripts/talk_kg.cjs`, `scripts/final_checks.cjs b` | `talk/KG_*.png`, `final-new/` |
 | Stored reading position against a segment link | `scripts/resume.cjs`, `resume2.cjs`, `resume3.cjs` (both builds) | `final-new/resume2.json`, `resume3.json` |
 | "Close in meaning" (new build): label, note, 8 items, where 8 links land, layout shift, phone, focus, talks without a transcript | `scripts/cim.cjs` | `cim/cim.json`, `cim/*.png` |
-| `/qa`: totals and bars against the index, filters, search, empty state, sort, paging, More / Less, random, lens, deep links, reload, 5 cards followed into their talk and compared with the stage 3 file, keyboard | `scripts/qa_checks.cjs` (new build) | `qa-new/desktop/` |
+| `/qa`: totals and bars against the index, filters, search, empty state, sort, paging, More / Less, random, lens, deep links, reload, 5 cards followed into their talk and compared with the stage 3 file, keyboard | `scripts/qa_checks.cjs` (new build, 1440 and 375 px; phone: 30 pass, 5 fail = known findings) | `qa-new/desktop/`, `qa-new/phone/` |
 | Layout shift with the moving elements named, fresh context per run | `scripts/cls.cjs`, `scripts/short_trace.cjs` | `cls/*.json` (old), `cls-new/*.json` (new) |
 | The whole Q&A index (14,551 items) against the stage 3 transcripts | `scripts/qa_fidelity.py`, `qa_fidelity2.py` and later python passes | `qa_fidelity*.json`, `qa_readings_ids.json`, `qa_long_turn_ends.json`, `qa_missed_estimate.json`, `stage3_inner_marks.json` |
 | Scripture references in all 3,854 transcripts with the page's own patterns | `scripts/cite_count.cjs` | `cite_count.json` |

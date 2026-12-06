@@ -78,7 +78,7 @@
 | `/knowledge/stories/:shard` | — | — | — | — | — | — | /knowledge/browse, /knowledge/domain/:slug, /knowledge/stories, /knowledge/stories/:shard | 2 / 3 | — | — | — |
 | `/songs` | yes | yes | — | yes | — | yes | /songs/:id, /songs/authors/:id, /songs/books/:id | 1 / 1 | yes | 13.2-browse | yes |
 | `/songs/books/:id` | — | — | — | — | — | — | /songs, /songs/:id | 2 / 2 | — | 13.2-browse | yes |
-| `/songs/authors/:id` | — | — | — | — | — | — | /songs, /songs/:id | (2) / 2 | — | 13.2-browse | yes |
+| `/songs/authors/:id` | — | — | — | — | — | — | /songs, /songs/:id | (3) / 2 | — | 13.2-browse | yes |
 | `/songs/:id` | — | — | — | yes | — | yes | /pipeline/:collection, /search, /songs, /songs/:id, /songs/authors/:id, /songs/books/:id, /stage4/:kind/:id | 3 / 1 | yes | 13.3-singalong, 13.3-stanza, 13.5-palette-song | yes |
 | `/pipeline` | yes | yes | — | yes | — | yes | /knowledge/review, /pipeline/:collection, /stage4/:kind/:id | 1 / 1 | yes | 15.3-coverage | yes |
 | `/pipeline/:collection` | — | — | — | — | — | — | /lectures, /letters, /people/:slug, /pipeline, /pipeline/:collection, /stage4/:kind/:id | 2 / 2 | yes | 15.3-coverage | yes |

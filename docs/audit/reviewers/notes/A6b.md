@@ -19,6 +19,7 @@ All scripts are read-only against the repositories and write only next to themse
 | `check_links_special.py` | every stage 4 file whose name has a dot or a diacritic (4,017) through the app address | `python3 -B check_links_special.py` | `links_special_report.json` |
 | `pages.cjs` | Playwright, 1440 × 900, dark, one page at a time: 350 pages `/stage4/:kind/:id` (200 random + 30 odd per collection): status badge against the tables, notice, parts, link to the text, the text page, Back | `nice -n 10 timeout 3300 node pages.cjs --shots` (resumes) | `pages_result.jsonl`, `pages.log`, `shots/` ; summary `python3 -B summarize_pages.py` → `pages_summary.json` |
 | `pipeline_figures.cjs` | reads the figures off `/pipeline`, `/pipeline/<collection>`, home and a few verse pages | `nice -n 10 timeout 900 node pipeline_figures.cjs` | `pipeline_text/*.txt`, `shots/*.png`, `pipeline_figures.log` |
+| `retest_card.cjs` | retry with a long wait: the line "Knowledge file: …" on a letter and a talk page, reviewed build and newest build | `nice -n 10 timeout 200 node retest_card.cjs` | `retest_card.json`; also `retest1-4.jsonl` (pages.cjs `--only`) |
 | `check_verse_text.py`, `check_stage3_translation.py` | does each verse's knowledge file belong to that verse: translation and IAST of all 20,301 pairs | `nice -n 10 python3 -B check_verse_text.py` (3 min) | `verse_text_report.json`, `stage3_translation_oddities.json`, `stage3_translation_patterns.json` |
 | `check_build_state.py` | recomputes the builder keys of `public/index/build_state.json` | `python3 -B check_build_state.py` | prints |
 | project script | `PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=E/pycache python3 -B scripts/verify_mirror.py --jobs 2` (run in the repository; `-B` so that no `scripts/__pycache__` appears — checked afterwards: none) | | `verify_mirror.log` |
@@ -30,7 +31,7 @@ All scripts are read-only against the repositories and write only next to themse
 |---|---|---|
 | R1 width | pass | knowledge-file pages are wide like `/pipeline` (`shots/stage4_*.png`); no side scroll on any of 350 pages (`pages_summary.json` → `side_scroll: []`) |
 | R2 colour | n.a. | not judged by script; A6a and A9d judge the coverage pages |
-| R3/R4 headings | fail (small) | h1 comes through `PageHeader`, but 30 of 350 knowledge-file pages name the text differently from its reading page, three with the raw id as h1 (`BG_FOREWORD_DIMOCK`) — A6b-12 |
+| R3/R4 headings | fail (small) | h1 comes through `PageHeader`, but 30 of 350 knowledge-file pages name the text differently from its reading page — three with the raw id as h1 (`BG_FOREWORD_DIMOCK`), two joined verses without their range, 'Īśo 0' — A6b-12 (`pages_summary.json`) |
 | R5 cards | n.a. | not judged |
 | R6 buttons | n.a. | not judged |
 | R7 selected state | n.a. | not judged |
@@ -116,5 +117,90 @@ in 286); `public/kg` 214,381,167 bytes in 31,490 files; `public/pagefind` 101,31
 4. A6b-14 — say on the coverage page what the source holds that is not mirrored, for both stages.
 5. A6b-17 — per-file provenance (SHA-256, source commit) on the knowledge-file page.
 
+## On the screen (1440 px, dark; `E/pipeline_text/*.txt`, `E/shots/pipeline*.png`)
+`/pipeline` reads: "31,095 of the 32,705 texts have theirs; 1,591 are waiting" · 95.1 % · knowledge files 50,933,
+"5.56 GB in all" · waiting 1,591 = "44 letters · 1,547 songs" · not planned 19 · verses "all 20,301" · talks "all 3,854
+(23,773 segments)" · books "all 402 (1,145 parts)" · letters "44 in all, all between November 1974 and May 1975"
+(3, 30, 1, 10 by month) · per collection: parts found 20,301 / 23,773 / 6,538 / 1,145 / 0, stage 4 files 20,301 /
+22,949 / 6,538 / 1,145 / 0 · "50,932 of 50,933 files are flagged as requiring review; 0 are marked ready for the
+canonical graph" · "40,650 ready for staging · 35,923 ask for senior review" · quarantined 19, unexpected names 1,
+id disagreements 2, alias twins 138, empty files 81, lacking sections 131 · 3,307 self-named models.
+`/pipeline/letters?st=missing`: "6,538 of the 6,582 letters … 44 are waiting", 99.3 %, 718.0 MB, "44 of 6,582
+letters". Every one of these figures equals the recount from the files. The AI notice stands on every page.
+
+## The 44 letters that wait for their knowledge file
+None has a file in the source at `4dae31fe7d87` nor at the head `6559a3b51`; the only paths in the source tree that
+contain these ids are their 44 stage 3 files. On screen they read "Waiting" (6 of them were opened: all "Waiting", and
+the letter page of one says "Knowledge file: not extracted yet").
+
+`LTR_19741126_ATTORNEY_GENERAL_S_DEPAR_001`
+`LTR_19741128_GOPALA_KRSNA_001`
+`LTR_19741128_JAYATIRTHA_001`
+`LTR_19741202_JAYADVAITA_001`
+`LTR_19741202_SUDAMA_001`
+`LTR_19741203_MADHAVANANDA_001`
+`LTR_19741203_RAMESVARA_001`
+`LTR_19741204_MADHUDVISA_001`
+`LTR_19741204_MADHUDVISA_002`
+`LTR_19741208_AMEYATMA_001`
+`LTR_19741208_HANSADUTTA_001`
+`LTR_19741208_RADHAVALLABHA_001`
+`LTR_19741210_NAVAYOGENDRA_001`
+`LTR_19741212_GOPIJANAVALLABHA_001`
+`LTR_19741212_SAURABHA_001`
+`LTR_19741215_BHAKTA_MARK_001`
+`LTR_19741216_BHAKTA_LANCE_001`
+`LTR_19741216_RSABHADEVA_001`
+`LTR_19741216_S_K_ROY_001`
+`LTR_19741217_SRI_MOHAN_MAZUMDAR_001`
+`LTR_19741219_VIPINI_001`
+`LTR_19741221_HRDAYANANDA_001`
+`LTR_19741223_DR_GHOSH_001`
+`LTR_19741223_SRI_RAGHAVA_CHARYULU_001`
+`LTR_19741225_YADUBARA_001`
+`LTR_19741227_HRDAYANANDA_001`
+`LTR_19741227_PARVATI_001`
+`LTR_19741228_JAGADISA_001`
+`LTR_19741228_UDDHVARETA_001`
+`LTR_19741229_MANDAKINI_001`
+`LTR_19741230_AGENT_OF_CENTRAL_BANK_OF_001`
+`LTR_19741231_GURUKRPA_001`
+`LTR_19741231_PANCADRAVIDA_001`
+`LTR_19750101_MR_S_T_ASNANI_001`
+`LTR_19750502_MAHAMSA_001`
+`LTR_19750504_AKSAYANANDA_DHANANJAYA_001`
+`LTR_19750507_DR_CHANNA_REDDY_001`
+`LTR_19750509_PAVANADEVA_001`
+`LTR_19750510_AKSAYANANDA_DHANANJAYA_001`
+`LTR_19750510_PRANAVA_001`
+`LTR_19750511_DINESH_CANDRA_SARKAR_001`
+`LTR_19750511_JAMUNA_001`
+`LTR_19750511_MR_PUNJA_001`
+`LTR_19750511_SWAMI_SACHCHIDANAND_BHAR_001`
+
 ## Retries and open points
-(filled in at the end of the run)
+- `/stage4/l/760706_CONV_WASHINGTON_D.C._B` → "Read the talk": in the long run the talk page was sampled while it
+  still said "Loading transcript…" (the machine was at load 35). Tried again three times (click path on the reviewed
+  build and on the newest build `:4931`, and a direct load): the talk opens with its title, 52,373 characters and the
+  knowledge-file line each time. Timing of my script, not a defect.
+- `/letters/LTR_19671128_NANDARANI_001`: the line "Knowledge file: extracted · 9 concepts · File and status" was not
+  yet there when sampled (once on each build); with a wait it is there on both builds (`retest_card.json`). Timing.
+- Four title pages of books (`NOD_TITLE`, `BBD_TITLE`, `EJOP_TITLE`, `EKC_TITLE`) were flagged by my own threshold
+  ("fewer than 400 characters"): their text is the title only, in stage 3 too. Not defects.
+- Seen once, not reproduced, outside my area: on `/letters/LTR_19751121_SVARUPA_DAMODARA_001`, after going Back
+  quickly, the console logged "Vāṇī Atlas caught the following error during render TypeError: Cannot read properties
+  of undefined (reading 'default')" with two chunk requests aborted (`recipients-*.js`, `useQueries-*.js`); the page
+  itself was right. Entry in `pages_result.jsonl`. Not written as a finding (one sighting in 350).
+- A first version of finding A6b-08 named `CC_MADHYA_16_244`; on reading the file that verse is sound (its purport
+  merely begins with the words of the translation). It was taken out; the ten verses now named were each read.
+
+## Overlaps with neighbours (not repeated, or cross-referenced)
+- Withdrawn as fully covered: A6b-06 (docs/KG_PIPELINE.md describes the digest before the last one: A5a-14,
+  A10c-15) and A6b-10 (the stage 4 sync history is on no screen: A6a-03, A10b-21). The ids are left unused.
+- Cross-referenced in the title: A6b-01 (A6a-08), A6b-05 (A10c-01), A6b-11 (A10c-16, A10d-18, O-08), A6b-15
+  (A10c-26, A6a-35). A6b-02 concerns rows 15.1, 15.2, 15.7 and 17.4, which no other reviewer judged.
+- Agreement with facts recorded by others: 378 stage 4 files carry a personal contact value in the field
+  `input_file_supplied_by` (A8b-02) — the mirror is byte-identical to the source, so the values came with the source;
+  my count is in `E/contact_field_count.txt` (numbers only, no value). Ten forewords by other people carry authority
+  P0A in stage 3 (A10e-01) — three of them are the book pieces whose knowledge-file page shows the raw id as title
+  (A6b-12). Mirror lag against the source is 0 (A10e): confirmed by tree ids at the source head.

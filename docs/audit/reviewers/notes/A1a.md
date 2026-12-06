@@ -5,7 +5,7 @@ Final notes, 6 Dec 2026, about 02:30 UTC. Reviewed: production build of commit `
 All nine rows are byte-identical in the newer trackers (`S/src-new/…` = `c2ee82182`, `S/docs-r14/…` = `1814c1f3c`), and the
 reading pages are not among the changed files, so the verdicts hold for the newest version.
 Result files: `S/findings/A1a.jsonl` (30 findings: high 2, medium 7, low 21; of the low ones 5 are ideas),
-`S/matrix/A1a.jsonl` (9 rows), `S/connections/A1a.jsonl` (8 route patterns + the verse drawer). Evidence paths below are
+`S/matrix/A1a.jsonl` (9 rows: 6 partly, 3 works, none "not checkable"), `S/connections/A1a.jsonl` (8 route patterns + the verse drawer). Evidence paths below are
 inside `S/agents/A1a/`.
 
 ## (a) What was checked
@@ -29,6 +29,7 @@ without a label, no image without alternative text, no page error, and no consol
 | `t4_drawer.cjs` | verse drawer: mouse, Enter, Space, Esc, backdrop, focus return, scroll lock, grouped texts, Bengali face, phone | `out/t4.log` |
 | `t5_print.cjs` | print media and PDFs, fonts requested, reading size, theme memory, contrast, measure, reference and wiki-markup counts on screen | `out/t5.log` |
 | `c1`–`c7` (`c1_confirm.cjs` … `c7_rules.cjs`) | second reproduction of every defect in a fresh browser context; deep links from inside the app; the scroll race; small targets; arrow keys on tabs; design-rule probes | `out/c1_r1.log` … `out/c7.log` |
+| `c8_cls.cjs`, `c4_race.cjs r2` | at 02:29–02:31 UTC, machine at load 5: layout shift and the landing inside a chapter measured once more | `out/c8.log`, `out/c4_r2.log` |
 | `cites.cjs`, `wiki.cjs`, `facts.py` | the app's own reference and clean-up patterns run over all 20,301 verse files and 402 prose files (read-only) | `cites_verses.json`, `cites_prose.json`, `wiki.json` |
 
 About 46 screenshots and 3 PDF pages were looked at by eye. Shared results used instead of re-measuring: the A11 smoke
@@ -95,6 +96,8 @@ another host); themes and reading size kept after reload.
 - **Longest chapter** (`/read/CC/CC_MADHYA_20`): 400 rows, 6,894 DOM nodes, 130,936 px high, no sideways scroll.
 - **Landing on a verse inside a chapter** (A1a-21): 16 of 19 arrivals through links inside the app were off by more
   than 12 px, 9 of them by more than 150 px; all 9 direct loads and all 5 arrivals with reduced motion were exact.
+  Repeated with the machine at load 5: 5 of 5 "Read in chapter" arrivals off (42–54 px for three verses, 97 px short
+  for Īśo 10, 948 px too far for Cc. Madhya 20.350); 5 of 5 exact with reduced motion. It is not an effect of the load.
 - **Reading size** 100 → 115 %: purport 18 → 20.7 px, translation 21.12 → 24.29, transliteration 20.8 → 23.92, script
   24 → 27.6, word-for-word 16.32 → 18.77; kept after reload.
 - **Print** (print media, A4 PDF): verse 3 pages, chapter Bg. 2 28, prose chapter 8, a book's contents 3, a Cc. verse 2;
@@ -103,9 +106,11 @@ another host); themes and reading size kept after reload.
   at 768; `/compare/BG_2_13` 0.09–0.60; `/compare/BG_2_05` up to 0.55; `/verse/BG_1_16` 0.14 at 375; the unknown verse
   0.20–0.38; the title-only page 0.16–0.35; the unknown prose chapter 0.23–0.43; `/books` 0.10 at 768. Verse, chapter
   and contents pages: 0–0.0002.
-  On the quiet machine (`S/shared/perf/quiet_new.json`, local server, three runs): `/read` 0.0001 / 0.2189 / 0.0001,
-  `/read/BG/BG_2`, `/verse/BG_2_13`, `/verse/CC_ADI_01_001` ≤ 0.0001. That file notes that a loading state lasting a
-  few ms may not be painted locally; on a real network it is, so A1a-03 stays, as medium.
+  Repeated by me with the machine at load 5 (two fresh contexts each, `out/c8.log`): `/read` 0.0001 and 0.219 at 1440,
+  0.58 twice at 768; `/compare/BG_2_13` 0.18 twice at 1440, 0.29 and 0.17 at 768; `/compare/BG_2_05` 0.009 and 0.20;
+  the title-only page 0.17 twice; the unknown verse 0.20 twice; `/verse/BG_2_13` 0; `/verse/BG_1_16` at 375: 0 twice
+  (so that one shift belongs to a slow load only). The shared quiet run (`S/shared/perf/quiet_new.json`) agrees:
+  `/read` 0.0001 / 0.2189 / 0.0001, verse and chapter pages ≤ 0.0001. A1a-03 stays, as medium.
 - **Speed** (quiet machine, shared figures, not mine): usable after 433 ms on `/read`, 494 ms on `/read/BG/BG_2`,
   407 ms on `/verse/BG_2_13`, 427 ms on `/verse/CC_ADI_01_001`; slow 4G with CPU ×4 at 375 px: `/verse/BG_2_13` first
   content 2.1 s, usable 5.5 s, 62 requests, 1,320 KB. My own timings were taken under load and are not used.
@@ -147,9 +152,9 @@ another host); themes and reading size kept after reload.
 
 ## Assumptions and notes for the orchestrator and neighbours
 
-- **A1a-15** (14 garbled Sanskrit words in "Beyond Birth and Death", chapter 1 — "as" has become "of", e.g. *tasmāt*
+- **A1a-15** (15 garbled Sanskrit words, 14 different, in 14 quoted lines of "Beyond Birth and Death", chapter 1 — "as" has become "of", e.g. *tasmāt*
   printed as "tofmāt") is filed as `data` / high because the fault is in the source file, which this repository must
-  not alter. By the brief's rule "sacred text shown wrongly" it may be graded critical; it has to be corrected in the
+  not alter (the mirror is byte-identical to the source repository's file). By the brief's rule "sacred text shown wrongly" it may be graded critical; it has to be corrected in the
   source repository and brought in by the sync.
 - **A1a-01**: the counts come from the app's own two clean-up patterns; other reviewers (talks, letters, search) may
   report the same markup in their areas — one fix in `RichText.tsx` and `Prose.tsx` covers the bracketed-label form.

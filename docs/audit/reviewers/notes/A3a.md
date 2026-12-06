@@ -6,7 +6,7 @@ row 3.1 are the same in both commits. Release 14 (`1814c1f3c`) changes only the 
 manifest (`S/shared/delta/code_r14.diff`: five files, none in this area); rows 3.1 and 3.2 are identical in
 `S/docs-r14/docs/FEATURE_TRACKER.md` (lines 115–116), so everything below also holds for release 14. Scratch folder `S/agents/A3a/` = `/tmp/claude-0/s/691897617006/scratchpad/audit/agents/A3a/`
 (scripts `*.cjs`, results `out/*.json`, screenshots `shots/`, newest build under `shots/new/` and `out/*_new*.json`).
-33 findings: 11 medium, 17 low, 5 ideas; none high or critical.
+34 findings: 11 medium, 18 low, 5 ideas; none high or critical.
 
 ## (a) What I checked
 
@@ -51,7 +51,7 @@ addresses, sideways scroll 0, 0 console errors (`out/lens_table_desktop.json`, `
 | `/day/1973-03-14` | no, by design | "This day lies outside the time lens (1970 – 1971)" | — | — | honest |
 | `/explore/trends` | dims | banner; "These charts keep every year; the years outside the time lens are dimmed" | — | — | honest |
 | `/knowledge/asked` | yes | banner | 929 questions of 16,901 | 929 | yes |
-| `/knowledge/questions`, `/knowledge/analogies` (catalogues) | yes | own line: "Time lens 1970-01 – 1971-12 · undated sources (verses, books) hidden · clear" | 985 of 20,884; 742 of 11,929 | not recomputed | notice in other words |
+| `/knowledge/questions`, `/knowledge/analogies` (catalogues) | yes | own line: "Time lens 1970-01 – 1971-12 · undated sources (verses, books) hidden · clear" | 985 of 20,884; 742 of 11,929 | 985 of 20,884; 742 of 11,929 (recount of `public/kg/catalog`) | yes; items of partly dated talks and letters hidden, notice inexact (A3a-34) |
 | `/` "The pulse of the corpus" | dims 11 of 14 columns | **no** | — | — | A3a-06 |
 | `/` "On this day" | **no** | **no** | 10 years · 37 records | 2 years inside the lens | A3a-05, A3a-06 |
 | `/search`, `/meaning` | **no** | **no** | 3,711 results; 50 passages (same as without) | — | A3a-05 |
@@ -61,7 +61,9 @@ addresses, sideways scroll 0, 0 console errors (`out/lens_table_desktop.json`, `
 **Partly dated and undated items under a lens.** The 3 recordings dated to a month or year and the 10 year-only
 letters stay visible wherever the period touches their month or year (talks list, letters list, places, the timeline's
 "Not on the axis" list, the panel's counts): under 1970–1971 that is 1 letter (dated "1970"), no talk. The 50 undated
-letters are hidden under any lens — also under the "all years" lens of A3a-01. **A lens with no items** (1948):
+letters are hidden under any lens — also under the "all years" lens of A3a-01. The knowledge catalogues are the
+exception: they hide the items of partly dated sources too (8 questions, 6 analogies; A3a-34). The question atlas
+(`/knowledge/asked`) keeps them: its 2 questions from the talk dated "July 1974" carry the month and are tested loosely. **A lens with no items** (1948):
 every list shows an empty state that names the lens; no crash, 0 console errors. **Back / Forward:** the lens is not in
 the address (not shareable; A3a-19); it survives a reload through `localStorage["vani-lens"]`. **Two tabs:** not kept
 in step (A3a-12).
@@ -80,7 +82,7 @@ in step (A3a-12).
 | R9 measure | n.a. | |
 | R10 stat tiles | n.a. | |
 | R11 charts | pass | timeline: title (the period), unit ("each bar counts 4 weeks" / "each dot is one talk or letter"), legend, per-lane scale notes ("full height: 113 in 4 weeks"), linear; lens histogram: axis, legend, "Per year / Per month" |
-| R12 phones | **fail** | lens panel: 37 of 42 buttons under 44 px, 10–11 px text (A3a-10, the buttons now listed as open in the new row 3.2); banner buttons 20 px high, × overlaps the chip (A3a-22); timeline: lens button 36 px, text-table year buttons 31 × 16 px, 10 px chart text (A3a-31). Passing: icon buttons, year strip 44 × 44, kind switches, key-date chips, Close / Apply / Clear / Months; no DOM text under 12 px on the timeline; no sideways scroll anywhere |
+| R12 phones | **fail** | lens panel: 37 of 42 buttons under 44 px, 10–11 px text (A3a-10, the buttons now listed as open in the new row 3.2); banner buttons 20 px high, × overlaps the chip (A3a-22); timeline: lens button 36 px, text-table year buttons 31 × 16 px, 10 px chart text (A3a-31); the header chip's button is 42 px high inside its 44 px frame (the 1 px border is not part of the button — also reported as A9a-05 and A9d-14). Passing: icon buttons, year strip 44 × 44, kind switches, key-date chips, Close / Apply / Clear / Months; no DOM text under 12 px on the timeline; no sideways scroll anywhere |
 
 ## (c) Accessibility notes
 
@@ -110,6 +112,10 @@ in step (A3a-12).
 - Phone (375 × 812): chip 58 × 42 in a 60 × 44 frame; panel 359 × 518; readout one 20 px line; period chips 28 px
   high, year buttons 27 × 24; one month = 0.77 px of the brush (0.98 on a desktop); after Apply the scrolled page
   keeps its place (scroll anchoring adds the banner's height).
+- Knowledge catalogues under the lens (`catalog_recount.py`, `catalog_partial.cjs`): 1970–1971 → 985 of 20,884
+  questions and 742 of 11,929 analogies, equal to the recount (index total 21,010; 126 entries without wording are
+  left out by the page); 12,544 questions carry a date; February 1972 → 55 and 51 (two runs), without the 7 + 5
+  items of the talk dated "February 1972".
 - Touch on the timeline: vertical swipe of 260 px on the chart → page scrolled 0 px (phone and tablet, 2 runs each,
   two input methods); the same swipe on the list → 185 px.
 - **Builder-reported defects (HANDOFF §6):**
@@ -126,7 +132,7 @@ in step (A3a-12).
   6. *Panel scrolls into empty space* — present at `4274632bd` (scroll height 1,291 against 516 px), fixed at
      `c2ee82182` (A3a-08).
 
-## (e) What I could not check, and why
+## (e) Not checked — what I could not check, and why
 
 - Real fingers: the touch findings (A3a-09, A3a-29, A3a-30) come from synthetic touch input in headless Chromium
   (raw touch events and the browser's own scroll gesture agree) — worth one try on a real phone.
@@ -134,7 +140,8 @@ in step (A3a-12).
 - Safari and Firefox; the live site (never signed in).
 - The globe's travel arcs and "places so far" counter under a lens (row 3.2 "Limits") — A3b's page.
 - Contrast figures of A3a-32 are computed with the glass panel laid over the page colour: approximate.
-- Knowledge catalogue counts under the lens (985, 742) were not recomputed from the knowledge data.
+- The other four knowledge catalogues (chains, instructions, refuted, stories) under a lens: same code, not opened.
+- A lens panel run on the release 14 build: not needed, the lens and timeline code are not in its difference.
 
 ## (f) Five upgrade ideas (each also an `idea` finding)
 

@@ -1,0 +1,158 @@
+/* A15 last batch (one browser, parts in sequence; every part writes one JSON line to <outdir>/final.jsonl):
+ *   hl      what happens to highlights left on a device when ANOTHER account signs in (only the made-up "approved" is used:
+ *           the "earlier reader" is simulated by rewriting syncedUser in this browser's own storage)
+ *   embed3p an embed frame of the locked build inside a page of another site (localhost vs 127.0.0.1 = two sites)
+ *   sw      service worker: registered? what it keeps; reload; offline reload of a visited and of a never-visited page
+ *   theme   first paint with light / sepia stored: is there a dark flash?
+ *   node final.cjs <outdir> [parts] */
+const fs = require("node:fs");
+const path = require("node:path");
+const L = require("./lib.cjs");
+const outdir = process.argv[2]; fs.mkdirSync(outdir, { recursive: true });
+const only = (process.argv[3] || "hl,embed3p,sw,theme").split(",");
+const out = fs.createWriteStream(path.join(outdir, "final.jsonl"), { flags: "a" });
+const emit = (o) => { out.write(JSON.stringify(o) + "\n"); console.log(JSON.stringify(o).slice(0, 1500)); };
+const LETTER = "/letters/LTR_19470712_MAHATMA_GANDHI_001";
+const OTHER = "99999999-9999-4999-8999-999999999999";
+const store = (page, key) => page.evaluate((k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return "unparsable"; } }, key);
+
+function backendLog(page) {
+  const calls = [];
+  page.on("request", (r) => { const u = r.url(); if (!u.startsWith(L.MOCK)) return; const e = { t: Date.now(), m: r.method(), p: u.replace(L.MOCK, "").split("?")[0], body: r.postData() || "" }; calls.push(e); r.response().then((x) => { e.s = x ? x.status() : null; }).catch(() => { e.s = "failed"; }); });
+  return calls;
+}
+
+async function hl(browser) {
+  const rec = { part: "hl" };
+  const ctx = await L.context(browser, { view: "desktop", theme: "dark", signedIn: true, serviceWorkers: "block" });
+  const page = await ctx.newPage();
+  const calls = backendLog(page);
+  try {
+    await page.goto(L.LOCKED + LETTER, { waitUntil: "domcontentloaded", timeout: 90000 });
+    await L.settle(page); await page.waitForTimeout(2500);
+    const para = page.locator("main p").filter({ hasText: /\w{4,}(\s+\w+){12,}/ }).first();
+    await para.waitFor({ timeout: 20000 });
+    await para.click({ clickCount: 3 });
+    const bar = page.getByRole("toolbar", { name: "Selected text" });
+    await page.waitForFunction((el) => el && getComputedStyle(el).visibility === "visible", await bar.elementHandle({ timeout: 10000 }), { timeout: 10000 });
+    await bar.getByRole("button", { name: "Highlight in saffron" }).click();
+    await page.waitForTimeout(5000); // the push (1.5 s delay) is acknowledged by the stand-in
+    const s1 = await store(page, "vani-highlights");
+    rec.afterHighlight = { items: s1.state.items.length, dirty: Object.keys(s1.state.dirty || {}).length, synced: Object.keys(s1.state.synced || {}).length, syncedUserIsApproved: s1.state.syncedUser === L.UID };
+    // the device as an EARLIER reader left it (session ended without the Sign out button, nothing unsent): same data, another owner
+    await page.evaluate(([other]) => {
+      const h = JSON.parse(localStorage.getItem("vani-highlights")); h.state.syncedUser = other; h.state.items[0].note = "private note of the earlier reader (made up by the review)"; h.state.dirty = {}; localStorage.setItem("vani-highlights", JSON.stringify(h));
+      const t = JSON.parse(localStorage.getItem("vani-time") || "null"); if (t) { t.state.syncedUser = other; localStorage.setItem("vani-time", JSON.stringify(t)); }
+      const s = JSON.parse(localStorage.getItem("vani-saved") || "null"); if (s) { s.state.items = [{ kind: "letter", id: "LTR_19470712_MAHATMA_GANDHI_001", title: "bookmark of the earlier reader", href: "/letters/LTR_19470712_MAHATMA_GANDHI_001", note: "bookmark note of the earlier reader", savedAt: Date.now() - 86400000 }]; s.state.dirty = []; s.state.removed = []; localStorage.setItem("vani-saved", JSON.stringify(s)); }
+    }, [OTHER]);
+    const hlId = s1.state.items[0].id;
+    const mark = calls.length;
+    await page.reload({ waitUntil: "domcontentloaded", timeout: 90000 });
+    await L.settle(page); await page.waitForTimeout(7000);
+    const later = calls.slice(mark);
+    const pushes = later.filter((c) => c.m !== "GET" && /\/rest\/v1\/highlights/.test(c.p));
+    rec.highlightPushesAfterAccountChange = pushes.map((c) => { let rows = []; try { const b = JSON.parse(c.body); rows = Array.isArray(b) ? b : [b]; } catch {} return { m: c.m, status: c.s, rows: rows.length, userIdIsApproved: rows.every((r) => r.user_id === L.UID), carriesEarlierReadersHighlight: rows.some((r) => r.id === hlId), carriesEarlierReadersNote: rows.some((r) => /earlier reader/.test(r.note || "")) }; });
+    rec.savedPushesAfterAccountChange = later.filter((c) => c.m !== "GET" && /\/rest\/v1\/saved_items/.test(c.p)).map((c) => ({ m: c.m, status: c.s, body: c.body.slice(0, 160) }));
+    const s2 = await store(page, "vani-highlights"); const sv = await store(page, "vani-saved"); const tm = await store(page, "vani-time");
+    rec.after = { highlights: s2.state.items.length, hlSyncedUserIsApproved: s2.state.syncedUser === L.UID, hlNoteKept: /earlier reader/.test(s2.state.items[0]?.note || ""), bookmarksLeft: sv ? sv.state.items.length : null, timeSyncedUserIsApproved: tm ? tm.state.syncedUser === L.UID : null };
+    rec.paintedOnLetter = await page.evaluate(() => { let n = 0; if (globalThis.CSS && CSS.highlights) for (const [k, v] of CSS.highlights) if (/^vani-hl-\d$/.test(k)) n += v.size; return n; });
+    await page.goto(L.LOCKED + "/me/highlights", { waitUntil: "domcontentloaded", timeout: 90000 }); await L.settle(page); await page.waitForTimeout(2500);
+    rec.listPage = await page.evaluate(() => { const t = document.querySelector("main")?.innerText || ""; return { showsEarlierReadersNote: /earlier reader/.test(t), showsQuote: /Please accept my respectful/.test(t), start: t.replace(/\s+/g, " ").slice(0, 300) }; });
+    await page.screenshot({ path: path.join(outdir, "hl.other-account.list.png") });
+  } catch (e) { rec.error = String(e.message || e).slice(0, 400); }
+  emit(rec); await ctx.close();
+}
+
+async function embed3p(browser) {
+  const rec = { part: "embed3p" };
+  const ctx = await L.context(browser, { view: "desktop", theme: "dark", signedIn: false, serviceWorkers: "block" });
+  const page = await ctx.newPage();
+  const reqs = [];
+  page.on("request", (r) => { const u = r.url(); if (/\/(api\/access|index|corpus|kg)\//.test(u) || u.startsWith(L.MOCK)) reqs.push({ m: r.method(), u: u.replace(L.LOCKED, "").replace(L.MOCK, "backend:").slice(0, 90), frameTop: r.frame() === page.mainFrame() }); });
+  try {
+    // 1. the reader is signed in on the library itself (first-party storage of 127.0.0.1)
+    await page.goto(L.LOCKED + "/robots.txt", { waitUntil: "domcontentloaded", timeout: 60000 });
+    await page.evaluate(([k, v]) => localStorage.setItem(k, v), [L.STORAGE_KEY, JSON.stringify(L.session())]);
+    // 2. a page of ANOTHER site (same server under the name localhost = another site for the browser) with both embed codes
+    const other = L.LOCKED.replace("127.0.0.1", "localhost");
+    const nav = await page.goto(other + "/robots.txt", { waitUntil: "domcontentloaded", timeout: 60000 });
+    rec.outerStatus = nav ? nav.status() : null; rec.outerOrigin = await page.evaluate(() => location.origin);
+    await page.evaluate((lib) => {
+      document.documentElement.innerHTML = "<head><title>Another website</title></head><body style='background:#fff;color:#111;font:16px sans-serif;padding:24px'><h1>A page on another website</h1><p>Plain iframe:</p><iframe id='f1' src='" + lib + "/embed/verse/BG_2_13?theme=dark' title='Bg. 2.13' style='width:640px;height:420px;border:1px solid #bbb'></iframe><p>Script embed:</p><blockquote class='vani-embed' data-verse='BG_2_13' data-theme='dark'><p>(the quote the embed code carries)</p><a href='" + lib + "/verse/BG_2_13'>Bg. 2.13 on Vāṇī Atlas</a></blockquote></body>";
+      const s = document.createElement("script"); s.async = true; s.src = lib + "/embed.js"; document.body.appendChild(s);
+    }, L.LOCKED);
+    await page.waitForTimeout(12000);
+    rec.frames = [];
+    for (const f of page.frames()) { if (f === page.mainFrame()) continue; const info = await f.evaluate(() => ({ url: location.pathname + location.search, text: (document.body ? document.body.innerText : "").replace(/\s+/g, " ").slice(0, 400), title: document.title, hasSession: !!localStorage.getItem("sb-127-auth-token"), links: [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href") + (a.target ? " target=" + a.target : "")).slice(0, 6) })).catch((e) => ({ error: String(e).slice(0, 200) })); rec.frames.push(info); }
+    rec.scriptEmbed = await page.evaluate(() => ({ blockquoteStillThere: !!document.querySelector("blockquote.vani-embed"), iframes: document.querySelectorAll("iframe").length }));
+    rec.requests = reqs.filter((r) => !r.frameTop).map((r) => `${r.m} ${r.u}`).slice(0, 30);
+    await page.screenshot({ path: path.join(outdir, "embed3p.png") });
+  } catch (e) { rec.error = String(e.message || e).slice(0, 400); }
+  emit(rec); await ctx.close();
+}
+
+async function sw(browser) {
+  const rec = { part: "sw" };
+  const ctx = await L.context(browser, { view: "phone", theme: "dark", signedIn: true, serviceWorkers: "allow" });
+  const page = await ctx.newPage();
+  const look = async (label, shot) => { const s = await L.settle(page, { h1Timeout: 25000 }).catch(() => null); const f = await L.facts(page).catch(() => null); if (shot) await page.screenshot({ path: path.join(outdir, shot) }).catch(() => {}); return { label, url: f && f.url, h1: f && f.h1 && f.h1[0], title: f && f.title, textLength: f && f.textLength, signInPage: f && f.signInPage, errorScreen: f && f.errorScreen, sample: f && (f.sample || "").slice(0, 260) }; };
+  try {
+    await page.goto(L.LOCKED + "/verse/BG_2_13", { waitUntil: "domcontentloaded", timeout: 90000 });
+    rec.first = await look("first load");
+    rec.registration = await page.evaluate(async () => { if (!("serviceWorker" in navigator)) return "no serviceWorker API"; const r = await Promise.race([navigator.serviceWorker.ready, new Promise((res) => setTimeout(() => res(null), 25000))]); return r ? { scope: r.scope.replace(location.origin, ""), script: r.active && r.active.scriptURL.replace(location.origin, ""), state: r.active && r.active.state, controlled: !!navigator.serviceWorker.controller } : "not ready after 25 s"; });
+    // second page + reload: now under the worker's control
+    await page.goto(L.LOCKED + "/read/BG/BG_2", { waitUntil: "domcontentloaded", timeout: 90000 }); await look("chapter");
+    const log = L.record(page, L.LOCKED);
+    await page.goto(L.LOCKED + "/verse/BG_2_13", { waitUntil: "domcontentloaded", timeout: 90000 });
+    rec.second = await look("second load of the verse");
+    rec.second.controlled = await page.evaluate(() => !!navigator.serviceWorker.controller);
+    const sum = L.summarize(log);
+    rec.secondLoad = { req: sum.total, fromSW: log.reqs.filter((e) => e.fromSW).length, fromSWByKind: log.reqs.filter((e) => e.fromSW).reduce((a, e) => { const k = /^\/assets\//.test(e.path) ? "assets" : /^\/index\//.test(e.path) ? "index" : /^\/corpus\/stage3\//.test(e.path) ? "stage3" : /^\/(kg|pagefind|corpus\/stage4)\//.test(e.path) ? "kg/pagefind/stage4" : e.rtype === "document" ? "document" : "other"; a[k] = (a[k] || 0) + 1; return a; }, {}), data401: sum.data401 };
+    rec.caches = await page.evaluate(async () => { const o = {}; for (const k of await caches.keys()) { const c = await caches.open(k); const keys = await c.keys(); o[k] = { entries: keys.length, sample: keys.slice(0, 4).map((r) => new URL(r.url).pathname.slice(0, 60)), dataEntries: keys.filter((r) => /\/(index|corpus|kg|pagefind)\//.test(new URL(r.url).pathname)).length }; } return o; });
+    // a kept data answer: does it carry the guard headers (private / vary)?
+    rec.keptAnswer = await page.evaluate(async () => { for (const k of await caches.keys()) { const c = await caches.open(k); for (const r of await c.keys()) { if (/\/corpus\/stage3\//.test(r.url)) { const x = await c.match(r, { ignoreVary: true }); return { cache: k, path: new URL(r.url).pathname, cc: x && x.headers.get("cache-control"), vary: x && x.headers.get("vary") }; } } } return null; });
+    // offline
+    await ctx.setOffline(true);
+    await page.reload({ waitUntil: "domcontentloaded", timeout: 60000 }).catch((e) => { rec.offlineReloadError = String(e.message || e).slice(0, 200); });
+    rec.offlineVisited = await look("offline: reload of the verse just read", "sw.offline-visited.png");
+    await page.goto(L.LOCKED + "/verse/BG_18_66", { waitUntil: "domcontentloaded", timeout: 60000 }).catch((e) => { rec.offlineNavError = String(e.message || e).slice(0, 200); });
+    await page.waitForTimeout(6000);
+    rec.offlineNeverVisited = await look("offline: a verse never opened", "sw.offline-never.png");
+    await page.goto(L.LOCKED + "/me", { waitUntil: "domcontentloaded", timeout: 60000 }).catch((e) => { rec.offlineMeError = String(e.message || e).slice(0, 200); });
+    rec.offlineMe = await look("offline: My Atlas", "sw.offline-me.png");
+    rec.deviceNote = await page.evaluate(() => { try { const n = JSON.parse(localStorage.getItem("vani-access") || "null"); return n ? Object.keys(n) : null; } catch { return "unparsable"; } });
+    await ctx.setOffline(false);
+  } catch (e) { rec.error = String(e.message || e).slice(0, 400); }
+  emit(rec); await ctx.close();
+}
+
+async function theme(browser) {
+  for (const t of ["light", "sepia"]) {
+    const rec = { part: "theme", theme: t };
+    const ctx = await L.context(browser, { view: "phone", theme: t, signedIn: true, serviceWorkers: "block" });
+    const page = await ctx.newPage();
+    try {
+      const nav = page.goto(L.LOCKED + "/verse/BG_2_13", { waitUntil: "commit", timeout: 90000 }).catch(() => null);
+      const t0 = Date.now(); const seq = [];
+      while (Date.now() - t0 < 5000) {
+        const s = await page.evaluate(() => ({ cls: document.documentElement.className, attr: document.documentElement.getAttribute("data-theme"), bg: document.body ? getComputedStyle(document.body).backgroundColor : null, htmlBg: getComputedStyle(document.documentElement).backgroundColor, len: document.body ? document.body.innerText.length : 0 })).catch(() => null);
+        if (s) { const key = `${s.cls}|${s.attr}|${s.bg}|${s.htmlBg}`; if (!seq.length || seq[seq.length - 1].key !== key) seq.push({ t: Date.now() - t0, key, len: s.len }); }
+        await page.waitForTimeout(60);
+      }
+      await nav; await L.settle(page);
+      rec.sequence = seq; rec.final = await page.evaluate(() => ({ cls: document.documentElement.className, bg: getComputedStyle(document.body).backgroundColor }));
+      await page.screenshot({ path: path.join(outdir, `theme.${t}.verse.png`) });
+    } catch (e) { rec.error = String(e.message || e).slice(0, 400); }
+    emit(rec); await ctx.close();
+  }
+}
+
+(async () => {
+  const browser = await L.launch();
+  try {
+    if (only.includes("hl")) await hl(browser);
+    if (only.includes("embed3p")) await embed3p(browser);
+    if (only.includes("sw")) await sw(browser);
+    if (only.includes("theme")) await theme(browser);
+  } finally { await browser.close(); out.end(); }
+})().catch((e) => { console.error(e); process.exit(1); });
