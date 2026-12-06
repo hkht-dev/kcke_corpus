@@ -66,7 +66,7 @@ export function Segmented<V extends string>({ value, options, onChange, label, c
     <div role="group" aria-label={label} className={cn("inline-flex rounded-full border border-line bg-surface p-0.5", className)}>
       {options.map((o) => (
         <button key={o.value} type="button" title={o.title} aria-pressed={o.value === value} onClick={() => onChange(o.value)}
-          className={cn("rounded-full px-3 py-1.5 text-sm transition-colors max-sm:min-h-11", o.value === value ? "bg-accent-soft text-accent [&_.text-faint]:text-muted" : "text-muted hover:text-ink")}>
+          className={cn("rounded-full px-3 py-1.5 text-sm transition-colors max-sm:min-h-11", o.value === value ? "bg-accent-soft text-accent [&_.text-faint]:text-current" : "text-muted hover:text-ink")}>
           {o.label}
         </button>
       ))}

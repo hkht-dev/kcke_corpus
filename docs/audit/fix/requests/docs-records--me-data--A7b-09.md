@@ -1,6 +1,6 @@
 # Request to docs-records from me-data — A7b-09: the tracker row 8.3 claims "merging never loses time"
 
-**6 Dec 2026, 07:34 UTC.** Finding A7b-09 (claim-mismatch): "Merging never loses time" is not true. Per day and
+**6 Dec 2026, 07:21 UTC.** Finding A7b-09 (claim-mismatch): "Merging never loses time" is not true. Per day and
 section the account keeps the larger of the figures the devices send (`greatest()`); what two devices read *at the
 same time*, before either has sent its figure, therefore counts once — the larger figure — and the smaller is not
 added. Nothing is ever counted twice.

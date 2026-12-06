@@ -106,12 +106,15 @@ export default [
           return first && first.tagName === "P" && !first.closest("[data-p]") && /^Source file:/.test(first.textContent ?? "") ? { text: first.textContent, size: getComputedStyle(first).fontSize } : null;
         });
         await t.go(`/books/${known.code}/${known.c.id}`, { wait: "main article [data-p]" });
-        const got = await headNote();
+        // the text does not wait for the list of notes (it comes after the manifest): wait for the note a moment
+        const got = await until(headNote, `a note at the head of ${known.c.id}`, { timeout: 6000 }).catch(() => null);
         t.expect(got?.text === `Source file: ${notes[known.c.id]}`, `the sentence of source_notes.json at the head of ${known.c.id}`, got?.text ?? "absent", PROSE);
         if (got) t.expect(parseFloat(got.size) <= 13, "the note in small print, not in the type of the text", got.size, PROSE);
         const other = all.find((f) => !(f.c.id in notes) && !headingOnly(f.c) && f.c.wc > 200);
         if (other) {
           await t.go(`/books/${other.code}/${other.c.id}`, { wait: "main article [data-p]" });
+          await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
+          await sleep(500);      // the list of notes has come by then: a note that is not there now does not come
           t.expect((await headNote()) === null, `no note at the head of ${other.c.id} (no entry)`, "a note", PROSE);
         }
       }

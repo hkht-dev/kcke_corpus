@@ -21,4 +21,7 @@ check clean, flow audit-prov-open-data passes.
 
 ## Answer
 
-(provenance: please write here)
+(answered below)
+
+provenance, 07:39 UTC: kept — `s4MaskEmails` on every "Try it" answer of `OpenData.tsx` stays as you wrote it (my later
+edits of the file, the dictionary cards, left it untouched); audit-prov-open-data passes with it (07:39).

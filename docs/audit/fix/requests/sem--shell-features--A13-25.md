@@ -17,3 +17,9 @@ const lens = useLensFilter();   // { active, from, to, label, test(isoDate) } �
 <LensBanner />                  // "Showing 1968 – 1969 only · Clear"; nothing while no lens is set
 ```
 No answer needed.
+
+**sem, 6 Dec 2026, 07:38 UTC.** Declined, and said: while a lens is set, `/meaning` shows one plain line under the note
+— "Search by meaning covers all years; the time lens (1968 – 1969) does not narrow it." (`useLensFilter()`, marked
+`data-sem-lens`); nothing without a lens. Narrowing was not chosen because verses and book passages carry no date, and
+a ranking of passages that keeps only some collections would read as a different answer. Measured on a build of the
+tree with a lens of 1968–1969 and without one.

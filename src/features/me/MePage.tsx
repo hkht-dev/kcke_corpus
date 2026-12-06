@@ -20,9 +20,10 @@ import { ensureStyle } from "@/features/highlights/paint";
 import { Ring } from "./Ring";
 import { DayBars, Heatmap, SectionBars, type DayPoint } from "./charts";
 import { deviceStorage, fmtBytes, KEPT_MAX, offlineSupported, OFFLINE_BOOKS, readOfflineMeta, removeBookOffline, saveBookOffline, verifyOffline, type DeviceStorage, type OfflineBook, type OfflineInfo } from "./offline";
-import { addDays, dayKey, DEVICE_TRACES, fmtDur, fmtLeft, fmtLong, kindMeta, SAVED_GROUPS, SECTION_META, savedKey, useProgress, useSaved, useTime, type DayTime, type SavedGroup, type SavedItem, type Section } from "./store";
+import { addDays, dayKey, DEVICE_TRACES, fmtDur, fmtLeft, fmtLong, kindMeta, SAVED_GROUPS, SECTION_META, savedKey, useProgress, useSaved, useTime, useTodayKey, type DayTime, type SavedGroup, type SavedItem, type Section } from "./store";
 import { dateOfId, places, readLast, streaks, tidyTitle, totals } from "./stats";
 import { buildExport, downloadJson, summarise } from "./mydata";
+import { Backup } from "./Backup";
 import { accessRequired, signOut, useAccess } from "./access";
 import { displayName, useSession } from "./supabase";
 import { deleteAllData, syncNow, useSyncStatus, type DeleteResult } from "./sync";
@@ -76,7 +77,8 @@ export default function MePage() {
   const setGoal = useTime((s) => s.setGoal);
   const opened = useProgress((s) => s.books);
   const { user, configured } = useSession();
-  const todayKey = dayKey();
+  // moves on at midnight by itself (the tracker's clock, store.ts useToday), so the figures change with no touch (A7b-18)
+  const todayKey = useTodayKey();
   const goalSeconds = goal * 60;
   const [range, setRange] = useState<7 | 30 | 0>(30);
 
@@ -208,7 +210,7 @@ export default function MePage() {
                     const when = dateOfId(r.kind, r.href);
                     return (
                       <li key={r.href}>
-                        <Link to={r.href} className="flex min-h-11 items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-raised">
+                        <Link to={r.resume ?? r.href} className="flex min-h-11 items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-raised">
                           <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: meta.color }} />
                           <span className="min-w-0 flex-1">
                             <span className="block truncate text-sm text-ink">{r.title}</span>
@@ -467,7 +469,7 @@ function ProgressSection() {
     }),
   ];
   return (
-    <Card id="progress" i={8} className="mt-4" title="How far you have read" hint="Counted when you spend a few attentive seconds on a verse, chapter, talk or letter. In a scripture you have begun, the next verse not yet read is one tap away."
+    <Card id="progress" i={8} className="mt-4" title="How far you have read" hint="A text counts as read after ten seconds of attention: a verse on its own page, in its chapter (the seconds are shared among the verses on the screen) or in the side panel; a chapter, talk, letter or song. In a scripture you have begun, the next verse not yet read is one tap away."
       actions={!started.length ? <Link to={to.proseBooks()} className={BTN}>Start a book<ArrowRight className="size-4" /></Link> : undefined}>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map((r) => {
@@ -738,7 +740,7 @@ function WeekCard() {
   const days = useTime((s) => s.days);
   const saved = useSaved((s) => s.items);
   const hl = useHighlights((s) => s.items);
-  const todayKey = dayKey();
+  const todayKey = useTodayKey();
   const w = useMemo(() => weekSummary(days, saved, hl), [days, saved, hl, todayKey]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!w.seconds && !w.marked && !w.saved) return null;
   const parts = [
@@ -832,7 +834,8 @@ function PrivacySection({ signedIn, account }: { signedIn: boolean; account: str
     setStep("done");
   };
   const held = [
-    sum.days ? `${nf(sum.days)} reading ${sum.days === 1 ? "day" : "days"} (${fmtLong(sum.seconds)})` : null,
+    // every day that holds any record (A7b-19: "reading days" on this page are the days with at least a minute)
+    sum.days ? `reading time on ${nf(sum.days)} ${sum.days === 1 ? "day" : "days"} (${fmtLong(sum.seconds)})` : null,
     sum.opened ? `${nf(sum.opened)} ${sum.opened === 1 ? "text" : "texts"} opened` : null,
     sum.bookmarks ? `${nf(sum.bookmarks)} ${sum.bookmarks === 1 ? "bookmark" : "bookmarks"}${sum.notes ? ` (${nf(sum.notes)} with notes)` : ""}` : null,
     sum.highlights ? `${nf(sum.highlights)} ${sum.highlights === 1 ? "highlight" : "highlights"}` : null,
@@ -840,8 +843,8 @@ function PrivacySection({ signedIn, account }: { signedIn: boolean; account: str
   return (
     <Card id="data" i={13} className="mt-4" title="Your data, plainly">
       <ul className="max-w-3xl list-disc space-y-1.5 pl-5 text-sm text-muted">
-        <li><span className="text-ink">What is recorded:</span> seconds of active reading per day and per part of the site; how long you spent on each of the last 150 pages you read (that is the list “Recently read”); which verses, chapters, talks and letters you opened; your daily goal; your bookmarks, notes and highlights. Kept in this browser only, never sent anywhere: {joinList(DEVICE_TRACES.map((d) => d.what))}.</li>
-        <li><span className="text-ink">What is not:</span> no keystrokes, and nothing while the tab is hidden or you have been idle for a minute. The site&rsquo;s own code has no advertising or analytics trackers.</li>
+        <li><span className="text-ink">What is recorded:</span> seconds of active reading per day and per part of the site; how long you spent on each of the last 150 pages you read (that is the list “Recently read”); which verses, chapters, talks, letters and songs you opened; your daily goal; your bookmarks, notes and highlights. Kept in this browser only, never sent anywhere: {joinList(DEVICE_TRACES.map((d) => d.what))}.</li>
+        <li><span className="text-ink">What is not:</span> no keystrokes, and nothing while the tab is hidden, or once you have been idle for a minute — three minutes while a verse, chapter, talk, letter or song is open, since a long purport is read without touching anything; with two windows open, only the one you used last counts. The site&rsquo;s own code has no advertising or analytics trackers.</li>
         <li><span className="text-ink">The hosting:</span> the published site runs on Lovable, whose own visitor-statistics script is on every page. It reports to Lovable the address of each page opened, clicks, the time spent on a page and errors; the site&rsquo;s owner sees them there as visitor statistics. It belongs to the hosting, not to this site&rsquo;s code, and cannot be switched off from here.</li>
         <li><span className="text-ink">Where it lives:</span> in this browser&rsquo;s own storage. {signedIn
           ? "Because you are signed in, a copy of what is recorded (all but the things kept in this browser only) is kept in your account, in the site’s database, so your other devices can show it. Other readers and the administrators of the atlas cannot read it; the database itself is run by the site’s hosting service."
@@ -850,18 +853,20 @@ function PrivacySection({ signedIn, account }: { signedIn: boolean; account: str
       <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4 text-sm">
         {step === "confirm" ? (
           <>
-            <p className="basis-full text-ink">Delete your reading time, what you opened, bookmarks, notes, highlights and the places you reached{signedIn ? ", here and in your account" : " from this device"}? The look of the site and books saved for offline stay.</p>
+            <p className="basis-full text-ink">Delete your reading time, what you opened, bookmarks, notes, highlights, the places you reached and the texts kept from your reading{signedIn ? ", here and in your account" : " from this device"}? The look of the site and books saved for offline stay.</p>
             <button type="button" onClick={() => void wipe()} className="btn btn-sm border-danger/40 bg-danger/12 text-danger shadow-none hover:border-danger/70 hover:bg-danger/20 max-sm:h-11"><Trash2 className="size-4" />Delete everything</button>
             <button type="button" className={BTN} onClick={() => setStep("idle")}>Keep it</button>
           </>
         ) : (
           <>
-            <span className="mr-auto min-w-0 basis-full text-xs text-faint sm:basis-auto">{sum.empty ? "Nothing about your reading is held on this device." : `On this device now: ${held || "the last places you read"}.`}</span>
+            <span className="mr-auto min-w-0 basis-full text-xs text-faint sm:basis-auto">{sum.empty ? "Nothing about your reading is held on this device." : `${sum.unsaved ? "In this window now" : "On this device now"}: ${held || "the last places you read"}.`}</span>
             <button type="button" className={BTN} disabled={sum.empty} onClick={() => downloadJson(`vani-atlas-my-data-${dayKey()}.json`, buildExport(account))}><Download className="size-4" />Export my data</button>
             <button type="button" className={BTN} disabled={step === "working" || sum.empty} onClick={() => { setNote(null); setStep("confirm"); }}><Trash2 className="size-4" />{step === "working" ? "Deleting…" : "Delete my data"}</button>
           </>
         )}
       </div>
+      {/* whether this browser keeps the record, a reminder to export when it lives here alone, and "Restore from a file" (A7b-07, A7b-37) */}
+      <Backup signedIn={signedIn} />
       {note && <p className="mt-3 text-sm text-ink" role="status">{note}</p>}
     </Card>
   );

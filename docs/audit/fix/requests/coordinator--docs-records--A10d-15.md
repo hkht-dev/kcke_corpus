@@ -18,3 +18,9 @@ about HANDOFF.md:269–297 at 06:21), these lines read as open work although all
 Suggested: move the table of the 22:20 wave and its status bullets into §11 as history (or cut them — §11 already has
 the same facts), so §6 holds only the audit build. The talks-time-me bullet (CLS 0.59 / 0.71 → 0.000, handed back
 00:45) is already written as history and is correct (A2a-19's §6 part needs nothing more).
+
+## Answer from the coordinator
+
+**Done (07:40 UTC).** The table of the 22:20 wave, its status bullets and "If this session ends before they report …"
+are cut from §6 (8,030 characters); §6 now ends with one line pointing to §11 (entries 22:20 to 00:45) and §7. The
+section's title no longer says "twenty at a time". `scripts/ops/check_handoff.py`: all 128 names still exist.

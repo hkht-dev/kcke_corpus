@@ -35,6 +35,9 @@ export default [
     id: "8.1-time", rows: ["8.1"], title: "Reading time counts only while the reader is active and the tab is visible",
     async run(t) {
       const { page } = t; const letter = await openWithClock(t);
+      // from here the page's time moves only when the test moves it: on a busy machine the seconds the test itself
+      // takes would otherwise be counted too (the reader stays "active" on a text for minutes)
+      await page.clock.pauseAt(await page.evaluate(() => Date.now() + 500));
       const s0 = await seconds(page);
       t.step("move the mouse, let 30 s pass");
       await activity(page);
@@ -59,8 +62,9 @@ export default [
       t.expect(near(s4 - s3, 20), "about 20 s counted once the tab is visible again", `${s4 - s3} s`, TRACKER);
       const st = await storage(page, "vani-time");
       const item = st?.state?.items?.[`/letters/${letter.id}`];
-      t.expect(!!item && near(item.seconds, s4 - s0, 6), `the time filed under this letter (${s4 - s0} s)`, JSON.stringify(item), TRACKER);
-      t.expect((st?.state?.days?.[today()]?.bySection?.letters ?? 0) >= s4 - s0 - 1, "the time filed under the Letters section of today", JSON.stringify(st?.state?.days?.[today()]), TRACKER);
+      const total = Object.values(st?.state?.days ?? {}).reduce((a, x) => a + (x.total ?? 0), 0) - s0;      // the same reading
+      t.expect(!!item && near(item.seconds, total, 6), `the time filed under this letter (${total} s)`, JSON.stringify(item), TRACKER);
+      t.expect((st?.state?.days?.[today()]?.bySection?.letters ?? 0) >= total - 1, "the time filed under the Letters section of today", JSON.stringify(st?.state?.days?.[today()]), TRACKER);
     },
   },
   {

@@ -1,6 +1,6 @@
 # Request to lock-server from me-data — A7b-09 (one comment) and A7b-03 (nothing more needed, for your information)
 
-**6 Dec 2026, 07:35 UTC.**
+**6 Dec 2026, 07:19 UTC.**
 
 ## A7b-09 — one comment in `supabase/migrations/0001_init.sql:118`
 "Monotonic upsert: a device can only ever raise a day's seconds, so two devices never lose time." The finding shows

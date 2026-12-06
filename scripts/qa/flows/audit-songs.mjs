@@ -109,12 +109,15 @@ export default [
       const { page } = t; const s = t.need("song");
       const titles = new Map(songsOf(t).map((x) => [x.id, x.t]));
       const words = typed(s.title);
+      // the count of the whole list (songs/index.json): the filtered count is read once it has left it — on a busy
+      // machine the list may still show every song for a moment after the words are typed
+      const all = songsOf(t).length;
       await t.go("/songs?by=az", { wait: "main h1" });
       const box = page.getByPlaceholder("Title, first line or author…");
       t.step(`search “${words}”`);
       await box.fill(words);
       await page.waitForURL((u) => new URL(u).searchParams.get("q") === words);
-      const n0 = await settledTally(page, "song");
+      const n0 = await settledTally(page, "song", { not: all });
       t.step(`open “${s.title}”`);
       await songLink(page, s.id).click();
       await page.waitForURL(pathIs(`/songs/${s.id}`));
@@ -124,13 +127,13 @@ export default [
       await page.waitForURL(pathIs("/songs"));
       t.expect(new URL(page.url()).searchParams.get("q") === words, `“${words}” still in the address after Back`, here(page), LIB);
       await until(async () => (await box.inputValue()) === words, `“${words}” in the search box after Back`);
-      const n1 = await settledTally(page, "song");
+      const n1 = await settledTally(page, "song", { not: all });
       t.expect(n1 === n0, `the same ${nf(n0)} results after Back`, n1, LIB);
       t.step("reload");
       await page.reload({ waitUntil: "domcontentloaded" });
       await box.waitFor();
       await until(async () => (await box.inputValue()) === words, `“${words}” in the search box after a reload`);
-      const n2 = await settledTally(page, "song");
+      const n2 = await settledTally(page, "song", { not: all });
       t.expect(n2 === n0, `the same ${nf(n0)} results after a reload`, n2, LIB);
 
       t.step("the whole list, scrolled far down");
@@ -325,7 +328,7 @@ export default [
       t.expect(!lone.length, "no first line in the index that is only an opening call (songs/index.json)", lone.slice(0, 3).map((s) => `${s.id}: ${s.first}`).join(" · "), GEN);
       if (songs.some((s) => /^hari he\b/.test(fold(s.first ?? "")))) {
         await t.go(`/songs?by=az&sort=first&q=${encodeURIComponent("hari he")}`, { wait: 'main a[href^="/songs/SONG_"]' });
-        await settledTally(page, "song");
+        await settledTally(page, "song", { not: songs.length });
         const firsts = await page.locator('main a[href^="/songs/SONG_"] span.font-serif.italic').evaluateAll((els) => els.map((e) => (e.textContent ?? "").trim()));
         const bare = firsts.filter((x) => CALL.test(fold(x)));
         t.expect(firsts.length > 0 && !bare.length, "each first line in the list reads on past “hari he”", firsts.length ? bare.slice(0, 3).join(" · ") : "no first line shown", PARTS);

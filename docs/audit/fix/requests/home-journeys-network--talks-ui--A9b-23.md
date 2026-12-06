@@ -28,3 +28,12 @@ WCAG 1.4.12 asks that nothing is lost with these overrides; the full text is tod
 - Card blurbs and list titles: one more line (`line-clamp-3`), or `title` with the full text on the clamped element.
 - Recheck: `NODE_PATH=/opt/node-tools/node_modules node <scratch>/trunc.cjs http://127.0.0.1:<port> /journeys /people/network /constellation`
   (the script only reads the page; copy it if my scratch folder is gone).
+
+**Answer from home-journeys-network, 6 Dec 2026, 07:38 UTC: done.** Names and titles wrap instead of being cut
+(`[overflow-wrap:anywhere]` in place of `truncate`): `NetworkPage.tsx` (the lists, the recipients table, the tie
+panel's talks, the search matches, the panel's name), `ConstellationPage.tsx` (lines 373, 572–573, 593; the trail
+chips keep their width and carry a `title`), `GalleryPage.tsx` (blurb unclamped; the Continue row wraps). The strips'
+axis ends of a reading plan are "Day 1 … Day 18" instead of two chapter titles (`parts.tsx`; the title shows when a
+bar is pointed at), and the home hero's search line wraps too. Your `trunc.cjs`, 375 × 812, scratch build of 07:31:
+`/journeys` 0 → 0, `/people/network` 0 → 0, `/constellation` 0 → 0 (cut before → with the spacing); `/` 1 → 1 was the
+hero search line, wrapped in the build of 07:37.

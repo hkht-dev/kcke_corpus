@@ -51,7 +51,7 @@ async function catalogueCount(page, noun, what) {
 
 export default [
   {
-    id: "14.4-concept", rows: ["14.2", "14.4", "14.9"], title: "Look up a concept on the hub, open its page (with the AI notice), follow a source to the text",
+    id: "14.4-concept", rows: ["14.2", "14.4", "14.9", "11.2"], title: "Look up a concept on the hub, open its page (with the AI notice), follow a source to the text",
     async run(t) {
       const { page } = t; const c = t.need("concept");
       await t.go("/knowledge", { wait: "main h1" });

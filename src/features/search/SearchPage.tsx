@@ -879,17 +879,32 @@ function Why({ why }: { why: "words" | "both" | "meaning" }) {
   );
 }
 
-/** The language of an excerpt written mostly in another script, for a screen reader (WCAG 3.1.2; the rule of `passageLang`
- *  in lectures/Transcript.tsx): Bengali letters → bn; Devanagari → sa in a verse, hi in a talk or letter. A word or two of
- *  another script inside an English excerpt leaves it English. */
-function scriptLang(html: string | undefined, kind?: string): string | undefined {
-  const text = (html ?? "").replace(/<[^>]*>/g, "");
-  const letters = text.match(/\p{L}/gu)?.length ?? 0;
-  if (!letters) return undefined;
-  const bengali = text.match(/[ঀ-৿]/g)?.length ?? 0, deva = text.match(/[ऀ-ॿ]/g)?.length ?? 0;
-  if (bengali * 2 > letters) return "bn";
-  if (deva * 2 > letters) return kind === "Verse" ? "sa" : "hi";
-  return undefined;
+/** A run of Devanagari or Bengali words, with the spaces and signs between them. */
+const SCRIPT_RUN = /[\u0900-\u09FF](?:[\u0900-\u09FF\s.,;:!?'"‘’“”()|\-–—]*[\u0900-\u09FF])?/g;
+/** The language of such a run, for a screen reader (WCAG 3.1.2, review finding A9b-19): Bengali → bn; Devanagari → sa
+ *  in a verse, hi in a talk or letter (the Hindi talks). */
+const runLang = (run: string, kind?: string) => (/[\u0980-\u09FF]/.test(run) ? "bn" : kind === "Verse" ? "sa" : "hi");
+/** An excerpt's HTML with every run of Devanagari or Bengali in a <span lang>, so that the English around it stays
+ *  English (an excerpt often holds both); tags are left as they are. */
+function withLang(html: string | undefined, kind?: string): string {
+  const h = html ?? "";
+  if (!/[\u0900-\u09FF]/.test(h)) return h;
+  return h.replace(/(<[^>]*>)|([^<]+)/g, (_m, tag: string | undefined, text: string | undefined) =>
+    tag ?? (text ?? "").replace(SCRIPT_RUN, (run) => `<span lang="${runLang(run, kind)}">${run}</span>`));
+}
+/** The same for plain text drawn by React. */
+function LangRuns({ text, kind }: { text: string; kind?: string }) {
+  if (!/[\u0900-\u09FF]/.test(text)) return <>{text}</>;
+  const out: ReactNode[] = [];
+  let at = 0;
+  for (const m of text.matchAll(SCRIPT_RUN)) {
+    const i = m.index ?? 0;
+    if (i > at) out.push(text.slice(at, i));
+    out.push(<span key={i} lang={runLang(m[0], kind)}>{m[0]}</span>);
+    at = i + m[0].length;
+  }
+  if (at < text.length) out.push(text.slice(at));
+  return <>{out}</>;
 }
 
 function ResultCard({ doc, why, passages, scope, open, onToggle, onOpen }: {
@@ -922,8 +937,8 @@ function ResultCard({ doc, why, passages, scope, open, onToggle, onOpen }: {
           </div>
         )}
         {doc.excerpt && (
-          <p lang={scriptLang(doc.excerpt, kind)} className="measure mt-2.5 font-serif text-[calc(1.02rem*var(--reading-scale,1))] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-ink"
-            dangerouslySetInnerHTML={{ __html: `…${doc.excerpt}…` }} />
+          <p className="measure mt-2.5 font-serif text-[calc(1.02rem*var(--reading-scale,1))] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-ink"
+            dangerouslySetInnerHTML={{ __html: `…${withLang(doc.excerpt, kind)}…` }} />
         )}
       </Link>
       {why && <Why why={why} />}
@@ -958,8 +973,8 @@ function TalkPassages({ passages, scope, open, onToggle, onOpen }: { passages: P
             <li key={d.url}>
               <Link to={hitHref(d)} data-hit onClick={onOpen} className="group block rounded-lg py-1 outline-none focus-visible:ring-2 focus-visible:ring-accent">
                 <span className="label group-hover:text-accent">Part {d.meta.seg ?? "?"}{d.meta.segs ? ` of ${d.meta.segs}` : ""}</span>
-                <span lang={scriptLang(d.excerpt, "Talk")} className="measure mt-0.5 block font-serif text-[calc(0.98rem*var(--reading-scale,1))] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:text-ink"
-                  dangerouslySetInnerHTML={{ __html: `…${d.excerpt}…` }} />
+                <span className="measure mt-0.5 block font-serif text-[calc(0.98rem*var(--reading-scale,1))] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:text-ink"
+                  dangerouslySetInnerHTML={{ __html: `…${withLang(d.excerpt, "Talk")}…` }} />
               </Link>
             </li>
           ))}
@@ -995,13 +1010,13 @@ function MeaningCardView({ card, data, why, onOpen }: { card: MeaningCard; data:
         {raw.isError ? <p className="mt-3 text-sm text-faint">This passage could not be loaded.</p>
           : !ex ? <Skeleton lines={3} className="mt-3.5" />
             : ex.parts.length > 0 && (
-              <blockquote lang={scriptLang(ex.parts.map((p) => p.text).join(" "), card.kind)} className="measure mt-2.5 font-serif text-[calc(1.02rem*var(--reading-scale,1))] leading-relaxed text-muted" data-excerpt>
-                {ex.speaker && <span lang="en" className="label mr-1.5 font-sans">{ex.speaker}</span>}
+              <blockquote className="measure mt-2.5 font-serif text-[calc(1.02rem*var(--reading-scale,1))] leading-relaxed text-muted" data-excerpt>
+                {ex.speaker && <span className="label mr-1.5 font-sans">{ex.speaker}</span>}
                 {ex.gapBefore[0] && <span aria-hidden className="text-faint">… </span>}
                 {ex.parts.map((p, k) => (
                   <Fragment key={k}>
                     {p.br && <br />}
-                    {p.best ? <mark className="rounded bg-accent-soft px-0.5 text-ink">{p.text.replace(/\*+/g, "")}</mark> : p.text.replace(/\*+/g, "")}
+                    {p.best ? <mark className="rounded bg-accent-soft px-0.5 text-ink"><LangRuns text={p.text.replace(/\*+/g, "")} kind={card.kind} /></mark> : <LangRuns text={p.text.replace(/\*+/g, "")} kind={card.kind} />}
                     {" "}
                   </Fragment>
                 ))}

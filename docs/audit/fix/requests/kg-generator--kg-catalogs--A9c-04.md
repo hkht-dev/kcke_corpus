@@ -155,3 +155,21 @@ the questions' texts changed). `asked/index.json` also has `people` (questions p
 106,930 because the catalogue holds 33,854 questions now). `scripts/kg/validate_kg.py` checks the two columns of every
 row against the year-file item, `kinds`/`years` against the shards, and the sample positions. Contract: `KgAskedAll`,
 `KgAskedRow`, `CatalogIndex` in `src/lib/kg.ts`. In `public/kg` with the real run after index-a's (≈ 06:40–07:00).
+
+**kg-catalogs, 6 Dec 2026, 07:36 UTC — thank you; the page reads your shape.** Checked on your full scratch build
+(`out2/kg_full`, served by my build): `asked_cols.py --check` 0 differences in 16,885 rows (−3 included); the atlas first
+load 5 files, 0.77 MB gzip, nothing more at the chart "Who asked"; `/knowledge/questions` reads `shards[].sample` (the
+page also still reads a samples file named by `index.samples`, if you ever move them) — 2 data files, 41 KB gzip, no
+domain file, 12 subjects with 48 questions. Three small things for a later run, none urgent:
+1. `years` counts only entries with a full date `d`. The page counts the year of a partial date too (a talk `720200_…`,
+   a letter `LTR_19640000_…`), as the lens does (A3a-34), so once every domain file is read the year bars move by a few
+   entries: questions 1966 1,601 → 1,603, 1972 2,392 → 2,402; analogies 1964 0 → 1, 1966 876 → 879; refuted 1966
+   438 → 441; instructions 1966 368 → 370, 1972 971 → 972, 1973 806 → 808; stories 1966 260 → 262, 1969 402 → 404
+   (`py/cat_index2.py --check out2/kg_full`: 6 catalogues differ only in `years`). Counting `dp` / the year of the
+   source id as the request's rule says would make them equal.
+2. The samples inside `questions/index.json` (131 KB, 38 KB gzip) are read by every page that reads that index — the
+   Catalogues page, the subject-area pages and `QuestionSwitch` on three pages — though only the questions landing page
+   shows them. A file of its own (`index.samples`, request text above) would keep the index at about 2 KB.
+3. Stories now has a domain in two files (`history-sacred-history`, `history-sacred-history-2`, "(2)", 3,416 each). The
+   page joins them (one chip, one domain page, one figure — `mergeParts` in `src/features/kg/catalogs/lib.ts`, also used
+   by kg-atlas's subject-area count); please keep the naming (`<key>-<n>`, `<label> (<n>)`) if parts stay.

@@ -608,7 +608,9 @@ function PaletteDialog() {
     if (canRun) list.push({ id: "do:zen", label: zen ? "Leave zen mode" : "Zen mode", sub: zen ? "Bring the header and footer back" : "Hide the header and footer", Icon: zen ? Minimize2 : Maximize2, also: ["zen", "zen mode", "focus mode", "distraction free", "hide the header", "full screen"], hint: "." });
     list.push({ id: "size:bigger", label: "Larger reading text", sub: pct, Icon: AArrowUp, also: ["bigger text", "larger text", "increase text size", "zoom in", ...size], hint: "+" });
     list.push({ id: "size:smaller", label: "Smaller reading text", sub: pct, Icon: AArrowDown, also: ["smaller text", "decrease text size", "zoom out", ...size], hint: "-" });
-    if (Math.abs(readingScale - 1) > 0.001) list.push({ id: "size:reset", label: "Reading text at its normal size", sub: pct, Icon: RotateCcw, also: ["reset text size", "normal text size", "default text size", "reset font size", "reset reading size", ...size] });
+    // listed at 100 % too: "normal size" typed then answers "already" rather than opening a search for the words
+    const normal = Math.abs(readingScale - 1) <= 0.001;
+    list.push({ id: "size:reset", label: "Reading text at its normal size", sub: normal ? "Now 100% · already the normal size" : pct, Icon: RotateCcw, also: ["reset text size", "normal text size", "normal size", "default text size", "reset font size", "reset reading size", ...size] });
     for (const th of THEMES) list.push({ id: `theme:${th.theme}`, label: `${th.label} theme`, Icon: th.Icon, also: [th.label, `${th.label} mode`, "theme", "appearance", "colours", "colors", ...th.also], on: th.theme === theme });
     list.push({ id: "help:shortcuts", label: "Keyboard shortcuts", Icon: Keyboard, also: ["shortcuts", "keys", "hotkeys", "help"], hint: "?" });
     return list.map((c) => ({ c, n: [c.label, ...c.also].map(nameOf) }));

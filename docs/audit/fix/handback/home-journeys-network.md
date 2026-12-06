@@ -14,14 +14,14 @@ a usage limit, its edits are in commit 22a5f58 and were judged and finished here
 | A3b-04 | the place journeys are "Śrīla Prabhupāda in <place>" | browser; flow 6.3-journey-names |
 | A3b-11 | "The final year" = the last twelve months of the record; book plans need three chapters | program over all journeys; browser |
 | A3b-25 | the journey bar: "Next" does not mark a stop read; the bar only on its own stop | browser script; flows 6.3-journey-bar/-focus |
-| A2b-15, A2b-16, A2b-27, A2b-29 | network: one name "Network"; the view in the address (`?p=&w=&from=&to=&sort=`); every person reachable by keyboard (list under the graph, focus kept in the panel); names on a phone | browser 1360/375 px, keyboard walk; flows 4.3-network-address/-list/-tie/-names |
+| A2b-15, A2b-16, A2b-27, A2b-29 | network: one name "Network"; the view in the address (`?p=&w=&from=&to=&sort=`); every person reachable by keyboard (list under the graph, focus kept in the panel); names on a phone wrap, never cut (also with wider text spacing) | browser 1360/375 px, keyboard walk; flows 4.3-network-address/-list/-tie/-names; talks-ui's `trunc.cjs` (0 cut with the WCAG 1.4.12 spacing) |
 | A4b-32 | constellation labels tell items apart and do not overlap | screenshots before/after |
-| A2b-36 | person page ↔ network: `/network?p=<slug>` ("See in the network" on the person page); the person page lists the people most often in the same talks (`network/Partners.tsx`, each recording once), each count opening the network on the two of them, with the talks behind the tie | flow 4.3-person-partners (count on the person page = talks listed in the network's tie panel, e.g. Hari-śauri/Satsvarūpa 59) |
+| A2b-36 | person page ↔ network: `/people/network?p=<slug>` ("See in the network" on the person page); the person page lists the people most often in the same talks (`network/Partners.tsx`, each recording once), each count opening the network on the two of them, with the talks behind the tie | flow 4.3-person-partners (count on the person page = talks listed in the network's tie panel, e.g. Hari-śauri/Satsvarūpa 59) |
 | A4a-03 | "Surprise me" draws from all five collections — a verse, a talk, a letter, a book chapter, a song — each text as likely as any other (kind in proportion to its files; a second file of a recording, a heading-only page, a song printed twice are drawn again); five "one of a kind" buttons | `draw.cjs` (30 draws: every kind reached, every page opened has its h1); flow 6.2-home-surprise |
 | A9a-16 | index failing: one alert line under the hero with "Try again" (figures come back), the verse of the day says it could not be chosen (ErrorState with retry) | flow 11.8-home-index-fails (index requests made to fail, then allowed) |
 | A9a-21 | twelve tiles incl. Songs and Journeys; an "Also" row: Places, Network, Constellation, Śloka index, Search page, Search by meaning, My Atlas; heading without a number | flow 11.8-home-ways-in |
 | A9b-26 | the hero constellation comes to rest after ~5.7 s (drift 4.5 s + 1.2 s ease); the globe's turning stops after 5 s (`Globe3D.tsx`, timer, owner told) | flow 10.3-home-rest (0 % pixel change in 1.5 s, 8 s after opening, motion allowed); globe: rotation seen to decay and stop (software WebGL), 0 % with reduced motion |
-| A9d-03 | collection colours only for collections: Surprise error line `text-danger`, provenance shield `text-accent` (Home); What's new removed-line underline `decoration-danger/50` ×2; About D1 tier `text-muted` (ShareCard was fixed by its owner) | grep; browser |
+| A9d-03 | collection colours only for collections: Surprise error line `text-danger`, provenance shield `text-accent` (Home); What's new: the strike-through of removed files `decoration-danger/50` ×2; About D1 tier `text-muted` (ShareCard was fixed by its owner) | grep; browser |
 | A9d-08 | one primary button on the home page ("Surprise me"; "Read with purport" a plain `btn`); every home h2 `.h-section`, "Start here" with `.eyebrow`/`.h-card`, "Also" a `.label`; the figures of the tiles and of "Most discussed" in ink (R10), the collection shown by the icon/bar | flow 6.2-home-verse-of-the-day (one `btn-primary`); browser measurement of h2 sizes |
 | A4a-19 | verse of the day from every verse cited at least once (citecounts.json: 2,313 — BG 551, SB 977, CC 764, ISO 16, NOI 5), each once in a scattered cycle (step coprime with the count); the card says how it is chosen; its text follows the reading size | flow 6.2-home-verse-of-the-day; browser: reading size 1 → 1.4 gives 24→33.6 / 16→22.4 / 20→28 px |
 
@@ -30,7 +30,9 @@ Also done for other packages' findings (their requests): A10c-13 (index-b) — "
 — the verse of the day follows the reading size, hero line 12 px; A9d-25/A9d-22 (kg-atlas) — journey strips: ≥5 filled
 bars that differ, unit and highest value on screen, colour key (67 strips of 70 remain); A3b-17 (talks-ui) — the gallery
 honours `/journeys#<group>` on arrival; A3b-17 (timeplace-places) — exported lookups `yearJourneySlug`,
-`verseJourneySlug`, `bookJourneySlug`, `scripturePlanSlug` next to `placeJourneys`.
+`verseJourneySlug`, `bookJourneySlug`, `scripturePlanSlug` next to `placeJourneys`; A9b-23 (talks-ui, WCAG 1.4.12) —
+names, titles and blurbs on /journeys, /people/network and /constellation wrap instead of being cut, the strips' axis
+ends of a reading plan read "Day 1 … Day 18", the home hero's search line wraps (0 cut texts with the spacing).
 
 ## What is not done, and why
 
@@ -39,8 +41,8 @@ honours `/journeys#<group>` on arrival; A3b-17 (timeplace-places) — exported l
   kind of reading", "today's goal", "what is new since the last visit" — they need a per-kind reading history and a
   last-visit time (me-data/me-page stores); plan: a row of up to four cards fed by those stores, new-since from
   changelog.json against a `vani-last-visit` time.
-- **A3b-29 (partly)** — done: every journey page links back to its subject (place, year/timeline, verse, book contents,
-  classes in the talks list, occasion of one kind); the home page has a Journeys tile and the reader's next stop; the
+- **A3b-29 (partly)** — done: a journey page links back to its subject (place, year/timeline, verse, book contents,
+  classes in the talks list, occasion of one kind; "Before America" and the occasions of several kinds have no one page); the home page has a Journeys tile and the reader's next stop; the
   lookups for other pages are exported (place page uses `placeJourneys`; talks list links the occasions). Left: "On this
   day" as a year-long journey — plan: a journey `on-this-day` with 366 sections (one per calendar day, its talks and
   letters across the years), opened at today's section from the home "On this day" block; and the links from the
@@ -55,16 +57,23 @@ honours `/journeys#<group>` on arrival; A3b-17 (timeplace-places) — exported l
 - `src/components/shell/nav.ts` — A2b-15 (builder 1): menu name "Network".
 - `scripts/qa/flows/discover.mjs` — A3b-25 (builder 1).
 - `src/features/letters/PersonPage.tsx` — A2b-36: import and `<NetworkPartners …/>` under the "on the maps" nav;
-  builder 1: "See in the network" → `/network?p=<slug>` (letters-people's request file answered).
+  builder 1: "See in the network" → `/people/network?p=<slug>` (letters-people's request file answered).
 - `src/features/provenance/WhatsNew.tsx`, `src/features/provenance/About.tsx` — A9d-03 colours (note to provenance,
   answered "kept").
 - `src/features/timeplace/Globe3D.tsx` — A9b-26: the `settle` timer, 2 lines (note to timeplace-places, answered "kept").
+
+## Edits by other packages in my files (all kept)
+
+`journeys/definitions.ts`: `export const OCCASIONS` (talks-ui), `placeJourneySlug`/`topPlaces`/`placeJourneys`
+(timeplace-places); `journeys/GalleryPage.tsx`: heading "Journeys" (timeplace-places, A3b-24); `network/lib.ts`:
+`export const NODE_MIN_ITEMS` (letters-people, A10b-06); `network/NetworkPage.tsx`: year sliders `h-6` (kg-catalogs,
+A9b-13).
 
 ## Requests
 
 - Written: `index-b--home-journeys-network--A3b-03.md` (built by index-b, 07:01); `provenance--home-journeys-network--A9d-03.md`
   and `timeplace-places--home-journeys-network--A9b-26.md` (notes; both answered "kept").
-- Answered (to me): index-b A10c-13; kg-atlas A9d-25; songs A9a-06; talks-ui A3b-17 ("built", option 1);
+- Answered (to me): index-b A10c-13; kg-atlas A9d-25; songs A9a-06; talks-ui A3b-17 ("built", option 1) and A9b-23 (done);
   timeplace-places A3b-17 (lookups; `?at=` not built) and A3b-24 (kept); letters-people A10b-06 (kept).
 
 ## How it was checked

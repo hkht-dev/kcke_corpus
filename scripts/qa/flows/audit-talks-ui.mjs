@@ -4,7 +4,7 @@
  * every button inside it (A13-11, A9b-23), an unknown talk asked for once (A2a-06), the occasion journey and the scoped
  * search from the talks list (A3b-17, A4a-36), and the print-outs of a talk and a letter (A12-13). Every id comes from
  * t.need(...) or from the index files on disk (public/index/*.json, only read), never written in here. */
-import { SkipFlow, here, inView, nf, settledTally, until } from "./lib.mjs";
+import { SkipFlow, here, inView, nf, settledTally, tally, until } from "./lib.mjs";
 
 const TALK = "src/features/lectures/LecturePage.tsx", QUESTIONS = "src/features/lectures/TalkQuestions.tsx";
 const MORE = "src/features/lectures/TalkMore.tsx", QA = "src/features/lectures/QaPage.tsx", LIST = "src/features/lectures/LecturesPage.tsx";
@@ -26,6 +26,14 @@ function talkWithQuestions(t) {
   const pick = [...n].filter(([id, k]) => k >= 8 && k <= 40 && stubs.get(id) && !twinned.has(id)).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0];
   if (!pick) throw new SkipFlow(`no talk of ${year} with 8 to 40 questions`);
   return { id: pick[0], rows: pick[1], stub: stubs.get(pick[0]) };
+}
+
+/** The count of /qa once it has reached `want` (the list fills in year file by year file, the last ones after some
+ *  seconds on a busy machine), or the count it stopped at after a minute. */
+async function countOf(page, want) {
+  let last = null;
+  try { await until(async () => { last = await tally(page, "question"); return last != null && last >= want - 2 && last <= want; }, `${nf(want)} questions`, { timeout: 60_000, every: 300 }); } catch { /* reported by the caller */ }
+  return last;
 }
 
 export default [
@@ -69,12 +77,12 @@ export default [
       t.step("Questions asked here");
       await page.locator("main a", { hasText: "Questions asked here" }).first().click();
       await page.waitForURL((u) => new URL(u).searchParams.get("place") === slug);
-      const n = await settledTally(page, "question", { timeout: 30_000 });
+      const n = await countOf(page, want);
       t.expect(n >= want - 2 && n <= want, `${nf(want)} questions of the talks at ${slug} (Q&A index × talk index)`, n, QA);
       const [who, asked] = [...bySlug].sort((a, b) => b[1] - a[1])[1] ?? [];
       if (!who) return;
       await t.go(`/qa?who=${who}`, { wait: "main h1" });
-      const m = await settledTally(page, "question", { timeout: 30_000 });
+      const m = await countOf(page, asked);
       t.expect(m >= asked - 2 && m <= asked, `${nf(asked)} questions asked by ${who} (every row with that slug)`, m, QA);
     },
   },
@@ -163,7 +171,7 @@ export default [
     async run(t) {
       const { page } = t; const talk = t.need("talk"), letter = t.need("letter");
       const tools = () => page.evaluate(() => Array.from(document.querySelectorAll("main button, main select, main input, main [role=switch]"))
-        .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !/^Copy link to segment/.test(el.getAttribute("aria-label") ?? ""); })
+        .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !/copy link to segment/i.test(el.getAttribute("aria-label") ?? ""); })
         .map((el) => (el.getAttribute("aria-label") || el.textContent || el.tagName).replace(/\s+/g, " ").trim().slice(0, 40)));
       await t.go(`/lectures/${talk.id}`, { wait: "main section[data-seg]", state: "attached" });
       await page.waitForTimeout(1500);

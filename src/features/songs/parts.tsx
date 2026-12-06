@@ -45,7 +45,7 @@ export function FilterBox({ value, onChange, label, className }: { value: string
     <label className={cn("relative block w-full sm:w-72", className)}>
       <span className="sr-only">{label}</span>
       <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-faint" />
-      <input type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={label} autoComplete="off" className="input pl-10 pr-11 [&::-webkit-search-cancel-button]:hidden" />
+      <input type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={label} autoComplete="off" className="input pl-10 pr-11 max-sm:text-base [&::-webkit-search-cancel-button]:hidden" />
       {value && <button type="button" onClick={() => onChange("")} aria-label="Clear the filter" className="absolute right-0.5 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink max-sm:right-0 max-sm:size-11"><X aria-hidden className="size-4" /></button>}
     </label>
   );

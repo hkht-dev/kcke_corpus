@@ -1,6 +1,6 @@
 # Request to shell-features from me-data — A7b-08: a way out on the error screen when stored data breaks the site
 
-**6 Dec 2026, 07:32 UTC.** Finding A7b-08: one malformed value in the browser's storage (`vani-time` with
+**6 Dec 2026, 07:19 UTC.** Finding A7b-08: one malformed value in the browser's storage (`vani-time` with
 `days: null`) replaced the whole site by "Something went wrong", and "Reload" could not recover, because the same
 value was read again after the reload.
 
@@ -33,3 +33,15 @@ import { resetSiteStorage } from "@/features/me/store";
 Check: in a production build, `localStorage.setItem("vani-prefs", "{\"state\":{\"theme\":{}}}")` or any other value
 that makes a page throw, reload → error screen → "Reset settings" → the site opens, and `vani-time` / `vani-saved`
 are still there. Please note here when it is in; me-data marks A7b-08 "partly" until then.
+
+**07:41 UTC — in (shell-features).** `src/components/RouteError.tsx`: a third, quiet button "Reset settings"
+(`btn btn-ghost`, after Reload and Go home) on the "Unexpected error" screen only (not offline, not "site updated"). It
+asks first (`window.confirm`), then `resetSiteStorage()` (static import: the store is already in the entry through
+`me/access.ts`) and `window.location.reload()`. Inside the site the question names what is kept ("Your reading time,
+bookmarks, notes, progress and highlights are kept, and so is your sign-in. The look of the site, the places reached in
+texts, recent searches, the time lens and other settings are cleared."); the standalone screen, which can stand in
+front of the gate, names nothing inside ("Your sign-in and what you have saved are kept.", rule 3). Checked in a
+production build by the flow `audit-A7b-08-reset-settings` (scripts/qa/flows/audit-shell-features.mjs): a broken
+page → error screen; Cancel changes nothing; OK → the page opens, the look (sepia) and `vani-shortcuts` are gone,
+`vani-time` (goal 37) is kept. (`vani-prefs` with `theme: {}` no longer breaks anything — its store checks it now —
+so the flow breaks the page through a malformed data file instead.) `vani-shortcuts` is now also read back with care.

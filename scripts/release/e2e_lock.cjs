@@ -189,7 +189,7 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     // first search also builds a per-kind index (kept afterwards), which takes a few seconds. The time is reported.
     await page.goto(BASE + '/search?q=surrender', { waitUntil: 'domcontentloaded' });
     const st0 = Date.now(); let sbody = '';
-    for (;;) { sbody = await text(page); if ((/results/i.test(sbody) && /surrender/i.test(sbody)) || Date.now() - st0 > 45000) break; /* 45 s: a machine under heavy load (the time is printed; above 4 s it says SLOW) */ await page.waitForTimeout(250); }
+    for (;;) { sbody = await text(page); if ((/results/i.test(sbody) && /surrender/i.test(sbody)) || Date.now() - st0 > 90000) break; /* 90 s: a first search builds an index, which took 50 s at load ~85 (the time is printed; above 4 s it says SLOW) */ await page.waitForTimeout(250); }
     const searchMs = Date.now() - st0;
     await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(800);
     await page.screenshot({ path: OUT + '/4-approved-search.png' }).catch(() => {});
@@ -402,7 +402,7 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     // the history shows the decisions just made
     await page.getByRole('tab', { name: /history/i }).first().click().catch(() => {});
     const hist = await waitText(page, /blocked approved@test\.invalid/i, 20000);
-    t('admin: the history shows the decisions just made', hist.took >= 0 && /approved approved@test\.invalid/i.test(hist.body), (hist.body.match(/[^.\n]{0,40}blocked approved@test\.invalid[^.\n]{0,20}/i)?.[0] ?? hist.body.slice(0, 100)).trim());
+    t('admin: the history shows the decisions just made', hist.took >= 0 && /approved approved@test\.invalid/i.test(hist.body), (hist.body.match(/\S+ blocked approved@test\.invalid/i)?.[0] ?? hist.body.slice(0, 100)).trim());
     // "Remove…" (A8b-13): asked first; the live database cannot remove people yet — the page then says so quietly
     await page.getByRole('tab', { name: /people/i }).first().click().catch(() => {});
     await press(/^remove approved@test\.invalid from the atlas/i);
@@ -413,7 +413,7 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     const offered = await page.getByRole('button', { name: /^remove .* from the atlas$/i }).count();
     t('admin: "Remove…" is asked first; while the database cannot remove people, the page says so quietly and keeps the lists', /cannot be undone/i.test(warned) && end.took >= 0 && alerts === 0
       && (!quiet || (offered === 0 && /approved@test\.invalid/.test(end.body) && !/administrators only/i.test(end.body))),
-      `${quiet ? 'not possible yet, no longer offered ' + (offered === 0) : 'removed'} · alerts ${alerts} — ` + (end.body.match(/[^.]*(not possible yet|was removed from the atlas)[^.]*\./i)?.[0] ?? end.body.slice(0, 100)).trim());
+      `${quiet ? 'not possible yet, no longer offered ' + (offered === 0) : 'removed'} · alerts ${alerts} — ` + (end.body.match(/Not possible yet[^.]*\.|\S+ was removed from the atlas/i)?.[0] ?? end.body.slice(0, 100)).trim());
     // the header's count of waiting requests (one person is waiting)
     await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
     const badge = page.getByRole('link', { name: /requests? (is|are) waiting/i }).first();

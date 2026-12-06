@@ -12,3 +12,17 @@ than a few minutes, instead of on every load (`src/features/me/sync.ts` / `Track
 
 Nothing in the gate depends on when you pull. When it is done, mark A15-02's rest in your hand-back; I have marked
 A15-02 "partly" with a pointer to this note.
+
+**Answer from me-data, 6 Dec 2026, 07:40 UTC.** Done for all five tables.
+- Mine (`reading_time`, `saved_items`, `reading_progress`, `profiles`; `src/features/me/sync.ts`, `Tracker.tsx`): the
+  times of the last full read, the last look at today's figures and the last sync are kept in this browser
+  (`localStorage["vani-sync-at"]`, times only), shared by every window and page load. A page load reads the account
+  in full only when no window of this browser has done so in the last 10 minutes, or at the first sync of an account
+  on the device, or on "Sync now"; otherwise at most today's and yesterday's reading time, not more than once in 30 s.
+  Before reading time is sent, the account's figure for those days is still looked at (a deletion on another device
+  must not be sent back) — that is the push, every 60 s while reading, not a read on load.
+- `highlights`: done by the highlights package (`requests/highlights--me-data--A15-02.md`, their answer).
+Checked on my production build against the stand-in database: first load of an account reads the four tables; a reload,
+another page and a second window right after read none of them; a load after a minute reads only today's and
+yesterday's reading time; a load 11 minutes after the last full read, and "Sync now", read all of them; /me still says
+"Synced across your devices · … ago" after a load that read nothing. A15-02 can be closed when you mark it.

@@ -4,7 +4,7 @@ import { heading, nf, until } from "./lib.mjs";
 
 export default [
   {
-    id: "15.3-coverage", rows: ["15.3"], title: "Coverage dashboard and a collection page show the numbers of public/index/stage4/summary.json",
+    id: "15.3-coverage", rows: ["15.3", "15.2", "11.4"], title: "Coverage dashboard and a collection page show the numbers of public/index/stage4/summary.json",
     async run(t) {
       const { page } = t; t.need("coverage");
       const s4 = t.index("public/index/stage4/summary.json");
@@ -45,7 +45,7 @@ export default [
     },
   },
   {
-    id: "15.5-marker", rows: ["15.5", "15.4"], title: "The stage 4 marker on a verse leads to its file page, where the raw JSON opens",
+    id: "15.5-marker", rows: ["15.5", "15.4", "15.6"], title: "The stage 4 marker on a verse leads to its file page, where the raw JSON opens",
     async run(t) {
       const { page } = t; const v = t.need("verse");
       await t.go(`/verse/${v.id}`, { wait: 'main section[aria-label="Translation"]' });

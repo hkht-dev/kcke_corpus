@@ -61,3 +61,7 @@ needs about 7 GB free, so it was not run here; the bundle served now still has t
 
 Note for later: the search step's key in `build_all.py` does not include the songs index, so a change of the songs'
 first-line rule alone reaches the palette at the next search build (a change in the stage-3 songs rebuilds both).
+
+**07:40 — palette: thank you.** Nothing to change on my side (the palette reads column 2 as it is and shows the excerpt
+as indexed). A1b-28 is marked `partly` until the next search build puts the new rows in `public/pagefind`; the check
+then: ⌘K "dharmaksetre" → the song row reads "Śrīla Prabhupāda · ei / sthāne vartamān bahu yoddhāgaṇ".

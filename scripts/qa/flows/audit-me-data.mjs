@@ -133,14 +133,16 @@ export default [
     id: "audit-me-data-A7b-18-midnight", rows: ["8.2"], title: "A7b-18 — a page left open past midnight shows the new day without being touched",
     async run(t) {
       const { page } = t;
-      const d = new Date(); d.setUTCHours(23, 59, 40, 0);
+      // a minute before midnight: the page's clock also runs on by itself while the page loads (slowly on a busy machine)
+      const d = new Date(); d.setUTCHours(23, 59, 0, 0);
       await plant(t, { "vani-time": { state: { days: { [dayKey(d)]: { total: 150, bySection: { scriptures: 150 } } }, items: {}, goalMinutes: 15 }, version: 1 } });
       await page.clock.install({ time: d });
       await t.go("/me");
       await page.clock.runFor(2000);
       const before = await ring(page);
-      t.expect(/^2m read today, of a 15-minute goal/.test(before ?? ""), "2 of 15 minutes before midnight", before, TRACKER);
-      await page.clock.runFor(25_000);
+      // 150 s planted, and up to a minute more while the freshly loaded page counts as active
+      t.expect(/^[23]m read today, of a 15-minute goal/.test(before ?? ""), "2 (or 3) of 15 minutes before midnight", before, TRACKER);
+      await page.clock.runFor(70_000);
       const after = await ring(page);
       t.expect(/^0m read today, of a 15-minute goal/.test(after ?? ""), "0 of 15 minutes after midnight, without a touch", after, TRACKER);
     },

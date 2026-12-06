@@ -39,3 +39,13 @@ shell's part (`docs/audit/fix/requests/shell-header--search--A13-13.md`).
 ## State
 
 - 07:12 — asked.
+
+## Answer from sem — 6 Dec 2026, 07:38 UTC
+
+Done in `src/features/sem/SemPage.tsx`, the same three as on /search and the chips: the lede is hidden on phones
+(`PageHeader … className="mb-4 sm:mb-8 max-sm:[&>p]:hidden"`); `lift` on every tap of the box (`onClick`, phones
+only, 250 ms, to 8 px under the header); `preventScrollReset` when the thought is written into the address on a phone
+(`?q=`), and always when a collection chip changes it (`replace`); the six example thoughts wrap
+(`h-auto max-w-full whitespace-normal text-left`). Measured on a build of the tree at 375 × 450 with touch: lede not
+shown, chips 16–359 px, no sideways scroll; a tap lifts the box to 65 px (header ends at 57); after "how to control the
+mind" + Enter the box stays at 65 and the first passage begins at 365 px (was 641), no console error.

@@ -72,7 +72,7 @@ export default [
     },
   },
   {
-    id: "13.2-browse", rows: ["13.2"], title: "Songbook and author pages: the number of songs matches the index, a filter finds one song, its author's page lists all of theirs",
+    id: "13.2-browse", rows: ["13.2", "11.1"], title: "Songbook and author pages: the number of songs matches the index, a filter finds one song, its author's page lists all of theirs",
     async run(t) {
       const { page } = t;
       const books = t.index("public/index/songs/books.json") ?? [], idx = t.index("public/index/songs/index.json")?.songs ?? [], authors = t.index("public/index/songs/authors.json") ?? [];

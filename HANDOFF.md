@@ -239,12 +239,14 @@ flagged changes only.
 - New in release 14: the sign-in page tells a visitor nothing about what is inside (owner's decision, §1 item 9): the tagline, the description, the figures, the "What members find here" tiles and the sentence about reading time, bookmarks and notes are gone; the name, "A private library · by invitation", the sign-in card and "How you get in" remain (beside the card on wide screens). The public page head and the install manifest read "Vāṇī Atlas" / "A private library, by invitation."; the link-preview pictures are no longer on the published site. Side effect: Lovable's badge now clears the e-mail button on phones 667 px tall or more (still 15 px over its lower edge at 360×640).
 - Data: stage 3 32,705 files (source `b25a86038f61`); stage 4 50,933 files (source `4dae31fe7d87`); coverage: 31,095 of
   32,705 texts have their stage 4 file (95.1 %) — verses 20,301/20,301, talks 3,854/3,854, prose 402/402, letters
-  6,538/6,582 (44 waiting upstream), songs 0/1,566 (no stage 4 exists for songs).
-- Source watched until 23:32 (watch stopped at the owner's request; the next session restarts it — §3 step 7): last
-  move `e08b4597e` at 22:16 (reports and registry only — no stage 3/4 change, no sync).
+  6,538/6,582 (44 waiting upstream), songs 0/1,566 (none yet: planned upstream, §7 item 5).
+- Source watched until 23:32 (watch stopped at the owner's request; the next session restarts it — §3 step 7). The
+  source moved again at 04:43 on 6 Dec (`3026e50e`): 44 letter extractions in `data/stage4/kg_extracted_v10_letters`,
+  exactly the 44 letters still without one; stage 3 unchanged. A sync is due (`scripts/ops/sync_source.sh`); the
+  coordinator runs it with the data rebuild of release 15.
 - Earlier releases: 1 (19:28), 2–4 (19:40, 19:55, 20:10), 5 (21:05, `53d3f562`), 6 (21:19, `ed184634`), 7 (22:21, `170caf69`), 8 (23:17, `28d0a658`), 9 (23:45, `bb8ce239`), 10 (23:58, `51c79dc5`), 11 (00:14, `c6866b03`), 12 (00:40, `ba527dbc`), 13 (01:01, `1adc8bcd`).
 
-## 6. Work in progress (from 04:34 UTC, 6 Dec): the audit build — one builder per package, twenty at a time
+## 6. Work in progress (from 04:34 UTC, 6 Dec): the audit build — one builder per package
 
 **What is running.** The independent review (`docs/audit/`: 730 findings — 6 critical, 19 high, 243 medium, 318 low,
 144 upgrade ideas — and a roadmap) was brought into this branch at 04:34 (fast-forward from the reviewer's branch
@@ -300,51 +302,8 @@ pipeline, rights or an owner decision. **For the next wave:** U3 (an "ask" box t
 parts 2–3 (the same place on every device, reading plans), U11 (the page's own title from the server, for members
 only — the lock-suite check first).
 
-The table below is the record of the wave before (wave 4: who owned which folders, what each delivered); the open
-ends each of those builders left are in §7.
-
-At 21:43–21:47 every builder of the third wave stopped together on a model usage limit; their edits were committed
-(`df4022b`, one type error fixed by the coordinator). At 22:20 six builders were started again to continue, and at 22:45 a seventh for behaviour tests:
-
-| Builder | Folders it owns | Task | QA port |
-|---|---|---|---|
-| meaning | `scripts/sem/**`, `public/index/sem/**`, `src/features/sem/**`, `docs/SEM_NOTES.md` | **Finished 00:10** (release 11): `/meaning` (word score 0.8 + meaning score 0.2; top-10 recall 38.6 vs 36.8 for word search, paraphrases 21.3 vs 18.5; letters better served by word search, said on the page), "Close in meaning" rail (mounted by the coordinator on verse pages and prose chapters; talks and letters after the talks builder's fix), map data generated but no map page yet. Everything is in `docs/SEM_NOTES.md` — tracker 6.4. | 4815 |
-| time | `src/features/kg/asked/**`, `src/features/kg/time/**` | **Finished 23:15**: Themes over time (`/knowledge/time`) built and checked (34 interactions, three themes, two widths); Question atlas checked (~115 checks, every figure matches the data) and fixed (phone targets, cut bar names, Back position) — tracker 14.10, 14.11. Hub tiles for both pages asked of the knowledge builder | — |
-| perf | `src/features/{search,home,shell,songs,embed}/**`, `src/components/**`, `src/App.tsx`, `src/main.tsx`, `src/index.css`; gate files for import weight only | **Finished 00:20** (step (b) in release 12: time lens counts like the lists and keeps still on phones; home page 626 → 29 KiB of data at first load; songs pages on the shared parts; 44 px tabs, embed button, logo — tracker 3.2, 10.2, 11.3, 11.8, 13.2, 13.3). Its open R12 gaps on phones: lens year buttons, song toolbar, songs A–Z chips, embed configurator, `.chip`. **Step (a) handed back 23:50** (live in progress since releases 8–9; confirmed in release 10): sign-in page without the app (Lovable 98 files 430 KiB → 38 files 238 KiB gzip of scripts), first search faster, search counts correct while loading, ṁ/Ṁ/ṅ faces, 44 px touch areas (`.btn`, `.input`, breadcrumbs, authority chip). **Step (b) since 23:52:** home page deferral, review §E1 leftovers, time lens defects #1 and #3, shared Tabs/Bookmark/Embed targets, full-height loading placeholders. Suggestion for the owner: a sign-in-only Supabase client (−57 KiB on the sign-in page; gate-file change) | 4817 |
-| reader | `src/features/{reader,language,provenance,highlights}/**`, VerseDrawer, RichText, Guarded, BookmarkButton | **Finished 23:05** (review §E2 done; fonts awaited, ~1,090 more references open the drawer, `/source` fixed, print, 44 px targets — tracker rows 1.1–1.6, 2.3, 5.1–5.2, 8.5, 9.1–9.4, 11.3). Its open findings went to the builders who own them: transcripts' citations and RelatedVerses targets → talks-time-me; `.btn` 44 px, breadcrumbs, authority chip, ṁ/Ṁ/ṅ fonts → perf; kg panel growing late on phones → knowledge | — |
-| knowledge | `src/features/kg/{atlas,catalogs,panel}/**`, KgNotice, `src/features/pipeline/**` | **Finished 23:41** (all in release 9): one-line stage 4 marker; coverage pages in plain words ("Extraction coverage"); review §E5; hub tiles "Across the years"; the panel holds its place (CLS 0.053 → 0); 44 px targets — tracker 14.2–14.9, 15.3–15.5. Suggestions left: one "Filters" sheet for the catalogues on phones; the generator could list the units that have notes (panel reserves space only there); `kgTo.asked()/time()` exist in `src/lib/kg.ts` for nav and smoke | — |
-| talks-time-me | `src/features/{lectures,letters,network,timeplace,journeys,explore,me}/**` (not the gate files) | **Finished 23:37**: review §E3, §E4, §E6 done; transcripts link their scripture references; RelatedVerses preview fixed; 44 px phone targets in all seven folders; My Atlas, globe and constellation finished — tracker rows 2.3, 2.4, 2.6, 3.1–3.6, 4.1, 4.2, 6.3, 7.1–7.4, 8.2, 8.3, 11.3, 11.5, 11.6. Suggestions left: a history entry per filter-chip click (Back undoes the last filter, site-wide); shared Tabs/Bookmark/Embed targets (→ perf step b) | — | Resumed 23:43 for the load-time layout shifts of talks and letters: **finished 00:45** (in release 12; 0.59–0.93 → 0.000).
-| flows | `scripts/qa/flows.mjs`, `scripts/qa/flows/**`, one `package.json` script, a section of `docs/RELEASING.md` | **Finished 23:31**: 48 flows over 47 tracker rows (49 over 48 since search by meaning, release 11); desktop 48/48 pass (1 min 16 s), phone 43 pass + 5 skipped (need keyboard or mouse). Since 23:4x a stage of every release (`release.sh`, after smoke). Defects found → perf (time lens jump on phones, search counts lag, lens counts duplicates); arrow keys right after a verse appears (very low) → backlog §7 | — |
-
-**Status (builders' own reports at 23:33, updated 00:05) and the plan:**
-- talks-time-me — **handed back 23:37** (earlier than estimated); released as release 9.
-- knowledge — **handed back 23:41**; everything was already in the release 9 commit.
-- talks-time-me (resumed 23:43) — two big load-time layout shifts at 375 px (talk 660219: CLS 0.59; letter to Mahatma
-  Gandhi 1947: 0.71). **Handed back 00:45** (its edits were already in release 12): every talk and letter measured
-  0.000 at 375 and 1440 px (tracker 11.5, 11.6); left: `/qa` at 1440 px (year files arrive one by one), the same
-  full-height placeholder for the network, time-and-place, journeys, explore and My Atlas pages, a sized Embed-button
-  placeholder in `src/components/Guarded.tsx`. The coordinator then mounted "Close in meaning" on talks and letters
-  (release 13).
-- perf — step (a) handed back 23:50 (its changes were live in progress since release 8 — sign-in page — and release 9 — search, fonts, touch areas; confirmed in release 10); step (b) started 23:52. Done in (a): signed-out split (366.5 → 192.9 KiB gzip JS locally), first search (results 0.6–0.9 s, kind links
-  0.7–1.7 s instead of 2.1–6.3 s, CLS 0.28 → 0.0003), ṁ/Ṁ/ṅ font faces (1–2 KB each, none on the sign-in page).
-  Coordinator's decision: hand back in two steps — (a) ≈ 60 min: items 1–2 + fonts + shared CSS (44 px `.btn`,
-  breadcrumbs, authority chip) with Lovable build, lock suites and smoke; (b) ≈ 90 min more: home page deferral,
-  review §E1 leftovers, and the three behaviour-test defects in its folders (time lens jump on phones, search counts
-  lag, lens counts duplicate recordings). If the session ends between (a) and (b), (b) is the next session's task.
-  **Step (b) handed back 00:20** (two hours early) → release 12.
-- meaning — **handed back 00:10, released as release 11** (tracker 6.4). Before that: data side done: `scripts/sem/build_sem.py` builds the set in ≈ 2.5 min (≈ 15 min with a fresh word2vec
-  train), `validate_sem.py`, `eval_sem.py`, a 60-query paraphrase test. Shipped files vs plain word search (BM25,
-  3,464 questions): R@10 38.6 vs 36.8 (+1.8, 95 % CI [+0.7, +2.9]); paraphrases P@10 21.3 vs 18.5 (+2.8 [+1.0, +4.7]).
-  First query downloads ≈ 3 MB gzip. Remaining: the `/meaning` page, the "Close in meaning" rail, routes, QA,
-  `public/index/sem/` written once by the generator, `docs/SEM_NOTES.md` (written first, so a new session can
-  continue). Hand-back ≈ 01:35–02:05 → release. **00:05:** `public/index/sem/` written and validated (286 files,
-  23.5 MB; saved in `f35218a`, which the next release pins as its data); the page is reachable by its address since
-  release 10 (its routes are in `src/components/Site.tsx`), not yet in the menu; flows for it in
-  `scripts/qa/flows/discover.mjs` in progress.
-- Owner's instruction (23:30): let the running builders complete; release each result as it lands.
-
-If this session ends before they report: their edits are in the working tree of the machine they ran on and in the
-last savepoint on GitHub; continue from the code (`git log -- <folder>`), the review sections and this table.
+The builders of the wave before (wave 4, 22:20–01:02 on 5–6 Dec: meaning, time, perf, reader, knowledge,
+talks-time-me, flows) are recorded in §11 (entries 22:20 to 00:45); the open ends they left are in §7.
 
 ## 7. What is not done, and what to do next
 
@@ -592,3 +551,9 @@ The tracker's "Open decisions" section has the details; the short list:
   and ports into `scripts/build_index.py` only after the coordinator's data run for release 15 ("port window open").
   The index is stale again (reader-verse's A1a-05/A10b-29 in the generator since 07:20, no real run): release 15
   needs the full `build_all.py` run.
+- **07:40** — **Correction to the records** (docs-records, finding A10d-14): most of the speed builder's step (b)
+  went live with **release 11**, not 12 — a savepoint had committed its work in progress: the lighter home page (626 →
+  29 KiB of data at first load), the songs pages on the shared parts, the 44 px tabs and most of the time-lens work.
+  Release 12 brought the layout-shift fix and the rest of the time lens. (Checked in the Lovable clone:
+  `56829aa..e901cfc` and `e901cfc..ea28535`.) The tracker and the status report were corrected by docs-records; §6
+  no longer carries the old wave's table (its facts are in this log, 22:20–01:02).

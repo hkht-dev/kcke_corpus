@@ -76,8 +76,9 @@ export default [
       if (lag > 800) t.warn(`after choosing the Letters tab the year filters showed the counts of the previous search for about ${Math.round(lag / 100) / 10} s — src/features/search/SearchPage.tsx`);
       const best = labels.reduce((a, l) => (num(l.split(":")[1]) > num(a.split(":")[1]) ? l : a), labels[0]);
       const [y, yn] = [best.split(":")[0], num(best.split(":")[1])];
-      // a phone shows the filters in a sheet (the aside beside the results is hidden there): tap the year in it
-      if (t.mobile) await page.locator(`[role="checkbox"][aria-label="${best}"]`).filter({ visible: true }).first().tap();
+      // a phone shows the filters in a sheet (the aside beside the results is hidden there), the years as a grid of
+      // buttons that say the year and its count (SearchPage.tsx YearFacet, data-year-grid): tap the year in it
+      if (t.mobile) await page.locator('[data-year-grid] [role="checkbox"]').filter({ hasText: new RegExp(`^\\s*${y}`) }).filter({ visible: true }).first().tap();
       else await page.locator(`main aside[aria-label="Filters"] [role="checkbox"][aria-label="${best}"]`).click();
       let inYear = null;
       await until(async () => { inYear = await count(page); return inYear.n === yn; }, `the results of ${y}`, { timeout: 20_000 }).catch((e) => { if (e?.name !== "FlowError") throw e; });

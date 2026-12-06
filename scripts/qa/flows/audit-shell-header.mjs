@@ -323,4 +323,50 @@ export default [
       t.expect(!bad.length, "layout shift under 0.1 on each page", JSON.stringify(out), LAYOUT);
     },
   },
+  {
+    id: "11.3-shell-nav-h1", rows: ["11.3"], desktop: true, timeout: 420,
+    title: "Every menu name is the page's own h1 (design rule 'nav label = page h1', with its rulings); Embed is not offered while on hold",
+    async run(t) {
+      const { page } = t;
+      // the rulings of docs/DESIGN_RULES.md ("Names"): the menu's short name, the page's longer heading
+      const RULED = { "/songs": /^Songs of the ācāryas$/, "/qa": /^Questions people asked Śrīla Prabhupāda$/, "/knowledge/questions": /^Questions the teachings answer$/,
+        "/today": /^\d{1,2} [A-Z][a-z]+$/ };
+      await t.go(START);
+      const links = await page.evaluate(() => [...document.querySelectorAll('footer nav[aria-label="Sitemap"].hidden a, footer nav[aria-label="Sitemap"]:not(.sm\\:hidden) a')]
+        .map((a) => ({ label: a.textContent.replace(/\s+/g, " ").trim(), href: a.getAttribute("href") })).filter((l, i, all) => all.findIndex((x) => x.href === l.href) === i));
+      t.expect(links.length >= 30, "the desktop site map lists the menu (30 or more pages)", links.length, FOOTER);
+      const offered = await page.evaluate(() => [...document.querySelectorAll('footer a[href^="/embed"], [data-shell="header"] a[href^="/embed"]')].length);
+      t.expect(!offered, "no link to Embed in the footer or the header menu (on hold)", offered, NAV);
+      const wrong = [];
+      for (const l of links) {
+        await t.go(l.href, { wait: "main h1", timeout: 30_000 });
+        await sleep(300);
+        const h1 = await page.evaluate(() => document.querySelector("main h1")?.textContent.replace(/\s+/g, " ").trim() ?? null);
+        const ok = h1 === l.label || (RULED[l.href] && RULED[l.href].test(h1 ?? ""));
+        if (!ok) wrong.push(`${l.label} → ${JSON.stringify(h1)} (${l.href})`);
+      }
+      t.metric("pages", links.length);
+      t.expect(!wrong.length, "menu name = h1 on every page (or a ruled pair)", wrong.join(" · "), NAV);
+    },
+  },
+  {
+    id: "11.3-shell-arrival", rows: ["11.3", "10.3"], desktop: true, title: "A link moves focus to the new page's h1; Back says the page's name in one polite live region (no second announcer)",
+    async run(t) {
+      const { page } = t;
+      await t.go(START);
+      t.step("footer: Letters");
+      await page.locator('footer nav[aria-label="Sitemap"] a[href="/letters"]').last().click();
+      await heading(page, /^Letters$/, "the Letters page");
+      const focused = await until(() => page.evaluate(() => document.activeElement?.matches("main h1") ? document.activeElement.textContent.trim() : null), "focus on the h1", { timeout: 8000 }).catch(() => null);
+      t.expect(focused === "Letters", "focus on the new page's h1", focused, "src/features/shell/title.ts");
+      const y = await scrollY(page);
+      t.expect(y === 0, "the focus did not scroll the page", `scrollY ${y}`, "src/features/shell/title.ts");
+      t.step("Back");
+      await page.goBack();
+      const said = await until(() => page.evaluate(() => document.getElementById("vani-page-announcer")?.textContent || null), "the announcement", { timeout: 8000 }).catch(() => null);
+      t.expect(!!said && /page opened/.test(said), "Back is announced (a polite live region)", said, "src/features/shell/title.ts");
+      const regions = await page.evaluate(() => [...document.querySelectorAll('[aria-live="polite"]')].filter((r) => /page opened/.test(r.textContent ?? "")).length);
+      t.expect(regions === 1, "one announcer, not two", regions, LAYOUT);
+    },
+  },
 ];

@@ -15,3 +15,8 @@ is yours to judge — they keep their own measure (`.measure`) either way.
 /songs, a songbook, an author, /songs/ragas and two songs).
 
 **State:** 07:02 — asked. A9d-01 stays `partly` until this is answered.
+
+**Answer from sem, 6 Dec 2026, 07:38 UTC.** Done: `<Page wide>` on both returns of `SemPage.tsx` and on all four states
+of `MapPage.tsx` (loading, error and empty were narrow while the map itself was wide). Measured at 1440 × 900 on a build
+of the tree: `/search?q=surrender`, `/meaning`, `/meaning?q=surrender` and `/meaning/map` all have `main` 1400 px and
+the heading's left edge at 44 px. The passages keep their own measure (`.measure`, quoted text serif at 41rem).

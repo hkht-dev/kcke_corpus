@@ -399,14 +399,17 @@ export default [
       const marked = page.locator('main aside ol [aria-current="step"]');
       await marked.waitFor({ timeout: 15_000 });
       t.expect((await marked.innerText()).includes(A), `the stay at ${A} marked in the month's numbered stays`, await marked.innerText(), GLOBE);
+      // the step buttons are pressed with the keyboard: a click waits for the 3D globe's frames to settle, which on a
+      // busy machine running two globes at once can take longer than the limit
+      const press = async (loc) => { await loc.focus(); await page.keyboard.press("Enter"); };
       t.step("Next stay");
-      await page.getByRole("button", { name: "Next stay" }).click();
+      await press(page.getByRole("button", { name: "Next stay" }));
       await until(() => stayInUrl() === b.from, `?stay=${b.from}: the next stay of the record, at ${B}`, { timeout: 10_000 });
       t.expect((await marked.innerText()).includes(B), `the stay at ${B} marked`, await marked.innerText(), GLOBE);
       const legend = (await page.locator('main ul[aria-label^="In "]').innerText()).replace(/\s+/g, " ");
       t.expect(legend.includes(`${A} → ${B}`), `the journey ${A} → ${B} in the legend over the globe`, legend, GLOBE);
       t.step("Month");
-      await page.getByRole("group", { name: "Step of the journey" }).getByRole("button", { name: "Month" }).click();
+      await press(page.getByRole("group", { name: "Step of the journey" }).getByRole("button", { name: "Month" }));
       await until(() => stayInUrl() == null, "no ?stay= once the steps are months", { timeout: 10_000 });
     },
   },

@@ -1,11 +1,16 @@
 /* Audit build, package shared-text — the text of the reading pages and the verse panel: the link code of the source
  * ("[[bg/4/9|[Bg. 4.9] ]]") is shown as its label and links the verse its path names (A12-02), the verse panel keeps
- * the keyboard inside it (A9b-01), and a reference to a verse the library does not hold says why (A1a-10).
- * Every id is taken from the indexes and the files on disk (verses/toc, verses/ch, books.json, stage 3), never written
- * in here. */
+ * the keyboard inside it (A9b-01), and a reference to a verse the library does not hold says why (A1a-10); a letter's
+ * asterisks are note signs (A12-10); controls are named by the words they show and the authority profile opens by
+ * keyboard (A9b-12, A6a-26); a name from the address is looked up only when plain (A2b-30); the stored lens is checked
+ * (A3a-21) and shared by every tab (A3a-12).
+ * Every id is taken from the indexes and the files on disk (verses/toc, verses/ch, books.json, stage 3, the runner's
+ * ids), never written in here. */
 import { SkipFlow, until } from "./lib.mjs";
 
 const RICH = "src/components/RichText.tsx", REFS = "src/lib/refs.ts", DRAWER = "src/components/VerseDrawer.tsx";
+const DATA = "src/lib/data.ts", STORE = "src/lib/store.ts";
+const lensChip = (page) => page.locator('button[aria-haspopup="dialog"][aria-label^="Time lens"]').first();
 
 /* the rules of src/lib/refs.ts (readLinks, wikiTarget), restated for the checks (the page's code is TypeScript) */
 const WIKI = /\[\[([^\s\][|]+)\|\s*((?:[^\][]|\[[^\][]*\])*?)\]*\s*\]\]/g;
@@ -199,6 +204,76 @@ export default [
       const said = await tip.first().innerText();
       if (file?.authority_profile?.authority_family === "SRILA_PRABHUPADA_PRIMARY") t.expect(said.includes("Śrīla Prabhupāda") && !/Srila prabhupada/i.test(said), "the profile to name “Śrīla Prabhupāda”", said, BADGE);
       t.expect(await chip.evaluate((el) => { const id = el.getAttribute("aria-describedby"); return !!id && !!document.getElementById(id)?.textContent; }), "the profile to be the chip's description while shown", "no aria-describedby", BADGE);
+    },
+  },
+  {
+    id: "audit-A2b-30-plain-names", rows: ["4.1"],
+    title: "A person address with an encoded '../' is not looked up: “Person not found”, and the person's file is not asked for",
+    async run(t) {
+      const { page } = t; const person = t.need("person");
+      const asked = [];
+      page.on("request", (r) => { if (decodeURIComponent(new URL(r.url()).pathname).startsWith("/index/people/")) asked.push(r.url()); });
+      await t.go(`/people/network%2F..%2F${person.slug}`);
+      const h = (await page.locator("main h1").first().innerText()).trim();
+      t.expect(/not found/i.test(h), "“Person not found”", h, DATA);
+      t.expect(asked.length === 0, "no person file asked for", asked.join(" "), DATA);
+      await t.go(`/people/${person.slug}`);
+      const named = (await page.locator("main h1").first().innerText()).trim();
+      t.expect(named === person.name, `the plain address to show ${person.name}`, named, DATA);
+    },
+  },
+  {
+    id: "audit-A3a-21-damaged-lens", rows: ["3.2"],
+    title: "A damaged stored lens (not a day, or a period that runs backwards) is no lens; a sound one is kept",
+    async run(t) {
+      const { page } = t; const ly = t.need("lensYear");
+      await t.go("/lectures");
+      for (const [what, state] of [["not a day", { from: "abc", to: "xyz" }], ["numbers", { from: Number(ly.year), to: Number(ly.year) + 1 }], ["backwards", { from: `${Number(ly.year) + 1}-01-01`, to: `${ly.year}-01-01` }]]) {
+        t.step(`store a lens that is ${what}, reload`);
+        await page.evaluate((s) => localStorage.setItem("vani-lens", JSON.stringify({ state: s, version: 0 })), state);
+        await page.reload({ waitUntil: "domcontentloaded" });
+        await page.locator("main h1").first().waitFor();
+        const chip = await lensChip(page).getAttribute("aria-label");
+        t.expect(/all years/.test(chip ?? ""), `the chip to read “all years” (${what})`, chip, STORE);
+        t.expect(!(await page.locator("main").getByText(/^Showing .* only/).count()), `no “Showing … only” banner (${what})`, "a banner", STORE);
+      }
+      t.step(`store ${ly.year}, reload`);
+      await page.evaluate((y) => localStorage.setItem("vani-lens", JSON.stringify({ state: { from: `${y}-01-01`, to: `${y}-12-31` }, version: 0 })), ly.year);
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await until(async () => (await lensChip(page).getAttribute("aria-label"))?.includes(ly.year), `the chip to read ${ly.year}`);
+      await page.evaluate(() => localStorage.removeItem("vani-lens"));
+    },
+  },
+  {
+    id: "audit-A3a-12-two-tabs", rows: ["3.2"], desktop: true,
+    title: "Two tabs share the lens: a period chosen in one shows in the other without a reload, and a Clear in the other reaches the first",
+    async run(t) {
+      const { page, ctx } = t;
+      await t.go("/lectures");
+      await page.evaluate(() => localStorage.removeItem("vani-lens"));
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await page.locator("main h1").first().waitFor();
+      const other = await ctx.newPage();
+      await other.goto(`${t.base}/letters`, { waitUntil: "domcontentloaded" });
+      await other.locator("main h1").first().waitFor();
+      await page.bringToFront();
+      t.step("tab A (/lectures): choose a year in the time lens, Apply");
+      await lensChip(page).click();
+      const panel = page.locator('div.vani-lens-pop[role="dialog"]'); await panel.waitFor();
+      const years = panel.locator('[aria-label^="Single years"] button');
+      await years.nth(Math.floor((await years.count()) / 2)).click();
+      await panel.getByRole("button", { name: "Apply" }).click();
+      await until(async () => !/all years/.test((await lensChip(page).getAttribute("aria-label")) ?? ""), "tab A's chip to show the period");
+      const chosen = await lensChip(page).getAttribute("aria-label");
+      t.step("look at tab B (/letters), not reloaded");
+      await until(async () => (await lensChip(other).getAttribute("aria-label")) === chosen, `tab B's chip to read “${chosen}”`).catch(async () =>
+        t.expect(false, `tab B's chip to read “${chosen}”`, await lensChip(other).getAttribute("aria-label"), STORE));
+      t.step("tab B: Clear the lens");
+      await other.bringToFront();
+      await other.getByRole("button", { name: "Clear the time lens" }).first().click();
+      await until(async () => /all years/.test((await lensChip(page).getAttribute("aria-label")) ?? ""), "tab A's chip to read “all years” again").catch(async () =>
+        t.expect(false, "tab A's chip to read “all years” after tab B cleared", await lensChip(page).getAttribute("aria-label"), STORE));
+      await other.close();
     },
   },
 ];

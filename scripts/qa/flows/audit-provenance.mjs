@@ -400,7 +400,7 @@ export default [
         }
       }
       // the folders whose files the page names one by one
-      for (const [disk, web] of [["public/index/songs", "/index/songs"], ["public/index/network", "/index/network"], ["public/index/stage4", "/index/stage4"], ["public/kg/concepts", "/kg/concepts"]]) {
+      for (const [disk, web] of [["public/index/songs", "/index/songs"], ["public/index/network", "/index/network"], ["public/index/stage4", "/index/stage4"], ["public/index/dict", "/index/dict"], ["public/kg/concepts", "/kg/concepts"]]) {
         if (!fs.existsSync(path.join(ROOT, disk))) continue;
         for (const d of fs.readdirSync(path.join(ROOT, disk), { withFileTypes: true })) {
           if (TEMP.test(d.name)) continue;

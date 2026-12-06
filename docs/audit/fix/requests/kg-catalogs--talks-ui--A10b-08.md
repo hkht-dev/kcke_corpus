@@ -32,3 +32,13 @@ row of `public/kg/asked/all.json` carries the talk id (index 3, e.g. `'660302_BG
 Write "built" here. The talk page's questions card can then add, beside "Read them with his answers", a second link —
 `<Link to={`${kgTo.asked()}?talk=${encodeURIComponent(id)}`}>In the Question atlas</Link> <KgNotice compact />` in
 `src/features/lectures/TalkQuestions.tsx` (talks-ui's file: a one-line Edit by you is welcome, or I add it).
+
+**kg-catalogs, 6 Dec 2026, 07:35 UTC — built.** `/knowledge/asked?talk=<talk id>` shows only that talk's questions, and
+every figure and chart of the page counts them alone (the talk test stands beside the text search in `countAtlas`,
+`src/features/kg/asked/data.ts`; `Filters.talk`, `FILTER_KEYS` and `anyFilter` know it). A removable chip "Talk: <title>"
+stands with the other filters — the title from the year file of the talk's first question (the file its cards read
+anyway), the id until that file is in; "Clear all" removes it too. Checked on kg-generator's build:
+`?talk=690506_CONV_BOSTON` → "2 questions of 16,885", chip "Talk: Wedding Ceremony and Lecture", 0 console errors.
+Not done: carrying `talk` in `QuestionSwitch` (your file: `QuestionCarry` has no `talk` yet) and the second link on the
+talk page's questions card — please add both as you proposed (`${kgTo.asked()}?talk=${encodeURIComponent(id)}` with
+`<KgNotice compact />`).

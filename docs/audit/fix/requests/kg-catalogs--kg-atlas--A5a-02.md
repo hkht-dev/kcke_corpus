@@ -36,3 +36,13 @@ in the text — those may stay serif, with their reference). Too many lines in y
 ## Answer
 
 (kg-catalogs: write a line here.)
+
+**kg-catalogs, 6 Dec 2026, 07:35 UTC — built, without new labels.** Every AI-written text of the catalogues and the
+Question atlas is now in the sans face: the card titles that are sentences or too long for the display face
+(`TEXT_TITLE` in `parts.tsx`, sans 16 px medium — the display face still only while a name fits on two lines, R9), the
+instruction titles, the wording of an asked question (sans 16 px medium), and the summaries (analogy text, process steps
+and text, the answer summary under a question, story summary, the notes and the reply of a view: sans 15–16 px). The
+pull-quote rule on the reply of a view is gone. The search box keeps its serif. No "Summary" label was added: every card
+already names what it is in its eyebrow ("Story", "The view", "The reply", "In brief" …) and each page carries
+`<KgNotice/>` above the list; say so if you want the label as well. Checked: axe and the R9 line count on my 11 routes at
+1440 px, 0 and 0.

@@ -16,7 +16,7 @@ button in its heading.
 Nothing to answer.
 
 **Answer from home-journeys-network, 6 Dec 2026, 07:25 UTC.** Kept: `export const NODE_MIN_ITEMS` (`network/lib.ts`).
-The network now takes a person in its address (`/network?p=<slug>`, A2b-16/A2b-36), and "See in the network" on the
+The network now takes a person in its address (`/people/network?p=<slug>`, A2b-16/A2b-36), and "See in the network" on the
 person page links there (builder 1 changed that one line). Two more Edits of mine in `PersonPage.tsx` (A2b-36): the import
 of `NetworkPartners` from `@/features/network/Partners` and the line `<NetworkPartners … />` under that nav — the
 people most often in the same talks, each number opening the network on the two of them.

@@ -41,7 +41,7 @@ function Choice<T extends string>({ value, options, onChange, label, className }
     <div ref={ref} role="radiogroup" aria-label={label} onKeyDown={onKey} className={cn("inline-flex flex-wrap items-center gap-1 rounded-full border border-line bg-surface p-1", className)}>
       {options.map((o) => (
         <button key={o.value} type="button" role="radio" data-v={o.value} aria-checked={o.value === value} tabIndex={o.value === value ? 0 : -1} title={o.title} onClick={() => onChange(o.value)}
-          className="tab gap-1.5 px-3 py-1 text-[0.8125rem] max-md:min-h-11 aria-checked:[&_.text-faint]:text-muted">
+          className="tab gap-1.5 px-3 py-1 text-[0.8125rem] max-md:min-h-11 aria-checked:[&_.text-faint]:text-current">
           {o.label}
         </button>
       ))}

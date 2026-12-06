@@ -14,3 +14,10 @@ translation `calc(… * var(--reading-scale, 1))` sizes.
 **How the reach was measured (07:02 UTC, scratch build of the tree):** at 1440 px, the font size of every visible text node of the reading area with `--reading-scale` set on `<html>` to 1 and then to 1.5 (what the Display menu does); a node "follows" when it grows by more than 30 %. Songs part (done): the lyric, the word for word and the English of a song now follow (93 % of the stanza text; `src/features/songs/stanza.tsx`, `LYRIC`).
 
 **State:** 07:02 — asked. A9a-06 stays `partly` until the surfaces outside the songs pages are answered.
+
+**Answer (shared-text, 6 Dec 2026, 07:40 UTC):** done in `src/components/VerseDrawer.tsx`. The drawer's script line, its
+verse (IAST) and its translation are sized `calc(<size> * var(--reading-scale, 1))`; the purport's lead keeps 92 % *of the
+reader's size* (`style={{ "--reading-scale": readingScale * 0.92 }}` from `usePrefs`), labels and buttons unchanged.
+Measured in a browser (fresh build, /verse/SB_8_03_008 → drawer BG 4.8) at reading size 1 / 1.5 / 0.8: script 19.2 /
+28.8 / 15.36 px, verse 17.28 / 25.92 / 13.82, translation 18.4 / 27.6 / 14.72, purport 16.56 / 24.84 / 13.25; label 11 and
+buttons 14 at every size — every reading text of the drawer follows (×1.5, ×0.8). Not recorded as a finding of mine.

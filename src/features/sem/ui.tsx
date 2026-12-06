@@ -12,10 +12,11 @@ import { isMissing, neighbours, neighboursOfUnits, type Neighbour } from "./engi
 
 /** One colour per collection (docs/DESIGN_RULES.md R2): every kind of talk is the lectures colour. */
 export const KIND_META: Record<SemKind, { label: string; plural: string; badge: string; dot: string }> = {
-  verse: { label: "Verse", plural: "Verses", badge: "bg-verses/15 text-verses border-verses/30", dot: "bg-verses" },
-  talk: { label: "Talk", plural: "Talks", badge: "bg-lectures/15 text-lectures border-lectures/30", dot: "bg-lectures" },
-  letter: { label: "Letter", plural: "Letters", badge: "bg-letters/15 text-letters border-letters/30", dot: "bg-letters" },
-  book: { label: "Book", plural: "Books", badge: "bg-books/15 text-books border-books/30", dot: "bg-books" },
+  // badge text: the collection colour with a fifth of ink, 4.5:1 on its own tint in every theme (A9b-11; as ui.tsx Badge)
+  verse: { label: "Verse", plural: "Verses", badge: "bg-verses/15 text-[color-mix(in_srgb,var(--c-verses)_80%,var(--ink))] border-verses/30", dot: "bg-verses" },
+  talk: { label: "Talk", plural: "Talks", badge: "bg-lectures/15 text-[color-mix(in_srgb,var(--c-lectures)_80%,var(--ink))] border-lectures/30", dot: "bg-lectures" },
+  letter: { label: "Letter", plural: "Letters", badge: "bg-letters/15 text-[color-mix(in_srgb,var(--c-letters)_80%,var(--ink))] border-letters/30", dot: "bg-letters" },
+  book: { label: "Book", plural: "Books", badge: "bg-books/15 text-[color-mix(in_srgb,var(--c-books)_80%,var(--ink))] border-books/30", dot: "bg-books" },
 };
 
 export function KindBadge({ kind, className }: { kind: SemKind; className?: string }) {

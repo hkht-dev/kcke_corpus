@@ -227,6 +227,15 @@ export default function SongPage() {
       {/* stage 3 → stage 4 status of this song's file (pipeline feature); renders nothing until that feature exists */}
       <Stage4Card kind="s" id={id} className="mt-10 max-w-3xl print:hidden" />
 
+      {/* on paper only, in place of the site's closing line (src/index.css, .print-credit; A7a-14): a song is not a text of
+          the Book Trust — whose the lyric is, whose the English is, and where the text comes from */}
+      <p className="print-credit">
+        {title}. Lyric: {p.author_id ? shownAuthor : "author not named in the source"}{lp.author_attributed_marker ? " (attributed)" : ""}.
+        {headline && <> {headline}.</>}
+        {makeup.verseAll > 0 && <> The translations of the linked verses: © The Bhaktivedanta Book Trust International, Inc.</>}
+        {p.source_url_en && <> Source: {p.source_url_en}.</>} — Vāṇī Atlas
+      </p>
+
       {sing && <SingAlong title={title} author={p.author_id ? shownAuthor : null} stanzas={stanzas} canon={canon.data} authority={authority.data} sourceUrl={p.source_url_en} onClose={closeSing} />}
     </Page>
   );
@@ -319,7 +328,7 @@ function Provenance({ song, id, statements, verseProfiles: vp, className }: { so
       )}
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-faint">
         {url && <a href={url} target="_blank" rel="noopener noreferrer" className={cn(quiet, "touch-target inline-flex items-center gap-1")}>Original page{host && ` at ${host}`} <ExternalLink aria-hidden className="size-3" /></a>}
-        <Link to={to.source(songRawPath(id))} className={cn(quiet, "touch-target inline-flex items-center gap-1")}><FileJson aria-hidden className="size-3.5" /> View source JSON</Link>
+        <Link to={to.source(songRawPath(id))} className={cn(quiet, "no-print touch-target inline-flex items-center gap-1")}><FileJson aria-hidden className="size-3.5" /> View source JSON</Link>
       </div>
       {lp.registry_basis && <p className="mt-3 text-xs leading-relaxed text-faint">Basis in the author registry, as the data states it: {lp.registry_basis}</p>}
     </aside>

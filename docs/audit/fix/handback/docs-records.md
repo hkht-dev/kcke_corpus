@@ -1,36 +1,61 @@
-# Hand-back — package `docs-records` (running record, kept current while the work goes on)
+# Hand-back — package `docs-records` (running record, kept current while the work went on)
 
 Owner of: `HANDOFF.md` (not §5, §6, §11 — the coordinator's), `CLAUDE.md` (facts only, no rule loosened), `README.md`,
 `docs/FEATURE_TRACKER.md`, `docs/STATUS_REPORT.md`. The coordinator writes these files too: small exact Edits only,
-each re-read just before. Every correction is checked against the code or the data, not against another document.
-Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/docs-records`. Port 5374: a production build of the tree of
-06:00 served there for browser checks (one browser at a time).
+each re-read just before. Every correction was checked against the code or the data, not against another document.
+Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/docs-records` (the QA server on port 5374 was stopped at 07:38).
 
-## State (06:55 UTC)
-- 41 findings (12 medium, 27 low, 2 ideas) + 3 requests addressed to this package (docs-guides A10d-19, docs-guides
-  A4b-13, release-ops "handoff").
-- The places `scripts/ops/record_release.py` rewrites are checked after every batch of edits (all still match once).
+## State (07:39 UTC, 6 Dec): finished
+- 42 findings: **37 fixed, 3 partly, 1 deferred, 1 needs-owner** (`docs/audit/fix/status/docs-records.jsonl`; the last
+  line per id counts).
+- All 9 requests addressed to this package are answered in their files (release-ops "handoff" items 1–19, sem, me-data
+  A7b-09, coordinator row 4.2, sync A10d-09, docs-guides A8b-08 / A10d-19 / A4b-13, shared-build rows).
+- `scripts/ops/check_handoff.py` at 07:39: all 131 names in HANDOFF.md exist (19 scripts parse); all 198 in the tracker,
+  the status report, README.md and CLAUDE.md. The places `scripts/ops/record_release.py` rewrites still match once.
+- CLAUDE.md: no change needed (its facts hold; no rule touched).
 
-## Done (marked)
-- A10d-20 (README run-locally order, guide tables; HANDOFF §10 SEM_NOTES), A10d-19 for docs-guides (README "Refresh the
-  data" names `scripts/ops/sync_source.sh`).
-- A1a-13, A1b-13 (rows 1.1, 1.2, 5.2), A2a-17, A2a-28 (row 4.2), A2b-05 (row 4.3, HANDOFF §7.7), A3a-14, A3a-04,
-  A2b-06 (rows 3.1, 3.2, 4.1), A3b-06 (rows 3.3, 3.4, 6.3).
+## Left (partly) — who does it
+- **A10c-16**: `docs/KG_PIPELINE.md:50` still says 50,889 stage 4 files (50,933 at `4dae31fe`) — docs-guides,
+  `requests/docs-guides--docs-records--A10c-16.md`, unanswered at 07:35. (RELEASING.md's "about 7 GB" is done.)
+- **A10d-14**: HANDOFF §6 table row "perf" still credits release 12 with what went live in release 11; §11 if wanted —
+  the coordinator, `requests/coordinator--docs-records--A10d-14.md`.
+- **A10d-15**: HANDOFF §6 still carries the 22:20 wave's working notes ("Hand-back ≈ 01:35–02:05", "discover.mjs in
+  progress", "If this session ends before they report …") — the coordinator, `requests/coordinator--docs-records--A10d-15.md`.
+- **Deferred, A10d-29**: the hand-over proven by a clean session on another account after the audit build (plan in
+  tracker row 17.8). **Needs the owner, A8b-16**: rests on decision 1 (repository private); history is never rewritten.
 
-## Done, not yet marked (marked as the remaining rows land)
-- HANDOFF §2 (branches, sizes, `sem/`), §3 step 1 (branch set-up for a cloud session, tried on a single-branch clone;
-  shallow clone), §7 items 2, 5, 7 (A10d-08, A10c-16, A10d-15, A10e-13, A2a-19, A4b-13 HANDOFF part).
-- Tracker top block (A10d-02), rows 1.3, 1.7, 2.4 (A4a-16, A4a-17, A10a-07).
+## Other open requests written by this package
+- `coordinator--docs-records--A10e-13.md`: two lines of HANDOFF §5 — songs "no stage 4 exists" → "none yet: planned
+  upstream"; "Source watched … last move e08b4597e" → the source moved at 04:43 (`3026e50e`, the 44 waiting letters).
+  (I put the first into §5 by mistake at 07:27 and took it out before 07:30; §5 is as the coordinator left it.)
+- `upstream--docs-records--A10e-13.md`: `docs/UPSTREAM_REPORT.md:355` pastime figures (15,810 in 99 books → 19,106
+  chapter files in 83 books, from the source's intake report at `e08b4597e`).
+- Answered: release-ops A10d-08 (LOVABLE_BRANCH guard), A10d-13 (savepoint merge), A10c-16 (RELEASING 7 GB);
+  docs-guides A10d-13 (DATA_PIPELINE "Automation").
 
-## Requests written
-- `release-ops--docs-records--A10d-08.md` (LOVABLE_BRANCH guard in release.sh), `release-ops--docs-records--A10d-13.md`
-  (savepoint: pull --rebase on a rejected push), `docs-guides--docs-records--A10d-13.md` (DATA_PIPELINE.md:166–167),
-  `coordinator--docs-records--A10d-15.md` (HANDOFF §6 old wave notes, incl. A4b-13 item 2),
-  `coordinator--docs-records--A10d-14.md` (release 11 vs 12 credit in §6/§11).
+## For the coordinator (found while checking)
+- **A sync is due**: the source added the 44 waiting letter extractions at 04:43 on 6 Dec (`3026e50e`); stage 3 unchanged.
+- **A release today would stop twice before the browser stages**: at "data check" (release-ops: stale shipped data at
+  07:20 — index, graph, coverage, kg, search, sem) and at "links": `scripts/qa/links.py` at 07:19 found 111 broken
+  references among 865,367 — person links on `public/kg/asked/*.json` (generated 21:11 on 5 Dec) to people that the
+  people index rebuilt at 06:58 no longer lists (e.g. `devotee-or-guest`, `mauritius-man`): regenerate the digest.
+- The new GitHub workflows (App checks, Live watch) are pushed (06:59) but had not run at 07:17; the live watch's first
+  scheduled run is at about 08:17 UTC.
+- Decision lists: HANDOFF §8, the tracker's open decisions and STATUS §6 now carry the same 18 items (two items numbered
+  13 in §8 were merged into one: letters and the people named in them, incl. where a letter was sent).
 
-## In progress
-- `docs/FEATURE_TRACKER.md`: rows 7.3 onwards (7.3, 8.1, 9.2, 10.2, 10.5, 11.x, 12.x, 13.x, 14.x, 15.x, 16.6, 17.x).
-
-## Left
-- `docs/STATUS_REPORT.md` (A10d-16, A10d-06, A10a-04, A10d-28 table, rows named above), A8b-16 (needs-owner),
-  A10d-29 (deferred + row 17.8), release-ops request items that are in the code by then.
+## Done (marked fixed) — where
+- Tracker: top block (A10d-02); rows 1.1, 1.2, 5.2 (A1a-13, A1b-13); 1.3, 1.7 (A4a-16, A4a-17); 2.4 (A10a-07); 3.1,
+  3.2, 4.1 (A3a-14, A3a-04, A2b-06); 3.3, 3.4, 6.3 (A3b-06); 4.2 (A2a-17, A2a-28; coordinator's request: 15,661 / 1,937);
+  4.3 (A2b-05); 8.3 (me-data's A7b-09); 12.3, 17.4 and decision 4 (A10d-13); 12.5, 17.2, 17.3, 17.6, 12.1, 12.7
+  (A10d-17); 12.6, 12.8, 17.1, 17.7 (release-ops items 9, 16); 13.6 and the songs line (A10e-13); open decisions 1, 13,
+  15–18; and the rows named in the marks of A2a-19, A2b-07, A4b-11, A5a-13, A6a-39, A6b-02, A7a-19, A7b-29, A8b-28,
+  A9a-09, A9c-15, A9d-26, A15-18, O-09.
+- HANDOFF: §2 (branches, sizes, layout rows for `.github/workflows/` and `releases/`), §3 (doctor first; branches incl.
+  the Lovable clone on `main`, which the release now enforces — A10d-08; shallow clone; source watch), §4.1–§4.4 (the
+  stage list without counts incl. data check, switches, Going back, verify_live and the live watch, edge check,
+  `releases/<n>.json`, the watch's output, `privacy.json` named so the checker passes, the smoke list — A10a-04), §7
+  (items 1–3, 5 — A10d-15 mine, A10e-13), §8 (items 1, 4, 13, 16, 17), §9 (what GitHub runs — A10d-13; search by
+  meaning's data after the sync — sem's request), §10 (rows).
+- STATUS: §1 (A10d-06, A10d-16), §2 rows, §3, §4, §5, §6 = the owner's decision table (A10d-28), 18 rows.
+- README: run-locally order, guide tables, "Refresh the data" (A10d-20, A10d-19).

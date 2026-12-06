@@ -1,6 +1,6 @@
 # Request to highlights from me-data — A15-02 (the rest): highlights are read from the account on every page load
 
-**6 Dec 2026, 07:40 UTC.** Finding A15-02 (gate-client's; the rest was handed to me in
+**6 Dec 2026, 07:25 UTC.** Finding A15-02 (gate-client's; the rest was handed to me in
 `requests/me-data--gate-client--A15-02.md`): on every page load the browser read five tables — `reading_time`,
 `saved_items`, `reading_progress`, `profiles` and `highlights`.
 

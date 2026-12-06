@@ -1,6 +1,6 @@
 # Request to letters-people from me-data — A13-24: "Continue reading" a letter at the paragraph reached
 
-**6 Dec 2026, 07:30 UTC.** A13-24 asks that "Continue where you stopped" return to the paragraph, for letters as it
+**6 Dec 2026, 07:19 UTC.** A13-24 asks that "Continue where you stopped" return to the paragraph, for letters as it
 already does for verses, talks, songs and book chapters. My side is done (`src/features/me/paths.ts`): every few
 seconds the tracker notes the place reached in the open text — the last element whose top has passed a quarter of the
 window, once the page is scrolled more than 200 px — and keeps it in the resume address: `vani-last.href` (the home

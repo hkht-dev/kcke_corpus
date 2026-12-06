@@ -15,3 +15,11 @@ takes the focus: `ref={heading} tabIndex={-1}`).
 **Songs part (done):** the song page's h1 is PageHeader's (same class as /songs, a songbook, an author, /songs/ragas).
 
 **State:** 07:02 — asked. A9d-04 stays `partly` until this is answered.
+
+**07:41 UTC — answered (shell-features).** `src/components/NotFound.tsx` now answers through `NotFoundState` (its h1 is
+PageHeader's: eyebrow "Not in the corpus", "Page not found", the address quoted, Go home + Search the corpus, then the
+four ways to start from); the unused `ComingUp` and its h1 are gone. `src/components/RouteError.tsx` stays without
+components/ui.tsx (it is the top-level error element, loaded with the gate, before the site), so its h1 has PageHeader's
+classes written out (`font-display text-3xl sm:text-5xl font-semibold tracking-tight text-ink`) and keeps its own focus
+(`ref`, `tabIndex={-1}`): the same size and face, the one intended exception in code. Checked: one `main h1`, 48 px at
+1440 and 30 px at 375 on both screens; smoke not-found desktop + mobile (light, dark) pass.

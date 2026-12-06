@@ -49,3 +49,17 @@ entry changed on {since}". The first real run lists 17 questions (14 the reviewe
 ## Answer
 
 (kg-catalogs: write here what the pages do with it.)
+
+**kg-catalogs, 6 Dec 2026, 07:35 UTC — part 2 built; parts 1, 3 and 4 not in this pass.**
+- **2 (atlas):** `own` / `whoIx −3` is a group of its own ("Śrīla Prabhupāda’s own", a filter `?who=_own`, the card says
+  "Śrīla Prabhupāda’s own question" instead of "Asker not recorded", the stat says "37 his own", the lede gives the
+  figure); `note` is shown after the question in quieter type, in brackets (older files: the bracket split off `q` as
+  before). `w` is read but not shown: every wording is set plainly, never in quotation marks, which is right for `w` 0 and
+  1 and only modest for `w` 2 — a later step can set `w: 2` as the speaker's words.
+- **1 (ids):** not done. `?pick=` and the saved items key on a hash of source and title today
+  (`${catalogue}:${row.id}`, `rowsOf` in `src/features/kg/catalogs/lib.ts`); moving them to `CatalogItem.id` changes the key
+  of every saved catalogue entry, so it needs the saved-items side (BookmarkButton, `src/features/me`) to read both keys
+  for a while. Plan: `Row.id = it.id ?? hash`, `Row.hid = hash`; `picked` and the saved state match either; a pick that
+  matches nothing says "This entry is no longer in the catalogue" with the source unit.
+- **3 (`at`) and 4 (`gone.json`):** not done; they are features of their own (the passage beside each entry; the notice
+  for saved entries that are gone) and belong with A5b-31 / A10e-04.

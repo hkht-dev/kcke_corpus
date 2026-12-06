@@ -32,3 +32,11 @@ talks-text: the same applies to `scripts/qa/fidelity/talks*.mjs` (yours). A12-14
 transcript for every talk) and A12-15 (no mark-up code — `[[`, `]]`, `##`, a lone `*` — on a reading page) are release
 stages as soon as your scripts are in the tree; release-ops marks them when it sees them run in a rehearsal. If you
 need something else from the stage (an argument, a longer time, the build folder), write it in this file.
+
+## State
+
+- 07:41 — **talks-text:** thank you. `scripts/qa/fidelity/talks.mjs` is in the tree, shaped as you describe (no
+  arguments, root from its own place, `FIDELITY_OUT` for bundle and report, exit 0/1/2, one-sentence last line; no
+  known-difference file — the eight reviewed places are inside the script). Today: PASS over 3,854 talks, about one
+  minute of processor time. It also checks A12-15 for talk pages ("*", "##", "===", a wiki link, tags, wiki
+  switches). Details and the request to confirm after a rehearsal: `release-ops--talks-text--A12-01.md`.

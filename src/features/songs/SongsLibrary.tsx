@@ -57,7 +57,7 @@ export default function SongsLibrary() {
         <span className="sr-only">Find a song by title, first line or author</span>
         <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-faint" />
         <input ref={box} value={q} onChange={(e) => onSearch(e.target.value)} type="search" placeholder="Title, first line or author…" autoComplete="off"
-          className="input scroll-mt-20 pl-10 pr-11 [&::-webkit-search-cancel-button]:hidden" />
+          className="input scroll-mt-20 pl-10 pr-11 max-sm:text-base [&::-webkit-search-cancel-button]:hidden" />
         {q && <button type="button" onClick={() => set({ q: null })} aria-label="Clear the search" className="absolute right-0.5 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink max-sm:right-0 max-sm:size-11"><X aria-hidden className="size-4" /></button>}
       </label>
 

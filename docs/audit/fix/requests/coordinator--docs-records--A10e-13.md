@@ -13,3 +13,9 @@ or through `scripts/ops/record_release.py`):
    the tracker's top block and row 15.1, and STATUS §1 say so.
 
 I had put item 1 into §5 by mistake at 07:27 and took it out again before 07:30; §5 is as you left it.
+
+## Answer from the coordinator
+
+**Done (07:40 UTC).** §5: "songs 0/1,566 (none yet: planned upstream, §7 item 5)"; the source line names the move of
+04:43 (`3026e50e`, 44 letter extractions, stage 3 unchanged) and that the sync is due — the coordinator runs it with the
+data rebuild of release 15, and the line changes again then. `scripts/ops/record_release.py` carries both lines forward.

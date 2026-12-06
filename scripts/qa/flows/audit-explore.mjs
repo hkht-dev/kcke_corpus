@@ -167,6 +167,35 @@ export default [
     },
   },
   {
+    id: "audit-explore-words-keys", rows: ["7.4", "10.3"], desktop: true, title: "Sanskrit words: the bubble chart is one Tab stop; the arrow keys move from word to word in order of frequency; Enter opens the word (A9b-33, chart part)",
+    async run(t) {
+      const { page } = t;
+      const top = t.index("public/index/dict/index.json")?.top;
+      if (!top || top.length < 3) throw new SkipFlow("the dictionary index has fewer than three words");
+      await t.go("/explore/words", { wait: "main svg a" });
+      const bubbles = page.locator("main svg a");
+      const stops = await bubbles.evaluateAll((as) => as.filter((a) => a.getAttribute("tabindex") !== "-1").length);
+      t.expect(stops === 1, "one Tab stop for the whole chart", `${stops} of ${await bubbles.count()} bubbles`, "src/features/explore/WordsPage.tsx");
+      const focused = () => page.evaluate(() => document.activeElement?.getAttribute("aria-label") ?? "");
+      t.step("Tab into the chart");
+      await page.locator('main [role="group"][aria-label="Words shown"] button').last().focus();
+      await page.keyboard.press("Tab");
+      t.expect((await focused()).startsWith(`${top[0][0]},`), `the most frequent word, “${top[0][0]}”`, await focused(), "src/features/explore/WordsPage.tsx");
+      t.step("ArrowRight");
+      await page.keyboard.press("ArrowRight");
+      const second = await focused();
+      t.expect(second.startsWith(`${top[1][0]},`), `the second word, “${top[1][0]}”`, second, "src/features/explore/WordsPage.tsx");
+      t.step("Tab: out of the chart");
+      await page.keyboard.press("Tab");
+      t.expect(!(await page.evaluate(() => !!document.activeElement?.closest("svg"))), "the focus past the chart after one Tab", await focused(), "src/features/explore/WordsPage.tsx");
+      t.step("Shift+Tab, Enter");
+      await page.keyboard.press("Shift+Tab");
+      t.expect((await focused()) === second, `back on “${top[1][0]}”`, await focused(), "src/features/explore/WordsPage.tsx");
+      await page.keyboard.press("Enter");
+      await page.waitForURL((u) => decodeURIComponent(new URL(u).pathname).normalize("NFC") === `/dictionary/${top[1][0]}`.normalize("NFC"));
+    },
+  },
+  {
     id: "audit-explore-map", rows: ["7.5"], title: "Explore hub: the card “Map by meaning” draws the regions of clusters.json, counts its passages, and opens /meaning/map (A4b-27)",
     async run(t) {
       const { page } = t;

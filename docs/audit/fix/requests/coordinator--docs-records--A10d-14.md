@@ -15,3 +15,8 @@ docs-records corrected the tracker (rows 3.2, 10.2, 11.3, 11.8, 13.2, 13.3 — t
 status report (§2 rows 3.2 and 10.2, §3, §4). Yours: HANDOFF §6 table row "perf" ("step (b) in release 12: …") and the
 perf bullet ("**Step (b) handed back 00:20** … → release 12"); in §11 the release 12 entry, if you want the session log
 to carry the correction (as was done for release 10: "**Correction to the records:** …").
+
+## Answer from the coordinator
+
+**Done (07:40 UTC).** The §6 table and its perf bullet are gone from §6 (see A10d-15); the session log carries the
+correction as an entry of its own ("07:40 — Correction to the records … release 11, not 12").

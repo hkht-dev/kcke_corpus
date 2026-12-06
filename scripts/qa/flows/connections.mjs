@@ -1,5 +1,5 @@
 /* Section 2 of the feature tracker — connections: the verse hub, talks side by side, the verse drawer. */
-import { fold, inView, num, sleep, until } from "./lib.mjs";
+import { SkipFlow, fold, inView, num, sleep, until } from "./lib.mjs";
 
 const HUB = "src/features/reader/VerseHub.tsx";
 const DRAWER = "src/components/VerseDrawer.tsx";
@@ -149,6 +149,40 @@ export default [
         }
         t.expect(done, `a verse reference that opens the panel in one of ${Math.min(4, routes.length)} ${what}s whose index entry cites verses`, "none found", "src/components/RichText.tsx");
       }
+    },
+  },
+  {
+    // row 2.6: "Often quoted together" on a verse page (network/RelatedVerses.tsx) lists, closest first, the first
+    // eight rows of public/index/related/<shard>.json for that verse, each with its "Together in N places"
+    id: "2.6-together", rows: ["2.6"], title: "Often quoted together: a verse page lists the verses of index/related in their order and counts; a card opens its verse",
+    async run(t) {
+      const { page } = t; const v = t.need("verse");
+      const shardOf = (id) => { const p = id.split("_"); return p[0] === "SB" || p[0] === "CC" ? `${p[0]}_${p[1]}` : p[0]; };   // src/lib/refs.ts xrefShard
+      const pick = (id) => t.index(`public/index/related/${shardOf(id)}.json`)?.[id] ?? [];
+      let id = v.id, rows = pick(id);
+      if (rows.length < 3) {      // the verse of the other flows has too few: the first of its shard with at least three
+        const all = t.index(`public/index/related/${shardOf(id)}.json`) ?? {};
+        id = Object.keys(all).find((k) => (all[k]?.length ?? 0) >= 3); rows = id ? all[id] : [];
+      }
+      if (!id || rows.length < 3) throw new SkipFlow("no verse with three verses quoted together in public/index/related");
+      const want = rows.slice(0, 8);
+      await t.go(`/verse/${id}`, { wait: "main h1" });
+      const box = page.locator(`main section[aria-labelledby="related-${id}"]`);
+      await until(async () => { if (await box.count()) return true; await page.evaluate(() => window.scrollBy(0, Math.round(window.innerHeight * 1.2))); return false; }, `“Often quoted together” on ${id}`, { timeout: 25_000, every: 300 });
+      await box.scrollIntoViewIfNeeded();
+      const cards = box.locator("ul > li");
+      await until(async () => (await cards.count()) === want.length, `${want.length} cards (index/related)`, { timeout: 15_000 });
+      const got = await cards.evaluateAll((lis) => lis.map((li) => [(li.querySelector('a[aria-label^="Open the page of"]')?.getAttribute("href") ?? "").replace(/^\/verse\//, ""), Number((li.textContent.match(/Together in ([\d,]+) places?/) ?? [])[1]?.replace(/,/g, ""))]));
+      const off = want.map(([rid, , n], i) => (got[i]?.[0] === rid && got[i]?.[1] === n ? null : `${i + 1}. ${rid} × ${n} ≠ ${got[i]?.[0]} × ${got[i]?.[1]}`)).filter(Boolean);
+      t.expect(!off.length, `the verses quoted together with ${id}, in the order and with the counts of index/related`, off.slice(0, 3).join(" · "), "src/features/network/RelatedVerses.tsx");
+      const [first] = want[0];
+      t.step(`open the page of ${first} from its card`);
+      const open = cards.first().locator('a[aria-label^="Open the page of"]');
+      await (t.mobile ? open.tap() : open.click());
+      await page.waitForURL((u) => new URL(u).pathname === `/verse/${first}`, { timeout: 20_000 });
+      t.step("Back");
+      await page.goBack();
+      await page.waitForURL((u) => new URL(u).pathname === `/verse/${id}`, { timeout: 20_000 });
     },
   },
 ];
