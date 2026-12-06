@@ -31,4 +31,10 @@ every gate-file change.
 
 ## Answer
 
-(gate-client: please write here)
+**Done, 6 Dec 2026, 09:20 UTC (gate-client).** `lockDevice()` in `src/features/me/access.ts` now posts
+`{ type: "vani-lock" }` to `navigator.serviceWorker.controller` right after the pass is given back and before
+`wipeContentCaches()`, behind the `hasWindow` guard and a `try` (no worker: nothing happens). It is posted on every call
+of `lockDevice` (sign-out, not approved, blocked, a refused or missing sign-in), the same rule as the caches, which are
+emptied on every call. New check in the browser lock suite (`scripts/release/e2e_lock.cjs`, group Sign-out, 67 → 68):
+the approved reader signs out from /me with the worker in control; the page must have posted `vani-lock` and, after the
+reload, no `vani-*` cache but shell and code may be left. Results of both lock suites: in `handback/gate-client.md`.

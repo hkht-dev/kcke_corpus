@@ -123,6 +123,9 @@ export const CAT_LABEL: Record<string, string> = {
   interview: "Interview", arrival_address: "Arrival address", festival: "Festival", university_talk: "University talk",
   song_purport: "Song purport", press_conference: "Press conference", general_conversation: "Conversation", discussion: "Discussion",
   ceremony: "Ceremony", departure_address: "Departure address", public_lecture: "Public lecture", darsana: "Darśana",
+  // index-b's request on A2a-08: a song sung without a purport (a bhajana), and a kīrtana recorded without a spoken
+  // transcript — given to their files by the index's reviewed list (scripts/overrides/talk_kinds.json)
+  song: "Song", kirtana: "Kīrtana",
 };
 export const catLabel = (c: string) => CAT_LABEL[c] ?? c.replace(/_/g, " ").replace(/^\w/, (m) => m.toUpperCase());
 

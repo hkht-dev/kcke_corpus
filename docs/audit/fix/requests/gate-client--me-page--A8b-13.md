@@ -14,3 +14,11 @@ if (/without an administrator/i.test(r.error.message))
 
 The mock (`MOCK_MIGRATION_0005=1`) does not imitate this refusal yet (lock-server's file), so a case there would need
 both. Nothing else is needed from me-page: the page shows whatever `error` says.
+
+## Answer
+
+**Done, 6 Dec 2026, 09:20 UTC (gate-client).** `deleteMyAccount()` returns, when the database's message says
+"without an administrator" (after the missing-function, offline and refused-token cases, before the generic one):
+`{ result: "failed", error: "Not done — the library would be left without an administrator. Make someone else an
+administrator first (Manage access)." }` — your wording, unchanged. The mock does not imitate the refusal yet; asked of
+lock-server in `requests/lock-server--gate-client--A8b-13-lastadmin.md` so that a browser case can follow.
