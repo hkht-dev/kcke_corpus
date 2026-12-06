@@ -154,11 +154,15 @@ that origin sends CORS headers; Pagefind then runs without its web worker, on th
   date sort, time lens and the grouping of a talk's passages into one result come from the record table, at once and
   exactly. A second instance, `browse` (`pagefind.js?browse`), is started only to list a type of text without words
   (`?kind=song`): one filter-only search per kind (`recordsOfKind`).
-- **The same word, the same count** (review finding A4a-37). Pagefind extends a word to the longer words that begin
-  with it, but only within the index chunks it has loaded, and for a word it loads only the chunk the word falls in:
-  "Krishna" counted 3,711 on a fresh page and 3,759 once "krsna" had loaded the next chunk. Before a word search the page
-  preloads every chunk the word's longer forms lie in (at most 8; words of three letters or more; not inside quotes),
-  found with the table's `chunks`.
+- **The same word, the same count** (review findings A4a-37, A11-10). Pagefind searches a word by its English stem
+  ("devotional" → "devot") and extends the stem to every word that begins with it, but only within the index chunks it
+  has loaded, and for a word it loads only the chunk of the word and the chunk of the stem: "Krishna" counted 3,711 on
+  a fresh page and 3,759 once "krsna" had loaded the next chunk; "devotional service" in letters 492 after a reload and
+  871 once the words typed on the way had loaded the chunk of "devoted". Before a word search the page preloads every
+  chunk the word's and its stem's longer forms lie in (at most 8 each; three letters or more; not inside quotes), found
+  with the table's `chunks` and `stem.ts` — Snowball 3.0 English, the stemmer of Pagefind 1.6, checked word for word
+  on 93,369 words of the corpus (compare again when Pagefind is upgraded). Left open: "the" and two-letter stems
+  ("being" → "be", "going" → "go") fill too many chunks, so their count can still change with what was searched before.
 - **Everyday spellings, both ways.** "Krishna", "Chaitanya", "Vrindavan", "shastra" … are searched together with the
   texts' spelling (`spellingsOf` in `deva.ts`; the two lists merged by score, each record once), and the texts'
   spelling together with the everyday one that adds most (`everydayOf`: krsna → krishna, which adds 2,887 records,

@@ -11,6 +11,11 @@
 //                     <base address>/<same path> instead, with the same method and headers — so the data proxy's GitHub
 //                     path (a private repository read with GITHUB_DATA_TOKEN) runs against mock_login_backend.mjs
 //                     (/__github), never against GitHub. Without it nothing is redirected.
+//   EDGE_CACHE_STANDIN=1   TEST ONLY: imitates the host's edge cache (Cloudflare's caches.default, which Node does not
+//                     have) in memory, so the data proxy's cache path runs here. Like the host it keeps no answer that
+//                     says private or no-store. GET /__harness/edge-cache → {"keys":[…]} (the addresses stored);
+//                     POST /__harness/edge-cache {"url","body","headers"} stores an entry as it is — for example a copy
+//                     an older release left under its own key. Without it there is no edge cache and no such address.
 // The bundle is loaded ONCE, when the harness starts: after a rebuild, stop the harness and start it again, or it keeps
 // answering with the old code. locktest.sh and test_server_lock.sh start a fresh one every time.
 import http from "node:http";
@@ -36,11 +41,37 @@ if (STANDIN) {   // installed before the bundle is loaded, so every fetch() it m
   };
   console.log(`harness: requests for ${RAW}… go to ${STANDIN}/…`);
 }
+const EDGE = process.env.EDGE_CACHE_STANDIN === "1" ? new Map() : null;
+if (EDGE) {   // installed before the bundle is loaded; the bundle looks for globalThis.caches.default at each request
+  const keyOf = (req) => (typeof req === "string" ? req : req.url);
+  globalThis.caches = {
+    default: {
+      async match(req) {
+        const e = EDGE.get(keyOf(req));
+        return e ? new Response(e.body.slice(), { status: e.status, headers: e.headers }) : undefined;
+      },
+      async put(req, res) {
+        if (res.status !== 200 || /\b(?:private|no-store)\b/i.test(res.headers.get("cache-control") ?? "")) return;
+        EDGE.set(keyOf(req), { status: res.status, headers: [...res.headers], body: new Uint8Array(await res.arrayBuffer()) });
+      },
+    },
+  };
+  console.log("harness: an edge cache stand-in (caches.default) is installed");
+}
 const worker = (await import(pathToFileURL(ENTRY).href)).default;
 const TYPES = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".txt": "text/plain" };
 http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host}`);
+    if (EDGE && url.pathname === "/__harness/edge-cache") {
+      if (req.method === "POST") {
+        const chunks = []; for await (const c of req) chunks.push(c);
+        const d = JSON.parse(Buffer.concat(chunks).toString() || "{}");
+        EDGE.set(String(d.url), { status: 200, headers: Object.entries(d.headers ?? {}), body: new TextEncoder().encode(String(d.body ?? "")) });
+        res.writeHead(204); res.end(); return;
+      }
+      res.writeHead(200, { "Content-Type": "application/json" }); res.end(JSON.stringify({ keys: [...EDGE.keys()] })); return;
+    }
     let rel = ""; try { rel = decodeURIComponent(url.pathname); } catch {}
     const f = path.join(PUB, rel);
     if (rel && rel !== "/" && f.startsWith(PUB + path.sep) && fs.existsSync(f) && fs.statSync(f).isFile()) {

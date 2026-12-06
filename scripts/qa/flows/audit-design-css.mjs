@@ -46,7 +46,11 @@ export default [
       const from = await scrollWindow(page, 4000);
       if (from < 3000) throw new SkipFlow(`the chapter ${c.key} is too short to scroll 4,000 px (${from})`);
       if (t.mobile) {
-        t.step("tap Talks in the tab bar");
+        // on a phone the header and the tab bar make way while a reading page is scrolled down (shell/away.ts) and come
+        // back on a scroll up, as a reader brings them back
+        t.step("scroll up a little (the tab bar comes back), tap Talks in the tab bar");
+        await page.evaluate(() => window.scrollBy({ top: -240, behavior: "instant" }));
+        await sleep(500);
         await page.locator('nav[data-shell="tabbar"] a[href="/lectures"]').click();
       } else {
         t.step("header menu Listen & Letters → Talks");

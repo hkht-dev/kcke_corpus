@@ -516,34 +516,76 @@ test: 508 passages (500 random + 8 hard strings), 175,073 tokens, identical.
 
 ## 11. The page and the rail
 
-- `/meaning` (`SemPage.tsx`): heading "Search by meaning", one input (autofocus), a search runs on Enter (or the
-  Search button, or an example) — not while typing, because every half-typed word would fetch a postings file. `?q=`
-  and `?kind=verse,talk,letter,book` in the address; each new thought is a history step (back/forward work), the
-  collection chips replace the current step. Six example thoughts (each checked: its first passages are on it); "How
-  this works" with the method and the manifest's measured numbers; cards (top 50, 10 at a time) that load their stage 3
-  file when they come near the window (React Query key `["raw", path]`, shared with the reading pages) and show the
-  2–3 closest sentences exactly as written (talks: `normalized_text`, the words without markup; `**bold**`/`*italic*`
-  of purports and books rendered as on the reading pages), the closest in a `<mark>`; "More like this" under each card
-  (6 passages close to that passage). States: loading index, searching, error (+ Try again), unknown words listed, no
-  known words, only common words, nothing in the chosen collections, index missing. Keys: ↓ from the box, ↑/↓, Esc,
-  Enter (links), "/" focuses the box. The honest line under the box: ranked by closeness of meaning, computed on this
-  device from the texts themselves — a statistical ranking, not an interpretation; complements word search (link to
-  `/search?q=…`), which is better for exact words, names and phrases.
+- `/meaning` (`SemPage.tsx`; `<Page wide>`, the width of `/search` — finding A9d-01): heading "Search by meaning"; the
+  lede says how the ranking is made — passages "ranked mostly by the words of your thought that they use, and a little
+  by related words" (A4b-20); on a phone the lede is hidden and a tap in the box lifts the box to just under the
+  header, so that the count and the first passages show above the keyboard (A13-13). One input (autofocus); a search
+  runs on Enter (or the Search button, or an example) — not while typing, because every half-typed word would fetch a
+  postings file. `?q=` and `?kind=verse,talk,letter,book` in the address; each new thought is a history step
+  (back/forward work), the collection chips replace the current step. The note under the box: "Four fifths of the
+  ranking is how many of your words a passage uses (or words of the same root), one fifth is related words learnt from
+  these texts — a statistical ranking computed on this device, not an interpretation. For exact words, names and
+  phrases, and for letters, word search is better." With a time lens set, one more line says that search by meaning
+  covers all years and the lens does not narrow it (A13-25). Before a search: six example thoughts (each checked: its
+  first passages are on it), "How this works" (the method, the manifest's measured numbers, what is downloaded when)
+  and a link to the map.
+- The results (from the top 50 passages): **one card per work** — a talk or a prose chapter is one card, its closest
+  passage; its other passages are listed under it ("2 more parts of this talk: part 3 · part 7") — and the collections
+  take turns while their best remaining cards are within 0.9 of the best (`arrange`, A4b-26); 10 cards at a time.
+  "n passages from n texts, closest first · n ms" — or, when none of the first three passages covers half of the
+  thought's weight, **"No close passage"**: "No passage holds even half of this thought. …" (A4b-21). Every card names
+  the reader's words it has ("Has 3 of your 5 words: …"). A card loads its stage 3 file when it comes within 300 px of
+  the window (the first one at once; React Query key `["raw", path]`, shared with the reading pages) and shows **one
+  continuous excerpt** (§9 `closestSentences`; A4b-22), the closest sentence in a `<mark>`, set at the measure in
+  serif 16.3 px (R9 of `docs/DESIGN_RULES.md`; 66–77 characters a line, A9d-09) — talks: `normalized_text` with the
+  speaker mark the excerpt stands under; `**bold**`/`*italic*` of purports and books rendered as on the reading pages.
+  The card's link carries the closest sentence (`?hl=`): the text opens at it, marked. "More like this" under each card
+  (6 passages close to that passage). Back from a passage restores the list where it was: the searches of the visit (at
+  most 12) are kept and drawn in the first render. States: loading the index ("Loading the meaning index — about 3.0
+  MB, once per visit."), searching, an error (a plain sentence and "Try again", A4b-38), unknown words listed ("Not in
+  the texts, so not used: …"), no known words, only common words, nothing in the chosen collections, index missing.
+  Keys: ↓ from the box, ↑/↓ between cards, Esc back to the box, Enter (links), "/" focuses the box.
 - `/meaning?like=verse:BG_2_13` (also `talk:<id>`, `talk:<id>#3`, `letter:<id>`, `book:<chapter stem>`): the rail on the
-  page, for one text, with a link to it — it was the way to see the rail in a real browser before the rail was mounted
-  on the reading pages, and it loads only what the rail loads.
+  page, for one text, with a link to it (`standalone`: it loads at once, shows a placeholder while it loads, and says
+  "No passage from another text is close enough in wording to show here." when there is none). It loads what the rail
+  loads, and `labels.json` for its own heading.
 - `<CloseInMeaning kind id [seg] [limit] />` (exported from `src/features/sem/index.ts`, lazily loaded): 6–8 passages
   from other works, nearest first, at least one other collection when one is close enough; titles with the collection
-  dot, sub-line (book / kind of talk and part / date / place). Loads nothing until it is within 600 px of the window;
-  then, for a whole work and the default 8 passages (as on every reading page), one small rail file
-  `rail/<v|t|l|b>/<group>.json` that holds those passages with their names (revalidated once per visit; its layout,
-  count and sizes are in `manifest.json → rail`, written by `rails()` in `scripts/sem/build_sem.py`). For one talk part,
-  another number of passages, or an index built without rail files, it falls back to the manifest, `labels.json` and
-  one neighbour file (`neighbours()` in `engine.ts`). Hides itself when the text is not in the index or the index is
-  missing. **Mounted** (by the coordinator, 6 Dec) at the end of four reading pages, each with the whole text:
-  `src/features/reader/VersePage.tsx` (`kind="verse" id={id}`), `src/features/reader/Prose.tsx` (`kind="book"
-  id={stem}`), `src/features/lectures/LecturePage.tsx` (`kind="talk" id={id}`, the whole talk) and
+  dot, second line (book / kind of talk and part / date / place; "Undated" for a talk or letter without a date, A2b-39).
+  **Decided first, drawn once** (finding A2a-05): it reads its data once the page has drawn and the browser is idle
+  (`requestIdleCallback`, at the latest after 1.5 s; after 300 ms where the browser has none) — no longer when it comes
+  near the window — and draws nothing until its passages are known: a text with nothing to compare (a talk without a
+  transcript, a heading-only section) gets no block at all, never a placeholder that comes and goes; a failure or a
+  missing index likewise. For a whole work and the default 8 passages (as on every reading page) it reads one small
+  rail file `rail/<v|t|l|b>/<group>.json` that holds those passages with their names (§4.6; revalidated once per
+  visit). For one talk part or another number of passages it uses the manifest, `labels.json` and one neighbour file
+  (`neighbours()` in `engine.ts`). **Mounted** (by the coordinator, 6 Dec) at the end of four reading pages, each with
+  the whole text: `src/features/reader/VersePage.tsx` (`kind="verse" id={id}`), `src/features/reader/Prose.tsx`
+  (`kind="book" id={stem}`), `src/features/lectures/LecturePage.tsx` (`kind="talk" id={id}`, the whole talk) and
   `src/features/letters/LetterPage.tsx` (`kind="letter" id={id}`).
+- **Arriving on a passage** (`arrive.ts`, `arriveRun.ts`, `ArriveMark.tsx`; findings A4b-23, A4b-31). `withMark(href,
+  text)` adds a passage's words to a link as `?hl=` — before a `#part`, on one line, without the stars of the markup,
+  at most 160 characters, cut at a word. `<ArriveMark/>`, mounted once in `src/components/Layout.tsx`, loads
+  `arriveRun.ts` only when the address carries `?hl=`: it looks for the words in the text drawn inside `<main>` — not in
+  `nav`, buttons, form fields, `aria-hidden` parts, the "Close in meaning" block or anything marked `data-no-arrive` —,
+  page text and words both reduced to letters and digits (case, diacritics, spaces and punctuation do not count); when
+  the whole is not there, its first 96, 48, then 24 characters. It marks what it finds with the CSS Custom Highlight API
+  (nothing in the page is changed) and scrolls there once when the reader arrived by a link (not on Back or a reload);
+  it keeps looking while the page draws, up to 12 s; nothing found, nothing happens. Links that carry words:
+  `/meaning`'s cards and their "more parts" lines, the book passages of the rail and of the map's regions (their first
+  words, `leads.json`), and `/search`'s results.
+- `/meaning/map` (`MapPage.tsx`, "Map by meaning"; finding A10b-01): a canvas with one dot per passage on the map (§4.7)
+  in the collection colours (chips hide a collection); the 100 regions named on the map by their frequent words, and
+  the page says that these names are made by a program, not headings of the texts; beside the picture the list of the
+  regions, largest first, which does everything the picture does; a region (chosen on the map or in the list;
+  `?region=N` in the address) lists its passages, those in its middle first, 24 at a time. It loads the manifest,
+  `map.bin`, `cluster.bin` and `clusters.json` (0.30 MB), and `labels.json` only when a region is opened. Under the
+  map: passages with nothing to compare (a talk without a transcript, the title page of a book) and the second file of a
+  recording are not on it. Linked from the Explore hub (`src/features/explore/`) and from `/meaning`.
+- `/search` (package `search`) uses the engine as it is: its switch "Exact words · Both · Close in meaning"
+  (`?mode=both|meaning`) loads it only when asked (`loadSearch`, `search(text, {k: 60})`, `describe`, `textOf`, and
+  `arrange`, `cardKey`, `closestSentences` from `core.ts`); "Both" merges the two lists by reciprocal rank (k = 60, the
+  first 30 of each).
 
 ## 12. Status, weak spots, next
 
@@ -558,6 +600,13 @@ it), the route, the browser checks of §9, smoke (`/meaning`, three themes, desk
 local QA server): type-check clean, `validate_sem.py --current` ok, flow `6.4-meaning` pass on desktop and phone, smoke
 `/meaning` 6/6, the full browser check of §9 42/42, the missing-index check (404 and HTML answers) 4/4.
 
+Done in the audit build (6 Dec, 05:00–07:58 UTC; in the tree, not yet released; checks as recorded in
+`docs/audit/fix/handback/sem.md`): the kept model (§3.3); exit 3 without the packages (§3.5); the neighbour rules and
+the rail files (§4.6); `leads.json` and arriving on the passage; the page's changes and the map page (§11); the flows
+`audit-sem-*` (§9), `/meaning/map` in the route list of `scripts/qa/smoke.mjs`. The generator ran at 07:05–07:41 into a
+scratch folder (its validator passed; the figures of §4.6, §4.7 and §8 are from that run); `public/index/sem` itself
+is rewritten by the coordinator's run for release 15.
+
 Weak spots known now:
 
 - letters (§6.2) and the 18 thoughts both rankers miss (§6.3);
@@ -565,7 +614,11 @@ Weak spots known now:
 - talk titles are what `lectures.json` says ("Lecture", "Room Conversation"): the sub-line carries kind, part, date
   and place;
 - region labels are frequent words, some odd (names and fillers from transcripts, e.g. "Ware · Khān · Mensa");
-- the scheduled sync cannot rebuild these files (§3.5).
+- the first query still downloads about 3 MB (gzip) — splitting it so that the first answer needs less than 1 MB
+  (roadmap U4) is deferred, with the plan in `docs/audit/fix/requests/sem--search--U4.md` (next, item 6);
+- the ranking took 425 ms once in the flow `6.4-meaning` at a machine load of about 100 (aim: under 50 ms; not seen at
+  a load of 40);
+- the sync workflow can rebuild these files since 6 Dec (§3.5), but has not yet run with the packages.
 
 Next, in order of value:
 
@@ -574,9 +627,16 @@ Next, in order of value:
    of §11; `/meaning` in the "Explore" group of `src/components/shell/nav.ts` (not "Knowledge": its "AI-extracted" note
    does not apply, the results are the texts themselves), and the phone tab bar's Search tab also lights up on
    `/meaning` (`match: /^\/(search|meaning)(\/|$)/`).
-2. Widen the flow `6.4-meaning` to the rest of §9's list (keyboard ↑/↓, unknown words, empty states, the rail).
-3. A map page from `map.bin` / `cluster.bin` / `clusters.json` (data ready; labels to be shown as "frequent words").
+2. Widen the flows to the rest of §9's list — partly done in the audit build (`audit-sem-*`: "No close passage",
+   unknown words, the excerpt, arriving, one card per work, the rail, the error state, the map); left: ↑ between cards,
+   the "no known words", "too common" and "nothing in the chosen collections" states.
+3. ~~A map page from `map.bin` / `cluster.bin` / `clusters.json`~~ — done in the audit build: `/meaning/map` (§11).
 4. Letters: let the page lean on the word half when the query holds a name or a date, or fuse per collection.
-5. Decide the sync caveat (§3.5).
-6. Larger gains need a better meaning half: e.g. a small dual encoder trained here on (question, passage) pairs from
+5. ~~Decide the sync caveat (§3.5)~~ — the workflow installs the packages and validates the set since 6 Dec; left: the
+   first real sync run (it needs the owner's `SOURCE_REPO_TOKEN`, HANDOFF §8 item 4).
+6. The first answer under 1 MB (roadmap U4, deferred): `words.txt` + `wvec.bin` split by a hash of the word,
+   `labels.json` by block of units, `uvec.bin` by collection (verses and books first) — estimated ≈ 0.85 MB gzip for
+   the first answer, to be measured against the question test before it ships (plan in
+   `docs/audit/fix/requests/sem--search--U4.md`).
+7. Larger gains need a better meaning half: e.g. a small dual encoder trained here on (question, passage) pairs from
    `public/kg` and on paraphrase pairs, evaluated on the same two tests (the ICT encoder of §7 was the start).

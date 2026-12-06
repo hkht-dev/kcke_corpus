@@ -337,6 +337,8 @@ when lock-server's second run has handed back (same folder; the lock-suite check
    checks (`asked_cols.py --check public/kg` → 0, `cat_index2.py --check public/kg`: only `years` differs; its scratch
    folder) and a look at /knowledge/asked, /knowledge/questions, /knowledge/stories, one concept page and
    /knowledge/review (kg-atlas: quotations only where the statement stands word for word in its text).
+   Then letters-people's flow `audit-people-asked` (the person page reads `kg/asked/index.json → people`) and, if it
+   passes, mark A5b-32 fixed; palette's check: ⌘K "dharmaksetre" reads the song's first line (after the search step).
 2. At the release carrying `public/sw.js` (shared-build): both lock suites, and in a browser behind the mock login — no
    `vani-index`, `vani-corpus`, `vani-kg`, `vani-stage4`, `vani-search` cache after sign-out; a signed-out `/kg` or
    `/pagefind` request gets the server's 401, not a kept copy; the code caches hold no data address. Then

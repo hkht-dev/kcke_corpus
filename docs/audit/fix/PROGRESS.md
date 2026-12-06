@@ -1,8 +1,8 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 08:11 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 08:13 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 539 fixed, 104 partly, 25 need the owner, 13 upstream, 47 deferred, 0 left as they are, 0 not reproduced, 2 open (624 closed, 85 %).**
+**730 findings: 542 fixed, 103 partly, 25 need the owner, 13 upstream, 47 deferred, 0 left as they are, 0 not reproduced, 0 open (627 closed, 85 %).**
 
 ## By severity
 
@@ -10,9 +10,9 @@ Written by `scripts/audit/progress.py` at 2026-12-06 08:11 UTC. Source: `docs/au
 |---|---|---|---|---|---|---|---|---|---|
 | critical | 6 | 3 | 0 | 0 | 0 | 1 | 2 | 0 | 0 |
 | high | 19 | 15 | 1 | 0 | 0 | 0 | 3 | 0 | 0 |
-| medium | 243 | 189 | 38 | 0 | 0 | 8 | 3 | 4 | 1 |
+| medium | 243 | 191 | 37 | 0 | 0 | 8 | 3 | 4 | 0 |
 | low | 318 | 267 | 30 | 0 | 0 | 9 | 4 | 8 | 0 |
-| upgrade ideas | 144 | 65 | 35 | 0 | 0 | 7 | 1 | 35 | 1 |
+| upgrade ideas | 144 | 66 | 35 | 0 | 0 | 7 | 1 | 35 | 0 |
 
 ## By package
 
@@ -22,7 +22,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 |---|---|---|---|---|---|---|---|---|---|---|
 | talks-text | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:45 |
 | talks-ui | 19 | 18 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:02 |
-| letters-people | 14 | 13 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
+| letters-people | 14 | 13 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:12 |
 | reader-verse | 25 | 19 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
 | reader-books | 8 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:59 |
 | language | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:26 |
@@ -38,10 +38,10 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | kg-catalogs | 12 | 11 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:41 |
 | kg-generator | 27 | 8 | 11 | 0 | 0 | 1 | 1 | 6 | 0 | handed back 06 Dec 07:48 |
 | index-a | 15 | 7 | 4 | 0 | 0 | 0 | 2 | 2 | 0 | handed back 06 Dec 07:25 |
-| index-b | 30 | 10 | 6 | 0 | 0 | 2 | 2 | 10 | 0 | at work since 06 Dec 07:29 |
+| index-b | 30 | 12 | 4 | 0 | 0 | 2 | 2 | 10 | 0 | at work since 06 Dec 07:29 |
 | songs | 31 | 28 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
 | me-page | 17 | 15 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 08:01 |
-| me-data | 18 | 14 | 2 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
+| me-data | 18 | 15 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
 | gate-client | 31 | 27 | 1 | 0 | 0 | 3 | 0 | 0 | 0 | at work since 06 Dec 05:53 |
 | lock-server | 26 | 4 | 6 | 0 | 0 | 10 | 0 | 6 | 0 | at work since 06 Dec 07:50 |
 | highlights | 17 | 16 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:53 |
@@ -49,14 +49,14 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | provenance | 21 | 18 | 0 | 0 | 0 | 2 | 0 | 1 | 0 | at work since 06 Dec 05:53 |
 | shell-header | 24 | 19 | 3 | 0 | 0 | 0 | 0 | 2 | 0 | at work since 06 Dec 05:53 |
 | shell-features | 22 | 20 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | at work since 06 Dec 05:53 |
-| design-css | 16 | 8 | 6 | 0 | 0 | 0 | 0 | 0 | 2 | at work since 06 Dec 05:53 |
+| design-css | 16 | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:53 |
 | design-ui | 17 | 6 | 8 | 0 | 0 | 0 | 0 | 3 | 0 | handed back 06 Dec 08:01 |
-| shared-text | 16 | 9 | 0 | 0 | 0 | 1 | 2 | 4 | 0 | at work since 06 Dec 05:53 |
+| shared-text | 16 | 9 | 0 | 0 | 0 | 1 | 2 | 4 | 0 | handed back 06 Dec 08:13 |
 | shared-build | 16 | 9 | 5 | 0 | 0 | 1 | 1 | 0 | 0 | handed back 06 Dec 07:54 |
 | qa-smoke | 16 | 12 | 3 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 07:54 |
 | qa-flows | 13 | 11 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:54 |
 | release-ops | 19 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:53 |
-| sync | 12 | 7 | 4 | 0 | 0 | 0 | 0 | 1 | 0 | at work since 06 Dec 05:53 |
+| sync | 12 | 7 | 4 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:13 |
 | docs-records | 41 | 36 | 3 | 0 | 0 | 1 | 0 | 1 | 0 | at work since 06 Dec 07:55 |
 | docs-guides | 9 | 6 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | handed back 06 Dec 07:54 |
 | upstream | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | at work since 06 Dec 08:10 |
@@ -68,7 +68,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 
 - **talks-text** — 5 fixed (A12-01, A12-05, A12-08, A2a-20, A12-17), 1 partly (A9b-19: lang on song lyrics and Devanagari in search excerpts); scripts/qa/fidelity/talks.mjs passes on all 3,854 talks; 45,482 references link
 - **talks-ui** — 18 fixed, 1 deferred (A9c-13: talks-text + talks-ui together); /qa?place=, question switch carries talk; kg-catalogs' AskedPage small edit; A10b-02 menu label: coordinator's decision 'Talks & Letters' (HANDOFF §6 list item 7)
-- **letters-people** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **letters-people** — 13 fixed, 1 partly (A5b-32: after the kg real run run flow audit-people-asked, then mark fixed); answered U16 P.S. spacing, A12-12 letter header place, A9d-22, A6a-35, A12-10(b) 78 letters read as one text, A13-24 paragraph ids #p1…; letters fidelity PASS; flows 15/15 desktop, 13/13 phone; smoke 42/42; upstream: 78 split letters, LTR_19770408_H_S_DWIVEDI_001 postscript, 'Bombayh'
 - **reader-verse** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
 - **reader-books** — 6 fixed, 2 partly (A1a-22 waits on reader-verse; A10c-03: 18 books, 402 sections — HANDOFF/tracker wording); all 8 requests answered, also design-ui's A9d-11/A9d-06 (Stat tiles on /read, .label verse labels); prose fidelity 0 differences; flows 13/13, smoke 28/28
 - **language** — all 10 fixed (A1b-04, A1b-10, A1b-12, A1b-15, A1b-23 + x1–x5); dictionary/slokas pages 18/18, flows 12/12 desktop 9/9 phone; notes: ui.tsx breadcrumb 20 px on phones (A4b-01 owner), provenance OpenData row for dict/w
@@ -91,10 +91,12 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **lock-server** — 4 fixed, 6 partly, 10 needs-owner, 6 deferred; server lock fails closed (A8a-01); server suite 162/162, browser lock suite to run at release; owner steps docs/OWNER_STEPS_LOCK_SERVER.md
 - **pipeline** — 16 fixed, 5 partly, 2 upstream (A8b-02, A10e-07), 1 deferred (A6b-17); coverage re-run via build_all: 0 changed; tracker 15.2 correction; owner A8b-02/A8b-01
 - **design-ui** — 6 fixed, 8 partly (rest in other packages' files, requested), 3 deferred; ui.tsx without framer-motion, sheets/dialogs close on Back (also AdminAccessPage's dialog — lock suites at release); recheck CLS and overlay animations on the release copy
+- **shared-text** — 9 fixed, 2 upstream (A1a-10, A12-10), 1 needs-owner (A9a-04: first visit — follow the device's theme or stay dark?), 4 deferred; VerseDrawer/BookmarkButton without framer-motion; for the coordinator: AdminAccessPage.tsx:69 crumb '/me' → to.me() (gate file), index-a--shared-text--A9c-02 to index-b, tracker 2.3 (3,221 links in 1,638 files + 70 from A1a-11), routes_check.mjs into scripts/qa (A10a-19), framer-motion still loaded from Layout.tsx and SelectionToolbar.tsx
 - **shared-build** — 9 fixed, 4 partly, 2 upstream, 1 needs-owner; sw.js: check at release — no vani-* cache after sign-out, signed-out /kg or /pagefind gets 401 not a kept copy; owner: A15-01, decision 7, A9c-21
 - **qa-smoke** — 12 fixed, 3 partly (A11-14, A15-06, A9b-30), 1 deferred (A12-16); U14 fixed; page test 90 route patterns, 129 addresses; after the build: rebuild baselines, EXTRA_CHECKS on, noUnusedLocals, axe-core decision
 - **qa-flows** — 11 fixed, 2 partly (A11-11, A11-24); stricter flows: console errors and 4xx/5xx fail a flow (FLOWS_CONSOLE=note); 6.1-search FLAKY until search fixes A11-10
 - **release-ops** — 13 fixed, 9 partly; release.sh: data check (build_all --check) stops a stale release; tests and lock suites of the released commit; verify_live checks lock-server's headers; way back to release 14 rehearsed
+- **sync** — 7 fixed, 4 partly (A10e-04 waits kg-atlas gone.json and upstream id maps; A8b-24 pipeline hideKeys + owner confirms two accepted privacy cases; A10c-08 owner's SOURCE_REPO_TOKEN + SYNC_SCHEDULE=on; A6b-04 next sync rewrites both SOURCE records), 1 deferred (A10e-14); docs/DATA_PIPELINE.md request to docs-guides open
 - **docs-records** — 37 fixed, 3 partly, 1 deferred (A10d-29), 1 needs-owner (A8b-16); all 9 requests answered; to coordinator: sync due (44 letter extractions upstream at 04:43), HANDOFF §5/§6 corrections A10d-14, A10d-15, A10e-13
 - **docs-guides** — 16 fixed, 2 partly (A4b-13, A6b-16), 1 needs-owner (A8b-08); guides read against code and data
 - **upstream** — done: docs/UPSTREAM_REPORT.md (exact file lists; no personal data), scripts/overrides/source_errata.json (92 files, 61 reader notes) and its checker; run once more at the end to fold in later 'upstream' marks and the 4 source faults the fidelity checks list

@@ -35,7 +35,8 @@
  * Caching: every 200 carries
  *   Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
  * and is stored in the Workers Cache API (caches.default) when that exists, so GitHub is only asked on a cache miss.
- * The cache key contains DATA_REPO and DATA_REF, so a new ref means every file is fresh at once. A release is pinned
+ * The cache key contains DATA_REPO and DATA_REF, so a new ref means every file is fresh at once, and EDGE_CACHE_VERSION,
+ * so that copies stored by an older proxy (before a change to what it serves) are never found again. A release is pinned
  * to a commit (see ../data-ref.ts): its files can never change, so the edge keeps them for 30 days instead of one;
  * only a moving ref (a branch, set through DATA_REF or when no commit was recorded) uses the one-day lifetime, and
  * may then serve a file for up to a day after it changed. Every data answer names its snapshot in X-Data-Ref.
@@ -67,6 +68,13 @@ const BREAKER_AFTER = 3;
 const HINT_EVERY_MS = 60_000; // the "repository answered 404" hint is logged at most once a minute
 const UPSTREAM_TIMEOUT_MS = 25_000;
 const MAX_PATH = 1_024;
+/**
+ * Part of every edge-cache key. RAISE IT whenever this proxy changes what it stores for a file (its bytes or its
+ * headers): copies kept by older code are then never served again — the key also names the data commit, but the next
+ * release may read the same commit. 2 = from the release that withholds e-mail addresses in stage 4 (audit A8b-02):
+ * copies stored before it, unredacted, are kept up to 30 days under the old keys and must not be found.
+ */
+const EDGE_CACHE_VERSION = 2;
 const DEFAULT_REPO = "hkht-dev/kcke_corpus";
 const DEFAULT_BRANCH = "claude/kind-dirac-nvp8a3"; // the corpus repository's published branch (switch to "main" once it exists; or set DATA_REF)
 /** The commit recorded at sync time when there is one — otherwise the branch. */
@@ -239,9 +247,10 @@ async function fetchData(request: Request, prefix: DataPrefix, segs: string[], u
   const key = `${scope}/${prefix}/${file}`;
   if (knownMissing(key)) return plain(404, "Not found", { "Cache-Control": CACHE_MISSING, "X-Data-Cache": "NEGATIVE" });
 
-  // 1. edge cache (Cloudflare Workers). The key is synthetic: same host, source + ref + path, no query string.
+  // 1. edge cache (Cloudflare Workers). The key is synthetic: same host, the proxy's version, source + ref + path, no
+  // query string (see EDGE_CACHE_VERSION).
   const cache = edgeCache();
-  const cacheKey = new Request(`${url.origin}/__vani-data/${encodeURIComponent(scope)}/${prefix}/${file}`);
+  const cacheKey = new Request(`${url.origin}/__vani-data/v${EDGE_CACHE_VERSION}/${encodeURIComponent(scope)}/${prefix}/${file}`);
   if (cache) {
     try {
       const hit = await cache.match(cacheKey);

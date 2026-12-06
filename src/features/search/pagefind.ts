@@ -12,6 +12,7 @@ import { withMark } from "@/features/sem/arrive";
 import { KINDS, PAGEFIND_BASE, type Kind } from "./base";
 import { FACETS, SearchTable, loadTable, tableInMemory, type Facet } from "./table";
 import { everydayOf, spellingsOf } from "./deva";
+import { stemEnglish } from "./stem";
 
 export { KINDS, PAGEFIND_BASE, FACETS, type Kind, type Facet };
 
@@ -112,13 +113,16 @@ function pagefindWords(text: string): string[] {
   return text.toLocaleLowerCase().replace(/[\p{Pd}\p{Pe}\p{Pf}\p{Pi}\p{Po}\p{Ps}]/gu, "").split(/\s+/)
     .map((w) => w.normalize("NFD").replace(/(?![゙゚])\p{M}/gu, "")).filter(Boolean);
 }
-/** a word whose longer forms fill more index chunks than this is too short to be extended (two letters, "the") */
+/** a stem whose words fill more index chunks than this is too short to be extended in full ("the", "be" of "being") */
 const MAX_SPAN = 8;
 /**
- * Pagefind finds longer words that begin with a word typed ("surrender" → surrendered), but only in the index chunks
- * it has loaded, and for a word it loads only the chunk the word itself falls in: "Krishna" counted 3,711 on a fresh
- * page and 3,759 once a search for "krsna" had loaded the next chunk (review finding A4a-37). So before a search every
- * chunk that holds longer forms of a typed word is loaded too — the first word of each such chunk, preloaded, loads it.
+ * Pagefind searches a word by its stem ("devotional" → "devot", ./stem.ts) and finds every word of the index that
+ * begins with the stem (devoted, devotee, devotion…), but only in the index chunks it has loaded, and for a word it
+ * loads only the chunk of the word and the chunk of the stem. So the count hung on what had been searched before:
+ * "Krishna" counted 3,711 on a fresh page and 3,759 once "krsna" had loaded the next chunk (review finding A4a-37);
+ * "devotional service" counted 492 letters after a reload and 871 when the shorter words typed on the way had
+ * loaded the chunk of "devoted" (A11-10). So before a search every chunk that holds words beginning with a typed word
+ * or its stem is loaded too — the first word of each such chunk, preloaded, loads it.
  */
 function extensionProbes(text: string, starts: string[]): string[] {
   if (!starts.length || /^\s*".+"\s*$/.test(text)) return [];
@@ -129,10 +133,12 @@ function extensionProbes(text: string, starts: string[]): string[] {
   };
   const out = new Set<string>();
   for (const w of pagefindWords(text)) {
-    if (w.length < 3) continue;
-    const first = chunkOf(w), last = chunkOf(`${w}￿`);
-    if (last - first + 1 > MAX_SPAN) continue;
-    for (let j = first + 1; j <= last; j++) out.add(starts[j]);
+    for (const p of new Set([w, stemEnglish(w)])) {
+      if (p.length < 3) continue;
+      const first = chunkOf(p), last = chunkOf(`${p}\uffff`);
+      if (last - first + 1 > MAX_SPAN) continue;
+      for (let j = first + 1; j <= last; j++) out.add(starts[j]);     // Pagefind loads chunk `first` itself
+    }
   }
   return [...out];
 }

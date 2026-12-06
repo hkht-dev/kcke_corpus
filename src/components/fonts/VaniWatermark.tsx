@@ -1,0 +1,13 @@
+/* The word «वाणी» of the hero watermark (home page, sign-in page), drawn as a path instead of set in Noto Serif Devanagari
+   600: that face (53.7 KB) was fetched for this one decorative word, and the page's largest paint waited for it (audit
+   A9c-03). Shaped with HarfBuzz from @fontsource/noto-serif-devanagari 600 (glyphs uni0935 uni093E uni0923 uni0940,
+   1000 units to the em): the viewBox is the line box — 1.755 em wide, ascent 930 + descent 625 high, baseline at 930 —
+   so at a font size F the word is 1.755·F wide, as the text was. Decorative: hidden from assistive technology; it takes
+   its colour from the text colour (fill: currentColor), e.g. className="text-ink/[0.035]". */
+export function VaniWatermark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 1755 1555" aria-hidden="true" focusable="false" fill="currentColor" className={className}>
+      <path d="M248 815Q201 815 166.5 797.5Q132 780 102 754Q71 727 53.0 693.0Q35 659 35 620Q35 577 57.0 544.5Q79 512 114.5 494.0Q150 476 192 476Q244 476 282.5 493.5Q321 511 350 534V597Q323 580 296.5 572.5Q270 565 238 565Q202 565 175.0 579.0Q148 593 133.5 615.0Q119 637 119 662Q119 690 140.0 711.0Q161 732 199 732Q243 732 283.5 705.0Q324 678 363 629L366 756Q348 780 317.0 797.5Q286 815 248 815ZM428 937 335 874V359H440V937ZM-3 394 -52 318V306H519L569 383V394ZM686 937 593 874V359H698V937ZM513 394 464 318V306H777L826 383V394ZM1048 782Q1011 782 977.0 765.0Q943 748 912 719Q879 688 861.0 654.0Q843 620 843 578V360H949V615Q949 657 966.0 678.5Q983 700 1017 700Q1054 700 1070.5 672.0Q1087 644 1087 594V360H1194V613Q1194 696 1156.5 739.0Q1119 782 1048 782ZM1409 937 1315 874V360H1421V937ZM771 394 722 318V306H1500L1549 383V394ZM1365 318Q1345 302 1325.5 278.0Q1306 254 1293.5 224.0Q1281 194 1281 162Q1281 108 1317.0 71.0Q1353 34 1414 34Q1468 34 1509.0 60.5Q1550 87 1580.0 129.5Q1610 172 1631.0 221.0Q1652 270 1667 314H1611Q1591 258 1567.5 217.5Q1544 177 1516.0 156.0Q1488 135 1454 135Q1419 135 1398.0 156.0Q1377 177 1377 215Q1377 240 1389.0 269.0Q1401 298 1420 318ZM1667 937 1574 874V359H1679V937ZM1494 394 1445 318V306H1758L1807 383V394Z" />
+    </svg>
+  );
+}

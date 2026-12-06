@@ -140,4 +140,5 @@ reload and restores the remembered offset over the `#p<n>` (a link, "Continue re
    closing and signature (today it stays in the running text, as the file has it); the `#note` link from a letter's
    asterisk to its note (shared-text's suggestion); in `place.ts`, let a `#p<n>` on a fresh load win.
 
-Smoke test on the final build (08:05 UTC): pending at the time of writing.
+Smoke test on the final build (08:05 UTC): 42 of 42 (7 addresses × light, dark, sepia × desktop, phone). Servers on
+ports 5304 and 5305 stopped.
