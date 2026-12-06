@@ -38,3 +38,13 @@ skipped.
 ## State
 
 - 07:28 — asked.
+- 09:08 — **done (shared-build).** `src/features/embed/embeds.tsx`: the talk card takes its turns from `parseTalk`
+  (the same segment, `parsed[segs.indexOf(s)]`), never from `speaker_turns`. Śrīla Prabhupāda's marked words carry
+  "Śrīla Prabhupāda" and his tone; words the transcript marks for no one carry no name — in a talk with more than one
+  voice they say "Speaker not marked in the transcript", as the talk page does (`showsName` and `voicesOf` from
+  `features/lectures/lib`, so the card names a speaker exactly where the talk page would); `"head"` blocks skipped,
+  verse lines joined with " / ". Checked in a plain build (desktop and 375 px, console clean):
+  `/embed/talk/690505_CONV_BOSTON?seg=3` opens with Puruṣottama's "In the Śrīmad-Bhāgavatam-our spiritual master
+  wrote…", the same speaker the talk page shows over those words; `/embed/talk/730222_SB_6_1_15_AUCKLAND` prints no
+  speaker name over the verse and its translation (the transcript marks none there); the label "Speaker" no longer
+  appears.

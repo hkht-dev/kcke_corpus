@@ -271,24 +271,26 @@ export function reflow(text: string): Block[] {
    The knowledge layer names the place of a passage in a letter by the file's own paragraphs (scripts/build_kg.py,
    source_passages): "b3" is the 3rd piece of `body_text` cut at its blank lines, "ps" the `postscript`. The page prints
    every character of both in the file's order (see the head of this file), so a place is found by counting: the letters
-   and digits of the file before the passage, and the same count over the parts of the page in reading order. */
-export type LetterPart = "address" | "salutation" | "closing" | "after" | "postscript";
-/** p<n>: the page's paragraph n (LetterBody's ids, through the postscript); else the part of the letter that begins it. */
+   and digits of the file before the passage and to its end, and the same count over the parts of the page in reading
+   order. A paragraph of the file can be several on the page (an older letter typed as one block): all are given. */
+export type LetterPart = "address" | "salutation" | "closing" | "after";
+/** p<n>: the page's paragraph n (LetterBody's ids, numbered on through the postscript); else a part of the letter. */
 export type LetterPlace = { block: number } | { part: LetterPart };
 const countable = (s: string) => s.replace(/[^\p{L}\p{N}]+/gu, "").length;
-export function passagePlaceIn(raw: RawLetter, p: ParsedLetter, where: string): LetterPlace | null {
+/** The parts of the page that hold the passage named `where` ("b3", "ps"), in reading order; [] when it names nothing. */
+export function passagePlaces(raw: RawLetter, p: ParsedLetter, where: string): LetterPlace[] {
   const bodyText = (raw.body_text ?? "").replace(/\r/g, "");
-  let at: number;
+  let from: number, size: number;
   const m = /^b(\d+)$/.exec(where);
   if (m) {
     const paras = bodyText.split(/\n\s*\n/);
     const n = Number(m[1]);
-    if (n < 1 || n > paras.length || !countable(paras[n - 1])) return null;
-    at = countable(paras.slice(0, n - 1).join(""));
+    if (n < 1 || n > paras.length) return [];
+    from = countable(paras.slice(0, n - 1).join("")); size = countable(paras[n - 1]);
   } else if (where === "ps") {
-    if (!countable(raw.postscript ?? "")) return null;
-    at = countable(bodyText);
-  } else return null;
+    from = countable(bodyText); size = countable(raw.postscript ?? "");
+  } else return [];
+  if (!size) return [];
   const body = reflow(p.body);
   const slots: [LetterPlace, string][] = [
     ...p.address.map((l): [LetterPlace, string] => [{ part: "address" }, l]),
@@ -298,11 +300,12 @@ export function passagePlaceIn(raw: RawLetter, p: ParsedLetter, where: string): 
     [{ part: "after" }, p.after ?? ""],
     ...(p.postscript ? reflow(p.postscript) : []).map((b, i): [LetterPlace, string] => [{ block: body.length + i + 1 }, `${i === 0 ? p.psLabel ?? "" : ""} ${b.lines.join(" ")}`]),
   ];
+  const out: LetterPlace[] = [];
   let start = 0;
   for (const [place, text] of slots) {
     const n = countable(text);
-    if (n && at < start + n) return place;
+    if (n && start < from + size && from < start + n && !(out.length && "part" in place && out.some((x) => "part" in x && x.part === place.part))) out.push(place);
     start += n;
   }
-  return null;
+  return out;
 }
