@@ -1,0 +1,38 @@
+# How close are the "claims" shown on concept pages to the wording of the source? (verse-sourced claims only; cheap to check)
+import json, glob, os, re, random, collections, unicodedata
+ROOT='/home/user/kcke_corpus'; KG=f'{ROOT}/public/kg'
+rec={}
+for f in sorted(glob.glob(f'{KG}/concepts/shard/*.json')): rec.update(json.load(open(f)))
+def norm(s): return re.sub(r'[^a-z0-9 ]','',re.sub(r'\s+',' ',''.join(ch for ch in unicodedata.normalize('NFD',s) if not ('̀'<=ch<='ͯ')).lower())).strip()
+claims=[(cid,cl) for cid,c in sorted(rec.items()) for cl in c['claims'] if cl['src'][0]=='v']
+random.seed(7); sample=random.sample(claims, 3000)
+cache={}
+def text_of(vid):
+    if vid in cache: return cache[vid]
+    book=vid.split('_')[0]
+    p=f'{ROOT}/public/corpus/stage3/verses/{book}/{vid}.json'
+    d=json.load(open(p))
+    t=norm(' '.join([d.get('translation') or '', d.get('purport_full') or '']))
+    cache[vid]=t; return t
+res=collections.Counter(); ex={'verbatim':[], 'near':[]}
+for cid,cl in sample:
+    t=norm(cl['t'].rstrip('…')); src=text_of(cl['src'][1])
+    if len(t)<25: res['short']+=1; continue
+    if t in src: 
+        res['verbatim (whole claim is a substring of translation+purport)']+=1
+        if len(ex['verbatim'])<8: ex['verbatim'].append((cid,cl['src'][1],cl['t']))
+        continue
+    # 8-word shingles overlap
+    w=t.split(); sh=[' '.join(w[i:i+8]) for i in range(0,max(1,len(w)-7))]
+    hit=sum(1 for s in sh if s in src)
+    r=hit/len(sh)
+    if r>=0.5:
+        res['near-verbatim (>=50% of its 8-word runs occur in the source)']+=1
+        if len(ex['near'])<8: ex['near'].append((cid,cl['src'][1],cl['t']))
+    elif r>0: res['partly (some 8-word run occurs)']+=1
+    else: res['paraphrase (no 8-word run occurs)']+=1
+print(len(sample), dict(res))
+for k,v in ex.items():
+    print('---',k)
+    for e in v: print('  ',e)
+json.dump({'sample':len(sample),'result':res,'examples':ex}, open('data/verbatim_check.json','w'), ensure_ascii=False, indent=1)

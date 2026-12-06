@@ -1,0 +1,624 @@
+{
+ "view": "desktop",
+ "theme": "dark",
+ "steps": [
+  {
+   "name": "people-load",
+   "h1": "People",
+   "lede": "2,316 people appear in the archive: 1,803 received letters and 758 are heard speaking in the recorded talks and conversations.",
+   "tally": {
+    "n": 2316,
+    "text": "2,316 people"
+   },
+   "expect": {
+    "people": 2316,
+    "recipients": 1803,
+    "speakers": 758
+   },
+   "firstCards": [
+    "S Satsvarūpa 192 letters 221 talks 1967–1977",
+    "B Brahmānanda 176 letters 234 talks 1967–1977",
+    "TK Tamāla Kṛṣṇa 137 letters 409 talks 1968–1977",
+    "H Haṁsadūta 132 letters 157 talks 1967–1977",
+    "G Gurudāsa 130 letters 75 talks 1967–1977",
+    "M Madhudviṣa 101 letters 58 talks 1968–1977",
+    "G Girirāja 100 letters 122 talks 1969–1977",
+    "J Jayapatākā 99 letters 90 talks 1968–1977"
+   ],
+   "top12": [
+    "1 Satsvarūpa 192",
+    "2 Brahmānanda 176",
+    "3 Tamāla Kṛṣṇa 137",
+    "4 Haṁsadūta 132",
+    "5 Gurudāsa 130",
+    "6 Madhudviṣa 101",
+    "7 Girirāja 100",
+    "8 Jayapatākā 99",
+    "9 Karandhara 99",
+    "10 Mukunda 97",
+    "11 Kīrtanānanda 90",
+    "12 Gargamuni 88"
+   ],
+   "expectTop12": [
+    "Satsvarūpa 192",
+    "Brahmānanda 176",
+    "Tamāla Kṛṣṇa 137",
+    "Haṁsadūta 132",
+    "Gurudāsa 130",
+    "Madhudviṣa 101",
+    "Girirāja 100",
+    "Jayapatākā 99",
+    "Karandhara 99",
+    "Mukunda 97",
+    "Kīrtanānanda 90",
+    "Gargamuni 88"
+   ],
+   "bubbleVisible": true,
+   "bubbles": 150,
+   "bubbleLabels": 34
+  },
+  {
+   "name": "people-cards-5",
+   "sample": [
+    {
+     "slug": "satsvarupa",
+     "name": "Satsvarūpa",
+     "lettersJson": 192,
+     "talksJson": 226,
+     "talksPerRecording": 221,
+     "card": "S Satsvarūpa 192 letters 221 talks 1967–1977"
+    },
+    {
+     "slug": "pradyumna",
+     "name": "Pradyumna",
+     "lettersJson": 46,
+     "talksJson": 716,
+     "talksPerRecording": 703,
+     "card": "P Pradyumna 46 letters 703 talks 1967–1977"
+    },
+    {
+     "slug": "tamala-krsna",
+     "name": "Tamāla Kṛṣṇa",
+     "lettersJson": 137,
+     "talksJson": 419,
+     "talksPerRecording": 409,
+     "card": "TK Tamāla Kṛṣṇa 137 letters 409 talks 1968–1977"
+    },
+    {
+     "slug": "brahmananda",
+     "name": "Brahmānanda",
+     "lettersJson": 176,
+     "talksJson": 241,
+     "talksPerRecording": 234,
+     "card": "B Brahmānanda 176 letters 234 talks 1967–1977"
+    },
+    {
+     "slug": "hari-sauri",
+     "name": "Hari-śauri",
+     "lettersJson": 3,
+     "talksJson": 466,
+     "talksPerRecording": 448,
+     "card": "HS Hari-śauri 3 letters 448 talks 1972–1977"
+    }
+   ]
+  },
+  {
+   "name": "people-search",
+   "qs": [
+    {
+     "q": "Tamāla Kṛṣṇa",
+     "url": "/people?q=Tam%C4%81la+K%E1%B9%9B%E1%B9%A3%E1%B9%87a",
+     "tally": {
+      "n": 3,
+      "text": "3 people of 2,316"
+     },
+     "expect": 3,
+     "empty": 0
+    },
+    {
+     "q": "tamala krsna",
+     "url": "/people?q=tamala+krsna",
+     "tally": {
+      "n": 3,
+      "text": "3 people of 2,316"
+     },
+     "expect": 3,
+     "empty": 0
+    },
+    {
+     "q": "gandhi",
+     "url": "/people?q=gandhi",
+     "tally": {
+      "n": 4,
+      "text": "4 people of 2,316"
+     },
+     "expect": 4,
+     "empty": 0
+    },
+    {
+     "q": "zzqq",
+     "url": "/people?q=zzqq",
+     "tally": {
+      "n": 0,
+      "text": "0 people of 2,316"
+     },
+     "expect": 0,
+     "empty": 1
+    },
+    {
+     "q": "<img src=x onerror=alert(1)>",
+     "url": "/people?q=%3Cimg+src%3Dx+onerror%3Dalert%281%29%3E",
+     "tally": {
+      "n": 0,
+      "text": "0 people of 2,316"
+     },
+     "expect": 0,
+     "empty": 1
+    },
+    {
+     "q": "कृष्ण",
+     "url": "/people?q=%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A3",
+     "tally": {
+      "n": 0,
+      "text": "0 people of 2,316"
+     },
+     "expect": 0,
+     "empty": 1
+    }
+   ]
+  },
+  {
+   "name": "people-sort-az",
+   "sorts": {
+    "Most talks": {
+     "url": "/people?sort=talks",
+     "first": "P Pradyumna 46 letters 703 talks 1967–1977",
+     "pressed": "true"
+    },
+    "A–Z": {
+     "url": "/people?sort=name",
+     "first": "SB Smt. & Sri Sadajiwatlal Chandulal Bahl 1 letter 1976",
+     "pressed": "true"
+    },
+    "Most letters": {
+     "url": "/people",
+     "first": "S Satsvarūpa 192 letters 221 talks 1967–1977",
+     "pressed": "true"
+    }
+   },
+   "S": {
+    "n": 271,
+    "text": "271 people of 2,316"
+   },
+   "expectS": 271,
+   "url": "/people?az=S"
+  },
+  {
+   "name": "people-back-after-filter",
+   "url": "about:blank"
+  },
+  {
+   "name": "people-bubbles",
+   "tip": "Satsvarūpa 192 letters received · speaks in 221 talks 1967–1977",
+   "keyboardFocusable": 12,
+   "enterOpens": "/people/satsvarupa"
+  },
+  {
+   "name": "person-load",
+   "h1": "Satsvarūpa",
+   "head": "Letters People Satsvarūpa CORRESPONDENT & VOICE IN THE TALKS Satsvarūpa Save Also appears as Satsvarupa",
+   "stats": [
+    "LETTERS RECEIVED 192 Open in the letter explorer →",
+    "TALKS WITH THEIR VOICE 221 226 transcript files; each recording counted once",
+    "IN THE RECORD 1967–1977 19 Jan 1967 → 17 Aug 1977",
+    "WORDS WRITTEN TO THEM 68,042 from 29 places"
+   ],
+   "tabs": [
+    "All 413",
+    "Letters 192",
+    "Talks 221"
+   ],
+   "expect": {
+    "letters": 192,
+    "talkFiles": 226,
+    "talksOnce": 221,
+    "words": 68042
+   },
+   "linksToNetwork": [],
+   "linksToPlaces": 13,
+   "linksToLettersList": [
+    "/letters?to=satsvarupa"
+   ],
+   "linksToGlobeOrJourney": [],
+   "jsonLink": [
+    "/index/people/satsvarupa.json"
+   ]
+  },
+  {
+   "name": "person-feed",
+   "rendered": 21,
+   "kinds": "TTTTTTTTTTTTTTTTTTTTT",
+   "firstDates": [
+    "1967",
+    "1967-01-19",
+    "1967-01-30",
+    "1967-02-10",
+    "1967-02-15",
+    "1967-02-24",
+    "1967-03-04",
+    "1967-03-04",
+    "1967-03-16",
+    "1967-03-21",
+    "1967-03-28",
+    "1967-03-30"
+   ],
+   "inDateOrder": true,
+   "expectFirst": [
+    "LTR_19670000_SATSVARUPA_HANSADUTTA_001",
+    "LTR_19670119_BRAHMANANDA_HAYAGRIVA_K_001",
+    "LTR_19670130_SATSVARUPA_001",
+    "LTR_19670210_SATSVARUPA_001",
+    "LTR_19670215_SATSVARUPA_001",
+    "LTR_19670224_SATSVARUPA_001"
+   ],
+   "gotFirst": [
+    "LTR_19670000_SATSVARUPA_HANSADUTTA_001",
+    "LTR_19670119_BRAHMANANDA_HAYAGRIVA_K_001",
+    "LTR_19670130_SATSVARUPA_001",
+    "LTR_19670210_SATSVARUPA_001",
+    "LTR_19670215_SATSVARUPA_001",
+    "LTR_19670224_SATSVARUPA_001"
+   ],
+   "firstMixIndex": 33,
+   "expectTotal": 413
+  },
+  {
+   "name": "person-tabs",
+   "talksOnly": true,
+   "urlTalks": "/people/satsvarupa?type=talks",
+   "lettersOnly": true,
+   "urlLetters": "/people/satsvarupa?type=letters",
+   "newestFirst": "/letters/LTR_19770417_SATSVARUPA_001",
+   "expectNewestLetter": "/letters/LTR_19770417_SATSVARUPA_001",
+   "urlNewest": "/people/satsvarupa?type=letters&order=new"
+  },
+  {
+   "name": "person-deep-link-reload",
+   "url": "/people/satsvarupa?type=letters&order=new",
+   "first": "/letters/LTR_19770417_SATSVARUPA_001",
+   "pressed": [
+    "Letters 192",
+    "Newest"
+   ]
+  },
+  {
+   "name": "person-month",
+   "options": 107,
+   "sample": [
+    "Every month",
+    "Jan 1967 (2)",
+    "Feb 1967 (3)",
+    "Mar 1967 (6)"
+   ],
+   "url": "/people/satsvarupa?type=letters&order=new&m=1969-01",
+   "line": "2 of 413 items · Jan 1969 · show every month",
+   "shown": 2,
+   "expectLettersJan1969": 2
+  },
+  {
+   "name": "person-chart",
+   "tip": "Feb 1970 3 letters received 0 talks",
+   "urlAfterClick": "/people/satsvarupa?m=1970-02",
+   "svgRole": "img",
+   "svgLabel": "191 letters received and 221 talks per month, 1967 to 1977. Most letters in one month: 7, in Aug 1971. Most talks in one month: 28, in Jun 1974. A table by year follows.",
+   "srTableRows": 11
+  },
+  {
+   "name": "person-to-explorer",
+   "url": "/letters?to=satsvarupa",
+   "tally": {
+    "n": 192,
+    "text": "192 letters of 6,582 · 68,042 words · About Satsvarūpa · 6 of them are addressed to several people, with another name first"
+   },
+   "expect": 192
+  },
+  {
+   "name": "person-back",
+   "url": "/people/satsvarupa",
+   "scrollY": 0
+  },
+  {
+   "name": "person-bookmark",
+   "saved": 1
+  },
+  {
+   "name": "person-lens-1969",
+   "banner": "Showing 1969 only\n·\nClear",
+   "stats": [
+    "LETTERS RECEIVED 29 of 192 in all years",
+    "TALKS WITH THEIR VOICE 1 of 221 in all years",
+    "IN THE RECORD · ALL YEARS 1967–1977 19 Jan 1967 → 17 Aug 1977",
+    "WORDS WRITTEN TO THEM 10,461 from 8 places in this period"
+   ],
+   "tabs": [
+    "All 30",
+    "Letters 29",
+    "Talks 1"
+   ],
+   "expectLetters1969": 29,
+   "expectTalks1969": 1
+  },
+  {
+   "name": "people-lens-1969",
+   "banner": "Showing 1969 only\n·\nClear",
+   "tally": {
+    "n": 265,
+    "text": "265 people of 2,316: those whose span in the record, from first to last letter or talk, overlaps 1969. The numbers on the cards count all their letters and talks, in every year."
+   },
+   "expect": 265,
+   "chartNote": "The 150 people who received the most letters, among those whose span in the record overlaps 1969 (the numbers count all years). Each bubble's area is the number of letters; select one to meet the person."
+  },
+  {
+   "name": "person-mahatma-gandhi",
+   "json": {
+    "name": "Mahatma Gandhi",
+    "letters": 1,
+    "talks": 0
+   },
+   "h1": "Mahatma Gandhi",
+   "h1Height": 48,
+   "stats": [
+    "LETTERS RECEIVED 1 Open in the letter explorer →",
+    "TALKS WITH THEIR VOICE 0",
+    "IN THE RECORD 1947 12 Jul 1947 → 12 Jul 1947",
+    "WORDS WRITTEN TO THEM 1,112 from 1 place"
+   ],
+   "filing": null,
+   "feed": 1,
+   "chart": 1,
+   "monthPicker": 0,
+   "overflowPx": 0
+  },
+  {
+   "name": "person-unknown",
+   "json": {
+    "name": "Unknown",
+    "letters": 22,
+    "talks": 0
+   },
+   "h1": "Unknown",
+   "h1Height": 48,
+   "stats": [
+    "LETTERS RECEIVED 22 Open in the letter explorer →",
+    "TALKS WITH THEIR VOICE 0",
+    "IN THE RECORD 1966–1976 17 Mar 1966 → 28 Sept 1976",
+    "WORDS WRITTEN TO THEM 5,553 from 10 places"
+   ],
+   "filing": "Not counted here. 1 more letter names Unknown inside a longer address that the index keeps as one entry (matched by name, so a namesake is possible): Undated, to Nandarani, Unknown",
+   "feed": 21,
+   "chart": 1,
+   "monthPicker": 1,
+   "overflowPx": 0
+  },
+  {
+   "name": "person-all-temple-presidents",
+   "json": {
+    "name": "All Temple Presidents",
+    "letters": 5,
+    "talks": 0
+   },
+   "h1": "All Temple Presidents",
+   "h1Height": 48,
+   "stats": [
+    "LETTERS RECEIVED 5 Open in the letter explorer →",
+    "TALKS WITH THEIR VOICE 0",
+    "IN THE RECORD 1972–1975 22 Apr 1972 → 18 Dec 1975",
+    "WORDS WRITTEN TO THEM 768 from 3 places"
+   ],
+   "filing": "Not counted here. 2 more letters name All Temple Presidents inside a longer address that the index keeps as one entry (matched by name, so a namesake is possible): 17 Oct 1975, to All Temple Presidents, G.B.C. and Sannyasis · 9 Jul 1977, to All G.B.C., All Temple Presidents",
+   "feed": 5,
+   "chart": 1,
+   "monthPicker": 1,
+   "overflowPx": 0
+  },
+  {
+   "name": "person-giriraj",
+   "json": {
+    "name": "Giriraj Prabhu",
+    "letters": 4,
+    "talks": 1
+   },
+   "h1": "Giriraj Prabhu",
+   "h1Height": 48,
+   "stats": [
+    "LETTERS RECEIVED 4 Open in the letter explorer →",
+    "TALKS WITH THEIR VOICE 1 Recorded talks & conversations",
+    "IN THE RECORD 1974–1975 19 Sept 1974 → 18 Nov 1975",
+    "WORDS WRITTEN TO THEM 1,091 from 2 places"
+   ],
+   "filing": null,
+   "feed": 5,
+   "chart": 1,
+   "monthPicker": 1,
+   "overflowPx": 0
+  },
+  {
+   "name": "person-kartikeya",
+   "json": {
+    "name": "Kartikeya",
+    "letters": 3,
+    "talks": 6
+   },
+   "h1": "Kartikeya",
+   "h1Height": 48,
+   "stats": [
+    "LETTERS RECEIVED 3 Open in the letter explorer →",
+    "TALKS WITH THEIR VOICE 6 Recorded talks & conversations",
+    "IN THE RECORD 1968–1977 26 Aug 1968 → 24 Apr 1977",
+    "WORDS WRITTEN TO THEM 815 from 3 places"
+   ],
+   "filing": "Shared letters. All 3 letters are addressed to Kartikeya together with others. In the letter index they stand under another recipient's name; here they are counted all the same.",
+   "feed": 9,
+   "chart": 1,
+   "monthPicker": 1,
+   "overflowPx": 0
+  },
+  {
+   "name": "person-bruce-scharf-brahmananda",
+   "json": {
+    "name": "Mr. Bruce Scharf, Brahmananda",
+    "letters": 1,
+    "talks": 0
+   },
+   "h1": "Mr. Bruce Scharf, Brahmananda",
+   "h1Height": 48,
+   "stats": [
+    "LETTERS RECEIVED 1 Open in the letter explorer →",
+    "TALKS WITH THEIR VOICE 0",
+    "IN THE RECORD 1967 22 Nov 1967 → 22 Nov 1967",
+    "WORDS WRITTEN TO THEM 38 from 1 place"
+   ],
+   "filing": null,
+   "feed": 1,
+   "chart": 1,
+   "monthPicker": 0,
+   "overflowPx": 0
+  },
+  {
+   "name": "person-janaki-haridasa-mukunda-",
+   "json": {
+    "name": "Janaki, Haridasa, Mukunda, Syamasundara, Malati, Hayagriva, ",
+    "letters": 1,
+    "talks": 0
+   },
+   "h1": "Janaki, Haridasa, Mukunda, Syamasundara, Malati, Hayagriva, Harsarani, Devakinandana, Lila",
+   "h1Height": 240,
+   "stats": [
+    "LETTERS RECEIVED 1 Open in the letter explorer →",
+    "TALKS WITH THEIR VOICE 0",
+    "IN THE RECORD 1967 10 Apr 1967 → 10 Apr 1967",
+    "WORDS WRITTEN TO THEM 262 from 1 place"
+   ],
+   "filing": null,
+   "feed": 1,
+   "chart": 1,
+   "monthPicker": 0,
+   "overflowPx": 0
+  },
+  {
+   "name": "person-unknown-nobody-by-",
+   "h1": "Person not found",
+   "text": "People nobody-by-this-name Person not found Could not load this content. 404 /index/people/nobody-by-this-name.json Back to people"
+  },
+  {
+   "name": "person-unknown-%3Cb%3Ex%3",
+   "h1": "Person not found",
+   "text": "People <b>x</b> Person not found Could not load this content. 404 /index/people/<b>x</b>.json Back to people"
+  },
+  {
+   "name": "person-unknown-network%2F",
+   "h1": "Satsvarūpa",
+   "text": "Letters People Satsvarūpa CORRESPONDENT & VOICE IN THE TALKS Satsvarūpa Save Also appears as Satsvarupa LETTERS RECEIVED 192 Open in the letter explorer → TALKS WITH THEIR VOICE 221 226 transcript files; each recording c"
+  },
+  {
+   "name": "people-keyboard",
+   "stopsToSearch": 37,
+   "bubbleStops": 12,
+   "noIndicator": [
+    "g[role=link] Satsvarūpa: 192 letters",
+    "g[role=link] Brahmānanda: 176 letters",
+    "g[role=link] Tamāla Kṛṣṇa: 137 letters",
+    "g[role=link] Haṁsadūta: 132 letters",
+    "g[role=link] Gurudāsa: 130 letters",
+    "g[role=link] Madhudviṣa: 101 letters",
+    "g[role=link] Girirāja: 100 letters",
+    "g[role=link] Jayapatākā: 99 letters"
+   ],
+   "sample": [
+    "button:Display settings — theme: ",
+    "a:Letters",
+    "g[role=link]:Satsvarūpa: 192 letters",
+    "g[role=link]:Brahmānanda: 176 letters",
+    "g[role=link]:Tamāla Kṛṣṇa: 137 letters",
+    "g[role=link]:Haṁsadūta: 132 letters",
+    "g[role=link]:Gurudāsa: 130 letters",
+    "g[role=link]:Madhudviṣa: 101 letters",
+    "g[role=link]:Girirāja: 100 letters",
+    "g[role=link]:Jayapatākā: 99 letters",
+    "g[role=link]:Karandhara: 99 letters",
+    "g[role=link]:Mukunda: 97 letters",
+    "g[role=link]:Kīrtanānanda: 90 letters",
+    "g[role=link]:Gargamuni: 88 letters",
+    "a:1Satsvarūpa192",
+    "a:2Brahmānanda176",
+    "a:3Tamāla Kṛṣṇa137",
+    "a:4Haṁsadūta132",
+    "a:5Gurudāsa130",
+    "a:6Madhudviṣa101"
+   ]
+  },
+  {
+   "name": "person-keyboard",
+   "stops": 60,
+   "monthSelect": [
+    {
+     "el": "select",
+     "focusIndicator": false
+    }
+   ],
+   "noIndicator": [
+    "button Bookmark: Satsvarūpa",
+    "select Every monthJan 1967 (2)Feb 196",
+    "a To Satsvarupa, Hansadutta",
+    "a To Brahmananda, Hayagriva, Kīr",
+    "a To Satsvarupa",
+    "a To Satsvarupa",
+    "a To Satsvarupa",
+    "a To Satsvarupa",
+    "a To Brahmananda, Satsvarupa, Ra"
+   ],
+   "sample": [
+    "a:Letters",
+    "a:People",
+    "button:Bookmark: Satsvarūpa",
+    "a:Open in the letter explo",
+    "a:19 Jan 1967 · San Franci",
+    "a:17 Apr 1977 · Bombay",
+    "a:3 Jul 1968 · Montreal · ",
+    "a:Los Angeles",
+    "a:Bombay",
+    "a:San Francisco",
+    "a:London",
+    "a:Vṛndāvana",
+    "a:Montreal",
+    "span[role=button]:Bg. 18.66",
+    "span[role=button]:Bg. 2.56",
+    "span[role=button]:Bg. 7.7",
+    "span[role=button]:Bg. 9.11",
+    "a:Māyāpur",
+    "a:Bhubaneswar",
+    "a:Los Angeles",
+    "a:Bombay",
+    "a:Detroit",
+    "a:Honolulu",
+    "a:15 Aug 1971, to ISKCON B",
+    "select:Every monthJan 1967 (2)F",
+    "button:All 413",
+    "button:Letters 192",
+    "button:Talks 221",
+    "button:Oldest"
+   ]
+  },
+  {
+   "name": "final",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "pageErrors": [],
+   "failed": [
+    "404 /index/people/nobody-by-this-name.json",
+    "404 /index/people/%3Cb%3Ex%3C/b%3E.json"
+   ]
+  }
+ ]
+}

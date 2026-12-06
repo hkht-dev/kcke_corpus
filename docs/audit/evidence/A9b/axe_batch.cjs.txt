@@ -1,0 +1,145 @@
+/* A9b — axe-core (WCAG 2.2 A/AA + best-practice) + structure + target sizes, one page at a time.
+ * node axe_batch.cjs [--only name,name] [--combos desktop:dark,phone:dark]
+ * Output: axe/<name>.<view>.<theme>.json  (resumable: existing files are skipped) */
+const fs = require("fs"); const path = require("path");
+const S = "/tmp/claude-0/s/691897617006/scratchpad/audit";
+const A = require(S + "/tools/pw.cjs");
+const BASE = "http://127.0.0.1:4918";
+const HERE = S + "/agents/A9b"; const OUT = HERE + "/axe"; const AXE = HERE + "/node_modules/axe-core/axe.min.js";
+const argv = process.argv.slice(2); const flag = (n, d) => { const i = argv.indexOf("--" + n); return i > -1 ? argv[i + 1] : d; };
+let routes = JSON.parse(fs.readFileSync(HERE + "/routes.json", "utf8"));
+if (flag("only")) { const o = flag("only").split(","); routes = routes.filter(([r, n]) => o.includes(n)); }
+const combos = (flag("combos", "desktop:dark,desktop:light,desktop:sepia,phone:dark")).split(",").map((c) => c.split(":"));
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
+
+function inPage() {
+  const vis = (el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && cs.display !== "none"; };
+  const t = (el) => (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 70);
+  const sel = (el) => { let s = el.tagName.toLowerCase(); if (el.id) s += "#" + el.id; const c = (el.getAttribute("class") || "").split(/\s+/).filter(Boolean).slice(0, 4).join("."); if (c) s += "." + c; return s.slice(0, 110); };
+  const out = { title: document.title, lang: document.documentElement.lang, htmlClass: document.documentElement.className, url: location.pathname + location.search };
+  // headings
+  const heads = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6,[role=heading]")].filter(vis).map((h) => ({ l: h.getAttribute("aria-level") ? +h.getAttribute("aria-level") : +h.tagName[1], t: t(h), inMain: !!h.closest("main") }));
+  out.h1 = heads.filter((h) => h.l === 1).map((h) => h.t); out.headingCount = heads.length; out.firstHeading = heads[0] ? `h${heads[0].l} ${heads[0].t}` : null;
+  out.jumps = []; for (let i = 1; i < heads.length; i++) if (heads[i].l > heads[i - 1].l + 1) out.jumps.push(`h${heads[i - 1].l} "${heads[i - 1].t.slice(0, 32)}" -> h${heads[i].l} "${heads[i].t.slice(0, 32)}"`);
+  out.headings = heads.slice(0, 60).map((h) => `h${h.l} ${h.t.slice(0, 50)}`);
+  // landmarks
+  out.mains = document.querySelectorAll("main,[role=main]").length;
+  out.navs = [...document.querySelectorAll("nav,[role=navigation]")].filter(vis).map((n) => ({ name: n.getAttribute("aria-label") || (n.getAttribute("aria-labelledby") && (document.getElementById(n.getAttribute("aria-labelledby")) || {}).textContent) || null, links: n.querySelectorAll("a").length, current: [...n.querySelectorAll("[aria-current]")].map((e) => t(e).slice(0, 30)) }));
+  out.banners = document.querySelectorAll("header,[role=banner]").length; out.footers = document.querySelectorAll("footer,[role=contentinfo]").length;
+  out.asides = [...document.querySelectorAll("aside,[role=complementary]")].filter(vis).map((n) => n.getAttribute("aria-label") || null);
+  out.regions = [...document.querySelectorAll("section[aria-label],section[aria-labelledby],[role=region]")].filter(vis).length;
+  out.mainId = (document.querySelector("main") || {}).id || null; out.mainTabindex = document.querySelector("main") ? document.querySelector("main").getAttribute("tabindex") : null;
+  const firstLink = document.querySelector("body a[href]"); out.firstLink = firstLink ? { href: firstLink.getAttribute("href"), text: t(firstLink) } : null;
+  out.ariaCurrent = [...document.querySelectorAll("[aria-current]")].filter(vis).map((e) => `${e.getAttribute("aria-current")}:${t(e).slice(0, 30)}`).slice(0, 12);
+  // lang
+  const langs = {}; document.querySelectorAll("body [lang]").forEach((e) => { const l = e.getAttribute("lang"); langs[l] = (langs[l] || 0) + 1; }); out.langAttrs = langs;
+  const deva = /[ऀ-ॿ]/, beng = /[ঀ-৿]/, iastG = /[āīūṛṝḷṅñṭḍṇśṣṁṃḥĀĪŪṚṬḌṆŚṢ]/g;
+  const L = { deva: 0, devaNoLang: 0, beng: 0, bengNoLang: 0, iast: 0, iastNoLang: 0, samples: [] };
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+  while ((n = tw.nextNode())) {
+    const s = n.nodeValue.replace(/\s+/g, " ").trim(); if (s.length < 2) continue; const p = n.parentElement; if (!p || !vis(p)) continue;
+    const le = p.closest("[lang]"); const lang = le ? le.getAttribute("lang") : ""; const isRoot = le === document.documentElement;
+    if (deva.test(s)) { L.deva++; if (isRoot || !/^(sa|hi|bn|mr|ne)/.test(lang)) { L.devaNoLang++; if (L.samples.length < 12) L.samples.push({ k: "deva", lang, where: sel(p), s: s.slice(0, 40) }); } }
+    else if (beng.test(s)) { L.beng++; if (isRoot || !/^(bn|sa)/.test(lang)) { L.bengNoLang++; if (L.samples.length < 12) L.samples.push({ k: "beng", lang, where: sel(p), s: s.slice(0, 40) }); } }
+    else { const words = s.split(" "); const dw = words.filter((w) => iastG.test(w) || (iastG.lastIndex = 0, false)).length; iastG.lastIndex = 0; const dwc = words.filter((w) => { iastG.lastIndex = 0; return iastG.test(w); }).length; iastG.lastIndex = 0;
+      if (words.length >= 4 && dwc / words.length >= 0.5) { L.iast++; if (isRoot || /^en/.test(lang)) { L.iastNoLang++; if (L.samples.length < 12) L.samples.push({ k: "iast", lang, where: sel(p), s: s.slice(0, 50) }); } } }
+  }
+  out.script = L;
+  // tables
+  out.tables = [...document.querySelectorAll("table")].filter(vis).map((tb) => ({ th: tb.querySelectorAll("th").length, thScope: tb.querySelectorAll("th[scope]").length, caption: !!tb.querySelector("caption"), label: tb.getAttribute("aria-label") || tb.getAttribute("aria-labelledby") || null, rows: tb.querySelectorAll("tr").length, where: sel(tb) })).slice(0, 12);
+  out.roleGrid = document.querySelectorAll("[role=table],[role=grid]").length;
+  out.lists = { ul: document.querySelectorAll("ul").length, ol: document.querySelectorAll("ol").length, dl: document.querySelectorAll("dl").length, roleList: document.querySelectorAll("[role=list]").length };
+  // live regions
+  out.live = [...document.querySelectorAll("[aria-live],[role=status],[role=alert],[role=log],[role=progressbar]")].map((e) => ({ role: e.getAttribute("role"), live: e.getAttribute("aria-live"), atomic: e.getAttribute("aria-atomic"), vis: vis(e), text: t(e).slice(0, 50), where: sel(e) })).slice(0, 15);
+  // graphics
+  out.svgs = [...document.querySelectorAll("svg")].filter(vis).filter((s) => { const r = s.getBoundingClientRect(); return r.width >= 160 && r.height >= 80; }).map((s) => { const r = s.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), role: s.getAttribute("role"), label: s.getAttribute("aria-label"), labelledby: s.getAttribute("aria-labelledby"), hidden: s.getAttribute("aria-hidden"), title: (s.querySelector(":scope > title") || {}).textContent || null, desc: !!s.querySelector(":scope > desc"), focusable: s.querySelectorAll("[tabindex]:not([tabindex='-1']),a[href]").length, marks: s.querySelectorAll("circle,rect,path").length, texts: s.querySelectorAll("text").length, parentRole: s.parentElement && s.parentElement.getAttribute("role"), parentLabel: s.parentElement && s.parentElement.getAttribute("aria-label"), figure: !!s.closest("figure"), figcaption: !!(s.closest("figure") && s.closest("figure").querySelector("figcaption")), where: sel(s) }; }).slice(0, 15);
+  out.canvases = [...document.querySelectorAll("canvas")].filter(vis).map((c) => { const r = c.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), role: c.getAttribute("role"), label: c.getAttribute("aria-label"), labelledby: c.getAttribute("aria-labelledby"), hidden: c.getAttribute("aria-hidden"), tabindex: c.getAttribute("tabindex"), fallback: (c.textContent || "").trim().length, parentRole: c.parentElement && c.parentElement.getAttribute("role"), parentLabel: c.parentElement && c.parentElement.getAttribute("aria-label"), figure: !!c.closest("figure"), where: sel(c) }; }).slice(0, 10);
+  out.imgsNoAlt = [...document.querySelectorAll("img:not([alt])")].filter(vis).length; out.imgs = document.querySelectorAll("img").length;
+  // forms
+  out.inputs = [...document.querySelectorAll("input:not([type=hidden]),select,textarea")].filter(vis).map((e) => ({ type: e.getAttribute("type") || e.tagName.toLowerCase(), label: e.getAttribute("aria-label") || (e.id && (document.querySelector(`label[for="${CSS.escape(e.id)}"]`) || {}).textContent) || (e.closest("label") ? "wrapped:" + t(e.closest("label")).slice(0, 30) : null) || (e.getAttribute("aria-labelledby") ? "labelledby" : null) || (e.getAttribute("title") ? "title:" + e.getAttribute("title") : null), placeholder: e.getAttribute("placeholder"), describedby: e.getAttribute("aria-describedby"), required: e.required || null, autocomplete: e.getAttribute("autocomplete"), where: sel(e) })).slice(0, 15);
+  out.dialogs = [...document.querySelectorAll("[role=dialog],[role=alertdialog],dialog")].map((d) => ({ vis: vis(d), modal: d.getAttribute("aria-modal"), label: d.getAttribute("aria-label") || d.getAttribute("aria-labelledby") })).slice(0, 6);
+  out.posTabindex = document.querySelectorAll("[tabindex]:not([tabindex='0']):not([tabindex='-1'])").length;
+  out.titleAttrOnly = [...document.querySelectorAll("button[title]:not([aria-label]),a[title]:not([aria-label])")].filter(vis).filter((e) => !(e.textContent || "").trim()).length;
+  const ids = {}; document.querySelectorAll("[id]").forEach((e) => { ids[e.id] = (ids[e.id] || 0) + 1; }); out.dupIds = Object.entries(ids).filter(([, c]) => c > 1).map(([i, c]) => `${i}×${c}`).slice(0, 10);
+  out.abbrTitle = document.querySelectorAll("abbr[title]").length; out.titleTooltips = [...document.querySelectorAll("[title]")].filter(vis).length;
+  // targets (WCAG 2.5.8 at 24 px; R12 at 44 px)
+  const q = 'a[href], button, [role="button"], [role="tab"], [role="link"], [role="menuitem"], [role="switch"], [role="checkbox"], [role="radio"], [role="option"], input:not([type="hidden"]), select, textarea, summary, [tabindex]:not([tabindex="-1"])';
+  const all = [...document.querySelectorAll(q)].filter(vis).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.right > 0 && r.left < innerWidth; });
+  const inlineLink = (el) => { if (el.tagName !== "A") return false; const cs = getComputedStyle(el); if (!cs.display.startsWith("inline") || cs.display === "inline-flex" || cs.display === "inline-block") return false; const p = el.parentElement; if (!p) return false; const own = (el.textContent || "").trim().length; const al = (p.textContent || "").trim().length; return al > own + 20; };
+  const T = all.map((el) => { const r = el.getBoundingClientRect(); return { el, r, w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2, inline: inlineLink(el) }; });
+  const stand = T.filter((x) => !x.inline);
+  const u44 = stand.filter((x) => x.w < 43.5 || x.h < 43.5); const u24 = stand.filter((x) => x.w < 23.5 || x.h < 23.5);
+  const circleHitsRect = (cx, cy, rr, r) => { const dx = Math.max(r.left - cx, 0, cx - r.right), dy = Math.max(r.top - cy, 0, cy - r.bottom); return dx * dx + dy * dy < rr * rr; };
+  const u24fail = u24.filter((x) => stand.some((y) => { if (y === x || y.el.contains(x.el) || x.el.contains(y.el)) return false; const yUnder = y.w < 23.5 || y.h < 23.5; if (yUnder) return Math.hypot(x.cx - y.cx, x.cy - y.cy) < 24; return circleHitsRect(x.cx, x.cy, 12, y.r); }));
+  const samp = (arr, k) => arr.slice(0, k).map((x) => ({ el: sel(x.el), text: t(x.el).slice(0, 40), w: Math.round(x.w), h: Math.round(x.h), y: Math.round(x.r.top + scrollY), fixed: (() => { let e = x.el; while (e && e !== document.body) { const p = getComputedStyle(e).position; if (p === "fixed" || p === "sticky") return p; e = e.parentElement; } return null; })(), inMain: !!x.el.closest("main") }));
+  out.targets = { total: T.length, standalone: stand.length, inline: T.length - stand.length, under44: u44.length, under24: u24.length, under24NoSpacing: u24fail.length, under44InMain: u44.filter((x) => x.el.closest("main")).length, under24InMain: u24.filter((x) => x.el.closest("main")).length, s44: samp(u44, 30), s24: samp(u24, 30), s24fail: samp(u24fail, 30) };
+  out.overflowPx = Math.max(0, document.documentElement.scrollWidth - innerWidth);
+  return out;
+}
+
+function tokenMap() {
+  const names = new Set();
+  const walk = (rs) => { for (const r of rs) { if (r.style) for (let i = 0; i < r.style.length; i++) { const p = r.style[i]; if (p.startsWith("--")) names.add(p); } if (r.cssRules) walk(r.cssRules); } };
+  for (const ss of document.styleSheets) { try { walk(ss.cssRules); } catch {} }
+  const cv = document.createElement("canvas"); cv.width = cv.height = 1; const cx = cv.getContext("2d", { willReadFrequently: true });
+  const norm = (c) => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = "#000"; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return { hex: "#" + [d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, "0")).join(""), a: Math.round(d[3] / 255 * 100) / 100 }; };
+  const wrap = document.createElement("div"); wrap.style.color = "rgb(1, 2, 3)"; const probe = document.createElement("span"); wrap.appendChild(probe); document.body.appendChild(wrap);
+  const out = {};
+  for (const n of names) { probe.style.color = `var(${n})`; const c = getComputedStyle(probe).color; if (c === "rgb(1, 2, 3)") continue; const raw = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); out[n] = { ...norm(c), raw: raw.slice(0, 60) }; }
+  wrap.remove(); return out;
+}
+
+async function runAxe(page, tags) {
+  await page.addScriptTag({ path: AXE });
+  return page.evaluate(async (tags) => {
+    const cv = document.createElement("canvas"); cv.width = cv.height = 1; const cx = cv.getContext("2d", { willReadFrequently: true });
+    const r = await axe.run(document, { runOnly: { type: "tag", values: tags }, resultTypes: ["violations", "incomplete"] });
+    const node = (n, id) => { const o = { target: n.target.map(String).join(" >> ").slice(0, 220), html: n.html.slice(0, 220), summary: (n.failureSummary || "").replace(/\s+/g, " ").slice(0, 260) };
+      const d = [...(n.any || []), ...(n.all || []), ...(n.none || [])].find((c) => c.data && (c.data.fgColor || c.data.contrastRatio || c.data.messageKey));
+      if (d && d.data) { const k = d.data; o.data = { fg: k.fgColor, bg: k.bgColor, ratio: k.contrastRatio, need: k.expectedContrastRatio, fs: k.fontSize, fw: k.fontWeight, key: k.messageKey, minSize: k.minSize, w: k.width, h: k.height, closestOffset: k.closestOffset }; }
+      else { const d2 = [...(n.any || []), ...(n.all || []), ...(n.none || [])].find((c) => c.data); if (d2 && typeof d2.data === "object") o.data = JSON.parse(JSON.stringify(d2.data, (kk, v) => (typeof v === "string" ? v.slice(0, 80) : v))); }
+      try { const el = document.querySelector(n.target[n.target.length - 1]); if (el && typeof n.target[n.target.length - 1] === "string") { const cs = getComputedStyle(el); o.text = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 70); o.cls = (el.getAttribute("class") || "").slice(0, 160); o.pcls = el.parentElement ? (el.parentElement.getAttribute("class") || "").slice(0, 120) : ""; o.color = cs.color; o.tag = el.tagName.toLowerCase(); const r = el.getBoundingClientRect(); o.box = [Math.round(r.width), Math.round(r.height)]; o.inMain = !!el.closest("main"); o.zone = el.closest("header") ? "header" : el.closest("footer") ? "footer" : el.closest("nav") ? "nav" : el.closest("main") ? "main" : "other"; o.svg = !!el.closest("svg"); } } catch {}
+      return o; };
+    const pack = (arr, cap) => arr.map((v) => ({ id: v.id, impact: v.impact, tags: v.tags.filter((x) => /^wcag\d|best-practice/.test(x)), help: v.help, count: v.nodes.length, nodes: v.nodes.slice(0, cap).map((n) => node(n, v.id)) }));
+    return { violations: pack(r.violations, 60), incomplete: pack(r.incomplete, 12), axeVersion: r.testEngine.version };
+  }, tags);
+}
+
+(async () => {
+  const browser = await A.launch();
+  const ctxs = {};
+  const getCtx = async (view) => { if (ctxs[view]) return ctxs[view]; const vp = A.VIEW[view]; const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: view === "phone", hasTouch: view === "phone" }); const p = await ctx.newPage(); await p.goto(BASE + "/favicon.svg", { timeout: 90000 }); await p.close(); ctxs[view] = ctx; return ctx; };
+  let done = 0; const t0 = Date.now(); let stopping = false; process.on("SIGTERM", () => { stopping = true; }); process.on("SIGINT", () => { stopping = true; });
+  try {
+    outer: for (const [route, name] of routes) for (const [view, theme] of combos) {
+      const file = path.join(OUT, `${name}.${view}.${theme}.json`);
+      if (fs.existsSync(file)) { done++; continue; }
+      let rec = { route, name, view, theme };
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        let page;
+        try {
+          const ctx = await getCtx(view);
+          page = await ctx.newPage(); page.setDefaultTimeout(30000);
+          await page.goto(BASE + "/favicon.svg", { timeout: 90000 });
+          await page.evaluate((t) => { try { localStorage.clear(); sessionStorage.clear(); localStorage.setItem("vani-prefs", JSON.stringify({ state: { theme: t }, version: 0 })); } catch {} }, theme);
+          const t1 = Date.now();
+          await page.goto(BASE + route, { waitUntil: "domcontentloaded", timeout: 90000 });
+          await page.waitForSelector("main h1, h1", { timeout: 45000 }).catch(() => {});
+          await A.settle(page, 900);
+          rec.loadMs = Date.now() - t1;
+          rec.page = await page.evaluate(inPage);
+          if (name === "home") rec.tokens = await page.evaluate(tokenMap);
+          const t2 = Date.now();
+          rec.axe = await Promise.race([runAxe(page, TAGS), new Promise((_, rej) => setTimeout(() => rej(new Error("axe timeout 180s")), 180000))]);
+          rec.axeMs = Date.now() - t2; rec.attempt = attempt; delete rec.error;
+          await page.close(); break;
+        } catch (e) { rec.error = String(e.message || e).slice(0, 300); if (page) await page.close().catch(() => {}); }
+      }
+      if (stopping || (rec.error && /has been closed|Target closed|browser has disconnected/i.test(rec.error))) { console.log("STOP (browser gone or signal) at", route, view, theme); stopping = true; break outer; }
+      fs.writeFileSync(file, JSON.stringify(rec));
+      done++;
+      const v = rec.axe ? rec.axe.violations.filter((x) => !x.tags.includes("best-practice")) : [];
+      console.log(`${rec.error ? "ERR" : "ok "} ${String(done).padStart(3)}/${routes.length * combos.length} ${view.padEnd(7)} ${theme.padEnd(5)} ${route} load=${rec.loadMs} axe=${rec.axeMs} viol=${v.map((x) => x.id + ":" + x.count).join(",")} ${rec.error || ""}  [${Math.round((Date.now() - t0) / 1000)}s]`);
+    }
+  } finally { for (const c of Object.values(ctxs)) await c.close().catch(() => {}); await browser.close(); }
+})().catch((e) => { console.error(e); process.exit(1); });

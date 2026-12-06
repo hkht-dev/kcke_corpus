@@ -1,0 +1,60 @@
+Vāṇī Atlas behaviour tests — 2026-12-06 00:49 UTC — http://127.0.0.1:4925 — repository 4274632bd — phone screen
+44/44 flows passed, 0 failed, 0 flaky, 5 skipped, in 3m 60s
+
+Tracker rows: 1.1 pass · 1.2 pass · 1.3 pass · 1.4 pass · 1.5 skip · 1.6 pass · 1.7 skip · 2.1 pass · 2.2 pass · 2.3 pass · 3.1 pass · 3.2 pass · 3.4 pass · 3.5 pass · 3.6 pass · 4.1 pass · 4.2 pass · 5.1 pass · 5.2 pass · 5.3 pass · 6.1 pass · 6.2 pass · 6.3 pass · 6.4 pass · 7.1 pass · 7.2 skip · 7.4 pass · 8.1 pass · 8.2 pass · 8.4 pass · 8.5 skip · 9.1 pass · 9.3 pass · 11.5 pass · 11.6 pass · 11.7 pass · 11.8 pass · 13.2 pass · 13.3 pass · 13.5 pass · 14.2 pass · 14.4 pass · 14.5 pass · 14.9 pass · 14.10 pass · 15.3 pass · 15.4 pass · 15.5 pass
+
+pass  1.1-layers             1.1        Verse layers switch off and on, and stay as chosen after a reload
+pass  1.1-modes              1.1        Focus and recitation modes open over the verse and close again (buttons, f, Esc)
+skip  1.1-arrows             1.1,1.6    ← and → move to the next and previous verse
+pass  1.2-word               1.2,5.1    A word of the word-for-word shows its meaning and leads to its dictionary page and other verses
+pass  1.3-jump               1.3        ⌘K / Ctrl+K: type a verse reference, Enter lands on the verse; / and a date land on the day
+pass  1.3-command            1.3,1.6    Palette command: type “sepia”, Enter switches the theme
+pass  1.4-position           1.4        Chapter as one scroll: the place is remembered when the reader comes back
+skip  1.5-share              1.5        Copy with citation, paragraph link and a PNG share card of a verse
+pass  1.6-display            1.6        Display menu: theme and reading size are applied and kept after a reload
+skip  1.7-keys               1.7        Keyboard: ? help with filter, g l, t theme, + size, . zen, u up
+pass  2.1-hub                2.1,9.3    Verse hub: a talk that quotes the verse opens at the right segment; the year bars filter the list
+pass  2.2-compare            2.2        Two talks on the same verse side by side; another talk can be chosen
+pass  2.3-drawer-purport     2.3        A verse quoted in a purport opens in the side panel; the page stays put
+pass  2.3-drawer-elsewhere   2.3        Verse references in a talk, a letter and a book chapter open the side panel
+pass  3.1-timeline           3.1        Timeline: a year button narrows the view, zoom changes it, “all years” restores it
+pass  3.2-lens               3.2,11.5,11.6 Time lens: one year narrows the talks and letters lists, survives a reload, and clears
+pass  3.4-place              3.4,11.5,11.6 Places: filter the list, open a city; its numbers lead to talks and letters lists of the same size, also for one year
+pass  3.5-day                3.5        A day in the life: the day lists exactly its talks and letters; the next day is one click away
+pass  3.6-today              3.6,11.8   On this day: the home block and /today count what the day index holds; next day and back; a year opens its day
+pass  4.1-person             4.1        Person page: letters and talks counted, filtered by kind, the filter kept after a reload
+pass  4.2-qa                 4.2        Questions & answers: a year bar narrows the list to that year's number; the choice is in the address
+pass  5.1-dictionary         5.1        Dictionary: search “dharma”, open the word, its verse list matches the index, a verse opens
+pass  5.2-sloka              5.2        Śloka index: a first line typed without diacritics finds its verse
+pass  5.3-forgiving          5.3,6.1    Forgiving search: krsna = kṛṣṇa, Devanagari is read as IAST, /dictionary/krsna finds kṛṣṇa
+pass  6.1-search             6.1        Instant search: results while typing (timed), the Letters tab and a year filter narrow them
+pass  6.2-surprise           6.2        Surprise me opens a real item; “A verse” opens a verse; r opens something at random
+pass  6.3-journey            6.3        Guided journey: start, mark a stop read, next, previous, leave; the itinerary offers to continue
+pass  6.4-meaning            6.4        Search by meaning: a thought in other words finds its passages (timed), the closest sentence marked; Letters chip, more like this, back
+pass  7.1-atlas              7.1        Corpus atlas: zoom into a block, back out by the breadcrumb, a leaf opens its item
+skip  7.2-heat               7.2        Verse heat grid: hovering a cell names the verse and its citations; a click opens it
+pass  7.4-words              7.4,5.1    Sanskrit words: the top thirty match the dictionary index; a bubble opens its word with the same count
+pass  8.1-time               8.1        Reading time counts only while the reader is active and the tab is visible
+pass  8.2-dashboard          8.2,8.4    My Atlas shows today's minutes, the item just read and the daily goal
+pass  8.4-bookmark           8.4        Bookmark with a note: kept after a reload, listed on My Atlas, removed there; continue reading on the home page
+skip  8.5-highlight          8.5        Highlight a passage: painted, kept after a reload, found and deleted on My highlights
+pass  9.1-source             9.1        View source JSON: the SHA-256 computed in the browser is the file's, and matches SHA256SUMS.txt
+pass  9.3-permalinks         9.3,1.1    Permanent addresses: a talk segment (#S05), a purport paragraph (#p3), a verse inside a group
+pass  11.5-talks             11.5       Talks list: year, occasion and text filters; counts agree; the address keeps them through reload and back/forward
+pass  11.6-letters           11.6       Letters: a year of the calendar filters the list to that year's letters; kept after a reload; clears
+pass  11.7-library           11.7       Library: a scripture's contents open a whole chapter; a prose book lists its chapters, one opens, Next goes on
+pass  13.3-singalong         13.3       Sing-along: opens from the song page and from ?sing=1, the text grows, it closes
+pass  13.3-stanza            13.3,9.3   Stanza addresses: #st3 opens the song at stanza 3; each stanza links to itself
+pass  13.5-palette-song      13.5,1.3   Jump palette: a song's title finds the song
+pass  13.2-browse            13.2       Songbook and author pages: the number of songs matches the index, a filter finds one song, its author's page lists all of theirs
+pass  14.4-concept           14.2,14.4,14.9 Look up a concept on the hub, open its page (with the AI notice), follow a source to the text
+pass  14.5-catalogue         14.5,14.9  Catalogue of analogies: one domain, a source-type filter whose count is the list's, kept after a reload
+pass  14.10-asked            14.10,14.9 Question atlas: a year narrows the list to that year's number, also after a reload
+pass  15.3-coverage          15.3       Coverage dashboard and a collection page show the numbers of public/index/stage4/summary.json
+pass  15.5-marker            15.5,15.4  The stage 4 marker on a verse leads to its file page, where the raw JSON opens
+
+Notes (do not fail a flow):
+  6.1-search: first results after 7210 ms (cold start)
+  6.1-search: for about 4.1 s after the first 3,594 results the kind tabs showed other numbers (Verses · Talks · Letters · Books · Songs) before the query's (Verses 3,071 · Talks 2,797 · Letters 492 · Books 230 · Songs 170) — src/features/search/SearchPage.tsx
+
+Timings: firstResultsMs 7210, kindTabsLagMs 4088, letterTabLagMs 104, yearCountsLagMs 95 · firstResultsMs 763, scoringMs 33, moreLikeThis 6

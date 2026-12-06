@@ -1,0 +1,48 @@
+# A5b — are the single/double-quoted spans inside AI-written catalogue text verbatim in the source passage?
+import sys; sys.path.insert(0,'/tmp/claude-0/s/691897617006/scratchpad/audit/agents/A5b/py')
+from common import *
+import re, random, json
+def norm(s):
+    s=fold(s); s=re.sub(r"[^a-z0-9]+"," ",s); return " ".join(s.split())
+def source_text(src):
+    k,i=src[0],src[1]
+    p=s3path(i)
+    if not p: return None
+    d=J(p)
+    if k=='v': return ' '.join(str(d.get(x) or '') for x in ('translation','purport_full','synonyms','purport'))
+    if k=='l': return ' '.join(x['text'] for x in d['segments'])
+    if k=='t': return (d.get('body_text') or '')+' '+(d.get('postscript') or '')
+    if k=='b': return d.get('full_chapter_text') or ' '.join((c.get('text') or '') for c in d.get('chunks') or [])
+PAT=re.compile(r"(?<![A-Za-z])['‘“\"]([^'’”\"]{15,200})['’”\"](?![A-Za-z])")
+rnd=random.Random(20261206)
+out={}
+cache={}
+for name in ('questions','analogies','refuted','stories','instructions','chains'):
+    idx=J(f'{KG}/catalog/{name}/index.json')
+    rows=[]
+    for sh in idx['shards']:
+        for it in J(f'{KG}/catalog/{name}/{sh["key"]}.json'):
+            fields=[('title',it.get('title') or ''),('text',it.get('text') or '')]+[('extra',e) for e in (it.get('extra') or []) if isinstance(e,str)]
+            for f,t in fields:
+                for m in PAT.finditer(t):
+                    rows.append((sh['key'],it,f,m.group(1)))
+    sample=rows if len(rows)<=600 else rnd.sample(rows,600)
+    st=dict(spans=len(rows),checked=len(sample),verbatim=0,not_found=0,nosrc=0,examples_not=[],examples_yes=[],byfield={})
+    for sh,it,f,span in sample:
+        key=tuple(it['src'][:2])
+        if key not in cache:
+            t=source_text(it['src']); cache[key]=norm(t) if t else None
+            if len(cache)>4000: cache.pop(next(iter(cache)))
+        src=cache[key]
+        b=st['byfield'].setdefault(f,[0,0])
+        if src is None: st['nosrc']+=1; continue
+        ns=norm(span)
+        if len(ns)<12: st['checked']-=1; continue
+        b[1]+=1
+        if ns in src: st['verbatim']+=1; b[0]+=1; (len(st['examples_yes'])<4 and st['examples_yes'].append(dict(shard=sh,src=it['src'],field=f,span=span)))
+        else:
+            st['not_found']+=1
+            if len(st['examples_not'])<8: st['examples_not'].append(dict(shard=sh,src=it['src'],field=f,span=span,title=(it.get('title') or '')[:90],text=(it.get('text') or '')[:260]))
+    out[name]=st
+    print(name, {k:v for k,v in st.items() if not k.startswith('examples')}, flush=True)
+json.dump(out,open('/tmp/claude-0/s/691897617006/scratchpad/audit/agents/A5b/quoted_spans.json','w'),ensure_ascii=False,indent=1)

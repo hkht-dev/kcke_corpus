@@ -1,0 +1,250 @@
+{
+ "base": "http://127.0.0.1:4917",
+ "checks": [
+  {
+   "name": "A. opened once, then offline: the home page opens again (this server sends no-store, so nothing comes from the HTTP cache)",
+   "ok": false,
+   "detail": {
+    "title": "Vāṇī Atlas — The Prabhupāda Corpus",
+    "h1": [],
+    "rootKids": 0,
+    "text": "",
+    "scripts": [
+     "index-DPlHCZNX.js"
+    ]
+   }
+  },
+  {
+   "name": "B. offline: a kept index file is answered by the worker, one never fetched is refused",
+   "ok": true,
+   "detail": {
+    "manifest": 200,
+    "stats": 200,
+    "dictZ": "rejected",
+    "kg": "rejected",
+    "onLine": false
+   }
+  },
+  {
+   "name": "B. offline home: no block stays in a loading state for ever",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "B. offline: the page or the header says that the device is offline",
+   "ok": false,
+   "detail": "Vāṇī Atlas Read Listen & Letters Explore Knowledge AI (AI-extracted · pending review) More Search or jump… ⌘K All years "
+  },
+  {
+   "name": "B. offline, a text of the saved book: no block stays in a loading state for ever",
+   "ok": true,
+   "detail": {
+    "blocks": {},
+    "alerts": [],
+    "status": []
+   }
+  },
+  {
+   "name": "B. offline: the saved book reads from text 1 to text 11 by the next link",
+   "ok": true,
+   "detail": [
+    "NOI_02:NoI 2:3525",
+    "NOI_03:NoI 3:2907",
+    "NOI_04:NoI 4:2338",
+    "NOI_05:NoI 5:2957",
+    "NOI_06:NoI 6:1879",
+    "NOI_07:NoI 7:1911",
+    "NOI_08:NoI 8:1487",
+    "NOI_09:NoI 9:1088",
+    "NOI_10:NoI 10:2225",
+    "NOI_11:NoI 11:1036"
+   ]
+  },
+  {
+   "name": "B. offline, a verse never opened: is not called \"not in the corpus\"",
+   "ok": false,
+   "detail": "Scriptures SB_1_01_001 NOT IN THE CORPUS Verse not found This reference does not match a verse file. It may belong to a combined range, or the citation may be imprecise. Browse the scriptures Could not load this content. Failed to fetch"
+  },
+  {
+   "name": "B. offline, knowledge hub (opened online before): does not say \"being prepared\"",
+   "ok": false,
+   "detail": "KNOWLEDGE LAYER Knowledge hub Review status The teachings as a map of ideas. Every verse, talk, letter and chapter has been read for the ideas it carries: the concepts it names, what it says about them, the questions it answers and the pictures it uses. Explore them as one connected map, and step from any point straight back to the original words. Study aid: these concepts, claims and summaries we"
+  },
+  {
+   "name": "B. offline, search (the same query was run online): says that search needs a connection",
+   "ok": false,
+   "detail": "ry talk, letter, book chapter and song — searched in your browser. Diacritics are optional: krsna finds Kṛṣṇa, and देवनागरी is read as well. / Sort Best match Oldest first Newest first All Verses Talks Letters Books Songs The search index is not built here Full-text search reads a static index from /pagefind/, which was not found in this environment. Generate it with npm run search-index (about two minutes) and reload. Direct references such as bg 2.13 and the ⌘K palette keep working without it."
+  },
+  {
+   "name": "B. offline: the jump palette opens \"NoI 3\" of the saved book",
+   "ok": true,
+   "detail": {
+    "palette": "Search or jump anywhere ESC JUMP TO NoI 3 The Nectar of Instruction Jump ↑ ↓ navigate ↵ open esc close Vāṇī Atlas",
+    "landed": {
+     "path": "/verse/NOI_03",
+     "h1": "NoI 3"
+    }
+   }
+  }
+ ],
+ "afterOneVisit": {
+  "controller": true,
+  "shell": [
+   "/",
+   "/manifest.webmanifest",
+   "/favicon.svg",
+   "/icons/icon-192.png"
+  ],
+  "assets": 5,
+  "index": [],
+  "corpus": 1
+ },
+ "firstVisitOffline": {
+  "title": "Vāṇī Atlas — The Prabhupāda Corpus",
+  "h1": [],
+  "rootKids": 0,
+  "text": "",
+  "scripts": [
+   "index-DPlHCZNX.js"
+  ]
+ },
+ "searchOnline": "FULL-TEXT SEARCH Search the teachings Every verse and purport, every talk, letter, book chapter and song — searched in your browser. Diacritics are optional: krsna finds Kṛṣṇa, and देवनागरी is read as well. / 3,423 results · 201 ms Sort Best match Oldest first Newest first All Verses 755 Talks 2,335",
+ "offlineBookFiles": [
+  "/index/verses/toc/NOI.json",
+  "/index/verses/ch/NOI.json",
+  "/corpus/stage3/verses/NOI/NOI_01.json",
+  "/corpus/stage3/verses/NOI/NOI_02.json",
+  "/corpus/stage3/verses/NOI/NOI_03.json",
+  "/corpus/stage3/verses/NOI/NOI_04.json",
+  "/corpus/stage3/verses/NOI/NOI_05.json",
+  "/corpus/stage3/verses/NOI/NOI_08.json",
+  "/corpus/stage3/verses/NOI/NOI_09.json",
+  "/corpus/stage3/verses/NOI/NOI_07.json",
+  "/corpus/stage3/verses/NOI/NOI_06.json",
+  "/corpus/stage3/verses/NOI/NOI_10.json",
+  "/corpus/stage3/verses/NOI/NOI_11.json",
+  "/index/xref/NOI.json",
+  "/index/manifest.json",
+  "/index/citecounts.json"
+ ],
+ "indexKept": [
+  "/index/manifest.json",
+  "/index/stats.json",
+  "/index/verses/ch/BG_2.json",
+  "/index/citecounts.json",
+  "/index/xref/BG.json",
+  "/index/lectures.json",
+  "/index/books.json",
+  "/index/letters.json",
+  "/index/stage4/detail/v/BG_2.json",
+  "/index/related/BG.json",
+  "/index/verses/toc/NOI.json",
+  "/index/verses/ch/NOI.json",
+  "/index/xref/NOI.json"
+ ],
+ "probe": {
+  "manifest": 200,
+  "stats": 200,
+  "dictZ": "rejected",
+  "kg": "rejected",
+  "onLine": false
+ },
+ "homeOffline": {
+  "blocks": {},
+  "alerts": [],
+  "status": [],
+  "counters": [
+   "20,301",
+   "3,854",
+   "6,582",
+   "402",
+   "19.3M",
+   "112"
+  ],
+  "h2": [
+   "SB 6.1.45Śrīmad-Bhāgavatam",
+   "Open the corpus anywhere",
+   "Eleven ways into one body of teaching",
+   "Most discussed verses",
+   "6 December",
+   "The pulse of the corpus",
+   "Concepts, key points and questions"
+  ],
+  "offlineWord": false
+ },
+ "verseOffline": {
+  "blocks": {},
+  "alerts": [],
+  "status": []
+ },
+ "walk": [
+  {
+   "id": "NOI_02",
+   "h1": "NoI 2",
+   "words": 3525,
+   "alert": 0
+  },
+  {
+   "id": "NOI_03",
+   "h1": "NoI 3",
+   "words": 2907,
+   "alert": 0
+  },
+  {
+   "id": "NOI_04",
+   "h1": "NoI 4",
+   "words": 2338,
+   "alert": 0
+  },
+  {
+   "id": "NOI_05",
+   "h1": "NoI 5",
+   "words": 2957,
+   "alert": 0
+  },
+  {
+   "id": "NOI_06",
+   "h1": "NoI 6",
+   "words": 1879,
+   "alert": 0
+  },
+  {
+   "id": "NOI_07",
+   "h1": "NoI 7",
+   "words": 1911,
+   "alert": 0
+  },
+  {
+   "id": "NOI_08",
+   "h1": "NoI 8",
+   "words": 1487,
+   "alert": 0
+  },
+  {
+   "id": "NOI_09",
+   "h1": "NoI 9",
+   "words": 1088,
+   "alert": 0
+  },
+  {
+   "id": "NOI_10",
+   "h1": "NoI 10",
+   "words": 2225,
+   "alert": 0
+  },
+  {
+   "id": "NOI_11",
+   "h1": "NoI 11",
+   "words": 1036,
+   "alert": 0
+  }
+ ],
+ "unknownVerse": "Scriptures SB_1_01_001 NOT IN THE CORPUS Verse not found This reference does not match a verse file. It may belong to a combined range, or the citation may be imprecise. Browse the scriptures Could not load this content. Failed to fetch",
+ "knowledge": "KNOWLEDGE LAYER Knowledge hub Review status The teachings as a map of ideas. Every verse, talk, letter and chapter has been read for the ideas it carries: the concepts it names, what it says about them, the questions it answers and the pictures it uses. Explore them as one connected map, and step from any point straight back to the original words. Study aid: these concepts, claims and summaries were extracted by AI from the source texts and are still pending review by senior devotees. Always read the original text, linked beside every item. The knowledge layer is being prepared The knowledge hub is not available yet. The concepts, claims and connections are still being distilled from the sou",
+ "searchOffline": "FULL-TEXT SEARCH Search the teachings Every verse and purport, every talk, letter, book chapter and song — searched in your browser. Diacritics are optional: krsna finds Kṛṣṇa, and देवनागरी is read as well. / Sort Best match Oldest first Newest first All Verses Talks Letters Books Songs The search index is not built here Full-text search reads a static index from /pagefind/, which was not found in this environment. Generate it with npm run search-index (about two minutes) and reload. Direct references such as bg 2.13 and the ⌘K palette keep working without it.",
+ "palette": "Search or jump anywhere ESC JUMP TO NoI 3 The Nectar of Instruction Jump ↑ ↓ navigate ↵ open esc close Vāṇī Atlas",
+ "paletteLanded": {
+  "path": "/verse/NOI_03",
+  "h1": "NoI 3"
+ }
+}

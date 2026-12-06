@@ -1,0 +1,37 @@
+import json, glob, unicodedata, re, collections
+KG='/home/user/kcke_corpus/public/kg'
+def fold(s): return ''.join(ch for ch in unicodedata.normalize('NFD',s) if not ('̀'<=ch<='ͯ')).lower()
+top=json.load(open(f'{KG}/concepts/top.json'))
+search=json.load(open(f'{KG}/concepts/search.json'))
+rec={}
+for f in glob.glob(f'{KG}/concepts/shard/*.json'): rec.update(json.load(open(f)))
+# words that must carry diacritics in this corpus
+BAD=re.compile(r"\b(Krishna|Krsna|Vishnu|Visnu|Prabhupada|Bhagavatam|Bhagavad-gita|Bhagavad Gita|Gita|Vrindavan|Vrindavana|Vrndavana|Radha|Radharani|Shiva|Siva|Narada|Goswami|Gosvami|Maharaja|Mayavada|Mayavadi|sannyasa|sannyasi|brahmana|Mahaprabhu|Srila|Sri|Srimad|Ramayana|Mahabharata|Purana|Upanisad|Upanishad|Vedanta|Mayapur|Mayapura|Jagannatha|Nityananda|Yasoda|Yudhisthira|Pandava|Laksmi|Lakshmi|Narayana|Rupa|Sanatana|Jiva|Sukadeva|Vyasadeva|Prahlada|Hiranyakasipu|Ravana|Sita|Hanuman|acarya|Acarya|sastra|Sastra|sadhana|Sadhana|sadhu|Sadhu|prasada|Prasada|prasadam|Prasadam|kirtana|Kirtana|sankirtana|Sankirtana|Vaisnava|Vaishnava|ksatriya|Ksatriya|sudra|Sudra|vaisya|Vaisya|grhastha|Grhastha|brahmacari|Brahmacari|mantra)\b")
+# 'mantra','Rupa' etc. are legit without diacritics in some cases (mantra has none; Rūpa has). remove those that have no diacritics canonically
+NO_DIAC_OK={'mantra','Hanuman'}  # Hanumān has; keep simple
+def bad_words(label):
+    return [w for w in BAD.findall(label) if w not in NO_DIAC_OK]
+def is_ascii(s): return all(ord(c)<128 for c in s)
+for name,rows in [('records',[(k,v['label'],v['n']) for k,v in rec.items()]),('searchable',[(r[0],r[1],r[3]) for r in search]),('top4000',[(t['id'],t['label'],t['n']) for t in top])]:
+    bad=[(i,l,n,bad_words(l)) for i,l,n in rows if bad_words(l)]
+    print(name,'n',len(rows),'labels with an un-diacriticised Sanskrit word:',len(bad), f'{100*len(bad)/len(rows):.1f}%')
+    if name=='top4000':
+        for b in sorted(bad,key=lambda x:-x[2])[:40]: print('   ',b)
+    # casing: labels starting lowercase / ALL CAPS / containing underscore / CamelCase glued
+    lower=[(i,l,n) for i,l,n in rows if l[:1].islower()]
+    caps=[(i,l,n) for i,l,n in rows if len(l)>3 and l.upper()==l and re.search('[A-Z]',l)]
+    under=[(i,l,n) for i,l,n in rows if '_' in l]
+    camel=[(i,l,n) for i,l,n in rows if re.search(r'[a-z][A-Z]',l) and ' ' not in l and '-' not in l]
+    print('   starts lower-case:',len(lower), sorted(lower,key=lambda x:-x[2])[:8])
+    print('   ALL CAPS:',len(caps), sorted(caps,key=lambda x:-x[2])[:8])
+    print('   contains underscore:',len(under), sorted(under,key=lambda x:-x[2])[:8])
+    print('   CamelCase glued:',len(camel), sorted(camel,key=lambda x:-x[2])[:8])
+    # Title Case vs sentence case pairs
+    g=collections.defaultdict(set)
+    for i,l,n in rows: g[fold(l).strip()].add(l)
+    multi={k:v for k,v in g.items() if len(v)>1}
+    print('   folded labels with >1 distinct spelling:',len(multi))
+    ex=sorted(multi.items(), key=lambda kv:-len(kv[1]))[:12]
+    for k,v in ex: print('      ',k,'=>',sorted(v))
+# types on person concepts: 'Kṛṣṇa' typed person vs theological_entity
+t=collections.Counter(x['type'] for x in top); print('top types',t.most_common())

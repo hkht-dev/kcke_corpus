@@ -1,0 +1,197 @@
+crawl records 1500 · summary yes · supplementary records 187
+summary: {"summary": true, "pages": 1500, "queueLeft": 7805, "minutes": 59, "notFollowedBecauseOfCap": {"/lectures/:id": 1160, "/verse/:id": 838, "/people/:slug": 82, "/letters/:id": 677, "/dictionary/:word": 229, "/day/:date": 645, "/songs/books/:id": 1, "/knowledge/domain/:slug": 9, "/knowledge/concept/:id": 682, "/places/:slug": 87, "/journeys/:slug": 46, "/source/*": 112, "/pipeline/:collection": 11, "/read/:book/:divKey": 270, "/stage4/:kind/:id": 80, "/constellation/:kind/:id": 8, "/books/:code/:stem": 362, "/songs/:id": 376}, "patternsNeverReached": ["/explore/constellation", "/explore/constellation/:id", "/login", "/admin/access", "/embed/verse/:id", "/embed/letter/:id", "/embed/talk/:id", "/embed/today", "/embed/daily-verse", "/songs/authors/:id"]}
+
+== route patterns: visits in the crawl, least click depth from /, linked from (main area of which page types)
+/                                    visits    1  depth 0     shell  page-links from  7 page types: (no route), /read, /books, /admin/access, /embed/letter/:id, /embed/talk/:id, /embed/today
+/read                                visits    1  depth 1     shell  page-links from  9 page types: /verse/:id, /read/:book/:divKey, /compare/:id, (no route), /read/:book, /, /me, /books, /me/highlights
+/read/:book                          visits    5  depth 2            page-links from  7 page types: /verse/:id, /read/:book/:divKey, /dictionary/:word, /knowledge/concept/:id, /about, /me, /read
+/read/:book/:divKey                  visits   25  depth 2            page-links from  4 page types: /verse/:id, /read/:book/:divKey, /read/:book, /explore/heat
+/verse/:id                           visits   25  depth 1            page-links from 34 page types: /verse/:id, /lectures/:id, /read/:book/:divKey, /dictionary/:word, /knowledge/concept/:id, /knowledge/analogies/:shard, /knowledge/questions/:shard, /knowledge/chains/:shard, /compare/:id, /knowledge/instructions/:shard, /knowledge/refuted/:shard, /knowledge/stories/:shard …
+/compare/:id                         visits   18  depth 2            page-links from  1 page types: /verse/:id
+/books                               visits    1  depth 1     shell  page-links from  5 page types: /books/:code/:stem, /books/:code, /, /me, /read
+/books/:code                         visits   18  depth 2            page-links from  4 page types: /books/:code/:stem, /knowledge/concept/:id, /about, /books
+/books/:code/:stem                   visits   25  depth 2            page-links from 23 page types: /books/:code/:stem, /knowledge/domain/:slug, /knowledge/concept/:id, /knowledge/analogies/:shard, /books/:code, /knowledge/chains/:shard, /knowledge/stories/:shard, /knowledge/refuted/:shard, /verse/:id, /constellation/:kind/:id, /knowledge/instructions/:shard, /constellation …
+/lectures                            visits  289  depth 1     shell  page-links from  7 page types: /lectures/:id, /places/:slug, (no route), /about, /, /me, /explore/trends
+/lectures/:id                        visits   25  depth 2            page-links from 37 page types: /lectures, /timeline, /lectures/:id, /verse/:id, /people/:slug, /knowledge/domain/:slug, /knowledge/concept/:id, /knowledge/analogies/:shard, /knowledge/instructions/:shard, /knowledge/stories/:shard, /places/:slug, /knowledge/questions/:shard …
+/qa                                  visits    1  depth 1     shell  page-links from  3 page types: /lectures, /, /knowledge/asked
+/letters                             visits  242  depth 1     shell  page-links from 10 page types: /timeline, /letters/:id, /people/:slug, /places/:slug, (no route), /about, /, /me, /people, /explore/trends
+/letters/:id                         visits   25  depth 2            page-links from 31 page types: /letters, /timeline, /letters/:id, /knowledge/domain/:slug, /knowledge/concept/:id, /journeys/:slug, /day/:date, /today, /places/:slug, /people/:slug, /lectures/:id, /knowledge/refuted/:shard …
+/people                              visits    1  depth 1     shell  page-links from  4 page types: /letters, /people/:slug, /, /people/network
+/people/:slug                        visits   25  depth 2            page-links from  9 page types: /letters, /letters/:id, /day/:date, /lectures/:id, /constellation/:kind/:id, /qa, /people, /people/network, /knowledge/asked
+/people/network                      visits    1  depth 1     shell  page-links from  4 page types: /constellation/:kind/:id, /constellation, /explore/constellation, /explore/constellation/:id
+/constellation                       visits    1  depth 1     shell  page-links from  7 page types: /explore, /people/network, /explore/atlas, /explore/heat, /explore/trends, /explore/flows, /explore/words
+/constellation/:kind/:id             visits   25  depth 2            page-links from  3 page types: /verse/:id, /constellation, /explore/constellation
+/timeline                            visits  194  depth 1     shell  page-links from  5 page types: /globe, /day/:date, /places/:slug, /, /explore/trends
+/globe                               visits   40  depth 1     shell  page-links from  5 page types: /lectures, /day/:date, /places/:slug, /, /places
+/places                              visits    1  depth 1     shell  page-links from  2 page types: /places/:slug, /globe
+/places/:slug                        visits   25  depth 2            page-links from 12 page types: /letters, /lectures/:id, /people/:slug, /places/:slug, /journeys/:slug, /day/:date, /letters/:id, /today, /globe, /constellation/:kind/:id, /places, /knowledge/asked
+/day/:date                           visits   25  depth 2            page-links from 10 page types: /letters, /lectures/:id, /people/:slug, /day/:date, /places/:slug, /letters/:id, /today, /globe, /embed/today, /
+/today                               visits   19  depth 1     shell  page-links from  3 page types: /day/:date, /, /embed/today
+/explore                             visits    1  depth 1     shell  page-links from  7 page types: (no route), /, /explore/atlas, /explore/heat, /explore/trends, /explore/flows, /explore/words
+/explore/atlas                       visits    1  depth 2            page-links from  6 page types: /explore, /explore/atlas, /explore/heat, /explore/trends, /explore/flows, /explore/words
+/explore/heat                        visits    1  depth 2            page-links from  6 page types: /explore, /explore/atlas, /explore/heat, /explore/trends, /explore/flows, /explore/words
+/explore/trends                      visits    1  depth 2            page-links from  7 page types: /explore, /knowledge/time, /explore/atlas, /explore/heat, /explore/trends, /explore/flows, /explore/words
+/explore/flows                       visits    1  depth 2            page-links from  6 page types: /explore, /explore/atlas, /explore/heat, /explore/trends, /explore/flows, /explore/words
+/explore/words                       visits    1  depth 2            page-links from  6 page types: /explore, /explore/atlas, /explore/heat, /explore/trends, /explore/flows, /explore/words
+/explore/constellation               visits    0  depth None         page-links from  0 page types: 
+/explore/constellation/:id           visits    0  depth None         page-links from  0 page types: 
+/dictionary                          visits    2  depth 1     shell  page-links from  4 page types: /dictionary/:word, /, /slokas, /explore/words
+/dictionary/:word                    visits   25  depth 2            page-links from  4 page types: /dictionary/:word, /dictionary, /explore/words, /verse/:id
+/slokas                              visits    1  depth 1     shell  page-links from  1 page types: /dictionary
+/search                              visits    1  depth 1     shell  page-links from  1 page types: /meaning
+/meaning                             visits    1  depth 1     shell  page-links from  2 page types: /verse/:id, /books/:code/:stem
+/source                              visits    1  depth 1     shell  page-links from  4 page types: /source/*, /about, /whats-new, /open-data
+/source/*                            visits   25  depth 2            page-links from 12 page types: /verse/:id, /lectures/:id, /songs/:id, /source/*, /letters/:id, /books/:code/:stem, /day/:date, /stage4/:kind/:id, /compare/:id, /source, /about, /whats-new
+/whats-new                           visits    1  depth 1     shell  page-links from  3 page types: /about, /, /open-data
+/open-data                           visits    1  depth 1     shell  page-links from  3 page types: /dictionary/:word, /about, /explore/trends
+/about                               visits    1  depth 1     shell  page-links from  5 page types: /verse/:id, /lectures/:id, /letters/:id, /books/:code/:stem, /explore/trends
+/me                                  visits    1  depth 1     shell  page-links from  1 page types: /login
+/me/highlights                       visits    1  depth 1     shell  page-links from  0 page types: 
+/login                               visits    0  depth None         page-links from  0 page types: 
+/admin/access                        visits    0  depth None         page-links from  0 page types: 
+/journeys                            visits    1  depth 1     shell  page-links from  1 page types: /journeys/:slug
+/journeys/:slug                      visits   25  depth 2            page-links from  2 page types: /journeys/:slug, /journeys
+/embed                               visits    1  depth 1     shell  page-links from  0 page types: 
+/embed/verse/:id                     visits    0  depth None         page-links from  0 page types: 
+/embed/letter/:id                    visits    0  depth None         page-links from  0 page types: 
+/embed/talk/:id                      visits    0  depth None         page-links from  0 page types: 
+/embed/today                         visits    0  depth None         page-links from  0 page types: 
+/embed/daily-verse                   visits    0  depth None         page-links from  0 page types: 
+/knowledge                           visits    1  depth 1     shell  page-links from 21 page types: /knowledge/atlas, /knowledge/domain/:slug, /knowledge/concept/:id, /knowledge/analogies/:shard, /knowledge/questions/:shard, /knowledge/refuted/:shard, /knowledge/chains/:shard, /knowledge/instructions/:shard, /knowledge/stories/:shard, /knowledge/unit/:kind/:id, /, /knowledge/browse …
+/knowledge/atlas                     visits   26  depth 1     shell  page-links from  3 page types: /knowledge/concept/:id, /, /knowledge
+/knowledge/concept/:id               visits   25  depth 2            page-links from 19 page types: /knowledge/domain/:slug, /knowledge/concept/:id, /knowledge/analogies/:shard, /knowledge/questions/:shard, /knowledge/refuted/:shard, /knowledge/instructions/:shard, /knowledge/stories/:shard, /knowledge/atlas, /knowledge/chains/:shard, /knowledge/unit/:kind/:id, /knowledge, /knowledge/questions …
+/knowledge/domain/:slug              visits   25  depth 2            page-links from  7 page types: /knowledge/domain/:slug, /knowledge/concept/:id, /knowledge/atlas, /knowledge/unit/:kind/:id, /knowledge, /knowledge/time, /letters/:id
+/knowledge/review                    visits    1  depth 1     shell  page-links from  2 page types: /knowledge, /pipeline
+/knowledge/browse                    visits    1  depth 1     shell  page-links from 12 page types: /knowledge/analogies/:shard, /knowledge/questions/:shard, /knowledge/refuted/:shard, /knowledge/chains/:shard, /knowledge/instructions/:shard, /knowledge/stories/:shard, /knowledge/questions, /knowledge/analogies, /knowledge/refuted, /knowledge/chains, /knowledge/instructions, /knowledge/stories
+/knowledge/asked                     visits    1  depth 1     shell  page-links from  1 page types: /knowledge
+/knowledge/time                      visits    1  depth 1     shell  page-links from  1 page types: /knowledge
+/knowledge/unit/:kind/:id            visits    8  depth 3            page-links from  2 page types: /stage4/:kind/:id, /letters/:id
+/knowledge/questions                 visits    1  depth 1     shell  page-links from  5 page types: /knowledge/questions/:shard, /knowledge/unit/:kind/:id, /knowledge, /knowledge/browse, /knowledge/questions
+/knowledge/questions/:shard          visits   25  depth 2            page-links from  4 page types: /knowledge/domain/:slug, /knowledge/questions/:shard, /knowledge/browse, /knowledge/questions
+/knowledge/analogies                 visits    1  depth 1     shell  page-links from  4 page types: /knowledge/analogies/:shard, /knowledge, /knowledge/browse, /knowledge/analogies
+/knowledge/analogies/:shard          visits   25  depth 2            page-links from  4 page types: /knowledge/domain/:slug, /knowledge/analogies/:shard, /knowledge/browse, /knowledge/analogies
+/knowledge/refuted                   visits    1  depth 1     shell  page-links from  4 page types: /knowledge/refuted/:shard, /knowledge, /knowledge/browse, /knowledge/refuted
+/knowledge/refuted/:shard            visits   25  depth 2            page-links from  4 page types: /knowledge/domain/:slug, /knowledge/refuted/:shard, /knowledge/browse, /knowledge/refuted
+/knowledge/chains                    visits    1  depth 1     shell  page-links from  4 page types: /knowledge/chains/:shard, /knowledge, /knowledge/browse, /knowledge/chains
+/knowledge/chains/:shard             visits   25  depth 2            page-links from  4 page types: /knowledge/domain/:slug, /knowledge/chains/:shard, /knowledge/browse, /knowledge/chains
+/knowledge/instructions              visits    1  depth 1     shell  page-links from  4 page types: /knowledge/instructions/:shard, /knowledge, /knowledge/browse, /knowledge/instructions
+/knowledge/instructions/:shard       visits   25  depth 2            page-links from  4 page types: /knowledge/domain/:slug, /knowledge/instructions/:shard, /knowledge/browse, /knowledge/instructions
+/knowledge/stories                   visits    1  depth 1     shell  page-links from  4 page types: /knowledge/stories/:shard, /knowledge, /knowledge/browse, /knowledge/stories
+/knowledge/stories/:shard            visits   25  depth 2            page-links from  4 page types: /knowledge/domain/:slug, /knowledge/stories/:shard, /knowledge/browse, /knowledge/stories
+/songs                               visits    2  depth 1     shell  page-links from  4 page types: /songs/:id, /songs/books/:id, /, /songs/authors/:id
+/songs/books/:id                     visits   25  depth 2            page-links from  2 page types: /songs/:id, /songs
+/songs/authors/:id                   visits    0  depth None         page-links from  1 page types: /songs/:id
+/songs/:id                           visits   25  depth 3            page-links from  6 page types: /songs/:id, /songs/books/:id, /pipeline/:collection, /songs/authors/:id, /, /search
+/pipeline                            visits    1  depth 1     shell  page-links from  4 page types: /pipeline/:collection, /stage4/:kind/:id, /knowledge/review, /
+/pipeline/:collection                visits   25  depth 2            page-links from  6 page types: /lectures, /letters, /stage4/:kind/:id, /pipeline/:collection, /people/:slug, /pipeline
+/stage4/:kind/:id                    visits   25  depth 2            page-links from  8 page types: /songs/:id, /verse/:id, /lectures/:id, /source/*, /books/:code/:stem, /letters/:id, /pipeline/:collection, /knowledge/unit/:kind/:id
+(no route)                           visits    0  depth None         page-links from  0 page types: 
+
+== pages to re-load before they count as broken: 9
+   by reason: {'no': 9, 'short': 1}
+   /verse/SB_5_05_004                                                                         no h1 | h1='' | from /verse/SB_7_05_031 (main)
+   /day/1951-10-02                                                                            no h1 | h1='' | from /letters (main)
+   /books/TQK/TQK_CH17                                                                        short text 0,no h1 | h1='' | from /constellation (main)
+   /letters?place=bombay&to=bali-mardana                                                      no h1 | h1='' | from /places/bombay (main)
+   /letters?place=vrndavana&year=1962                                                         no h1 | h1='' | from /places/vrndavana (main)
+   /letters?place=san-francisco&year=1974                                                     no h1 | h1='' | from /places/san-francisco (main)
+   /lectures?place=new-vrindaban&cat=morning_walk                                             no h1 | h1='' | from /places/new-vrindaban (main)
+   /lectures?place=montreal                                                                   no h1 | h1='' | from /places/montreal (main)
+   /timeline?from=1976-12-02&to=1976-12-17                                                    no h1 | h1='' | from /places/hyderabad (main)
+
+== addresses that match no route pattern: 0
+   links (visited or not) whose address matches no route: 0
+
+== anchors: 52 addresses visited with a #hash, 0 not found on the page
+   /lectures/:id                  checked  25 missing 0
+   /pipeline/:collection          checked  21 missing 0
+   /read/:book/:divKey            checked   6 missing 0
+
+== console errors: 0 on 0 pages, 0 kinds
+== failed requests: 0, 0 kinds
+
+== external links: 1 hosts
+   nandgramdham.org                            47 links on 1 page types · target {'_blank': 47} · rel {'noopener noreferrer': 47}
+         ['/songs/SONG_SACIRA_NANDANA_JAGA_JIBANA_SARA?book=SONGBK_SONGS_OF_THE_GAUDIYA_VAISHNAVA_ACARYAS', 'https://nandgramdham.org/songs/sacira-nandana-jaga-jibana-sara/', 'Original page at nandgramdham.org']
+         ['/songs/SONG_NITA_I_CAITANYA_DU_I_BHA_I_DAYARA_ABADHI?book=SONGBK_SONGS_OF_THE_GAUDIYA_VAISHNAVA_ACARYAS', 'https://nandgramdham.org/songs/nita-i-caitanya-du-i-bha-i-dayara-abadhi/', 'Original page at nandgramdham.org']
+   hrefs that are neither /…, #… nor http(s): {}
+
+== titles: generic site title on 3 pages of 3 patterns
+   /verse/:id                         1/25  e.g. /verse/SB_5_05_004
+   /day/:date                         1/25  e.g. /day/1951-10-02
+   /books/:code/:stem                 1/25  e.g. /books/TQK/TQK_CH17
+   one title for several items of a pattern: {"/stage4/:kind/:id": {"visits": 25, "sameTitle": "Lecture · Extraction coverage — Vāṇī Atlas", "times": 3}, "/pipeline/:collection": {"visits": 25, "sameTitle": "Songs · Extraction coverage — Vāṇī Atlas", "times": 16}}
+   sample titles:
+     /                                  'Vāṇī Atlas — The Prabhupāda Corpus'
+     /read                              'Scriptures — Vāṇī Atlas'
+     /read/:book                        'Bhagavad-gītā As It Is — Vāṇī Atlas'
+     /read/:book/:divKey                'Questions by the Sages · Śrīmad-Bhāgavatam · Canto 1 · Chapter 1 — Vāṇī Atlas'
+     /verse/:id                         'SB 1.1.1 — Vāṇī Atlas'
+     /compare/:id                       'Compare talks on SB 1.1.1 — Vāṇī Atlas'
+     /books                             'Books — Vāṇī Atlas'
+     /books/:code                       'Kṛṣṇa, the Supreme Personality of Godhead — Vāṇī Atlas'
+     /books/:code/:stem                 'TLC CH23 · Teachings of Lord Caitanya — Vāṇī Atlas'
+     /lectures                          'Talks — Vāṇī Atlas'
+     /lectures/:id                      'Bhagavad-gītā 7.11–16 · 5 October 1966 — Vāṇī Atlas'
+     /qa                                'Q&A — Vāṇī Atlas'
+     /letters                           'Letters — Vāṇī Atlas'
+     /letters/:id                       'To Unknown · 12 April 1970 — Vāṇī Atlas'
+     /people                            'People — Vāṇī Atlas'
+     /people/:slug                      'Devotee or Guest · Letters — Vāṇī Atlas'
+     /people/network                    'Network — Vāṇī Atlas'
+     /constellation                     'Constellation — Vāṇī Atlas'
+     /constellation/:kind/:id           'SB 1.1.1 · Constellation — Vāṇī Atlas'
+     /timeline                          'Timeline — Vāṇī Atlas'
+     /globe                             'Globe — Vāṇī Atlas'
+     /places                            'Places — Vāṇī Atlas'
+     /places/:slug                      'Kanpur · Places — Vāṇī Atlas'
+     /day/:date                         '12 July 1947 · Timeline — Vāṇī Atlas'
+     /today                             'On this day — Vāṇī Atlas'
+     /explore                           'Explore hub — Vāṇī Atlas'
+     /explore/atlas                     'Corpus atlas · Explore — Vāṇī Atlas'
+     /explore/heat                      'Verse heat grids · Explore — Vāṇī Atlas'
+     /explore/trends                    'Trends · Explore — Vāṇī Atlas'
+     /explore/flows                     'Citation flows · Explore — Vāṇī Atlas'
+     /explore/words                     'Sanskrit words · Explore — Vāṇī Atlas'
+     /dictionary                        'Sanskrit dictionary — Vāṇī Atlas'
+     /dictionary/:word                  'ā — Sanskrit dictionary — Vāṇī Atlas'
+     /slokas                            'Śloka index — Vāṇī Atlas'
+     /search                            'Search — Vāṇī Atlas'
+     /meaning                           'Search by meaning — Vāṇī Atlas'
+     /source                            'Source files — Vāṇī Atlas'
+     /source/*                          'SB_1_01_001.json — source — Vāṇī Atlas'
+     /whats-new                         'What’s new — Vāṇī Atlas'
+     /open-data                         'Data files — Vāṇī Atlas'
+     /about                             'About — Vāṇī Atlas'
+     /me                                'My Atlas — Vāṇī Atlas'
+     /me/highlights                     'Highlights — Vāṇī Atlas'
+     /journeys                          'Journeys — Vāṇī Atlas'
+     /journeys/:slug                    'The first year in New York · Journeys — Vāṇī Atlas'
+     /embed                             'Embed — Vāṇī Atlas'
+     /knowledge                         'Knowledge hub — Vāṇī Atlas'
+     /knowledge/atlas                   'Concept galaxy · Knowledge — Vāṇī Atlas'
+     /knowledge/concept/:id             'Kṛṣṇa · Knowledge — Vāṇī Atlas'
+     /knowledge/domain/:slug            'Bhakti Science · Knowledge — Vāṇī Atlas'
+     /knowledge/review                  'Review status · Knowledge — Vāṇī Atlas'
+     /knowledge/browse                  'Catalogues · Knowledge — Vāṇī Atlas'
+     /knowledge/asked                   'Question atlas · Knowledge — Vāṇī Atlas'
+     /knowledge/time                    'Themes over time · Knowledge — Vāṇī Atlas'
+     /knowledge/unit/:kind/:id          'SB 1.1.1 · Knowledge — Vāṇī Atlas'
+     /knowledge/questions               'Questions · Knowledge — Vāṇī Atlas'
+     /knowledge/questions/:shard        'Questions the teachings answer — Bhakti Science · Knowledge — Vāṇī Atlas'
+     /knowledge/analogies               'Analogies · Knowledge — Vāṇī Atlas'
+     /knowledge/analogies/:shard        'Analogies & examples — Theology / Bhagavat-tattva · Knowledge — Vāṇī Atlas'
+     /knowledge/refuted                 'Views answered · Knowledge — Vāṇī Atlas'
+     /knowledge/refuted/:shard          'Views answered — Comparative Philosophy · Knowledge — Vāṇī Atlas'
+     /knowledge/chains                  'Processes · Knowledge — Vāṇī Atlas'
+     /knowledge/chains/:shard           'Processes — Bhakti Science · Knowledge — Vāṇī Atlas'
+     /knowledge/instructions            'Instructions · Knowledge — Vāṇī Atlas'
+     /knowledge/instructions/:shard     'Instructions for practice — Bhakti Science · Knowledge — Vāṇī Atlas'
+     /knowledge/stories                 'Stories · Knowledge — Vāṇī Atlas'
+     /knowledge/stories/:shard          'Stories, pastimes & events — History / Sacred History · Knowledge — Vāṇī Atlas'
+     /songs                             'Songs — Vāṇī Atlas'
+     /songs/books/:id                   'Songs of the Gaudiya Vaishnava Acaryas · Songbook — Vāṇī Atlas'
+     /songs/:id                         'Śacīra Nandana Jaga Jībana Sāra · Songbook — Vāṇī Atlas'
+     /pipeline                          'Extraction coverage — Vāṇī Atlas'
+     /pipeline/:collection              'Songs · Extraction coverage — Vāṇī Atlas'
+     /stage4/:kind/:id                  'Lecture · Extraction coverage — Vāṇī Atlas'

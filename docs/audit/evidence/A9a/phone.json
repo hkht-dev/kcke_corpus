@@ -1,0 +1,637 @@
+{
+ "checks": [
+  {
+   "name": "tab bar: five tabs Home/Read/Talks/Search/Me",
+   "ok": true,
+   "detail": [
+    "Home→/",
+    "Read→/read",
+    "Talks→/lectures",
+    "Search→/search",
+    "Me→/me"
+   ]
+  },
+  {
+   "name": "tab bar: every tab at least 44×44",
+   "ok": true,
+   "detail": [
+    "75x60",
+    "75x60",
+    "75x60",
+    "75x60",
+    "75x60"
+   ]
+  },
+  {
+   "name": "tab bar: label text at least 12 px (R12)",
+   "ok": false,
+   "detail": [
+    "11px",
+    "11px",
+    "11px",
+    "11px",
+    "11px"
+   ]
+  },
+  {
+   "name": "layout reserves the tab bar height at the bottom",
+   "ok": true,
+   "detail": {
+    "pb": "60px",
+    "tabbarVar": "calc(3.75rem + 0px)"
+   }
+  },
+  {
+   "name": "tab Home → /: marked current",
+   "ok": true,
+   "detail": {
+    "cur": [
+     "Home"
+    ],
+    "h1": "Vāṇī Atlas"
+   }
+  },
+  {
+   "name": "tab Read → /read: marked current",
+   "ok": true,
+   "detail": {
+    "cur": [
+     "Read"
+    ],
+    "h1": "Scriptures"
+   }
+  },
+  {
+   "name": "tab Talks → /lectures: marked current",
+   "ok": true,
+   "detail": {
+    "cur": [
+     "Talks"
+    ],
+    "h1": "Talks"
+   }
+  },
+  {
+   "name": "tab Search → /search: marked current",
+   "ok": true,
+   "detail": {
+    "cur": [
+     "Search"
+    ],
+    "h1": "Search the teachings"
+   }
+  },
+  {
+   "name": "tab Me → /me: marked current",
+   "ok": true,
+   "detail": {
+    "cur": [
+     "Me"
+    ],
+    "h1": "My Atlas"
+   }
+  },
+  {
+   "name": "sheet: role=dialog aria-modal, full screen",
+   "ok": true,
+   "detail": {
+    "modal": "true",
+    "label": "Site menu",
+    "rect": [
+     0,
+     0,
+     375,
+     812
+    ],
+    "z": "60"
+   }
+  },
+  {
+   "name": "sheet: focus moved to \"Close menu\"",
+   "ok": true,
+   "detail": "Close menu"
+  },
+  {
+   "name": "sheet: page behind does not scroll (overflow hidden) and keeps its position",
+   "ok": false,
+   "detail": {
+    "lock": {
+     "overflow": "hidden",
+     "y": 300
+    },
+    "sy0": 0
+   }
+  },
+  {
+   "name": "sheet: aria-expanded on the menu button",
+   "ok": true
+  },
+  {
+   "name": "sheet: every control at least 44 px (R12)",
+   "ok": false,
+   "detail": [
+    "Vāṇī Atlas — home 132x32",
+    "Close menu 36x36",
+    "Questions 158x36",
+    "Analogies 158x36",
+    "Views answered 158x36",
+    "Processes 158x36",
+    "Instructions 158x36",
+    "Stories 158x36"
+   ]
+  },
+  {
+   "name": "sheet: text at least 12 px (R12)",
+   "ok": false,
+   "detail": {
+    "AI-extracted · pending review": 11
+   }
+  },
+  {
+   "name": "sheet: scrolls to its end; the last line is on screen",
+   "ok": true,
+   "detail": {
+    "sc": {
+     "sh": 2152,
+     "ch": 812,
+     "st": 1340
+    },
+    "last": {
+     "text": "Texts © The Bhaktivedanta Book Trust Int",
+     "bottom": 772,
+     "vh": 812
+    }
+   }
+  },
+  {
+   "name": "sheet: close button stays reachable while scrolled",
+   "ok": true
+  },
+  {
+   "name": "sheet: Tab / Shift+Tab stay inside (focus trap)",
+   "ok": true,
+   "detail": {
+    "back1": "Vāṇī Atlas — home",
+    "back2": "Larger reading text",
+    "fwd": "Search, or jump to “Bg. 2.13”…"
+   }
+  },
+  {
+   "name": "sheet: Esc closes; focus returns to \"Open menu\"; scroll position kept",
+   "ok": false,
+   "detail": {
+    "act": "Open menu",
+    "after": {
+     "y": 300,
+     "overflow": ""
+    },
+    "sy0": 0
+   }
+  },
+  {
+   "name": "sheet: tapping an entry navigates, closes the sheet, and the new page starts at the top",
+   "ok": false,
+   "detail": {
+    "url": "/letters",
+    "y": 137,
+    "focus": "Open menu"
+   }
+  },
+  {
+   "name": "sheet: the search row closes the sheet and opens the palette",
+   "ok": true,
+   "detail": {
+    "pal": true,
+    "sheet": false,
+    "focus": "INPUT"
+   }
+  },
+  {
+   "name": "sheet: browser Back with the sheet open (expected by phone users: close the sheet, stay on the page)",
+   "ok": false,
+   "detail": {
+    "url": "/read",
+    "sheet": false
+   }
+  },
+  {
+   "name": "sheet: brand goes home and closes",
+   "ok": true,
+   "detail": "http://127.0.0.1:4917/"
+  },
+  {
+   "name": "tablet sheet: current sub-page chip marked",
+   "ok": true,
+   "detail": [
+    "Questions"
+   ]
+  }
+ ],
+ "tabbar": {
+  "top": 751,
+  "h": 61,
+  "bottom": 812,
+  "vh": 812,
+  "pos": "fixed",
+  "z": "40",
+  "pb": "0px",
+  "bg": "oklab(0.15338 0.00302072 -0.0190874 / 0.92)",
+  "label": "Quick navigation",
+  "tabs": [
+   {
+    "t": "Home",
+    "href": "/",
+    "w": 75,
+    "h": 60,
+    "cur": null,
+    "fs": "11px"
+   },
+   {
+    "t": "Read",
+    "href": "/read",
+    "w": 75,
+    "h": 60,
+    "cur": "page",
+    "fs": "11px"
+   },
+   {
+    "t": "Talks",
+    "href": "/lectures",
+    "w": 75,
+    "h": 60,
+    "cur": null,
+    "fs": "11px"
+   },
+   {
+    "t": "Search",
+    "href": "/search",
+    "w": 75,
+    "h": 60,
+    "cur": null,
+    "fs": "11px"
+   },
+   {
+    "t": "Me",
+    "href": "/me",
+    "w": 75,
+    "h": 60,
+    "cur": null,
+    "fs": "11px"
+   }
+  ]
+ },
+ "layoutPad": {
+  "pb": "60px",
+  "tabbarVar": "calc(3.75rem + 0px)"
+ },
+ "sheetControls": [
+  {
+   "t": "Vāṇī Atlas — home",
+   "tag": "A",
+   "w": 132,
+   "h": 32,
+   "fs": "16px"
+  },
+  {
+   "t": "Close menu",
+   "tag": "BUTTON",
+   "w": 36,
+   "h": 36,
+   "fs": "16px"
+  },
+  {
+   "t": "Search, or jump to “Bg. 2.13”…",
+   "tag": "BUTTON",
+   "w": 343,
+   "h": 54,
+   "fs": "16px"
+  },
+  {
+   "t": "Scriptures",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Books",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Songs",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Śloka index",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Sanskrit dictionary",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Talks",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Q&A",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Letters",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "People",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Network",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Timeline",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Globe",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Places",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "On this day",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Journeys",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Explore hub",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Constellation",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Search by meaning",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Knowledge hub",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Concept galaxy",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "CataloguesSix catalogues, every en",
+   "tag": "A",
+   "w": 341,
+   "h": 73,
+   "fs": "14px"
+  },
+  {
+   "t": "Questions",
+   "tag": "A",
+   "w": 158,
+   "h": 36,
+   "fs": "13px"
+  },
+  {
+   "t": "Analogies",
+   "tag": "A",
+   "w": 158,
+   "h": 36,
+   "fs": "13px"
+  },
+  {
+   "t": "Views answered",
+   "tag": "A",
+   "w": 158,
+   "h": 36,
+   "fs": "13px"
+  },
+  {
+   "t": "Processes",
+   "tag": "A",
+   "w": 158,
+   "h": 36,
+   "fs": "13px"
+  },
+  {
+   "t": "Instructions",
+   "tag": "A",
+   "w": 158,
+   "h": 36,
+   "fs": "13px"
+  },
+  {
+   "t": "Stories",
+   "tag": "A",
+   "w": 158,
+   "h": 36,
+   "fs": "13px"
+  },
+  {
+   "t": "Question atlas",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Themes over time",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Review status",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "My Atlas",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Highlights",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "What’s new",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Source files",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Extraction coverage",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Open data",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Embed",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "About",
+   "tag": "A",
+   "w": 168,
+   "h": 58,
+   "fs": "14px"
+  },
+  {
+   "t": "Light",
+   "tag": "BUTTON",
+   "w": 98,
+   "h": 86,
+   "fs": "16px"
+  },
+  {
+   "t": "Sepia",
+   "tag": "BUTTON",
+   "w": 98,
+   "h": 86,
+   "fs": "16px"
+  },
+  {
+   "t": "Dark",
+   "tag": "BUTTON",
+   "w": 98,
+   "h": 86,
+   "fs": "16px"
+  },
+  {
+   "t": "Smaller reading text",
+   "tag": "BUTTON",
+   "w": 44,
+   "h": 44,
+   "fs": "12px"
+  },
+  {
+   "t": "Reading text size",
+   "tag": "INPUT",
+   "w": 105,
+   "h": 6,
+   "fs": "16px"
+  },
+  {
+   "t": "Larger reading text",
+   "tag": "BUTTON",
+   "w": 44,
+   "h": 44,
+   "fs": "18px"
+  },
+  {
+   "t": "Reset reading text size",
+   "tag": "BUTTON",
+   "w": 44,
+   "h": 44,
+   "fs": "13px"
+  }
+ ],
+ "sheetTinyText": {
+  "AI-extracted · pending review": 11
+ },
+ "sheetTrap": {
+  "back1": "Vāṇī Atlas — home",
+  "back2": "Larger reading text",
+  "fwd": "Search, or jump to “Bg. 2.13”…"
+ },
+ "backWithSheet": {
+  "url": "/read",
+  "sheet": false
+ }
+}

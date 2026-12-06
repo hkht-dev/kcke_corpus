@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Join the upstream decision ledger (read only) to the mirrored Bhagavad-gītā stage 4 files by id.
+Prints counts only — no reviewer names, no statement texts.   python3 ledger_join.py > ledger_join.txt"""
+import csv, json, os, re, collections
+LEDGER = "/home/user/kkce-kg-poc/data/stage8/review_decisions.csv"
+S4 = "/home/user/kcke_corpus/data/stage4/kg_extracted_v8"
+raw = open(LEDGER, "rb").read()
+print("ledger bytes", len(raw), "| BOM:", raw[:3] == b"\xef\xbb\xbf")
+try:
+    text = raw.decode("utf-8")
+    print("decodes as UTF-8")
+except UnicodeDecodeError:
+    text = raw.decode("cp1252"); print("NOT UTF-8; read as cp1252")
+rows = list(csv.DictReader(text.splitlines()))
+print("rows", len(rows), "| columns", list(rows[0].keys()))
+print("queues", dict(collections.Counter(r["queue"] for r in rows)))
+print("decisions", dict(collections.Counter(r["decision"] for r in rows)))
+print("object types", dict(collections.Counter(r["object_type"] for r in rows)))
+model = re.compile(r"claude|gpt|gemini|opus|sonnet|model|\bai\b|ai[-_ ]review", re.I)
+signers = collections.Counter(r["decided_by"] for r in rows)
+print("distinct signers", len(signers), "| rows signed by a model-like name:", sum(n for s, n in signers.items() if model.search(s)),
+      "| rows signed otherwise:", sum(n for s, n in signers.items() if not model.search(s)))
+print("statement cells containing '?' inside a word (lost diacritics):", sum(1 for r in rows if re.search(r"\w\?\w", r["statement"] or "")))
+cache = {}
+def load(stem):
+    if stem not in cache:
+        p = os.path.join(S4, stem + "_kg_v8_claude.json")
+        cache[stem] = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
+    return cache[stem]
+def ids_in(d):
+    out = set()
+    for k, v in d.items():
+        if isinstance(v, list):
+            for x in v:
+                if isinstance(x, dict):
+                    for kk, vv in x.items():
+                        if kk.endswith("_id") and isinstance(vv, str): out.add(vv)
+    return out
+found = collections.Counter(); missing = collections.Counter(); files = set(); registry = collections.Counter()
+per = collections.defaultdict(collections.Counter)
+for r in rows:
+    f = (r["file"] or "").strip()
+    stem = re.sub(r"_kg_v8_claude(\.json)?$", "", f)
+    oid = re.sub(r"^COCC_", "", (r["object_id"] or "").strip())
+    if not stem or not stem.startswith("BG_"):
+        registry[r["object_type"]] += 1; continue
+    d = load(stem)
+    if d is None:
+        missing[r["object_type"] + ":file"] += 1; continue
+    if oid in ids_in(d):
+        found[r["object_type"]] += 1; files.add(stem); per[r["object_type"]][r["decision"]] += 1
+    else:
+        missing[r["object_type"] + ":id"] += 1
+print("item rows resolved by id:", dict(found), "| total", sum(found.values()), "| in", len(files), "verse files")
+print("item rows NOT resolved:", dict(missing))
+print("registry-level rows (no verse file):", dict(registry), "| total", sum(registry.values()))
+for t, c in per.items(): print("  ", t, dict(c))

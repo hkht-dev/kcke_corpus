@@ -1,0 +1,25 @@
+import json, subprocess, sys
+REPO="/home/user/kkce-kg-poc"
+def show(commit, path):
+    p = subprocess.run(["git","-C",REPO,"show",f"{commit}:{path}"],capture_output=True)
+    if p.returncode: return None
+    return json.loads(p.stdout.decode("utf-8"))
+def ids(d, arr, key):
+    return [x.get(key) for x in d.get(arr,[]) if isinstance(x,dict)]
+def cmp(commit, path):
+    a, b = show(commit+"^", path), show(commit, path)
+    if a is None or b is None:
+        print(commit, path, "missing side"); return
+    changed = sorted(k for k in set(a)|set(b) if a.get(k)!=b.get(k))
+    out = {"top_level_keys_changed": changed}
+    for arr,key in (("claim_nodes","claim_id"),("concept_nodes","concept_id"),("relationship_records","relationship_id"),("semantic_chunks","chunk_id")):
+        ia, ib = ids(a,arr,key), ids(b,arr,key)
+        out[arr] = {"before":len(ia),"after":len(ib),"same_ids":ia==ib,"removed":len(set(map(str,ia))-set(map(str,ib))),"added":len(set(map(str,ib))-set(map(str,ia)))}
+    # text of claims changed?
+    ta = {x.get("claim_id"):x.get("claim_text") or x.get("statement") for x in a.get("claim_nodes",[]) if isinstance(x,dict)}
+    tb = {x.get("claim_id"):x.get("claim_text") or x.get("statement") for x in b.get("claim_nodes",[]) if isinstance(x,dict)}
+    out["claim_text_changed_same_id"] = sum(1 for k in ta if k in tb and ta[k]!=tb[k])
+    print(commit, path.split("/")[-1], json.dumps(out)[:900])
+for spec in sys.argv[1:]:
+    c, p = spec.split(":",1)
+    cmp(c,p)

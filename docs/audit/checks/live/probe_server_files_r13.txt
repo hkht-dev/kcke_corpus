@@ -1,0 +1,36 @@
+01:41:56 UTC  (signed out; release 13)
+GET /server/index.mjs                  → 200 text/html; charset=utf-8 15008 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8
+GET /server/wrangler.json              → 200 text/html; charset=utf-8 15012 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8
+GET /nitro.json                        → 200 application/json 471 | {   "date": "2026-12-06T01:00:49.510Z",   "preset": "cloudflare-module
+GET /package.json                      → 200 application/json 53 | {   "private": true,   "main": "./server/index.mjs" }
+GET /package-lock.json                 → 200 application/json 26 | {   "lockfileVersion": 1 }
+GET /server/                           → 307  0 | 
+GET /server/chunks/                    → 307  0 | 
+GET /.output/server/index.mjs          → 200 text/html; charset=utf-8 15016 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8
+GET /wrangler.json                     → 200 text/html; charset=utf-8 15005 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8
+GET /server/index.mjs.map              → 200 text/html; charset=utf-8 15012 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8
+GET /_worker.js                        → 200 text/html; charset=utf-8 15002 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8
+GET /assets/                           → 307  0 | 
+{
+  "date": "2026-12-06T01:00:49.510Z",
+  "preset": "cloudflare-module",
+  "framework": {
+    "name": "nitro",
+    "version": "3.0.260603-beta"
+  },
+  "versions": {
+    "nitro": "3.0.260603-beta"
+  },
+  "serverEntry": "server/index.mjs",
+  "publicDir": "client",
+  "commands": {
+    "preview": "npx wrangler --cwd ./ dev",
+    "deploy": "npx wrangler --cwd ./ deploy"
+  },
+  "config": {
+    "cloudflare": {
+      "nodeCompat": true,
+      "deployConfig": true
+    }
+  }
+}

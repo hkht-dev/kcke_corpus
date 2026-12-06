@@ -1,0 +1,50 @@
+// Builds the guided journeys with the app's own function (src/features/journeys/definitions.ts) from the index files
+// and checks that every stop of every journey points to an item that exists. Read-only on the repository.
+import fs from 'node:fs';
+import path from 'node:path';
+const { buildJourneys, classVerse } = await import('/home/user/kcke_corpus/src/features/journeys/definitions.ts');
+const R = '/home/user/kcke_corpus/public';
+const OUT = '/tmp/claude-0/s/691897617006/scratchpad/audit/agents/A3b/data';
+const J = (p) => JSON.parse(fs.readFileSync(path.join(R, p), 'utf8'));
+const c = {
+  lectures: J('index/lectures.json'), letters: J('index/letters.json'), places: J('index/places.json'), stats: J('index/stats.json'), books: J('index/books.json'),
+  toc: { BG: J('index/verses/toc/BG.json'), SB: J('index/verses/toc/SB.json'), CC: J('index/verses/toc/CC.json'), ISO: J('index/verses/toc/ISO.json'), NOI: J('index/verses/toc/NOI.json') },
+  chapters: { ISO: J('index/verses/ch/ISO.json'), NOI: J('index/verses/ch/NOI.json') },
+};
+const list = buildJourneys(c);
+const lm = new Map(c.lectures.map((l) => [l.id, l])); const tm = new Map(c.letters.map((l) => [l.id, l]));
+const exists = (p) => { try { return fs.statSync(path.join(R, p)).isFile(); } catch { return false; } };
+const byGroup = {}; const byFamily = {};
+const problems = []; const summary = [];
+let totalStops = 0; const unique = new Set(); let dupStops = 0; let secondFiles = 0;
+for (const j of list) {
+  byGroup[j.group] = (byGroup[j.group] ?? 0) + 1; byFamily[`${j.group} / ${j.family}`] = (byFamily[`${j.group} / ${j.family}`] ?? 0) + 1;
+  const ids = new Set(); let dup = 0; let second = 0; let undated = 0; let missing = 0;
+  j.stops.forEach((s, i) => {
+    totalStops++; unique.add(s.kind + ':' + s.id);
+    if (ids.has(s.id)) { dup++; dupStops++; } ids.add(s.id);
+    let ok = true; let why = '';
+    if (s.kind === 'talk') { const l = lm.get(s.id); if (!l) { ok = false; why = 'not in lectures.json'; } else { if (l.dupOf) { second++; secondFiles++; } const f = `corpus/stage3/lectures/${l.col}_v2/${l.id}.json`; if (!exists(f)) { ok = false; why = 'no file ' + f; } if (s.href !== `/lectures/${l.id}`) { ok = false; why = 'href ' + s.href; } } }
+    else if (s.kind === 'letter') { const l = tm.get(s.id); if (!l) { ok = false; why = 'not in letters.json'; } else { const f = `corpus/stage3/letters/${l.id}.json`; if (!exists(f)) { ok = false; why = 'no file ' + f; } } }
+    else if (s.kind === 'verse') { const book = s.id.split('_')[0]; const f = `corpus/stage3/verses/${book}/${s.id}.json`; if (!exists(f)) { ok = false; why = 'no file ' + f; } }
+    else if (s.kind === 'chapter') { const f = `index/verses/ch/${s.id}.json`; if (!exists(f)) { ok = false; why = 'no chapter index ' + f; } if (s.href !== `/read/${s.id.split('_')[0]}/${s.id}`) { ok = false; why = 'href ' + s.href; } }
+    else if (s.kind === 'prose') { const m = /^\/books\/([^/]+)\/(.+)$/.exec(s.href); const f = m ? `corpus/stage3/other_texts/${m[1]}/${m[2]}.json` : ''; if (!m || !exists(f)) { ok = false; why = 'no file ' + f; } }
+    if (!s.date && j.chrono && s.kind !== 'verse') undated++;
+    if (!ok) { missing++; problems.push({ journey: j.slug, stop: i + 1, kind: s.kind, id: s.id, href: s.href, why }); }
+  });
+  // section sanity: sections must tile the stops exactly
+  let secOk = true; if (j.sections.length) { let at = 0; for (const sec of j.sections) { if (sec.start !== at) secOk = false; at += sec.count; } if (at !== j.stops.length) secOk = false; }
+  summary.push({ slug: j.slug, group: j.group, family: j.family, title: j.title, blurb: j.blurb, unit: j.unit, stops: j.stops.length, sections: j.sections.length, words: j.words, first: j.first, last: j.last, dupIds: dup, secondFiles: second, undated, missing, secOk,
+    firstStop: j.stops[0]?.href, lastStop: j.stops[j.stops.length - 1]?.href, kinds: Object.fromEntries(Object.entries(j.stops.reduce((m, s) => (m[s.kind] = (m[s.kind] ?? 0) + 1, m), {}))) });
+}
+fs.writeFileSync(path.join(OUT, 'journeys_summary.json'), JSON.stringify({ count: list.length, byGroup, byFamily, totalStops, uniqueStops: unique.size, dupStops, secondFiles, problems, journeys: summary }, null, 1));
+// every stop with its href, for browser sampling
+fs.writeFileSync(path.join(OUT, 'journeys_stops.json'), JSON.stringify(list.map((j) => ({ slug: j.slug, stops: j.stops.map((s) => [s.kind, s.id, s.href]) }))));
+console.log('journeys', list.length, JSON.stringify(byGroup));
+console.log(JSON.stringify(byFamily, null, 0));
+console.log('total stops', totalStops, 'unique items', unique.size, 'stops that are second files of a recording', secondFiles, 'duplicate ids inside a journey', dupStops);
+console.log('stops pointing to a missing item:', problems.length, JSON.stringify(problems.slice(0, 10)));
+console.log('sections not tiling stops:', summary.filter((s) => !s.secOk).map((s) => s.slug));
+const sorted = [...summary].sort((a, b) => b.stops - a.stops);
+console.log('largest:', sorted.slice(0, 5).map((s) => `${s.slug}=${s.stops}`).join(', '), '| smallest:', sorted.slice(-6).map((s) => `${s.slug}=${s.stops}`).join(', '));
+for (const s of summary) console.log(`${s.group.padEnd(8)} | ${s.family.padEnd(26)} | ${s.slug.padEnd(40)} | ${String(s.stops).padStart(5)} stops | 2nd ${String(s.secondFiles).padStart(3)} | undated ${String(s.undated).padStart(2)} | ${s.title}`);

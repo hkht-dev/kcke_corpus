@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""A10a — route inventory: every route pattern in the code against menu, footer, tab bar, palette, shortcuts, home,
+smoke, flows, design routes, prerender; + who links to whom (from crawl.jsonl and the supplementary crawls).
+Writes inventory.json, inventory.md (in this folder) and S/connections/A10a.jsonl."""
+import json, os, re, sys, collections, glob
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+S = os.path.dirname(os.path.dirname(HERE))
+ROOT = "/home/user/kcke_corpus"
+
+# ---- every route pattern in the code (src/components/Site.tsx + src/features/**/routes.tsx), with its file
+CATS = ["questions", "analogies", "refuted", "chains", "instructions", "stories"]
+ROUTES = [
+  ("/", "home/routes.tsx"),
+  ("/read", "reader/routes.tsx"), ("/read/:book", "reader/routes.tsx"), ("/read/:book/:divKey", "reader/routes.tsx"),
+  ("/verse/:id", "reader/routes.tsx"), ("/compare/:id", "reader/routes.tsx"),
+  ("/books", "reader/routes.tsx"), ("/books/:code", "reader/routes.tsx"), ("/books/:code/:stem", "reader/routes.tsx"),
+  ("/lectures", "lectures/routes.tsx"), ("/lectures/:id", "lectures/routes.tsx"), ("/qa", "lectures/routes.tsx"),
+  ("/letters", "letters/routes.tsx"), ("/letters/:id", "letters/routes.tsx"), ("/people", "letters/routes.tsx"), ("/people/:slug", "letters/routes.tsx"),
+  ("/people/network", "network/routes.tsx"), ("/constellation", "network/routes.tsx"), ("/constellation/:kind/:id", "network/routes.tsx"),
+  ("/timeline", "timeplace/routes.tsx"), ("/globe", "timeplace/routes.tsx"), ("/places", "timeplace/routes.tsx"), ("/places/:slug", "timeplace/routes.tsx"),
+  ("/day/:date", "timeplace/routes.tsx"), ("/today", "timeplace/routes.tsx"),
+  ("/explore", "explore/routes.tsx"), ("/explore/atlas", "explore/routes.tsx"), ("/explore/heat", "explore/routes.tsx"), ("/explore/trends", "explore/routes.tsx"),
+  ("/explore/flows", "explore/routes.tsx"), ("/explore/words", "explore/routes.tsx"),
+  ("/explore/constellation", "explore/routes.tsx (:id? — redirect)"), ("/explore/constellation/:id", "explore/routes.tsx (:id? — redirect)"),
+  ("/dictionary", "language/routes.tsx"), ("/dictionary/:word", "language/routes.tsx"), ("/slokas", "language/routes.tsx"),
+  ("/search", "search/routes.tsx"), ("/meaning", "sem/routes.tsx"),
+  ("/source", "provenance/routes.tsx"), ("/source/*", "provenance/routes.tsx"), ("/whats-new", "provenance/routes.tsx"), ("/open-data", "provenance/routes.tsx"), ("/about", "provenance/routes.tsx"),
+  ("/me", "me/routes.tsx"), ("/me/highlights", "highlights/routes.tsx"), ("/login", "me/routes.tsx"), ("/admin/access", "me/routes.tsx"),
+  ("/journeys", "journeys/routes.tsx"), ("/journeys/:slug", "journeys/routes.tsx"),
+  ("/embed", "embed/routes.tsx"), ("/embed/verse/:id", "embed/routes.tsx (bare)"), ("/embed/letter/:id", "embed/routes.tsx (bare)"), ("/embed/talk/:id", "embed/routes.tsx (bare)"),
+  ("/embed/today", "embed/routes.tsx (bare)"), ("/embed/daily-verse", "embed/routes.tsx (bare)"),
+  ("/knowledge", "kg/atlas/routes.tsx"), ("/knowledge/atlas", "kg/atlas/routes.tsx"), ("/knowledge/concept/:id", "kg/atlas/routes.tsx"), ("/knowledge/domain/:slug", "kg/atlas/routes.tsx"),
+  ("/knowledge/review", "kg/atlas/routes.tsx"), ("/knowledge/browse", "kg/catalogs/routes.tsx"),
+  ("/knowledge/asked", "kg/asked/routes.tsx"), ("/knowledge/time", "kg/time/routes.tsx"), ("/knowledge/unit/:kind/:id", "kg/panel/routes.tsx"),
+  *[x for n in CATS for x in ((f"/knowledge/{n}", "kg/catalogs/routes.tsx"), (f"/knowledge/{n}/:shard", "kg/catalogs/routes.tsx"))],
+  ("/songs", "songs/routes.tsx"), ("/songs/books/:id", "songs/routes.tsx"), ("/songs/authors/:id", "songs/routes.tsx"), ("/songs/:id", "songs/routes.tsx"),
+  ("/pipeline", "pipeline/routes.tsx"), ("/pipeline/:collection", "pipeline/routes.tsx"), ("/stage4/:kind/:id", "pipeline/routes.tsx"),
+]
+PATTERNS = [p for p, _ in ROUTES]
+compiled = [(p, re.compile("^" + re.sub(r":[a-zA-Z]+", "[^/]+", re.sub(r"/\*$", "/.+", p)) + "/?$")) for p in PATTERNS]
+def pattern_of(pathname):
+    for p, rx in compiled:
+        if ":" not in p and "*" not in p and rx.match(pathname): return p
+    for p, rx in compiled:
+        if rx.match(pathname): return p
+    return "(no route)"
+
+# ---- static membership (read from the code, see notes for file:line)
+MENU = {  # src/components/shell/nav.ts NAV_GROUPS
+  "/read": "Read → Scriptures", "/books": "Read → Books", "/songs": "Read → Songs", "/slokas": "Read → Śloka index", "/dictionary": "Read → Sanskrit dictionary",
+  "/lectures": "Listen & Letters → Talks", "/qa": "Listen & Letters → Q&A", "/letters": "Listen & Letters → Letters", "/people": "Listen & Letters → People", "/people/network": "Listen & Letters → Network",
+  "/timeline": "Explore → Timeline", "/globe": "Explore → Globe", "/places": "Explore → Places", "/today": "Explore → On this day", "/journeys": "Explore → Journeys",
+  "/explore": "Explore → Explore hub", "/constellation": "Explore → Constellation", "/meaning": "Explore → Search by meaning",
+  "/knowledge": "Knowledge → Knowledge hub", "/knowledge/atlas": "Knowledge → Concept galaxy", "/knowledge/browse": "Knowledge → Catalogues",
+  **{f"/knowledge/{n}": f"Knowledge → Catalogues → {lab} (sub-link)" for n, lab in zip(CATS, ["Questions", "Analogies", "Views answered", "Processes", "Instructions", "Stories"])},
+  "/knowledge/asked": "Knowledge → Question atlas", "/knowledge/time": "Knowledge → Themes over time", "/knowledge/review": "Knowledge → Review status",
+  "/me": "More → My Atlas", "/me/highlights": "More → Highlights", "/whats-new": "More → What’s new", "/source": "More → Source files", "/pipeline": "More → Extraction coverage",
+  "/open-data": "More → Open data", "/embed": "More → Embed", "/about": "More → About",
+}
+FOOTER = set(MENU) | {"/whats-new", "/embed", "/source", "/about"}   # Footer.tsx: the sitemap = NAV_GROUPS (+ children) + What's new button + Embed / Source files / About
+TABBAR = {"/": "Home", "/read": "Read", "/lectures": "Talks", "/search": "Search", "/me": "Me"}   # nav.ts TABS
+PALETTE = {  # CommandPalette.tsx NAV (static) + lookups
+  "/": "Home", "/read": "Scriptures", "/read/:book": "the five scriptures by name (BG, SB, CC, ISO, NOI); a typed reference with one division (ISO/NOI)", "/books": "Books",
+  "/songs": "Songs (+ Songbooks ?by=books, Song authors ?by=authors)", "/lectures": "Talks", "/qa": "Q&A", "/letters": "Letters", "/people": "People", "/people/network": "Network",
+  "/constellation": "Constellation", "/knowledge": "Knowledge hub", "/knowledge/atlas": "Concept galaxy (typed)", "/knowledge/browse": "Catalogues (typed)",
+  **{f"/knowledge/{n}": "catalogue by name (typed)" for n in CATS}, "/knowledge/review": "Review status (typed)", "/pipeline": "Extraction coverage (typed)",
+  "/journeys": "Journeys", "/timeline": "Timeline", "/globe": "Globe", "/places": "Places (typed)", "/today": "On this day", "/dictionary": "Sanskrit dictionary", "/slokas": "Śloka index",
+  "/explore": "Explore hub", "/search": "Full-text search; “Search ‘…’” row", "/me": "My Atlas", "/me/highlights": "Highlights", "/embed": "Embed (typed)", "/whats-new": "What’s new",
+  "/source": "Source files", "/open-data": "Open data", "/about": "About",
+  "/people/:slug": "person by name", "/places/:slug": "place by name", "/books/:code": "prose book by title", "/songs/:id": "song by title / first line; full-text hit",
+  "/verse/:id": "typed reference (Bg 2.13) → Jump; full-text hit", "/read/:book/:divKey": "typed chapter reference (Bg 2) → Jump", "/day/:date": "typed date → Jump",
+  "/lectures/:id": "full-text hit", "/letters/:id": "full-text hit", "/books/:code/:stem": "full-text hit",
+}
+SHORTCUT = {  # features/shell/Shortcuts.tsx: g + key
+  "/": "g h", "/read": "g r", "/books": "g b", "/lectures": "g t", "/qa": "g q", "/letters": "g l", "/timeline": "g i", "/globe": "g g", "/people": "g p", "/dictionary": "g d",
+  "/slokas": "g s", "/journeys": "g j", "/explore": "g e", "/today": "g o", "/me": "g m",
+  "/lectures/:id": "r (random)", "/letters/:id": "r (random)", "/verse/:id": "r (random)",
+}
+SMOKE = None; DESIGN = None
+
+def load_smoke():
+    """the ROUTES of scripts/qa/smoke.mjs as the shared run of A11 recorded them (report.json), else parsed from the script"""
+    rep = glob.glob(S + "/agents/A11/smoke-all/report.json")
+    routes = set()
+    if rep:
+        try:
+            for r in json.load(open(rep[0]))["results"]: routes.add(r["route"])
+        except Exception: pass
+    if not routes:
+        src = open(ROOT + "/scripts/qa/smoke.mjs", encoding="utf8").read()
+        for m in re.finditer(r'\["(/[^"]*)",\s*"[^"]+"\]', src): routes.add(m.group(1))
+    return routes
+def load_design():
+    src = open(ROOT + "/scripts/qa/design_routes.cjs", encoding="utf8").read()
+    return {m.group(1) for m in re.finditer(r'R\("[^"]+",\s*"([^"]+)"', src)}
+
+FLOWS = {  # scripts/qa/flows/*.mjs — pattern → flow ids that load it or land on it (read from the flow files)
+  "/": ["1.3-jump", "1.3-command", "1.6-display", "3.6-today", "6.2-surprise", "8.4-bookmark"],
+  "/verse/:id": ["1.1-layers", "1.1-modes", "1.1-arrows", "1.2-word", "1.5-share", "2.1-hub", "2.3-drawer-purport", "9.1-source", "9.3-permalinks", "15.5-marker", "7.2-heat"],
+  "/compare/:id": ["2.2-compare"], "/read": ["11.7-library"], "/read/:book": ["11.7-library"], "/read/:book/:divKey": ["1.4-position", "11.7-library"],
+  "/books": ["11.7-library"], "/books/:code": ["11.7-library"], "/books/:code/:stem": ["11.7-library", "2.3-drawer-elsewhere"],
+  "/lectures": ["3.2-lens", "11.5-talks", "3.4-place"], "/lectures/:id": ["2.1-hub", "2.3-drawer-elsewhere", "9.3-permalinks", "6.2-surprise"], "/qa": ["4.2-qa"],
+  "/letters": ["3.2-lens", "11.6-letters", "3.4-place"], "/letters/:id": ["2.3-drawer-elsewhere", "8.1-time", "8.4-bookmark", "8.5-highlight"],
+  "/people/:slug": ["4.1-person"], "/timeline": ["3.1-timeline"], "/places": ["3.4-place"], "/places/:slug": ["3.4-place"], "/day/:date": ["3.5-day", "1.3-jump", "3.6-today"], "/today": ["3.6-today"],
+  "/dictionary": ["5.1-dictionary"], "/dictionary/:word": ["1.2-word", "5.1-dictionary", "5.3-forgiving", "7.4-words"], "/slokas": ["5.2-sloka"], "/search": ["5.3-forgiving", "6.1-search"],
+  "/meaning": ["6.4-meaning"], "/journeys": ["6.3-journey"], "/journeys/:slug": ["6.3-journey"],
+  "/explore/atlas": ["7.1-atlas"], "/explore/heat": ["7.2-heat"], "/explore/words": ["7.4-words"],
+  "/me": ["8.2-dashboard", "8.4-bookmark"], "/me/highlights": ["8.5-highlight"], "/source/*": ["9.1-source"],
+  "/songs": ["13.2-browse"], "/songs/:id": ["13.3-singalong", "13.3-stanza", "13.5-palette-song"], "/songs/books/:id": ["13.2-browse"], "/songs/authors/:id": ["13.2-browse"],
+  "/knowledge": ["14.4-concept"], "/knowledge/concept/:id": ["14.4-concept"], "/knowledge/analogies": ["14.5-catalogue"], "/knowledge/analogies/:shard": ["14.5-catalogue"],
+  "/knowledge/asked": ["14.10-asked"], "/pipeline": ["15.3-coverage"], "/pipeline/:collection": ["15.3-coverage"], "/stage4/:kind/:id": ["15.5-marker"],
+}
+HOME = {  # src/features/home/Home.tsx (+ embeds.tsx, Constellation.tsx); completed from the crawl's record of "/"
+}
+
+if __name__ == "__main__":
+    smoke = load_smoke(); design = load_design()
+    smoke_p = collections.defaultdict(list); design_p = collections.defaultdict(list)
+    for r in smoke: smoke_p[pattern_of(r.split("?")[0].split("#")[0])].append(r)
+    for r in design: design_p[pattern_of(r.split("?")[0].split("#")[0])].append(r)
+    out = {"patterns": PATTERNS, "smoke": {k: sorted(v) for k, v in smoke_p.items()}, "design": {k: sorted(v) for k, v in design_p.items()}}
+    print(len(PATTERNS), "route patterns;", len(smoke), "smoke routes →", len([p for p in PATTERNS if p in smoke_p]), "patterns;", len(design), "design routes →", len([p for p in PATTERNS if p in design_p]), "patterns")
+    print("not in smoke:", [p for p in PATTERNS if p not in smoke_p])
+    print("not in design routes:", [p for p in PATTERNS if p not in design_p])
+    print("not in flows:", [p for p in PATTERNS if p not in FLOWS])
+    print("smoke routes that match no pattern:", smoke_p.get("(no route)"))
+    json.dump(out, open(HERE + "/inventory_static.json", "w"), indent=1)

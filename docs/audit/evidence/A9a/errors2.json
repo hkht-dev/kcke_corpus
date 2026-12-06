@@ -1,0 +1,936 @@
+{
+ "checks": [
+  {
+   "name": "(a1.1) /lectures, lectures.json failing: an error message inside the layout",
+   "ok": true,
+   "detail": {
+    "path": "/lectures",
+    "title": "Talks — Vāṇī Atlas",
+    "h1": [
+     "Talks"
+    ],
+    "alert": [
+     "Could not load this content. Failed to fetch"
+    ],
+    "status": [],
+    "busy": 0,
+    "errorScreen": false,
+    "updating": false,
+    "header": true,
+    "footer": true,
+    "buttons": [],
+    "text": "LECTURES, WALKS AND CONVERSATIONS · 1966–1977 Talks Could not load this content. Failed to fetch",
+    "online": true
+   }
+  },
+  {
+   "name": "(a1.1) … with a \"Try again\" control",
+   "ok": false,
+   "detail": []
+  },
+  {
+   "name": "(a1.1) after the network is back: leaving and coming back shows the talks",
+   "ok": true,
+   "detail": {
+    "usedRetry": false,
+    "h1": [
+     "Talks"
+    ],
+    "alert": [],
+    "text": "LECTURES, WALKS AND CONVERSATIONS · 1966–1977 Talks Questions people asked Every recorded class, morning walk, room conv"
+   }
+  },
+  {
+   "name": "(a1.2) /lectures, lectures.json failing: an error message inside the layout",
+   "ok": true,
+   "detail": {
+    "path": "/lectures",
+    "title": "Talks — Vāṇī Atlas",
+    "h1": [
+     "Talks"
+    ],
+    "alert": [
+     "Could not load this content. Failed to fetch"
+    ],
+    "status": [],
+    "busy": 0,
+    "errorScreen": false,
+    "updating": false,
+    "header": true,
+    "footer": true,
+    "buttons": [],
+    "text": "LECTURES, WALKS AND CONVERSATIONS · 1966–1977 Talks Could not load this content. Failed to fetch",
+    "online": true
+   }
+  },
+  {
+   "name": "(a1.2) … with a \"Try again\" control",
+   "ok": false,
+   "detail": []
+  },
+  {
+   "name": "(a1.2) after the network is back: leaving and coming back shows the talks",
+   "ok": true,
+   "detail": {
+    "usedRetry": false,
+    "h1": [
+     "Talks"
+    ],
+    "alert": [],
+    "text": "LECTURES, WALKS AND CONVERSATIONS · 1966–1977 Talks Questions people asked Every recorded class, morning walk, room conv"
+   }
+  },
+  {
+   "name": "(a2) home with manifest.json and stats.json failing: tells the reader something is wrong",
+   "ok": false,
+   "detail": {
+    "counters": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—"
+    ],
+    "votdBusy": true,
+    "areas": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "6 December"
+    ],
+    "anyMessage": false
+   }
+  },
+  {
+   "name": "(a3) existing verse, file request failing: does NOT claim the verse is \"not found\"",
+   "ok": false,
+   "detail": {
+    "path": "/verse/BG_2_13",
+    "title": "Bg. 2.13 — Vāṇī Atlas",
+    "h1": [
+     "Verse not found"
+    ],
+    "alert": [
+     "Could not load this content. Failed to fetch"
+    ],
+    "status": [],
+    "busy": 0,
+    "errorScreen": false,
+    "updating": false,
+    "header": true,
+    "footer": true,
+    "buttons": [],
+    "text": "Scriptures BG_2_13 NOT IN THE CORPUS Verse not found This reference does not match a verse file. It may belong to a combined range, or the citation may be imprecise. Open Chapter 2 Browse the scriptures Could not load this content. Failed to fetch",
+    "online": true
+   }
+  },
+  {
+   "name": "(a3) … offers to try again",
+   "ok": false,
+   "detail": []
+  },
+  {
+   "name": "(a4.1) a page that throws shows the error screen inside the layout (header and footer stay)",
+   "ok": true,
+   "detail": {
+    "path": "/lectures",
+    "title": "Something went wrong — Vāṇī Atlas",
+    "h1": [
+     "Something went wrong"
+    ],
+    "alert": [],
+    "status": [],
+    "busy": 0,
+    "errorScreen": true,
+    "updating": false,
+    "header": true,
+    "footer": true,
+    "buttons": [
+     "Reload",
+     "Go home"
+    ],
+    "text": "UNEXPECTED ERROR Something went wrong This page could not be shown. (i.data ?? []).map is not a function Reload Go home",
+    "online": true
+   }
+  },
+  {
+   "name": "(a4.1) going elsewhere by the menu clears the error screen",
+   "ok": true,
+   "detail": [
+    "One body of teaching, fully connected"
+   ]
+  },
+  {
+   "name": "(a4.1) Back returns to the error screen; \"Reload\" then shows the page",
+   "ok": true,
+   "detail": {
+    "back": [
+     "Something went wrong"
+    ],
+    "afterReload": [
+     "Talks"
+    ],
+    "loads": 1,
+    "focusOnError": "BODY"
+   }
+  },
+  {
+   "name": "(a4.2) a page that throws shows the error screen inside the layout (header and footer stay)",
+   "ok": true,
+   "detail": {
+    "path": "/lectures",
+    "title": "Something went wrong — Vāṇī Atlas",
+    "h1": [
+     "Something went wrong"
+    ],
+    "alert": [],
+    "status": [],
+    "busy": 0,
+    "errorScreen": true,
+    "updating": false,
+    "header": true,
+    "footer": true,
+    "buttons": [
+     "Reload",
+     "Go home"
+    ],
+    "text": "UNEXPECTED ERROR Something went wrong This page could not be shown. (i.data ?? []).map is not a function Reload Go home",
+    "online": true
+   }
+  },
+  {
+   "name": "(a4.2) going elsewhere by the menu clears the error screen",
+   "ok": true,
+   "detail": [
+    "One body of teaching, fully connected"
+   ]
+  },
+  {
+   "name": "(a4.2) Back returns to the error screen; \"Reload\" then shows the page",
+   "ok": true,
+   "detail": {
+    "back": [
+     "Something went wrong"
+    ],
+    "afterReload": [
+     "Talks"
+    ],
+    "loads": 1,
+    "focusOnError": "BODY"
+   }
+  },
+  {
+   "name": "(b) chunk keeps failing (abort): exactly one automatic reload, never a loop",
+   "ok": true,
+   "detail": {
+    "reloads": 1,
+    "states": [
+     "error:The site was updated"
+    ],
+    "navs": [
+     "/about",
+     "/letters"
+    ]
+   }
+  },
+  {
+   "name": "(b) chunk keeps failing (abort): ends on the \"site was updated\" screen with Reload and Go home",
+   "ok": true,
+   "detail": {
+    "h1": [
+     "The site was updated"
+    ],
+    "buttons": [
+     "Reload",
+     "Go home"
+    ],
+    "title": "The site was updated — Vāṇī Atlas",
+    "header": true
+   }
+  },
+  {
+   "name": "(b) (abort) no further reload in the next 6 s",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "(b) (abort) \"Reload\" after the repair shows the page",
+   "ok": true,
+   "detail": [
+    "Letters"
+   ]
+  },
+  {
+   "name": "(b) chunk keeps failing (404): exactly one automatic reload, never a loop",
+   "ok": true,
+   "detail": {
+    "reloads": 1,
+    "states": [
+     "page:undefined",
+     "error:The site was updated"
+    ],
+    "navs": [
+     "/about",
+     "/letters"
+    ]
+   }
+  },
+  {
+   "name": "(b) chunk keeps failing (404): ends on the \"site was updated\" screen with Reload and Go home",
+   "ok": true,
+   "detail": {
+    "h1": [
+     "The site was updated"
+    ],
+    "buttons": [
+     "Reload",
+     "Go home"
+    ],
+    "title": "The site was updated — Vāṇī Atlas",
+    "header": true
+   }
+  },
+  {
+   "name": "(b) (404) no further reload in the next 6 s",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "(b) (404) \"Reload\" after the repair shows the page",
+   "ok": true,
+   "detail": [
+    "Letters"
+   ]
+  },
+  {
+   "name": "(b) chunk keeps failing (html): exactly one automatic reload, never a loop",
+   "ok": true,
+   "detail": {
+    "reloads": 1,
+    "states": [
+     "page:undefined",
+     "error:The site was updated"
+    ],
+    "navs": [
+     "/about",
+     "/letters"
+    ]
+   }
+  },
+  {
+   "name": "(b) chunk keeps failing (html): ends on the \"site was updated\" screen with Reload and Go home",
+   "ok": true,
+   "detail": {
+    "h1": [
+     "The site was updated"
+    ],
+    "buttons": [
+     "Reload",
+     "Go home"
+    ],
+    "title": "The site was updated — Vāṇī Atlas",
+    "header": true
+   }
+  },
+  {
+   "name": "(b) (html) no further reload in the next 6 s",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "(b) (html) \"Reload\" after the repair shows the page",
+   "ok": true,
+   "detail": [
+    "Letters"
+   ]
+  },
+  {
+   "name": "(b) chunk fails once: ONE automatic reload, then the page the reader asked for",
+   "ok": true,
+   "detail": {
+    "reloads": 1,
+    "states": [
+     "page:undefined",
+     "page:Letters"
+    ],
+    "h1": [
+     "Letters"
+    ]
+   }
+  },
+  {
+   "name": "(c) offline, a page not opened before: the screen says the reader is offline (not \"the site was updated\")",
+   "ok": false,
+   "detail": {
+    "h1": [
+     "The site was updated"
+    ],
+    "text": "NEW VERSION AVAILABLE The site was updated This tab was opened before the update and could not load the page. Reload to get the latest version. Failed to fetch dynamically imported module: http://127.",
+    "online": false
+   }
+  },
+  {
+   "name": "(c) offline: Back to the page already read still shows it",
+   "ok": true,
+   "detail": {
+    "h1": [
+     "Bg. 2.13"
+    ],
+    "title": "Bg. 2.13 — Vāṇī Atlas"
+   }
+  },
+  {
+   "name": "(c) offline: the next verse (not fetched before) explains that the connection is missing",
+   "ok": false,
+   "detail": {
+    "h1": [
+     "Bg. 2.14"
+    ],
+    "alert": [],
+    "text": "Scriptures Bhagavad-gītā As It Is Chapter 2 Bg. 2.14 CONTENTS OF THE GĪTĀ SUMMARIZED Bg. 2.14 Save Study Focus Recitation Layers मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः । आगमापायिनोऽनित्यास्तांस्त"
+   }
+  },
+  {
+   "name": "(c) connection back: the failed page recovers by itself or offers \"Try again\"",
+   "ok": true,
+   "detail": {
+    "h1": [
+     "Bg. 2.14"
+    ],
+    "alert": [],
+    "buttons": [
+     "Save",
+     "Study",
+     "Focus",
+     "ReciteRecitation",
+     "Layers",
+     "",
+     "mātrā",
+     "sparśāḥ",
+     "tu",
+     "kaunteya"
+    ]
+   }
+  }
+ ],
+ "a1_lectures_fail_1": {
+  "path": "/lectures",
+  "title": "Talks — Vāṇī Atlas",
+  "h1": [
+   "Talks"
+  ],
+  "alert": [
+   "Could not load this content. Failed to fetch"
+  ],
+  "status": [],
+  "busy": 0,
+  "errorScreen": false,
+  "updating": false,
+  "header": true,
+  "footer": true,
+  "buttons": [],
+  "text": "LECTURES, WALKS AND CONVERSATIONS · 1966–1977 Talks Could not load this content. Failed to fetch",
+  "online": true
+ },
+ "a1_recover_1": {
+  "usedRetry": false,
+  "s2": {
+   "path": "/lectures",
+   "title": "Talks — Vāṇī Atlas",
+   "h1": [
+    "Talks"
+   ],
+   "alert": [],
+   "status": [],
+   "busy": 0,
+   "errorScreen": false,
+   "updating": false,
+   "header": true,
+   "footer": true,
+   "buttons": [
+    "Questions people asked",
+    "Class2,202",
+    "Room conversation727",
+    "Morning walk515",
+    "Initiation95",
+    "Interview51",
+    "Other occasions115",
+    "1Vṛndāvana535",
+    "2Los Angeles497",
+    "3Bombay443"
+   ],
+   "text": "LECTURES, WALKS AND CONVERSATIONS · 1966–1977 Talks Questions people asked Every recorded class, morning walk, room conversation, interview and address: 3,705 talks you can filter by year, occasion, place and verse, then read as dialogue. When he spoke Talks per year by occasion 0 200 400 600 800 talks 120 1966 47 1967 156 1968 146 1969 86 1970 232 1971 409 ",
+   "online": true
+  }
+ },
+ "a1_lectures_fail_2": {
+  "path": "/lectures",
+  "title": "Talks — Vāṇī Atlas",
+  "h1": [
+   "Talks"
+  ],
+  "alert": [
+   "Could not load this content. Failed to fetch"
+  ],
+  "status": [],
+  "busy": 0,
+  "errorScreen": false,
+  "updating": false,
+  "header": true,
+  "footer": true,
+  "buttons": [],
+  "text": "LECTURES, WALKS AND CONVERSATIONS · 1966–1977 Talks Could not load this content. Failed to fetch",
+  "online": true
+ },
+ "a1_recover_2": {
+  "usedRetry": false,
+  "s2": {
+   "path": "/lectures",
+   "title": "Talks — Vāṇī Atlas",
+   "h1": [
+    "Talks"
+   ],
+   "alert": [],
+   "status": [],
+   "busy": 0,
+   "errorScreen": false,
+   "updating": false,
+   "header": true,
+   "footer": true,
+   "buttons": [
+    "Questions people asked",
+    "Class2,202",
+    "Room conversation727",
+    "Morning walk515",
+    "Initiation95",
+    "Interview51",
+    "Other occasions115",
+    "1Vṛndāvana535",
+    "2Los Angeles497",
+    "3Bombay443"
+   ],
+   "text": "LECTURES, WALKS AND CONVERSATIONS · 1966–1977 Talks Questions people asked Every recorded class, morning walk, room conversation, interview and address: 3,705 talks you can filter by year, occasion, place and verse, then read as dialogue. When he spoke Talks per year by occasion 0 200 400 600 800 talks 120 1966 47 1967 156 1968 146 1969 86 1970 232 1971 409 ",
+   "online": true
+  }
+ },
+ "a2_home_fail": {
+  "s": {
+   "path": "/",
+   "title": "Vāṇī Atlas — The Prabhupāda Corpus",
+   "h1": [
+    "Vāṇī Atlas"
+   ],
+   "alert": [],
+   "status": [
+    ""
+   ],
+   "busy": 18,
+   "errorScreen": false,
+   "updating": false,
+   "header": true,
+   "footer": true,
+   "buttons": [
+    "Search, or jump to “Bg. 2.13",
+    "Surprise me",
+    "A verse",
+    "A talk",
+    "A letter"
+   ],
+   "text": "वाणी THE COMPLETE TEACHINGS Vāṇī Atlas Every verse, lecture, conversation and letter of Śrīla Prabhupāda — connected. Search, or jump to “Bg. 2.13”, a place, a person… ⌘K — VERSES — TALKS — LETTERS — BOOK CHAPTERS — WORDS — PLACES VERSE OF THE DAY Sunday 6 December SERENDIPITY Open the corpus anywhere A source text chosen at random. You may land in a 1947 le",
+   "online": true
+  },
+  "home": {
+   "counters": [
+    "—",
+    "—",
+    "—",
+    "—",
+    "—",
+    "—"
+   ],
+   "votdBusy": true,
+   "areas": [
+    "—",
+    "—",
+    "—",
+    "—",
+    "—",
+    "—",
+    "—",
+    "—",
+    "—",
+    "—",
+    "6 December"
+   ],
+   "anyMessage": false
+  }
+ },
+ "a3_verse_network_fail": {
+  "path": "/verse/BG_2_13",
+  "title": "Bg. 2.13 — Vāṇī Atlas",
+  "h1": [
+   "Verse not found"
+  ],
+  "alert": [
+   "Could not load this content. Failed to fetch"
+  ],
+  "status": [],
+  "busy": 0,
+  "errorScreen": false,
+  "updating": false,
+  "header": true,
+  "footer": true,
+  "buttons": [],
+  "text": "Scriptures BG_2_13 NOT IN THE CORPUS Verse not found This reference does not match a verse file. It may belong to a combined range, or the citation may be imprecise. Open Chapter 2 Browse the scriptures Could not load this content. Failed to fetch",
+  "online": true
+ },
+ "a4_throw_1": {
+  "s": {
+   "path": "/lectures",
+   "title": "Something went wrong — Vāṇī Atlas",
+   "h1": [
+    "Something went wrong"
+   ],
+   "alert": [],
+   "status": [],
+   "busy": 0,
+   "errorScreen": true,
+   "updating": false,
+   "header": true,
+   "footer": true,
+   "buttons": [
+    "Reload",
+    "Go home"
+   ],
+   "text": "UNEXPECTED ERROR Something went wrong This page could not be shown. (i.data ?? []).map is not a function Reload Go home",
+   "online": true
+  },
+  "console": [
+   "TypeError: (i.data ?? []).map is not a function\n    at http://127.0.0.1:4917/assets/LecturesPage-DVQtW9Vc.js:1:13635\n    at Object.Xs [as useMemo] (http://127.0.0.1:4917/assets/index-DPlHCZNX.js:9:57879)\n    at e.useMemo (http://127.0.0.1:4917/assets/index-DPlHCZNX.js:2:8847)\n    at X (http://127.0.0.1:4917/assets/LecturesPage-DVQtW9Vc.js:1:13617)\n    at $o (http://127.0.0.1:4917/assets/index-DPlH",
+   "Vāṇī Atlas caught the following error during render TypeError: (i.data ?? []).map is not a function\n    at http://127.0.0.1:4917/assets/LecturesPage-DVQtW9Vc.js:1:13635\n    at Object.Xs [as useMemo] (http://127.0.0.1:4917/assets/index-DPlHCZNX.js:9:57879)\n    at e.useMemo (http://127.0.0.1:4917/assets/index-DPlHCZNX.js:2:8847)\n    at X (http://127.0.0.1:4917/assets/LecturesPage-DVQtW9Vc.js:1:13617"
+  ],
+  "pageErrors": []
+ },
+ "a4_throw_2": {
+  "s": {
+   "path": "/lectures",
+   "title": "Something went wrong — Vāṇī Atlas",
+   "h1": [
+    "Something went wrong"
+   ],
+   "alert": [],
+   "status": [],
+   "busy": 0,
+   "errorScreen": true,
+   "updating": false,
+   "header": true,
+   "footer": true,
+   "buttons": [
+    "Reload",
+    "Go home"
+   ],
+   "text": "UNEXPECTED ERROR Something went wrong This page could not be shown. (i.data ?? []).map is not a function Reload Go home",
+   "online": true
+  },
+  "console": [
+   "TypeError: (i.data ?? []).map is not a function\n    at http://127.0.0.1:4917/assets/LecturesPage-DVQtW9Vc.js:1:13635\n    at Object.Xs [as useMemo] (http://127.0.0.1:4917/assets/index-DPlHCZNX.js:9:57879)\n    at e.useMemo (http://127.0.0.1:4917/assets/index-DPlHCZNX.js:2:8847)\n    at X (http://127.0.0.1:4917/assets/LecturesPage-DVQtW9Vc.js:1:13617)\n    at $o (http://127.0.0.1:4917/assets/index-DPlH",
+   "Vāṇī Atlas caught the following error during render TypeError: (i.data ?? []).map is not a function\n    at http://127.0.0.1:4917/assets/LecturesPage-DVQtW9Vc.js:1:13635\n    at Object.Xs [as useMemo] (http://127.0.0.1:4917/assets/index-DPlHCZNX.js:9:57879)\n    at e.useMemo (http://127.0.0.1:4917/assets/index-DPlHCZNX.js:2:8847)\n    at X (http://127.0.0.1:4917/assets/LecturesPage-DVQtW9Vc.js:1:13617"
+  ],
+  "pageErrors": []
+ },
+ "b_chunk_abort": {
+  "mode": "abort",
+  "reloads": 1,
+  "blocked": [
+   "/assets/LettersExplorer-SrV5s3p_.js",
+   "/assets/d3-scale-DTOo2b-H.js",
+   "/assets/d3-interpolate-BiwRMGDM.js",
+   "/assets/stage4-U-3oOG6q.js",
+   "/assets/parts-VjGSvsFC.js",
+   "/assets/esm-BC2bW_0_.js"
+  ],
+  "blockedCount": 24,
+  "states": [
+   "error:The site was updated"
+  ],
+  "final": {
+   "path": "/letters",
+   "title": "The site was updated — Vāṇī Atlas",
+   "h1": [
+    "The site was updated"
+   ],
+   "alert": [],
+   "status": [],
+   "busy": 0,
+   "errorScreen": true,
+   "updating": false,
+   "header": true,
+   "footer": true,
+   "buttons": [
+    "Reload",
+    "Go home"
+   ],
+   "text": "NEW VERSION AVAILABLE The site was updated This tab was opened before the update and could not load the page. Reload to get the latest version. Failed to fetch dynamically imported module: http://127.0.0.1:4917/assets/LettersExplorer-SrV5s3p_.js Reload Go home",
+   "online": true
+  },
+  "guard": "1796520589533",
+  "console": [
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "pageErrors": []
+ },
+ "b_chunk_404": {
+  "mode": "404",
+  "reloads": 1,
+  "blocked": [
+   "/assets/LettersExplorer-SrV5s3p_.js",
+   "/assets/d3-scale-DTOo2b-H.js",
+   "/assets/d3-interpolate-BiwRMGDM.js",
+   "/assets/stage4-U-3oOG6q.js",
+   "/assets/parts-VjGSvsFC.js",
+   "/assets/esm-BC2bW_0_.js"
+  ],
+  "blockedCount": 24,
+  "states": [
+   "page:undefined",
+   "error:The site was updated"
+  ],
+  "final": {
+   "path": "/letters",
+   "title": "The site was updated — Vāṇī Atlas",
+   "h1": [
+    "The site was updated"
+   ],
+   "alert": [],
+   "status": [],
+   "busy": 0,
+   "errorScreen": true,
+   "updating": false,
+   "header": true,
+   "footer": true,
+   "buttons": [
+    "Reload",
+    "Go home"
+   ],
+   "text": "NEW VERSION AVAILABLE The site was updated This tab was opened before the update and could not load the page. Reload to get the latest version. Failed to fetch dynamically imported module: http://127.0.0.1:4917/assets/LettersExplorer-SrV5s3p_.js Reload Go home",
+   "online": true
+  },
+  "guard": "1796520620752",
+  "console": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "pageErrors": []
+ },
+ "b_chunk_html": {
+  "mode": "html",
+  "reloads": 1,
+  "blocked": [
+   "/assets/LettersExplorer-SrV5s3p_.js",
+   "/assets/d3-scale-DTOo2b-H.js",
+   "/assets/d3-interpolate-BiwRMGDM.js",
+   "/assets/stage4-U-3oOG6q.js",
+   "/assets/parts-VjGSvsFC.js",
+   "/assets/esm-BC2bW_0_.js"
+  ],
+  "blockedCount": 24,
+  "states": [
+   "page:undefined",
+   "error:The site was updated"
+  ],
+  "final": {
+   "path": "/letters",
+   "title": "The site was updated — Vāṇī Atlas",
+   "h1": [
+    "The site was updated"
+   ],
+   "alert": [],
+   "status": [],
+   "busy": 0,
+   "errorScreen": true,
+   "updating": false,
+   "header": true,
+   "footer": true,
+   "buttons": [
+    "Reload",
+    "Go home"
+   ],
+   "text": "NEW VERSION AVAILABLE The site was updated This tab was opened before the update and could not load the page. Reload to get the latest version. Failed to fetch dynamically imported module: http://127.0.0.1:4917/assets/LettersExplorer-SrV5s3p_.js Reload Go home",
+   "online": true
+  },
+  "guard": "1796520651793",
+  "console": [
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec."
+  ],
+  "pageErrors": []
+ },
+ "b_chunk_abort-once": {
+  "mode": "abort-once",
+  "reloads": 1,
+  "blocked": [
+   "/assets/LettersExplorer-SrV5s3p_.js",
+   "/assets/d3-scale-DTOo2b-H.js",
+   "/assets/d3-interpolate-BiwRMGDM.js",
+   "/assets/stage4-U-3oOG6q.js",
+   "/assets/parts-VjGSvsFC.js",
+   "/assets/esm-BC2bW_0_.js"
+  ],
+  "blockedCount": 12,
+  "states": [
+   "page:undefined",
+   "page:Letters"
+  ],
+  "final": {
+   "path": "/letters",
+   "title": "Letters — Vāṇī Atlas",
+   "h1": [
+    "Letters"
+   ],
+   "alert": [],
+   "status": [],
+   "busy": 0,
+   "errorScreen": false,
+   "updating": false,
+   "header": true,
+   "footer": true,
+   "buttons": [
+    "People",
+    "1975",
+    "Weeks",
+    "Days",
+    "YearAll",
+    "PlaceAll",
+    "RecipientAll",
+    "Without knowledge layer (44)",
+    "All",
+    "A"
+   ],
+   "text": "CORRESPONDENCE · 1947–1977 Letters People 6,582 letters to 1,803 recipients, written from 87 places: instructions, encouragement and management, one envelope at a time. Thirty-one years, letter by letter Each row is a year, each cell a week: the stronger the colour, the more letters were written. The fullest year is 1975 with 790. Select a cell to open that ",
+   "online": true
+  },
+  "guard": "1796520681649",
+  "console": [
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "pageErrors": []
+ },
+ "c_offline_new_page": {
+  "path": "/letters",
+  "title": "The site was updated — Vāṇī Atlas",
+  "h1": [
+   "The site was updated"
+  ],
+  "alert": [],
+  "status": [],
+  "busy": 0,
+  "errorScreen": true,
+  "updating": false,
+  "header": true,
+  "footer": true,
+  "buttons": [
+   "Reload",
+   "Go home"
+  ],
+  "text": "NEW VERSION AVAILABLE The site was updated This tab was opened before the update and could not load the page. Reload to get the latest version. Failed to fetch dynamically imported module: http://127.0.0.1:4917/assets/LettersExplorer-SrV5s3p_.js Reload Go home",
+  "online": false
+ },
+ "c_offline_back": {
+  "path": "/verse/BG_2_13",
+  "title": "Bg. 2.13 — Vāṇī Atlas",
+  "h1": [
+   "Bg. 2.13"
+  ],
+  "alert": [],
+  "status": [],
+  "busy": 1,
+  "errorScreen": false,
+  "updating": false,
+  "header": true,
+  "footer": true,
+  "buttons": [
+   "Save",
+   "Study",
+   "Focus",
+   "ReciteRecitation",
+   "Layers",
+   "",
+   "dehinaḥ",
+   "asmin",
+   "yathā",
+   "dehe"
+  ],
+  "text": "Scriptures Bhagavad-gītā As It Is Chapter 2 Bg. 2.13 CONTENTS OF THE GĪTĀ SUMMARIZED Bg. 2.13 Save Study Focus Recitation Layers देहिनोऽस्मिन्यथा देहे कौमारं यौवनं जरा । तथा देहान्तरप्राप्तिर्धीरस्तत्र न मुह्यति ॥१३॥ dehino 'smin yathā dehe kaumāraṁ yauvanaṁ jarā tathā dehāntara-prāptir dhīras tatra na muhyati WORD FOR WORD dehinaḥ — of the embodied; asmin —",
+  "online": false
+ },
+ "c_offline_next_verse": {
+  "path": "/verse/BG_2_14",
+  "title": "Bg. 2.14 — Vāṇī Atlas",
+  "h1": [
+   "Bg. 2.14"
+  ],
+  "alert": [],
+  "status": [],
+  "busy": 1,
+  "errorScreen": false,
+  "updating": false,
+  "header": true,
+  "footer": true,
+  "buttons": [
+   "Save",
+   "Study",
+   "Focus",
+   "ReciteRecitation",
+   "Layers",
+   "",
+   "mātrā",
+   "sparśāḥ",
+   "tu",
+   "kaunteya"
+  ],
+  "text": "Scriptures Bhagavad-gītā As It Is Chapter 2 Bg. 2.14 CONTENTS OF THE GĪTĀ SUMMARIZED Bg. 2.14 Save Study Focus Recitation Layers मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः । आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥१४॥ mātrā-sparśās tu kaunteya śītoṣṇa-sukha-duḥkha-dāḥ āgamāpāyino 'nityās tāṁs titikṣasva bhārata WORD FOR WORD mātrā — sensuous; sparśāḥ — per",
+  "online": false
+ },
+ "c_back_online": {
+  "path": "/verse/BG_2_14",
+  "title": "Bg. 2.14 — Vāṇī Atlas",
+  "h1": [
+   "Bg. 2.14"
+  ],
+  "alert": [],
+  "status": [],
+  "busy": 1,
+  "errorScreen": false,
+  "updating": false,
+  "header": true,
+  "footer": true,
+  "buttons": [
+   "Save",
+   "Study",
+   "Focus",
+   "ReciteRecitation",
+   "Layers",
+   "",
+   "mātrā",
+   "sparśāḥ",
+   "tu",
+   "kaunteya"
+  ],
+  "text": "Scriptures Bhagavad-gītā As It Is Chapter 2 Bg. 2.14 CONTENTS OF THE GĪTĀ SUMMARIZED Bg. 2.14 Save Study Focus Recitation Layers मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः । आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥१४॥ mātrā-sparśās tu kaunteya śītoṣṇa-sukha-duḥkha-dāḥ āgamāpāyino 'nityās tāṁs titikṣasva bhārata WORD FOR WORD mātrā — sensuous; sparśāḥ — per",
+  "online": true
+ }
+}

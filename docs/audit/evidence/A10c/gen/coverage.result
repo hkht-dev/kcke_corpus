@@ -1,0 +1,22 @@
+pre-run dirty entries: 0
+name: coverage
+cmd: python3 scripts/build_all.py --force --only coverage
+exit: 0
+seconds: 29.8
+--- git status --porcelain (first 40) ---
+ M public/index/build_state.json
+ M public/index/stage4/orphans.json
+ M public/index/stage4/summary.json
+--- count of status entries ---
+3
+--- git diff --stat (tail 5) ---
+ public/index/build_state.json    | 4 ++--
+ public/index/stage4/orphans.json | 2 +-
+ public/index/stage4/summary.json | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+--- files newer than marker, outside .git (count, then first 30 not under the expected output) ---
+3
+--- directories newer than marker (first 30) ---
+./public/index
+./public/index/stage4
+--- ignored files present (git status --ignored, first 20) ---

@@ -1,0 +1,51 @@
+import json, glob, unicodedata, re, collections, sys
+KG='/home/user/kcke_corpus/public/kg'
+def fold(s): return ''.join(ch for ch in unicodedata.normalize('NFD',s) if not ('̀'<=ch<='ͯ')).lower()
+top=json.load(open(f'{KG}/concepts/top.json'))
+search=json.load(open(f'{KG}/concepts/search.json'))
+rec={}
+for f in glob.glob(f'{KG}/concepts/shard/*.json'):
+    rec.update(json.load(open(f)))
+out={}
+def groups(rows, keyf):
+    g=collections.defaultdict(list)
+    for r in rows: g[keyf(r)].append(r)
+    return {k:v for k,v in g.items() if len(v)>1}
+# rows as (id,label,type,n)
+R_rec=[(k,v['label'],v['type'],v['n']) for k,v in rec.items()]
+R_search=[tuple(r) for r in search]
+R_top=[(t['id'],t['label'],t['type'],t['n']) for t in top]
+def translit(s):
+    # coarse transliteration key: fold diacritics, then unify common romanisations
+    s=fold(s)
+    s=re.sub(r'\(.*?\)','',s)           # drop parenthesised gloss
+    s=s.replace('sh','s').replace('ri','r').replace('ch','c').replace('ee','i').replace('oo','u').replace('w','v')
+    s=re.sub(r'^(the|sri|srila|lord|srimati|sri sri)\s+','',s.strip())
+    s=re.sub(r'[^a-z0-9]','',s)
+    return s
+report={}
+for name,rows in [('records(>=2 mentions)',R_rec),('searchable(>=3)',R_search),('galaxy top 4000',R_top)]:
+    same_label=groups(rows, lambda r: fold(r[1]).strip())
+    same_label_exact=groups(rows, lambda r: r[1])
+    case_only=groups(rows, lambda r: r[0].lower())
+    prefix=groups(rows, lambda r: fold(re.sub(r'^[A-Za-z]+_','',r[0])))
+    tl=groups(rows, lambda r: translit(r[1]))
+    n=len(rows)
+    def stats(g): 
+        ids=sum(len(v) for v in g.values()); return {'groups':len(g),'ids_in_groups':ids,'redundant_ids':ids-len(g),'share_of_ids_%':round(100*ids/n,1)}
+    report[name]={'n':n,'same_label_exact':stats(same_label_exact),'same_label_folded(case+diacritics)':stats(same_label),'id_differs_only_by_case':stats(case_only),'same_name_other_prefix_or_case':stats(prefix),'same_translit_key(label)':stats(tl)}
+    if name.startswith('galaxy'):
+        ex=sorted(same_label.items(), key=lambda kv:-sum(r[3] for r in kv[1]))[:25]
+        report['examples_top_same_label']=[{ 'label_key':k,'records':sorted([(r[0],r[1],r[2],r[3]) for r in v], key=lambda r:-r[3])} for k,v in ex]
+        ex2=[(k,v) for k,v in tl.items() if len(set(fold(r[1]).strip() for r in v))>1]
+        ex2=sorted(ex2, key=lambda kv:-sum(r[3] for r in kv[1]))[:40]
+        report['examples_top_translit_variants']=[{ 'key':k,'records':sorted([(r[0],r[1],r[2],r[3]) for r in v], key=lambda r:-r[3])} for k,v in ex2]
+        report['top_translit_variant_groups_with_different_labels']=len([1 for k,v in tl.items() if len(set(fold(r[1]).strip() for r in v))>1])
+json.dump(report, open('data/dup_report.json','w'), ensure_ascii=False, indent=1)
+for k,v in report.items():
+    if k.startswith('examples'): continue
+    print(k, json.dumps(v,ensure_ascii=False))
+print('--- same folded label among galaxy top 4000 (largest):')
+for e in report['examples_top_same_label'][:25]: print(e['label_key'],'=>',e['records'])
+print('--- transliteration variants (different labels, same key) among top 4000:')
+for e in report['examples_top_translit_variants'][:40]: print(e['key'],'=>',e['records'])

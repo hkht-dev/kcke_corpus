@@ -1,0 +1,29 @@
+pre-run dirty entries: 0
+name: index
+cmd: python3 scripts/build_all.py --force --only index
+exit: 0
+seconds: 36.0
+--- git status --porcelain (first 40) ---
+ M public/index/build_report.json
+ M public/index/build_state.json
+ M public/index/manifest.json
+--- count of status entries ---
+3
+--- git diff --stat (tail 5) ---
+ public/index/build_report.json | 2 +-
+ public/index/build_state.json  | 4 ++--
+ public/index/manifest.json     | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+--- files newer than marker, outside .git (count, then first 30 not under the expected output) ---
+2737
+--- directories newer than marker (first 30) ---
+./public/index
+./public/index/verses/toc
+./public/index/verses/ch
+./public/index/qa
+./public/index/files
+./public/index/xref
+./public/index/dict
+./public/index/slokas
+./public/index/people
+--- ignored files present (git status --ignored, first 20) ---

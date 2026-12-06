@@ -1,0 +1,763 @@
+{
+ "view": "desktop",
+ "theme": "dark",
+ "steps": [
+  {
+   "name": "load",
+   "lede": "6,582 letters to 1,803 recipients, written from 87 places: instructions, encouragement and management, one envelope at a time.",
+   "tally": {
+    "n": 6582,
+    "text": "6,582 letters · 1,834,296 words"
+   },
+   "expect": 6582,
+   "recipientsExpect": 1803,
+   "placesExpect": 87,
+   "wordsExpect": 1834296,
+   "h1": "Letters"
+  },
+  {
+   "name": "calendar-years",
+   "n": 31,
+   "wrong": [],
+   "footNote": "60 letters without a full date are not on the calendar.",
+   "expectOffCalendar": 60
+  },
+  {
+   "name": "year-1947",
+   "url": "/letters?year=1947",
+   "tally": {
+    "n": 3,
+    "text": "3 letters of 6,582 · 2,169 words"
+   },
+   "expect": 3,
+   "firstCards": [
+    "To Mahatma Gandhi",
+    "To Raja Mohendra Pratap",
+    "To Aska Distillery"
+   ]
+  },
+  {
+   "name": "back-after-year-filter",
+   "url": "/",
+   "note": "the reader came home → /letters → picked 1947 → Back"
+  },
+  {
+   "name": "forward-again",
+   "url": "/letters?year=1947",
+   "tally": {
+    "n": 3,
+    "text": "3 letters of 6,582 · 2,169 words"
+   }
+  },
+  {
+   "name": "deep-link-reload",
+   "url": "/letters?year=1969&to=satsvarupa&sort=new",
+   "tally": {
+    "n": 29,
+    "text": "29 letters of 6,582 · 10,461 words · About Satsvarūpa"
+   },
+   "afterReload": {
+    "n": 29,
+    "text": "29 letters of 6,582 · 10,461 words · About Satsvarūpa"
+   },
+   "expect": 29,
+   "firstCard": "/letters/LTR_19691213_SATSVARUPA_001",
+   "expectFirst": "/letters/LTR_19691213_SATSVARUPA_001",
+   "pickers": [
+    "Year\n1969",
+    "Place\nAll",
+    "Recipient\nSatsvarūpa"
+   ],
+   "sort": "new"
+  },
+  {
+   "name": "picker-year",
+   "options": 29,
+   "wrong": [],
+   "undated": {
+    "label": "Undated",
+    "count": 50
+   }
+  },
+  {
+   "name": "picker-place",
+   "options": 88,
+   "top5": [
+    {
+     "label": "Los Angeles",
+     "count": 1386
+    },
+    {
+     "label": "Bombay",
+     "count": 1117
+    },
+    {
+     "label": "Vṛndāvana",
+     "count": 534
+    },
+    {
+     "label": "Place not recorded",
+     "count": 335
+    },
+    {
+     "label": "Māyāpur",
+     "count": 311
+    }
+   ],
+   "expectTop5": [
+    [
+     "los-angeles",
+     1386
+    ],
+    [
+     "bombay",
+     1117
+    ],
+    [
+     "vrndavana",
+     534
+    ],
+    [
+     "unknown",
+     335
+    ],
+    [
+     "mayapur",
+     311
+    ]
+   ],
+   "notRecorded": {
+    "label": "Place not recorded",
+    "count": 335
+   },
+   "expectNotRecorded": 335,
+   "hint": null
+  },
+  {
+   "name": "picker-recipient",
+   "optionsShown": 200,
+   "top5": [
+    {
+     "label": "Satsvarūpa",
+     "count": 186
+    },
+    {
+     "label": "Brahmānanda",
+     "count": 172
+    },
+    {
+     "label": "Tamāla Kṛṣṇa",
+     "count": 131
+    },
+    {
+     "label": "Haṁsadūta",
+     "count": 129
+    },
+    {
+     "label": "Gurudāsa",
+     "count": 119
+    }
+   ],
+   "five": [
+    {
+     "slug": "satsvarupa",
+     "name": "Satsvarūpa",
+     "pickerSays": 186,
+     "firstNamedOnly": 186,
+     "peopleJson": 192,
+     "personFile": 192
+    },
+    {
+     "slug": "brahmananda",
+     "name": "Brahmānanda",
+     "pickerSays": 172,
+     "firstNamedOnly": 172,
+     "peopleJson": 176,
+     "personFile": 176
+    },
+    {
+     "slug": "tamala-krsna",
+     "name": "Tamāla Kṛṣṇa",
+     "pickerSays": 131,
+     "firstNamedOnly": 131,
+     "peopleJson": 137,
+     "personFile": 137
+    },
+    {
+     "slug": "gurudasa",
+     "name": "Gurudāsa",
+     "pickerSays": 119,
+     "firstNamedOnly": 119,
+     "peopleJson": 130,
+     "personFile": 130
+    },
+    {
+     "slug": "bhavananda",
+     "name": "Bhavānanda",
+     "pickerSays": 34,
+     "firstNamedOnly": 34,
+     "peopleJson": 48,
+     "personFile": 48
+    }
+   ],
+   "hint": "Type to search all 1,624…",
+   "distinctFirstNamed": 1624
+  },
+  {
+   "name": "recipient-bhavananda",
+   "url": "/letters?to=bhavananda",
+   "typed": [
+    {
+     "label": "Bhavānanda",
+     "count": 34
+    },
+    {
+     "label": "ISKCON N.Y., Bhavananda, Palika, Carol, Regis, Kapindra, Rupanuga, Kalindi, Bhaktijan, Kushakratha, Kanka, Kansa, Harsharani, Kunjabehari, Kousika, Kasturika, Chandanacharya, Ekayani, Gopal Krishna, Yogamaya, Mahendra, Jamadagni, Harikesa,...",
+     "count": 1
+    }
+   ],
+   "tally": {
+    "n": 48,
+    "text": "48 letters of 6,582 · 16,869 words · About Bhavānanda · 14 of them are addressed to several people, with another name first"
+   },
+   "expectPersonFile": 48,
+   "expectFirstNamedOnly": 34,
+   "pickerAfterChoosing": {
+    "label": "Bhavānanda",
+    "count": 48
+   }
+  },
+  {
+   "name": "az",
+   "letters": 27,
+   "wrong": [],
+   "S": {
+    "n": 814,
+    "text": "814 letters of 6,582 · 234,407 words"
+   },
+   "expectS": 814,
+   "url": "/letters?az=S"
+  },
+  {
+   "name": "sort",
+   "got": {
+    "new": {
+     "url": "/letters?sort=new",
+     "first": "/letters/LTR_19770906_VASUDEVA_001"
+    },
+    "long": {
+     "url": "/letters?sort=long",
+     "first": "/letters/LTR_UNDATED_VARIOUS_UNKNOWN_PLACE_UN_001"
+    },
+    "short": {
+     "url": "/letters?sort=short",
+     "first": "/letters/LTR_19650728_BURO_001"
+    },
+    "name": {
+     "url": "/letters?sort=name",
+     "first": "/letters/LTR_19760413_SMT_SRI_SADAJIWATLAL_CHA_001"
+    },
+    "old": {
+     "url": "/letters",
+     "first": "/letters/LTR_19470712_MAHATMA_GANDHI_001"
+    }
+   },
+   "expect": {
+    "new": "LTR_19770906_VASUDEVA_001",
+    "long": "LTR_UNDATED_VARIOUS_UNKNOWN_PLACE_UN_001",
+    "short": "LTR_19650728_BURO_001",
+    "old": "LTR_19470712_MAHATMA_GANDHI_001"
+   }
+  },
+  {
+   "name": "without-knowledge-layer",
+   "switch": "Without knowledge layer\n(44)",
+   "url": "/letters?kl=none",
+   "tally": {
+    "n": 44,
+    "text": "44 letters of 6,582 · 8,824 words"
+   },
+   "expect": 44,
+   "firstCard": "26 November 1974 26 NOV 1974 To Attorney General's Department Bombay This is to inform you that I, the undersigned, am the Founder-Acarya of ISKCON and the world leader for all of its branches. I have",
+   "collectionLine": "6,538 of 6,582 letters have a knowledge layer"
+  },
+  {
+   "name": "search",
+   "searches": [
+    {
+     "q": "gandhi",
+     "url": "/letters?q=gandhi",
+     "tally": {
+      "n": 10,
+      "text": "10 letters of 6,582 · 3,653 words"
+     },
+     "expect": 10,
+     "empty": 0
+    },
+    {
+     "q": "Kṛṣṇa consciousness",
+     "url": "/letters?q=K%E1%B9%9B%E1%B9%A3%E1%B9%87a+consciousness",
+     "tally": {
+      "n": 28,
+      "text": "28 letters of 6,582 · 8,185 words"
+     },
+     "expect": 28,
+     "empty": 0
+    },
+    {
+     "q": "12 July 1947",
+     "url": "/letters?q=12+July+1947",
+     "tally": {
+      "n": 1,
+      "text": "1 letter of 6,582 · 1,112 words"
+     },
+     "expect": 1,
+     "empty": 0
+    },
+    {
+     "q": "कृष्ण",
+     "url": "/letters?q=%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A3",
+     "tally": {
+      "n": 0,
+      "text": "0 letters of 6,582 · 0 words"
+     },
+     "expect": 0,
+     "empty": 1
+    },
+    {
+     "q": "<script>alert(1)</script>",
+     "url": "/letters?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+     "tally": {
+      "n": 0,
+      "text": "0 letters of 6,582 · 0 words"
+     },
+     "expect": 0,
+     "empty": 1
+    },
+    {
+     "q": "zzzzqqqq nothing",
+     "url": "/letters?q=zzzzqqqq+nothing",
+     "tally": {
+      "n": 0,
+      "text": "0 letters of 6,582 · 0 words"
+     },
+     "expect": 0,
+     "empty": 1
+    },
+    {
+     "q": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "url": "/letters?q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "tally": {
+      "n": 0,
+      "text": "0 letters of 6,582 · 0 words"
+     },
+     "expect": 0,
+     "empty": 1
+    }
+   ],
+   "overflowAfterLong": 0
+  },
+  {
+   "name": "clear-all",
+   "url": "/letters",
+   "tally": {
+    "n": 6582,
+    "text": "6,582 letters · 1,834,296 words"
+   },
+   "searchBox": ""
+  },
+  {
+   "name": "cell-to-day-and-back",
+   "tip": "8–14 Jan 1970 1 letter To Satsvarupa",
+   "dayUrl": "/day/1970-01-09",
+   "backUrl": "/letters?year=1970&to=satsvarupa",
+   "tally": {
+    "n": 34,
+    "text": "34 letters of 6,582 · 11,376 words · About Satsvarūpa"
+   }
+  },
+  {
+   "name": "days-mode",
+   "svg": {
+    "w": 1302,
+    "wrapW": 1302,
+    "scrollW": 1302
+   },
+   "pageOverflow": 0,
+   "pressed": "true"
+  },
+  {
+   "name": "lens-1973",
+   "banner": "Showing 1973 only · Clear",
+   "tally": {
+    "n": 444,
+    "text": "444 letters of 6,582 · 110,744 words"
+   },
+   "expect": 444,
+   "yearOptions": [
+    {
+     "label": "1973",
+     "count": 444
+    }
+   ],
+   "firstCard": "1973 1973 To Sukadeva 5 Seattle Please accept my blessings. I beg to acknowledge receipt of your letter dated September 10, 1973. I am accepting Rasala Das (Wal",
+   "ledeStill": "6,582 letters to 1,803 recipients, written from 87 places: instructions, encouragement and management, one envelope at a time."
+  },
+  {
+   "name": "lens-clear",
+   "tally": {
+    "n": 6582,
+    "text": "6,582 letters · 1,834,296 words"
+   },
+   "lens": "{\"state\":{\"from\":null,\"to\":null},\"version\":0}"
+  },
+  {
+   "name": "keyboard",
+   "stopsToSearchBox": 47,
+   "calendarYearStops": 31,
+   "noIndicator": [
+    "g[role=button] 1947: 3 letters. Filter to this year",
+    "g[role=button] 1948: 0 letters. Filter to this year",
+    "g[role=button] 1949: 6 letters. Filter to this year",
+    "g[role=button] 1950: 1 letters. Filter to this year",
+    "g[role=button] 1951: 3 letters. Filter to this year",
+    "g[role=button] 1952: 2 letters. Filter to this year",
+    "g[role=button] 1953: 1 letters. Filter to this year",
+    "g[role=button] 1954: 0 letters. Filter to this year",
+    "g[role=button] 1955: 9 letters. Filter to this year",
+    "g[role=button] 1956: 2 letters. Filter to this year",
+    "g[role=button] 1957: 4 letters. Filter to this year",
+    "g[role=button] 1958: 11 letters. Filter to this year"
+   ],
+   "offScreen": 0,
+   "sample": [
+    "a:Skip to content",
+    "a:Vāṇī Atlas — home",
+    "button:Read",
+    "button:ListenListen & Letters (curr",
+    "button:Explore",
+    "button:KnowledgeAI (AI-extracted · ",
+    "button:More",
+    "button:Search or jump to anything",
+    "button:Time lens: all years. Limit ",
+    "a:Today's reading: 1 of 15 min",
+    "button:Display settings — theme: da",
+    "a:People",
+    "button:1975",
+    "button:Weeks"
+   ]
+  },
+  {
+   "name": "keyboard-year",
+   "enter": {
+    "n": 37,
+    "text": "37 letters of 6,582 · 18,160 words"
+   },
+   "expect": 37,
+   "spaceClears": {
+    "n": 6582,
+    "text": "6,582 letters · 1,834,296 words"
+   }
+  },
+  {
+   "name": "final",
+   "console": [],
+   "pageErrors": [],
+   "failed": [],
+   "requests": 414,
+   "kgUnitRequests": 97,
+   "overflowPx": 0,
+   "smallTargets": [
+    {
+     "el": "a.group.flex.items-center",
+     "text": "Vāṇī Atlas — home",
+     "w": 134,
+     "h": 32,
+     "x": 44,
+     "y": 104
+    },
+    {
+     "el": "button.relative.flex.h-9",
+     "text": "Read",
+     "w": 76,
+     "h": 36,
+     "x": 210,
+     "y": 102
+    },
+    {
+     "el": "button.relative.flex.h-9",
+     "text": "ListenListen & Letters (current section)",
+     "w": 146,
+     "h": 36,
+     "x": 288,
+     "y": 102
+    },
+    {
+     "el": "button.relative.flex.h-9",
+     "text": "Explore",
+     "w": 92,
+     "h": 36,
+     "x": 435,
+     "y": 102
+    },
+    {
+     "el": "button.relative.flex.h-9",
+     "text": "KnowledgeAI (AI-extracted · pending review)",
+     "w": 144,
+     "h": 36,
+     "x": 529,
+     "y": 102
+    },
+    {
+     "el": "button.relative.flex.h-9",
+     "text": "More",
+     "w": 77,
+     "h": 36,
+     "x": 676,
+     "y": 102
+    },
+    {
+     "el": "button.group.flex.h-11",
+     "text": "Search or jump to anything",
+     "w": 240,
+     "h": 36,
+     "x": 922,
+     "y": 102
+    },
+    {
+     "el": "button.flex.h-full.min-w-11",
+     "text": "Time lens: all years. Limit the site to a period",
+     "w": 101,
+     "h": 34,
+     "x": 1171,
+     "y": 103
+    },
+    {
+     "el": "a.flex.h-9.shrink-0",
+     "text": "Today's reading: 1 of 15 minutes. Open My Atlas",
+     "w": 71,
+     "h": 36,
+     "x": 1281,
+     "y": 102
+    },
+    {
+     "el": "button.grid.size-11.place-items-center",
+     "text": "Display settings — theme: dark",
+     "w": 36,
+     "h": 36,
+     "x": 1360,
+     "y": 102
+    },
+    {
+     "el": "a.btn.max-sm:h-11",
+     "text": "People",
+     "w": 104,
+     "h": 40,
+     "x": 1292,
+     "y": 121
+    },
+    {
+     "el": "button.font-medium.text-ink.underline",
+     "text": "1975",
+     "w": 31,
+     "h": 20,
+     "x": 161,
+     "y": 334
+    },
+    {
+     "el": "button.rounded-full.px-3.py-1.5",
+     "text": "Weeks",
+     "w": 68,
+     "h": 32,
+     "x": 1242,
+     "y": 319
+    },
+    {
+     "el": "button.rounded-full.px-3.py-1.5",
+     "text": "Days",
+     "w": 57,
+     "h": 32,
+     "x": 1311,
+     "y": 319
+    },
+    {
+     "el": "g.cursor-pointer.outline-none.[&:focus-visible>rect]:stroke-[var(--accent)]",
+     "text": "1947: 3 letters. Filter to this year",
+     "w": 40,
+     "h": 17,
+     "x": 69,
+     "y": 389
+    },
+    {
+     "el": "g.cursor-pointer.outline-none.[&:focus-visible>rect]:stroke-[var(--accent)]",
+     "text": "1948: 0 letters. Filter to this year",
+     "w": 40,
+     "h": 17,
+     "x": 69,
+     "y": 407
+    },
+    {
+     "el": "g.cursor-pointer.outline-none.[&:focus-visible>rect]:stroke-[var(--accent)]",
+     "text": "1949: 6 letters. Filter to this year",
+     "w": 40,
+     "h": 17,
+     "x": 69,
+     "y": 425
+    },
+    {
+     "el": "g.cursor-pointer.outline-none.[&:focus-visible>rect]:stroke-[var(--accent)]",
+     "text": "1950: 1 letters. Filter to this year",
+     "w": 40,
+     "h": 17,
+     "x": 69,
+     "y": 443
+    },
+    {
+     "el": "g.cursor-pointer.outline-none.[&:focus-visible>rect]:stroke-[var(--accent)]",
+     "text": "1951: 3 letters. Filter to this year",
+     "w": 40,
+     "h": 17,
+     "x": 69,
+     "y": 461
+    },
+    {
+     "el": "g.cursor-pointer.outline-none.[&:focus-visible>rect]:stroke-[var(--accent)]",
+     "text": "1952: 2 letters. Filter to this year",
+     "w": 40,
+     "h": 17,
+     "x": 69,
+     "y": 479
+    },
+    {
+     "el": "g.cursor-pointer.outline-none.[&:focus-visible>rect]:stroke-[var(--accent)]",
+     "text": "1953: 1 letters. Filter to this year",
+     "w": 40,
+     "h": 17,
+     "x": 69,
+     "y": 497
+    },
+    {
+     "el": "g.cursor-pointer.outline-none.[&:focus-visible>rect]:stroke-[var(--accent)]",
+     "text": "1954: 0 letters. Filter to this year",
+     "w": 40,
+     "h": 17,
+     "x": 69,
+     "y": 515
+    },
+    {
+     "el": "g.cursor-pointer.outline-none.[&:focus-visible>rect]:stroke-[var(--accent)]",
+     "text": "1955: 9 letters. Filter to this year",
+     "w": 40,
+     "h": 17,
+     "x": 69,
+     "y": 533
+    },
+    {
+     "el": "g.cursor-pointer.outline-none.[&:focus-visible>rect]:stroke-[var(--accent)]",
+     "text": "1956: 2 letters. Filter to this year",
+     "w": 40,
+     "h": 17,
+     "x": 69,
+     "y": 551
+    },
+    {
+     "el": "g.cursor-pointer.outline-none.[&:focus-visible>rect]:stroke-[var(--accent)]",
+     "text": "1957: 4 letters. Filter to this year",
+     "w": 40,
+     "h": 17,
+     "x": 69,
+     "y": 569
+    },
+    {
+     "el": "g.cursor-pointer.outline-none.[&:focus-visible>rect]:stroke-[var(--accent)]",
+     "text": "1958: 11 letters. Filter to this year",
+     "w": 40,
+     "h": 17,
+     "x": 69,
+     "y": 587
+    },
+    {
+     "el": "g.cursor-pointer.outline-none.[&:focus-visible>rect]:stroke-[var(--accent)]",
+     "text": "1959: 0 letters. Filter to this year",
+     "w": 40,
+     "h": 17,
+     "x": 69,
+     "y": 605
+    },
+    {
+     "el": "g.cursor-pointer.outline-none.[&:focus-visible>rect]:stroke-[var(--accent)]",
+     "text": "1960: 2 letters. Filter to this year",
+     "w": 40,
+     "h": 17,
+     "x": 69,
+     "y": 623
+    },
+    {
+     "el": "g.cursor-pointer.outline-none.[&:focus-visible>rect]:stroke-[var(--accent)]",
+     "text": "1961: 10 letters. Filter to this year",
+     "w": 40,
+     "h": 17,
+     "x": 69,
+     "y": 641
+    },
+    {
+     "el": "g.cursor-pointer.outline-none.[&:focus-visible>rect]:stroke-[var(--accent)]",
+     "text": "1962: 1 letters. Filter to this year",
+     "w": 40,
+     "h": 17,
+     "x": 69,
+     "y": 659
+    }
+   ],
+   "smallTargetCount": 165,
+   "tinyText": [
+    {
+     "size": 10,
+     "sample": "AI",
+     "where": "span.ml-0.5.rounded-[5px].border"
+    },
+    {
+     "size": 11,
+     "sample": "⌘K",
+     "where": "kbd.kbd.hidden.sm:inline-flex"
+    },
+    {
+     "size": 11,
+     "sample": "Letters per",
+     "where": "span.label"
+    },
+    {
+     "size": 11,
+     "sample": "Jul",
+     "where": "span.mt-0.5.text-[11px].font-semibold"
+    },
+    {
+     "size": 11,
+     "sample": "1947",
+     "where": "span.text-[11px].tabular-nums.opacity-80"
+    },
+    {
+     "size": 11,
+     "sample": "⌘K",
+     "where": "kbd.kbd.ml-0.5"
+    },
+    {
+     "size": 10,
+     "sample": "AI",
+     "where": "span.rounded-[5px].border.border-line-strong"
+    },
+    {
+     "size": 11,
+     "sample": "AI-extracted",
+     "where": "span.block.font-medium.text-muted"
+    },
+    {
+     "size": 11,
+     "sample": "pending review",
+     "where": "span.block.first-letter:uppercase"
+    }
+   ]
+  }
+ ],
+ "reachedBy": "home tile/link"
+}

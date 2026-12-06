@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Print full rows of docs/FEATURE_TRACKER.md by id:  python3 row.py 1.1 2.3 14.10   (no arguments: list ids)."""
+import re, sys
+PATH = "/tmp/claude-0/s/691897617006/scratchpad/audit/src-new/docs/FEATURE_TRACKER.md"
+rows, sec = {}, ""
+for line in open(PATH, encoding="utf-8"):
+    if line.startswith("## "):
+        sec = line.strip()[3:]
+    if line.startswith("|") and not line.startswith("|---"):
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cells and re.match(r"^\d+\.\d+$", cells[0]):
+            rows[cells[0]] = (sec, cells)
+want = sys.argv[1:]
+if not want:
+    for k, (s, c) in rows.items():
+        print(k, "|", s, "|", c[1][:90])
+    sys.exit(0)
+for k in want:
+    if k not in rows:
+        print(f"## {k}: no such row\n"); continue
+    s, c = rows[k]
+    print(f"## Row {k}  (section: {s})")
+    # sections 1-11 and 13-17: # | idea | where | status | extent | further ; section 12: # | item | status | notes
+    names = ["#", "Idea / item", "Where", "Status", "Extent so far (the claims to test)", "Further improvements"] if len(c) >= 6 else ["#", "Item", "Status", "Notes (the claims to test)"]
+    for n, v in zip(names, c):
+        print(f"- **{n}:** {v}")
+    if len(c) > len(names):
+        print("- **(extra cells):** " + " | ".join(c[len(names):]))
+    print()

@@ -1,0 +1,1227 @@
+{
+ "base": "http://127.0.0.1:4850",
+ "commit": "4274632bd",
+ "mobile": false,
+ "startedAt": "2026-12-06T00:36:41.656Z",
+ "ms": 169419,
+ "totals": {
+  "flows": 49,
+  "pass": 49,
+  "flaky": 0,
+  "fail": 0,
+  "skip": 0
+ },
+ "rows": {
+  "1.1": "pass",
+  "1.2": "pass",
+  "1.3": "pass",
+  "1.4": "pass",
+  "1.5": "pass",
+  "1.6": "pass",
+  "1.7": "pass",
+  "2.1": "pass",
+  "2.2": "pass",
+  "2.3": "pass",
+  "3.1": "pass",
+  "3.2": "pass",
+  "3.4": "pass",
+  "3.5": "pass",
+  "3.6": "pass",
+  "4.1": "pass",
+  "4.2": "pass",
+  "5.1": "pass",
+  "5.2": "pass",
+  "5.3": "pass",
+  "6.1": "pass",
+  "6.2": "pass",
+  "6.3": "pass",
+  "6.4": "pass",
+  "7.1": "pass",
+  "7.2": "pass",
+  "7.4": "pass",
+  "8.1": "pass",
+  "8.2": "pass",
+  "8.4": "pass",
+  "8.5": "pass",
+  "9.1": "pass",
+  "9.3": "pass",
+  "11.5": "pass",
+  "11.6": "pass",
+  "11.7": "pass",
+  "11.8": "pass",
+  "13.2": "pass",
+  "13.3": "pass",
+  "13.5": "pass",
+  "14.2": "pass",
+  "14.4": "pass",
+  "14.5": "pass",
+  "14.9": "pass",
+  "14.10": "pass",
+  "15.3": "pass",
+  "15.4": "pass",
+  "15.5": "pass"
+ },
+ "flows": [
+  {
+   "id": "1.1-layers",
+   "rows": [
+    "1.1"
+   ],
+   "title": "Verse layers switch off and on, and stay as chosen after a reload",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 7949,
+   "error": null,
+   "steps": [
+    "open /verse/BG_7_01",
+    "open the Layers menu; switch off Word-for-word and Purport",
+    "reload",
+    "switch both on again"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "1.1-modes",
+   "rows": [
+    "1.1"
+   ],
+   "title": "Focus and recitation modes open over the verse and close again (buttons, f, Esc)",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 6085,
+   "error": null,
+   "steps": [
+    "open /verse/BG_7_01",
+    "choose Focus",
+    "press Esc",
+    "press f, then f again",
+    "choose Recitation",
+    "Leave this mode"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "1.1-arrows",
+   "rows": [
+    "1.1",
+    "1.6"
+   ],
+   "title": "← and → move to the next and previous verse",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 3046,
+   "error": null,
+   "steps": [
+    "open /verse/BG_7_01",
+    "press →",
+    "press ←"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "1.2-word",
+   "rows": [
+    "1.2",
+    "5.1"
+   ],
+   "title": "A word of the word-for-word shows its meaning and leads to its dictionary page and other verses",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 5262,
+   "error": null,
+   "steps": [
+    "open /verse/BG_7_01",
+    "click the word “mayi”",
+    "follow “Dictionary”",
+    "open another verse with the word (/verse/BG_3_30)"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "1.3-jump",
+   "rows": [
+    "1.3"
+   ],
+   "title": "⌘K / Ctrl+K: type a verse reference, Enter lands on the verse; / and a date land on the day",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 14123,
+   "error": null,
+   "steps": [
+    "open /",
+    "press Ctrl+K",
+    "type “bg 7.1”, wait for “Jump to”, press Enter",
+    "press /, type “13 jun 1974”, Enter"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "1.3-command",
+   "rows": [
+    "1.3",
+    "1.6"
+   ],
+   "title": "Palette command: type “sepia”, Enter switches the theme",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 15174,
+   "error": null,
+   "steps": [
+    "open /",
+    "Ctrl+K, type “sepia”, Enter",
+    "reload"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "1.4-position",
+   "rows": [
+    "1.4"
+   ],
+   "title": "Chapter as one scroll: the place is remembered when the reader comes back",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 13093,
+   "error": null,
+   "steps": [
+    "open /read/BG/BG_18",
+    "scroll down to BG_18_47",
+    "leave for the home page, then open the chapter again",
+    "open /",
+    "open /read/BG/BG_18",
+    "Start over"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "1.5-share",
+   "rows": [
+    "1.5"
+   ],
+   "title": "Copy with citation, paragraph link and a PNG share card of a verse",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 9788,
+   "error": null,
+   "steps": [
+    "open /verse/BG_7_01",
+    "Verse actions → Copy with citation",
+    "copy the link to paragraph 1",
+    "Verse actions → Share card → Download PNG"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "1.6-display",
+   "rows": [
+    "1.6"
+   ],
+   "title": "Display menu: theme and reading size are applied and kept after a reload",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 17874,
+   "error": null,
+   "steps": [
+    "open /verse/BG_7_01",
+    "open Display settings; choose Sepia; Larger reading text twice",
+    "reload",
+    "Reset reading text size"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "1.7-keys",
+   "rows": [
+    "1.7"
+   ],
+   "title": "Keyboard: ? help with filter, g l, t theme, + size, . zen, u up",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 17536,
+   "error": null,
+   "steps": [
+    "open /",
+    "press ?",
+    "type “zen” in the filter",
+    "Esc",
+    "press g, then l",
+    "press t",
+    "press + (the = key)",
+    "press . (zen), then Esc",
+    "open a letter, press u",
+    "open /letters/LTR_19470712_MAHATMA_GANDHI_001"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "2.1-hub",
+   "rows": [
+    "2.1",
+    "9.3"
+   ],
+   "title": "Verse hub: a talk that quotes the verse opens at the right segment; the year bars filter the list",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 5648,
+   "error": null,
+   "steps": [
+    "open /verse/BG_7_01",
+    "open the talk at its segment (/lectures/680317_BG_7_1_SAN_FRANCISCO#S01)",
+    "back to the verse; choose the busiest year in the citation chart"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "2.2-compare",
+   "rows": [
+    "2.2"
+   ],
+   "title": "Two talks on the same verse side by side; another talk can be chosen",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 7163,
+   "error": null,
+   "steps": [
+    "open /verse/BG_7_01",
+    "Compare talks side by side",
+    "choose another talk in the second column (690222_BG_7_1_LOS_ANGELES)"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "2.3-drawer-purport",
+   "rows": [
+    "2.3"
+   ],
+   "title": "A verse quoted in a purport opens in the side panel; the page stays put",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 6739,
+   "error": null,
+   "steps": [
+    "open /verse/SB_4_29_079",
+    "click the verse reference “Bg. 7.1” in the purport",
+    "Esc"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "2.3-drawer-elsewhere",
+   "rows": [
+    "2.3"
+   ],
+   "title": "Verse references in a talk, a letter and a book chapter open the side panel",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 18492,
+   "error": null,
+   "steps": [
+    "open /lectures/660302_BG_2_7_NEW_YORK",
+    "click the verse reference “Bg. 2.7” in the talk",
+    "Esc",
+    "open /letters/LTR_19470712_MAHATMA_GANDHI_001",
+    "click the verse reference “Bhagavad-gita (7.14)” in the letter",
+    "Esc",
+    "open /books/LCFL/LCFL_CH02",
+    "click the verse reference “Bg. 9.10” in the book chapter",
+    "Esc"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "3.1-timeline",
+   "rows": [
+    "3.1"
+   ],
+   "title": "Timeline: a year button narrows the view, zoom changes it, “all years” restores it",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 10119,
+   "error": null,
+   "steps": [
+    "open /timeline",
+    "choose the year 1974",
+    "Zoom in",
+    "Show all years"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "3.2-lens",
+   "rows": [
+    "3.2",
+    "11.5",
+    "11.6"
+   ],
+   "title": "Time lens: one year narrows the talks and letters lists, survives a reload, and clears",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 16201,
+   "error": null,
+   "steps": [
+    "open /lectures",
+    "open the time lens; choose 1974; Apply",
+    "reload",
+    "open the letters",
+    "open /letters",
+    "Clear the time lens"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "3.4-place",
+   "rows": [
+    "3.4",
+    "11.5",
+    "11.6"
+   ],
+   "title": "Places: filter the list, open a city; its numbers lead to talks and letters lists of the same size, also for one year",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 16945,
+   "error": null,
+   "steps": [
+    "open /places",
+    "filter the places by “Los Angeles”",
+    "open Los Angeles",
+    "Filter and search these talks",
+    "back; the Letters tab; Filter and search these letters",
+    "back; the year-by-year table; the letters of the busiest year"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "3.5-day",
+   "rows": [
+    "3.5"
+   ],
+   "title": "A day in the life: the day lists exactly its talks and letters; the next day is one click away",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 2048,
+   "error": null,
+   "steps": [
+    "open /day/1974-06-13",
+    "Next day with records"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "3.6-today",
+   "rows": [
+    "3.6",
+    "11.8"
+   ],
+   "title": "On this day: the home block and /today count what the day index holds; next day and back; a year opens its day",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 7890,
+   "error": null,
+   "steps": [
+    "set the device's date to 13 November (the month-day with the most years in days.json: 13)",
+    "open /",
+    "open /today",
+    "Next day (14 November)",
+    "Today",
+    "open 1975 from the year strip"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "4.1-person",
+   "rows": [
+    "4.1"
+   ],
+   "title": "Person page: letters and talks counted, filtered by kind, the filter kept after a reload",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 6352,
+   "error": null,
+   "steps": [
+    "open /people/satsvarupa",
+    "Show: Letters",
+    "reload",
+    "Show: Talks"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "4.2-qa",
+   "rows": [
+    "4.2"
+   ],
+   "title": "Questions & answers: a year bar narrows the list to that year's number; the choice is in the address",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 19474,
+   "error": null,
+   "steps": [
+    "open /qa",
+    "choose the year 1973",
+    "reload",
+    "All years"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "5.1-dictionary",
+   "rows": [
+    "5.1"
+   ],
+   "title": "Dictionary: search “dharma”, open the word, its verse list matches the index, a verse opens",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 4074,
+   "error": null,
+   "steps": [
+    "open /dictionary",
+    "type “dharma”",
+    "open “dharma”",
+    "open the first verse listed"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "5.2-sloka",
+   "rows": [
+    "5.2"
+   ],
+   "title": "Śloka index: a first line typed without diacritics finds its verse",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 3258,
+   "error": null,
+   "steps": [
+    "open /slokas",
+    "type “kaccid etac chrutam”",
+    "open it"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "5.3-forgiving",
+   "rows": [
+    "5.3",
+    "6.1"
+   ],
+   "title": "Forgiving search: krsna = kṛṣṇa, Devanagari is read as IAST, /dictionary/krsna finds kṛṣṇa",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 30440,
+   "error": null,
+   "steps": [
+    "open /search?q=krsna",
+    "open /search?q=k%E1%B9%9B%E1%B9%A3%E1%B9%87a",
+    "open /search?q=%E0%A4%A7%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A5%87%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%87",
+    "open /dictionary/krsna"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "6.1-search",
+   "rows": [
+    "6.1"
+   ],
+   "title": "Instant search: results while typing (timed), the Letters tab and a year filter narrow them",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 45085,
+   "error": null,
+   "steps": [
+    "open /search",
+    "type “devotional service”",
+    "the Letters tab",
+    "choose the busiest year in the filters",
+    "reload: the query and both filters stay"
+   ],
+   "warnings": [
+    "first results after 7953 ms (cold start)",
+    "for about 6.5 s after the first 6,760 results the kind tabs showed other numbers (Verses · Talks · Letters · Books · Songs) before the query's (Verses 3,071 · Talks 2,797 · Letters 492 · Books 230 · Songs 170) — src/features/search/SearchPage.tsx"
+   ],
+   "metrics": {
+    "firstResultsMs": 7953,
+    "kindTabsLagMs": 6513,
+    "letterTabLagMs": 152,
+    "yearCountsLagMs": 35
+   },
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "6.2-surprise",
+   "rows": [
+    "6.2"
+   ],
+   "title": "Surprise me opens a real item; “A verse” opens a verse; r opens something at random",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 17105,
+   "error": null,
+   "steps": [
+    "open /",
+    "click “Surprise me”",
+    "open /",
+    "click “A verse”",
+    "open /",
+    "press r"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "6.3-journey",
+   "rows": [
+    "6.3"
+   ],
+   "title": "Guided journey: start, mark a stop read, next, previous, leave; the itinerary offers to continue",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 17358,
+   "error": null,
+   "steps": [
+    "open /journeys",
+    "open the journey first-year-in-new-york",
+    "Start the journey",
+    "Mark as read and continue",
+    "Next",
+    "Previous stop",
+    "Leave the journey",
+    "back to the itinerary, and reload",
+    "open /journeys/first-year-in-new-york"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "6.4-meaning",
+   "rows": [
+    "6.4"
+   ],
+   "title": "Search by meaning: a thought in other words finds its passages (timed), the closest sentence marked; Letters chip, more like this, back",
+   "status": "pass",
+   "attempts": 2,
+   "ms": 6700,
+   "error": null,
+   "steps": [
+    "open /meaning",
+    "search for “two drunken brothers who attacked a holy man and were forgiven”",
+    "the Letters chip",
+    "More like this, under the first passage",
+    "a second thought, “pleasure and pain come and go like summer and winter”, then back",
+    "↓ from the box"
+   ],
+   "warnings": [
+    "ranking took 198 ms (aim: under 50 ms) — src/features/sem/core.ts"
+   ],
+   "metrics": {
+    "firstResultsMs": 1108,
+    "scoringMs": 198,
+    "moreLikeThis": 6
+   },
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": [],
+   "earlier": [
+    {
+     "error": {
+      "message": "expected the ranking computed in under 250 ms; got 50 passages, closest first · 616 ms",
+      "url": "/meaning?q=two+drunken+brothers+who+attacked+a+holy+man+and+were+forgiven",
+      "expected": "the ranking computed in under 250 ms",
+      "actual": "50 passages, closest first · 616 ms",
+      "file": "src/features/sem/core.ts",
+      "screenshot": "/tmp/claude-0/s/691897617006/scratchpad/audit/agents/A8a/work/flows/shots/6.4-meaning.png"
+     },
+     "steps": [
+      "open /meaning",
+      "search for “two drunken brothers who attacked a holy man and were forgiven”"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7.1-atlas",
+   "rows": [
+    "7.1"
+   ],
+   "title": "Corpus atlas: zoom into a block, back out by the breadcrumb, a leaf opens its item",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 9023,
+   "error": null,
+   "steps": [
+    "open /explore/atlas",
+    "zoom into “Talks, 12,704,133, zoom in”",
+    "breadcrumb “Vāṇī Atlas”",
+    "zoom in until a leaf can be opened",
+    "open “1969, 263,886, open”"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "7.2-heat",
+   "rows": [
+    "7.2"
+   ],
+   "title": "Verse heat grid: hovering a cell names the verse and its citations; a click opens it",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 4095,
+   "error": null,
+   "steps": [
+    "open /explore/heat",
+    "hover the first cell of the grid",
+    "click it"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "7.4-words",
+   "rows": [
+    "7.4",
+    "5.1"
+   ],
+   "title": "Sanskrit words: the top thirty match the dictionary index; a bubble opens its word with the same count",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 2467,
+   "error": null,
+   "steps": [
+    "open /explore/words",
+    "click the bubble of “prabhu”"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "8.1-time",
+   "rows": [
+    "8.1"
+   ],
+   "title": "Reading time counts only while the reader is active and the tab is visible",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 4773,
+   "error": null,
+   "steps": [
+    "open /letters/LTR_19470712_MAHATMA_GANDHI_001",
+    "move the mouse, let 30 s pass",
+    "no activity for 3 minutes",
+    "hide the tab, move the mouse, let 30 s pass",
+    "show the tab again, let 20 s pass"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "8.2-dashboard",
+   "rows": [
+    "8.2",
+    "8.4"
+   ],
+   "title": "My Atlas shows today's minutes, the item just read and the daily goal",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 7397,
+   "error": null,
+   "steps": [
+    "open /letters/LTR_19470712_MAHATMA_GANDHI_001",
+    "read actively for 2½ minutes",
+    "open My Atlas from the header",
+    "raise the daily goal by 5 minutes; reload"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "8.4-bookmark",
+   "rows": [
+    "8.4"
+   ],
+   "title": "Bookmark with a note: kept after a reload, listed on My Atlas, removed there; continue reading on the home page",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 15423,
+   "error": null,
+   "steps": [
+    "open /letters/LTR_19470712_MAHATMA_GANDHI_001",
+    "Save",
+    "Add a note",
+    "reload",
+    "open My Atlas",
+    "open /me",
+    "remove the bookmark there",
+    "home page: Continue reading",
+    "open /",
+    "follow it",
+    "the letter is no longer saved"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "8.5-highlight",
+   "rows": [
+    "8.5"
+   ],
+   "title": "Highlight a passage: painted, kept after a reload, found and deleted on My highlights",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 8968,
+   "error": null,
+   "steps": [
+    "open /letters/LTR_19470712_MAHATMA_GANDHI_001",
+    "select a paragraph (triple click)",
+    "Highlight in saffron",
+    "reload",
+    "open My highlights; search for a word of the passage",
+    "open /me/highlights",
+    "Delete this highlight"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "9.1-source",
+   "rows": [
+    "9.1"
+   ],
+   "title": "View source JSON: the SHA-256 computed in the browser is the file's, and matches SHA256SUMS.txt",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 4216,
+   "error": null,
+   "steps": [
+    "open /verse/BG_7_01",
+    "View source JSON",
+    "Check against the published checksum list",
+    "Raw text view"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "9.3-permalinks",
+   "rows": [
+    "9.3",
+    "1.1"
+   ],
+   "title": "Permanent addresses: a talk segment (#S05), a purport paragraph (#p3), a verse inside a group",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 6113,
+   "error": null,
+   "steps": [
+    "open /lectures/761204_CONV_HYDERABAD#S05",
+    "open /verse/BG_7_01#p3",
+    "open /verse/BG_1_17, a verse inside “1.16–18”"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "11.5-talks",
+   "rows": [
+    "11.5"
+   ],
+   "title": "Talks list: year, occasion and text filters; counts agree; the address keeps them through reload and back/forward",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 11540,
+   "error": null,
+   "steps": [
+    "open /lectures",
+    "Year: 1974",
+    "Occasion: the largest one",
+    "type a place into the text filter",
+    "reload",
+    "open the first talk, then Back, then Forward"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "11.6-letters",
+   "rows": [
+    "11.6"
+   ],
+   "title": "Letters: a year of the calendar filters the list to that year's letters; kept after a reload; clears",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 10811,
+   "error": null,
+   "steps": [
+    "open /letters",
+    "click the year 1969 in the calendar",
+    "reload",
+    "click the year again to clear it"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "11.7-library",
+   "rows": [
+    "11.7"
+   ],
+   "title": "Library: a scripture's contents open a whole chapter; a prose book lists its chapters, one opens, Next goes on",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 6193,
+   "error": null,
+   "steps": [
+    "open /read",
+    "open BG",
+    "open BG_18",
+    "open /books",
+    "open Beyond Birth and Death",
+    "open chapter 1, “We Are Not These Bodies”",
+    "Next"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "13.3-singalong",
+   "rows": [
+    "13.3"
+   ],
+   "title": "Sing-along: opens from the song page and from ?sing=1, the text grows, it closes",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 5137,
+   "error": null,
+   "steps": [
+    "open /songs/SONG_VIRUDAVALI_4",
+    "Sing along",
+    "Larger text",
+    "Close the sing-along view",
+    "open the address with ?sing=1",
+    "open /songs/SONG_VIRUDAVALI_4?sing=1",
+    "Esc"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "13.3-stanza",
+   "rows": [
+    "13.3",
+    "9.3"
+   ],
+   "title": "Stanza addresses: #st3 opens the song at stanza 3; each stanza links to itself",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 1159,
+   "error": null,
+   "steps": [
+    "open /songs/SONG_VIRUDAVALI_4#st3"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "13.5-palette-song",
+   "rows": [
+    "13.5",
+    "1.3"
+   ],
+   "title": "Jump palette: a song's title finds the song",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 5230,
+   "error": null,
+   "steps": [
+    "open /",
+    "type “virudavali 4”",
+    "choose it"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "13.2-browse",
+   "rows": [
+    "13.2"
+   ],
+   "title": "Songbook and author pages: the number of songs matches the index, a filter finds one song, its author's page lists all of theirs",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 3293,
+   "error": null,
+   "steps": [
+    "open /songs?by=books",
+    "open the songbook “Krsna Lila Stava”",
+    "filter the songbook by “Phala-srutiḥ”",
+    "open it",
+    "open the author Sanatana Goswami"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "14.4-concept",
+   "rows": [
+    "14.2",
+    "14.4",
+    "14.9"
+   ],
+   "title": "Look up a concept on the hub, open its page (with the AI notice), follow a source to the text",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 4802,
+   "error": null,
+   "steps": [
+    "open /knowledge",
+    "type “karma”",
+    "Enter (first match: “Karma · Domain concept”)",
+    "follow the source /lectures/750621_SB_6_1_8_LOS_ANGELES#S04"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "14.5-catalogue",
+   "rows": [
+    "14.5",
+    "14.9"
+   ],
+   "title": "Catalogue of analogies: one domain, a source-type filter whose count is the list's, kept after a reload",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 9171,
+   "error": null,
+   "steps": [
+    "open /knowledge/analogies",
+    "open the domain “Theology / Bhagavat-tattva”",
+    "Source type: Talks 2,237",
+    "reload"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "14.10-asked",
+   "rows": [
+    "14.10",
+    "14.9"
+   ],
+   "title": "Question atlas: a year narrows the list to that year's number, also after a reload",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 7560,
+   "error": null,
+   "steps": [
+    "open /knowledge/asked",
+    "choose 1977",
+    "reload"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "15.3-coverage",
+   "rows": [
+    "15.3"
+   ],
+   "title": "Coverage dashboard and a collection page show the numbers of public/index/stage4/summary.json",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 3640,
+   "error": null,
+   "steps": [
+    "open /pipeline",
+    "open the collection verses",
+    "open /pipeline/verses"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "15.5-marker",
+   "rows": [
+    "15.5",
+    "15.4"
+   ],
+   "title": "The stage 4 marker on a verse leads to its file page, where the raw JSON opens",
+   "status": "pass",
+   "attempts": 1,
+   "ms": 3567,
+   "error": null,
+   "steps": [
+    "open /verse/BG_7_01",
+    "follow “File and status”",
+    "View raw JSON"
+   ],
+   "warnings": [],
+   "metrics": {},
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failedRequests": []
+  }
+ ]
+}

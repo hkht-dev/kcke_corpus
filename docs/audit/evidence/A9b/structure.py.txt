@@ -1,0 +1,33 @@
+import json, glob, collections
+recs=[json.load(open(f)) for f in sorted(glob.glob('axe/*.desktop.dark.json'))]
+print('desktop-dark records', len(recs))
+rows=[]
+for r in recs:
+    p=r.get('page')
+    if not p: print('NO PAGE', r['name'], r.get('error')); continue
+    navs=p['navs']; unnamed=[n for n in navs if not n['name']]
+    s=p['script']
+    rows.append((r['name'], len(p['h1']), len(p['jumps']), p['mains'], len(navs), len(unnamed), p['banners'], p['footers'], s['deva'], s['devaNoLang'], s['beng'], s['bengNoLang'], s['iast'], s['iastNoLang'], len(p['tables']), sum(1 for t in p['tables'] if t['th']==0), len(p['svgs']), len(p['canvases']), len(p['live']), p['imgsNoAlt'], len(p['dupIds']), p['title']))
+print('name | h1 | jumps | main | navs | unnamedNav | banners | footers | deva/noLang | beng/noLang | iast/noLang | tables/noTh | svgs | canvases | live | imgNoAlt | dupIds | title')
+for x in rows: print(f"{x[0]:22s} h1={x[1]} jumps={x[2]} main={x[3]} nav={x[4]}/{x[5]} ban={x[6]} foot={x[7]} deva={x[8]}/{x[9]} beng={x[10]}/{x[11]} iast={x[12]}/{x[13]} tbl={x[14]}/{x[15]} svg={x[16]} cv={x[17]} live={x[18]} img={x[19]} dup={x[20]} | {x[21]}")
+print()
+for r in recs:
+    p=r.get('page');
+    if not p: continue
+    if len(p['h1'])!=1: print('H1!=1', r['name'], p['h1'], '| first:', p['firstHeading'])
+    if p['jumps']: print('JUMPS', r['name'], p['jumps'][:4])
+    if p['script']['samples']: print('LANG', r['name'], json.dumps(p['script']['samples'][:5], ensure_ascii=False))
+    if any(not n['name'] for n in p['navs']): print('UNNAMED NAV', r['name'], [n for n in p['navs'] if not n['name']])
+    names=[n['name'] for n in p['navs'] if n['name']]
+    if len(names)!=len(set(names)): print('DUP NAV NAMES', r['name'], names)
+    if p['dupIds']: print('DUPIDS', r['name'], p['dupIds'])
+    nt=[t for t in p['tables'] if t['th']==0]
+    if nt: print('TABLE no th', r['name'], nt[:3])
+    for t in p['tables']:
+        if t['th'] and not t['caption'] and not t['label']: print('TABLE no caption/label', r['name'], t['where'], 'rows', t['rows'])
+    for i in p['inputs']:
+        if not i['label']: print('INPUT no label', r['name'], i)
+    for s in p['svgs']:
+        if not (s['role'] or s['label'] or s['labelledby'] or s['hidden'] or s['title'] or s['parentRole'] or s['parentLabel']): print('SVG unnamed', r['name'], s['w'], s['h'], s['where'][:70], 'marks', s['marks'], 'texts', s['texts'], 'focusable', s['focusable'])
+    for c in p['canvases']:
+        if not (c['label'] or c['hidden'] or c['labelledby'] or c['parentLabel']): print('CANVAS unnamed', r['name'], c)

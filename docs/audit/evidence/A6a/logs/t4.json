@@ -1,0 +1,1104 @@
+[
+ {
+  "id": "open.head",
+  "ok": true,
+  "h1": "Data files",
+  "title": "Data files — Vāṇī Atlas",
+  "lede": "FOR DEVELOPERS Data files The whole site runs on JSON files: generated indexes under /index/ and the untouched source mirror under /corpus/stage3/ — 32,705 files. They are part of this private library: the server gives them only to signed-in, approved readers, so the examples below work in this browser and not from another site or from a script.",
+  "h2": [
+   "JavaScript, in this site’s console",
+   "JavaScript: a whole index",
+   "Shell: check a saved file",
+   "Conventions",
+   "Generated indexes /index/**",
+   "Source mirror /corpus/stage3/**"
+  ],
+  "cards": 27,
+  "conv": [
+   "Verse ids are canonical — the verse file’s stem (for example SB_1_01_001). A file may cover a range of verses; references to any verse of the range resolve to that file’s id.",
+   "Dates are ISO YYYY-MM-DD, or null when unknown.",
+   "Text uses light markdown: *italic* and **bold**.",
+   "Index shapes are declared as TypeScript types (named beside each endpoint) in src/lib/types.ts; the indexes are regenerated from the mirror on every sync — see What’s new.",
+   "Texts © The Bhaktivedanta Book Trust International, Inc. Please keep the attribution with any reuse."
+  ]
+ },
+ {
+  "id": "open.tryit.all",
+  "ok": true,
+  "n": 27,
+  "results": [
+   {
+    "path": "/index/manifest.json",
+    "input": "manifest.json",
+    "status": "200",
+    "size": "2.3 kB",
+    "disk": 2344,
+    "err": null
+   },
+   {
+    "path": "/index/verses/toc/{BOOK}.json",
+    "input": "verses/toc/SB.json",
+    "status": "200",
+    "size": "25 kB",
+    "disk": 25445,
+    "err": null
+   },
+   {
+    "path": "/index/verses/ch/{divisionKey}.json",
+    "input": "verses/ch/SB_1_01.json",
+    "status": "200",
+    "size": "10 kB",
+    "disk": 10397,
+    "err": null
+   },
+   {
+    "path": "/index/xref/{shard}.json",
+    "input": "xref/SB_1.json",
+    "status": "200",
+    "size": "197 kB",
+    "disk": 202134,
+    "err": null
+   },
+   {
+    "path": "/index/citecounts.json",
+    "input": "citecounts.json",
+    "status": "200",
+    "size": "26 kB",
+    "disk": 27049,
+    "err": null
+   },
+   {
+    "path": "/index/lectures.json",
+    "input": "lectures.json",
+    "status": "200",
+    "size": "1000 kB",
+    "disk": 1024088,
+    "err": null
+   },
+   {
+    "path": "/index/letters.json",
+    "input": "letters.json",
+    "status": "200",
+    "size": "2.01 MB",
+    "disk": 2111615,
+    "err": null
+   },
+   {
+    "path": "/index/books.json",
+    "input": "books.json",
+    "status": "200",
+    "size": "33 kB",
+    "disk": 34237,
+    "err": null
+   },
+   {
+    "path": "/index/places.json",
+    "input": "places.json",
+    "status": "200",
+    "size": "21 kB",
+    "disk": 21913,
+    "err": null
+   },
+   {
+    "path": "/index/days.json",
+    "input": "days.json",
+    "status": "200",
+    "size": "430 kB",
+    "disk": 440275,
+    "err": null
+   },
+   {
+    "path": "/index/journey.json",
+    "input": "journey.json",
+    "status": "200",
+    "size": "28 kB",
+    "disk": 28727,
+    "err": null
+   },
+   {
+    "path": "/index/people.json",
+    "input": "people.json",
+    "status": "200",
+    "size": "253 kB",
+    "disk": 259192,
+    "err": null
+   },
+   {
+    "path": "/index/people/{slug}.json",
+    "input": "people/{slug}.json",
+    "blocked": true
+   },
+   {
+    "path": "/index/qa/index.json",
+    "input": "qa/index.json",
+    "status": "200",
+    "size": "156 B",
+    "disk": 156,
+    "err": null
+   },
+   {
+    "path": "/index/qa/{year}.json",
+    "input": "qa/1977.json",
+    "status": "200",
+    "size": "953 kB",
+    "disk": 976345,
+    "err": null
+   },
+   {
+    "path": "/index/dict/index.json",
+    "input": "dict/index.json",
+    "status": "200",
+    "size": "4.5 kB",
+    "disk": 4585,
+    "err": null
+   },
+   {
+    "path": "/index/dict/{letter}.json",
+    "input": "dict/k.json",
+    "status": "200",
+    "size": "729 kB",
+    "disk": 746725,
+    "err": null
+   },
+   {
+    "path": "/index/slokas/{letter}.json",
+    "input": "slokas/d.json",
+    "status": "200",
+    "size": "49 kB",
+    "disk": 50345,
+    "err": null
+   },
+   {
+    "path": "/index/stats.json",
+    "input": "stats.json",
+    "status": "200",
+    "size": "112 kB",
+    "disk": 114316,
+    "err": null
+   },
+   {
+    "path": "/index/changelog.json",
+    "input": "changelog.json",
+    "status": "200",
+    "size": "2.4 kB",
+    "disk": 2436,
+    "err": null
+   },
+   {
+    "path": "/index/files.json",
+    "input": "files.json",
+    "status": "200",
+    "size": "4.6 kB",
+    "disk": 4739,
+    "err": null
+   },
+   {
+    "path": "/index/files/{dir}.json",
+    "input": "files/verses__BG.json",
+    "status": "200",
+    "size": "14 kB",
+    "disk": 14767,
+    "err": null
+   },
+   {
+    "path": "/index/build_report.json",
+    "input": "build_report.json",
+    "status": "200",
+    "size": "89 kB",
+    "disk": 91480,
+    "err": null
+   },
+   {
+    "path": "/corpus/stage3/verses/{BOOK}/{verseId}.json",
+    "input": "verses/SB/SB_1_01_001.json",
+    "status": "200",
+    "size": "46 kB",
+    "disk": 46766,
+    "err": null
+   },
+   {
+    "path": "/corpus/stage3/lectures/{COL}_v2/{lectureId}.json",
+    "input": "lectures/BG_v2/660530_BG_3_21_NEW_YORK.json",
+    "status": "200",
+    "size": "230 kB",
+    "disk": 235894,
+    "err": null
+   },
+   {
+    "path": "/corpus/stage3/letters/{letterId}.json",
+    "input": "letters/LTR_19730109_MR_ROBERT_KEENE_001.json",
+    "status": "200",
+    "size": "4.7 kB",
+    "disk": 4822,
+    "err": null
+   },
+   {
+    "path": "/corpus/stage3/other_texts/{CODE}/{stem}.json",
+    "input": "other_texts/POY/POY_CH05.json",
+    "status": "200",
+    "size": "14 kB",
+    "disk": 14177,
+    "err": null
+   }
+  ]
+ },
+ {
+  "id": "open.tryit.404",
+  "ok": true,
+  "r": "404 21 B 56 ms /index/nope/nothing.json HTTP 404 — nothing is served at this path"
+ },
+ {
+  "id": "open.tryit.traversal",
+  "ok": true,
+  "r": "200 363 B 56 ms /index/../corpus/SOURCE.json { \"repo\": \"zelarhq/kkce-kg-poc\", \"ref\": \"main\", \"commit\": \"b25a86038f61dd39fcaf863aee6669802757463c\", \"commitDate\": \"2026-12-05T17:15:01Z\", \"path\": \"data/s"
+ },
+ {
+  "id": "open.tryit.script",
+  "ok": true,
+  "r": "404 21 B 40 ms /index/<script>alert(1)</script> HTTP 404 — nothing is served at this path",
+  "dialogs": 0
+ },
+ {
+  "id": "open.copyfetch",
+  "ok": true,
+  "clip": "fetch(\"http://127.0.0.1:4911/index/verses/toc/SB.json\").then(r => r.json())"
+ },
+ {
+  "id": "open.sample1.runs",
+  "ok": true,
+  "ran": {
+   "ok": true,
+   "logs": [
+    "{\"verses\":20301,\"lectures\":3854,\"letters\":6582,\"bookChapters\":402,\"files\":32705,\"words\":19337136,\"qa\":14551,\"dictWords\":73896,\"places\":112,\"people\":2316}",
+    "L 661005_BG_7_11_NEW_YORK 8",
+    "L 670208_CC_ADI_7_66_SAN_FRANCISCO 3",
+    "L 670217_CC_ADI_7_106_SAN_FRANCISCO 4",
+    "L 680108_CC_MADHYA_6_254_LOS_ANGELES 3"
+   ],
+   "n": 566
+  },
+  "code": "// Plain JSON files, no query language.\n// Run this in the console of this site while signed in:\n// the site adds your access pass to each request.\n// Without the pass the server refuses the file.\ncon"
+ },
+ {
+  "id": "open.sample2.runs",
+  "ok": true,
+  "logs": [
+   "6582 letters; LTR_19470712_MAHATMA_GANDHI_001 1947-07-12 Mahatma Gandhi"
+  ]
+ },
+ {
+  "id": "open.sha.link",
+  "ok": true,
+  "href": "/index/SHA256SUMS.txt",
+  "text": "/index/SHA256SUMS.txt"
+ },
+ {
+  "id": "open.console",
+  "ok": true,
+  "console": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "failed": [
+   "404 /index/nope/nothing.json",
+   "404 /index/%3Cscript%3Ealert(1)%3C/script%3E"
+  ]
+ },
+ {
+  "id": "open.phone",
+  "ok": true,
+  "overflow": 0,
+  "small": [
+   {
+    "el": "a.btn.btn-primary.sr-only",
+    "text": "Skip to content",
+    "w": 1,
+    "h": 44,
+    "x": -1,
+    "y": -1
+   },
+   {
+    "el": "a.group.flex.items-center",
+    "text": "Vāṇī Atlas — home",
+    "w": 121,
+    "h": 32,
+    "x": 16,
+    "y": 12
+   },
+   {
+    "el": "button.flex.h-full.min-w-11",
+    "text": "Time lens: all years. Limit the site to a period",
+    "w": 58,
+    "h": 42,
+    "x": 196,
+    "y": 7
+   },
+   {
+    "el": "input.min-w-0.flex-1.bg-transparent",
+    "text": "Path to request for manifest.json",
+    "w": 107,
+    "h": 16,
+    "x": 104,
+    "y": 2164
+   },
+   {
+    "el": "input.min-w-0.flex-1.bg-transparent",
+    "text": "Path to request for verses/toc/{BOOK}.json",
+    "w": 107,
+    "h": 16,
+    "x": 104,
+    "y": 2469
+   },
+   {
+    "el": "input.min-w-0.flex-1.bg-transparent",
+    "text": "Path to request for verses/ch/{divisionKey}.json",
+    "w": 107,
+    "h": 16,
+    "x": 104,
+    "y": 2752
+   },
+   {
+    "el": "input.min-w-0.flex-1.bg-transparent",
+    "text": "Path to request for xref/{shard}.json",
+    "w": 107,
+    "h": 16,
+    "x": 104,
+    "y": 3030
+   },
+   {
+    "el": "input.min-w-0.flex-1.bg-transparent",
+    "text": "Path to request for citecounts.json",
+    "w": 107,
+    "h": 16,
+    "x": 104,
+    "y": 3262
+   },
+   {
+    "el": "input.min-w-0.flex-1.bg-transparent",
+    "text": "Path to request for lectures.json",
+    "w": 107,
+    "h": 16,
+    "x": 104,
+    "y": 3540
+   },
+   {
+    "el": "input.min-w-0.flex-1.bg-transparent",
+    "text": "Path to request for letters.json",
+    "w": 107,
+    "h": 16,
+    "x": 104,
+    "y": 3773
+   },
+   {
+    "el": "input.min-w-0.flex-1.bg-transparent",
+    "text": "Path to request for books.json",
+    "w": 107,
+    "h": 16,
+    "x": 104,
+    "y": 4005
+   },
+   {
+    "el": "input.min-w-0.flex-1.bg-transparent",
+    "text": "Path to request for places.json",
+    "w": 107,
+    "h": 16,
+    "x": 104,
+    "y": 4260
+   }
+  ],
+  "tiny": [
+   {
+    "size": 11,
+    "sample": "⌘K",
+    "where": "kbd.kbd.ml-0.5"
+   },
+   {
+    "size": 10,
+    "sample": "AI",
+    "where": "span.rounded-[5px].border.border-line-strong"
+   },
+   {
+    "size": 11,
+    "sample": "AI-extracted",
+    "where": "span.block.font-medium.text-muted"
+   },
+   {
+    "size": 11,
+    "sample": "pending review",
+    "where": "span.block.first-letter:uppercase"
+   },
+   {
+    "size": 11,
+    "sample": "Home",
+    "where": "a.relative.flex.h-full"
+   }
+  ],
+  "unl": []
+ },
+ {
+  "id": "whatsnew.entries",
+  "ok": true,
+  "h1": "What’s new",
+  "title": "What’s new — Vāṇī Atlas",
+  "stats": [
+   "LAST SYNCED 5 December 2026 18:06 UTC",
+   "SOURCE COMMIT b25a860 committed 5 December 2026",
+   "FILES IN THE MIRROR 32,705 Browse the source files →",
+   "SYNCS RECORDED 2 zelarhq/kkce-kg-poc"
+  ],
+  "entries": [
+   {
+    "head": "5 December 2026Latest 18:06 UTC",
+    "meta": "commit b25a860 of 5 December 2026 · 32,705 files after sync",
+    "pills": [
+     "1,566 added",
+     "3 changed",
+     "0 removed"
+    ],
+    "labels": [
+     "ADDED — SAMPLE OF 20 FROM 1,566",
+     "CHANGED — 3"
+    ],
+    "samples": 9,
+    "firstLinks": [
+     [
+      "songs/SONG_ABANIKA_MAJHE_DEKHA_DONA_BHAI.json",
+      "/source/songs/SONG_ABANIKA_MAJHE_DEKHA_DONA_BHAI.json"
+     ],
+     [
+      "songs/SONG_ABARA_BALI_YE_SUNA_PARAMA_VACANA.json",
+      "/source/songs/SONG_ABARA_BALI_YE_SUNA_PARAMA_VACANA.json"
+     ],
+     [
+      "songs/SONG_ABARA_PARAMA_JNANA_BALIBA_TOMARE.json",
+      "/source/songs/SONG_ABARA_PARAMA_JNANA_BALIBA_TOMARE.json"
+     ]
+    ],
+    "more": [
+     "Show all 20 samples"
+    ]
+   },
+   {
+    "head": "5 December 2026 17:47 UTC",
+    "meta": "commit bf77455 of 26 August 2026 · 31,139 files after sync",
+    "pills": [
+     "31,139 added",
+     "0 changed",
+     "0 removed"
+    ],
+    "labels": [
+     "ADDED — SAMPLE OF 20 FROM 31,139"
+    ],
+    "samples": 6,
+    "firstLinks": [
+     [
+      "lectures/BG_v2/660219_BG_UNKNOWN_NEW_YORK.json",
+      "/source/lectures/BG_v2/660219_BG_UNKNOWN_NEW_YORK.json"
+     ],
+     [
+      "read",
+      "/lectures/660219_BG_UNKNOWN_NEW_YORK"
+     ],
+     [
+      "lectures/BG_v2/660302_BG_2_7_NEW_YORK.json",
+      "/source/lectures/BG_v2/660302_BG_2_7_NEW_YORK.json"
+     ]
+    ],
+    "more": [
+     "Show all 20 samples"
+    ]
+   }
+  ],
+  "expected3": [
+   [
+    "2026-12-05T18:06:28Z",
+    "b25a860",
+    1566,
+    3,
+    0,
+    32705
+   ],
+   [
+    "2026-12-05T17:47:42Z",
+    "bf77455",
+    31139,
+    0,
+    0,
+    31139
+   ]
+  ]
+ },
+ {
+  "id": "whatsnew.stage4.shown",
+  "ok": false,
+  "mentionsStage4": false,
+  "has44": false,
+  "expected4": [
+   [
+    "2026-12-05T21:09:51Z",
+    "4dae31f",
+    44,
+    50933
+   ],
+   [
+    "2026-12-05T19:41:47Z",
+    "4e46cc2",
+    21,
+    50889
+   ]
+  ]
+ },
+ {
+  "id": "whatsnew.showall",
+  "ok": true,
+  "moreText": "Show all 20 samples",
+  "after": 23
+ },
+ {
+  "id": "whatsnew.sample.links",
+  "ok": true,
+  "songHasRead": false,
+  "talkHasRead": true,
+  "sample": [
+   [
+    [
+     "songs/SONG_ABANIKA_MAJHE_DEKHA_DONA_BHAI.json",
+     "/source/songs/SONG_ABANIKA_MAJHE_DEKHA_DONA_BHAI.json"
+    ]
+   ],
+   [
+    [
+     "songs/SONG_ABARA_BALI_YE_SUNA_PARAMA_VACANA.json",
+     "/source/songs/SONG_ABARA_BALI_YE_SUNA_PARAMA_VACANA.json"
+    ]
+   ]
+  ],
+  "changed": [
+   [
+    [
+     "lectures/CONV_v2/691224_RC_BOSTON.json",
+     "/source/lectures/CONV_v2/691224_RC_BOSTON.json"
+    ],
+    [
+     "read",
+     "/lectures/691224_RC_BOSTON"
+    ]
+   ],
+   [
+    [
+     "lectures/CONV_v2/760618_IN_TORONTO.json",
+     "/source/lectures/CONV_v2/760618_IN_TORONTO.json"
+    ],
+    [
+     "read",
+     "/lectures/760618_IN_TORONTO"
+    ]
+   ],
+   [
+    [
+     "lectures/CONV_v2/760618_IV_TORONTO_B.json",
+     "/source/lectures/CONV_v2/760618_IV_TORONTO_B.json"
+    ],
+    [
+     "read",
+     "/lectures/760618_IV_TORONTO_B"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "whatsnew.sample.open",
+  "ok": true,
+  "url": "/source/songs/SONG_ABANIKA_MAJHE_DEKHA_DONA_BHAI.json",
+  "h1": "SONG_ABANIKA_MAJHE_DEKHA_DONA_BHAI.json",
+  "err": false
+ },
+ {
+  "id": "whatsnew.read.open",
+  "ok": true,
+  "href": "/lectures/691224_RC_BOSTON",
+  "url": "/lectures/691224_RC_BOSTON",
+  "h1": "Discussion with BTG Staff",
+  "nf": false
+ },
+ {
+  "id": "whatsnew.console",
+  "ok": true,
+  "console": [],
+  "failed": []
+ },
+ {
+  "id": "whatsnew.phone",
+  "ok": true,
+  "overflow": 0,
+  "small": [
+   {
+    "el": "a.btn.btn-primary.sr-only",
+    "text": "Skip to content",
+    "w": 1,
+    "h": 44,
+    "x": -1,
+    "y": -1
+   },
+   {
+    "el": "a.group.flex.items-center",
+    "text": "Vāṇī Atlas — home",
+    "w": 121,
+    "h": 32,
+    "x": 16,
+    "y": 12
+   },
+   {
+    "el": "button.flex.h-full.min-w-11",
+    "text": "Time lens: all years. Limit the site to a period",
+    "w": 58,
+    "h": 42,
+    "x": 196,
+    "y": 7
+   },
+   {
+    "el": "a.hover:text-accent",
+    "text": "Browse the source files →",
+    "w": 106,
+    "h": 31,
+    "x": 33,
+    "y": 608
+   },
+   {
+    "el": "a.break-all.text-ink.hover:text-accent",
+    "text": "songs/SONG_ABANIKA_MAJHE_DEKHA_DONA_BHAI.json",
+    "w": 264,
+    "h": 32,
+    "x": 74,
+    "y": 962
+   },
+   {
+    "el": "a.break-all.text-ink.hover:text-accent",
+    "text": "songs/SONG_ABARA_BALI_YE_SUNA_PARAMA_VACANA.json",
+    "w": 264,
+    "h": 32,
+    "x": 74,
+    "y": 998
+   },
+   {
+    "el": "a.break-all.text-ink.hover:text-accent",
+    "text": "songs/SONG_ABARA_PARAMA_JNANA_BALIBA_TOMARE.json",
+    "w": 264,
+    "h": 32,
+    "x": 74,
+    "y": 1034
+   },
+   {
+    "el": "a.break-all.text-ink.hover:text-accent",
+    "text": "songs/SONG_ABATARA_KAILA_BADA_BADA.json",
+    "w": 264,
+    "h": 32,
+    "x": 74,
+    "y": 1070
+   },
+   {
+    "el": "a.break-all.text-ink.hover:text-accent",
+    "text": "songs/SONG_ABESE_ABASA_ANGA_DHIRE_DHIRE_CALE.json",
+    "w": 264,
+    "h": 32,
+    "x": 74,
+    "y": 1106
+   },
+   {
+    "el": "a.break-all.text-ink.hover:text-accent",
+    "text": "songs/SONG_ABHAYA_SATTVA_SAMSIDDHI_JNANE_AVASTHAN.",
+    "w": 264,
+    "h": 32,
+    "x": 74,
+    "y": 1142
+   },
+   {
+    "el": "button.mt-2.text-xs.text-accent",
+    "text": "Show all 20 samples",
+    "w": 116,
+    "h": 16,
+    "x": 74,
+    "y": 1182
+   },
+   {
+    "el": "a.break-all.text-ink.hover:text-accent",
+    "text": "lectures/CONV_v2/691224_RC_BOSTON.json",
+    "w": 264,
+    "h": 32,
+    "x": 74,
+    "y": 1240
+   },
+   {
+    "el": "a.font-sans.text-xs.text-muted",
+    "text": "read",
+    "w": 26,
+    "h": 16,
+    "x": 74,
+    "y": 1272
+   },
+   {
+    "el": "a.break-all.text-ink.hover:text-accent",
+    "text": "lectures/CONV_v2/760618_IN_TORONTO.json",
+    "w": 264,
+    "h": 32,
+    "x": 74,
+    "y": 1292
+   }
+  ],
+  "tiny": [
+   {
+    "size": 11,
+    "sample": "⌘K",
+    "where": "kbd.kbd.ml-0.5"
+   },
+   {
+    "size": 10,
+    "sample": "AI",
+    "where": "span.rounded-[5px].border.border-line-strong"
+   },
+   {
+    "size": 11,
+    "sample": "AI-extracted",
+    "where": "span.block.font-medium.text-muted"
+   },
+   {
+    "size": 11,
+    "sample": "pending review",
+    "where": "span.block.first-letter:uppercase"
+   },
+   {
+    "size": 11,
+    "sample": "Home",
+    "where": "a.relative.flex.h-full"
+   }
+  ],
+  "cls": 0
+ },
+ {
+  "id": "about.figures",
+  "ok": true,
+  "exp": {
+   "verses": "20,301",
+   "talks": "3,854",
+   "letters": "6,582",
+   "chapters": "402",
+   "files": "32,705",
+   "P0A": "20,673",
+   "P0B": "1,697",
+   "P0C": "2,157",
+   "P0D": "6,582",
+   "D1": "29",
+   "qa": "14,551",
+   "people": "2,316",
+   "places": "112",
+   "undated": "60",
+   "unresolved": "4,691",
+   "commit": "b25a860"
+  },
+  "missing": [],
+  "stats": [
+   "VERSES 20,301 5 verse books",
+   "TALKS 3,854 lectures & conversations",
+   "LETTERS 6,582",
+   "BOOK CHAPTERS 402 18 prose books",
+   "WORDS 19.3M in the source files",
+   "SOURCE FILES 32,705 browse them →"
+  ],
+  "lede": "ABOUT One body of teaching, fully connected Vāṇī Atlas presents the recorded teachings of His Divine Grace A.C. Bhaktivedanta Swami Prabhupāda — his books, lectures, conversations and letters, 1947–1977 — as a single, cross-referenced corpus. Vāṇī means the spoken and written word of the teacher."
+ },
+ {
+  "id": "about.songs",
+  "ok": false,
+  "mentionsSongs": false,
+  "mentionsKnowledge": true,
+  "mentionsLock": false,
+  "sumTiles": 31139,
+  "files": 32705,
+  "authoritySum": 31139
+ },
+ {
+  "id": "about.sections",
+  "ok": true,
+  "h2": [
+   "H2 The collections",
+   "H3 Verse books",
+   "H3 Prose books",
+   "H3 Talks",
+   "H3 Letters",
+   "H2 Authority tiers",
+   "H3 Books",
+   "H3 Lectures",
+   "H3 Conversations",
+   "H3 Letters",
+   "H3 Not Śrīla Prabhupāda’s own words",
+   "H3 Disciple translation",
+   "H3 Academic foreword",
+   "H2 How syncing works",
+   "H3 Mirror",
+   "H3 Index",
+   "H3 Render"
+  ],
+  "tiers": [
+   "P0A Books 20,673 files The published books — verses with translation and purport, and the prose books. Written and reviewed for publication, they are the primary statement of the philosophy and need the least additional context. Attributed to A.C. Bhaktivedanta Swami Prabhupāda Edition Śrīmad-Bhāgavatam (Śrīla Prabhupāda, original edition) Weight highest primary Can define siddhānta yes Can support siddhānta yes Context sensitivity low Verification verified As recorded in SB 1.1.1",
+   "P0B Lectures 1,697 files Spoken teaching, transcribed. Addressed to a particular audience on a particular day, so it supports and illuminates the books and is to be read with its setting in view. Attributed to A.C. Bhaktivedanta Swami Prabhupada Weight primary contextual Can define siddhānta no Can support siddhānta yes Context sensitivity medium Needs context check yes Needs senior review no Verification source file uploaded and parsed As recorded in 660530_BG_3_21_NEW_YORK",
+   "P0C Conversations 2,157 files Room conversations, morning walks and interviews. Several voices are present; every speaker turn is marked, and what guests and disciples say is context, not teaching. Attributed to A.C. Bhaktivedanta Swami Prabhupada Weight primary contextual Can define siddhānta no Can support siddhānta yes Context sensitivity medium Needs context check yes Needs senior review no Verification source file uploaded and parsed As recorded in 730101_CONV_BOMBAY",
+   "P0D Letters 6,582 files Personal correspondence. Instructions were often given to one person in one situation, so letters carry the highest context sensitivity: consider who was addressed, when, and why, before generalising. Attributed to A.C. Bhaktivedanta Swami Prabhupada Weight primary doctrinal Can define siddhānta yes Can support siddhānta yes Context sensitivity very high Needs context check yes Needs senior review yes Verification source file uploaded and parsed As recorded in LTR_19730109_MR_ROBERT_KEENE_001",
+   "D1 Disciple translation 29 files Verses of the Śrīmad-Bhāgavatam completed by disciples after Śrīla Prabhupāda’s own translation ends; the edition note in each file says exactly where. Attributed to Disciples of A.C. Bhaktivedanta Swami Prabhupāda Edition Śrīmad-Bhāgavatam (disciple translation; Śrīla Prabhupāda's authorship ends at SB 10.13.34) Weight disciple secondary Can define siddhānta no Can support siddhānta no Context sensitivity high Verification verified As recorded in SB 10.13.44",
+   "A1 Academic foreword 1 files Front matter written by a scholar for the published book — kept for historical context only. Attributed to Prof. Edward C. Dimock Jr., University of Chicago Weight contextual academic Can define siddhānta no Can support siddhānta no Context sensitivity high Needs context check no Needs senior review yes Verification source file uploaded and parsed As recorded in BG_FOREWORD_DIMOCK"
+  ],
+  "tierLinks": [
+   [
+    "SB 1.1.1",
+    "/source/verses/SB/SB_1_01_001.json"
+   ],
+   [
+    "660530_BG_3_21_NEW_YORK",
+    "/source/lectures/BG_v2/660530_BG_3_21_NEW_YORK.json"
+   ],
+   [
+    "730101_CONV_BOMBAY",
+    "/source/lectures/CONV_v2/730101_CONV_BOMBAY.json"
+   ],
+   [
+    "LTR_19730109_MR_ROBERT_KEENE_001",
+    "/source/letters/LTR_19730109_MR_ROBERT_KEENE_001.json"
+   ],
+   [
+    "SB 10.13.44",
+    "/source/verses/SB/SB_10_13_044.json"
+   ],
+   [
+    "BG_FOREWORD_DIMOCK",
+    "/source/other_texts/BG_FRONT_MATTER/BG_FOREWORD_DIMOCK.json"
+   ]
+  ]
+ },
+ {
+  "id": "about.sync+rights",
+  "ok": true,
+  "tail": [
+   "How syncing works The site never edits a text. It keeps an exact copy of the source files and builds everything else from that copy. 1 Mirror The stage-3 files are copied byte for byte from the source repository (zelarhq/kkce-kg-poc, commit b25a860 of 5 December 2026). You can open any of them in the source browser and check its SHA-256. 2 Index A script reads the mirror and generates small JSON indexes — tables of contents, cross-references, places, people, the calendar, the dictionary — last built 5 December 2026. They are derived data and can always be rebuilt. 3 Render Pages read the indexes to find things and the original files to show them. Each sync is logged in What’s new, and the same JSON files are described under Data files.",
+   "Texts © The Bhaktivedanta Book Trust International, Inc. All rights reserved. The source files are shown unaltered; indexes, links and visualisations are generated from them and add nothing to the text."
+  ],
+  "other": null,
+  "verification": "Verification status across the files: verified 20,301 · source file uploaded and parsed 10,838.",
+  "notHis": "Not Śrīla Prabhupāda’s own words A small number of files in the mirror are by other authors. They are marked as such in the data and are never presented as his teaching. D1 Disciple translation 29 files Verses of the Śrīmad-Bhāgavatam completed by disciples after Śrīla Prabhupāda’s own trans"
+ },
+ {
+  "id": "about.tier.links",
+  "ok": true,
+  "res": [
+   {
+    "h": "/source/verses/SB/SB_1_01_001.json",
+    "h1": "SB_1_01_001.json",
+    "err": false,
+    "sha": true
+   },
+   {
+    "h": "/source/lectures/BG_v2/660530_BG_3_21_NEW_YORK.json",
+    "h1": "660530_BG_3_21_NEW_YORK.json",
+    "err": false,
+    "sha": true
+   },
+   {
+    "h": "/source/lectures/CONV_v2/730101_CONV_BOMBAY.json",
+    "h1": "730101_CONV_BOMBAY.json",
+    "err": false,
+    "sha": true
+   },
+   {
+    "h": "/source/letters/LTR_19730109_MR_ROBERT_KEENE_001.json",
+    "h1": "LTR_19730109_MR_ROBERT_KEENE_001.json",
+    "err": false,
+    "sha": true
+   },
+   {
+    "h": "/source/verses/SB/SB_10_13_044.json",
+    "h1": "SB_10_13_044.json",
+    "err": false,
+    "sha": true
+   },
+   {
+    "h": "/source/other_texts/BG_FRONT_MATTER/BG_FOREWORD_DIMOCK.json",
+    "h1": "BG_FOREWORD_DIMOCK.json",
+    "err": false,
+    "sha": true
+   }
+  ]
+ },
+ {
+  "id": "about.console",
+  "ok": true,
+  "console": [],
+  "failed": []
+ },
+ {
+  "id": "about.hash",
+  "ok": true,
+  "y": 1175,
+  "top": 96
+ },
+ {
+  "id": "about.phone",
+  "ok": true,
+  "overflow": 0,
+  "small": [
+   {
+    "el": "a.btn.btn-primary.sr-only",
+    "text": "Skip to content",
+    "w": 1,
+    "h": 44,
+    "x": -1,
+    "y": -1
+   },
+   {
+    "el": "a.group.flex.items-center",
+    "text": "Vāṇī Atlas — home",
+    "w": 121,
+    "h": 32,
+    "x": 16,
+    "y": 12
+   },
+   {
+    "el": "button.flex.h-full.min-w-11",
+    "text": "Time lens: all years. Limit the site to a period",
+    "w": 58,
+    "h": 42,
+    "x": 196,
+    "y": 7
+   },
+   {
+    "el": "a.hover:text-accent",
+    "text": "browse them →",
+    "w": 89,
+    "h": 15,
+    "x": 211,
+    "y": 756
+   },
+   {
+    "el": "a.text-ink.hover:text-accent",
+    "text": "Bhagavad-gītā As It Is",
+    "w": 146,
+    "h": 20,
+    "x": 37,
+    "y": 1026
+   },
+   {
+    "el": "a.text-ink.hover:text-accent",
+    "text": "Śrīmad-Bhāgavatam",
+    "w": 136,
+    "h": 20,
+    "x": 37,
+    "y": 1085
+   },
+   {
+    "el": "a.text-ink.hover:text-accent",
+    "text": "Śrī Caitanya-caritāmṛta",
+    "w": 154,
+    "h": 20,
+    "x": 37,
+    "y": 1144
+   },
+   {
+    "el": "a.text-ink.hover:text-accent",
+    "text": "Śrī Īśopaniṣad",
+    "w": 94,
+    "h": 20,
+    "x": 37,
+    "y": 1203
+   },
+   {
+    "el": "a.text-ink.hover:text-accent",
+    "text": "The Nectar of Instruction",
+    "w": 166,
+    "h": 20,
+    "x": 37,
+    "y": 1262
+   },
+   {
+    "el": "a.min-w-0.text-ink.hover:text-accent",
+    "text": "Beyond Birth and Death",
+    "w": 156,
+    "h": 20,
+    "x": 37,
+    "y": 1464
+   },
+   {
+    "el": "a.min-w-0.text-ink.hover:text-accent",
+    "text": "Bhagavad-gītā As It Is — Front Matter",
+    "w": 249,
+    "h": 20,
+    "x": 37,
+    "y": 1497
+   },
+   {
+    "el": "a.min-w-0.text-ink.hover:text-accent",
+    "text": "Easy Journey to Other Planets",
+    "w": 200,
+    "h": 20,
+    "x": 37,
+    "y": 1530
+   },
+   {
+    "el": "a.min-w-0.text-ink.hover:text-accent",
+    "text": "Elevation to Kṛṣṇa Consciousness",
+    "w": 224,
+    "h": 20,
+    "x": 37,
+    "y": 1563
+   },
+   {
+    "el": "a.min-w-0.text-ink.hover:text-accent",
+    "text": "Kṛṣṇa, the Supreme Personality of Godhead",
+    "w": 247,
+    "h": 40,
+    "x": 37,
+    "y": 1596
+   },
+   {
+    "el": "a.min-w-0.text-ink.hover:text-accent",
+    "text": "Light of the Bhāgavata",
+    "w": 149,
+    "h": 20,
+    "x": 37,
+    "y": 1649
+   },
+   {
+    "el": "a.min-w-0.text-ink.hover:text-accent",
+    "text": "Life Comes from Life",
+    "w": 138,
+    "h": 20,
+    "x": 37,
+    "y": 1682
+   }
+  ],
+  "tiny": [
+   {
+    "size": 11,
+    "sample": "⌘K",
+    "where": "kbd.kbd.ml-0.5"
+   },
+   {
+    "size": 10,
+    "sample": "AI",
+    "where": "span.rounded-[5px].border.border-line-strong"
+   },
+   {
+    "size": 11,
+    "sample": "AI-extracted",
+    "where": "span.block.font-medium.text-muted"
+   },
+   {
+    "size": 11,
+    "sample": "pending review",
+    "where": "span.block.first-letter:uppercase"
+   },
+   {
+    "size": 11,
+    "sample": "Home",
+    "where": "a.relative.flex.h-full"
+   }
+  ],
+  "cls": 0.0291
+ }
+]

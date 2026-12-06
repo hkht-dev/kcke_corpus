@@ -1,0 +1,78 @@
+# 2026-12-06 00:45:47 UTC
+## data folders without a pass (want 401)
+GET    /index/lectures.json                                                           → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /index/letters.json                                                            → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /index/sem/manifest.json                                                       → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /index/stage4/summary.json                                                     → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /index/songs/index.json                                                        → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /index/SHA256SUMS.txt                                                          → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /kg/concepts/top.json                                                          → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /kg/manifest.json                                                              → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /corpus/stage3/verses/BG/BG_2_13.json                                          → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /corpus/stage3/songs/                                                          → 404 text/plain; charset=utf-8 9 | Not found
+GET    /corpus/stage4/verses/BG_2_13.json                                             → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /corpus/SOURCE.json                                                            → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /pagefind/pagefind-entry.json                                                  → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /pagefind/pagefind.en_*.pf_meta                                                → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /pagefind/wasm.en.pagefind                                                     → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /pagefind/wasm.unknown.pagefind                                                → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /pagefind/pagefind-ui.js                                                       → 200 text/javascript; charset=utf-8 126634 | (()=>{var qs=Object.defineProperty;var x=(l,e)=>{for(var t in e)qs(l,t,{get:e[t],enumerabl
+GET    /pagefind/pagefind-ui.css                                                      → 200 text/css; charset=utf-8 14482 | .pagefind-ui__result.svelte-j9e30.svelte-j9e30{list-style-type:none;display:flex;align-ite
+GET    /pagefind/pagefind-highlight.js                                                → 200 text/javascript; charset=utf-8 44404 | var __create = Object.create; var __defProp = Object.defineProperty; var __getOwnPropDesc 
+GET    /pagefind/pagefind-modular-ui.js                                               → 200 text/javascript; charset=utf-8 14634 | (()=>{var w=Object.defineProperty;var b=(i,e)=>{for(var t in e)w(i,t,{get:e[t],enumerable:
+## traversal and odd forms (want 401/400/404, never data)
+GET    /pagefind/pagefind.js/../pagefind-entry.json                                   → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /pagefind/../index/manifest.json                                               → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /pagefind/pagefind.js%2f..%2fpagefind-entry.json                               → 404 text/plain; charset=utf-8 9 | Not found
+GET    /pagefind/%2e%2e/index/manifest.json                                           → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /index/%2e%2e/index/manifest.json                                              → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /index//manifest.json                                                          → 404 text/plain; charset=utf-8 9 | Not found
+GET    //index/manifest.json                                                          → 308  0 | 
+GET    /INDEX/manifest.json                                                           → 404 text/plain; charset=utf-8 9 | Not found
+GET    /index/manifest.json?x=.js                                                     → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /index/manifest.json#.js                                                       → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /index/manifest.json/                                                          → 404 text/plain; charset=utf-8 9 | Not found
+GET    /index/manifest.json%00.js                                                     → 400 text/html 155 | <html>  <head><title>400 Bad Request</title></head>  <body>  <center><h1>400 Bad Request</
+GET    /pagefind/pagefind.js?/../../index/manifest.json                               → 200 text/javascript; charset=utf-8 47228 | const pagefind_version="1.6.0";let wasm_bindgen=(function(exports){let script_src;if(typeo
+GET    /corpus/stage3/verses/BG/BG_2_13.json.js                                       → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /assets/../index/manifest.json                                                 → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+GET    /api/../index/manifest.json                                                    → 401 application/json; charset=utf-8 27 | {"error":"access_required"}
+## other methods on a data path
+HEAD   /index/manifest.json                                                           → 401 application/json; charset=utf-8 0 | 
+POST   /index/manifest.json                                                           → 405 text/plain; charset=utf-8 18 | Method not allowed
+OPTIONS /index/manifest.json                                                           → 405 text/plain; charset=utf-8 18 | Method not allowed
+PUT    /index/manifest.json                                                           → 405 text/plain; charset=utf-8 18 | Method not allowed
+## the access endpoints
+GET    /api/access/session                                                            → 200 application/json; charset=utf-8 54 | {"ok":true,"enforced":true,"ready":true,"valid":false}
+GET    /api/access                                                                    → 200 text/html; charset=utf-8 15002 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /api/access/pass                                                               → 200 text/html; charset=utf-8 15007 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /api/access/admin                                                              → 200 text/html; charset=utf-8 15008 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /api/access/list                                                               → 200 text/html; charset=utf-8 15007 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /api/health                                                                    → 200 text/html; charset=utf-8 15002 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /api                                                                           → 200 text/html; charset=utf-8 14995 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+POST   /api/access/session                                                            → 401 application/json; charset=utf-8 34 | {"ok":false,"reason":"signed_out"}
+## static files anyone can fetch
+GET    /robots.txt                                                                    → 200 text/plain; charset=utf-8 751 | # V??????? Atlas ??? robots.txt # A private library: reading requires sign-in and approval
+GET    /sitemap.xml                                                                   → 200 text/html; charset=utf-8 15003 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /manifest.webmanifest                                                          → 200 application/manifest+json 1217 | {   "name": "V??????? Atlas",   "short_name": "V??????? Atlas",   "description": "The comp
+GET    /sw.js                                                                         → 200 text/javascript; charset=utf-8 8685 | /*  * V??????? Atlas service worker ??? small and hand-written on purpose.  * The corpus i
+GET    /favicon.ico                                                                   → 200 image/vnd.microsoft.icon 20373 | ???????????? ??O???????PNG  ? ??? IHDR?????????????\r?f??OFIDATx???{?m?]??<??9?pK0??9H????
+GET    /icons/icon-192.png                                                            → 200 image/png 8162 | ?PNG  ? ??? IHDR?????????????R?l?????IDATx???{??U?????~?Y?n=S?iBB?$?#? ????#??v????1 O??q9
+GET    /og/default.png                                                                → 200 image/png 282472 | ?PNG  ? ??? IHDR???????v??????"??????IDATx?????$?u'?Gd?suU????0???2???E?e???Of??3?????Y>?L
+GET    /og/home.png                                                                   → 200 text/html; charset=utf-8 15003 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /.well-known/security.txt                                                      → 200 text/html; charset=utf-8 15016 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /index.html                                                                    → 200 text/html; charset=utf-8 15002 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /404                                                                           → 200 text/html; charset=utf-8 14995 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /embed                                                                         → 200 text/html; charset=utf-8 14997 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /embed/verse/BG_2_13                                                           → 200 text/html; charset=utf-8 15011 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /embed/daily-verse                                                             → 200 text/html; charset=utf-8 15009 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /admin/access                                                                  → 200 text/html; charset=utf-8 15004 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /login                                                                         → 200 text/html; charset=utf-8 14997 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /me                                                                            → 200 text/html; charset=utf-8 14994 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /source/verses/BG/BG_2_13.json                                                 → 200 text/html; charset=utf-8 15021 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /.env                                                                          → 403 text/html; charset=UTF-8 4547 | <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+GET    /.git/config                                                                   → 403 text/html; charset=UTF-8 4547 | <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+GET    /package.json                                                                  → 200 application/json 53 | {   "private": true,   "main": "./server/index.mjs" }
+GET    /src/vani/data-ref.ts                                                          → 200 text/html; charset=utf-8 15012 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /_serverFn                                                                     → 200 text/html; charset=utf-8 15001 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp
+GET    /__manifest                                                                    → 200 text/html; charset=utf-8 15002 | <!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewp

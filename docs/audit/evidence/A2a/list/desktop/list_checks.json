@@ -1,0 +1,1254 @@
+{
+ "view": "desktop",
+ "checks": [
+  {
+   "name": "h1 is Talks",
+   "ok": true,
+   "detail": "Talks"
+  },
+  {
+   "name": "lede figure = recordings in the index (3,705)",
+   "ok": true,
+   "detail": "Every recorded class, morning walk, room conversation, interview and address: 3,705 talks you can filter by year, occasion, place and verse, then read as dialogue."
+  },
+  {
+   "name": "tally = 3,705",
+   "ok": true,
+   "detail": "3,705 talks · 12,230,662 words · about 1,019 hours of reading"
+  },
+  {
+   "name": "tally words = sum of wc",
+   "ok": true,
+   "detail": {
+    "tally": "3,705 talks · 12,230,662 words · about 1,019 hours of reading",
+    "words": 12230662
+   }
+  },
+  {
+   "name": "year chips = index (per recording)",
+   "ok": true,
+   "detail": {
+    "screen": {
+     "1966": 120,
+     "1967": 47,
+     "1968": 156,
+     "1969": 146,
+     "1970": 86,
+     "1971": 232,
+     "1972": 409,
+     "1973": 412,
+     "1974": 442,
+     "1975": 564,
+     "1976": 703,
+     "1977": 388
+    },
+    "index": {
+     "1966": 120,
+     "1967": 47,
+     "1968": 156,
+     "1969": 146,
+     "1970": 86,
+     "1971": 232,
+     "1972": 409,
+     "1973": 412,
+     "1974": 442,
+     "1975": 564,
+     "1976": 703,
+     "1977": 388
+    }
+   }
+  },
+  {
+   "name": "occasion chips: 9 kinds, counts = index",
+   "ok": true,
+   "detail": {
+    "screen": [
+     [
+      "Class",
+      2202
+     ],
+     [
+      "Room conversation",
+      727
+     ],
+     [
+      "Morning walk",
+      515
+     ],
+     [
+      "Initiation",
+      95
+     ],
+     [
+      "Arrival address",
+      58
+     ],
+     [
+      "Interview",
+      51
+     ],
+     [
+      "Festival",
+      33
+     ],
+     [
+      "University talk",
+      23
+     ],
+     [
+      "Ceremony",
+      1
+     ]
+    ],
+    "index": {
+     "regular_class": 2202,
+     "festival": 33,
+     "interview": 51,
+     "initiation": 95,
+     "morning_walk": 515,
+     "room_conversation": 727,
+     "university_talk": 23,
+     "arrival_address": 58,
+     "ceremony": 1
+    }
+   }
+  },
+  {
+   "name": "collection chips = index",
+   "ok": true,
+   "detail": {
+    "screen": [
+     {
+      "label": "Bg. classes",
+      "count": 458,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "SB classes",
+      "count": 944,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "Cc. classes",
+      "count": 131,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "Conversations",
+      "count": 2172,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "With questions",
+      "count": 1735,
+      "pressed": "false",
+      "disabled": false
+     }
+    ],
+    "index": {
+     "CC": 131,
+     "BG": 458,
+     "CONV": 2172,
+     "SB": 944
+    }
+   }
+  },
+  {
+   "name": "With questions = index qa (unique)",
+   "ok": true,
+   "detail": {
+    "label": "With questions",
+    "count": 1735,
+    "pressed": "false",
+    "disabled": false
+   }
+  },
+  {
+   "name": "place select: Any of N places = distinct places",
+   "ok": true,
+   "detail": {
+    "opt": "Any of 89 places",
+    "index": 89
+   }
+  },
+  {
+   "name": "duplicate switch says 149",
+   "ok": true,
+   "detail": {
+    "text": "Show duplicate recordings (149)",
+    "checked": "false",
+    "disabled": false
+   }
+  },
+  {
+   "name": "first row = oldest (partial 1966 first)",
+   "ok": true,
+   "detail": {
+    "i": 0,
+    "title": "Lecture CC Adi 03.87-88",
+    "href": "/lectures/660000_CC_ADI_03_87_NEW_YORK",
+    "text": "1966year onlyLecture CC Adi 03.87-88On Cc. Ādi 3.87New YorkClass13 min5 verses cited13 min · 2,682 words5 verses cited"
+   }
+  },
+  {
+   "name": "chart: fills are only the six variables of TALK_KIND_COLOR",
+   "ok": true,
+   "detail": [
+    "var(--c-lectures)",
+    "var(--faint)",
+    "var(--chart-1)",
+    "var(--chart-6)",
+    "var(--chart-2)",
+    "var(--chart-8)"
+   ]
+  },
+  {
+   "name": "chart table total = 3,705",
+   "ok": true,
+   "detail": [
+    "All years",
+    "2202",
+    "727",
+    "515",
+    "95",
+    "51",
+    "115",
+    "3705"
+   ]
+  },
+  {
+   "name": "click 1973: URL has y=1973",
+   "ok": true,
+   "detail": "/lectures?y=1973"
+  },
+  {
+   "name": "click 1973: tally = index",
+   "ok": true,
+   "detail": {
+    "tally": "412 talks · 1,519,260 words · about 127 hours of reading",
+    "index": 412
+   }
+  },
+  {
+   "name": "a filter click adds a history entry (so Back undoes it)",
+   "ok": false,
+   "detail": {
+    "hist0": 2,
+    "hist1": 2
+   }
+  },
+  {
+   "name": "1973 + Morning walk: tally = index",
+   "ok": true,
+   "detail": {
+    "tally": "45 talks · 191,592 words · about 16 hours of reading",
+    "index": 45,
+    "url": "/lectures?y=1973&cat=morning_walk"
+   }
+  },
+  {
+   "name": "1973 + Morning walk: every shown row is a 1973 morning walk",
+   "ok": true,
+   "detail": [
+    "/lectures/730228_MW_JAKARTA",
+    "/lectures/730419_MW_LOS_ANGELES",
+    "/lectures/730420_MW_LOS_ANGELES",
+    "/lectures/730421_MW_LOS_ANGELES",
+    "/lectures/730425_MW_LOS_ANGELES"
+   ]
+  },
+  {
+   "name": "reload keeps the filtered state",
+   "ok": true,
+   "detail": {
+    "tally": "45 talks · 191,592 words · about 16 hours of reading",
+    "url": "/lectures?y=1973&cat=morning_walk"
+   }
+  },
+  {
+   "name": "row link opens the talk",
+   "ok": true,
+   "detail": {
+    "onTalk": {
+     "url": "/lectures/730421_MW_LOS_ANGELES",
+     "h1": "Morning Walk"
+    },
+    "target": "/lectures/730421_MW_LOS_ANGELES"
+   }
+  },
+  {
+   "name": "Back from a talk restores filters",
+   "ok": true,
+   "detail": {
+    "url": "/lectures?y=1973&cat=morning_walk",
+    "tally": "45 talks · 191,592 words · about 16 hours of reading"
+   }
+  },
+  {
+   "name": "Back from a talk restores the scroll position (±150 px)",
+   "ok": true,
+   "detail": {
+    "before": 900,
+    "after": 900
+   }
+  },
+  {
+   "name": "Back after two filter clicks returns to the list with one filter less",
+   "ok": false,
+   "detail": "blank"
+  },
+  {
+   "name": "?year=1975 alias",
+   "ok": true,
+   "detail": {
+    "tally": "564 talks · 1,770,819 words · about 148 hours of reading"
+   },
+   "console": []
+  },
+  {
+   "name": "?cat=other = the small occasions together",
+   "ok": true,
+   "detail": {
+    "tally": "115 talks · 290,324 words · about 24 hours of reading",
+    "index": 115,
+    "chips": [
+     {
+      "label": "Other occasions",
+      "count": null,
+      "pressed": "true",
+      "disabled": false
+     },
+     {
+      "label": "Class",
+      "count": 2202,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "Room conversation",
+      "count": 727,
+      "pressed": "false",
+      "disabled": false
+     }
+    ]
+   },
+   "console": []
+  },
+  {
+   "name": "?col=CC&sort=-len: count and first row",
+   "ok": true,
+   "detail": {
+    "tally": "131 talks · 395,792 words · about 33 hours of reading",
+    "first": {
+     "i": 0,
+     "title": "Śrī Caitanya-caritāmṛta, Madhya-līlā 20.125–136",
+     "href": "/lectures/661205_CC_MADHYA_20_125_NEW_YORK",
+     "text": "5 Dec1966Śrī Caitanya-caritāmṛta, Madhya-līlā 20.125–136On Cc. Madhya 20.125New YorkClass31 min4 verses cited31 min · 6,243 words4 verses cited"
+    },
+    "want": "661205_CC_MADHYA_20_125_NEW_YORK"
+   },
+   "console": []
+  },
+  {
+   "name": "?tv=bg 2.13 (typed form) = classes on Bg. 2.13",
+   "ok": true,
+   "detail": {
+    "tally": "14 talks · 65,558 words · about 5 hours of reading",
+    "index": 14,
+    "trail": [
+     "Bg.",
+     "Ch. 2",
+     "Bg. 2.13(remove)"
+    ]
+   },
+   "console": []
+  },
+  {
+   "name": "?tv=SB_1 = classes on canto 1",
+   "ok": true,
+   "detail": {
+    "tally": "360 talks · 1,162,843 words · about 97 hours of reading",
+    "index": 360
+   },
+   "console": []
+  },
+  {
+   "name": "?place=vrndavana&qa=1",
+   "ok": true,
+   "detail": {
+    "tally": "300 talks · 766,046 words · about 64 hours of reading",
+    "index": 300,
+    "sel": "vrndavana"
+   },
+   "console": []
+  },
+  {
+   "name": "?dups=1 lists the second files too",
+   "ok": true,
+   "detail": {
+    "tally": "3,705 talks + 149 duplicate files · 12,230,662 words · about 1,019 hours of reading",
+    "sw": {
+     "text": "Show duplicate recordings (149)",
+     "checked": "true",
+     "disabled": false
+    }
+   },
+   "console": []
+  },
+  {
+   "name": "?y=1900 (no such year): empty state, not an error",
+   "ok": true,
+   "detail": {
+    "tally": "0 talks · 0 words · about 0 hours of reading",
+    "empty": "No talks match. Clear filters"
+   },
+   "console": []
+  },
+  {
+   "name": "unknown cat/place/col/sort: empty state with Clear filters",
+   "ok": true,
+   "detail": {
+    "tally": "0 talks · 0 words · about 0 hours of reading",
+    "empty": "No talks match. Clear filters",
+    "sel": {
+     "value": "nowhere",
+     "options": [
+      "Any of 0 places",
+      "nowhere (0)"
+     ]
+    }
+   },
+   "console": []
+  },
+  {
+   "name": "q=<script>…: no script runs, empty state",
+   "ok": true,
+   "detail": {
+    "tally": "0 talks · 0 words · about 0 hours of reading",
+    "empty": "No talks match. Clear filters"
+   },
+   "console": []
+  },
+  {
+   "name": "search: “vrndavana” and “Vṛndāvana” give the same number",
+   "ok": true,
+   "detail": {
+    "plain": "535 talks · 1,338,177 words · about 112 hours of reading",
+    "diacritics": "535 talks · 1,338,177 words · about 112 hours of reading",
+    "url": "/lectures?q=V%E1%B9%9Bnd%C4%81vana"
+   }
+  },
+  {
+   "name": "search: “bg 2.13” finds classes on that verse",
+   "ok": true,
+   "detail": {
+    "tally": "15 talks · 69,166 words · about 6 hours of reading",
+    "first": {
+     "i": 0,
+     "title": "Bhagavad-gītā 2.13",
+     "href": "/lectures/660311_BG_2_13_NEW_YORK",
+     "text": "11 Mar1966Bhagavad-gītā 2.13On Bg. 2.13New YorkClass35 min2 verses cited35 min · 7,079 words2 verses cited"
+    }
+   }
+  },
+  {
+   "name": "search: mayapur = māyāpur",
+   "ok": true,
+   "detail": {
+    "a": "269 talks · 731,123 words · about 61 hours of reading",
+    "b": "269 talks · 731,123 words · about 61 hours of reading"
+   }
+  },
+  {
+   "name": "search: Devanagari input does not break the page",
+   "ok": true,
+   "detail": {
+    "tally": "0 talks · 0 words · about 0 hours of reading",
+    "empty": "No talks match. Clear filters"
+   }
+  },
+  {
+   "name": "search: 600-character input → empty state, no sideways scroll",
+   "ok": true,
+   "detail": {
+    "tally": "0 talks · 0 words · about 0 hours of reading",
+    "empty": "No talks match. Clear filters"
+   }
+  },
+  {
+   "name": "search: two words are both required (garden conversation)",
+   "ok": true,
+   "detail": {
+    "tally": "24 talks · 123,918 words · about 10 hours of reading",
+    "titlesInIndex": 24
+   }
+  },
+  {
+   "name": "clear text filter → all talks again, q gone from the address",
+   "ok": true,
+   "detail": {
+    "tally": "3,705 talks · 12,230,662 words · about 1,019 hours of reading",
+    "url": "/lectures"
+   }
+  },
+  {
+   "name": "sort -date: first row",
+   "ok": true,
+   "detail": {
+    "first": {
+     "i": 0,
+     "title": "Procession through Vṛndāvana",
+     "href": "/lectures/771115_CONV_VṚNDĀVANA",
+     "text": "15 Nov1977Procession through VṛndāvanaVṛndāvanaClass1 min1 min · 9 wordsno verses cited"
+    },
+    "want": "771115_CONV_VṚNDĀVANA",
+    "url": "/lectures?sort=-date"
+   }
+  },
+  {
+   "name": "sort -len: first row",
+   "ok": true,
+   "detail": {
+    "first": {
+     "i": 0,
+     "title": "Conversation on Train to Allahabad",
+     "href": "/lectures/770111_CONV_INDIA",
+     "text": "11 Jan1977Conversation on Train to AllahabadIndiaClassQ&A4 other voices1 h 445 verses cited1 h 44 · 20,848 words5 verses cited"
+    },
+    "want": "770111_CONV_INDIA",
+    "url": "/lectures?sort=-len"
+   }
+  },
+  {
+   "name": "sort len: first row",
+   "ok": true,
+   "detail": {
+    "first": {
+     "i": 0,
+     "title": "Lecture -- [Hindi--final proofreading pending]",
+     "href": "/lectures/720330_CONV_BOMBAY",
+     "text": "30 Mar1972Lecture -- [Hindi--final proofreading pending]BombayClass1 min1 min · 1 wordsno verses cited"
+    },
+    "want": "720330_CONV_BOMBAY",
+    "url": "/lectures?sort=len"
+   }
+  },
+  {
+   "name": "sort verse: first rows are classes on Bg. 1.x",
+   "ok": false,
+   "detail": {
+    "i": 0,
+    "title": "Bhagavad-gītā Introduction",
+    "href": "/lectures/660219_BG_UNKNOWN_NEW_YORK",
+    "text": "19 Feb1966Bhagavad-gītā IntroductionNew YorkClass1 h 298 verses cited1 h 29 · 17,880 words8 verses cited"
+   }
+  },
+  {
+   "name": "place = London: tally = index",
+   "ok": true,
+   "detail": {
+    "tally": "196 talks · 819,180 words · about 68 hours of reading",
+    "url": "/lectures?place=london"
+   }
+  },
+  {
+   "name": "Class on › Bg.: tally = classes with a Bg. topic verse",
+   "ok": true,
+   "detail": {
+    "tally": "445 talks · 1,841,080 words · about 153 hours of reading",
+    "index": 445,
+    "url": "/lectures?tv=BG"
+   }
+  },
+  {
+   "name": "Class on › Bg. › Ch. 2",
+   "ok": true,
+   "detail": {
+    "tally": "92 talks · 409,468 words · about 34 hours of reading",
+    "index": 92,
+    "chips": [
+     {
+      "label": "Bg.",
+      "count": null,
+      "pressed": null,
+      "disabled": false
+     },
+     {
+      "label": "Ch. 2(remove)",
+      "count": null,
+      "pressed": "true",
+      "disabled": false
+     },
+     {
+      "label": "Bg. 2.1",
+      "count": 6,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "Bg. 2.2",
+      "count": 2,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "Bg. 2.3",
+      "count": 1,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "Bg. 2.4",
+      "count": 1,
+      "pressed": "false",
+      "disabled": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "Clear filters → 3,705",
+   "ok": true,
+   "detail": "3,705 talks · 12,230,662 words · about 1,019 hours of reading"
+  },
+  {
+   "name": "duplicates switch on: 3,705 talks + 149 duplicate files; address has dups=1",
+   "ok": true,
+   "detail": {
+    "tally": "3,705 talks + 149 duplicate files · 12,230,662 words · about 1,019 hours of reading",
+    "url": "/lectures?dups=1"
+   }
+  },
+  {
+   "name": "duplicate rows are marked “Second file of the same recording · first: …”",
+   "ok": true,
+   "detail": [
+    "25 Jun1972Garden ConversationLos AngelesConversationQ&A2 other voices12 minSecond file of the same recording · first: Garden Conversation12 min · 2,487 wordsno verses cited",
+    "26 Jun1972Garden ConversationLos AngelesConversationQ&A4 other voices19 min2 verses citedSecond file of the same recording · first: Garden Conversation19 min · 3,799 words2 verses cited"
+   ]
+  },
+  {
+   "name": "virtual list: the last row is the last talk (index 3704)",
+   "ok": false,
+   "detail": {
+    "end": {
+     "lastIndex": 225,
+     "href": "/lectures/680724_CONV_MONTREAL",
+     "rendered": 34,
+     "docH": 290212
+    },
+    "want": "771115_CONV_VṚNDĀVANA",
+    "docHBefore": 290632
+   }
+  },
+  {
+   "name": "virtual list: only a window of rows is in the DOM",
+   "ok": true,
+   "detail": 34
+  },
+  {
+   "name": "no console errors or failed requests in the whole pass",
+   "ok": true,
+   "detail": {
+    "console": [],
+    "errors": [],
+    "failed": []
+   }
+  }
+ ],
+ "notes": [
+  "history.length before filter click 2, after 2"
+ ],
+ "initial": {
+  "url": "/lectures",
+  "h1": "Talks",
+  "lede": "Every recorded class, morning walk, room conversation, interview and address: 3,705 talks you can filter by year, occasion, place and verse, then read as dialogue.",
+  "tally": "3,705 talks · 12,230,662 words · about 1,019 hours of reading",
+  "tallyN": 3705,
+  "groups": {
+   "Talks per year, stacked by occasion: 3,705 talks from 1966 to 1977. The same numbers follow as a table.": {
+    "chips": [],
+    "select": null
+   },
+   "Collection": {
+    "chips": [
+     {
+      "label": "Bg. classes",
+      "count": 458,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "SB classes",
+      "count": 944,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "Cc. classes",
+      "count": 131,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "Conversations",
+      "count": 2172,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "With questions",
+      "count": 1735,
+      "pressed": "false",
+      "disabled": false
+     }
+    ],
+    "select": null
+   },
+   "Year": {
+    "chips": [
+     {
+      "label": "1966",
+      "count": 120,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "1967",
+      "count": 47,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "1968",
+      "count": 156,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "1969",
+      "count": 146,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "1970",
+      "count": 86,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "1971",
+      "count": 232,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "1972",
+      "count": 409,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "1973",
+      "count": 412,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "1974",
+      "count": 442,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "1975",
+      "count": 564,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "1976",
+      "count": 703,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "1977",
+      "count": 388,
+      "pressed": "false",
+      "disabled": false
+     }
+    ],
+    "select": null
+   },
+   "Occasion": {
+    "chips": [
+     {
+      "label": "Class",
+      "count": 2202,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "Room conversation",
+      "count": 727,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "Morning walk",
+      "count": 515,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "Initiation",
+      "count": 95,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "Arrival address",
+      "count": 58,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "Interview",
+      "count": 51,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "Festival",
+      "count": 33,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "University talk",
+      "count": 23,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "Ceremony",
+      "count": 1,
+      "pressed": "false",
+      "disabled": false
+     }
+    ],
+    "select": null
+   },
+   "Place": {
+    "chips": [],
+    "select": {
+     "value": "",
+     "options": [
+      "Any of 89 places",
+      "Vṛndāvana (535)",
+      "Los Angeles (497)",
+      "Bombay (443)",
+      "Māyāpur (246)",
+      "New York (231)",
+      "London (196)",
+      "Honolulu (145)",
+      "Hyderabad (90)",
+      "San Francisco (82)",
+      "Delhi (78)",
+      "New Vrindaban (66)",
+      "Calcutta (61)",
+      "Melbourne (56)",
+      "Montreal (55)",
+      "Paris (55)",
+      "Bhubaneswar (52)",
+      "Boston (33)",
+      "Gorakhpur (33)",
+      "Detroit (33)",
+      "Tokyo (32)",
+      "Tehran (30)",
+      "Washington, D.C. (29)",
+      "Chicago (28)",
+      "Allahabad (25)",
+      "Surat (24)",
+      "Nairobi (23)",
+      "Geneva (23)",
+      "Perth (21)",
+      "New Māyāpur (20)",
+      "Toronto (19)",
+      "Johannesburg (19)",
+      "Seattle (18)",
+      "Ahmedabad (18)",
+      "Dallas (17)",
+      "Jakarta (16)",
+      "Auckland (15)",
+      "Mexico City (15)",
+      "Stockholm (15)",
+      "Rome (15)",
+      "Mauritius (15)",
+      "Durban (15)",
+      "Sydney (14)",
+      "San Diego (14)",
+      "Denver (14)",
+      "Columbus (12)",
+      "Germany (12)",
+      "Atlanta (12)",
+      "Caracas (11)",
+      "Philadelphia (11)",
+      "Nellore (11)",
+      "Indore (10)",
+      "Sanand (10)",
+      "Visakhapatnam (9)",
+      "Rishikesh (9)",
+      "Jaipur (8)",
+      "Chandigarh (8)",
+      "Jagannātha Purī (8)",
+      "Mombasa (7)",
+      "Madras (7)",
+      "Fiji (7)",
+      "Hong Kong (6)",
+      "Berkeley (6)",
+      "Aligarh (6)",
+      "Hamburg (5)",
+      "Gainesville (4)",
+      "Pittsburgh (4)",
+      "Laguna Beach (4)",
+      "Tirupati (4)",
+      "Miami (4)",
+      "New Orleans (4)",
+      "Baltimore (3)",
+      "Glasgow (2)",
+      "Wardha (2)",
+      "Poona (2)",
+      "Kuala Lumpur (1)",
+      "Moscow (1)",
+      "Birnagar (1)",
+      "Mathura (1)",
+      "Kyoto (1)",
+      "Arlington (1)",
+      "Manila (1)",
+      "Navadvīpa (1)",
+      "Uppsala (1)",
+      "Bad Homburg (1)",
+      "Haridaspur (1)",
+      "Lautoka (1)",
+      "Wheeling (1)",
+      "Port Royal (1)",
+      "India (1)"
+     ]
+    }
+   },
+   "Class on": {
+    "chips": [
+     {
+      "label": "Bg.",
+      "count": 445,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "SB",
+      "count": 917,
+      "pressed": "false",
+      "disabled": false
+     },
+     {
+      "label": "Cc.",
+      "count": 126,
+      "pressed": "false",
+      "disabled": false
+     }
+    ],
+    "select": null
+   }
+  },
+  "rows": [
+   {
+    "i": 0,
+    "title": "Lecture CC Adi 03.87-88",
+    "href": "/lectures/660000_CC_ADI_03_87_NEW_YORK",
+    "text": "1966year onlyLecture CC Adi 03.87-88On Cc. Ādi 3.87New YorkClass13 min5 verses cited13 min · 2,682 words5 verses cited"
+   },
+   {
+    "i": 1,
+    "title": "Bhagavad-gītā Introduction",
+    "href": "/lectures/660219_BG_UNKNOWN_NEW_YORK",
+    "text": "19 Feb1966Bhagavad-gītā IntroductionNew YorkClass1 h 298 verses cited1 h 29 · 17,880 words8 verses cited"
+   },
+   {
+    "i": 2,
+    "title": "Lecture BG 02.07-11 - New York",
+    "href": "/lectures/660302_BG_2_7_NEW_YORK",
+    "text": "2 Mar1966Lecture BG 02.07-11 - New YorkOn Bg. 2.7Bg. 2.8Bg. 2.9+2New YorkClassQ&A38 min5 verses cited38 min · 7,536 words5 verses cited"
+   },
+   {
+    "i": 3,
+    "title": "Bhagavad-gītā 2.11",
+    "href": "/lectures/660304_BG_2_11_NEW_YORK",
+    "text": "4 Mar1966Bhagavad-gītā 2.11On Bg. 2.11New YorkClass17 min1 verses cited17 min · 3,438 words1 verse cited"
+   },
+   {
+    "i": 4,
+    "title": "Bhagavad-gītā 2.12",
+    "href": "/lectures/660307_BG_2_12_NEW_YORK",
+    "text": "7 Mar1966Bhagavad-gītā 2.12On Bg. 2.12New YorkClass26 min1 verses cited26 min · 5,101 words1 verse cited"
+   }
+  ],
+  "rowCount": 11,
+  "listHeight": 288836,
+  "empty": null,
+  "dupSwitch": {
+   "text": "Show duplicate recordings (149)",
+   "checked": "false",
+   "disabled": false
+  },
+  "body": 5303,
+  "scrollY": 0,
+  "docH": 290632
+ },
+ "catChips": [
+  [
+   "Class",
+   2202
+  ],
+  [
+   "Room conversation",
+   727
+  ],
+  [
+   "Morning walk",
+   515
+  ],
+  [
+   "Initiation",
+   95
+  ],
+  [
+   "Arrival address",
+   58
+  ],
+  [
+   "Interview",
+   51
+  ],
+  [
+   "Festival",
+   33
+  ],
+  [
+   "University talk",
+   23
+  ],
+  [
+   "Ceremony",
+   1
+  ]
+ ],
+ "byCatIndex": {
+  "regular_class": 2202,
+  "festival": 33,
+  "interview": 51,
+  "initiation": 95,
+  "morning_walk": 515,
+  "room_conversation": 727,
+  "university_talk": 23,
+  "arrival_address": 58,
+  "ceremony": 1
+ },
+ "chart": {
+  "leg": [
+   "Class2,202",
+   "Room conversation727",
+   "Morning walk515",
+   "Initiation95",
+   "Interview51",
+   "Other occasions115"
+  ],
+  "table": [
+   [
+    "1966",
+    "120",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "120"
+   ],
+   [
+    "1967",
+    "46",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "47"
+   ],
+   [
+    "1968",
+    "123",
+    "6",
+    "3",
+    "14",
+    "6",
+    "4",
+    "156"
+   ],
+   [
+    "1969",
+    "105",
+    "15",
+    "0",
+    "14",
+    "1",
+    "11",
+    "146"
+   ],
+   [
+    "1970",
+    "66",
+    "12",
+    "0",
+    "5",
+    "0",
+    "3",
+    "86"
+   ],
+   [
+    "1971",
+    "168",
+    "33",
+    "1",
+    "16",
+    "5",
+    "9",
+    "232"
+   ],
+   [
+    "1972",
+    "287",
+    "56",
+    "26",
+    "16",
+    "5",
+    "19",
+    "409"
+   ],
+   [
+    "1973",
+    "272",
+    "69",
+    "45",
+    "9",
+    "2",
+    "15",
+    "412"
+   ],
+   [
+    "1974",
+    "275",
+    "44",
+    "105",
+    "4",
+    "4",
+    "10",
+    "442"
+   ],
+   [
+    "1975",
+    "262",
+    "84",
+    "186",
+    "7",
+    "7",
+    "18",
+    "564"
+   ],
+   [
+    "1976",
+    "343",
+    "177",
+    "134",
+    "9",
+    "19",
+    "21",
+    "703"
+   ],
+   [
+    "1977",
+    "135",
+    "231",
+    "15",
+    "1",
+    "2",
+    "4",
+    "388"
+   ]
+  ],
+  "foot": [
+   "All years",
+   "2202",
+   "727",
+   "515",
+   "95",
+   "51",
+   "115",
+   "3705"
+  ],
+  "aria": "Talks per year, stacked by occasion: 3,705 talks from 1966 to 1977. The same numbers follow as a table.",
+  "bars": [
+   "1966: 120 talks. Class 120",
+   "1967: 47 talks. Class 46, Other occasions 1",
+   "1968: 156 talks. Class 123, Room conversation 6, Morning walk 3, Initiation 14, Interview 6, Other occasions 4",
+   "1969: 146 talks. Class 105, Room conversation 15, Initiation 14, Interview 1, Other occasions 11",
+   "1970: 86 talks. Class 66, Room conversation 12, Initiation 5, Other occasions 3",
+   "1971: 232 talks. Class 168, Room conversation 33, Morning walk 1, Initiation 16, Interview 5, Other occasions 9",
+   "1972: 409 talks. Class 287, Room conversation 56, Morning walk 26, Initiation 16, Interview 5, Other occasions 19",
+   "1973: 412 talks. Class 272, Room conversation 69, Morning walk 45, Initiation 9, Interview 2, Other occasions 15",
+   "1974: 442 talks. Class 275, Room conversation 44, Morning walk 105, Initiation 4, Interview 4, Other occasions 10",
+   "1975: 564 talks. Class 262, Room conversation 84, Morning walk 186, Initiation 7, Interview 7, Other occasions 18",
+   "1976: 703 talks. Class 343, Room conversation 177, Morning walk 134, Initiation 9, Interview 19, Other occasions 21",
+   "1977: 388 talks. Class 135, Room conversation 231, Morning walk 15, Initiation 1, Interview 2, Other occasions 4"
+  ],
+  "fills": [
+   "var(--c-lectures)",
+   "var(--faint)",
+   "var(--chart-1)",
+   "var(--chart-6)",
+   "var(--chart-2)",
+   "var(--chart-8)"
+  ],
+  "title": "When he spoke",
+  "sub": "Talks per year by occasion"
+ },
+ "backAfterFilter": "blank",
+ "verseOrderFirst": [
+  {
+   "i": 0,
+   "title": "Bhagavad-gītā Introduction",
+   "href": "/lectures/660219_BG_UNKNOWN_NEW_YORK",
+   "text": "19 Feb1966Bhagavad-gītā IntroductionNew YorkClass1 h 298 verses cited1 h 29 · 17,880 words8 verses cited"
+  },
+  {
+   "i": 1,
+   "title": "Purport to Bhajahū Re Mana",
+   "href": "/lectures/660330_CONV_NEW_YORK",
+   "text": "30 Mar1966Purport to Bhajahū Re ManaNew YorkClass11 min1 verses cited11 min · 2,146 words1 verse cited"
+  },
+  {
+   "i": 2,
+   "title": "Lecture",
+   "href": "/lectures/660822_CONV_NEW_YORK",
+   "text": "22 Aug1966LectureNew YorkClass2 min2 min · 321 wordsno verses cited"
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failed": []
+}

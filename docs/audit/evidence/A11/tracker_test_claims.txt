@@ -1,0 +1,192 @@
+## 1.1 [🟡] **Layered verse page** — Devanagari, IAST, word-for-word, translation and purport, each switchable. Modes: study, focus (text only), recitation (ślokas only, large type).
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `1.1-layers`, `1.1-modes`, `1.1-arrows` (desktop only), `9.3-permalinks`.
+   EXTENT-LEN: 1930
+
+## 1.2 [🟡] **Living word-for-word** — hover or tap a Sanskrit word to see its meaning and every other verse where it appears.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `1.2-word`.
+   EXTENT-LEN: 669
+
+## 1.3 [🟡] **Jump anywhere** — press a key, type `bg 2.13`, `sb 1.2.6`, a recipient's name or a date.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `1.3-jump`, `1.3-command`, `13.5-palette-song`.
+   EXTENT-LEN: 1091
+
+## 1.4 [🟡] **Chapter as one scroll** — minimap of verses at the side, position remembered.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `1.4-position`.
+   EXTENT-LEN: 1350
+
+## 1.5 [🟡] **Shareable verse cards** — image for any verse or purport paragraph, plus "copy with citation".
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `1.5-share` (desktop only).
+   EXTENT-LEN: 766
+
+## 1.6 [🟡] **Comfort** — light, dark and sepia themes, adjustable font size, full keyboard navigation.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `1.1-arrows` (desktop only), `1.3-command`, `1.6-display`.
+   EXTENT-LEN: 1470
+
+## 1.7 [🟡] **Keyboard shortcuts** (added) — one key for the common moves, with a help overlay.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `1.7-keys` (desktop only).
+   EXTENT-LEN: 1107
+
+## 2.1 [🟡] **Verse hub** — each verse lists every lecture, conversation, letter and book chapter that quotes it, linking to the exact segment.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `2.1-hub`.
+   EXTENT-LEN: 715
+
+## 2.2 [🟡] **Side-by-side lectures** — the same verse as spoken on in two places/years, in columns.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `2.2-compare`.
+   EXTENT-LEN: 469
+
+## 2.3 [🟡] **Context drawer** — click a quoted verse anywhere and it opens in a side panel.
+   TEST: (no 🧪 sentence in the extent cell)
+   EXTENT-LEN: 734
+
+## 3.1 [🟡] **Master timeline, 1947–1977** — zoomable, separate lanes for letters, classes, morning walks and conversations.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `3.1-timeline`.<br>**Talks / time / My Atlas pass (wave 4, 23:37; production build, Chromium, three themes, 1440 and 375 px, 0 console errors):** the year strip uses the shared selected look and works with Back; legends 12 px on phones.
+   EXTENT-LEN: 1057
+
+## 3.2 [🟡] **Dragging across a period filters the whole site.**
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `3.2-lens`.<br>**Speed pass, step (b) (wave 4, handed back 00:20; live in release 12):** the lens counts the way the lists count — the second file of a recording is left out, and talks or letters known only to their month or year count in every period that touches it (1974: 455 → 442 talks, as on the talks list; July 1974: 33 → 32); no number shows until it is exact (opening the lens loads the talk list if the page has not, ≈ 131 KiB gzip). On phones the readout is one 20 px line (it wrapped to 42 px), the year grid no longer jumps (it moved 16.4 px when pointing at a year), the Months switch sits in the footer (94×44 px) and the close button is 44 px; a multi-year preset reads "1973–1975" on hover (it read "Jan 1973"); the panel no longer scrolls into ≈ 770 px of empty space. The two behaviour-test notes on the lens (first tap on a phone, 455 vs 442) are gone in 4 of 4 phone runs.
+   EXTENT-LEN: 2895
+
+## 3.4 [🟡] **City pages** — e.g. Hyderabad with its talks and letters.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `3.4-place`.<br>**Talks / time / My Atlas pass (wave 4, 23:37; production build, Chromium, three themes, 1440 and 375 px, 0 console errors):** filter (diacritics optional), sort by letters, open a place; table headers and place-page links 44 px; map labels flip to the left near the right edge.
+   EXTENT-LEN: 1134
+
+## 3.5 [🟡] **A day in the life** — the morning walk, class, conversations and letters of any date.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `3.5-day`.<br>**Talks / time / My Atlas pass (wave 4, 23:37; production build, Chromium, three themes, 1440 and 375 px, 0 console errors):** day cards, their actions (44 px) and the next-day link.
+   EXTENT-LEN: 1007
+
+## 3.6 [🟡] **On this day** — the home page changes daily.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `3.6-today`.<br>**Talks / time / My Atlas pass (wave 4, 23:37; production build, Chromium, three themes, 1440 and 375 px, 0 console errors):** the date picker and its chart.
+   EXTENT-LEN: 795
+
+## 4.1 [🟡] **Person pages** — letters to a disciple merged with the conversations they spoke in, in date order.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `4.1-person`.<br>**Talks / time / My Atlas pass (wave 4, 23:37; production build, Chromium, three themes, 1440 and 375 px, 0 console errors):** list filter and person page; long names are truncated on the link itself; the screen-reader table has a fixed layout and a wrapping caption; rows 44 px on phones.
+   EXTENT-LEN: 1497
+
+## 4.2 [🟡] **Questions people asked Prabhupāda** — every audience question and its answer, browsable and searchable.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `4.2-qa`.<br>**Talks / time / My Atlas pass (wave 4, 23:37; production build, Chromium, three themes, 1440 and 375 px, 0 console errors):** More/Less (63 × 44 px on a phone), year, sort and Back.
+   EXTENT-LEN: 1428
+
+## 5.1 [🟡] **Sanskrit dictionary** — from all word-for-word pairs across 20,301 verses.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `1.2-word`, `5.1-dictionary`, `7.4-words`.
+   EXTENT-LEN: 996
+
+## 5.2 [🟡] **Śloka index** — find a verse by its first line.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `5.2-sloka`.
+   EXTENT-LEN: 589
+
+## 5.3 [🟡] **Forgiving search** — `krsna` finds `kṛṣṇa`; Devanagari input works too.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `5.3-forgiving`.
+   EXTENT-LEN: 1527
+
+## 6.1 [🟡] **Instant search** — results as you type, filters for collection, book, year, place and type.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `5.3-forgiving`, `6.1-search`.<br>**Speed pass, step (a) (wave 4, handed back 23:50; live in progress since releases 8–9, confirmed in release 10):** the search index starts loading with the search page itself (≈ 150–240 ms in, not ≈ 410), and a search the palette or the route already started is reused; first results on a calm machine `?q=surrender` 747 → 621 ms, `?q=krsna` 1,125 → 877 ms; a `?kind=` link on a first visit 3.6–6.3 s → 0.8–1.4 s; the footer no longer jumps (layout shift 0.28 → 0.0003). The kind tabs and year filters no longer show the whole archive's numbers while the counts of this search are worked out (they lagged 0.4–9 s; now placeholders, then the real counts in ≈ 50 ms) — behaviour-test defect 2 fixed.
+   EXTENT-LEN: 2475
+
+## 6.2 [🟡] **Serendipity** — daily verse, "surprise me".
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `6.2-surprise`.
+   EXTENT-LEN: 548
+
+## 6.3 [🟡] **Guided journeys** — e.g. "The first year in New York".
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `6.3-journey`.<br>**Talks / time / My Atlas pass (wave 4, 23:37; production build, Chromium, three themes, 1440 and 375 px, 0 console errors):** gallery → journey → start → mark and continue → next → the "Continue" card → tick a stop → reset, at 1440 and 375 px; primary buttons are the shared `btn btn-primary`; headings use the shared classes; chips, stop checkboxes and bar buttons 44 px.
+   EXTENT-LEN: 1574
+
+## 6.4 [🟡 🧪] **Meaning-based search.**
+   TEST: (no 🧪 sentence in the extent cell)
+   EXTENT-LEN: 2058
+
+## 7.1 [✅] **Corpus atlas** — one clickable picture of all items.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `7.1-atlas`.<br>**Talks / time / My Atlas pass (wave 4, 23:37; production build, Chromium, three themes, 1440 and 375 px, 0 console errors):** zoom in and out; navigation, segment switch, legend and ranked rows 44 px on phones.
+   EXTENT-LEN: 911
+
+## 7.2 [🟡] **Verse heat grids** — every BG, SB and CC verse shaded by how often it was quoted.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `7.2-heat` (desktop only).<br>**Talks / time / My Atlas pass (wave 4, 23:37; production build, Chromium, three themes, 1440 and 375 px, 0 console errors):** heat-strip rows 44 px on phones; treemap and weekday labels 11 px (chart text).
+   EXTENT-LEN: 858
+
+## 7.4 [🟡] **Sanskrit words** (added) — the most frequent words of the word-for-word, as a picture.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `7.4-words`.<br>**Talks / time / My Atlas pass (wave 4, 23:37; production build, Chromium, three themes, 1440 and 375 px, 0 console errors):** navigation and legend targets 44 px on phones.
+   EXTENT-LEN: 551
+
+## 8.1 [🟡] **Time tracking** — site works fully without login; counts only active time.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `8.1-time`.
+   EXTENT-LEN: 659
+
+## 8.2 [🟡] **Private dashboard** — today's minutes, daily heatmap, streaks, breakdown by book.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `8.2-dashboard`.<br>**Talks / time / My Atlas pass (wave 4, 23:37; production build, Chromium, three themes, 1440 and 375 px, 0 console errors):** filled with realistic test data (420 days, about 70 saved items): goal up/down, period switch, filters, note edit, remove and undo, show more, export and delete — desktop and 375 px, three themes; cards, figures and buttons use the shared pieces; an empty calendar day is visible in every theme. **Not checked:** signed-in sync (the test build has no database).
+   EXTENT-LEN: 1443
+
+## 8.4 [🟡] **Extras** — reading progress per book, bookmarks, highlights, private notes, continue where you left off, daily goal.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `8.2-dashboard`, `8.4-bookmark`.
+   EXTENT-LEN: 625
+
+## 8.5 [🟡] **Highlights and notes** (added) — mark any passage in one of four colours, add a note, find it again.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `8.5-highlight` (desktop only).
+   EXTENT-LEN: 1527
+
+## 9.1 [🟡] **Provenance** — authority badge, "view original JSON", checksum, source commit.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `9.1-source`.
+   EXTENT-LEN: 1674
+
+## 9.3 [🟡] **Citations** — permanent URLs for every verse, paragraph, lecture segment and letter.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `2.1-hub`, `9.3-permalinks`, `13.3-stanza`.
+   EXTENT-LEN: 702
+
+## 11.5 [🟡] **Talks** (added) — a list of all talks and a page per talk.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `3.2-lens`, `3.4-place`, `11.5-talks`.<br>**Talks / time / My Atlas pass (wave 4, 23:37; production build, Chromium, three themes, 1440 and 375 px, 0 console errors):** filters, year, text filter, Back/Forward restore the filters and the scroll position; `#S12` opens in view and j/k step through segments; find-in-talk works across a citation link (Enter next, Esc clears); a highlight drawn across a citation is saved and repainted after a reload; transcripts link their scripture references (0 visible asterisks on seven heavy talks; text work for the longest talk, 114k characters, 0.7 → 2.5 ms); header chips, segment copy button, verse chips, filter chips, place select, clear buttons and the duplicates switch 44 px on phones.<br>**Layout pass (talks builder, handed back 00:45; live in release 12):** talk pages no longer move while they load — they draw once the transcript and the talk index are both in (or 1.5 s after the transcript), with a full-height placeholder before; the Embed button no longer appears late. Layout shift on load (production build, 6 s, no scrolling): talk 660219 0.59 → 0.000 at 375 px and 0.93 → 0.000 at 1440; 701231, 680603, 770111 and a duplicate recording up to 0.83 / 1.01 → 0.000; `/lectures` 0.63 → 0.000 at 1440; a random 10 talks ≤ 0.0008. Back from a talk returns to the same place in the list
+   EXTENT-LEN: 3185
+
+## 11.6 [🟡] **Letters** (added) — a list of all letters and a page per letter.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `3.2-lens`, `3.4-place`, `11.6-letters`.<br>**Talks / time / My Atlas pass (wave 4, 23:37; production build, Chromium, three themes, 1440 and 375 px, 0 console errors):** calendar year → day → Back keeps the filters; A–Z; open a letter and Back; the A–Z strip, year/place/recipient pickers, clear button, pills, knowledge and source links and ranked rows 44 px on phones; the screen-reader calendar table has a fixed layout.<br>**Layout pass (talks builder, handed back 00:45; live in release 12):** letter pages no longer move while they load (the letter index used to change the chips after the page was drawn — "Cawnpore" → "Kanpur" in 1,254 letters — and move the letter 144 px); the side panel below "Verses cited" draws together once its data is in. Layout shift on load: the 1947 letter to Mahatma Gandhi 0.71 → 0.000 at 375 px and 0.77 → 0.000 at 1440; `/letters` 0.59–0.75 → 0.000; the five shortest letters and a random 13 ≤ 0.0008; `/people/satsvarupa` 0.43 → 0.000. ← → between letters keeps the full side panel. **Close in meaning (release 13):** 8 passages from other works at the end of the letter column (Gandhi letter: five letters of 1947–58, a verse, a talk, a book passage); with it, layout shift stays ≤ 0.0008 on the five shortest letters at both widths.
+   EXTENT-LEN: 2690
+
+## 11.7 [🟡] **Library and prose books** (added) — tables of contents for the verse books, and a reader for the prose books.
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `11.7-library`.
+   EXTENT-LEN: 705
+
+## 11.8 [🟡] **Home page and About** (added).
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `3.6-today`.<br>**Speed pass, step (b) (wave 4, handed back 00:20; live in release 12):** "On this day" and "Corpus pulse" load when the reader scrolls within 600 px of them (their placeholder keeps the "On this day" label): at first load the home page fetches 4 data requests, 29 KiB gzip, instead of 8 and 626 KiB, and 5 scripts (310 KiB) instead of 15 (355 KiB); first paint is unchanged (≈ 240–270 ms on a local server; 828 ms with the CPU slowed 4×). Design review E1 home items D4, D6, D10–D13, D16, D17 and D27 done; home tiles in the collection colours; the logo link is 44 px on phones.
+   EXTENT-LEN: 1657
+
+## 13.2 [🟡] **Browsing**
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `13.2-browse`.<br>**Speed pass, step (b) (wave 4, handed back 00:20; live in release 12):** the library, songbook and author pages use the shared page header, inputs and tabs; the heading reads "Songs of the ācāryas"; "Random song" and "Sing along" are primary buttons; selected options use the accent look; loading placeholders as tall as the window; the letter bar's buttons are 44×44 px. Not done (R12 on phones): the A–Z "By title" switch (32 px) and the mood chips (23 px).
+   EXTENT-LEN: 835
+
+## 13.3 [🟡] **Song page**
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `13.3-singalong`, `13.3-stanza`.<br>**Speed pass, step (b) (wave 4, handed back 00:20; live in release 12):** one provenance line above the lyrics and the full card after the last stanza, so the first stanza starts higher (y 1118 → 834 px at 375 px, 824 → 608 at 1440); the sing-along Close is a primary button; the songs tabs are 44 px on phones. Not done: the song toolbar's options (32 px) and "Word for word" (36 px) under 44 px, and the toolbar wraps to two rows at 375 px.
+   EXTENT-LEN: 1199
+
+## 13.5 [🟡] **Songs in search and in the jump palette**
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `13.5-palette-song`.
+   EXTENT-LEN: 1194
+
+## 14.2 [🟡] **Knowledge hub**
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `14.4-concept`.<br>**Knowledge pass (wave 4, finished 23:41; production build, Chromium, 1360 and 375 px, three themes, 0 console errors; smoke 99/99 desktop and 198/198 with phones on these addresses):** h1 "Knowledge hub"; new section "Across the years" with tiles for the Question atlas (live count 16,901) and Themes over time; summaries and links 44 px on phones.
+   EXTENT-LEN: 729
+
+## 14.4 [🟡] **Concept pages and subject-area pages**
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `14.4-concept`.<br>**Knowledge pass (wave 4, finished 23:41; production build, Chromium, 1360 and 375 px, three themes, 0 console errors; smoke 99/99 desktop and 198/198 with phones on these addresses):** chips and links 44 px on phones; relation-wheel labels 12 px on phones; the concept page says that summaries are not quotations.
+   EXTENT-LEN: 1200
+
+## 14.5 [🟡] **Six catalogues**
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `14.5-catalogue`.<br>**Knowledge pass (wave 4, finished 23:41; production build, Chromium, 1360 and 375 px, three themes, 0 console errors; smoke 99/99 desktop and 198/198 with phones on these addresses):** at 375 px (dark, sepia): text filter, kind facet, open a source and Back (filters come back from the address), "Clear filters" from the keyboard, "Surprise me" → `?pick=` and the `?pick=` deep link in a fresh tab (the item and its 8 source links); fixed: "Clear filters" was partly undone by a delayed search-box write. Browse h1 "Catalogues"; questions tile "Questions the teachings answer". **Open:** on phones the filters take four one-row strips (≈ 250 px) before the first card — a single "Filters" sheet would be better.
+   EXTENT-LEN: 1585
+
+## 14.9 [🟡] **Notice on every screen**
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `14.4-concept`, `14.5-catalogue`, `14.10-asked`.<br>**Knowledge pass (wave 4, finished 23:41; production build, Chromium, 1360 and 375 px, three themes, 0 console errors; smoke 99/99 desktop and 198/198 with phones on these addresses):** every knowledge page and the coverage pages carry the AI notice only through `<KgNotice/>`.
+   EXTENT-LEN: 647
+
+## 14.10 [🟡] **Question atlas** (added)
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `14.10-asked`.
+   EXTENT-LEN: 2353
+
+## 15.3 [✅] **Coverage pages**
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `15.3-coverage`.<br>**Knowledge pass (wave 4, finished 23:41; production build, Chromium, 1360 and 375 px, three themes, 0 console errors; smoke 99/99 desktop and 198/198 with phones on these addresses):** h1 = menu name "Extraction coverage"; plain words, operator terms only in a closed "Technical details" section with one-line explanations; gap figures instead of 700 green cells; the list has filters with counts, "Reset filters", "Waiting first", months in words, Read and File links; deep links `#list`, `#maintainers`, `?st=`, `?q=`, `?g=`, Back/Forward (fixed: Forward landed 280 px past `#list`); numbers checked against the coverage tables (32,705 texts; 31,095 with a file; 1,591 waiting — 44 letters, 1,547 songs; 19 songs not planned); fixed: sideways overflow at 375 px on the talks list. Four more coverage addresses in the smoke test (verses, letters, songs lists; a letter's and a song's stage 4 page).
+   EXTENT-LEN: 2433
+
+## 15.4 [🟡] **Stage 4 file page**
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `15.5-marker`.<br>**Knowledge pass (wave 4, finished 23:41; production build, Chromium, 1360 and 375 px, three themes, 0 console errors; smoke 99/99 desktop and 198/198 with phones on these addresses):** verse, talk, letter, book chapter and song pages, an unknown id ("No talk with this id") and an unknown address; one primary button "Read the …"; wide page; JSON colours from the chart palette; fixed: the page of a song with no planned file said a file "is made" from it.
+   EXTENT-LEN: 1523
+
+## 15.5 [🟡] **Stage 4 markers on reading pages**
+   TEST: 🧪 **Behaviour test passes** (`scripts/qa/flows.mjs`, 23:29, production build, Chromium; desktop and phone unless marked; a stage of every release since 23:4x): `15.5-marker`.<br>**Knowledge pass (wave 4, finished 23:41; production build, Chromium, 1360 and 375 px, three themes, 0 console errors; smoke 99/99 desktop and 198/198 with phones on these addresses):** **done — one quiet line from the real index** on verse, talk, letter, prose-chapter and song pages: "Knowledge file: extracted · 21 concepts · File and status →" or "… not extracted yet · Status →"; talks and chapters with several parts say "Knowledge files … N parts"; checked in three themes at 1360 and 375 px against `public/index/stage4`.
+   EXTENT-LEN: 2053
+
