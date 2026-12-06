@@ -1,34 +1,18 @@
 /**
- * The public face of the locked site: what a visitor sees before signing in. Nothing here reads the corpus —
- * the figures are fixed (LANDING_FIGURES), so not a single data request leaves the browser before approval.
- * <SignInPanel/> is shared with /login.
+ * The public face of the locked site: what a visitor sees before signing in. By the owner's decision (6 Dec 2026)
+ * it tells a visitor nothing about what is inside — no description, no figures, no list of what members find: only
+ * the name, the sign-in card and how access is given. Members see all of that once they are let in (the home page).
+ * Keep it that way, and keep the public page head just as plain (lovable/overlay/src/routes/__root.tsx, index.tsx,
+ * index.html, public/manifest.webmanifest). Nothing here reads the corpus: not a single data request leaves the
+ * browser before approval. <SignInPanel/> is shared with /login.
  */
 import { useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
-import { BookOpen, Bookmark, Globe2, Lock, Mail, Mic, Moon, ScrollText, Search, ShieldCheck, Sun, type LucideIcon } from "lucide-react";
+import { Lock, Mail, Moon, ScrollText, ShieldCheck, Sun } from "lucide-react";
 import { BrandMark } from "@/components/shell/Brand";
 import { THEME_ORDER } from "@/components/shell/theme";
 import { cn } from "@/lib/cn";
 import { usePrefs, type Theme } from "@/lib/store";
 import { googleSignIn, sendSignInLink, signInLinkError, signInWithGoogle } from "./access";
-
-/** Headline figures of the corpus (index manifest of 5 Dec 2026). Fixed on purpose: see the note above. */
-export const LANDING_FIGURES: { value: string; label: string; dot: string }[] = [
-  { value: "20,301", label: "Verses", dot: "bg-verses" },
-  { value: "3,854", label: "Talks", dot: "bg-lectures" },
-  { value: "6,582", label: "Letters", dot: "bg-letters" },
-  { value: "402", label: "Book chapters", dot: "bg-books" },
-  { value: "19.3M", label: "Words", dot: "bg-convo" },
-  { value: "1947–77", label: "Thirty years", dot: "bg-accent" },
-];
-
-const INSIDE: { icon: LucideIcon; title: string; text: string; tone: string }[] = [
-  { icon: BookOpen, title: "The books, verse by verse", text: "Bhagavad-gītā, Śrīmad-Bhāgavatam, Caitanya-caritāmṛta and more — Devanāgarī, word-for-word meanings, translation and purport side by side.", tone: "text-verses" },
-  { icon: Mic, title: "Talks and conversations", text: "Lectures, morning walks and room conversations, arranged by date, place and subject.", tone: "text-lectures" },
-  { icon: Mail, title: "Letters", text: "Three decades of correspondence, by recipient and by day.", tone: "text-letters" },
-  { icon: Search, title: "One search for everything", text: "Search verses, talks, letters and books together — or jump straight to a reference.", tone: "text-books" },
-  { icon: Globe2, title: "Time and place", text: "A timeline, a globe and day-by-day pages that follow the journey from 1947 to 1977.", tone: "text-convo" },
-  { icon: Bookmark, title: "Your own study", text: "Reading time, bookmarks, notes and highlights, kept in step across your devices.", tone: "text-accent" },
-];
 
 const STEPS: { title: string; text: string }[] = [
   { title: "Sign in", text: `${googleSignIn ? "With Google, or with" : "With"} a link sent to your email. There is no password to remember.` },
@@ -139,7 +123,7 @@ export function SignInPanel({ title = "Sign in", lede, className }: { title?: st
 
       <p className="mt-5 flex items-start gap-2 border-t border-line pt-4 text-xs text-muted">
         <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
-        <span>We keep your email address and whether you have been approved. Your reading time, bookmarks and notes can be read only by you.</span>
+        <span>We keep your email address and whether you have been approved.</span>
       </p>
     </div>
   );
@@ -169,6 +153,8 @@ export function Landing() {
         </div>
       </header>
 
+      {/* Two columns from lg: the name and "How you get in" on the left, the sign-in card beside them (spanning both
+          rows). Below lg, one column in reading order: name, sign-in, how you get in. */}
       <main className="mx-auto grid grid-cols-1 max-w-6xl gap-x-14 gap-y-10 px-4 pb-16 pt-6 sm:px-6 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:pt-16">
         <section className="min-w-0 lg:col-start-1 lg:row-start-1">
           <div style={rise(0)} className="rise-in inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted backdrop-blur sm:text-xs">
@@ -177,54 +163,24 @@ export function Landing() {
           <h1 style={rise(0.05)} className="rise-in mt-6 bg-gradient-to-br from-ink via-ink to-accent bg-clip-text font-display text-6xl font-semibold leading-[0.95] tracking-tight text-transparent sm:text-7xl lg:text-8xl">
             Vāṇī Atlas
           </h1>
-          <p style={rise(0.12)} className="rise-in mt-6 max-w-2xl text-balance font-serif text-xl leading-relaxed text-muted sm:text-2xl">
-            Every verse, lecture, conversation and letter of <span className="whitespace-nowrap text-ink">Śrīla Prabhupāda</span> — connected.
-          </p>
-          <p style={rise(0.18)} className="rise-in mt-4 max-w-xl text-pretty text-muted">
-            A place to read, search and study the whole body of teaching. It is open to members only: sign in, and an administrator lets you in.
-          </p>
         </section>
 
-        <aside style={rise(0.2)} id="sign-in" aria-label="Sign in" className="rise-in min-w-0 scroll-mt-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <aside style={rise(0.12)} id="sign-in" aria-label="Sign in" className="rise-in min-w-0 scroll-mt-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <SignInPanel title="Sign in or ask for access" className="lg:sticky lg:top-6" />
         </aside>
 
-        <section style={rise(0.26)} aria-label="The corpus in numbers" className="rise-in min-w-0 lg:col-start-1 lg:row-start-2">
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
-            {LANDING_FIGURES.map((f) => (
-              <div key={f.label} className="flex flex-col">
-                <dd className="font-display text-3xl font-semibold tabular-nums text-ink sm:text-4xl">{f.value}</dd>
-                <dt className="mt-1 flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted"><span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", f.dot)} />{f.label}</dt>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <section aria-labelledby="landing-inside" className="min-w-0 lg:col-span-2">
-          <div className="eyebrow">Inside</div>
-          <h2 id="landing-inside" className="mt-1 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">What members find here</h2>
-          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {INSIDE.map((f) => (
-              <li key={f.title} className="card flex gap-3.5 p-4">
-                <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-raised", f.tone)}><f.icon aria-hidden className="size-5" /></span>
-                <span className="min-w-0">
-                  <span className="block font-display text-lg font-semibold leading-snug text-ink">{f.title}</span>
-                  <span className="mt-1 block text-sm text-muted">{f.text}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="landing-how" className="min-w-0 lg:col-span-2">
+        <section style={rise(0.18)} aria-labelledby="landing-how" className="rise-in min-w-0 lg:col-start-1 lg:row-start-2">
           <div className="eyebrow">Access</div>
           <h2 id="landing-how" className="mt-1 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">How you get in</h2>
-          <ol className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {/* phones and wide screens: one step per row, number beside the words; tablets: three cards side by side */}
+          <ol className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="card p-4">
-                <span aria-hidden className="grid size-8 place-items-center rounded-full bg-accent-soft font-display text-base font-semibold text-accent">{i + 1}</span>
-                <span className="mt-3 block font-display text-lg font-semibold text-ink">{s.title}</span>
-                <span className="mt-1 block text-sm text-muted">{s.text}</span>
+              <li key={s.title} className="card flex items-start gap-4 p-4 sm:block lg:flex">
+                <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft font-display text-base font-semibold text-accent">{i + 1}</span>
+                <span className="block min-w-0">
+                  <span className="block font-display text-lg font-semibold text-ink sm:mt-3 lg:mt-0">{s.title}</span>
+                  <span className="mt-1 block text-sm text-muted">{s.text}</span>
+                </span>
               </li>
             ))}
           </ol>
@@ -233,7 +189,7 @@ export function Landing() {
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-6 text-sm text-faint sm:px-6">
-          <span>Vāṇī Atlas — The Prabhupāda Corpus</span>
+          <span>Vāṇī Atlas</span>
           <span>Access is given by the administrators of this library.</span>
         </div>
       </footer>

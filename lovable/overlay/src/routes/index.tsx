@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { VaniHost } from "../vani/VaniHost";
 
-const TITLE = "Vāṇī Atlas — The Prabhupāda Corpus";
-const DESCRIPTION =
-  "The complete teachings of Śrīla Prabhupāda — books, lectures, conversations and letters — connected, searchable and visualised.";
+// As plain as the root head (see __root.tsx): a visitor learns nothing about what is inside before being let in.
+const TITLE = "Vāṇī Atlas";
+const DESCRIPTION = "A private library, by invitation.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).

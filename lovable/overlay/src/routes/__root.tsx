@@ -12,9 +12,11 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
-const SITE_TITLE = "Vāṇī Atlas — The Prabhupāda Corpus";
-const SITE_DESCRIPTION =
-  "The complete teachings of Śrīla Prabhupāda — books, lectures, conversations and letters — connected, searchable and visualised.";
+// Plain on purpose: anyone can read a page's head without signing in, and link previews (chat apps, search results)
+// show it. By the owner's decision (6 Dec 2026) it says nothing about what is inside the library; members see that
+// once they are let in. Keep index.tsx, kcke_corpus/index.html and public/manifest.webmanifest the same.
+const SITE_TITLE = "Vāṇī Atlas";
+const SITE_DESCRIPTION = "A private library, by invitation.";
 
 // Runs before the stylesheet paints (mirrors the inline script in kcke_corpus/index.html):
 //  1. puts the reader's saved theme on <html> so a light / sepia reader never sees a dark flash on a hard load, and

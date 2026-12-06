@@ -6,7 +6,8 @@
  * What it does in <clone>:
  *   1. copies the app source      src/lib, src/components, src/features, src/App.tsx, src/vite-env.d.ts, src/index.css
  *                                 (index.css loses its own `@import "tailwindcss";` line — src/styles.css imports Tailwind)
- *   2. copies small public assets everything in public/ EXCEPT corpus/ index/ kg/ pagefind/ (data is proxied) and _redirects
+ *   2. copies small public assets everything in public/ EXCEPT corpus/ index/ kg/ pagefind/ (data is proxied), og/ (link-
+ *                                 preview pictures that name what is inside: the locked site shows none) and _redirects
  *   3. installs lovable/overlay/** (TanStack routes, data proxy, router options, styles entry, .env.example) and
  *      records in src/vani/data-ref.ts the newest PUSHED commit that changed a data folder, so the release reads exactly
  *      the data it was synced with (--no-pin leaves it following the branch; --data-ref <40-hex commit> names one)
@@ -40,6 +41,13 @@ const MANIFEST = ".vani-overlay.json";
 const DATA_DIRS = ["corpus", "index", "kg", "pagefind"];
 /** public/ files that make no sense on Lovable (Netlify-style SPA fallback: TanStack Start answers every path). */
 const PUBLIC_SKIP = new Set(["_redirects"]);
+/**
+ * public/ folders the locked site must not serve: og/ holds the link-preview pictures of an open build, and they name
+ * what is inside (the books, "the complete teachings …"). By the owner's decision (6 Dec 2026) a visitor learns nothing
+ * about the inside before being let in, and the published site links to none of them. An earlier run's copies are
+ * removed (step 6).
+ */
+const PUBLIC_SKIP_DIRS = new Set(["og"]);
 const PUBLIC_MAX_BYTES = 5 * 1024 * 1024;
 /** A top-level public/ folder beyond these limits is data, not an asset folder: it is skipped (and reported). */
 const PUBLIC_DIR_MAX_FILES = 200;
@@ -116,7 +124,7 @@ const skippedPublic = [];
   const byTop = new Map();
   for (const rel of walk(path.join(SRC, "public"))) {
     const top = rel.split("/")[0];
-    if (isData(top) || top.startsWith(".") || /\.(tmp|bak|old)$/.test(top) || PUBLIC_SKIP.has(rel)) continue;
+    if (isData(top) || top.startsWith(".") || /\.(tmp|bak|old)$/.test(top) || PUBLIC_SKIP.has(rel) || PUBLIC_SKIP_DIRS.has(top)) continue;
     const abs = path.join(SRC, "public", rel);
     let size = 0;
     try { size = fs.statSync(abs).size; } catch { continue; } // vanished while we were looking: the tree is being edited
