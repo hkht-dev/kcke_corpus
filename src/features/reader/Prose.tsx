@@ -16,6 +16,7 @@ import { ErrorState, Page, PageHeader, Stat, compact, nf } from "@/components/ui
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { Inline } from "@/components/RichText";
 import { isWidgetTarget } from "@/features/shell/dom";
+import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
 import { arrival, keepPlace, markShown } from "@/features/lectures/position";
 import { CloseInMeaning } from "@/features/sem";
 import { AuthorityBadge, btn, HeatBar, NavArrow, Ornament, PrevNext, SourceLink } from "./bits";
@@ -28,6 +29,8 @@ import {
 } from "./proseText";
 
 type Entry = ProseBook["chapters"][number];
+/** The keys the handler in ChapterView adds, for the "?" list of shortcuts ("On this page"). */
+const PAGE_KEYS: PageKey[] = [{ keys: ["←"], label: "Previous chapter" }, { keys: ["→"], label: "Next chapter" }];
 /** What there is to read in a book: its files without those that hold only a heading (./proseText: headingOnly). */
 const readable = (book: ProseBook): Entry[] => book.chapters.filter((c) => !headingOnly(c.title, c.wc));
 /** Long chapters are stored in parts (KRSNA_CH86_P1 … P5): which part this is, of how many. */
@@ -80,7 +83,7 @@ export function ProseLibrary() {
   const recent = useMemo(() => recentPlaces(books), [books]);
   return (
     <Page>
-      <PageHeader crumbs={[{ label: "Home", to: to.home() }, { label: "Books" }]} eyebrow="The prose books" title="Books"
+      <PageHeader eyebrow="The prose books" title="Books"
         lede={books.length ? <><span className={num}>{books.length}</span> books, <span className={num}>{nf(all.chapters)}</span> chapters and <span className={num}>{compact(total)}</span> words of prose — alongside the <Link to={to.library()} className="text-accent underline decoration-accent/40 underline-offset-4">verse-by-verse scriptures</Link>.</> : undefined} />
       {recent.length > 0 && (
         <div className="mb-8 flex flex-wrap items-center gap-2">
@@ -459,6 +462,7 @@ function ChapterView({ code, stem, book, entry, pending }: { code: string; stem:
      from a ref that is brought up to date before the browser paints. ---- */
   const turn = useRef({ prev: prev?.href, next: next?.href });
   useLayoutEffect(() => { turn.current = { prev: prev?.href, next: next?.href }; });
+  usePageKeys(PAGE_KEYS);
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || isTyping(e)) return;      // with Shift the arrows mark text
@@ -546,7 +550,7 @@ function ChapterView({ code, stem, book, entry, pending }: { code: string; stem:
         <Stage4Card kind="b" id={stem} className="mt-6" />
         <Ornament className="mt-12" />
         <PrevNext prev={prev} next={next} pending={pending} className="no-print" />
-        {book && at >= 0 && <p className="no-print mt-4 text-center text-xs tabular-nums text-faint">{at + 1} of {list.length} in <Link to={to.proseBook(code)} className="hover:text-accent">{book.title}</Link></p>}
+        {book && at >= 0 && <p className="no-print mt-4 text-center text-xs tabular-nums text-faint">{at + 1} of {list.length} in <Link to={to.proseBook(code)} className="touch-target hover:text-accent">{book.title}</Link></p>}
         {/* passages from other works closest in wording (search by meaning); loads only near the window, hides itself when it has nothing */}
         <CloseInMeaning key={`m-${stem}`} kind="book" id={stem} className="no-print mt-12" />
       </motion.article>

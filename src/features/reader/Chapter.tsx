@@ -9,7 +9,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ArrowUpRight, BookOpen, ChevronDown, ChevronsDownUp, ChevronsUpDown, List, Loader2, RotateCcw } from "lucide-react";
 import { useBooks, useVerse, useVerseChapter } from "@/lib/data";
 import type { VerseStub } from "@/lib/types";
-import { BOOK_TITLES, divisionKey, divisionLabel, to, unwiki, verseBook } from "@/lib/refs";
+import { BOOK_TITLES, divisionKey, divisionLabel, fold, to, unwiki, verseBook } from "@/lib/refs";
 import { usePrefs, useUi } from "@/lib/store";
 import { ErrorState, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
@@ -31,12 +31,23 @@ const PAGE_KEYS: PageKey[] = [
 ];
 const scaled =(rem: number) => `calc(${rem}rem * var(--reading-scale, 1))`;
 
-/** The address of a chapter is /read/<its own book>/<its key>, in capitals — as a verse's address is put right
- *  (/verse/bg_2_13 → /verse/BG_2_13). Another book's code or another letter case is sent on to it. */
+/** A chapter key written in the form of the chapter files: capitals, the chapter of a canto or līlā in two digits
+ *  ("sb_1_2" → SB_1_02, "cc_ādi_7" → CC_ADI_07, "bg_02" → BG_2). Anything else is only put in capitals. */
+function chapterKey(k: string): string {
+  const p = fold(k).toUpperCase().split("_");
+  const n = (s: string | undefined) => (s && /^\d{1,3}$/.test(s) ? String(parseInt(s, 10)) : null);
+  if (p[0] === "BG" && p.length === 2 && n(p[1])) return `BG_${n(p[1])}`;
+  if (p[0] === "SB" && p.length === 3 && n(p[1]) && n(p[2])) return `SB_${n(p[1])}_${n(p[2])!.padStart(2, "0")}`;
+  if (p[0] === "CC" && p.length === 3 && /^(ADI|MADHYA|ANTYA)$/.test(p[1]) && n(p[2])) return `CC_${p[1]}_${n(p[2])!.padStart(2, "0")}`;
+  return k.toUpperCase();
+}
+
+/** The address of a chapter is /read/<its own book>/<its key>, in the form of its file — as a verse's address is put
+ *  right (/verse/bg_2_13 → /verse/BG_2_13). Another book's code, another letter case or "SB_1_2" is sent on to it. */
 export default function Chapter() {
   const { divKey = "", book: bookParam = "" } = useParams();
   const loc = useLocation();
-  const key = divKey.toUpperCase();
+  const key = chapterKey(divKey);
   const own = verseBook(key);
   if (BOOK_TITLES[own] && (key !== divKey || bookParam !== own)) return <Navigate replace to={to.chapter(key) + loc.search + loc.hash} />;
   return <ChapterView key={divKey} divKey={divKey} book={BOOK_TITLES[own] ? own : bookParam} />;
@@ -231,6 +242,8 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
           <span className="tabular-nums">{nf(verseCount)}</span> {verseCount === 1 ? "verse" : "verses"}
           {verseCount !== verses.length && <>, some translated together</>}
           {totalCites > 0 && <> · cited <span className="tabular-nums">{nf(totalCites)}</span> times elsewhere in the corpus</>}
+          {/* no title in the source but another chapter's (scripts/overrides/chapter_titles.json): what its closing line says */}
+          {ch.describes && <span className="mt-1 block max-w-2xl">The source gives this chapter no title of its own. Its closing line says that it describes {ch.describes}.</span>}
         </>}
         actions={<span className="no-print contents">
           <NavArrow dir="prev" href={prev?.href} label={prev ? `Previous: ${prev.label}` : "Previous chapter"} />

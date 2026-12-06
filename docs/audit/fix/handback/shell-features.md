@@ -9,7 +9,8 @@ Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/shell-features`. Ports 5356
   `Shortcuts.tsx`; keep it).
 
 ## Done (marked)
-(none yet)
+- Time lens (`TimeLens.tsx`), all `fixed`, checked on a snapshot build with Playwright (desktop 1440×900 and a 375×812
+  touch phone): A3a-02, A3a-07, A3a-09, A3a-10, A3a-11, A3a-22, A3a-33, A9d-17, A13-16.
 
 ## Plan (file → findings)
 - `src/features/shell/Shortcuts.tsx` — A9b-07 (off switch, persisted `vani-shortcuts`; a document-level guard keeps
@@ -29,8 +30,11 @@ Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/shell-features`. Ports 5356
   new `pageKeys.ts`, `title.ts` (O-02, A9b-08), `RouteError.tsx` (A9a-17, A9a-18), `TimeLens.tsx` (A3a-02, A3a-07,
   A3a-09, A3a-10, A3a-11, A3a-22, A3a-33, A9d-17, A13-16).
 - Foreign file edited: `src/features/reader/VersePage.tsx` (page keys listed for "?"; 2 small edits).
-- Now: page keys in Chapter, LecturePage, LetterPage, DayPage, Prose, SearchPage, SemPage; the switch in DisplayMenu;
-  then type check, build, browser probes, marks.
+- Page keys added (small edits) in Chapter, LecturePage, LetterPage, DayPage, Prose, SearchPage, SemPage; the switch
+  in `components/shell/DisplayMenu.tsx` ("Keyboard").
+- Builds: the tree did not build (others' half-written `me/sync.ts` claimDevice, `search/pagefind.ts` firstOfKind), so
+  checks run on a copy in the scratch folder with stubs for those two exports (scratch `snapbuild.sh`).
+- Now: shortcuts probe (A9b-07, A4a-06/18/20/25/29), focus probe (A9b-08), offline/error probe (A9a-17/18).
 
 ## Left
 - All 22 findings.

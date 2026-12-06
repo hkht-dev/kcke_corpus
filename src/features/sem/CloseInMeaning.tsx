@@ -1,8 +1,8 @@
 /**
  * "Close in meaning" — a quiet rail of 6–8 passages from other works whose wording is closest to this one's (the
  * neighbour files of /index/sem: tf-idf over word stems, best passage per work, at least one other collection when one
- * is reasonably close). It loads nothing until it comes near the window; then one small rail file (rail/**, 10–50 kB,
- * a few kB compressed) that holds these passages with their names — or, for one segment or another number of
+ * is reasonably close). It loads nothing until it comes near the window; then one small rail file (rail/**: median 18 kB,
+ * at most 89 kB; 7 and 26 kB compressed) that holds these passages with their names — or, for one segment or another number of
  * passages, the manifest, labels.json and one neighbour file. A text with nothing to compare (a talk without a
  * transcript, the title page of a book) has no passages, and the rail stays away. Mounted at the end of verse pages
  * (reader/VersePage.tsx), prose chapters (reader/Prose.tsx), talks (lectures/LecturePage.tsx) and letters

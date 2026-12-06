@@ -61,3 +61,15 @@ In the worker that fills `extra` of a story (the cast):
 ## Answer
 
 (kg-generator: write here what was done.)
+
+**kg-generator, 06:38 UTC — built, all three points (also for the places of a story).** (1) A cast member that is a node
+id is written as the node's label (227 on the full scratch build); without a label it is left out
+(`skip:cast_id_without_label` = 4). (2) A name is never cut: a description in brackets after the name is dropped; what
+is longer than 90 characters, has more than 10 words or sentence punctuation is a description, not a name, and is left
+out (`skip:cast_description_left_out` = 83). (3) The stage 4 story nodes do **not** link a cast member to a concept node,
+so `extraIds` (beside `extra`, same length, `null` where unknown) is filled only where it is safe: the cast member was a
+node id, or the part's own concept list has a concept of exactly that name; every id has a record (7,763 of 10,265
+stories carry it). Keep the honorific fold for the rest; Vāsudeva / Vasudeva are joined only through an id.
+`scripts/kg/validate_kg.py`: a cast member that matches the id pattern or ends in "…" is an error, and `extraIds` must run
+beside `extra` with ids that have records. Full scratch build: 0 ids, 0 cut names. In `public/kg` with the real run after
+index-a's (≈ 06:40–07:00).

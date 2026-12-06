@@ -26,6 +26,7 @@ import { kgTo } from "@/lib/kg";
 import { inLens, usePrefs, useTimeLens, useUi, type Theme } from "@/lib/store";
 import type { LectureStub, LetterStub, Manifest, ProseBook, VerseChapter, VerseToc } from "@/lib/types";
 import { activeNav, NAV_GROUPS } from "@/components/shell/nav";
+import { useAppleKeys } from "@/components/shell/keys";
 import { cn } from "@/lib/cn";
 import { isTypingTarget, isWidgetTarget, prefersReducedMotion, trapTab } from "./dom";
 import { usePageKeyLists } from "./pageKeys";
@@ -101,6 +102,7 @@ const isCharacterSequence = (seq: readonly string[]) => seq.every((k) => k.lengt
 export function ShortcutsSwitch({ className, note = true }: { className?: string; note?: boolean }) {
   const on = useShortcutPrefs((s) => s.singleKeys), set = useShortcutPrefs((s) => s.setSingleKeys);
   const noteId = useId();
+  const palette = useAppleKeys() ? "⌘K" : "Ctrl K";
   return (
     <div className={className}>
       <button type="button" role="switch" aria-checked={on} aria-describedby={note ? noteId : undefined} onClick={() => set(!on)}
@@ -115,7 +117,7 @@ export function ShortcutsSwitch({ className, note = true }: { className?: string
       </button>
       {note && (
         <p id={noteId} className="mt-0.5 text-xs leading-snug text-faint">
-          {on ? "Keys such as t, r, j, / and ? work anywhere outside a text field." : "Letters and signs do nothing outside a text field. Esc, the arrow keys and ⌘K still work."}
+          {on ? "Keys such as t, r, j, / and ? work anywhere outside a text field." : `Letters and signs do nothing outside a text field. Esc, the arrow keys and ${palette} still work.`}
         </p>
       )}
     </div>

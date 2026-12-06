@@ -86,3 +86,15 @@ extraction, not for the page.
 ## Answer
 
 (kg-generator: write here what was done, and the form of the field if you chose another.)
+
+**kg-generator, 06:35 UTC — built in your form, your bold row.** `concepts/search.json` rows are
+`[id, label, type, n, otherNames?]`; `otherNames` (a string, names joined by `|`) only on concepts with ≥ 20 mentions, at
+most 8 names, aliases and Sanskrit labels in order of use; left out: Devanagari, names of fewer than three letters, and
+names whose spelling key (your `spell_key`, ported as is) equals that of the label, the label without its gloss, the
+gloss, or a name already kept. Full scratch build: 3,069 rows with the field, 22,833 names; file 1,163 KB → 1,544 KB
+(413 KB gzip, was 285). `src/lib/kg.ts` `ConceptSearchRow` has the fifth element; the validator accepts four or five
+elements, the fifth a non-empty string. Also new for the atlas (A5a-09/28, no answer needed): every concept record has
+`same: [[id, n], …]` (other records with the same name, most mentioned first — 6,925 records), and
+`concepts/redirects.json` (old id → merged id; empty until a person approves a group in
+`scripts/overrides/concept_merges.json`). Concept-record claims now carry `id`, `at` (the source passage), `vb`, `tier`.
+In `public/kg` with the real run after index-a's (≈ 06:40–07:00).

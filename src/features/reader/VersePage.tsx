@@ -8,19 +8,19 @@ import { useCiteCounts, useVerse, useVerseChapter } from "@/lib/data";
 import type { RawVerse } from "@/lib/types";
 import { BOOK_TITLES, divisionKey, divisionLabel, rawPath, to, unwiki, verseBook } from "@/lib/refs";
 import { usePrefs, useUi } from "@/lib/store";
-import { ErrorState, Page, PageHeader, isNotFound, nf } from "@/components/ui";
+import { ErrorState, Page, PageHeader, isNotFound } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
 import { AuthorityBadge, BodySkeleton, btn, CopyButton, iconBtn, MenuButton, menuItem, NavArrow, Ornament, PrevNext, Segmented, SizeControl, SourceLink, TextSkeleton } from "./bits";
-import { authorityOf, canonicalId, editionOf, fullLabel, isBengali, isTyping, longLabel, shortLabel, stemKnown, translatorOf, useDocTitle, useReaderMode, useResolvedVerse, verseQuery, VerseNotFound, type ReadMode } from "./lib";
-import { scriptOfBook, useReadingFonts } from "./skeleton";
+import { authorityOf, canonicalId, editionOf, fullLabel, isBengali, isTyping, isVerseStem, longLabel, shortLabel, stemKnown, textLabel, translatorOf, useDocTitle, useReaderMode, useResolvedVerse, verseQuery, VerseNotFound, type ReadMode } from "./lib";
+import { PAGE_FILL, scriptOfBook, useReadingFonts } from "./skeleton";
 import { VerseLayers, type Layers } from "./VerseLayers";
-import { VerseHub } from "./VerseHub";
+import { CitedFigure, VerseHub } from "./VerseHub";
 import { ShareCard } from "./ShareCard";
 import { EmbedButton, KnowledgeSlot, RelatedVerses, Stage4Card } from "./Guarded";
 import { CloseInMeaning } from "@/features/sem";
 import { VerseInSongs } from "@/features/songs/VerseInSongs";
-import { isWidgetTarget } from "@/features/shell/dom";
+import { isWidgetTarget, trapTab } from "@/features/shell/dom";
 import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
 
 /** The keys the handler below adds, for the "?" list of shortcuts ("On this page"). */
@@ -54,7 +54,9 @@ function Verse({ id }: { id: string }) {
   const qc = useQueryClient();
   const key = divisionKey(id);
   const book = verseBook(id);
-  const inCorpus = book in BOOK_TITLES;                           // one of the five books; anything else is not asked for at all
+  /* a verse of one of the five books, written as a file is named (BG_2_13, SB_1_01_001, CC_ADI_01_001, ISO_01) — anything
+     else is not asked for at all: "BG" or "SB_1" (an address cut short) is no verse, and never "Bg. NaN.NaN" (A1a-04) */
+  const inCorpus = book in BOOK_TITLES && isVerseStem(id);
   const ch = useVerseChapter(inCorpus ? key : undefined);
   const cites = useCiteCounts();
   const layers = usePrefs((s) => s.layers);
@@ -79,13 +81,13 @@ function Verse({ id }: { id: string }) {
   const prev = useMemo(() => {
     if (!verses || i < 0) return null;
     const s = i > 0 ? verses[i - 1] : prevCh.data?.verses[prevCh.data.verses.length - 1];
-    if (s) return { href: to.verse(s.id), label: `Text ${s.label}`, sub: unwiki(s.tr).replace(/\*+/g, ""), vid: s.id };
+    if (s) return { href: to.verse(s.id), label: textLabel(s), sub: unwiki(s.tr).replace(/\*+/g, ""), vid: s.id };
     return ch.data?.prev ? { href: to.chapter(ch.data.prev), label: divisionLabel(ch.data.prev), sub: "Previous chapter" } : null;
   }, [verses, i, prevCh.data, ch.data?.prev]);
   const next = useMemo(() => {
     if (!verses || i < 0) return null;
     const s = i < verses.length - 1 ? verses[i + 1] : nextCh.data?.verses[0];
-    if (s) return { href: to.verse(s.id), label: `Text ${s.label}`, sub: unwiki(s.tr).replace(/\*+/g, ""), vid: s.id };
+    if (s) return { href: to.verse(s.id), label: textLabel(s), sub: unwiki(s.tr).replace(/\*+/g, ""), vid: s.id };
     return ch.data?.next ? { href: to.chapter(ch.data.next), label: divisionLabel(ch.data.next), sub: "Next chapter" } : null;
   }, [verses, i, nextCh.data, ch.data?.next]);
 
@@ -105,7 +107,10 @@ function Verse({ id }: { id: string }) {
     const h = (e: KeyboardEvent) => {
       const { prev, next, mode, share } = keys.current;
       if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e) || share) return;
-      if (e.defaultPrevented || isWidgetTarget(e.target)) return;      // the arrows belong to the knowledge panel's tabs or to an open dialog (embed, display settings)
+      // the arrows belong to the knowledge panel's tabs or to an open dialog (embed, display settings) — but the reading
+      // sheet (focus, recitation) is this page itself: its keys are the page's, after its own controls (defaultPrevented)
+      const inSheet = e.target instanceof Element && !!e.target.closest("[data-reading-sheet]");
+      if (e.defaultPrevented || (!inSheet && isWidgetTarget(e.target))) return;
       const ui = useUi.getState();
       if (ui.drawerVerse || ui.paletteOpen) return;
       if (e.key === "ArrowLeft" && prev) { e.preventDefault(); navigate(prev.href); }
@@ -126,11 +131,36 @@ function Verse({ id }: { id: string }) {
   }, [v, targetPara, id]);
 
   const overlay = mode !== "study" && !!v;
+  const sheet = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!overlay) return;
     const o = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
     return () => { document.documentElement.style.overflow = o; };
+  }, [overlay]);
+  /* The sheet is a modal view (A9b-03): the focus goes into it (to "Leave this mode"), Tab stays inside it, and when it
+     closes the focus is back on the control that opened it (the mode switch; after the key f, where it was before).
+     A layer above the sheet — the side panel, the search palette, a word's card — keeps its own Tab order. */
+  useEffect(() => {
+    if (!overlay) return;
+    const opener = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
+    const raf = requestAnimationFrame(() => {
+      const el = sheet.current;
+      if (el && !el.contains(document.activeElement)) el.querySelector<HTMLElement>("[data-autofocus]")?.focus({ preventScroll: true });
+    });
+    const onKey = (e: KeyboardEvent) => {
+      const el = sheet.current, a = document.activeElement;
+      if (e.key !== "Tab" || !el || (a && a !== document.body && !el.contains(a) && isWidgetTarget(a))) return;
+      trapTab(e, el);
+    };
+    document.addEventListener("keydown", onKey, true);
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener("keydown", onKey, true);
+      const back = opener && opener.isConnected && !sheet.current?.contains(opener) ? opener
+        : document.querySelector<HTMLElement>('[data-reading-modes] [role="radio"][aria-checked="true"]');
+      back?.focus({ preventScroll: true });
+    };
   }, [overlay]);
 
   const label = fullLabel(id, v ?? (i >= 0 && verses ? verses[i] : null));      // the chapter index knows a range before the file is in
@@ -139,7 +169,10 @@ function Verse({ id }: { id: string }) {
     if (!v) return "";
     const text = (v.verse_text_iast || v.verse_text || "").trim();
     const edition = editionOf(v);
-    return `${text}\n\n“${unwiki(v.translation).replace(/\*+/g, "").trim()}”\n\n— ${longLabel(id, v)}. Translation by ${translatorOf(v)}${edition ? `, ${edition}` : ""}.\n${window.location.origin}${to.verse(id)}`;
+    const tr = unwiki(v.translation).replace(/\*+/g, "").trim();
+    // a translation that opens or closes with a quotation mark of its own (a speech: 4,058 verses) is not wrapped in a second pair (A1b-17)
+    const quoted = /^["“]|["”]$/.test(tr) ? tr : `“${tr}”`;
+    return `${text}\n\n${quoted}\n\n— ${longLabel(id, v)}. Translation by ${translatorOf(v)}${edition ? `, ${edition}` : ""}.\n${window.location.origin}${to.verse(id)}`;
   }, [v, id]);
 
   // one of a grouped range: its text is in the file of the group's first verse
@@ -156,13 +189,15 @@ function Verse({ id }: { id: string }) {
     const error = q.error ?? (inGroup ? group.error : ch.error);
     // a request that failed (connection lost, server error) is not a verse that is missing: said so, with "Try again" (A9a-15)
     if (inCorpus && error && !isNotFound(error) && !(error instanceof VerseNotFound)) {
-      return <Page><PageHeader crumbs={crumbs} title={label} /><ErrorState error={error} title="This verse could not be loaded." /></Page>;
+      return <Page className={PAGE_FILL}><PageHeader crumbs={crumbs} title={label} /><ErrorState error={error} title="This verse could not be loaded." /></Page>;
     }
+    // as tall as the page that was loading (A1a-03): the footer does not jump up when the short answer replaces it
     return (
-      <Page>
+      <Page className={PAGE_FILL}>
         <PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: id }]} eyebrow="Not in the corpus" title="Verse not found" lede="This reference does not match a verse file. It may belong to a combined range, or the citation may be imprecise." />
         <div className="flex flex-wrap gap-2">
-          {ch.data && <Link to={to.chapter(key)} className={btn}><BookOpen className="size-4" />Open {divisionLabel(key)}</Link>}
+          {ch.data ? <Link to={to.chapter(key)} className={btn}><BookOpen className="size-4" />Open {divisionLabel(key)}</Link>
+            : book in BOOK_TITLES && <Link to={to.book(book)} className={btn}><BookOpen className="size-4" />Open {BOOK_TITLES[book]}</Link>}
           <Link to={to.library()} className={btn}>Browse the scriptures</Link>
         </div>
       </Page>
@@ -211,7 +246,8 @@ function Verse({ id }: { id: string }) {
           <div className="mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-line pt-5">
             <AuthorityBadge profile={v.authority_profile} />
             {edition && <span className="text-xs text-muted">{edition}</span>}
-            {nCites > 0 && <span title="Every passage that cites this verse: each passage of a talk, each letter, book chapter and purport" className="text-xs tabular-nums text-muted">Cited {nf(nCites)}×</span>}
+            {/* the hub's own figures, named as there: places and passages (A1a-12) */}
+            <CitedFigure id={id} className="max-sm:inline-flex max-sm:min-h-11 max-sm:items-center" />
             <Link to={chapterHref} className="no-print inline-flex items-center gap-1.5 text-xs text-faint underline-offset-4 hover:text-accent hover:underline max-sm:min-h-11"><ScrollText className="size-3.5" />Read in chapter</Link>
             <SourceLink path={rawPath.verse(id)} className="no-print" />
           </div>
@@ -232,8 +268,8 @@ function Verse({ id }: { id: string }) {
       <AnimatePresence>
         {overlay && v && (
           <motion.div key="sheet" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
-            role="dialog" aria-modal="true" aria-label={`${label} — ${mode === "focus" ? "focus" : "recitation"} mode`} className="fixed inset-0 z-[45] overflow-y-auto bg-bg">
-            <div className="sticky top-0 z-10 grid grid-cols-[1fr_auto_1fr] items-center gap-2 bg-gradient-to-b from-bg via-bg/90 to-transparent px-3 pb-6 pt-3 sm:px-6">
+            ref={sheet} data-reading-sheet role="dialog" aria-modal="true" aria-label={`${label} — ${mode === "focus" ? "focus" : "recitation"} mode`} className="print-sheet fixed inset-0 z-[45] overflow-y-auto bg-bg">
+            <div className="no-print sticky top-0 z-10 grid grid-cols-[1fr_auto_1fr] items-center gap-2 bg-gradient-to-b from-bg via-bg/90 to-transparent px-3 pb-6 pt-3 sm:px-6">
               <div className="flex items-center gap-2">
                 <NavArrow dir="prev" href={prev?.href} label={prev ? `Previous: ${prev.label}` : "Previous"} />
                 <NavArrow dir="next" href={next?.href} label={next ? `Next: ${next.label}` : "Next"} />
@@ -245,7 +281,7 @@ function Verse({ id }: { id: string }) {
               <div className="flex items-center justify-end gap-2">
                 <Segmented label="Reading mode" value={mode} onChange={setMode} options={MODES} className="hidden lg:inline-flex" />
                 <SizeControl className="hidden sm:inline-flex" />
-                <button type="button" onClick={() => setMode("study")} aria-label="Leave this mode (Esc)" title="Back to study mode (Esc)" className={cn(iconBtn, "max-sm:size-11")}><X className="size-4" /></button>
+                <button type="button" data-autofocus onClick={() => setMode("study")} aria-label="Leave this mode (Esc)" title="Back to study mode (Esc)" className={cn(iconBtn, "max-sm:size-11")}><X className="size-4" /></button>
               </div>
             </div>
             <motion.div key={`${id}-${mode}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}
@@ -289,7 +325,7 @@ function Toolbar({ id, mode, setMode, scriptName, citation, onShare }: { id: str
   const shown = LAYERS.filter((l) => layers[l.k]).length;
   const row = cn(menuItem, "justify-start border-0 bg-transparent shadow-none hover:border-0");      // a menu row, also when the control brings its own button look
   return (
-    <div className="no-print card mb-8 flex items-center gap-2 p-2 sm:mb-10 sm:gap-3 sm:p-2.5">
+    <div data-reading-modes className="no-print card mb-8 flex items-center gap-2 p-2 sm:mb-10 sm:gap-3 sm:p-2.5">
       <Segmented label="Reading mode" value={mode} onChange={setMode} options={MODES} />
       <MenuButton label={`Layers shown: ${shown} of ${LAYERS.length}`} title="Choose which layers of the verse are shown" panelClassName="max-sm:-left-24"
         button={<><LayersIcon aria-hidden className="size-4" /><span className="max-sm:sr-only">Layers</span>{shown < LAYERS.length && <span className="text-xs tabular-nums text-faint">{shown}/{LAYERS.length}</span>}<ChevronDown aria-hidden className="size-3.5 text-faint max-sm:hidden" /></>}>

@@ -540,10 +540,24 @@ def deletion_problems(cur, up, todo_del, known):
 
 
 # ------------------------------------------------------------------------------------------------ privacy check
-_TRIGGER_BYTES = re.compile(rb"@|://|[A-Za-z]:\\|/home/|/Users/|-----BEGIN|eyJ|gh[pousr]_|github_pat_|sk-|AKIA|ASIA|AIza|"
-                            rb"xox[abprs]-|sk_live_|rk_live_|amazonaws\.com|blob\.core\.windows\.net")
-_TRIGGER = re.compile(_TRIGGER_BYTES.pattern.decode())
-_EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}")
+# An at sign may be written @, ＠ (U+FF20) or ﹫ (U+FE6B), and inside JSON also as @ … — all of them are looked for.
+_AT_BYTES = rb"@|\xef\xbc\xa0|\xef\xb9\xab|\\u(?:0040|[fF][fF]20|[fF][eE]6[bB])"
+_USERPATH_BYTES = rb"(?i:[a-z]:(?:\\{1,2}|/)(?:users|documents and settings)(?:\\{1,2}|/))|/home/|/Users/"
+_TRIGGER_BYTES = re.compile(_AT_BYTES + rb"|://|[A-Za-z]:(?:\\|/(?!/))|/home/|/Users/|-----BEGIN|eyJ|gh[pousr]_|github_pat_|"
+                            rb"sk-|AKIA|ASIA|AIza|xox[abprs]-|sk_live_|rk_live_|amazonaws\.com|blob\.core\.windows\.net")
+_PERSONAL_BYTES = re.compile(_AT_BYTES + rb"|" + _USERPATH_BYTES)  # narrower: only what can hold a personal value
+_TRIGGER = re.compile(r"[@＠﹫]|://|[A-Za-z]:(?:\\|/(?!/))|/home/|/Users/|-----BEGIN|eyJ|gh[pousr]_|github_pat_|sk-|"
+                      r"AKIA|ASIA|AIza|xox[abprs]-|sk_live_|rk_live_|amazonaws\.com|blob\.core\.windows\.net")
+_AT_CLASS = "@＠﹫"
+_AT = re.compile("[" + _AT_CLASS + "]")
+_MARKS = "̀-ͯऀ-ःऺ-ॏ॑-ॗॢॣ᷀-᷿⃐-⃿︠-︯"
+# e-mail: the raw viewer's own two patterns (src/features/pipeline/redact.ts S4_EMAIL_SOURCE, and the broader detector
+# of scripts/check_stage4_privacy.mjs), with Python's \w (+ combining marks) for \p{L}\p{N}\p{M}. A string counts when
+# the broader one matches, so whatever the sync lets through as accepted, the viewer withholds as well.
+_EMAIL_LIKE = re.compile("[^\\s\"" + _AT_CLASS + "][" + _AT_CLASS + "][^\\s\"" + _AT_CLASS + "]*?\\.[^\\W\\d_]")
+_LABEL = "(?:[^\\W_]|[" + _MARKS + "\\-])+"
+_EMAIL = re.compile("[\\w" + _MARKS + "!#$%&'*+/=?^`{|}~.\\-]+[" + _AT_CLASS + "]" + _LABEL + "(?:\\." + _LABEL + ")*"
+                    "\\.[^\\W\\d_](?:[^\\W\\d_]|[" + _MARKS + "])+")
 _TOKEN = re.compile(r"(?<![A-Za-z0-9])(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,}|sk-(?:ant-|proj-)?[A-Za-z0-9_\-]{20,}|"
                     r"AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|AIza[0-9A-Za-z_\-]{35}|xox[abprs]-[A-Za-z0-9\-]{10,}|"
                     r"eyJ[A-Za-z0-9_\-]{10,}\.eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}|sk_live_[A-Za-z0-9]{10,}|"
@@ -551,9 +565,10 @@ _TOKEN = re.compile(r"(?<![A-Za-z0-9])(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[
 _URLCRED = re.compile(r"[a-z][a-z0-9+.\-]*://[^/\s:@\"']+:[^/\s@\"']+@", re.I)
 _STORAGE = re.compile(r"\b(?:gs|s3|az|abfss?|wasbs?)://|storage\.googleapis\.com/|\.blob\.core\.windows\.net|"
                       r"\.s3[.-][a-z0-9-]*\.?amazonaws\.com", re.I)
-_WINPATH = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[\\/][^\s\"']")
+_WINPATH = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[\\/][^\s\"'/]")
 _USERPATH = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[\\/](?:Users|Documents and Settings)[\\/][^\\/\s\"']+|"
                        r"(?<![A-Za-z0-9.])/(?:home|Users)/[^/\s\"']+", re.I)
+_RUN_SALT = secrets.token_bytes(16)  # one per run, never written: personal values are compared as salted hashes in memory
 _SALT = b""
 
 
@@ -562,23 +577,26 @@ def _priv_init(salt):
     _SALT = salt
 
 
-def _kinds(s, distinct):
+def _h(kind, v):
+    return hashlib.sha256(_SALT + kind.encode() + b"\0" + v.encode("utf-8", "replace")).hexdigest()[:16]
+
+
+def _kinds(s):
+    """[(kind, [values])] found in one string — values only for the personal kinds, for counting in memory"""
     out = []
-    if "@" in s:
-        m = _EMAIL.findall(s)
-        if m:
-            out.append("email")
-            distinct.update(hashlib.sha256(_SALT + v.lower().encode()).hexdigest()[:16] for v in m)
+    if _AT.search(s) and _EMAIL_LIKE.search(s):
+        out.append(("email", [v.lower() for v in (_EMAIL.findall(s) or _EMAIL_LIKE.findall(s))]))
     if _TOKEN.search(s):
-        out.append("token")
+        out.append(("token", []))
     if "://" in s and _URLCRED.search(s):
-        out.append("url-credentials")
+        out.append(("url-credentials", []))
     if _STORAGE.search(s):
-        out.append("storage")
-    if _USERPATH.search(s):
-        out.append("path-user")
+        out.append(("storage", []))
+    users = _USERPATH.findall(s)
+    if users:
+        out.append(("path-user", [v.lower().replace("/", "\\") for v in users]))
     elif _WINPATH.search(s):
-        out.append("path")
+        out.append(("path", []))
     return out
 
 
@@ -589,68 +607,71 @@ def _keypath(stack):
     return out or "(top)"
 
 
-def _scan_obj(o, stack, hits, distinct):
+def _note(kp, s, hits, vals):
+    for kind, vs in _kinds(s):
+        hits[(kp, kind)] += 1
+        vals.update((kp, kind, _h(kind, v)) for v in vs)
+
+
+def _scan_obj(o, stack, hits, vals):
     if isinstance(o, str):
         if _TRIGGER.search(o):
-            for k in _kinds(o, distinct):
-                hits[(_keypath(stack), k)] += 1
+            _note(_keypath(stack), o, hits, vals)
     elif isinstance(o, dict):
         for k, v in o.items():
             if isinstance(k, str) and _TRIGGER.search(k):
-                for kind in _kinds(k, distinct):
-                    hits[(_keypath(stack + [k]) + " (key)", kind)] += 1
+                _note(_keypath(stack + [k]) + " (key)", k, hits, vals)
             if isinstance(v, (str, dict, list)):
                 stack.append(k)
-                _scan_obj(v, stack, hits, distinct)
+                _scan_obj(v, stack, hits, vals)
                 stack.pop()
     elif isinstance(o, list):
         stack.append(None)
         for v in o:
             if isinstance(v, (str, dict, list)):
-                _scan_obj(v, stack, hits, distinct)
+                _scan_obj(v, stack, hits, vals)
         stack.pop()
 
 
 def scan_file(item):
-    """(rel, path) -> (rel, [(keypath, kind, n)], [salted hashes of distinct personal values]) — never a value"""
-    rel, path = item
+    """(rel, path[, personal only]) -> (rel, [(keypath, kind, n)], [(keypath, kind, salted hash)]) — never a value"""
+    rel, path = item[0], item[1]
     try:
         with open(path, "rb") as f:
             raw = f.read()
     except OSError:
         return rel, [("(unreadable)", "unreadable", 1)], []
-    if not _TRIGGER_BYTES.search(raw):
+    if not (_PERSONAL_BYTES if len(item) > 2 and item[2] else _TRIGGER_BYTES).search(raw):
         return rel, [], []
-    hits, distinct = Counter(), set()
+    hits, vals = Counter(), set()
     try:
         obj = json.loads(raw) if rel.lower().endswith(".json") else None
     except ValueError:
         obj = None
     if obj is not None:
-        _scan_obj(obj, [], hits, distinct)
+        _scan_obj(obj, [], hits, vals)
     else:
         for line in raw.decode("utf-8", "replace").splitlines():
             if _TRIGGER.search(line):
-                for k in _kinds(line, distinct):
-                    hits[("(text)", k)] += 1
-    return rel, [(kp, k, n) for (kp, k), n in sorted(hits.items())], sorted(distinct)
+                _note("(text)", line, hits, vals)
+    return rel, [(kp, k, n) for (kp, k), n in sorted(hits.items())], sorted(vals)
 
 
 def scan_files(items, jobs):
-    """items: [(rel, path)] -> {rel: [(keypath, kind, n)]}, distinct personal values (count), files scanned"""
-    salt = secrets.token_bytes(16)
+    """items: [(rel, path[, personal only])] -> {rel: [(keypath, kind, n)]}, {rel: {(keypath, kind, salted hash)}}"""
     if jobs > 1 and len(items) > 200:
-        with Pool(jobs, initializer=_priv_init, initargs=(salt,)) as pool:
+        with Pool(jobs, initializer=_priv_init, initargs=(_RUN_SALT,)) as pool:
             rows = pool.map(scan_file, items, chunksize=32)
     else:
-        _priv_init(salt)
+        _priv_init(_RUN_SALT)
         rows = [scan_file(i) for i in items]
-    found, distinct = {}, set()
-    for rel, hits, d in rows:
+    found, vals = {}, {}
+    for rel, hits, v in rows:
         if hits:
             found[rel] = hits
-        distinct.update(d)
-    return found, len(distinct)
+        if v:
+            vals[rel] = set(v)
+    return found, vals
 
 
 def load_allow(path):
@@ -664,19 +685,26 @@ def load_allow(path):
 
 
 def is_allowed(allow, stage, keypath, kind):
+    """the entry of scripts/privacy_allow.json that accepts this case, or None"""
     for r in allow:
         if r.get("stage") not in (None, "", "*", stage):
             continue
         if r.get("kind") not in ("*", kind):
             continue
         if fnmatch.fnmatchcase(keypath, r["key"]) or keypath.rsplit(".", 1)[-1] == r["key"]:
-            return True
-    return False
+            return r
+    return None
 
 
-def summarize_privacy(found, total_files, distinct, list_cap=500):
-    """found: {rel: [(keypath, kind, n)]} -> the report block (counts, keys, the files with personal/secret cases)"""
+def summarize_privacy(found, total_files, vals, list_cap=200):
+    """found: {rel: [(keypath, kind, n)]}, vals: {rel: {(keypath, kind, hash)}} -> the report block (counts, keys,
+    distinct personal values per key — counted, never shown — and up to list_cap files per personal/secret kind)"""
     by_key, by_folder, by_kind, files_by_kind = {}, {}, Counter(), {}
+    per_key, every = {}, set()
+    for s in vals.values():
+        for kp, kind, h in s:
+            per_key.setdefault((kp, kind), set()).add(h)
+            every.add((kind, h))
     for rel, hits in sorted(found.items()):
         kinds_here = set()
         for kp, kind, n in hits:
@@ -690,12 +718,15 @@ def summarize_privacy(found, total_files, distinct, list_cap=500):
             by_kind[kind] += 1
             if PRIVACY_KINDS.get(kind, ("",))[0] in ("personal", "secret"):
                 files_by_kind.setdefault(kind, []).append(rel)
+    for (kp, kind), hs in per_key.items():
+        if kind in by_key.get(kp, {}):
+            by_key[kp][kind]["distinct"] = len(hs)
     hide = sorted(kp for kp, kinds in by_key.items() if any(PRIVACY_KINDS.get(k, ("",))[0] in ("personal", "secret") for k in kinds))
     return {
         "filesScanned": total_files,
         "filesWithFindings": len(found),
         "byKind": dict(sorted(by_kind.items())),
-        "distinctPersonalValues": distinct,
+        "distinctValues": dict(sorted(Counter(kind for kind, _h in every).items())),
         "hide": hide,
         "byKey": by_key,
         "byFolder": {k: dict(sorted(v.items())) for k, v in sorted(by_folder.items())},
@@ -738,12 +769,14 @@ def privacy_lines(name, block, limit=12):
     parts = ["%s: %s" % (k, format(n, ",")) for k, n in by_kind.items()]
     out.append("%s: privacy check — %s scanned; files with findings by kind: %s (values are never shown)" % (
         name, plural(block.get("filesScanned", 0), "file"), ", ".join(parts)))
-    if block.get("distinctPersonalValues"):
-        out.append("%s:   distinct e-mail addresses among them: %d" % (name, block["distinctPersonalValues"]))
+    if block.get("distinctValues"):
+        out.append("%s:   distinct personal values among them (counted, never shown): %s" % (
+            name, ", ".join("%s %d" % kv for kv in block["distinctValues"].items())))
     for kp in (block.get("hide") or [])[:limit]:
         kinds = block["byKey"].get(kp, {})
         out.append("%s:   personal/secret under %s — %s" % (name, kp, ", ".join(
-            "%s in %s" % (k, plural(v["files"], "file")) for k, v in kinds.items() if PRIVACY_KINDS.get(k, ("",))[0] != "infrastructure")))
+            "%s in %s%s" % (k, plural(v["files"], "file"), " (%d distinct)" % v["distinct"] if v.get("distinct") else "")
+            for k, v in kinds.items() if PRIVACY_KINDS.get(k, ("",))[0] != "infrastructure")))
     return out
 
 
@@ -956,6 +989,7 @@ def add_changelog(path, old, new, commit, commit_date, synced_at, samples=20, de
         entry["detail"] = detail  # every path and the id changes: a file next to the changelog (path relative to it)
     if ids:
         entry["ids"] = ids
+    CL.annotate(entry, added, changed, removed)  # byFolder, unexpected, coverage counts before the sync (changelog.py: the sync guard)
     entries = []
     if os.path.exists(path):
         try:
@@ -1151,7 +1185,7 @@ def cmd_stage(a):
         # ---- look at the new content before it is placed: privacy, and what happened to the ids
         privacy = None
         if a.privacy:
-            privacy = run_privacy(a, name, todo, up, staging)
+            privacy = run_privacy(a, name, todo, up, staging, cur)
         ids_summary, ids_detail, ids_moved = (None, {}, [])
         if a.changelog and (todo_upd or todo_del):
             ids_summary, ids_detail, ids_moved = id_changes(todo_add, todo_upd, todo_del, staging, mirror, a.jobs)
@@ -1261,45 +1295,88 @@ def write_detail(a, name, synced_at, commit, commit_date, rec, added, changed, r
     return rel
 
 
-def run_privacy(a, name, todo, up, staging):
-    """scan what arrives (and the whole mirror when the report has no full scan for this stage yet)"""
+def run_privacy(a, name, todo, up, staging, cur):
+    """Scan what arrives (and the whole stage when the report has no full scan of it yet), before anything is placed.
+    Personal or secret data at a place scripts/privacy_allow.json does not accept is a finding; at an accepted place
+    whose entry gives "distinct" (how many different values a person accepted there), a value the mirror did not hold
+    before that raises the count is one too. Values are only ever compared as salted hashes in memory."""
     allow = load_allow(a.privacy_allow or DEFAULT_ALLOW)
     t0 = time.time()
-    found, distinct = scan_files([(r, staging.path(r)) for r in todo], a.jobs)
-    arrivals = summarize_privacy(found, len(todo), distinct)
+    todo_set = set(todo)
+    found, vals = scan_files([(r, staging.path(r)) for r in todo], a.jobs)
+    arrivals = summarize_privacy(found, len(todo), vals)
     arrivals["new"] = {"files": len(todo)}
-    unaccepted = []
-    for rel, hits in sorted(found.items()):
-        for kp, kind, _n in hits:
-            if PRIVACY_KINDS.get(kind, ("",))[0] in ("personal", "secret") and not is_allowed(allow, name, kp, kind):
-                unaccepted.append((rel, kp, kind))
-    arrivals["unaccepted"] = len(unaccepted)
-    full = None
+    full = full_vals = None
     rep = load_json(a.privacy)
     if a.privacy_full or not (rep.get("stages", {}).get(name, {}) or {}).get("lastFullScan"):
         items = [(r, staging.path(r)) for r in sorted(up)]
         if len(todo) == len(up):  # everything is new: the scan of the arrivals was the whole stage
-            ffound, fdistinct = found, distinct
+            ffound, full_vals = found, vals
         else:
-            ffound, fdistinct = scan_files(items, a.jobs)
-        full = summarize_privacy(ffound, len(items), fdistinct)
+            ffound, full_vals = scan_files(items, a.jobs)
+        full = summarize_privacy(ffound, len(items), full_vals)
         full["at"] = CL.now_iso()
         log("%s: privacy check of the whole stage (%s) in %.0fs" % (name, plural(len(items), "file"), time.time() - t0))
         for line in privacy_lines(name, full):
             log(line)
+
+    # ---- which personal values did the mirror not hold before? (only where the answer decides something)
+    places = sorted({(kp, kind) for s in vals.values() for kp, kind, _h in s})
+    limited = {}
+    for kp, kind in places:
+        e = is_allowed(allow, name, kp, kind)
+        if e and isinstance(e.get("distinct"), int):
+            limited[(kp, kind)] = e["distinct"]
+    novel, known = {}, set()
+    if limited or (places and full_vals is not None):
+        t1 = time.time()
+        if full_vals is not None:  # the unchanged files were just read; add the old versions of the changed ones
+            before = {r: v for r, v in full_vals.items() if r not in todo_set}
+            before.update(scan_files([(r, os.path.join(staging.mirror, *r.split("/")), True) for r in todo if r in cur], a.jobs)[1])
+        else:  # the whole mirror as it is now (nothing has been placed yet), filtered on at signs and user folders
+            before = scan_files([(r, os.path.join(staging.mirror, *r.split("/")), True) for r in sorted(cur)], a.jobs)[1]
+            log("%s: personal values compared with what the mirror held (%s read in %.0fs)" % (name, plural(len(cur), "file"), time.time() - t1))
+        known = {(kind, h) for v in before.values() for _kp, kind, h in v}
+        for kp, kind in places:
+            arr = {h for v in vals.values() for kp2, k2, h in v if kp2 == kp and k2 == kind}
+            stay = {h for r, v in before.items() if r in up and r not in todo_set for kp2, k2, h in v if kp2 == kp and k2 == kind}
+            novel[(kp, kind)] = {"new": len({h for h in arr if (kind, h) not in known}), "after": len(stay | arr)}
+        arrivals["newValues"] = [{"key": kp, "kind": kind, "new": n["new"], "distinctAfter": n["after"],
+                                  "accepted": limited.get((kp, kind))} for (kp, kind), n in sorted(novel.items())]
+
+    unaccepted = []  # (rel, keypath, kind, why)
+    for rel, hits in sorted(found.items()):
+        for kp, kind, _n in hits:
+            if PRIVACY_KINDS.get(kind, ("",))[0] not in ("personal", "secret"):
+                continue
+            if not is_allowed(allow, name, kp, kind):
+                unaccepted.append((rel, kp, kind, "place"))
+            elif (kp, kind) in limited and novel[(kp, kind)]["after"] > limited[(kp, kind)] and any(
+                    (k2, h) not in known for kp2, k2, h in vals.get(rel, ()) if kp2 == kp and k2 == kind):
+                unaccepted.append((rel, kp, kind, "value"))
+    arrivals["unaccepted"] = len(unaccepted)
     if todo:
         for line in privacy_lines(name + " (new and changed files)", arrivals):
             log(line)
+        for (kp, kind), n in sorted(novel.items()):
+            if n["new"]:
+                log("%s:   %d %s value(s) under %s that the mirror did not hold before (distinct there after this sync: %d%s)" % (
+                    name, n["new"], kind, kp, n["after"], "; accepted: %d" % limited[(kp, kind)] if (kp, kind) in limited else ""))
+            elif (kp, kind) in limited and n["after"] > limited[(kp, kind)]:
+                log("%s:   note: %s under %s holds %d distinct values, more than the %d accepted in scripts/privacy_allow.json "
+                    "(none of them new) — the entry may be raised once a person has looked" % (name, kind, kp, n["after"], limited[(kp, kind)]))
     if unaccepted and a.privacy_strict:
-        keys = Counter((kp, kind) for _rel, kp, kind in unaccepted)
+        keys = Counter((kp, kind, why) for _rel, kp, kind, why in unaccepted)
         raise Refused("%s: %s new or changed file(s) hold personal or secret data that no one has accepted yet: %s. "
                       "Nothing was placed. The files may not be edited here (they are mirrored unchanged): ask the source "
-                      "team to remove the data, or — once a person has decided — add the case to scripts/privacy_allow.json." % (
-                          name, format(len({r for r, _k, _t in unaccepted}), ","),
-                          "; ".join("%s under %s (%s)" % (PRIVACY_KINDS[k][1], kp, plural(n, "time")) for (kp, k), n in keys.most_common(8))))
+                      "team to remove the data, or — once a person has decided — add the case to scripts/privacy_allow.json "
+                      "(a new value at an accepted place: raise its \"distinct\")." % (
+                          name, format(len({r for r, _k, _t, _w in unaccepted}), ","),
+                          "; ".join("%s under %s%s (%s)" % (PRIVACY_KINDS[k][1], kp, ", a value not accepted before" if why == "value" else "",
+                                                             plural(n, "file")) for (kp, k, why), n in keys.most_common(8))))
     if unaccepted:
         log("%s: %s with personal or secret data arrived; mirrored unchanged — screens hide the keys listed in the "
-            "privacy report (%s)" % (name, plural(len({r for r, _k, _t in unaccepted}), "file"), a.privacy))
+            "privacy report (%s)" % (name, plural(len({r for r, _k, _t, _w in unaccepted}), "file"), a.privacy))
     return {"arrivals": arrivals, "full": full}
 
 
@@ -1338,8 +1415,8 @@ def cmd_folders(a):
 def cmd_privacy(a):
     items = [(rel, p) for p, rel in list_files(a.mirror) if not is_excluded(rel.split("/")[:-1], a.exclude)]
     t0 = time.time()
-    found, distinct = scan_files(items, a.jobs)
-    full = summarize_privacy(found, len(items), distinct)
+    found, vals = scan_files(items, a.jobs)
+    full = summarize_privacy(found, len(items), vals)
     full["at"] = CL.now_iso()
     rec = load_json(a.source_json) if a.source_json else {}
     write_privacy(a.out, a.name, {"commit": a.commit or rec.get("commit"), "commitDate": utc(rec.get("commitDate")),

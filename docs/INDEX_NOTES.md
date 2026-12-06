@@ -8,9 +8,10 @@ from `public/index/build_report.json`, which is rewritten by every build.
 * Mirror: 32,705 files, 675 MB (verses 20,301 · lectures 3,854 · letters 6,582 · prose chapters 402 · songs 1,566;
   the songs are indexed by `build_songs.py`, `build_index.py` only lists and checksums them).
 * `build_index.py` writes 2,736 files, **35.3 MB**. Largest: `SHA256SUMS.txt` 3.3 MB, `letters.json` 2.1 MB,
-  `qa/1976.json` 1.7 MB, `qa/1975.json` 1.5 MB, `dict/s.json` 1.3 MB, `lectures.json` 1.0 MB.
+  `qa/1976.json` 1.7 MB, `qa/1975.json` 1.5 MB, `dict/s.json` 1.3 MB, `dict/a.json` 1.2 MB, `lectures.json` 1.0 MB.
   By group: dict 9.1 MB · verses 8.5 MB · qa 6.4 MB · slokas 1.3 MB · files 1.1 MB · people 1.0 MB · xref 0.8 MB.
-  (`public/index` as a whole is 48 MB with the folders of the other builders.)
+  (`public/index` as a whole is 88 MB with the folders of the other builders — `sem/` 39.8 MB and `stage4/` 11.5 MB
+  the largest; measured 6 Dec 2026.)
 * Build time: about 16 s on 4 cores. Words: 19.34 M (lectures 12.70 M, verses 3.75 M, letters 1.83 M, books 1.05 M).
 
 ## Contract additions (optional fields, absent when not applicable)

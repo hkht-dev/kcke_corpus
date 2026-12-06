@@ -41,8 +41,21 @@ Read in full (2,345 lines of diff). Sound in design and kept, with these correct
 
 ## In progress
 
-06:02 full scratch build of the working copy (`out2/kg_full`, load average 46), then: compare old and new by program,
-`validate_kg.py --full`, port into `scripts/build_kg.py` and `scripts/kg/validate_kg.py`, one real run.
+- 06:13 **ported**: the working copy is now `scripts/build_kg.py`, the validator `scripts/kg/validate_kg.py` (both compile;
+  `--limit 40` build into scratch, exit 0, `validate_kg.py --full`: all checks passed).
+- 06:20–06:25 **found and fixed (new):** the speaker of a talk passage was taken from the stage-3 turns as they stand. Read
+  against index-b's rule (`label_kind` of `scripts/build_index.py`), 1,778 of 245,957 stage-3 turns (2.36 M characters)
+  carry a "speaker" that is no speaker mark — a sentence opening ("But just see", "Kṛṣṇa says"), a number ("Twenty-three"),
+  an italic Sanskrit word ("*Māyā-balena*: …"); the passage would have named "Māyā-balena" as the speaker of Śrīla
+  Prabhupāda's words. And 4,760 segments (8.8 % of the talk text) begin before their first stage-3 turn, so no passage
+  could be found there. Now: the generator uses index-b's rule (imported from `scripts/build_index.py`, so the digest and
+  the talk pages read speakers alike; a warning in `review.json` if it cannot be loaded); a label that is no speaker mark
+  continues the speech before it; the words before a segment's first turn become passages too, cut at the bold speaker
+  marks the stage-3 turns left out; they count as his only where the passage before them is his and no paragraph opens with
+  a mark-like "Words:" — otherwise "?" (speaker not recorded). Never his words under another name, never another's words
+  under his. Counted in `build_report.json → trace.talk_speakers`.
+- 06:02 full scratch build of the working copy before that fix (`out2/kg_full`, load average 46–76: map phase 1,222 s):
+  compare old and new by program, `validate_kg.py --full`. The real run follows index-a's run (06:28, `--skip kg,sem`).
 
 ## Left
 

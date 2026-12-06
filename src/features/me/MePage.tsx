@@ -20,7 +20,7 @@ import { ensureStyle } from "@/features/highlights/paint";
 import { Ring } from "./Ring";
 import { DayBars, Heatmap, SectionBars, type DayPoint } from "./charts";
 import { deviceStorage, fmtBytes, KEPT_MAX, offlineSupported, OFFLINE_BOOKS, readOfflineMeta, removeBookOffline, saveBookOffline, verifyOffline, type DeviceStorage, type OfflineBook, type OfflineInfo } from "./offline";
-import { addDays, dayKey, DEVICE_TRACES, fmtDur, fmtLeft, fmtLong, kindMeta, SAVED_GROUPS, savedKey, useProgress, useSaved, useTime, type SavedGroup, type SavedItem, type Section } from "./store";
+import { addDays, dayKey, DEVICE_TRACES, fmtDur, fmtLeft, fmtLong, kindMeta, SAVED_GROUPS, SECTION_META, savedKey, useProgress, useSaved, useTime, type DayTime, type SavedGroup, type SavedItem, type Section } from "./store";
 import { dateOfId, places, readLast, streaks, tidyTitle, totals } from "./stats";
 import { buildExport, downloadJson, summarise } from "./mydata";
 import { accessRequired, signOut, useAccess } from "./access";
@@ -155,6 +155,8 @@ export default function MePage() {
           <Stat label="All time" value={fmtDur(t.allTime)} sub={t.firstDay ? `since ${fmtDate(t.firstDay)}` : "of active reading"} />
         </div>
       </div>
+
+      <WeekCard />
 
       {last && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4">
@@ -705,6 +707,54 @@ function SavedRow({ it, editing, waiting, onEdit, onNote, onRemove }: { it: Save
   );
 }
 
+/* ------------------------------------------------------------------ last week */
+/**
+ * "Last week" (finding A7b-39), made on this device from what the stores already hold — no e-mail and no server:
+ * Monday to Sunday before the current week, in the reader's own time zone.
+ */
+function weekSummary(days: Record<string, DayTime>, saved: SavedItem[], hl: Highlight[], now = new Date()) {
+  const monday = addDays(now, -((now.getDay() + 6) % 7) - 7);
+  const next = addDays(monday, 7);
+  const timeIn = (from: Date, to: Date) => {
+    const a = dayKey(from), b = dayKey(to);
+    let seconds = 0, read = 0; const by: Partial<Record<Section, number>> = {};
+    for (const [k, d] of Object.entries(days)) {
+      if (k < a || k >= b) continue;
+      if (d.total > 0) { seconds += d.total; read++; }
+      for (const [s, n] of Object.entries(d.bySection)) by[s as Section] = (by[s as Section] ?? 0) + (n ?? 0);
+    }
+    return { seconds, read, by };
+  };
+  const week = timeIn(monday, next);
+  const inWeek = (t: number) => t >= monday.getTime() && t < next.getTime();
+  const top = (Object.entries(week.by) as [Section, number][]).filter(([, n]) => n > 0).sort((x, y) => y[1] - x[1])[0]?.[0] ?? null;
+  return {
+    monday, sunday: addDays(monday, 6), seconds: week.seconds, read: week.read, top,
+    marked: hl.filter((h) => inWeek(h.createdAt)).length, saved: saved.filter((s) => inWeek(s.savedAt)).length,
+    before: timeIn(addDays(monday, -7), monday).seconds,
+  };
+}
+function WeekCard() {
+  const days = useTime((s) => s.days);
+  const saved = useSaved((s) => s.items);
+  const hl = useHighlights((s) => s.items);
+  const todayKey = dayKey();
+  const w = useMemo(() => weekSummary(days, saved, hl), [days, saved, hl, todayKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!w.seconds && !w.marked && !w.saved) return null;
+  const parts = [
+    w.seconds ? `${fmtLong(w.seconds)} of reading on ${pl(w.read, "day", "days")}` : "",
+    w.top ? `most time in ${SECTION_META[w.top].label}` : "",
+    w.marked ? pl(w.marked, "new highlight", "new highlights") : "",
+    w.saved ? pl(w.saved, "new bookmark", "new bookmarks") : "",
+  ].filter(Boolean);
+  return (
+    <Card id="week" i={4} className="mt-4" title="Last week" hint={`${format(w.monday, "EEEE d MMM")} to ${format(w.sunday, "EEEE d MMM yyyy")}`}>
+      <p className="text-sm text-ink">{parts.join(" · ")}.</p>
+      {w.before > 0 && <p className="mt-1 text-xs text-muted">The week before: {fmtLong(w.before)}.</p>}
+    </Card>
+  );
+}
+
 /* ------------------------------------------------------------------ highlights & notes */
 /**
  * A highlight made on AI-extracted text (the knowledge layer). Such text is never shown as a passage of the work it
@@ -722,10 +772,13 @@ function HighlightsSection() {
   useEffect(() => { ensureStyle(); }, []);
   const pages = useMemo(() => new Set(items.map((h) => h.path)).size, [items]);
   const withNote = useMemo(() => items.filter((h) => h.note.trim()).length, [items]);
+  // counted as the library page counts them: passages of the source apart from AI-extracted study notes (rule 7)
+  const nKg = useMemo(() => items.filter(aiHighlight).length, [items]);
   const latest = useMemo(() => [...items].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 3), [items]);
+  const what = `${pl(items.length - nKg, "passage", "passages")}${nKg ? ` and ${pl(nKg, "study note", "study notes")}` : ""}`;
   return (
     <Card id="highlights" i={12} className="mt-4" title="Highlights & notes"
-      hint={items.length ? `${pl(items.length, "passage", "passages")} marked on ${pl(pages, "page", "pages")} · ${nf(withNote)} with a note. The latest:` : "Passages you mark on a reading page, with your private notes."}
+      hint={items.length ? `${what} marked on ${pl(pages, "page", "pages")}${withNote ? ` · ${nf(withNote)} with a note of yours` : ""}. The latest:` : "Passages you mark on a reading page, with your private notes."}
       actions={items.length ? <Link to={to.highlights()} className={BTN}>All highlights &amp; notes<ArrowRight className="size-4" /></Link> : undefined}>
       {!items.length ? (
         <EmptyNote>Nothing marked yet. Select a few words on any verse, talk or letter and choose a colour. <Link to={to.highlights()} className="text-accent hover:underline">How highlights work</Link></EmptyNote>
@@ -742,7 +795,9 @@ function HighlightsSection() {
                     <span>{format(h.createdAt, "d MMM yyyy")}</span>
                     {problem && h.id in dirty && <span className="text-muted">not yet in your account</span>}
                   </span>
-                  <span className="mt-1 line-clamp-3 font-serif text-[15px] leading-relaxed text-ink">
+                  {/* a passage of the source is set as a quotation; an AI-extracted study note is not (rule 7) */}
+                  <span className={cn("mt-1 line-clamp-3 text-[15px] leading-relaxed text-ink", !ai && "font-serif")}>
+                    {ai && <span className="sr-only">Study note, AI-extracted, pending review: </span>}
                     <span className="rounded-[0.2em] box-decoration-clone px-0.5" style={{ background: `var(--vani-hl-${h.color})` }}>{h.quote}</span>
                   </span>
                 </Link>

@@ -15,7 +15,7 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { useLectures, useLetters, usePeople, usePlaces } from "@/lib/data";
 import type { LectureStub, LetterStub, Place, Stay } from "@/lib/types";
 import { fmtDate, to } from "@/lib/refs";
-import { Empty, ErrorState, Loading, Page, PageHeader, Stat, TabPanel, Tabs, nf } from "@/components/ui";
+import { Empty, ErrorState, Loading, NotFoundState, Page, PageHeader, Stat, TabPanel, Tabs, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { CAT_GROUPS, catGroup } from "@/features/lectures/lib";
 import { recipientSlugs } from "@/features/letters/lib";
@@ -342,7 +342,7 @@ export default function PlacePage() {
 
   if (places.isLoading) return <Page wide><Loading /></Page>;
   if (places.error) return <Page wide><ErrorState error={places.error} /></Page>;
-  if (!place) return <Page wide><Empty>No place called “{slug}” in the corpus. <Link to={to.places()} className="text-accent underline">See all places</Link></Empty></Page>;
+  if (!place) return <Page wide><NotFoundState thing="Place" id={slug} crumbs={[{ label: "Places", to: to.places() }, { label: slug }]} back={{ label: "All places", to: to.places() }} /></Page>;
   const hasGeo = place.lat != null && place.lng != null;
   const error = rec.error ?? letters.error;
   const { first, last, busiest } = profile;

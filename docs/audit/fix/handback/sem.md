@@ -48,13 +48,23 @@ current as the work goes, so that a third builder can start from it.
   scratch (`…/w5/sem/lead/`): reading the code as its label before cutting finds all 64 passages that have link code
   near their start whole on the page (before: 54). Goes into the generator before the real run.
 
-## In progress (06:25)
+- Scratch build with the title-page rule (`$S/out3`, S = the scratch folder above; 22 min at load 50–80, the kept model
+  reused; the generator's own validator passed) compared by program with `public/index/sem` (`$S/compare.py`,
+  `$S/why26.py`): 1,167 files on both sides; unchanged `labels.json`, `leads.json`, `words.txt`, `wvec.bin`, `uvec.bin`,
+  `post/*`; changed `nb/*`, `rail/*`, `umeta.bin` (flags), the map (`map.bin`, `cluster.bin`, `clusters.json`) and the
+  manifest — counts `neighbour_sources`/`on_map` 51,723 → 51,706, `rail_works` 31,103 → 31,085, new `heading_units` 18.
+  Rails: 766 rows that named a title page → 0; 783 works' rails changed — 739 lost a title page, the 18 title
+  pages lost their own rail, 26 swapped one passage for another of exactly the same score (repeated texts such as the
+  opening verses of Caitanya-caritāmṛta chapters; the order of ties moved). Evaluation numbers unchanged.
+- Generator: `lead_of` reads link code as its label (above); the CloseInMeaning comment gives the measured rail file sizes.
 
-- Scratch build with the title-page rule: `$S/build3.log` → `$S/out3` (S = the scratch folder above); neighbours done
-  (1,606 skipped as the same text elsewhere); then validate, compare with `public/index/sem` by program.
-- The real run: agreed with index-a in `index-a--index-b--real-run.md` — index-a runs `build_all.py --skip kg,sem` at
-  06:28 (new `build_index.py`), then sem runs `LOCK_DIR=… with_data_lock.sh python3 scripts/build_all.py --only sem`
-  (sem reads `lectures.json`, `letters.json`, `books.json`, `verses/` of the new index), then `validate_sem.py --current`.
+## In progress (06:35)
+
+- The real run: agreed with index-a in `index-a--index-b--real-run.md` — index-a runs `build_all.py --skip kg,sem,…`
+  when index-b's batch is in (≈ 06:45–06:55; new `build_index.py`), then sem runs `LOCK_DIR=… with_data_lock.sh
+  python3 scripts/build_all.py --only sem` (sem reads `lectures.json`, `letters.json`, `books.json`, `verses/` of the new
+  index), then `validate_sem.py --current`. A waiter (`$S/real_run.sh`) does exactly this when `build_state.json` shows
+  the new index entry; logs `$S/real3.log`, `$S/validate_real3.log`.
 
 ## Left
 

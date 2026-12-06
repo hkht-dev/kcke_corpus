@@ -443,15 +443,21 @@ export function Segmented<T extends string>({ options, value, onChange, size = "
  * On a phone or a tablet (below the lg breakpoint, or a touch screen), a layer over the page — the site menu, a sheet, a
  * dialog, the verse panel, the search palette, the time lens, a toolbar menu — has an entry of its own in the browser's
  * history while it is open. The phone's Back (Android's Back, the iOS edge swipe) then closes the layer and the reader
- * stays on the page, at the same place (A13-04). Closed by its own button, Escape or a tap outside, the layer takes its
- * entry away again, so that no dead step is left behind. A link followed from inside the layer takes the place of the
- * layer's entry, so that Back from the new page returns to the page the layer was opened on, not to a copy of it.
- * The router never sees a layer's entry: it is the same address, with the router's own state copied into it.
+ * stays on the page, at the same place (A13-04). The router never sees a layer's entry: it has the page's address, with
+ * the router's own state copied into it, and the step back from it is not passed on to the router.
+ *  · Closed by its own button, Escape or a tap outside, the layer takes its entry away again (one step back), so that no
+ *    dead step is left behind. This is decided a moment after it closes: if a link was followed from inside the layer,
+ *    the new page has taken the entry's place instead (below), and if another layer opened in its place (the palette
+ *    opening the time lens), that layer takes the entry over.
+ *  · A link followed from inside a layer takes the place of the layer's entry, so that Back from the new page returns to
+ *    the page the layer was opened on, not to a copy of it.
  */
 const LAYER = "vaniLayer";
 type LayerEntry = { token: number; close: () => void; href: string; own: boolean; popped: boolean };
 const openLayers: LayerEntry[] = [];
 let layerSeq = 0;
+/** a layer that has just closed, whose entry is still the current one: taken over by a layer opening at once */
+let handover: { token: number; timer: number } | null = null;
 /** history.back() calls of ours whose popstate has not arrived; history changes asked for meanwhile wait for it */
 let pendingBack = 0;
 let waiting: (() => void)[] = [];
@@ -522,13 +528,24 @@ export function useBackCloses(open: boolean, onClose: () => void) {
     hookHistory();
     const layer: LayerEntry = { token: ++layerSeq, close: () => close.current(), href: window.location.href, own: true, popped: false };
     openLayers.push(layer);
-    const enter = () => { layer.href = window.location.href; origPush!({ ...((history.state as object | null) ?? {}), [LAYER]: layer.token }, ""); };
+    const enter = () => {
+      layer.href = window.location.href;
+      const state = { ...((history.state as object | null) ?? {}), [LAYER]: layer.token };
+      if (handover && layerOf(history.state) === handover.token) {      // the entry of a layer closed a moment ago
+        window.clearTimeout(handover.timer); handover = null;
+        origReplace!(state, "");
+      } else origPush!(state, "");
+    };
     if (pendingBack > 0) waiting.push(enter); else enter();
     return () => {
       const i = openLayers.indexOf(layer); if (i >= 0) openLayers.splice(i, 1);
       waiting = waiting.filter((f) => f !== enter);
-      if (layer.popped || !layer.own) return;
-      if (layerOf(history.state) === layer.token) goBack();
+      if (layer.popped || !layer.own || layerOf(history.state) !== layer.token) return;
+      const timer = window.setTimeout(() => {
+        if (handover?.token === layer.token) handover = null;
+        if (layerOf(history.state) === layer.token) goBack();
+      }, 0);
+      handover = { token: layer.token, timer };
     };
   }, [open]);
 }

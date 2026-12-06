@@ -163,10 +163,19 @@ writes (the list is kept in `build_report.json → ownFiles`). Folders of other 
   install the Python packages of `sem`, so a stage 3 change leaves `public/index/sem/` as it was there
   (`docs/SEM_NOTES.md` §3.5).
 * **Branches**: nothing is hard-coded. Scheduled and `repository_dispatch` runs always use the workflow file and the
-  code of the repository's **default branch** (whatever it is called) and commit there. GitHub only schedules
-  workflows that exist on the default branch — while this pipeline lives on another branch, the schedule does not
-  fire; merge it, or make that branch the default. A manual run uses and commits to the branch chosen in the
-  *Run workflow* menu (the workflow file must exist on the default branch for the button to appear).
+  code of the repository's **default branch** (whatever it is called) and commit there. A manual run uses and commits
+  to the branch chosen in the *Run workflow* menu (the workflow file must exist on the default branch for the button
+  to appear).
+* **Today** (checked 6 Dec 2026, about 06:30 UTC, read only: `gh api repos/hkht-dev/kcke_corpus --jq .default_branch`,
+  `gh run list -R hkht-dev/kcke_corpus -L 200`): the default branch is the working branch `claude/kind-dirac-nvp8a3`,
+  so the schedule fires. Its one scheduled run so far (00:12 UTC, 6 Dec) failed at "Has the source changed?" for want
+  of `SOURCE_REPO_TOKEN`, and every later one will until the secret is set. Once it is set, the sync commits as
+  `github-actions[bot]` to that same branch, beside the coordinator's savepoints — open decision 4 in `HANDOFF.md` §8
+  (a `main` branch) decides where it may commit.
+* **The two checks** run on GitHub as well: "Verify stage-3 mirror" (`verify-mirror.yml`) on every push to any branch
+  and on pull requests — 116 runs by 06:24 UTC on 6 Dec: 78 passed, 35 cancelled by a newer push, 3 failed (the first
+  three, 17:51–17:55 on 5 Dec); "Verify stage-4 mirror" (`verify-stage4.yml`) on pushes and pull requests that touch
+  `data/**` or the mirror scripts — 5 runs, all passed. Their results are on the repository's *Actions* tab.
 
 **The one secret:** `SOURCE_REPO_TOKEN` — a fine-grained personal access token (or GitHub App token) with read-only
 **Contents** permission on `zelarhq/kkce-kg-poc`. Add it under *Settings → Secrets and variables → Actions*. It is

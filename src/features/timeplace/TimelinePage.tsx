@@ -169,6 +169,15 @@ export default function TimelinePage() {
   const yearLanes = useMemo(() => { const c: Record<number, number[]> = {}; for (const it of items) { const y = new Date(it.ms).getUTCFullYear(); (c[y] ??= [0, 0, 0, 0, 0])[it.lane]++; } return c; }, [items]);
   const yearCounts = useMemo(() => Object.fromEntries(Object.entries(yearLanes).map(([y, a]) => [y, a.reduce((p, n) => p + n, 0)])) as Record<number, number>, [yearLanes]);
   const maxYear = useMemo(() => Math.max(1, ...Object.values(yearCounts)), [yearCounts]);
+  /** The years that have a guided journey of their own ("The year 1973", src/features/journeys/definitions.ts, "year by
+      year"): every year from the first year with a dated talk on that holds a talk or letter dated at least to its year.
+      Read from the whole collection, not from the lens: the journey is the same whatever the lens shows. */
+  const journeyYears = useMemo(() => {
+    const ys = new Set<string>(); let first = "9999";
+    for (const l of rec.talks ?? []) { const y = (l.d ?? l.dp ?? "").slice(0, 4); if (!y) continue; ys.add(y); if (l.d && y < first) first = y; }
+    for (const l of letters.data ?? []) { const y = (l.d ?? l.dp ?? "").slice(0, 4); if (y) ys.add(y); }
+    return new Set([...ys].filter((y) => y >= first));
+  }, [rec.talks, letters.data]);
 
   /* ---- state that lives outside React for 60fps drawing ---- */
   const lens = useTimeLens();
@@ -775,6 +784,8 @@ export default function TimelinePage() {
   const loading = rec.isLoading || letters.isLoading; const error = rec.error ?? letters.error;
   const spanDays = day1 - day0 + 1;
   const activeYear = new Date(day0 * DAY).getUTCFullYear() === new Date(day1 * DAY).getUTCFullYear() ? new Date(day0 * DAY).getUTCFullYear() : null;
+  /** the calendar year in view when the view is exactly one whole year (1 January to 31 December) and that year has a journey */
+  const oneYear = activeYear != null && fromIso === `${activeYear}-01-01` && toIso === `${activeYear}-12-31` && journeyYears.has(String(activeYear)) ? activeYear : null;
   const pxDayNow = W > 0 ? W / ((range[1] - range[0]) / DAY) : 0; const mode = modeOf(pxDayNow);
   const isFullRange = range[0] <= FULL[0] + DAY / 2 && range[1] >= FULL[1] - DAY / 2;
   const lensOn = !!(lens.from || lens.to); const lensHere = lens.from === fromIso && lens.to === toIso;
@@ -829,6 +840,8 @@ export default function TimelinePage() {
                   {/* a record dated to a month or a year only has no day on the axis: the count above cannot hold it, so it is named here */}
                   {looseHere.length > 0 && <> · <a href="#not-on-the-axis" className="font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{nf(looseHere.length)} more dated to a month or a year only</a></>}
                   {spanDays === 1 && <> · <Link to={to.day(fromIso)} className="font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Open the day <ArrowRight className="inline size-3" aria-hidden /></Link></>}
+                  {/* exactly one calendar year in view: its guided journey, where the year has one */}
+                  {oneYear && <> · <Link to={to.journey(`year-${oneYear}`)} className="font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">The year {oneYear}, a guided journey <ArrowRight className="inline size-3" aria-hidden /></Link></>}
                 </div>
               </div>
               <DateJump value={fromIso} onPick={goDate} label="Go to a date: opens a week around it" />

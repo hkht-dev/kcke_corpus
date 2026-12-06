@@ -322,7 +322,8 @@ export default [
       await sleep(1500);      // the first view settles
       const pins = await page.evaluate((sel) => [...document.querySelectorAll(`${sel} span`)].filter((s) => s.getBoundingClientRect().width > 0)
         .map((s) => { const b = s.parentElement.getBoundingClientRect(); return { name: s.textContent, x: b.left, y: b.top }; }), stage3d);
-      /* the label shown on hover, and every place name its box meets: which of the two is painted on top there? */
+      /* the label shown on hover, and every place name its box meets: which of the two is painted on top there? Both take
+         no pointer events, so each is made hittable for the moment of the test (elementFromPoint skips them otherwise). */
       const tip = () => page.evaluate((sel) => {
         const t = [...document.querySelectorAll(".float-tooltip-kap")].find((e) => getComputedStyle(e).display !== "none" && e.textContent.trim());
         if (!t) return null;
@@ -330,8 +331,10 @@ export default [
         const met = [...document.querySelectorAll(`${sel} span`)].filter((s) => !t.contains(s)).map((s) => {
           const r = s.getBoundingClientRect(); const x0 = Math.max(r.left, b.left), x1 = Math.min(r.right, b.right), y0 = Math.max(r.top, b.top), y1 = Math.min(r.bottom, b.bottom);
           if (x1 - x0 < 2 || y1 - y0 < 2) return null;
+          const spe = s.style.pointerEvents; s.style.pointerEvents = "auto";
           const hit = document.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2);
-          return { name: s.textContent, labelOnTop: !!hit && (t === hit || t.contains(hit)) };
+          s.style.pointerEvents = spe;
+          return { name: s.textContent, tipOnTop: !!hit && (t === hit || t.contains(hit)) };
         }).filter(Boolean);
         t.style.pointerEvents = pe;
         return { text: t.textContent.trim(), met };
@@ -351,7 +354,7 @@ export default [
       }
       if (!seen) throw new FlowError("no hover label appeared over any of the named places", { expected: "a label “<place> N talks & letters” when the pointer rests on a place", actual: `tried ${tried} places`, file: GLOBE3D });
       t.metric("names met by the hover label", seen.met.length ? seen.met.map((m) => m.name).join(", ") : "none");
-      const under = seen.met.filter((m) => !m.labelOnTop);
+      const under = seen.met.filter((m) => !m.tipOnTop);
       t.expect(under.length === 0, `the hover label of ${seen.place} painted above the place names it meets`, under.length ? `covered by ${under.map((m) => m.name).join(", ")}` : "above", GLOBE3D);
       if (!seen.met.length) t.warn("the hover label met no place name in this view: only that it appears was checked");
     },

@@ -106,6 +106,19 @@ export interface DeviceStorage {
   /** bytes this site uses on the device (texts, the app itself, your reading record), as the browser reports it */
   usage: number | null;
 }
+/**
+ * Forget what the service worker kept for reading: the texts that were opened and the lists, search files and
+ * knowledge-layer files that came with them — together they tell what was read. The app's own code and the books
+ * saved for offline stay. Used by "Delete my data", by a change of account on this device (./sync) and by My Atlas.
+ */
+export async function clearKept(): Promise<void> {
+  if (!offlineSupported()) return;
+  try {
+    const names = await caches.keys();
+    await Promise.all(names.filter((n) => n.startsWith("vani-") && !/^vani-(shell|assets|offline)-/.test(n)).map((n) => caches.delete(n)));
+  } catch { /* private mode, or the browser refused */ }
+}
+
 export async function deviceStorage(): Promise<DeviceStorage> {
   let keptPages: number | null = null; let usage: number | null = null;
   if (offlineSupported()) {

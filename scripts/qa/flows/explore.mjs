@@ -1,5 +1,6 @@
-/* Section 7 of the feature tracker — the corpus in pictures: the atlas, the verse heat grid, the Sanskrit words. */
-import { SkipFlow, fold, heading, nf, num, until } from "./lib.mjs";
+/* Section 7 of the feature tracker — the corpus in pictures: the atlas, the verse heat grid, the Sanskrit words, the
+ * trends, the explore hub and the corpus pulse. */
+import { SkipFlow, fold, heading, nf, num, settledTally, until } from "./lib.mjs";
 
 export default [
   {
@@ -86,6 +87,74 @@ export default [
       const text = await until(async () => { const s = (await page.locator("main").innerText()).replace(/\s+/g, " "); return s.includes(nf(n)) ? s : null; }, `${nf(n)} occurrences on the word page`, { timeout: 8000 })
         .catch(async () => (await page.locator("main").innerText()).replace(/\s+/g, " "));
       t.expect(text.includes(nf(n)), `${nf(n)} occurrences, as on the bubble`, text.slice(0, 160), "src/features/language/WordPage.tsx");
+    },
+  },
+  {
+    id: "7.3-trends", rows: ["7.3"], title: "Trends: a year's talks and letters in the yearly table open the lists with exactly those numbers; Back",
+    async run(t) {
+      const { page } = t;
+      await t.go("/explore/trends", { wait: "main h1" });
+      const table = page.locator("main table").filter({ has: page.locator("caption", { hasText: "Talks by kind, letters and words for each year" }) });
+      // the yearly table sits in a closed "Show the yearly figures as a table" (details): open it
+      const open = async () => {
+        const sum = page.locator("main details > summary").filter({ hasText: /yearly figures as a table/i }).first();
+        await sum.waitFor({ timeout: 20_000 });
+        if (!(await sum.evaluate((el) => el.parentElement.open))) { t.step("Show the yearly figures as a table"); await sum.click(); }
+        await table.waitFor({ timeout: 15_000 });
+      };
+      await open();
+      // the busiest year of talks: the row with the largest figure in the "talks" column (a link to /lectures?year=Y)
+      const rows = await table.locator('tbody tr').evaluateAll((trs) => trs.map((tr) => {
+        const a = [...tr.querySelectorAll("a[href]")];
+        const talk = a.find((x) => /^\/lectures\?year=\d{4}$/.test(x.getAttribute("href") ?? ""));
+        const letter = a.find((x) => /^\/letters\?year=\d{4}$/.test(x.getAttribute("href") ?? ""));
+        return talk && letter ? { year: talk.getAttribute("href").slice(-4), talks: Number(talk.textContent.replace(/\D/g, "")), letters: Number(letter.textContent.replace(/\D/g, "")) } : null;
+      }).filter(Boolean));
+      t.expect(rows.length > 0, "years in the table with links to their talks and letters", "none", "src/features/explore/TrendsPage.tsx");
+      const r = rows.reduce((a, x) => (x.talks > a.talks ? x : a), rows[0]);
+      for (const [kind, noun, n] of [["lectures", "talks?", r.talks], ["letters", "letters?", r.letters]]) {
+        t.step(`the ${noun.replace("?", "")} of ${r.year} in the table (${nf(n)})`);
+        const link = table.locator(`a[href="/${kind}?year=${r.year}"]`).filter({ hasText: /^\s*[\d,]+\s*$/ }).first();
+        await link.scrollIntoViewIfNeeded();
+        await link.click();
+        await page.waitForURL(`**/${kind}?year=${r.year}`);
+        const got = await settledTally(page, noun, { timeout: 25_000 });
+        t.expect(got === n, `${nf(n)} ${noun.replace("?", "")} in the list of ${r.year}, as the table says`, nf(got), kind === "lectures" ? "src/features/lectures/LecturesPage.tsx" : "src/features/letters/LettersPage.tsx");
+        t.step("Back");
+        await page.goBack();
+        await page.waitForURL("**/explore/trends");
+        await open();
+      }
+    },
+  },
+  {
+    id: "7.5-hub", rows: ["7.5"], title: "Explore hub: the headline numbers are the index's; a year of the corpus pulse opens the timeline on that year",
+    async run(t) {
+      const { page } = t;
+      const c = t.index("public/index/manifest.json")?.counts, q = t.index("public/index/stats.json")?.quality;
+      t.expect(!!c, "index/manifest.json with its counts", "none", "scripts/build_index.py");
+      const talks = (t.index("public/index/lectures.json") ?? []).filter((l) => !l.dupOf).length;
+      t.expect(talks === c.lectures - (q?.duplicateRecordings ?? 0), `the talks of lectures.json (${nf(talks)}, each recording once) to be the manifest's ${nf(c.lectures)} less the ${nf(q?.duplicateRecordings ?? 0)} second files`, nf(c.lectures - (q?.duplicateRecordings ?? 0)), "scripts/build_index.py");
+      await t.go("/explore", { wait: "main h1" });
+      const want = { Verses: c.verses, Talks: talks, Letters: c.letters, "Book chapters": c.bookChapters };
+      const got = await until(async () => {
+        const tiles = await page.evaluate((labels) => Object.fromEntries([...document.querySelectorAll("main .label")].filter((l) => labels.includes(l.textContent.trim())).map((l) => [l.textContent.trim(), (l.parentElement?.parentElement?.querySelector(".font-display")?.textContent ?? "").trim()])), Object.keys(want));
+        return Object.keys(want).every((k) => /\d/.test(tiles[k] ?? "")) ? tiles : null;
+      }, "the headline numbers of the hub", { timeout: 15_000 });
+      const wrong = Object.entries(want).filter(([k, n]) => num(got[k]) !== n).map(([k, n]) => `${k} ${got[k]} (index ${nf(n)})`);
+      t.expect(!wrong.length, "Verses, Talks, Letters and Book chapters as the index counts them", wrong.join(" · "), "src/features/explore/ExploreHub.tsx");
+      // the corpus pulse (home page): one link per year, "1972: 409 talks, 659 letters — open on the timeline"
+      await t.go("/", { wait: "main h1" });
+      const cols = page.locator('main a[aria-label$="— open on the timeline"]');
+      await until(async () => { if (await cols.count()) return true; await page.evaluate(() => window.scrollBy(0, Math.round(window.innerHeight * 0.8))); return false; }, "the corpus pulse on the home page (a link per year)", { timeout: 20_000, every: 400 });
+      const labels = await cols.evaluateAll((as) => as.map((a) => a.getAttribute("aria-label")));
+      const year = labels.map((l) => l.match(/^(\d{4}): ([\d,]+) talks?/)).filter(Boolean).reduce((a, m) => (num(m[2]) > num(a[2]) ? m : a))[1];
+      t.step(`the pulse column of ${year}`);
+      const col = page.locator(`main a[aria-label^="${year}:"][aria-label$="— open on the timeline"]`).first();
+      await col.scrollIntoViewIfNeeded();
+      await col.click();
+      await page.waitForURL(new RegExp(`/timeline\\?year=${year}$`));
+      await until(async () => (await page.locator(`main button[data-year="${year}"]`).getAttribute("aria-pressed")) === "true", `the timeline open on ${year} (its year button pressed)`, { timeout: 20_000 });
     },
   },
 ];

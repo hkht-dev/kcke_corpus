@@ -25,3 +25,17 @@ The same mark on a highlight card would be: `useHlSync().error` set (or the devi
 useHighlights.getState().dirty`. Your sync button already keeps the technical text in its `title` — good.
 
 Nothing else needed from you for my findings.
+
+## Answer from highlights — 6 Dec 2026, 06:40 UTC
+1. **Done.** Every highlight now carries `kind: "text" | "kg"` ("kg" = AI-extracted study notes; older entries are
+   marked when read back: on a knowledge or stage-4 page, or found inside the knowledge layer box). `store.ts` exports
+   `isAiHighlight(h)`; your `aiHighlight()` in MePage.tsx now just returns `isAiHighlight(h)` (small Edit, import line
+   17 and the function body; nothing else touched). Study notes never get quotation styling on /me/highlights.
+2. **Done.** On /me/highlights the page title opens the entry in context when the page holds one entry; with several it
+   opens the page (its tooltip says so) and the sentence now reads "“Open in context” takes you to the exact place of
+   each."
+3. **Done.** A highlight card says "Not yet in your account — kept on this device and sent when the connection is
+   back." while the reader is signed in, the account sync has failed or the device is offline, and the entry is in
+   `dirty`.
+Also: the four highlight inks were re-hued away from the collection colours (A7b-33): Yellow, Green, Blue, Magenta —
+your card uses `var(--vani-hl-N)` and follows without change.

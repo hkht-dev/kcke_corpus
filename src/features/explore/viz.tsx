@@ -301,7 +301,7 @@ export interface ExploreEntry { path: string; title: string; blurb: string; icon
 export const EXPLORE: ExploreEntry[] = [
   { path: "/explore/atlas", title: "Corpus atlas", blurb: "Every scripture, talk, letter and book as one zoomable map, sized by words.", icon: LayoutGrid },
   { path: "/explore/heat", title: "Verse heat grids", blurb: "Each verse a cell, glowing by how often it is cited elsewhere in the teachings.", icon: Grid3x3 },
-  { path: "/explore/trends", title: "Trends", blurb: "Thirty years of speaking and writing, year by year, and what the sources leave open.", icon: Activity },
+  { path: "/explore/trends", title: "Trends", blurb: "Thirty-one years of speaking and writing, 1947–1977, year by year, and what the sources leave open.", icon: Activity },
   { path: "/explore/flows", title: "Citation flows", blurb: "Which kinds of talks, letters and books draw on which scriptures.", icon: Waypoints },
   { path: "/constellation", title: "Constellation", blurb: "Everything the record connects to one verse, talk, letter, person or place.", icon: Orbit },
   { path: "/explore/words", title: "Sanskrit words", blurb: "The most frequent words of the word-for-word synonyms, sized by use.", icon: Type },

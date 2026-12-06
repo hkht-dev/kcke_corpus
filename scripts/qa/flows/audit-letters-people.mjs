@@ -200,6 +200,8 @@ export default [
       t.step("See in the network");
       await net.click();
       await page.waitForURL(new RegExp(`/people/network\\?p=${p.slug}`));
+      // the network opens with the person chosen: the panel beside it is headed with the person's name
+      await until(async () => (await page.locator("main h2").allInnerTexts()).some((h) => sameName(h, p.name)), `the network with ${p.name} chosen (a heading “${p.name}”)`, { timeout: 30_000 });
       await t.go("/people", { wait: 'main a[href="/people/network"]' });
       const l = t.need("letter");
       await t.go(`/letters/${l.id}`, { wait: `main a[href="/constellation/letter/${l.id}"]` });

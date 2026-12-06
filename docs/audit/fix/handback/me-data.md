@@ -9,11 +9,16 @@ Builder: me-data · scratch /tmp/claude-0/s/770239987828/scratchpad/w5/me-data �
 - Code read (all 8 files + MePage, charts, BookmarkButton, Chapter, VerseDrawer, sw.js, access.ts, migrations 0001–0004).
 - me-page is rewriting MePage.tsx at the same time: everything my findings need on the page goes to it as ONE
   request file (`requests/me-page--me-data--*.md`), not as edits of mine.
-- In progress (step 1 of 4): rewriting `store.ts` — checked read-back (merge/migrate), safe storage + health flag,
-  sections songs/knowledge, `owner`, per-day `base` (what the account held) for detecting a deletion elsewhere,
-  `heldDays`, bookmark `seen`, today store.
-- Next: step 2 `paths.ts` + `Tracker.tsx`; step 3 `sync.ts`; step 4 `mydata.ts` + new `Backup.tsx`; then build, mock
-  backend test, requests, marks.
+- Done (steps 1–3): `store.ts` (checked read-back, safe storage + health flag, sections songs/knowledge, `owner`,
+  per-day `base`, `heldDays`/`refusedAt`, bookmark `seen`, today store), `paths.ts` + `Tracker.tsx` (lease between
+  windows, per-page attribution, attention model for verse rows, drawer, resume address with journey and place, admin
+  link named "Access", no provider picture), `sync.ts` (claimDevice, look-before-push, held new sections, three-way
+  note merge, unsent-tail progress, deletion elsewhere recognised, delete clears kept texts and display name),
+  `offline.ts` `clearKept()` (asked by me-page).
+- Request from me-page (`requests/me-data--me-page--A13-18.md`): points 1–3 done in my files (answer to be written
+  in the file); point 4 (A7b-19 wording) with step 4.
+- In progress (step 4 of 4): `mydata.ts` (summary, restore from export) + new `Backup.tsx`.
+- Next: build, mock backend test, behaviour test file, requests, marks.
 
 ## Findings
 

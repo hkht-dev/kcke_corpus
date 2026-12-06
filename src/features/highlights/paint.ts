@@ -17,15 +17,17 @@ const NAMES = ["vani-hl-1", "vani-hl-2", "vani-hl-3", "vani-hl-4", "vani-hl-note
 
 /* ───────────────────────────── styles (index.css is not ours to edit) ───────────────────────────── */
 // ::highlight() rules use literal colours on purpose: custom properties inside highlight pseudos are unreliable in older engines.
+// The four inks (yellow, green, blue, magenta — store.ts HL_COLORS) stay clear of the five collection colours, which mean
+// nothing else (DESIGN_RULES R2: amber verses, teal talks, pink letters, periwinkle books, lavender songs).
 const INK: Record<"light" | "sepia" | "dark", string[]> = {
-  light: ["rgba(245,176,52,.44)", "rgba(52,196,186,.34)", "rgba(122,148,255,.34)", "rgba(240,118,150,.34)"],
-  sepia: ["rgba(226,150,24,.42)", "rgba(38,160,150,.32)", "rgba(96,122,226,.32)", "rgba(214,92,124,.32)"],
-  dark: ["rgba(240,171,69,.36)", "rgba(63,199,192,.30)", "rgba(138,162,255,.34)", "rgba(240,122,152,.32)"],
+  light: ["rgba(246,226,32,.48)", "rgba(72,186,92,.30)", "rgba(58,156,232,.28)", "rgba(206,84,206,.24)"],
+  sepia: ["rgba(222,200,20,.46)", "rgba(58,160,78,.30)", "rgba(48,136,206,.28)", "rgba(186,76,186,.25)"],
+  dark: ["rgba(226,214,64,.30)", "rgba(86,200,104,.28)", "rgba(72,170,236,.30)", "rgba(214,104,214,.30)"],
 };
 const SOLID: Record<"light" | "sepia" | "dark", string[]> = {
-  light: ["#e0981a", "#17a39d", "#5b76e8", "#dc5a7c"],
-  sepia: ["#c98412", "#1f8f88", "#4f68cf", "#c44d70"],
-  dark: ["#f0ab45", "#3fc7c0", "#8aa2ff", "#f07a98"],
+  light: ["#b5a600", "#2f9441", "#1f7fc4", "#ab42ab"],
+  sepia: ["#a39400", "#2a8a3a", "#1d70ad", "#9a3d9a"],
+  dark: ["#ddd64a", "#5fcf6f", "#4fb0f0", "#d873d8"],
 };
 function css(): string {
   // the un-classed root is the dark theme (site default); .light / .sepia override it

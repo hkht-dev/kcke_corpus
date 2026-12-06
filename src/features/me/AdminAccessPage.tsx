@@ -1,45 +1,72 @@
 /**
  * /admin/access — who may read Vāṇī Atlas. Administrators only: everyone else sees a short notice, and the
  * database refuses every call anyway (supabase/migrations/0003_access.sql).
- *   Requests   people waiting, with Approve / Block
- *   People     everyone who ever signed in — search, filter, block, restore, make or remove administrators
- *   Emails     the pre-approved list (approve an address before its owner signs up; paste many at once)
+ *   Requests   people waiting, with Approve / Refuse… (refusing is asked first, with an optional reason)
+ *   People     everyone who ever signed in — search, filter, block, restore, move back to waiting, make or remove administrators
+ *   Emails     the pre-approved list (approve an address before its owner signs up; paste many at once), what each
+ *              address will do before it is sent, and an invitation to copy afterwards
  *   History    the audit trail of every decision
+ * Every decision says what it did and offers Undo for ten seconds where the earlier state can be put back exactly; the
+ * keyboard focus then goes to the next request (or to the notice). When the database answers that this account is no
+ * longer an administrator, the lists are dropped at once and the access is asked again — the page then shows what a
+ * reload would.
  */
-import { useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { format, formatDistanceToNowStrict } from "date-fns";
-import { Ban, Check, Inbox, MailPlus, RefreshCw, Search, ShieldCheck, ShieldMinus, ShieldPlus, Trash2, TriangleAlert, Undo2, X } from "lucide-react";
+import { Ban, Check, Copy, Hourglass, Inbox, MailPlus, RefreshCw, Search, ShieldCheck, ShieldMinus, ShieldPlus, Trash2, TriangleAlert, Undo2, X } from "lucide-react";
 import { Badge, Button, Dialog, Empty, ErrorState, Loading, Page, PageHeader, Segmented, Stat, TabPanel, Tabs, nf, type TabItem } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { accessRequired, useAccess } from "./access";
+import { accessRequired, checkAccess, useAccess } from "./access";
 import { serverLock } from "./pass";
 import {
-  ADMIN_KEYS, AUDIT_PAGE, allowEmails, listAllowed, listAudit, listMembers, parseEmails, removeEmail, setAccess, setAdmin,
-  type AllowedEmail, type AuditEntry, type Member, type MemberStatus,
+  ADMIN_KEYS, ADMIN_TEXT, AUDIT_PAGE, allowEmails, failureOf, listAllowed, listAudit, listMembers, parseEmails, planEmails, removeEmail, setAccess, setAdmin,
+  type AdminFailure, type AllowedEmail, type AuditEntry, type EmailPlan, type Member, type MemberStatus,
 } from "./accessAdmin";
 
 type TabId = "requests" | "people" | "emails" | "history";
 type Filter = "all" | MemberStatus | "admins";
-type Notice = { tone: "ok" | "error"; text: string } | null;
-type Ask = { kind: "block" | "admin" | "unadmin"; member: Member } | null;
+type Notice = { tone: "ok" | "error"; text: string; undo?: () => void } | null;
+type Ask = { kind: "refuse" | "block" | "admin" | "unadmin"; member: Member } | null;
 /** Runs one action: `key` marks it as in flight; the confirmation is `done`, or the sentence the action itself returns. */
-type Run = (key: string, fn: () => Promise<unknown>, done?: string) => Promise<void>;
+type Run = (key: string, fn: () => Promise<unknown>, done?: string, undo?: () => void) => Promise<boolean>;
+type Decide = (m: Member, status: MemberStatus, note?: string) => Promise<void>;
+type Refocus = (rows: (string | null | undefined)[]) => void;
+/** The rows next to a row (`data-row`), as they are on the screen now: where the focus can go once it is gone. */
+const neighbours = (row: string) => {
+  const li = document.querySelector(`[data-row="${CSS.escape(row)}"]`);
+  return [li?.nextElementSibling?.getAttribute("data-row"), li?.previousElementSibling?.getAttribute("data-row")];
+};
 
 const TAB_IDS: TabId[] = ["requests", "people", "emails", "history"];
 const IDS = "access-admin";
+const UNDO_MS = 10_000;
 const day = (iso: string) => format(new Date(iso), "d MMM yyyy");
 const dayTime = (iso: string) => format(new Date(iso), "d MMM yyyy, HH:mm");
 const ago = (iso: string) => formatDistanceToNowStrict(new Date(iso), { addSuffix: true });
 const who = (m: Pick<Member, "email">) => m.email ?? "this account";
+/** The role or the sign-in is gone: nothing on this page can be done any more. */
+const lostRights = (e: unknown) => { const r = failureOf(e); return r === "not-admin" || r === "session"; };
+const NOT_SAVED: Record<AdminFailure, ((e: unknown) => string)> = {
+  network: () => `Not saved — ${ADMIN_TEXT.network.charAt(0).toLowerCase()}${ADMIN_TEXT.network.slice(1)}`,
+  "not-admin": () => "Not saved — your account is no longer an administrator.",
+  session: () => "Not saved — your sign-in is no longer accepted. Checking it again…",
+  refused: (e) => (e instanceof Error ? e.message : String(e)),
+};
+const notSaved = (e: unknown) => NOT_SAVED[failureOf(e) ?? "refused"](e);
+// R12 on phones: badges and counters at 12 px (the kit's are 11 px)
+const BADGE = "text-xs";
 
 export default function AdminAccessPage() {
   const isAdmin = useAccess((s) => s.isAdmin);
+  const qc = useQueryClient();
+  // nothing an administrator saw stays in memory once the role is gone
+  useEffect(() => { if (!isAdmin) qc.removeQueries({ queryKey: [IDS] }); }, [isAdmin, qc]);
   const crumbs = [{ label: "My Atlas", to: "/me" }, { label: "Access" }];
   if (!accessRequired || !isAdmin) {
     return (
-      <Page className="max-w-3xl">
+      <Page>
         <PageHeader eyebrow="Administration" title="Access" crumbs={crumbs} />
         <Empty icon={<ShieldCheck />} title={accessRequired ? "Administrators only" : "Access control is switched off"} action={<Button to="/" variant="primary">Back to the atlas</Button>}>
           {accessRequired
@@ -63,11 +90,32 @@ function AdminAccess({ crumbs }: { crumbs: { label: string; to?: string }[] }) {
   const [notice, setNotice] = useState<Notice>(null);
   const [working, setWorking] = useState<string | null>(null);
   const [ask, setAsk] = useState<Ask>(null);
+  const [revoked, setRevoked] = useState(false);
+  const noticeRef = useRef<HTMLParagraphElement>(null);
 
-  const members = useQuery({ queryKey: ADMIN_KEYS.members, queryFn: listMembers, refetchInterval: 30_000, staleTime: 10_000 });
-  const allowed = useQuery({ queryKey: ADMIN_KEYS.allowed, queryFn: listAllowed, staleTime: 30_000 });
+  const members = useQuery({ queryKey: ADMIN_KEYS.members, queryFn: listMembers, refetchInterval: 30_000, staleTime: 10_000, enabled: !revoked });
+  const allowed = useQuery({ queryKey: ADMIN_KEYS.allowed, queryFn: listAllowed, staleTime: 30_000, enabled: !revoked });
 
-  const list = members.data ?? [];
+  // The database answered that this account is no longer an administrator (or no longer signed in): drop every list
+  // at once and ask the access again. Without the role the page then says "Administrators only".
+  const revoking = useRef(false);
+  const revoke = useCallback(() => {
+    if (revoking.current) return;
+    revoking.current = true;
+    setRevoked(true);
+    qc.removeQueries({ queryKey: [IDS] });
+    void checkAccess().finally(() => { revoking.current = false; setRevoked(false); });
+  }, [qc]);
+  useEffect(() => { if (lostRights(members.error) || lostRights(allowed.error)) revoke(); }, [members.error, allowed.error, revoke]);
+
+  // Undo is offered for ten seconds
+  useEffect(() => {
+    if (!notice?.undo) return;
+    const t = window.setTimeout(() => setNotice((n) => (n?.undo ? { ...n, undo: undefined } : n)), UNDO_MS);
+    return () => window.clearTimeout(t);
+  }, [notice]);
+
+  const list = useMemo(() => members.data ?? [], [members.data]);
   const counts = useMemo(() => ({
     pending: list.filter((m) => m.status === "pending").length,
     approved: list.filter((m) => m.status === "approved").length,
@@ -75,27 +123,58 @@ function AdminAccess({ crumbs }: { crumbs: { label: string; to?: string }[] }) {
     admins: list.filter((m) => m.is_admin).length,
   }), [list]);
 
-  const run: Run = async (key, fn, done) => {
+  const run: Run = async (key, fn, done, undo) => {
     setWorking(key); setNotice(null);
-    try { const said = await fn(); setNotice({ tone: "ok", text: done ?? (typeof said === "string" ? said : "Done.") }); }
-    catch (e) { setNotice({ tone: "error", text: e instanceof Error ? e.message : String(e) }); }
-    finally {
-      setWorking(null);
-      void qc.invalidateQueries({ queryKey: [IDS] });
+    let ok = false;
+    try {
+      const said = await fn();
+      setNotice({ tone: "ok", text: done ?? (typeof said === "string" ? said : "Done."), undo });
+      ok = true;
+    } catch (e) {
+      setNotice({ tone: "error", text: notSaved(e) });
+      if (lostRights(e)) { setWorking(null); revoke(); return false; }
     }
+    setWorking(null);
+    await qc.invalidateQueries({ queryKey: [IDS] }).catch(() => undefined);
+    return ok;
   };
-  const decide = (m: Member, status: MemberStatus, note?: string) =>
-    run(`${m.user_id}:${status}`, () => setAccess(m.user_id, status, note), status === "approved" ? `${who(m)} can now read the atlas.` : status === "blocked" ? `${who(m)} is blocked.` : `${who(m)} is waiting again.`);
+
+  /**
+   * After an action (A14-09): the focus stays where it is if that control is still there; else it goes to the first
+   * control of the first row named in `rows` that still exists (the same row, the next, the one before), else to the notice.
+   */
+  const refocus: Refocus = (rows) => window.setTimeout(() => {
+    const a = document.activeElement as HTMLElement | null;
+    if (a && a !== document.body && a.isConnected && !(a as HTMLButtonElement).disabled) return;
+    for (const row of rows) {
+      const b = row ? document.querySelector<HTMLElement>(`[data-row="${CSS.escape(row)}"] button:not([disabled])`) : null;
+      if (b) { b.focus(); return; }
+    }
+    noticeRef.current?.focus();
+  }, 80);
+  const around = (m: Member) => [m.user_id, ...neighbours(m.user_id)];
+
+  const decide: Decide = async (m, status, note) => {
+    const near = around(m);
+    const before = m.status;
+    const text = status === "approved" ? (before === "blocked" ? `${who(m)} can read the atlas again.` : `${who(m)} can now read the atlas.`)
+      : status === "blocked" ? (before === "pending" ? `The request of ${who(m)} was refused: access is switched off for this account.` : `${who(m)} is blocked${m.is_admin ? " and is no longer an administrator" : ""}.`)
+      : `${who(m)} is waiting again.`;
+    // Undo puts back exactly what was there — not for an administrator who loses access (the role goes with it)
+    const undo = m.is_admin && status !== "approved" ? undefined : () => void decide({ ...m, status, note: note?.trim() || null }, before, m.note ?? undefined);
+    await run(`${m.user_id}:${status}`, () => setAccess(m.user_id, status, note), text, undo);
+    refocus(near);
+  };
 
   const tabs: TabItem<TabId>[] = [
-    { id: "requests", label: "Requests", count: members.data ? counts.pending : undefined },
-    { id: "people", label: "People", count: members.data ? list.length : undefined },
-    { id: "emails", label: "Emails", count: allowed.data ? allowed.data.length : undefined },
+    { id: "requests", label: "Requests", count: members.data ? <span className={BADGE}>{counts.pending}</span> : undefined },
+    { id: "people", label: "People", count: members.data ? <span className={BADGE}>{list.length}</span> : undefined },
+    { id: "emails", label: "Emails", count: allowed.data ? <span className={BADGE}>{allowed.data.length}</span> : undefined },
     { id: "history", label: "History" },
   ];
 
   return (
-    <Page className="max-w-5xl">
+    <Page>
       <PageHeader eyebrow="Administration" title="Access" crumbs={crumbs}
         lede="Decide who may read Vāṇī Atlas. Nobody sees anything of it until one of the administrators has approved them."
         actions={<Button icon={<RefreshCw />} loading={members.isFetching} onClick={() => void qc.invalidateQueries({ queryKey: [IDS] })}>Refresh</Button>} />
@@ -109,42 +188,54 @@ function AdminAccess({ crumbs }: { crumbs: { label: string; to?: string }[] }) {
 
       <ServerLockLine />
 
-      <Tabs tabs={tabs} value={tab} onChange={setTab} idBase={IDS} variant="underline" aria-label="Access administration" className="mt-6" />
+      {/* four tabs fit a 375 px phone: a narrower gap there */}
+      <Tabs tabs={tabs} value={tab} onChange={setTab} idBase={IDS} variant="underline" aria-label="Access administration" className="mt-6 gap-3 sm:gap-5" />
 
       <div aria-live="polite" className="mt-4 min-h-6">
         {notice && (
-          <p role={notice.tone === "error" ? "alert" : "status"}
-            className={cn("flex items-start gap-2 rounded-xl border px-3.5 py-2.5 text-sm text-ink", notice.tone === "error" ? "border-danger/40 bg-danger/10" : "border-success/40 bg-success/10")}>
-            <span className="min-w-0 flex-1 break-words">{notice.text}</span>
-            <button type="button" aria-label="Dismiss" className="shrink-0 text-muted hover:text-ink" onClick={() => setNotice(null)}><X aria-hidden className="size-4" /></button>
+          <p ref={noticeRef} tabIndex={-1} role={notice.tone === "error" ? "alert" : "status"}
+            className={cn("flex items-center gap-2 rounded-xl border px-3.5 py-1.5 text-sm text-ink", notice.tone === "error" ? "border-danger/40 bg-danger/10" : "border-success/40 bg-success/10")}>
+            <span className="min-w-0 flex-1 break-words py-1">{notice.text}</span>
+            {notice.undo && (
+              <button type="button" className="shrink-0 rounded-full px-2.5 py-1 font-medium text-accent underline-offset-4 hover:underline disabled:opacity-50 max-sm:min-h-11" disabled={working !== null}
+                onClick={() => { const undo = notice.undo; setNotice(null); undo?.(); }}>
+                Undo
+              </button>
+            )}
+            <button type="button" aria-label="Dismiss" className="grid size-8 shrink-0 place-items-center rounded-full text-muted hover:text-ink max-sm:size-11" onClick={() => setNotice(null)}><X aria-hidden className="size-4" /></button>
           </p>
         )}
       </div>
 
-      {members.isError && !members.data ? <ErrorState error={members.error} title="Could not load the list of people." onRetry={() => void members.refetch()} /> : members.isLoading ? <Loading /> : (
+      {revoked ? <Loading /> : members.isError && !members.data ? <ErrorState error={members.error} title="Could not load the list of people." onRetry={() => void members.refetch()} /> : members.isLoading ? <Loading /> : (
         <>
-          <TabPanel idBase={IDS} id="requests" active={tab === "requests"} className="mt-2 outline-none">
-            <Requests list={list} working={working} onDecide={decide} />
+          <TabPanel idBase={IDS} id="requests" active={tab === "requests"} className="mt-2 rounded-xl">
+            <Requests list={list} working={working} onDecide={decide} onAsk={setAsk} />
           </TabPanel>
-          <TabPanel idBase={IDS} id="people" active={tab === "people"} className="mt-2 outline-none">
+          <TabPanel idBase={IDS} id="people" active={tab === "people"} className="mt-2 rounded-xl">
             <People list={list} me={me} working={working} onDecide={decide} onAsk={setAsk} />
           </TabPanel>
         </>
       )}
-      <TabPanel idBase={IDS} id="emails" active={tab === "emails"} className="mt-2 outline-none">
-        <Emails list={allowed.data} loading={allowed.isLoading} error={allowed.isError ? allowed.error : null} retry={() => void allowed.refetch()} working={working} run={run} />
-      </TabPanel>
-      <TabPanel idBase={IDS} id="history" active={tab === "history"} className="mt-2 outline-none">
-        <AuditTrail />
-      </TabPanel>
+      {!revoked && (
+        <>
+          <TabPanel idBase={IDS} id="emails" active={tab === "emails"} className="mt-2 rounded-xl">
+            <Emails list={allowed.data} members={members.data} loading={allowed.isLoading} error={allowed.isError ? allowed.error : null} retry={() => void allowed.refetch()} working={working} run={run} refocus={refocus} />
+          </TabPanel>
+          <TabPanel idBase={IDS} id="history" active={tab === "history"} className="mt-2 rounded-xl">
+            <AuditTrail onLostRights={revoke} />
+          </TabPanel>
+        </>
+      )}
 
       <ConfirmDialog ask={ask} busy={working !== null} onClose={() => setAsk(null)}
         onConfirm={async (note) => {
           if (!ask) return;
           const m = ask.member;
-          if (ask.kind === "block") await decide(m, "blocked", note);
-          else await run(`${m.user_id}:admin`, () => setAdmin(m.user_id, ask.kind === "admin"), ask.kind === "admin" ? `${who(m)} is now an administrator.` : `${who(m)} is no longer an administrator.`);
+          if (ask.kind === "block" || ask.kind === "refuse") { await decide(m, "blocked", note); setAsk(null); return; }
+          await run(`${m.user_id}:admin`, () => setAdmin(m.user_id, ask.kind === "admin"), ask.kind === "admin" ? `${who(m)} is now an administrator.` : `${who(m)} is no longer an administrator.`);
           setAsk(null);
+          refocus(around(m));
         }} />
     </Page>
   );
@@ -170,19 +261,22 @@ function ServerLockLine() {
     );
   }
   return (
-    <p role="status" className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-      <span aria-hidden className={cn("size-2 shrink-0 rounded-full", state === "on" ? "bg-success" : state === "unknown" ? "bg-warn" : "bg-line-strong")} />
-      {state === "on" && <span>Server lock on — data files are refused without a pass</span>}
-      {state === "none" && <span>This host has no access server (local or static copy)</span>}
-      {state === "checking" && <span>Checking the server lock…</span>}
-      {state === "unknown" && (
-        <>
-          <span>Server lock: could not be checked</span>
-          <button type="button" className="font-medium text-accent underline-offset-4 hover:underline disabled:opacity-50" disabled={lock.isFetching} onClick={() => void lock.refetch()}>
-            {lock.isFetching ? "Checking…" : "Retry"}
-          </button>
-        </>
-      )}
+    // the dot and its sentence stay on one line, also on a phone
+    <p role="status" className="mt-4 flex items-start gap-2 text-sm text-muted">
+      <span aria-hidden className={cn("mt-1.5 size-2 shrink-0 rounded-full", state === "on" ? "bg-success" : state === "unknown" ? "bg-warn" : "bg-line-strong")} />
+      <span className="min-w-0">
+        {state === "on" && "Server lock on — data files are refused without a pass"}
+        {state === "none" && "This host has no access server (local or static copy)"}
+        {state === "checking" && "Checking the server lock…"}
+        {state === "unknown" && (
+          <>
+            Server lock: could not be checked{" "}
+            <button type="button" className="font-medium text-accent underline-offset-4 hover:underline disabled:opacity-50 max-sm:min-h-11" disabled={lock.isFetching} onClick={() => void lock.refetch()}>
+              {lock.isFetching ? "Checking…" : "Retry"}
+            </button>
+          </>
+        )}
+      </span>
     </p>
   );
 }
@@ -190,11 +284,11 @@ function ServerLockLine() {
 /* ------------------------------------------------------------------ people */
 
 function StatusBadge({ status }: { status: MemberStatus }) {
-  return status === "approved" ? <Badge tone="success" dot>Approved</Badge> : status === "blocked" ? <Badge tone="danger" dot>Blocked</Badge> : <Badge tone="warn" dot>Waiting</Badge>;
+  return status === "approved" ? <Badge tone="success" dot className={BADGE}>Approved</Badge> : status === "blocked" ? <Badge tone="danger" dot className={BADGE}>Blocked</Badge> : <Badge tone="warn" dot className={BADGE}>Waiting</Badge>;
 }
 
-function MemberRow({ m, self, working, onDecide, onAsk, compact }: {
-  m: Member; self: boolean; working: string | null; onDecide: (m: Member, s: MemberStatus) => void; onAsk?: (a: Ask) => void; compact?: boolean;
+function MemberRow({ m, self, working, onDecide, onAsk, compact, approveIsPrimary }: {
+  m: Member; self: boolean; working: string | null; onDecide: Decide; onAsk: (a: Ask) => void; compact?: boolean; approveIsPrimary?: boolean;
 }) {
   const busy = (k: string) => working === `${m.user_id}:${k}`;
   const idle = working === null;
@@ -202,13 +296,13 @@ function MemberRow({ m, self, working, onDecide, onAsk, compact }: {
     ? `${m.status === "approved" ? "Approved" : m.status === "blocked" ? "Blocked" : "Moved back to waiting"} ${day(m.decided_at)}${m.decided_by_email ? ` by ${m.decided_by_email}` : ""}`
     : null;
   return (
-    <li className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
+    <li data-row={m.user_id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="min-w-0 break-all font-medium text-ink">{m.email ?? <span className="text-faint">no email address</span>}</span>
           {!compact && <StatusBadge status={m.status} />}
-          {m.is_admin && <Badge tone="accent">Administrator</Badge>}
-          {self && <Badge>You</Badge>}
+          {m.is_admin && <Badge tone="accent" className={BADGE}>Administrator</Badge>}
+          {self && <Badge className={BADGE}>You</Badge>}
         </div>
         <div className="mt-1 text-xs text-muted">
           {compact ? <>Asked {ago(m.requested_at)} · <span className="text-faint">{dayTime(m.requested_at)}</span></> : <>Asked {day(m.requested_at)}{decided && <> · {decided}</>}</>}
@@ -219,20 +313,24 @@ function MemberRow({ m, self, working, onDecide, onAsk, compact }: {
         <div className="flex flex-wrap gap-2 sm:shrink-0 sm:justify-end">
           {m.status === "pending" && (
             <>
-              <Button variant="primary" icon={<Check />} loading={busy("approved")} disabled={!idle} onClick={() => onDecide(m, "approved")} aria-label={`Approve ${who(m)}`}>Approve</Button>
-              <Button variant="danger" icon={<Ban />} loading={busy("blocked")} disabled={!idle} onClick={() => onDecide(m, "blocked")} aria-label={`Block ${who(m)}`}>Block</Button>
+              {/* R6: one primary per view — Approve is primary only when it is the one decision on the page */}
+              <Button size={compact ? "md" : "sm"} variant={approveIsPrimary ? "primary" : "secondary"} icon={<Check />} loading={busy("approved")} disabled={!idle} onClick={() => void onDecide(m, "approved")} aria-label={`Approve ${who(m)}`}>Approve</Button>
+              <Button size={compact ? "md" : "sm"} variant="ghost" icon={<Ban />} disabled={!idle} onClick={() => onAsk({ kind: "refuse", member: m })} aria-label={`Refuse the request of ${who(m)}`}>Refuse…</Button>
             </>
           )}
-          {m.status === "approved" && onAsk && (
+          {m.status === "approved" && (
             <>
               {m.is_admin
                 ? <Button size="sm" icon={<ShieldMinus />} disabled={!idle} onClick={() => onAsk({ kind: "unadmin", member: m })} aria-label={`Remove the administrator role from ${who(m)}`}>Remove admin</Button>
                 : <Button size="sm" icon={<ShieldPlus />} disabled={!idle} onClick={() => onAsk({ kind: "admin", member: m })} aria-label={`Make ${who(m)} an administrator`}>Make admin</Button>}
-              <Button size="sm" variant="danger" icon={<Ban />} disabled={!idle} onClick={() => onAsk({ kind: "block", member: m })} aria-label={`Block ${who(m)}`}>Block</Button>
+              <Button size="sm" variant="danger" icon={<Ban />} disabled={!idle} onClick={() => onAsk({ kind: "block", member: m })} aria-label={`Block ${who(m)}`}>Block…</Button>
             </>
           )}
           {m.status === "blocked" && (
-            <Button size="sm" icon={<Undo2 />} loading={busy("approved")} disabled={!idle} onClick={() => onDecide(m, "approved")} aria-label={`Restore access for ${who(m)}`}>Restore access</Button>
+            <>
+              <Button size="sm" icon={<Undo2 />} loading={busy("approved")} disabled={!idle} onClick={() => void onDecide(m, "approved")} aria-label={`Restore access for ${who(m)}`}>Restore access</Button>
+              <Button size="sm" variant="ghost" icon={<Hourglass />} loading={busy("pending")} disabled={!idle} onClick={() => void onDecide(m, "pending")} aria-label={`Move ${who(m)} back to waiting`}>Move back to waiting</Button>
+            </>
           )}
         </div>
       )}
@@ -240,14 +338,14 @@ function MemberRow({ m, self, working, onDecide, onAsk, compact }: {
   );
 }
 
-function Requests({ list, working, onDecide }: { list: Member[]; working: string | null; onDecide: (m: Member, s: MemberStatus) => void }) {
+function Requests({ list, working, onDecide, onAsk }: { list: Member[]; working: string | null; onDecide: Decide; onAsk: (a: Ask) => void }) {
   const waiting = list.filter((m) => m.status === "pending");
   if (!waiting.length) {
     return <Empty icon={<Inbox />} title="Nobody is waiting">New requests appear here by themselves. To let someone in before they ask, add their address under Emails.</Empty>;
   }
   return (
     <ul className="card divide-y divide-line">
-      {waiting.map((m) => <MemberRow key={m.user_id} m={m} self={false} working={working} onDecide={onDecide} compact />)}
+      {waiting.map((m) => <MemberRow key={m.user_id} m={m} self={false} working={working} onDecide={onDecide} onAsk={onAsk} compact approveIsPrimary={waiting.length === 1} />)}
     </ul>
   );
 }
@@ -256,7 +354,7 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: "all", label: "All" }, { value: "approved", label: "Approved" }, { value: "pending", label: "Waiting" }, { value: "blocked", label: "Blocked" }, { value: "admins", label: "Admins" },
 ];
 
-function People({ list, me, working, onDecide, onAsk }: { list: Member[]; me: string | null; working: string | null; onDecide: (m: Member, s: MemberStatus) => void; onAsk: (a: Ask) => void }) {
+function People({ list, me, working, onDecide, onAsk }: { list: Member[]; me: string | null; working: string | null; onDecide: Decide; onAsk: (a: Ask) => void }) {
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const [limit, setLimit] = useState(100);
@@ -273,7 +371,8 @@ function People({ list, me, working, onDecide, onAsk }: { list: Member[]; me: st
           <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint" />
           <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setLimit(100); }} placeholder="Search by email or note" className="input pl-9" />
         </label>
-        <Segmented options={FILTERS} value={filter} onChange={(v) => { setFilter(v); setLimit(100); }} size="sm" full aria-label="Show" className="lg:w-auto" />
+        {/* R12: the filter chips take a 44 px touch height on phones */}
+        <Segmented options={FILTERS} value={filter} onChange={(v) => { setFilter(v); setLimit(100); }} size="sm" full aria-label="Show" className="lg:w-auto max-sm:[&>button]:h-11" />
       </div>
       <p className="mt-3 text-xs text-faint" aria-live="polite">{nf(shown.length)} of {nf(list.length)} {list.length === 1 ? "person" : "people"}</p>
       {shown.length ? (
@@ -291,79 +390,130 @@ function People({ list, me, working, onDecide, onAsk }: { list: Member[]; me: st
 function ConfirmDialog({ ask, busy, onClose, onConfirm }: { ask: Ask; busy: boolean; onClose: () => void; onConfirm: (note: string) => Promise<void> }) {
   const [note, setNote] = useState("");
   const m = ask?.member;
-  const text: Record<NonNullable<Ask>["kind"], { title: string; body: ReactNode; action: string }> = {
-    block: { title: "Block this person?", body: <>They are signed out of the atlas within a few minutes and cannot come back until an administrator restores their access.</>, action: "Block" },
-    admin: { title: "Make this person an administrator?", body: <>Administrators can approve and block people, pre-approve addresses and appoint other administrators.</>, action: "Make administrator" },
-    unadmin: { title: "Remove the administrator role?", body: <>They keep reading the atlas but can no longer decide who else may.</>, action: "Remove role" },
+  const text: Record<NonNullable<Ask>["kind"], { title: string; body: ReactNode; action: string; cancel: string }> = {
+    refuse: { title: "Refuse this request?", body: <>They will see that access is switched off for their account. You can move them back to waiting, or let them in, later on the People tab.</>, action: "Refuse", cancel: "Leave waiting" },
+    block: { title: "Block this person?", body: <>They are signed out of the atlas within a few minutes and cannot come back until an administrator restores their access.</>, action: "Block", cancel: "Cancel" },
+    admin: { title: "Make this person an administrator?", body: <>Administrators can approve and block people, pre-approve addresses and appoint other administrators.</>, action: "Make administrator", cancel: "Cancel" },
+    unadmin: { title: "Remove the administrator role?", body: <>They keep reading the atlas but can no longer decide who else may.</>, action: "Remove role", cancel: "Cancel" },
   };
   const t = ask ? text[ask.kind] : null;
+  const withReason = ask?.kind === "block" || ask?.kind === "refuse";
+  const danger = withReason;
   const close = () => { setNote(""); onClose(); };
+  // a form, so that Enter in the reason field confirms
+  const submit = (e: FormEvent) => { e.preventDefault(); if (!busy && ask) void onConfirm(note).then(() => setNote("")); };
   return (
     <Dialog open={ask !== null} onClose={close} size="sm" title={t?.title} description={m ? who(m) : undefined}
       footer={ask && t && (
         <>
-          <Button variant="ghost" onClick={close} disabled={busy}>Cancel</Button>
-          <Button variant={ask.kind === "block" ? "danger" : "primary"} loading={busy} onClick={() => void onConfirm(note).then(() => setNote(""))} data-autofocus={ask.kind === "block" ? undefined : true}>{t.action}</Button>
+          <Button variant="ghost" onClick={close} disabled={busy}>{t.cancel}</Button>
+          <Button type="submit" form="access-confirm" variant={danger ? "danger" : "primary"} loading={busy} data-autofocus={withReason ? undefined : true}>{t.action}</Button>
         </>
       )}>
-      {t && <p className="text-sm text-muted">{t.body}</p>}
-      {ask?.kind === "block" && (
-        <label className="mt-4 block text-sm">
-          <span className="font-medium text-ink">Reason <span className="font-normal text-faint">(optional — only administrators see it)</span></span>
-          <input type="text" value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} className="input mt-1.5" data-autofocus />
-        </label>
-      )}
+      <form id="access-confirm" onSubmit={submit}>
+        {t && <p className="text-sm text-muted">{t.body}</p>}
+        {withReason && (
+          <label className="mt-4 block text-sm">
+            <span className="font-medium text-ink">Reason <span className="font-normal text-faint">(optional — only administrators see it)</span></span>
+            <input type="text" value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} className="input mt-1.5" data-autofocus />
+          </label>
+        )}
+      </form>
     </Dialog>
   );
 }
 
 /* ------------------------------------------------------------------ pre-approved emails */
 
-function Emails({ list, loading, error, retry, working, run }: {
-  list: AllowedEmail[] | undefined; loading: boolean; error: unknown; retry: () => void; working: string | null; run: Run;
+/** "a@b.org", "a@b.org and c@d.org", "a@b.org, c@d.org and 3 more" */
+function addresses(list: string[]): string {
+  if (list.length <= 1) return list[0] ?? "";
+  if (list.length <= 4) return `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`;
+  return `${list.slice(0, 3).join(", ")} and ${nf(list.length - 3)} more`;
+}
+
+/** What happened, address by address (A14-13): sentences for the notice. */
+function outcome(plan: { email: string; plan: EmailPlan }[], sent: Set<string>, added: Set<string>, failed: { email: string; reason: string }[]): string {
+  const of = (k: EmailPlan, wasSent = true) => plan.filter((p) => p.plan === k && (wasSent ? added.has(p.email) : !sent.has(p.email))).map((p) => p.email);
+  const out: string[] = [];
+  const fresh = of("new"), waiting = of("waiting"), approved = of("approved"), blocked = of("blocked"), renoted = of("listed"), unchanged = of("listed", false);
+  if (fresh.length) out.push(`Pre-approved: ${addresses(fresh)} — let in at the first sign-in.`);
+  if (waiting.length) out.push(`Let in now (${waiting.length === 1 ? "this person was" : "these people were"} waiting): ${addresses(waiting)}.`);
+  if (approved.length) out.push(`On the list now; ${approved.length === 1 ? "already reads" : "already read"} the atlas: ${addresses(approved)}.`);
+  if (blocked.length) out.push(`On the list, but access stays switched off for ${addresses(blocked)} — use Restore access on the People tab to let ${blocked.length === 1 ? "this person" : "them"} in.`);
+  if (renoted.length) out.push(`Already on the list — note replaced: ${addresses(renoted)}.`);
+  if (unchanged.length) out.push(`Already on the list — nothing changed: ${addresses(unchanged)}.`);
+  if (failed.length) out.push(`Not added: ${failed.map((f) => `${f.email} (${f.reason})`).join("; ")}`);
+  return out.join(" ") || "Nothing to add.";
+}
+
+function Emails({ list, members, loading, error, retry, working, run, refocus }: {
+  list: AllowedEmail[] | undefined; members: Member[] | undefined; loading: boolean; error: unknown; retry: () => void; working: string | null; run: Run; refocus: Refocus;
 }) {
   const [text, setText] = useState("");
   const [note, setNote] = useState("");
   const [q, setQ] = useState("");
+  const [invite, setInvite] = useState<string[] | null>(null);
   const parsed = useMemo(() => parseEmails(text), [text]);
+  const plan = useMemo(() => planEmails(parsed.valid, list, members), [parsed.valid, list, members]);
   const adding = working === "emails:add";
+  const listedAlready = plan.filter((p) => p.plan === "listed").length;
+  const blockedAlready = plan.filter((p) => p.plan === "blocked").length;
+  const field = useRef<HTMLTextAreaElement>(null);
 
   const add = async (e: FormEvent) => {
     e.preventDefault();
     if (!parsed.valid.length) return;
-    await run("emails:add", async () => {
-      const res = await allowEmails(parsed.valid, note);
-      // what went through leaves the box; what failed stays there to be corrected
-      if (res.added.length) { setText(res.failed.map((f) => f.email).join("\n")); setNote(""); }
-      const summary = `${nf(res.added.length)} ${res.added.length === 1 ? "address" : "addresses"} pre-approved.`;
-      if (res.failed.length) throw new Error(`${summary} ${res.failed.length} could not be added: ${res.failed.map((f) => `${f.email} (${f.reason})`).join("; ")}`);
-      return summary;
+    const typedNote = note.trim();
+    // an address already on the list is sent again only to give it the note typed here (it would replace the old one)
+    const send = plan.filter((p) => p.plan !== "listed" || typedNote).map((p) => p.email);
+    const thePlan = plan;
+    const ok = await run("emails:add", async () => {
+      const res = send.length ? await allowEmails(send, note) : { added: [], failed: [] };
+      // what went through, or needed nothing, leaves the box; what failed stays there to be corrected
+      setText(res.failed.map((f) => f.email).join("\n"));
+      if (res.added.length) setNote("");
+      const added = new Set(res.added);
+      const invited = thePlan.filter((p) => (p.plan === "new" || p.plan === "waiting") && added.has(p.email)).map((p) => p.email);
+      setInvite(invited.length ? invited : null);
+      const said = outcome(thePlan, new Set(send), added, res.failed);
+      if (res.failed.length) throw new Error(said);
+      return said;
     });
+    if (ok) refocus([]); else field.current?.focus();
   };
 
   const rows = (list ?? []).filter((r) => !q.trim() || r.email.includes(q.trim().toLowerCase()) || (r.note ?? "").toLowerCase().includes(q.trim().toLowerCase()));
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-start">
-      <form onSubmit={(e) => void add(e)} className="card p-4 sm:p-5">
-        <h2 className="font-display text-xl font-semibold text-ink">Pre-approve addresses</h2>
-        <p className="mt-1 text-sm text-muted">
-          Anyone on this list is let in the first time they sign in with that address — and at once if they are already waiting.
-        </p>
-        <label className="mt-4 block text-sm font-medium text-ink" htmlFor="allow-emails">Email addresses</label>
-        <textarea id="allow-emails" rows={4} value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} autoCapitalize="off" autoCorrect="off"
-          placeholder={"one@example.org, two@example.org\nthree@example.org"} className="input mt-1.5 h-auto min-h-24 resize-y py-2 font-mono text-sm leading-relaxed" aria-describedby="allow-emails-hint" />
-        <p id="allow-emails-hint" className="mt-1.5 text-xs text-faint" aria-live="polite">
-          {text.trim()
-            ? <>{nf(parsed.valid.length)} {parsed.valid.length === 1 ? "address" : "addresses"} recognised{parsed.invalid.length > 0 && <span className="text-danger"> · not an address: {parsed.invalid.join(", ")}</span>}</>
-            : "Paste one or many — separated by commas, spaces or new lines."}
-        </p>
-        <label className="mt-4 block text-sm font-medium text-ink" htmlFor="allow-note">Note <span className="font-normal text-faint">(optional)</span></label>
-        <input id="allow-note" type="text" value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Sunday study group" className="input mt-1.5" />
-        <Button type="submit" variant="primary" icon={<MailPlus />} loading={adding} disabled={!parsed.valid.length || (working !== null && !adding)} className="mt-4 w-full">
-          Pre-approve{parsed.valid.length > 1 ? ` ${nf(parsed.valid.length)} addresses` : ""}
-        </Button>
-        <p className="mt-3 text-xs text-faint">Taking an address off this list later does not take away access that was already given — block the person for that.</p>
-      </form>
+      <div className="space-y-4">
+        <form onSubmit={(e) => void add(e)} className="card p-4 sm:p-5">
+          <h2 className="font-display text-xl font-semibold text-ink">Pre-approve addresses</h2>
+          <p className="mt-1 text-sm text-muted">
+            Anyone on this list is let in the first time they sign in with that address — and at once if they are already waiting. A blocked person stays blocked.
+          </p>
+          <label className="mt-4 block text-sm font-medium text-ink" htmlFor="allow-emails">Email addresses</label>
+          <textarea id="allow-emails" ref={field} rows={4} value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} autoCapitalize="off" autoCorrect="off"
+            placeholder={"one@example.org, two@example.org\nthree@example.org"} className="input mt-1.5 h-auto min-h-24 resize-y py-2 font-mono text-sm leading-relaxed" aria-describedby="allow-emails-hint" />
+          <p id="allow-emails-hint" className="mt-1.5 text-xs text-faint" aria-live="polite">
+            {text.trim()
+              ? <>
+                  {nf(parsed.valid.length)} {parsed.valid.length === 1 ? "address" : "addresses"} recognised
+                  {listedAlready > 0 && <> · {nf(listedAlready)} already on the list{note.trim() ? " (its note will be replaced)" : " (left as it is)"}</>}
+                  {blockedAlready > 0 && <> · {nf(blockedAlready)} of a blocked person (stays blocked)</>}
+                  {parsed.invalid.length > 0 && <span className="text-danger"> · not an address: {parsed.invalid.join(", ")}</span>}
+                </>
+              : "Paste one or many — separated by commas, spaces or new lines."}
+          </p>
+          <label className="mt-4 block text-sm font-medium text-ink" htmlFor="allow-note">Note <span className="font-normal text-faint">(optional)</span></label>
+          <input id="allow-note" type="text" value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Sunday study group" className="input mt-1.5" />
+          <Button type="submit" variant="primary" icon={<MailPlus />} loading={adding} disabled={!parsed.valid.length || (working !== null && !adding)} className="mt-4 w-full">
+            Pre-approve{parsed.valid.length > 1 ? ` ${nf(parsed.valid.length)} addresses` : ""}
+          </Button>
+          <p className="mt-3 text-xs text-faint">Taking an address off this list later does not take away access that was already given — block the person for that.</p>
+        </form>
+        {invite && <Invitation key={invite.join(",")} emails={invite} onClose={() => setInvite(null)} />}
+      </div>
 
       <div className="min-w-0">
         {error && !list ? <ErrorState error={error} title="Could not load the pre-approved list." onRetry={retry} /> : loading ? <Loading /> : !list?.length ? (
@@ -380,13 +530,17 @@ function Emails({ list, loading, error, retry, working, run }: {
             {rows.length ? (
               <ul className="card divide-y divide-line">
                 {rows.slice(0, 500).map((r) => (
-                  <li key={r.email} className="flex items-center gap-3 px-4 py-3">
+                  <li key={r.email} data-row={`email:${r.email}`} className="flex items-center gap-3 px-4 py-3">
                     <div className="min-w-0 flex-1">
                       <div className="break-all font-medium text-ink">{r.email}</div>
                       <div className="text-xs text-muted">Added {day(r.added_at)}{r.note && <> · {r.note}</>}</div>
                     </div>
                     <Button size="sm" variant="ghost" icon={<Trash2 />} loading={working === `emails:remove:${r.email}`} disabled={working !== null}
-                      onClick={() => void run(`emails:remove:${r.email}`, () => removeEmail(r.email), `${r.email} was taken off the pre-approved list.`)} aria-label={`Remove ${r.email} from the pre-approved list`}>
+                      onClick={() => {
+                        // afterwards the focus goes to the next address (or the one before, or the notice)
+                        const near = neighbours(`email:${r.email}`);
+                        void run(`emails:remove:${r.email}`, () => removeEmail(r.email), `${r.email} was taken off the pre-approved list.`).then(() => refocus(near));
+                      }} aria-label={`Remove ${r.email} from the pre-approved list`}>
                       <span className="hidden sm:inline">Remove</span>
                     </Button>
                   </li>
@@ -398,6 +552,41 @@ function Emails({ list, loading, error, retry, working, run }: {
         )}
       </div>
     </div>
+  );
+}
+
+/**
+ * An invitation ready to send (A14-21). The sign-in page tells a visitor nothing about the library, so the invitation
+ * carries the explanation; the administrator edits it and sends it from their own mail.
+ */
+function Invitation({ emails, onClose }: { emails: string[]; onClose: () => void }) {
+  const [text, setText] = useState(() => [
+    "You are invited to read Vāṇī Atlas, a private online library.",
+    "",
+    `Open ${window.location.origin} and sign in with ${emails.length === 1 ? emails[0] : "the e-mail address this invitation was sent to"} — with Google, or with a sign-in link sent to that address. You are let in at once.`,
+    "",
+    "[Write here, in your own words, why you are inviting them.]",
+  ].join("\n"));
+  const [copied, setCopied] = useState<"yes" | "no" | null>(null);
+  const area = useRef<HTMLTextAreaElement>(null);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text); setCopied("yes"); }
+    catch { area.current?.focus(); area.current?.select(); setCopied("no"); }
+  };
+  return (
+    <section aria-labelledby="access-invite-title" className="card p-4 sm:p-5">
+      <h3 id="access-invite-title" className="font-display text-lg font-semibold text-ink">Invitation to send</h3>
+      <p className="mt-1 text-sm text-muted">
+        The sign-in page says nothing about the library, so your invitation is where the explanation goes. Change the text as you like, then copy it into your own message to {addresses(emails)}.
+      </p>
+      <label htmlFor="access-invite" className="sr-only">Invitation text</label>
+      <textarea id="access-invite" ref={area} rows={7} value={text} onChange={(e) => { setText(e.target.value); setCopied(null); }} className="input mt-3 h-auto min-h-40 resize-y py-2 text-sm leading-relaxed" />
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <Button icon={<Copy />} onClick={() => void copy()}>Copy invitation</Button>
+        <Button variant="ghost" onClick={onClose}>Close</Button>
+        <span role="status" className="text-xs text-muted">{copied === "yes" ? "Copied." : copied === "no" ? "Could not copy by itself — the text is selected: copy it with the keyboard." : ""}</span>
+      </div>
+    </section>
   );
 }
 
@@ -426,7 +615,7 @@ function sentence(a: AuditEntry): { text: string; tone: "neutral" | "success" | 
 }
 const DOT: Record<ReturnType<typeof sentence>["tone"], string> = { neutral: "bg-line-strong", success: "bg-success", danger: "bg-danger", accent: "bg-accent", warn: "bg-warn" };
 
-function AuditTrail() {
+function AuditTrail({ onLostRights }: { onLostRights: () => void }) {
   const audit = useInfiniteQuery({
     queryKey: ADMIN_KEYS.audit,
     queryFn: ({ pageParam }) => listAudit(pageParam),
@@ -434,6 +623,7 @@ function AuditTrail() {
     getNextPageParam: (last: AuditEntry[]) => (last.length === AUDIT_PAGE ? last[last.length - 1].id : undefined),
     staleTime: 10_000,
   });
+  useEffect(() => { if (lostRights(audit.error)) onLostRights(); }, [audit.error, onLostRights]);
   if (audit.isError && !audit.data) return <ErrorState error={audit.error} title="Could not load the history." onRetry={() => void audit.refetch()} />;
   if (audit.isLoading) return <Loading />;
   const entries = audit.data?.pages.flat() ?? [];

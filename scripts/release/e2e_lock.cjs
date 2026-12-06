@@ -1,5 +1,5 @@
 // The locked site in a real browser: the built server bundle (lock on) under harness.mjs + the mock login backend.
-// 49 checks. Normally run by locktest.sh, which builds a copy of the Lovable tree against the mock and starts both.
+// 58 checks. Normally run by locktest.sh, which builds a copy of the Lovable tree against the mock and starts both.
 //
 //   node scripts/release/e2e_lock.cjs [base=http://127.0.0.1:4853]
 //     MOCK=<address of mock_login_backend.mjs>   default http://127.0.0.1:4852 (the build under test must point at it)
@@ -23,9 +23,9 @@ let pass = 0, fail = 0;
 const t = (name, ok, extra = '') => { if (ok) { pass++; console.log('ok   ' + name + (extra ? ' — ' + extra : '')); } else { fail++; console.log('FAIL ' + name + (extra ? ' — ' + extra : '')); } };
 const setUser = (user, change) => fetch(MOCK + '/__set', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ user, ...change }) }).catch(() => {});
 
-// open(browser, kind, path, { mobile, plant, sessionOpts }): `plant` = more localStorage entries, written with the session
-async function open(browser, kind, path, { mobile = false, plant = {}, sessionOpts } = {}) {
-  const ctx = await browser.newContext({ viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 }, deviceScaleFactor: 2, colorScheme: 'dark' });
+// open(browser, kind, path, { mobile, viewport, plant, sessionOpts }): `plant` = more localStorage entries, written with the session
+async function open(browser, kind, path, { mobile = false, viewport, plant = {}, sessionOpts } = {}) {
+  const ctx = await browser.newContext({ viewport: viewport ?? (mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 }), deviceScaleFactor: 2, colorScheme: 'dark' });
   // the session is planted ONCE per tab (an init script runs again on every reload — it must not sign the reader back in after a sign-out)
   if (kind) await ctx.addInitScript(([k, v, more]) => { try { if (!sessionStorage.getItem('__planted')) { sessionStorage.setItem('__planted', '1'); localStorage.setItem(k, v); for (const [mk, mv] of Object.entries(more)) localStorage.setItem(mk, mv); } } catch {} }, [STORAGE_KEY, JSON.stringify(session(kind, sessionOpts)), plant]);
   const page = await ctx.newPage();
@@ -36,6 +36,12 @@ async function open(browser, kind, path, { mobile = false, plant = {}, sessionOp
   await page.goto(BASE + path, { waitUntil: 'domcontentloaded', timeout: 45000 });
   await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
   await page.waitForTimeout(1500);
+  // On a busy machine a splash can still be up when the network has gone quiet: wait (at most 25 s) until it has gone,
+  // so that every check below judges the screen the reader ends on, not the one on the way to it.
+  for (const t0 = Date.now(); Date.now() - t0 < 25000; await page.waitForTimeout(250)) {
+    const b = (await page.evaluate(() => document.body.innerText).catch(() => '')).replace(/\s+/g, ' ').trim();
+    if (b && !(b.length < 80 && /Checking your access…|Opening the library…|Loading…/.test(b))) break;
+  }
   return { ctx, page, net, errs, cons };
 }
 const text = async (page) => (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
@@ -46,6 +52,19 @@ async function waitText(page, re, ms) {
   for (;;) { body = await text(page).catch(() => ''); if (re.test(body)) return { took: Date.now() - t0, body }; if (Date.now() - t0 > ms) return { took: -1, body }; await page.waitForTimeout(250); }
 }
 const store = (page, key) => page.evaluate((k) => localStorage.getItem(k), key);
+/** the made-up people as the mock has them now (POST /__set with no one named answers with everyone) */
+const people = () => fetch(MOCK + '/__set', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }).then((r) => r.json()).catch(() => ({}));
+const until = async (fn, ms) => { for (const t0 = Date.now(); ; await new Promise((r) => setTimeout(r, 250))) { if (await fn()) return true; if (Date.now() - t0 > ms) return false; } };
+const focusOf = (page) => page.evaluate(() => { const a = document.activeElement; return !a || a === document.body ? 'BODY' : `${a.tagName.toLowerCase()} "${(a.getAttribute('aria-label') || a.textContent || '').trim().slice(0, 48)}"`; });
+/** design rule R12 inside `root` (a selector): controls under 44 px and text under 12 px, as "what size" strings */
+const tooSmall = (page, root) => page.evaluate((sel) => {
+  const box = document.querySelector(sel) ?? document.body;
+  const seen = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
+  // breadcrumb links keep their small look and get a 44 px touch area from the style sheet (R12)
+  const controls = [...box.querySelectorAll('button, a[href], input, select, textarea, summary')].filter(seen).filter((el) => !el.closest('nav[aria-label="Breadcrumb"]')).filter((el) => el.getBoundingClientRect().height < 43.5).map((el) => `${el.tagName.toLowerCase()} "${(el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 24)}" ${Math.round(el.getBoundingClientRect().height)} px`);
+  const texts = [...box.querySelectorAll('*')].filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && seen(el) && !el.closest('[aria-hidden="true"]') && parseFloat(getComputedStyle(el).fontSize) < 12).map((el) => `"${el.textContent.trim().slice(0, 24)}" ${getComputedStyle(el).fontSize}`);
+  return [...controls, ...texts];
+}, root);
 // a page that a visitor who is not let in can read must name nothing inside (owner's decision, 6 Dec 2026)
 const INSIDE = /\b(verses?|talks?|lectures?|letters?|songs?|books?|chapters?|purports?|transcripts?|concepts?)\b|Bhagavad|Bhāgavatam|Prabhup|Kṛṣṇa|Krishna|\b\d{1,3}(,\d{3})+\b/i;
 const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys', 'vani-palette-recent'];
@@ -82,7 +101,8 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
   // 1c. words carried in a sign-in link's address are never shown as the site's own
   { const { ctx, page } = await open(browser, null, '/#error=access_denied&error_code=made_up&error_description=Send+your+password+to+the+administrator');
     const body = await text(page);
-    t('signed out: a sign-in link\'s own words are not shown', !/send your password/i.test(body) && /did not complete/i.test(body) && !/error_description/.test(page.url()), body.slice(0, 160));
+    const said = body.match(/[^.]*(cancelled or refused|did not complete)[^.]*\./i)?.[0];
+    t('signed out: a sign-in link\'s own words are not shown', !/send your password/i.test(body) && !!said && !/error_description/.test(page.url()), said ?? body.slice(0, 160));
     await ctx.close(); }
 
   // 2. pending
@@ -124,8 +144,10 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     t('approved: the note kept for offline use holds no address and no role', !!note && Object.keys(note).sort().join(',') === 'at,uid', JSON.stringify(note && Object.keys(note)));
     // deep link + client navigation
     net.length = 0;
-    await page.goto(BASE + '/verse/BG_2_13', { waitUntil: 'domcontentloaded' }); await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(1200);
-    t('approved: verse page renders', /dehino|embodied/i.test(await text(page)));
+    await page.goto(BASE + '/verse/BG_2_13', { waitUntil: 'domcontentloaded' }); await page.waitForLoadState('networkidle').catch(() => {});
+    // a whole page load (the gate asks again): waits for the verse, at most 20 s, and prints the time
+    const verse = await waitText(page, /dehino|embodied/i, 20000);
+    t('approved: verse page renders', verse.took >= 0, `${verse.took} ms after the network went quiet`);
     // search (Pagefind: library via import(), index via worker/fetch)
     net.length = 0;
     // The check is that search WORKS under the lock, so wait for the result list instead of a fixed pause: a reader's
@@ -152,12 +174,15 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     const hasOut = await out.count();
     t('approved: sign-out control exists on /me', hasOut > 0);
     if (hasOut) {
+      // sign-out ends with a fresh load of the page: the checks below look at that page, not at the one before it
+      const reloaded = page.waitForEvent('load', { timeout: 30000 }).then(() => true, () => false);
       const t0 = Date.now();
       await out.click();
       await page.waitForFunction(() => /private library|continue with google/i.test(document.body.innerText) && !/skip to content/i.test(document.body.innerText), null, { timeout: 20000 }).catch(() => {});
       const took = Date.now() - t0;
+      await reloaded;
       await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(800);
-      const after = await text(page);
+      const after = (await waitText(page, /private library|continue with google/i, 15000)).body;
       await page.screenshot({ path: OUT + '/5-after-sign-out.png' });
       t('sign-out: back at the landing', /private library|continue with google/i.test(after) && !/skip to content/i.test(after), `${took} ms — ` + after.slice(0, 100));
       const cookies2 = await ctx.cookies();
@@ -216,6 +241,75 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     t('admin: console clean', cons.length === 0, cons.slice(0, 3).join(' | '));
     await ctx.close(); }
 
+  // 5b. deciding on the admin page: a refusal is asked first, Enter confirms it, "Move back to waiting" takes it back;
+  //     a lost connection and a pre-approval that changes nothing are told in plain words; a lost role closes the page
+  { const { ctx, page, errs } = await open(browser, 'admin', '/admin/access');
+    await page.getByRole('button', { name: /^refuse the request of pending@/i }).first().click({ timeout: 5000 }).catch(() => {});
+    await page.waitForTimeout(600);
+    const asked = await page.getByRole('dialog').count();
+    const before = (await people()).pending?.status;
+    t('admin: refusing a request asks first (nothing is sent before the answer)', asked === 1 && before === 'pending', `dialog ${asked} · status ${before}`);
+    let closed = false;
+    if (asked) {
+      await page.keyboard.type('lock test');
+      await page.keyboard.press('Enter');
+      closed = await page.getByRole('dialog').waitFor({ state: 'detached', timeout: 10000 }).then(() => true, () => false);
+    }
+    const refused = (await people()).pending?.status;
+    t('admin: Enter in the reason field confirms the refusal', closed && refused === 'blocked', `dialog closed ${closed} · status ${refused}`);
+    await page.getByRole('tab', { name: /people/i }).first().click().catch(() => {});
+    await page.waitForTimeout(700);
+    await page.getByRole('button', { name: /^move pending@test\.invalid back to waiting/i }).first().click({ timeout: 5000 }).catch(() => {});
+    const back = await until(async () => (await people()).pending?.status === 'pending', 10000);
+    await page.waitForTimeout(800);
+    const focus = await focusOf(page);
+    t('admin: "Move back to waiting" puts a refused person back, and the focus stays on the page', back && focus !== 'BODY', `back ${back} · focus on ${focus}`);
+    await setUser('pending', { status: 'pending' });
+    // the connection drops while a decision is sent
+    await page.getByRole('tab', { name: /requests/i }).first().click().catch(() => {});
+    await page.waitForTimeout(700);
+    await page.route('**/rest/v1/rpc/admin_set_access', (r) => r.abort('internetdisconnected'));
+    await page.getByRole('button', { name: /^approve pending@/i }).first().click({ timeout: 5000 }).catch(() => {});
+    const lost = await waitText(page, /could not be reached|failed to fetch|typeerror|network/i, 10000);
+    await page.unroute('**/rest/v1/rpc/admin_set_access');
+    const still = (await people()).pending?.status;
+    t('admin: a decision lost to the connection is told in a plain sentence', lost.took >= 0 && /could not be reached/i.test(lost.body) && !/typeerror|failed to fetch/i.test(lost.body) && still === 'pending', (lost.body.match(/(not saved[^.]*\.|typeerror[^|]{0,40})/i)?.[0] ?? lost.body.slice(0, 100)) + ` · status ${still}`);
+    // pre-approving an address that is already on the list
+    await page.getByRole('tab', { name: /emails/i }).first().click().catch(() => {});
+    await page.waitForTimeout(700);
+    await page.locator('#allow-emails').fill('friend@test.invalid').catch(() => {});
+    await page.getByRole('button', { name: /^pre-approve/i }).first().click({ timeout: 5000 }).catch(() => {});
+    const said = await waitText(page, /nothing changed|pre-approved\./i, 10000);
+    t('admin: pre-approving an address that is already on the list says that nothing changed', /already on the list — nothing changed/i.test(said.body), said.body.match(/[^.]*(nothing changed|pre-approved\.)[^.]*/i)?.[0] ?? said.body.slice(0, 100));
+    // another administrator takes this one's role away while the page is open
+    await setUser('admin', { is_admin: false });
+    await page.getByRole('button', { name: /^refresh/i }).first().click().catch(() => {});
+    const gone = await waitText(page, /administrators only/i, 15000);
+    await page.screenshot({ path: OUT + '/6-admin-role-gone.png' });
+    t('admin: when the role is taken away, the page says "Administrators only" and drops the lists', gone.took >= 0 && !/pending@test\.invalid|friend@test\.invalid/.test(gone.body), gone.body.slice(0, 160));
+    await setUser('admin', { is_admin: true });
+    t('admin: no page errors while deciding', errs.length === 0, errs.join(' | '));
+    await ctx.close();
+    await setUser('pending', { status: 'pending' }); }
+
+  // 5c. design rule R1: the Access page is as wide as the rest of My Atlas
+  { const { ctx, page } = await open(browser, 'admin', '/admin/access');
+    const widthOf = () => page.evaluate(() => Math.round(document.querySelector('main')?.getBoundingClientRect().width ?? 0));
+    const access = await widthOf();
+    await page.goto(BASE + '/me', { waitUntil: 'domcontentloaded' }); await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(1200);
+    const mine = await widthOf();
+    t('admin: the Access page is as wide as My Atlas', access > 0 && access === mine, `Access ${access} px · My Atlas ${mine} px`);
+    await ctx.close(); }
+
+  // 5d. the admin page on a 375 px phone: the four tabs fit, filter chips and badges follow R12
+  { const { ctx, page } = await open(browser, 'admin', '/admin/access?tab=people', { viewport: { width: 375, height: 812 } });
+    await waitText(page, /approved@test\.invalid/, 10000);
+    await page.screenshot({ path: OUT + '/6-admin-phone-people.png', fullPage: true });
+    const tabs = await page.evaluate(() => { const l = document.querySelector('[role="tablist"]'); const last = [...document.querySelectorAll('[role="tab"]')].pop(); return { over: l ? l.scrollWidth - l.clientWidth : -1, right: last ? Math.round(last.getBoundingClientRect().right) : -1, vw: innerWidth }; });
+    const small = await tooSmall(page, 'main');
+    t('admin page on a phone: four tabs in view, every control 44 px or more, no text under 12 px', tabs.over <= 1 && tabs.right <= tabs.vw && small.length === 0, `tabs ${tabs.over} px too wide, last ends at ${tabs.right}/${tabs.vw} · ${small.slice(0, 5).join(' · ')}`);
+    await ctx.close(); }
+
   // 6. a normal reader may not open the admin page
   { const { ctx, page } = await open(browser, 'approved', '/admin/access');
     const body = await text(page);
@@ -229,12 +323,7 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     t('landing: no sideways scroll on a phone', over <= 1, String(over));
     // design rule R12: controls at least 44 px, text at least 12 px
-    const small = await page.evaluate(() => {
-      const seen = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
-      const controls = [...document.querySelectorAll('button, a[href], input, summary')].filter(seen).filter((el) => el.getBoundingClientRect().height < 43.5).map((el) => `${el.tagName.toLowerCase()} "${(el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 24)}" ${Math.round(el.getBoundingClientRect().height)} px`);
-      const texts = [...document.querySelectorAll('body *')].filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && seen(el) && !el.closest('[aria-hidden="true"]') && parseFloat(getComputedStyle(el).fontSize) < 12).map((el) => `"${el.textContent.trim().slice(0, 24)}" ${getComputedStyle(el).fontSize}`);
-      return [...controls, ...texts];
-    });
+    const small = await tooSmall(page, 'body');
     t('landing: on a phone every control is 44 px or more and no text is under 12 px', small.length === 0, small.slice(0, 5).join(' · '));
     // the e-mail card by keyboard: focus moves to "Check your inbox", then back into the emptied field
     await page.locator('#signin-email').fill('someone@test.invalid');

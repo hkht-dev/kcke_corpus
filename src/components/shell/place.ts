@@ -1,45 +1,136 @@
-import { useContext, useLayoutEffect } from "react";
-import { UNSAFE_DataRouterStateContext, useLocation, useNavigationType } from "react-router-dom";
-
-/** Pages that put the reader back themselves (a talk, a chapter, a book chapter: features/lectures/position.ts and the
- *  reader's own "resume"): left to them. */
-const OWN_PLACE = /^\/(lectures\/[^/]+|read\/[^/]+\/[^/]+|books\/[^/]+\/[^/]+)/;
+import { useEffect, useLayoutEffect } from "react";
+import { useLocation, useNavigationType, type Location } from "react-router-dom";
 
 /**
- * Back or Forward to a page whose data is no longer in memory — after a reload, or when a phone has reloaded the tab in
- * the background — puts the reader back at the place they left.
+ * Back and Forward put the reader back at the place they left — the row of a list, the paragraph of a page — also
+ * when the page has to load again (after a reload, or when a phone has reloaded the tab in the background).
  *
- * The router (<ScrollRestoration>) restores the position at once, while the page is still its short loading placeholder:
- * the browser can scroll only as far as the page is tall, which is into the footer, and the place is lost (and saved
- * again, wrong). Here the router's own position for this history entry is applied again whenever the page grows
- * (#content watched) and is tall enough — for a few seconds, until the reader scrolls, taps, clicks or presses a key.
- * Nothing happens where the router could get there itself (the page was still in memory).
+ * The router (<ScrollRestoration> in Layout) restores the pixel offset once, at once. Two things undo that:
+ *  · after a reload the page is still its short loading placeholder: the browser can scroll only as far as the page is
+ *    tall — into the footer — and the place is lost (A13-03);
+ *  · a long window-virtualised list (talks, letters, the catalogues) measures its rows afresh after a return and moves
+ *    them by a few rows, sometimes off the screen (design-css's request on A9a-01).
+ * So, per history entry, the place is kept here too: the offset and the first link on screen with where it stood. After
+ * Back or Forward that link is put back where it stood (or, until it is there, the offset is applied again as soon as
+ * the page is tall enough) — repeated while the page settles, for a few seconds, and never once the reader scrolls,
+ * taps, clicks or presses a key. Kept in sessionStorage at `pagehide`, so that it outlives a reload of the tab.
+ *
+ * Pages that put the reader back themselves are left to them: a talk, a chapter, a book chapter
+ * (features/lectures/position.ts and the reader's own "resume").
  */
-export function useRestoreWhenTall(): void {
-  const target = useContext(UNSAFE_DataRouterStateContext)?.restoreScrollPosition;
-  const { key, pathname } = useLocation();
+const OWN_PLACE = /^\/(lectures\/[^/]+|read\/[^/]+\/[^/]+|books\/[^/]+\/[^/]+)/;
+const STORE = "vani-places";
+const KEEP = 80;
+
+interface Place { y: number; href?: string; top?: number }
+
+/** The key the router's <ScrollRestoration> uses too (Layout): the history entry's own key. */
+export const placeKey = (l: Pick<Location, "key" | "pathname" | "search">) => (l.key === "default" ? l.pathname + l.search : l.key);
+
+const places = new Map<string, Place>();
+if (typeof window !== "undefined") {
+  try {
+    const kept: unknown = JSON.parse(sessionStorage.getItem(STORE) ?? "[]");
+    if (Array.isArray(kept)) for (const [k, p] of kept) if (typeof k === "string" && typeof p?.y === "number") places.set(k, p);
+  } catch { /* nothing kept, or storage off: the router's own offset still applies */ }
+}
+function persist() {
+  try { sessionStorage.setItem(STORE, JSON.stringify([...places].slice(-KEEP))); } catch { /* storage full or off */ }
+}
+
+/** A link inside something that does not scroll with the page (a sticky bar, a fixed panel, the shell). */
+const MOVES_ALONE = '[class~="sticky"], [class*=":sticky"], [class~="fixed"], [class*=":fixed"], [data-shell], [aria-modal]';
+const links = () => document.querySelectorAll<HTMLAnchorElement>("#content main a[href]");
+function headerBottom() {
+  const r = document.querySelector('[data-shell="header"]')?.getBoundingClientRect();
+  return r ? Math.max(0, r.bottom) : 0;
+}
+
+/** The first link that stands on the screen, below the header. */
+function firstLink(): { href: string; top: number } | null {
+  const below = headerBottom() + 8, end = window.innerHeight - 40;
+  for (const a of links()) {
+    const r = a.getBoundingClientRect();
+    if (r.height > 0 && r.top >= below && r.top < end && !a.closest(MOVES_ALONE)) return { href: a.getAttribute("href")!, top: r.top };
+  }
+  return null;
+}
+
+/** The link with that address nearest to where it stood — if it is near enough to be the one that was left (a list
+ *  that measures its rows afresh moves them by a few rows, not by screens; a link that far off is another copy). */
+function sameLink(p: Place): HTMLAnchorElement | null {
+  let best: HTMLAnchorElement | null = null, off = Infinity;
+  for (const a of links()) {
+    if (a.getAttribute("href") !== p.href || a.closest(MOVES_ALONE)) continue;
+    const r = a.getBoundingClientRect();
+    if (r.height <= 0) continue;
+    const d = Math.abs(r.top + window.scrollY - (p.top! + p.y));
+    if (d < off) { off = d; best = a; }
+  }
+  return off <= Math.max(1200, window.innerHeight * 2) ? best : null;
+}
+
+export function useKeepPlace(): void {
+  const loc = useLocation();
   const how = useNavigationType();
+  const key = placeKey(loc);
+
+  // Where the reader is: noted when the scrolling rests, at a click (the moment a link is followed) and when the tab goes.
+  useEffect(() => {
+    let t = 0;
+    const note = () => {
+      window.clearTimeout(t);
+      const l = firstLink();
+      places.delete(key);                            // most recent last: the oldest go first when the store is trimmed
+      places.set(key, l ? { y: Math.round(window.scrollY), ...l } : { y: Math.round(window.scrollY) });
+    };
+    const rest = () => { window.clearTimeout(t); t = window.setTimeout(note, 150); };
+    const leave = () => { note(); persist(); };
+    window.addEventListener("scroll", rest, { passive: true });
+    document.addEventListener("click", note, true);
+    window.addEventListener("pagehide", leave);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("scroll", rest);
+      document.removeEventListener("click", note, true);
+      window.removeEventListener("pagehide", leave);
+    };
+  }, [key]);
+
+  // Back or Forward: put the place back while the page settles.
   useLayoutEffect(() => {
-    if (how !== "POP" || typeof target !== "number" || target <= 0 || OWN_PLACE.test(pathname)) return;
+    if (how !== "POP" || OWN_PLACE.test(loc.pathname)) return;
+    const want = places.get(key);
+    if (!want || (want.y <= 0 && !want.href)) return;
     const root = document.documentElement;
-    const reach = () => root.scrollHeight - window.innerHeight;
-    if (Math.abs(window.scrollY - target) <= 2 && reach() >= target) return;
-    let live = true;
     const events = ["wheel", "touchstart", "keydown", "mousedown"] as const;
-    const apply = () => { if (live && reach() >= target - 1 && Math.abs(window.scrollY - target) > 1) window.scrollTo(0, target); };
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(apply) : null;
-    const stop = () => {
+    let live = true, steady = 0, tick = 0;
+    const settle = () => {
+      if (!live) return;
+      const a = want.href ? sameLink(want) : null;
+      if (a) {
+        const d = a.getBoundingClientRect().top - want.top!;
+        if (Math.abs(d) > 1) { window.scrollBy({ top: d, behavior: "instant" }); steady = 0; }
+        else if (++steady >= 8) stop();                // in place for about a second: settled
+      } else if (root.scrollHeight - window.innerHeight >= want.y - 1 && Math.abs(window.scrollY - want.y) > 1) {
+        window.scrollTo({ top: want.y, behavior: "instant" });
+      }
+    };
+    const loop = () => { settle(); if (live) tick = window.setTimeout(loop, 120); };
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(settle) : null;
+    const giveUp = window.setTimeout(() => stop(), 8000);
+    function stop() {
       if (!live) return;
       live = false;
       ro?.disconnect();
-      window.clearTimeout(timer);
+      window.clearTimeout(tick);
+      window.clearTimeout(giveUp);
       for (const e of events) window.removeEventListener(e, stop);
-    };
+    }
     for (const e of events) window.addEventListener(e, stop, { passive: true });
     ro?.observe(document.getElementById("content") ?? document.body);
-    const timer = window.setTimeout(stop, 8000);
-    apply();
+    tick = window.setTimeout(loop, 40);                // after the router's own restore of this frame
     return stop;
-    // once per history entry: the position belongs to this entry
+    // once per history entry: the place belongs to this entry
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
 }

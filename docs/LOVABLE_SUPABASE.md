@@ -289,8 +289,10 @@ How it works:
 3. An approved reader receives a **pass**: a signed string that is valid for **15 minutes**. It comes back in the answer
    and as the cookie `vani_pass` (HttpOnly; Secure; SameSite=None; Partitioned).
 4. Every request for a data file must carry a valid pass — in the cookie, or in the header `X-Vani-Pass`, which the page
-   adds itself to its own data requests. Without one the answer is `401 {"error":"access_required"}`. Only the Pagefind
-   library files (`/pagefind/*.js`, `*.css` — open-source code, no corpus text) are exempt.
+   adds itself to its own data requests. Without one the answer is `401 {"error":"access_required"}`. Only the two
+   Pagefind library files are exempt, by exact name: `/pagefind/pagefind.js` and `/pagefind/pagefind-worker.js`
+   (open-source code, no corpus text; the page loads them with `import()` and `new Worker()`, which cannot carry the
+   header). Every other file under `/pagefind/`, its styles included, needs the pass.
 5. The page renews the pass about two minutes before it runs out. Signing out sends `DELETE /api/access/session`,
    which clears the cookie.
 6. Guarded answers are sent with `Cache-Control: private`, so only the reader's own browser keeps them.
@@ -306,7 +308,7 @@ header alone, and runs the search on the page instead of in a background worker,
 | `200 {ok:true, enforced:false, pass:null, exp:null}` | the lock is off on this host | carries on without a pass |
 | `401 {ok:false, reason:"signed_out"}` | no valid login | landing page |
 | `403 {ok:false, reason:"pending"}` or `"blocked"` | signed in, not let in | waiting or blocked screen |
-| `503 {ok:false, reason:"unavailable"}` | the lock is on but cannot check anyone right now: database unreachable, or a setting is missing | "Cannot verify your access right now", retries by itself |
+| `503 {ok:false, reason:"unavailable", detail}` | the lock is on but cannot check anyone right now: database unreachable or answering oddly, a setting is missing (`detail:"not_configured"`), or 30 refused attempts from one address within a minute already (counted per server instance; `detail:"too_many_attempts"`, `Retry-After: 60`) | "Cannot verify your access right now", retries by itself |
 | `404`, `405` or anything that is not JSON | this host has no access server | carries on without a pass — the database still decides who gets in |
 
 `GET /api/access/session` → `{ok, enforced, ready, valid}` (plus `exp` when valid) is the health check:
@@ -459,7 +461,8 @@ select count(*) as administrators from public.user_roles where role = 'admin';
 
 | Data | On the device (`localStorage`) | In the account |
 |---|---|---|
-| Email address, status (waiting / approved / blocked), a note, who decided and when | `vani-access`: a note that this device was approved, for offline use | `user_access` — administrators can read it |
+| Email address, status (waiting / approved / blocked), a note, who decided and when | `vani-access`: a note that this device was approved — the account's id and the time, no address and no role — for offline use (at most 30 days); removed at sign-out | `user_access` — administrators can read it |
+| The address asked for before signing in, to continue there afterwards | `vani-return`, for at most two hours; removed at sign-in and at sign-out | *not uploaded* |
 | Administrator role | — | `user_roles` |
 | Pre-approved addresses, with a note and who added them | — | `access_allowlist` — administrators only |
 | History of requests and decisions (addresses, who, when) | — | `access_audit` — administrators only |
@@ -479,7 +482,7 @@ select count(*) as administrators from public.user_roles where role = 'admin';
 
 The five keys kept in this browser only — `vani-last`, `vani-reader-pos`, `vani-talk-pos`, `vani-journeys`,
 `vani-palette-recent` — are listed in `src/features/me/store.ts` (`DEVICE_TRACES`): **Export my data** includes them,
-**Delete my data** removes them, and so does a change of account on the device.
+**Delete my data** removes them, and so do signing out and a change of account on the device.
 
 "Active" means the tab is visible and there was a scroll, key press, pointer movement or touch in the last 60 seconds.
 The personal record is sent about once a minute and when the tab is hidden; per day and section the larger value wins,
@@ -522,8 +525,11 @@ Notes for the operator:
 - **A static build** (`npm run build`) put on plain web hosting together with the data folders has the browser gate but
   **no server lock**: the pages are hidden, the files are not. Do not publish such a copy of a private library.
 - A locked build skips prerendering (`vite.config.ts`): prerendered pages would be readable by anyone, past the gate.
-  Prerendering only runs for an open build — no Supabase values, or `VITE_REQUIRE_ACCESS=0`.
-- On Lovable the root page asks search engines not to index the site (`noindex, nofollow`).
+  Prerendering runs only for an open build, made on purpose with `VITE_REQUIRE_ACCESS=0`. A build that would copy
+  `public/` (the library itself) with neither sign-in values nor `VITE_REQUIRE_ACCESS=0` stops with an error; with
+  `BUILD_COPY_PUBLIC=0` (the app alone, for local checks) it has no gate, `noindex` and nothing prerendered.
+- On Lovable every page asks search engines not to index the site: the `noindex, nofollow` robots meta of the
+  overlay's `__root.tsx`, and the header `X-Robots-Tag: noindex, nofollow` on every page the server renders.
 
 ---
 
@@ -609,7 +615,8 @@ Tested on the real service, 5 and 6 December 2026:
 
 | What you see | Likely cause | What to do |
 |---|---|---|
-| Everyone gets "Cannot verify your access right now" — "(Code for support: http_503)" | The lock is on but cannot check anyone: the database is unreachable or a server setting is missing | `curl` the health check (section 5). `ready: false` → Lovable Cloud values missing, re-publish. Otherwise look for `[access]` lines in the server log. |
+| Everyone gets "Cannot verify your access right now" — "(Code for support: …)" with the server's `detail`: `not_configured`, `database_unreachable`, `database_<status>`, `database_answer` or `server_error` (a deployment older than the audit build of 6 Dec 2026 shows `http_503`) | The lock is on but cannot check anyone: a server setting is missing, or the database is unreachable or answers oddly | `curl` the health check (section 5). `ready: false` → Lovable Cloud values missing, re-publish. Otherwise look for `[access]` lines in the server log. |
+| One person (one address) gets the same with `too_many_attempts` | 30 refused attempts from that address within a minute | Wait a minute; it clears by itself. |
 | The same with "(Code for support: network)" | That browser cannot reach the site's access server | Connection, content blocker, or the site is down. |
 | Pages open but stay empty; the network tab shows `401` on `/index/…` | Browser gate off while the server lock is on | Section 5, "The two switches must agree". |
 | Data requests answer `503` "Data source refused the request" | `GITHUB_DATA_TOKEN` expired or wrong, a wrong `DATA_REF`, or GitHub's rate limit | `docs/LOVABLE_DEPLOY.md`. |

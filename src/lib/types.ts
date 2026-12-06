@@ -141,12 +141,21 @@ export interface Place {
   lat: number | null; lng: number | null;   // null: no point on the map (not located, or `region`)
   /** the name gives only a country, a state or a district ("India", "West Bengal"): listed, never drawn */
   region?: boolean;
+  /** … which of the three (with `region`) */
+  kind?: "country" | "state" | "district";
   /** every way the source files write this place (`location` of a talk, `place_written` of a letter), as found */
   as?: string[];
+  /** lectures = recordings (a talk kept in two transcript files counts once); letters = letters */
   lectures: number; letters: number;
+  /** transcript files of talks here, only where that differs from `lectures` */
+  talkFiles?: number;
   first: string | null; last: string | null;
-  byYear: Record<string, [number, number]>; // year -> [lectures, letters]
+  byYear: Record<string, [number, number]>; // year -> [lectures (recordings), letters]
 }
+
+/** index/source_notes.json — unit id (verse id or prose chapter id) → one plain sentence on a known fault of its source
+ *  file, to set beside the text until the source is corrected (reviewed list scripts/overrides/source_errata.json) */
+export type SourceNotes = Record<string, string>;
 
 /** index/days.json — date -> ids on that day */
 export type Days = Record<string, { L?: string[]; T?: string[]; place?: string }>;

@@ -30,6 +30,7 @@ import { getJSON, indexUrl } from "@/lib/data";
 import { BOOK_TITLES, fmtDate, fold, to } from "@/lib/refs";
 import type { Manifest, PersonStub, Place, ProseBook } from "@/lib/types";
 import { cn } from "@/lib/cn";
+import { useBackCloses } from "@/components/ui";
 import { KIND_META, SearchIndexMissing, bestOfEachKind, exactTitleFirst, hitHref, keptKindIndex, kindIndexSoon, kindOf, loadKindIndex, loadPagefind, pagefindSearch, type Kind, type PagefindDoc } from "@/features/search/pagefind";
 import { parseRef, resolveRef, useRefsFile, useSongsFile } from "@/features/search/refparse";
 import { planQuery } from "@/features/search/deva";
@@ -452,6 +453,7 @@ const tier = (r: number) => Math.ceil(r / 10);
 function PaletteDialog() {
   const open = useUi((s) => s.paletteOpen);
   const setOpen = useUi((s) => s.setPaletteOpen);
+  useBackCloses(open, () => setOpen(false));          // on a phone, Back closes the palette instead of leaving the page (A13-04)
   const { theme, setTheme, readingScale } = usePrefs();
   const lensFrom = useTimeLens((s) => s.from), lensTo = useTimeLens((s) => s.to);
   const admin = useAccess((s) => s.isAdmin) && accessRequired;

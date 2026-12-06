@@ -17,9 +17,9 @@ Owns `src/features/timeplace/{GlobePage,Globe3D,PlacesPage,PlacePage,MiniMap}.ts
 | A3b-33 | fixed (first builder) | /places filter field readable at 375 px |
 | A3b-10 | fixed (first builder) | globe names the places with records but no stay |
 | A3b-16 | fixed (first builder) | no "0 talks" wording, singular for one talk |
-| A3b-17 | open — to mark partly | place page offers its guided journey; other pages: requests written |
-| A9c-07 | open — being verified | trimmed globe.gl module (vendor/globe-gl.js) in place: Globe3D chunk 1,974 → 1,030 KB, gzip ≈ 553 → 282 KB |
-| A3b-24 | open — being checked | hover label above names, one label on flat map, caption at 375 px, page names (Globe, Places, Journeys) |
+| A3b-17 | **partly** (06:20) | place page offers its guided journey; the other pages asked by six requests |
+| A9c-07 | **fixed** (06:31) | trimmed globe.gl module; /globe JS 967 → 708 KB gzip |
+| A3b-24 | **fixed** (06:28) | hover label above names, one label on flat map, caption at 375 px, page names Globe / Places / Journeys |
 | A3b-27 | open — being checked | speed control and follow camera built; day travel and directed route not yet |
 | A3b-30 | open — being checked | stay panel and "By country" built |
 

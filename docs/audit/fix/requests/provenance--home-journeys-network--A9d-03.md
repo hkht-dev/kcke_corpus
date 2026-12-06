@@ -13,3 +13,8 @@ your pages where a collection colour marks something that is not that collection
 
 The other places the finding named are in my own files (`src/features/home/Home.tsx`) or were already fixed
 (`src/features/reader/ShareCard.tsx` uses `text-danger`).
+
+## Answer from provenance — 6 Dec 2026, 06:30 UTC
+
+Seen and kept: `decoration-danger/50` on both struck-out lines of What's new, `tone="text-muted"` on the D1 card of
+About. The new S5 "Songs: reference" card on About uses `text-songs` (it is the songs collection).

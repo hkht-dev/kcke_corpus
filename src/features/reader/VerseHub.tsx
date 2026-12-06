@@ -1,37 +1,40 @@
 /* "Where this verse is discussed" — every talk, letter, book chapter and purport that cites a verse. */
-import { useId, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { BookText, Columns3, Eye, Mail, Mic, ScrollText, X } from "lucide-react";
-import { useBooks, useLectureMap, useLectures, useLetterMap, useLetters, useXref } from "@/lib/data";
-import type { LectureStub, LetterStub } from "@/lib/types";
+import { useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { BookText, Columns3, Eye, Footprints, Mail, Mic, ScrollText, X } from "lucide-react";
+import { getJSON, indexUrl, useBooks, useCiteCounts, useLectureMap, useLectures, useLetterMap, useLetters, useXref } from "@/lib/data";
+import type { LectureStub, LetterStub, Stats } from "@/lib/types";
 import { catLabel, fmtDate, to, verseLabel } from "@/lib/refs";
 import { useUi } from "@/lib/store";
-import { nf } from "@/components/ui";
+import { nf, TabPanel, Tabs } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { TOP_VERSES } from "@/features/journeys/definitions";
+import { prefersReducedMotion } from "@/features/shell/dom";
 import { btn } from "./bits";
 
 type Tab = "L" | "T" | "B" | "V";
-const TABS: { k: Tab; label: string; icon: typeof Mic; color: string; dot: string }[] = [
-  { k: "L", label: "Talks", icon: Mic, color: "text-lectures", dot: "bg-lectures" },
-  { k: "T", label: "Letters", icon: Mail, color: "text-letters", dot: "bg-letters" },
-  { k: "B", label: "Books", icon: BookText, color: "text-books", dot: "bg-books" },
-  { k: "V", label: "Purports", icon: ScrollText, color: "text-verses", dot: "bg-verses" },
+/** `param`: the tab's name in the address (?in=letters) */
+const TABS: { k: Tab; param: string; label: string; icon: typeof Mic; color: string }[] = [
+  { k: "L", param: "talks", label: "Talks", icon: Mic, color: "text-lectures" },
+  { k: "T", param: "letters", label: "Letters", icon: Mail, color: "text-letters" },
+  { k: "B", param: "books", label: "Books", icon: BookText, color: "text-books" },
+  { k: "V", param: "purports", label: "Purports", icon: ScrollText, color: "text-verses" },
 ];
 const PAGE = 40;
+const MAX_COMPARE = 3;
 const yearOf = (d: string | null | undefined) => (d ? d.slice(0, 4) : null);
 const plural = (n: number, one: string, many = `${one}s`) => `${nf(n)} ${n === 1 ? one : many}`;
 
-/** `cited`: how often the citation index counts this verse — only used to size the placeholder while the list loads. */
-export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
+/** What cites a verse, counted the one way both the hub and the verse page's foot row count it (A1a-12): `places` —
+ *  each talk, letter, book chapter and purport once; `passages` — each passage of a talk that cites the verse, and each
+ *  letter, chapter and purport. A recording kept in two transcript files (LectureStub.dupOf) is one talk: its second
+ *  file is left out when the first cites the verse too (A10b-29), as on the talks page and the compare page.
+ *  `waiting` until the lists that name them are in. */
+export function useCitations(id: string) {
   const x = useXref(id);
   const lm = useLectureMap(), tm = useLetterMap(), books = useBooks();
   const lectureList = useLectures(), letterList = useLetters();      // the lists the two maps are built from (for their error state)
-  const uid = useId();
-  const openVerse = useUi((s) => s.openVerse);
-  const [tab, setTab] = useState<Tab | null>(null);
-  const [year, setYear] = useState<string | null>(null);
-  const [limit, setLimit] = useState(PAGE);
-
   const g = useMemo(() => {
     const talks = new Map<string, number[]>(); const letters = new Set<string>(); const chapters = new Set<string>(); const purports = new Set<string>();
     for (const [k, src, seg] of x.data ?? []) {
@@ -40,8 +43,67 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
       else if (k === "B") chapters.add(src);
       else if (k === "V" && src !== id) purports.add(src);
     }
+    if (lm.data) for (const lid of [...talks.keys()]) { const first = lm.data.get(lid)?.dupOf; if (first && talks.has(first)) talks.delete(lid); }
     return { talks, letters, chapters, purports };
-  }, [x.data, id]);
+  }, [x.data, id, lm.data]);
+  /* The list needs the titles and dates of what it lists: wait for them rather than show bare file names first. */
+  const waiting = x.isLoading
+    || (g.talks.size > 0 && !lm.data && !lectureList.isError)
+    || (g.letters.size > 0 && !tm.data && !letterList.isError)
+    || (g.chapters.size > 0 && !books.data && !books.isError);
+  const counts: Record<Tab, number> = { L: g.talks.size, T: g.letters.size, B: g.chapters.size, V: g.purports.size };
+  let talkPassages = 0;
+  for (const segs of g.talks.values()) talkPassages += Math.max(1, segs.length);      // a talk can cite the verse in several of its passages
+  const places = counts.L + counts.T + counts.B + counts.V;
+  return { x, lm, tm, books, g, waiting, counts, places, talkPassages, passages: talkPassages + counts.T + counts.B + counts.V };
+}
+
+/** The verse page's foot row: the hub's own two figures, as a link to the hub. Nothing until they are known. */
+export function CitedFigure({ id, className }: { id: string; className?: string }) {
+  const c = useCitations(id);
+  if (c.waiting || c.x.error || !c.places) return null;
+  const toHub = (e: React.MouseEvent) => {
+    e.preventDefault();
+    document.getElementById("verse-hub")?.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    document.getElementById("hub-title")?.focus({ preventScroll: true });
+  };
+  return (
+    <a href="#verse-hub" onClick={toHub} title="Every talk, letter, book chapter and purport that cites this verse, each once; a talk can cite it in several of its passages"
+      className={cn("text-xs tabular-nums text-muted underline-offset-4 hover:text-accent hover:underline", className)}>
+      Cited in {nf(c.places)} {c.places === 1 ? "place" : "places"}{c.passages > c.places ? ` (${nf(c.passages)} passages)` : ""}
+    </a>
+  );
+}
+
+/** Does the verse have its path "… through the years" (journeys, block "the most-cited verses": the first TOP_VERSES
+ *  of stats.topCited that a talk cites)? stats.json is asked for only when the verse's own count could put it there —
+ *  topCited is the citation index in order, so a verse counted less than the TOP_VERSES-th count is not among them. */
+function useVerseJourney(id: string, talks: number) {
+  const cc = useCiteCounts();
+  const floor = useMemo(() => (cc.data ? Object.values(cc.data).sort((a, b) => b - a)[TOP_VERSES - 1] ?? Infinity : Infinity), [cc.data]);
+  const mine = cc.data?.[id] ?? 0;
+  const stats = useQuery({ queryKey: ["index", "stats.json"], queryFn: () => getJSON<Stats>(indexUrl("stats.json")), enabled: talks > 0 && mine > 0 && mine >= floor, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1 });
+  return talks > 0 && !!stats.data?.topCited.slice(0, TOP_VERSES).some(([v]) => v === id) ? `verse-${id}` : null;
+}
+
+/** `cited`: how often the citation index counts this verse — only used to size the placeholder while the list loads. */
+export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
+  const { x, lm, tm, books, g, waiting, counts, places: total, talkPassages, passages } = useCitations(id);
+  const uid = "verse-hub";
+  const openVerse = useUi((s) => s.openVerse);
+  /* the tab and the year are part of the address (?in=letters&y=1972): Back from a letter finds the hub as it was left,
+     and a filtered list can be sent or bookmarked (A1a-08) */
+  const [sp, setSp] = useSearchParams();
+  const tab = TABS.find((t) => t.param === sp.get("in"))?.k ?? null;
+  const year = /^\d{4}$/.test(sp.get("y") ?? "") ? sp.get("y") : null;
+  const patch = (kv: Record<string, string | null>) => setSp((prev) => {
+    const n = new URLSearchParams(prev);
+    for (const [k, v] of Object.entries(kv)) { if (v == null) n.delete(k); else n.set(k, v); }
+    return n;
+  }, { replace: true, preventScrollReset: true });
+  const [limit, setLimit] = useState(PAGE);
+  const [picked, setPicked] = useState<string[]>([]);      // talks ticked for "Compare these" (A1a-26)
+  const journey = useVerseJourney(id, counts.L);
 
   const talks = useMemo(() => [...g.talks].map(([lid, segs]) => ({ id: lid, segs: segs.sort((a, b) => a - b), stub: lm.data?.get(lid) as LectureStub | undefined }))
     .sort((a, b) => (a.stub?.d ?? "9999").localeCompare(b.stub?.d ?? "9999") || a.id.localeCompare(b.id)), [g.talks, lm.data]);
@@ -68,37 +130,38 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
   /* which bars carry their year underneath: all of them up to 14 bars; on a longer span the two ends and every fifth year */
   const labelled = (i: number) => byYear.length <= 14 || i === 0 || i === byYear.length - 1 || (Number(byYear[i].y) % 5 === 0 && i >= 3 && i <= byYear.length - 4);
 
-  const counts: Record<Tab, number> = { L: talks.length, T: letters.length, B: chapters.length, V: purports.length };
-  const total = counts.L + counts.T + counts.B + counts.V;
-  const passages = talks.reduce((n, t) => n + Math.max(1, t.segs.length), 0);      // a talk can cite the verse in several of its passages
-  /* The list needs the titles and dates of what it lists: wait for them rather than show bare file names first. */
-  const waiting = x.isLoading
-    || (g.talks.size > 0 && !lm.data && !lectureList.isError)
-    || (g.letters.size > 0 && !tm.data && !letterList.isError)
-    || (g.chapters.size > 0 && !books.data && !books.isError);
   const cur: Tab = tab && counts[tab] ? tab : (TABS.find((t) => counts[t.k])?.k ?? "L");
-  const pick = (t: Tab) => { setTab(t); setLimit(PAGE); };
+  const pick = (t: Tab) => { patch({ in: TABS.find((x) => x.k === t)!.param }); setLimit(PAGE); };
   const inYear = <S extends { d: string | null }>(s: S | undefined) => !year || yearOf(s?.d) === year;
   const fTalks = talks.filter((t) => inYear(t.stub)), fLetters = letters.filter((t) => inYear(t.stub));
   const shown = cur === "L" ? fTalks.length : cur === "T" ? fLetters.length : cur === "B" ? chapters.length : purports.length;
   const filtered: Partial<Record<Tab, number>> = year ? { L: fTalks.length, T: fLetters.length } : {};
   const yearNow = year ? byYear.find((d) => d.y === year) : undefined;
   const yearText = (d: { y: string; L: number; T: number }) => `${d.y}: ${plural(d.L, "talk")}, ${plural(d.T, "letter")}`;
+  const compareHref = picked.length >= 2 ? `${to.compare(id)}?${picked.map((p, i) => `${"abc"[i]}=${encodeURIComponent(p)}`).join("&")}${picked.length === 3 ? "&n=3" : ""}` : null;
+  const tick = (lid: string, on: boolean) => setPicked((p) => (on ? (p.includes(lid) || p.length >= MAX_COMPARE ? p : [...p, lid]) : p.filter((x) => x !== lid)));
 
   return (
-    <section aria-labelledby="hub-title" className="no-print mt-16">
+    <section id="verse-hub" aria-labelledby="hub-title" className="no-print mt-16 scroll-mt-20">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
           <div className="eyebrow">Verse hub</div>
-          <h2 id="hub-title" className="h-section mt-1">Where this verse is discussed</h2>
+          <h2 id="hub-title" tabIndex={-1} className="h-section mt-1 outline-none">Where this verse is discussed</h2>
           {!waiting && total > 0 && (
             <p className="mt-1 text-sm text-muted">
-              Cited in <span className="tabular-nums text-ink">{nf(total)}</span> {total === 1 ? "place" : "places"} across the corpus.
-              {passages > counts.L && <> {counts.L === 1 ? "The one talk cites" : `The ${nf(counts.L)} talks cite`} it in <span className="tabular-nums text-ink">{nf(passages)}</span> passages.</>}
+              Cited in <span className="tabular-nums text-ink">{nf(total)}</span> {total === 1 ? "place" : "places"} across the corpus
+              {passages > total
+                ? <>, in <span className="tabular-nums text-ink">{nf(passages)}</span> passages: {counts.L === 1 ? "the one talk cites" : `the ${nf(counts.L)} talks cite`} it in <span className="tabular-nums text-ink">{nf(talkPassages)}</span> of them.</>
+                : "."}
             </p>
           )}
         </div>
-        {!waiting && talks.length >= 2 && <Link to={to.compare(id)} className={cn(btn, "border-accent/40 text-ink max-sm:min-h-11")}><Columns3 className="size-4 text-accent" />Compare talks side by side</Link>}
+        {!waiting && (journey || talks.length >= 2) && (
+          <div className="flex flex-wrap gap-2">
+            {journey && <Link to={to.journey(journey)} title="A guided journey: the verse, then the talks that cite it, in date order" className={cn(btn, "max-sm:min-h-11")}><Footprints className="size-4 text-accent" />{verseLabel(id)} through the years</Link>}
+            {talks.length >= 2 && <Link to={to.compare(id)} className={cn(btn, "border-accent/40 text-ink max-sm:min-h-11")}><Columns3 className="size-4 text-accent" />Compare talks side by side</Link>}
+          </div>
+        )}
       </div>
 
       {waiting ? <HubSkeleton rows={Math.min(Math.max(cited, 1), 6)} chart={cited > 2} />
@@ -113,14 +176,14 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
                   <span className="flex items-center gap-1.5"><i className="size-2 rounded-sm bg-lectures" />Talks</span>
                   <span className="flex items-center gap-1.5"><i className="size-2 rounded-sm bg-letters" />Letters</span>
                   {yearNow
-                    ? <button type="button" onClick={() => setYear(null)} aria-label={`Clear the year filter (${yearNow.y})`} className="ml-auto inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-accent"><X className="size-3" />{yearText(yearNow)}</button>
+                    ? <button type="button" onClick={() => patch({ y: null })} aria-label={`Clear the year filter (${yearNow.y})`} className="ml-auto inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-accent max-sm:min-h-11"><X className="size-3" />{yearText(yearNow)}</button>
                     : <span className="ml-auto text-faint">Select a year to filter the list</span>}
                 </div>
                 <div className="flex h-16 items-end gap-[3px]" role="group" aria-label="Talks and letters that cite this verse, by year — select a year to filter the list">
                   {byYear.map((d) => {
                     const n = d.L + d.T;
                     return (
-                      <button key={d.y} type="button" disabled={!n} onClick={() => { setYear(year === d.y ? null : d.y); setLimit(PAGE); if (cur !== "L" && cur !== "T") setTab(d.L ? "L" : "T"); }}
+                      <button key={d.y} type="button" disabled={!n} onClick={() => { patch({ y: year === d.y ? null : d.y, ...(cur !== "L" && cur !== "T" ? { in: d.L ? "talks" : "letters" } : {}) }); setLimit(PAGE); }}
                         title={yearText(d)} aria-label={yearText(d)} aria-pressed={year === d.y}
                         className={cn("group flex h-full min-w-0 flex-1 flex-col justify-end rounded-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent", year && year !== d.y && "opacity-35")}>
                         <span className="block w-full rounded-t-[2px] bg-letters transition-opacity group-hover:opacity-80" style={{ height: `${(d.T / maxYear) * 100}%` }} />
@@ -149,63 +212,77 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
               </div>
             )}
 
-            <div role="tablist" aria-label="Citation sources" className="flex gap-1 overflow-x-auto border-b border-line px-2 pt-2 scrollbar-thin sm:px-4">
-              {TABS.map((t) => (
-                <button key={t.k} role="tab" type="button" id={`${uid}-tab-${t.k}`} aria-controls={`${uid}-panel`} aria-selected={cur === t.k} disabled={!counts[t.k]} onClick={() => pick(t.k)}
-                  className={cn("-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-sm transition-colors disabled:opacity-35", cur === t.k ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink")}>
-                  <t.icon className={cn("size-4", t.color)} />{t.label}
-                  <span className="rounded-full bg-raised px-1.5 text-xs tabular-nums text-muted">{filtered[t.k] != null ? `${nf(filtered[t.k]!)} of ${nf(counts[t.k])}` : nf(counts[t.k])}</span>
-                </button>
-              ))}
-            </div>
+            {/* one tab stop for the list; ← → Home End move between the tabs, never to another verse (A1a-23) */}
+            <Tabs variant="underline" idBase={uid} aria-label="Citation sources" value={cur} onChange={pick} className="px-4 pt-3 sm:px-6"
+              tabs={TABS.map((t) => ({
+                id: t.k, label: t.label, icon: <t.icon aria-hidden className={t.color} />, disabled: !counts[t.k],
+                count: filtered[t.k] != null ? `${nf(filtered[t.k]!)} of ${nf(counts[t.k])}` : nf(counts[t.k]),
+              }))} />
 
-            <div role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-tab-${cur}`}>
-            <ul className="divide-y divide-line/70">
-              {cur === "L" && fTalks.slice(0, limit).map((t) => (
-                <li key={t.id} className="flex flex-col gap-1 px-4 py-3 transition-colors hover:bg-raised/50 sm:flex-row sm:items-baseline sm:gap-4 sm:px-6">
-                  <span className="w-28 shrink-0 text-xs tabular-nums text-faint">{fmtDate(t.stub?.d, { year: "numeric", month: "short", day: "numeric" })}</span>
-                  <span className="min-w-0 flex-1">
-                    <Link to={to.lecture(t.id, t.segs[0])} className="font-medium text-ink hover:text-accent">{t.stub?.t ?? t.id}</Link>
-                    <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
-                      {t.stub?.loc && <span>{t.stub.loc}</span>}
-                      {t.stub && <span className="text-lectures">{catLabel(t.stub.cat)}</span>}
-                      {t.segs.length > 0 && <span className="flex flex-wrap items-center gap-1">
-                        {t.segs.slice(0, 8).map((s) => <Link key={s} to={to.lecture(t.id, s)} title={`Open at segment ${s}`} className="rounded bg-raised px-1.5 tabular-nums text-muted hover:bg-accent-soft hover:text-accent">§{s}</Link>)}
-                        {t.segs.length > 8 && <span className="text-faint">+{t.segs.length - 8}</span>}
-                      </span>}
-                    </span>
-                  </span>
-                </li>
-              ))}
-              {cur === "T" && fLetters.slice(0, limit).map((t) => (
-                <li key={t.id} className="flex flex-col gap-1 px-4 py-3 transition-colors hover:bg-raised/50 sm:flex-row sm:items-baseline sm:gap-4 sm:px-6">
-                  <span className="w-28 shrink-0 text-xs tabular-nums text-faint">{fmtDate(t.stub?.d, { year: "numeric", month: "short", day: "numeric" })}</span>
-                  <span className="min-w-0 flex-1">
-                    <Link to={to.letter(t.id)} className="font-medium text-ink hover:text-accent">{t.stub ? `Letter to ${t.stub.to}` : t.id}</Link>
-                    {t.stub?.loc && <span className="ml-2 text-xs text-muted">{t.stub.loc}</span>}
-                    {t.stub?.sn && <span className="mt-0.5 line-clamp-2 block font-serif text-sm text-muted">{t.stub.sn}</span>}
-                  </span>
-                </li>
-              ))}
-              {cur === "B" && chapters.slice(0, limit).map((c) => (
-                <li key={c.stem} className="flex flex-col gap-0.5 px-4 py-3 transition-colors hover:bg-raised/50 sm:px-6">
-                  <Link to={to.proseChapter(c.meta?.code ?? c.stem.split("_")[0], c.stem)} className="font-medium text-ink hover:text-accent">{c.meta?.title || c.stem}</Link>
-                  <span className="text-xs text-books">{c.meta?.book ?? "Prose book"}</span>
-                </li>
-              ))}
-              {cur === "V" && (
-                <li className="flex flex-wrap gap-2 px-4 py-4 sm:px-6">
-                  {purports.slice(0, limit * 3).map((v) => (
-                    <span key={v} className="inline-flex items-center overflow-hidden rounded-full border border-line bg-surface text-sm">
-                      <Link to={to.verse(v)} className="py-1 pl-3 pr-2 text-ink hover:text-accent">{verseLabel(v)}</Link>
-                      <button type="button" onClick={() => openVerse(v)} aria-label={`Preview ${verseLabel(v)}`} title="Preview in side panel" className="grid h-full place-items-center border-l border-line px-2 text-faint hover:bg-accent-soft hover:text-accent"><Eye className="size-3.5" /></button>
-                    </span>
+            {TABS.map((t) => (
+              <TabPanel key={t.k} idBase={uid} id={t.k} active={cur === t.k} className="focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent">
+                {cur === "L" && talks.length >= 2 && (
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line/70 px-4 py-2 text-xs text-muted sm:px-6" aria-live="polite">
+                    {compareHref
+                      ? <Link to={compareHref} className={cn(btn, "max-sm:min-h-11")}><Columns3 className="size-4 text-accent" />Compare these {picked.length === 3 ? "three" : "two"} talks</Link>
+                      : <span>{picked.length === 1 ? "Tick one more talk to compare the two." : `Tick two or three talks to read them side by side.`}</span>}
+                    {picked.length > 0 && <button type="button" onClick={() => setPicked([])} className="text-faint underline-offset-4 hover:text-accent hover:underline max-sm:min-h-11">Clear</button>}
+                  </div>
+                )}
+                <ul className="divide-y divide-line/70">
+                  {cur === "L" && fTalks.slice(0, limit).map((t) => (
+                    <li key={t.id} className="flex flex-col gap-1 px-4 py-3 transition-colors hover:bg-raised/50 sm:flex-row sm:items-baseline sm:gap-4 sm:px-6">
+                      <span className="w-28 shrink-0 text-xs tabular-nums text-faint">{fmtDate(t.stub?.d, { year: "numeric", month: "short", day: "numeric" })}</span>
+                      <span className="min-w-0 flex-1">
+                        <Link to={to.lecture(t.id, t.segs[0])} className="font-medium text-ink hover:text-accent">{t.stub?.t ?? t.id}</Link>
+                        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+                          {t.stub?.loc && <span>{t.stub.loc}</span>}
+                          {t.stub && <span className="text-lectures">{catLabel(t.stub.cat)}</span>}
+                          {t.segs.length > 0 && <span className="flex flex-wrap items-center gap-1">
+                            {t.segs.slice(0, 8).map((s) => <Link key={s} to={to.lecture(t.id, s)} title={`Open at segment ${s}`} className="rounded bg-raised px-1.5 tabular-nums text-muted hover:bg-accent-soft hover:text-accent">§{s}</Link>)}
+                            {t.segs.length > 8 && <span className="text-faint">+{t.segs.length - 8}</span>}
+                          </span>}
+                        </span>
+                      </span>
+                      {talks.length >= 2 && (
+                        <label className="flex shrink-0 cursor-pointer items-center gap-1.5 self-start text-xs text-muted hover:text-ink max-sm:min-h-11 sm:self-center">
+                          <input type="checkbox" checked={picked.includes(t.id)} disabled={!picked.includes(t.id) && picked.length >= MAX_COMPARE}
+                            onChange={(e) => tick(t.id, e.target.checked)} className="size-4 accent-[var(--accent)]" />
+                          Compare<span className="sr-only">: {t.stub?.t ?? t.id}</span>
+                        </label>
+                      )}
+                    </li>
                   ))}
-                </li>
-              )}
-              {shown === 0 && <li className="px-6 py-8 text-center text-sm text-muted">Nothing from {year} in this tab.</li>}
-            </ul>
-            </div>
+                  {cur === "T" && fLetters.slice(0, limit).map((t) => (
+                    <li key={t.id} className="flex flex-col gap-1 px-4 py-3 transition-colors hover:bg-raised/50 sm:flex-row sm:items-baseline sm:gap-4 sm:px-6">
+                      <span className="w-28 shrink-0 text-xs tabular-nums text-faint">{fmtDate(t.stub?.d, { year: "numeric", month: "short", day: "numeric" })}</span>
+                      <span className="min-w-0 flex-1">
+                        <Link to={to.letter(t.id)} className="font-medium text-ink hover:text-accent">{t.stub ? `Letter to ${t.stub.to}` : t.id}</Link>
+                        {t.stub?.loc && <span className="ml-2 text-xs text-muted">{t.stub.loc}</span>}
+                        {t.stub?.sn && <span className="mt-0.5 line-clamp-2 block font-serif text-sm text-muted">{t.stub.sn}</span>}
+                      </span>
+                    </li>
+                  ))}
+                  {cur === "B" && chapters.slice(0, limit).map((c) => (
+                    <li key={c.stem} className="flex flex-col gap-0.5 px-4 py-3 transition-colors hover:bg-raised/50 sm:px-6">
+                      <Link to={to.proseChapter(c.meta?.code ?? c.stem.split("_")[0], c.stem)} className="font-medium text-ink hover:text-accent">{c.meta?.title || c.stem}</Link>
+                      <span className="text-xs text-books">{c.meta?.book ?? "Prose book"}</span>
+                    </li>
+                  ))}
+                  {cur === "V" && (
+                    <li className="flex flex-wrap gap-2 px-4 py-4 sm:px-6">
+                      {purports.slice(0, limit * 3).map((v) => (
+                        <span key={v} className="inline-flex items-center overflow-hidden rounded-full border border-line bg-surface text-sm">
+                          <Link to={to.verse(v)} className="py-1 pl-3 pr-2 text-ink hover:text-accent">{verseLabel(v)}</Link>
+                          <button type="button" onClick={() => openVerse(v)} aria-label={`Preview ${verseLabel(v)}`} title="Preview in side panel" className="grid h-full place-items-center border-l border-line px-2 text-faint hover:bg-accent-soft hover:text-accent"><Eye className="size-3.5" /></button>
+                        </span>
+                      ))}
+                    </li>
+                  )}
+                  {shown === 0 && <li className="px-6 py-8 text-center text-sm text-muted">Nothing from {year} in this tab.</li>}
+                </ul>
+              </TabPanel>
+            ))}
             {shown > (cur === "V" ? limit * 3 : limit) && (
               <div className="border-t border-line p-3 text-center">
                 <button type="button" onClick={() => setLimit((l) => l + PAGE * 3)} className={btn}>Show more <span className="tabular-nums text-faint">({nf(shown - (cur === "V" ? limit * 3 : limit))} remaining)</span></button>

@@ -145,7 +145,7 @@ for (const f of walkFiles(path.join(ROOT, "src"))) {
 }
 const viewer = fs.readFileSync(path.join(ROOT, "src/features/pipeline/RawJson.tsx"), "utf8");
 if (!/return s4Redact\(text\)/.test(viewer)) { out.code.ok = false; fail("src/features/pipeline/RawJson.tsx: fetchRaw no longer returns s4Redact(text)"); }
-if (!/withheld\.length > 0\s*\?\s*<button[^\n]*saveText\(/.test(viewer)) { out.code.ok = false; fail("src/features/pipeline/RawJson.tsx: Download no longer comes from the withheld text when something was withheld"); }
+if (!/<button[^\n]*onClick=\{\(\) => saveText\(q\.data!\.text, file\.name\)\}[^\n]*Download<\/button>/.test(viewer) || /<a [^\n]*href=\{file\.url\}/.test(viewer)) { out.code.ok = false; fail("src/features/pipeline/RawJson.tsx: Download no longer saves the viewer's own (withheld) text, or a plain link to the raw file is back"); }
 
 /* ── 4: generated data ──
    Text data (JSON, text, the gzip-packed page fragments of the full-text index) is searched with the broad detector and for

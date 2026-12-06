@@ -104,7 +104,7 @@ export function FacetPicker({ label, icon, value, options, onChange, align = "le
   return (
     <div ref={root} className="relative">
       <div className={cn("flex h-10 items-center rounded-full border bg-surface text-sm transition-colors max-sm:h-11", value ? "border-accent/60 text-ink" : "border-line text-muted hover:text-ink")}>
-        <button type="button" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex h-full min-w-0 items-center gap-2 rounded-full pl-3.5 pr-2.5">
+        <button type="button" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex h-full min-w-0 items-center gap-2 rounded-full pl-3.5 pr-2.5 max-sm:h-11">
           {icon}
           <span className="text-faint">{label}</span>
           {selected ? <span className="max-w-[11rem] truncate font-medium text-ink">{selected.label}</span> : value ? <span className="max-w-[11rem] truncate font-medium text-ink">{value}</span> : <span>All</span>}

@@ -1,18 +1,18 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 06:24 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 06:34 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 111 fixed, 8 partly, 2 need the owner, 3 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 606 open (116 closed, 15 %).**
+**730 findings: 156 fixed, 13 partly, 2 need the owner, 3 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 556 open (161 closed, 22 %).**
 
 ## By severity
 
 | Severity | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open |
 |---|---|---|---|---|---|---|---|---|---|
 | critical | 6 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 5 |
-| high | 19 | 6 | 1 | 0 | 0 | 0 | 2 | 0 | 10 |
-| medium | 243 | 50 | 4 | 0 | 0 | 1 | 0 | 0 | 188 |
-| low | 318 | 52 | 2 | 0 | 0 | 0 | 1 | 0 | 263 |
-| upgrade ideas | 144 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 140 |
+| high | 19 | 6 | 2 | 0 | 0 | 0 | 2 | 0 | 9 |
+| medium | 243 | 67 | 6 | 0 | 0 | 1 | 0 | 0 | 169 |
+| low | 318 | 78 | 4 | 0 | 0 | 0 | 1 | 0 | 235 |
+| upgrade ideas | 144 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 138 |
 
 ## By package
 
@@ -26,8 +26,8 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | reader-verse | 25 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | at work since 06 Dec 05:52 |
 | reader-books | 8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | at work since 06 Dec 05:52 |
 | language | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
-| timeplace-days | 25 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | at work since 06 Dec 05:52 |
-| timeplace-places | 12 | 8 | 1 | 0 | 0 | 0 | 0 | 0 | 3 | at work since 06 Dec 05:52 |
+| timeplace-days | 25 | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
+| timeplace-places | 12 | 9 | 1 | 0 | 0 | 0 | 0 | 0 | 2 | at work since 06 Dec 05:52 |
 | home-journeys-network | 20 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | at work since 06 Dec 05:52 |
 | search | 28 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 26 | at work since 06 Dec 05:52 |
 | palette | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
@@ -40,24 +40,24 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | index-a | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | at work since 06 Dec 05:52 |
 | index-b | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 30 | at work since 06 Dec 05:52 |
 | songs | 31 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | at work since 06 Dec 05:52 |
-| me-page | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | at work since 06 Dec 05:53 |
+| me-page | 17 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | at work since 06 Dec 05:53 |
 | me-data | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | at work since 06 Dec 05:53 |
 | gate-client | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 31 | at work since 06 Dec 05:53 |
-| lock-server | 26 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 22 | at work since 06 Dec 05:52 |
+| lock-server | 26 | 3 | 2 | 0 | 0 | 1 | 0 | 0 | 20 | at work since 06 Dec 05:52 |
 | highlights | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | at work since 06 Dec 05:53 |
 | pipeline | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | at work since 06 Dec 05:52 |
 | provenance | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | at work since 06 Dec 05:53 |
 | shell-header | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | at work since 06 Dec 05:53 |
-| shell-features | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | at work since 06 Dec 05:53 |
-| design-css | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
+| shell-features | 22 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | at work since 06 Dec 05:53 |
+| design-css | 16 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 05:53 |
 | design-ui | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | at work since 06 Dec 05:53 |
 | shared-text | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
 | shared-build | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
 | qa-smoke | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
-| qa-flows | 13 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 05:53 |
+| qa-flows | 13 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 11 | at work since 06 Dec 05:53 |
 | release-ops | 19 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
-| sync | 12 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | at work since 06 Dec 05:53 |
-| docs-records | 41 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 40 | at work since 06 Dec 05:53 |
+| sync | 12 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 9 | at work since 06 Dec 05:53 |
+| docs-records | 41 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | at work since 06 Dec 05:53 |
 | docs-guides | 9 | 6 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | at work since 06 Dec 05:53 |
 | upstream | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | at work since 06 Dec 05:53 |
 | fidelity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:53 |
@@ -105,7 +105,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | A7a-01 | high | songs | fixed | Whose English each stanza shows is now decided per stanza and stated where it is true. The songs generator writes index/songs/verse_authority.json from each linked verse file's own authority_profile (1,144 verses, all P0A SRILA_PRABHUPADA_PRIMARY; nothing inferred); the page (src/features/songs/pars |
 | A2a-26 | high | index-b | open | Śrīla Prabhupāda's own words are shown as questions asked by devotees ("Jagadīśa", "Brahmānanda", readers of purports) |
 | A3b-01 | high | timeplace-days | fixed | A rule for every day, not a typed-in case. shared.tsx: LAST_DAY = 1977-11-14 (the key date 'Disappearance in Vṛndāvana', from the standard biography) bounds every sentence these pages write; lifeStays() ends the last stay on that day; transcriptNote()/useTranscriptNotes() read the talk files short e |
-| A9a-01 | high | design-css | open | A new page does not start at the top when the reader comes from a scrolled page — on a phone the Talks tab opens at the foot of the page — and Back from a talk does not return to the place left in the list |
+| A9a-01 | high | design-css | partly | Arrival at the top fixed for every route: the cause was html{scroll-behavior:smooth} (src/index.css) animating the router's scrollTo(0,0) and the virtual lists' corrections — now auto (a jump that should glide passes behavior:'smooth' itself; footer Top, chapter j/k and minimap already do). Back now |
 | A5a-05 | high | kg-panel | partly | Counted by program over all 30,957 unit files and 272 concept shards: 43,089 of 295,587 chips (v 20,287 · l 9,906 · t 11,728 · b 1,168; 19,753 units) point to a concept without a record — the review's figures exactly; each of the 43,089 ids stands on exactly one chip; no record is in a wrong shard.  |
 | A4b-10 | high | index-b | open | The citation pictures undercount the Bhagavad-gītā about five-fold: the talk transcripts carry 21,154 Gītā references in their text, the reference fields the index reads hold 4,016 (outside Gītā classes 389 of 16,297) |
 | A8b-06 | high | gate-client | open | Readers are told 'no advertising or analytics trackers' and 'your reading time … can be read only by you', while a statistics script of the hosting reports every page opened, every click and the time spent |
@@ -133,6 +133,12 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | docs-guides-x1 | docs-guides | fixed | docs/SEO.md said three more untrue things, checked against the code: (1) index.html 'default description, Open Graph and Twitter tags pointing to /og/default.png' — index.html carries the plain title/description 'A private library, by invitation.', twitter:card summary and no og:image (owner's decis |
 | docs-guides-x2 | docs-guides | fixed | docs/LOVABLE_SUPABASE.md §1 said a visitor sees 'six key numbers about the corpus, what members find' and §6 that 'six generic share pictures' are sent to every visitor — both untrue since the owner's decision of 6 Dec: Landing.tsx shows only the name, the sign-in card and 'How you get in' (3 steps) |
 | docs-guides-x3 | docs-guides | fixed | docs/LOVABLE_SUPABASE.md §9 (request from me-page, A7b-27/A8b-06/A7b-32): the storage table now lists the four device-only keys it left out (vani-reader-pos, vani-talk-pos, vani-journeys, vani-palette-recent, none uploaded) and says vani-time keeps the seconds of the last 150 pages ('Recently read') |
+| docs-guides-x4 | docs-guides | fixed | docs/LOVABLE_DEPLOY.md read against the code: data size '~1 GB' → about 7 GB on disk, 6 GB of it stage 4 (du); diagram gains the access guard and /api/access/session; public-assets row names og/ and the hidden/.tmp/.bak/.old skips (apply_overlay.mjs PUBLIC_SKIP_DIRS, line 127); overlay row names api |
+| docs-guides-x5 | docs-guides | fixed | docs/BUILD_BRIEF.md read against the code: the last line sent builders to a scratch copy of stage 4 outside the repository — now the mirror data/stage4/ (served at /corpus/stage4/, src/lib/stage4.ts); the tab-title rule 'do not set document.title yourself' contradicted src/features/shell/title.ts —  |
+| docs-guides-x6 | docs-guides | fixed | docs/INDEX_NOTES.md read against public/index/build_report.json, stats.json and du: every figure holds except two — 'public/index as a whole is 48 MB' → 88 MB (sem/ 39.8 MB and stage4/ 11.5 MB were added since), and the 'Largest' list skipped dict/a.json (1.2 MB, sixth largest). docs/SEARCH_NOTES.md |
+| docs-guides-x7 | docs-guides | fixed | docs/DATA_PIPELINE.md 'Automation' (request from docs-records, A10d-13): removed 'while this pipeline lives on another branch, the schedule does not fire' — the default branch IS the working branch claude/kind-dirac-nvp8a3; added what runs today: the one scheduled sync (00:12 UTC 6 Dec) failed at th |
+| docs-guides-x8 | docs-guides | fixed | docs/LOVABLE_SUPABASE.md read against the code (§3-§13; §1, §2, §6, §9, §12 done before): §5 point 4 said '/pagefind/*.js, *.css' are exempt from the pass — the server exempts exactly two names, pagefind.js and pagefind-worker.js (access.ts PUBLIC_LIBRARY); the 503 row now names the detail values an |
+| docs-guides-x9 | docs-guides | fixed | docs/AUDIT_PROMPT.md read against the code (after A10d-22): the build line for about ten parallel agents now says Vite 8 runs one build per project and that agents building at once into their own scratch folders add --bypass-lock (node_modules/vite cli.js lock); the roadmap item 'per-page titles fro |
 | language-x1 | language | fixed | Phone targets of the word pages and the dictionary (R12: standalone controls at least 44 px), found by measuring every control inside <main> at 375 px. Word page: each book row of 'Where it appears' is a 44 px link on a phone (padding taken from the space between the rows); both halves of a verse ch |
 | language-x2 | language | fixed | Nothing of the dictionary or the śloka index moves when the index files arrive late. Measured with the Layout Instability API while one file at a time was held back for 1.3 s: (1) the letter row reserves the line of its counts from the first paint (LetterTabs 'counting'), and each letter is px-1 ins |
 | language-x3 | language | fixed | Page side of A1b-03 (index-a's finding): the word page and the dictionary read the new dictionary contract that src/lib/types.ts declares (DictEntry b, u, mn, f; DictWordFile), so that their figures stay exact when index-a's generator lands, and say honestly what they are based on until then. With b |

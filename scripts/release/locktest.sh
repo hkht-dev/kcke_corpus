@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The lock in a real browser: 35 checks with the pass cookie, 7 in a browser that drops it.
+# The lock in a real browser: 58 checks with the pass cookie, 7 in a browser that drops it.
 #
 #   LOVABLE_DIR=<clone of the Lovable repository> scripts/release/locktest.sh
 #   LOVABLE_DIR=<clone> npm run test:lock                       the same through package.json

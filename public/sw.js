@@ -9,7 +9,9 @@
  *   /index/**              stale-while-revalidate, capped at INDEX_MAX entries (least recently used out)
  *   /corpus/stage3/**      stale-while-revalidate into a runtime cache capped at CORPUS_MAX entries (least recently
  *                          used out); /corpus/stage4/** and /kg/** the same, each with its own cap
- *   /pagefind/**           files named by their content: cache-first; the others stale-while-revalidate; capped
+ *   /pagefind/**           files named by their content: cache-first; the entry file (asked for with a new "?ts=" each
+ *                          time) network-first, one copy kept for when there is no connection; the others
+ *                          stale-while-revalidate; capped
  *   /api/**                never touched: the access server always answers for itself
  * Books saved from /me ("Save this book for offline") live in separate "vani-offline-<BOOK>" caches written by
  * the page itself; they are read here and never trimmed.
@@ -170,6 +172,27 @@ async function keptFirst(event, request, cacheName, max) {
   return staleWhileRevalidate(event, request, cacheName, max);
 }
 
+/**
+ * Ask the server first; keep one copy under `key` (an address without its query) and answer it only when the server
+ * cannot be reached — for a file asked for under a new address every time (Pagefind's entry file, "?ts=…"), which
+ * would otherwise never be found again offline. The same pass rule as above: only an answer the server gave to a
+ * pass (or that needs none) is kept, and the kept copy goes out only when there is no connection.
+ */
+async function networkFirst(request, cacheName, key, max) {
+  const cache = await caches.open(cacheName);
+  try {
+    const res = await fetch(request);
+    if (cacheable(res) && isJsonLike(res) && (!guarded(res) || request.headers.has("x-vani-pass"))) {
+      try { await cache.delete(key, ANY); await cache.put(key, res.clone()); if (max) await trim(cacheName, max); } catch { /* not kept */ }
+    }
+    return res;
+  } catch (err) {
+    const hit = await cache.match(key, ANY);
+    if (hit) return hit;
+    throw err;
+  }
+}
+
 /** A cached copy fetched less than `ms` ago is served as is, without another background request. */
 function isFresh(res, ms) {
   const t = Date.parse(res.headers.get("date") || "");
@@ -210,7 +233,9 @@ self.addEventListener("fetch", (event) => {
   if (path.startsWith("/index/")) { event.respondWith(staleWhileRevalidate(event, request, INDEX, INDEX_MAX)); return; }
   if (path.startsWith("/kg/")) { event.respondWith(staleWhileRevalidate(event, request, KG, KG_MAX)); return; }
   if (path.startsWith("/pagefind/")) {
-    event.respondWith(HASHED_SEARCH.test(path) ? keptFirst(event, request, SEARCH, SEARCH_MAX) : staleWhileRevalidate(event, request, SEARCH, SEARCH_MAX));
+    event.respondWith(path === "/pagefind/pagefind-entry.json" ? networkFirst(request, SEARCH, path, SEARCH_MAX)
+      : HASHED_SEARCH.test(path) ? keptFirst(event, request, SEARCH, SEARCH_MAX)
+      : staleWhileRevalidate(event, request, SEARCH, SEARCH_MAX));
     return;
   }
   if (isCode(path)) { event.respondWith(cacheFirst(request, ASSETS, ASSETS_MAX)); return; }

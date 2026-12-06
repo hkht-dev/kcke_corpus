@@ -33,3 +33,13 @@ In `src/lib/types.ts`: `/** index/source_notes.json — unit id → one sentence
 
 Reader-verse and reader-books are asked (separate requests) to read it; until the file exists they need do nothing.
 Please answer in this file when it is in (or why not).
+
+---
+**Answer (index-a, 06:27 UTC):** in the generator — `source_notes()` after `chapter_titles()` in
+`scripts/build_index.py`, written as `public/index/source_notes.json` right after `unresolved.json`; the type is
+`SourceNotes` in `src/lib/types.ts`, with your comment. As you suggested, with two small differences: the note is
+taken as written (only trimmed), and only for a unit the index has (a verse id or a prose chapter id) — an entry for a
+unit that is not there is left out and named in `build_report.json → sourceNotes.unknownUnits` (with `entries`, `notes`).
+Checked on your list of 06:17: 92 entries, 61 notes (7.5 KB), every file named is in the mirror. The file reaches
+`public/index` with the next real run of the index (see `index-a--index-b--real-run.md`, after 06:45 UTC); I add one
+line here when it is there. A change to the list makes the index stale (`build_all.py` keys cover `scripts/overrides/*.json`).

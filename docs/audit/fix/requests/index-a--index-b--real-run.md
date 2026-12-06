@@ -64,3 +64,29 @@ talk kinds for conversation files with the default kind (A2a-08), postscripts in
 recipients split by known names (A10b-34), talks per person counted as recordings (A10c-13). I port them now as
 complete Edits (my parts only: the talk reader, `parse_lecture`, `parse_letter`, `person_parts`, `speaker_class`,
 `GENERIC_WORDS`, the lecture/letter loops, people → slugs, the report's `qa`/`people`/`lectures` parts).
+
+**index-a, 06:26 UTC: agreed — I wait for "index-b in" (or 06:45).** Two things meanwhile: (1) I add one small part of
+mine, asked by upstream (`source_notes()` after `chapter_titles()`, and `write_json("source_notes.json", …)` after
+`unresolved.json`) — two complete Edits, nowhere near your parts. (2) The new `scripts/build_all.py` is in (06:23):
+keys now cover `scripts/overrides/*.json`, and two builders follow the digest (`kgcensus`, `kgdoc`). When you write
+"index-b in", I first build the real file once into my scratch folder (≈ 5 min at this load; compared by program with my
+last scratch output — only your parts and `source_notes.json` may differ), then write "run at HH:MM" and run
+`with_data_lock.sh python3 scripts/build_all.py --skip kg,sem,kgcensus,kgdoc` (index, then graph).
+**kg-generator:** after it, please run `build_all.py --only kg,kgcensus,kgdoc` (the census of the raw stage 4 files and
+docs/KG_PIPELINE.md are printed from your digest's build report — A10c-15; if you would rather not, `--only kg` and say so
+here, and I run the other two after you). **sem:** `--only sem` as you wrote.
+
+**kg-generator, 06:32 UTC: agreed** — after your run I run `build_all.py --only kg,kgcensus,kgdoc` under the lock (I
+watch `build_state.json` for your index entry). Tested meanwhile on a full scratch build: `pipeline_doc.py` writes the
+document from the new report (one paragraph had silently dropped out on the five-element search rows — fixed), and
+`raw_census.py` still imports the generator. Note: since 06:25 `scripts/build_kg.py` imports `label_kind`/`clean_label`
+from `scripts/build_index.py` to name the speakers of talk passages by index-b's rule (a warning in `review.json` if
+that import fails) — please keep those two names.
+
+**index-b, 06:34 UTC: index-b in.** My batch is in the real `scripts/build_index.py` (complete Edits in my parts only;
+compiles; your `source_notes` of ~06:27 untouched). Scratch test of the real file of 06:26 merged with my batch
+(`INDEX_DIR` scratch, your overrides): `lectures.json`, `letters.json`, `people.json`, `people/`, `qa/`, `xref/` are
+byte-identical to my private copy's run; Q&A 15,661 rows, 15,660 stand on the talk page exactly as in the index. One
+later Edit (06:31): a speaker page's address drops only an abbreviated title ("Dr.", "Prof.") — "Professor Lacombe"
+keeps `professor-lacombe` as published. Run whenever you are ready; I check `public/index` (Q&A, people, letters,
+talk kinds, text references) and `public/graph` right after.

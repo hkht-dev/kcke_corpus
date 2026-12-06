@@ -45,7 +45,6 @@ export default function Library() {
   return (
     <Page>
       <PageHeader
-        crumbs={[{ label: "Home", to: to.home() }, { label: "Scriptures" }]}
         eyebrow="The verse books"
         title="Scriptures"
         lede={totalVerses ? <>Read <span className="tabular-nums text-ink">{nf(totalVerses)}</span> verses in five works — every one with its original script, transliteration, word-for-word meanings, translation and purport, and every place it is quoted elsewhere in the corpus.</> : "Five works, verse by verse — original script, transliteration, word-for-word meanings, translation and purport."}
@@ -78,7 +77,7 @@ export default function Library() {
                   </div>
                   <div className="relative mt-auto pt-6">
                     <div className="eyebrow">{b.book}</div>
-                    <h2 className="mt-1.5 font-display text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-3xl">{b.title || BOOK_TITLES[b.book]}</h2>
+                    <h2 className="h-section mt-1.5 leading-tight">{b.title || BOOK_TITLES[b.book]}</h2>
                     <p className="mt-2 max-w-md font-serif text-[0.98rem] leading-relaxed text-muted">{art?.blurb}</p>
                     <dl className="mt-5 flex flex-wrap items-end gap-x-6 gap-y-2 border-t border-line pt-4">
                       {b.verses > 0 && <div><dd className="font-display text-2xl font-semibold tabular-nums text-ink">{nf(b.verses)}</dd><dt className="label">verses</dt></div>}

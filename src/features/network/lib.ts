@@ -28,7 +28,7 @@ export function useRelated(verseId?: string) {
   const q = useRelatedShard(verseId);
   return { ...q, data: q.data && verseId ? (q.data[verseId] ?? []) : undefined };
 }
-export const usePeopleNet = () => useIdx<PeopleNet>("network/people.json");
+export const usePeopleNet = (enabled = true) => useIdx<PeopleNet>("network/people.json", enabled);
 export const useCorrespondence = () => useIdx<CorrRow[]>("network/correspondence.json");
 export const usePersonPlace = (enabled = true) => useIdx<PersonPlace>("network/person-place.json", enabled);
 /** Same cache entries as useLectures()/useLetters() in @/lib/data, but only fetched when `enabled`. */
@@ -87,7 +87,7 @@ export function recordingNet(net: PeopleNet, lectures: LectureStub[]): PeopleNet
 /** The people network with every recording counted once. `perFile` is true only when the list of talks could not be
  *  loaded and the generated file (counted per transcript file) is shown as it is. */
 export function useRecordingNet(enabled = true) {
-  const net = usePeopleNet();
+  const net = usePeopleNet(enabled);
   const lec = useLecturesWhen(enabled);
   const data = useMemo(() => (!net.data ? undefined : lec.data ? recordingNet(net.data, lec.data) : lec.isError ? net.data : undefined), [net.data, lec.data, lec.isError]);
   return { data, isLoading: !data && !net.error, error: net.error, perFile: !!data && !lec.data };

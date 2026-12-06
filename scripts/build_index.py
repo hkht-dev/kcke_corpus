@@ -310,6 +310,34 @@ def infer_category(title, col):
     return None
 
 
+# The kind of a talk where the source gives only its default: every file of the conversation collection is a
+# "regular_class" unless the source says otherwise. The title says what it is ("Evening Darśana", "Purport to Bhajahū Re
+# Mana", "Paṇḍāl Lecture"), else the code of the file name (RC room conversation, MW morning walk, …). Never the mirror.
+KIND_BY_TITLE = [(re.compile(rx), kind) for rx, kind in (
+    (r"\bpress conference\b", "press_conference"), (r"\binterview", "interview"), (r"\bmorning walk", "morning_walk"),
+    (r"\broom co(?:n)?versation", "room_conversation"), (r"\bdarsan", "darsana"), (r"\bdiscussion", "discussion"),
+    (r"^purport\b|\bpurport (?:to|of|on)\b", "song_purport"), (r"\binitiation|\bsannyasa\b", "initiation"),
+    (r"\barrival\b", "arrival_address"), (r"\bdeparture\b", "departure_address"),
+    (r"\bwedding\b|\bmarriage\b|\bceremony\b|\binstallation\b", "ceremony"), (r"\bpand(?:a|e)l\b", "public_lecture"))]
+KIND_BY_CODE = {"RC": "room_conversation", "MW": "morning_walk", "IV": "interview", "PC": "press_conference",
+                "AR": "arrival_address", "PU": "song_purport", "IN": "initiation"}
+_CONVERSATION = re.compile(r"\bconversations?\b|\btalk with\b|\bmeeting\b|\bquestions? and answers?\b")
+
+
+def default_kind_repair(stem, title):
+    """The kind a conversation-collection file whose source kind is the default should have, or None (it is a class)."""
+    t = fold(title or "")
+    for rx, kind in KIND_BY_TITLE:
+        if rx.search(t):
+            return kind
+    m = re.match(r"^\d{6}[A-Z]?_([A-Z]+)\d*_", stem)
+    if m and m.group(1) in KIND_BY_CODE:
+        return KIND_BY_CODE[m.group(1)]
+    if _CONVERSATION.search(t) and "lecture" not in t:
+        return "general_conversation"
+    return None
+
+
 def to_int(*vals):
     for v in vals:
         if isinstance(v, bool):
@@ -485,7 +513,7 @@ _PREFIX1 = re.compile(r"^\s*\*\*[^*\n]{1,60}:\*\*\s*")
 _PREFIX2 = re.compile(r"^\s*\*\*[^*\n]{1,60}\*\*\s*:\s*")
 _PAREN_N = re.compile(r"\s*\(\d+\)\s*$")
 _CAP = "A-ZĀĪŪṚṜḶṄÑṬḌṆŚṢḤṀ"
-_INNER = re.compile(r"(?<=[.?!…\]\"”’'—)-])\s+((?:[%s][\w'’.-]*)(?:\s+[%s(][\w'’.()-]*){0,3}):\s" % (_CAP, _CAP))
+_INNER = re.compile(r"(?<=[.?!…\]\"”’'—)-])\s+['‘’]?((?:[%s][\w'’.-]*)(?:\s+[\w(][\w'’.()-]*){0,3}):['’]?\s" % _CAP)
 _DEVA = re.compile("[ऀ-ॿ]")
 _MARK_BOLD = re.compile(r"\*\*[ \t]*['\"“‘]?([^*\n:]{1,60}?)[ \t]*(?::[ \t]*\*\*|\*\*[ \t]*:)[ \t]*")
 _LABEL_NOTE = re.compile(r"\s*\[[^\]]*\]\??|\s*\((?!\d+\))[^)]*\)")
@@ -494,6 +522,45 @@ _JOINT = re.compile(r"\s+(?:and|&)\s+")
 _INLINE_P = re.compile(r"[.?!…\])\"”’'—-] +(?:Śrīla )?Prabhupāda: ")
 _TITLE_ABBR = set("dr mr mrs ms prof m mme mlle lt st rev fr sri shri smt col gen capt hon sr jr".split())
 _SENT_END = re.compile(r"([^\s.]+)\.\s+")
+# The rules below are the talk page's own (parseTalk in src/features/lectures/lib.ts), so that a question, an answer and
+# a speaker stand in the index exactly as they stand on the page.
+# · words that open a sentence or a reading are never a speaker ("And another: …", "Translation: …", "Purport = …")
+_NOT_A_SPEAKER = set("""and but so just that then now it there this these those he she they you we i therefore exactly because if
+when what here again otherwise similarly or in as for not no yes verse text test chapter page note translation purport synonyms
+answer anyone mostly why how who where""".split())
+# · "Name = …": the source sometimes has " = " where the transcript had a colon; it counts for a name the same talk also
+#   marks with a colon, and for two names reviewed by hand
+_EQ_MARK = re.compile(r"^(\*\*\s*)?([^\W\d_][^:\n*\"“”=]{0,58}?)\s=\s+(?=\S)")
+EQ_NAMES = {"harisauri", "sastriji"}
+# · "**Tamāla Kṛṣṇa**. …": counts for a name the same talk marks with a colon (never for his own name)
+_BOLD_DOT = re.compile(r"^\*\*([^*\n:]{1,40})\*\*\.\s+(?=\S)")
+# · single words that stand in a transcript like a speaker mark but are words of the text ("**Yogarddhim:** here is …")
+_NOT_A_NAME = {"god", "knowledge", "renunciation", "nonviolence", "negation", "eating", "sleeping", "mating", "defending", "yogarddhim"}
+# · damaged bold marks of the source ("**Prabhupāda*****: ***", "***Prabhupāda:****"), "****" (an empty bold run) and
+#   line-break tags: markup that carries no word
+_MARK_REPAIR = ((re.compile(r"(\*\*[^*\n:]{1,60})\*{5}:\s?\*{3}"), r"\1:** "), (re.compile(r"(^|\n)\*{3}([^*\n:]{1,60}:)\*{4}\s?"), r"\1**\2** *"),
+                (re.compile(r"\*{4}"), ""), (re.compile(r"<br\s*/?>", re.I), "\n"), (re.compile(r"\r"), ""))
+# · a crowd answers in one breath ("Devotees: Jaya!"): its mark holds for its own paragraph only
+_CROWD = re.compile(r"(?:^|\s)(?:devotees|audience|all|everyone|everybody|guests|children|students|reporters|indians|boys|girls|men|"
+                    r"women|ladies|crowd|people|others|congregation|golfers|pastors|professors|interviewers|members|passers-by|several|"
+                    r"various|भक्तगण|डेवोटीस)(?:\s|$)")
+# · the heading of the Hindi rendering of a talk: what follows begins anew, with no speaker marked yet
+_INLINE_HIS_HINDI = re.compile(r"(?<=\s)((?:श्रील )?प्रभुपाद)\s?:(?=\s|$)")
+_RESTART = re.compile(r"^[*=\s]*hindi\s+trans(?:a?lation|cript(?:ion)?)[*=\s]*$", re.I)
+# · a Hindi transcript marks speakers in Devanagari without bold, and a visarga is often typed as a colon there
+#   ("ईश्वर: परम: कृष्ण:"): a plain mark in Devanagari counts only from this reviewed list
+HINDI_LABELS = {"प्रभुपाद", "श्रील प्रभुपाद", "अतिथि", "महिला अतिथि", "श्रोता", "भक्त", "भक्तगण", "प्रश्न", "ऑर्गनाइज़र", "डेवोटीस", "डिवोटी",
+                "प्रद्युम्न", "आयोजक", "संयोजक", "गेस्ट", "भक्त कहता है", "श्रोतागण उत्तर देते हैं"}
+# · places where the transcript lacks the mark that shows who speaks, found by reading (key: segment id; the opening
+#   words of the paragraph; "his": his name opens the paragraph without the colon, "none": he speaks again after another
+#   speaker's mark — from there the words stand without a name)
+REVIEWED_MARKS = {
+    "710807_RC1_LONDON_S06": [("No. They were *brāhmaṇas*, but because", "none")],
+    "760904_RC1_VṚNDĀVANA_S05": [("Because the animal cannot derive spiritual happiness.", "none")],
+    "710322_CC_MADHYA_20_124_BOMBAY_S01": [("abhidheya-nāma 'bhakti', 'prema'", "none")],
+    "710222_SB_6_3_30_GORAKHPUR_S13": [("Prabhupāda Kṛṣṇa says,", "his")],
+    "720511_SB_2_7_2_HONOLULU_S09": [("Prabhupāda *parama karuṇa,", "his")],
+}
 
 
 def clean_turn(text):
@@ -564,6 +631,9 @@ def label_kind(label):
         return None
     if is_p_label(label):
         return "P"
+    first = re.sub(r"[^a-z-]", "", fold(label.split()[0]))
+    if first in _NOT_A_SPEAKER or first.split("-")[0] in _NOT_A_SPEAKER or (first in _NOT_A_NAME and len(label.split()) == 1):
+        return None
     if _DEVA.search(label):
         return "hindi" if len(label.split()) <= 3 else None
     parts = _JOINT.split(label)
@@ -585,7 +655,7 @@ def _para_mark(p, bold_mode):
     if "\n" in raw:
         return None
     rest = p[colon + 1:]
-    lead = len(rest) - len(rest.lstrip(" \t"))
+    lead = len(rest) - len(rest.lstrip())    # the words may begin on the next line ("प्रभुपाद:\nॐ अज्ञान-तिमिरान्धस्य …")
     bold_after = rest[lead:lead + 2] == "**"
     bold = "**" in raw or bold_after
     if bold_mode and not bold:
@@ -598,9 +668,38 @@ def _para_mark(p, bold_mode):
         return None                     # "10:30", "http://…": a mark is followed by a space
     label = clean_label(raw)
     kind = label_kind(label)
-    if not kind:
+    if not kind or (kind == "hindi" and not bold and _PAREN_N.sub("", label).strip() not in HINDI_LABELS):
         return None
     return label, kind, colon + 1 + lead + (2 if bold_after else 0), shown_label(raw)
+
+
+def _eq_mark(p, colon_names):
+    """(label, kind, where the words begin, the mark as typed) when the paragraph opens with "Name = " for a speaker."""
+    m = _EQ_MARK.match(p)
+    if not m or not (m.group(2)[:1].isupper() or _DEVA.match(m.group(2))):
+        return None
+    label = clean_label(m.group(2))
+    kind = label_kind(label)
+    if m.group(1):                              # "**Pradyumna = Translation = …**": the reader named at the head of a bold paragraph
+        if kind not in ("P", "generic", "cand"):
+            return None
+    elif kind != "P":
+        base = compact(_PAREN_N.sub("", label))
+        words = label.split()
+        if kind not in ("generic", "cand") or not (base in colon_names or base in EQ_NAMES
+                                                   or (len(words) > 1 and compact(words[0]) in colon_names)):
+            return None
+    return label, kind, m.end(), shown_label(m.group(2))
+
+
+def is_crowd(label):
+    return bool(_CROWD.search(fold(re.sub(r"\s*[\[(].*$", "", label or ""))))
+
+
+def repair_marks(text):
+    for rx, to in _MARK_REPAIR:
+        text = rx.sub(to, text)
+    return text
 
 
 def de_overlap(texts):
@@ -619,23 +718,50 @@ def de_overlap(texts):
     return out
 
 
-def talk_turns(texts, idxs):
+def talk_turns(texts, idxs, sids=None):
     """The turns of a talk, read from the transcript's own speaker marks: a list of
-    {seg: segment the turn begins in, label (the name), who (the mark as typed), kind (see label_kind; None before the
-    first mark), text}."""
-    bold_mode = any(label_kind(clean_label(m.group(1))) for t in texts for m in _MARK_BOLD.finditer(t))
+    {seg: segment the turn begins in, label (the name), who (the mark as typed), kind (see label_kind; None where the
+    transcript marks no speaker), text}. `sids`: the segment ids (for REVIEWED_MARKS)."""
+    paras_by_seg = [[p for p in _PARA.split(t.replace("\r", "").strip()) if p.strip()] for t in texts]
+    # how this transcript marks its speakers: in bold ("**Name:**") or plainly ("Name:") — by the count of each, as the
+    # talk page decides it; and the names it marks with a colon (for "Name = …")
+    n_bold = n_plain = 0
+    bold_names, colon_names = set(), set()
+
+    def note(label, bold):
+        k = compact(_PAREN_N.sub("", label))
+        colon_names.add(k)
+        colon_names.add(compact(label.split()[0]))
+        if bold:
+            bold_names.add(k)
+            bold_names.add(re.sub(r"\d+$", "", k))
+    for ps in paras_by_seg:
+        for p in ps:
+            mk = _para_mark(p, False)
+            rest = p
+            if mk:
+                b = "**" in p[:mk[2]]
+                if mk[1] != "hindi":
+                    n_bold += b
+                    n_plain += not b
+                note(mk[0], b)
+                rest = p[mk[2]:]
+            for m in _MARK_BOLD.finditer(rest):
+                label = clean_label(m.group(1))
+                if label_kind(label):
+                    n_bold += 1
+                    note(label, True)
+    bold_mode = n_bold > 0 and n_bold >= n_plain
     known = {"Prabhupāda"}
-    paras_by_seg = []
-    for t in texts:
-        ps = [p for p in _PARA.split(t.replace("\r", "").strip()) if p.strip()]
-        paras_by_seg.append(ps)
-        if not bold_mode:
+    if not bold_mode:
+        for ps in paras_by_seg:
             for p in ps:
                 mk = _para_mark(p, False)
                 if mk:
                     known.add(_PAREN_N.sub("", mk[0]).strip())
-    if not bold_mode and sum(len(_INLINE_P.findall(t)) for t in texts) >= 3:
-        # four files are typed without paragraphs: there a name that marks three passages or more is a speaker
+    flat = all("\n" not in t for t in texts) and sum(wc(t) for t in texts) > 200   # a transcript typed without line breaks
+    if not bold_mode and (flat or sum(len(_INLINE_P.findall(t)) for t in texts) >= 3):
+        # some files are typed without paragraphs: there a name that marks two passages or more is a speaker
         inline = Counter()
         for ps in paras_by_seg:
             for p in ps:
@@ -643,12 +769,12 @@ def talk_turns(texts, idxs):
                     label = clean_label(m.group(1)[_inner_label(m.group(1)):])
                     if label_kind(label) == "cand":
                         inline[_PAREN_N.sub("", label).strip()] += 1
-        known.update(k for k, n in inline.items() if n >= 3)
+        known.update(k for k, n in inline.items() if n >= 2)
     turns = []
     cur = [None]
 
     def start(seg, label, kind, who):
-        cur[0] = {"seg": seg, "label": label, "who": who, "kind": kind, "parts": []}
+        cur[0] = {"seg": seg, "label": label, "who": who, "kind": kind, "parts": [], "crowd": kind == "generic" and is_crowd(label)}
         turns.append(cur[0])
 
     def add(seg, text):
@@ -659,22 +785,40 @@ def talk_turns(texts, idxs):
             start(seg, None, None, None)
         cur[0]["parts"].append(text)
 
-    for idx, ps in zip(idxs, paras_by_seg):
+    for n, (idx, ps) in enumerate(zip(idxs, paras_by_seg)):
+        reviewed = REVIEWED_MARKS.get(sids[n] if sids and n < len(sids) else None) or []
         for p in ps:
-            mk = _para_mark(p, bold_mode)
+            if _RESTART.match(p):
+                start(idx, None, None, None)
+                add(idx, p)
+                continue
+            rule = next((how for opening, how in reviewed if p.startswith(opening)), None)
+            if rule == "none":
+                start(idx, None, None, None)
+            mk = ("Prabhupāda", "P", len("Prabhupāda"), "Prabhupāda") if rule == "his" else _para_mark(p, False)
+            if mk and bold_mode and mk[1] not in ("P", "hindi") and "**" not in p[:mk[2]]:
+                k = compact(_PAREN_N.sub("", mk[0]))
+                if k not in bold_names and re.sub(r"\d+$", "", k) not in bold_names:
+                    mk = None                       # where the speakers are marked in bold, a plain "Word: …" is a line of the talk
+            if not mk:
+                mk = _eq_mark(p, colon_names)
+            if not mk:
+                m = _BOLD_DOT.match(p)
+                if m and not is_p_label(m.group(1)) and compact(_PAREN_N.sub("", clean_label(m.group(1)))) in colon_names \
+                        and label_kind(clean_label(m.group(1))) in ("generic", "cand"):
+                    mk = (clean_label(m.group(1)), label_kind(clean_label(m.group(1))), m.end(), shown_label(m.group(1)))
             if mk:
                 start(idx, mk[0], mk[1], mk[3])
                 p = p[mk[2]:]
-            pos = 0
-            if bold_mode:                                   # a mark inside a paragraph
+            elif cur[0] is not None and cur[0]["crowd"] and cur[0]["parts"]:
+                start(idx, None, None, None)        # the crowd's paragraph is over and no new mark stands here
+            cuts = []                                       # marks inside the paragraph
+            if bold_mode:
                 for m in _MARK_BOLD.finditer(p):
                     label = clean_label(m.group(1))
                     kind = label_kind(label)
-                    if not kind:
-                        continue
-                    add(idx, p[pos:m.start()])
-                    start(idx, label, kind, shown_label(m.group(1)))
-                    pos = m.end()
+                    if kind:
+                        cuts.append((m.start(), m.end(), label, kind, shown_label(m.group(1))))
             else:
                 for m in _INNER.finditer(p):
                     cut = _inner_label(m.group(1))
@@ -685,12 +829,20 @@ def talk_turns(texts, idxs):
                     base = _PAREN_N.sub("", label).strip()
                     if not (kind in ("P", "generic") or base in known or _PAREN_N.search(label)):
                         continue                            # … only a speaker the transcript also marks at the head of a paragraph
-                    add(idx, p[pos:m.start(1) + cut])
-                    start(idx, label, kind, shown_label(m.group(1)[cut:]))
-                    pos = m.end()
+                    cuts.append((m.start(1) + cut, m.end(), label, kind, shown_label(m.group(1)[cut:])))
+            for m in _INLINE_HIS_HINDI.finditer(p):         # his mark in Devanagari, anywhere
+                cuts.append((m.start(1), m.end(), m.group(1), "P", m.group(1)))
+            pos = 0
+            for a, b, label, kind, who in sorted(cuts):
+                if a < pos:
+                    continue
+                add(idx, p[pos:a])
+                start(idx, label, kind, who)
+                pos = b
             add(idx, p[pos:])
     for t in turns:
         t["text"] = "\n\n".join(t.pop("parts"))
+        t.pop("crowd")
     return [t for t in turns if t["text"] or t["label"]], bold_mode
 
 
@@ -927,6 +1079,26 @@ def chapter_titles(divisions, verse_by_id):
     return apply, report
 
 
+def source_notes(known):
+    """scripts/overrides/source_errata.json (kept by the upstream package): source files known to be wrong — shown as
+    they are — with one plain sentence per unit that a page may set beside the text until the source is corrected
+    (docs/UPSTREAM_REPORT.md lists them all; scripts/overrides/check_source_errata.py checks every place against the
+    mirror).  →  ({unit id: note}, report). An entry with no note ("") is not written; `known`: the units of the index."""
+    table = read_override("source_errata.json")
+    notes, unknown = {}, []
+    for u in sorted(table):
+        e = table[u]
+        note = (e.get("note") or "").strip() if isinstance(e, dict) and isinstance(e.get("note"), str) else ""
+        if not note:
+            continue
+        if u in known:
+            notes[u] = note
+        else:
+            unknown.append(u)
+    return notes, {"list": "scripts/overrides/source_errata.json", "entries": len(table), "notes": len(notes),
+                   "unknownUnits": unknown}
+
+
 def parse_verse(d, parts):
     stem = parts[-1][:-5]
     book = parts[1]
@@ -972,7 +1144,7 @@ def parse_lecture(d, parts):
     seg_cites = []
     qa_flag = False
     no_ts = 0
-    texts = de_overlap([s.get("text") if isinstance(s.get("text"), str) else "" for s in segs])
+    texts = de_overlap([repair_marks(s.get("text")) if isinstance(s.get("text"), str) else "" for s in segs])
     idxs = []
     src_ids = {}
     for i, s in enumerate(segs):
@@ -999,7 +1171,7 @@ def parse_lecture(d, parts):
         for t in s.get("speaker_turns") or []:
             if isinstance(t, dict) and isinstance(t.get("turn_id"), str):
                 src_ids.setdefault((idx, compact(clean_turn(t.get("text")))[:40]), t["turn_id"])
-    turns, bold_mode = talk_turns(texts, idxs)
+    turns, bold_mode = talk_turns(texts, idxs, [s.get("segment_id") for s in segs])
     speakers = Counter()
     qa = []
     stat = Counter()
@@ -1010,7 +1182,7 @@ def parse_lecture(d, parts):
         kind = t["kind"]
         nth[t["seg"]] += 1
         if kind is None:
-            stat["wordsBeforeTheFirstMark"] += wc(t["text"])
+            stat["wordsWithoutAMark"] += wc(t["text"])
             continue
         stat["marks"] += 1
         if kind == "P":
@@ -1084,7 +1256,9 @@ def parse_letter(d, parts):
     au, ve = authority(d)
     return {
         "k": "T", "id": stem, "d": md.get("date_written"), "loc": md.get("place_written"),
-        "to": md.get("recipient_name"), "wc": w if isinstance(w, int) else wc(body) + wc(ps),
+        # the words of the postscript count: 1,270 letters have one, and in 67 the source filed the letter itself there
+        "to": md.get("recipient_name"), "wc": (w if isinstance(w, int) else wc(body)) + wc(ps),
+        "addr": md.get("recipient_address") if isinstance(md.get("recipient_address"), str) else "",
         "sn": trim(rest.replace("*", ""), SNIPPET_MAX), "cites": find_cites(body + "\n" + ps),
         "unres": md.get("is_reply_to") == "UNRESOLVED_REPLY", "au": au, "ve": ve,
     }
@@ -1375,7 +1549,8 @@ def haversine(a, b):
 # --------------------------------------------------------------------------- people
 _HONORIFIC = re.compile(r"^(?:mr|mrs|ms|miss|sriman|srimati|shriman|shrimati|sm)\b\.?\s+")
 _SUFFIX = re.compile(r"\s+(?:dasa|das|dasadhikari|dasa adhikari|das adhikari|adhikari|adhikary|das adhikary|brahmacari|brahmachari|brahmachary|das brahmachary|dasa brahmacari|prabhu)$")
-PERSON_ALIAS = {"hansadutta": "hamsaduta", "hansadutt": "hamsaduta", "hamsadutta": "hamsaduta"}
+PERSON_ALIAS = {"hansadutta": "hamsaduta", "hansadutt": "hamsaduta", "hamsadutta": "hamsaduta",
+                "kirtananandamaharaja": "kirtanananda"}
 # Addresses of people's pages that were published before the talks were read from the transcript text: the name now
 # shown has another spelling ("Nanda-kiśora" for "Nandakisora"), the address of the page stays.
 PERSON_SLUG = {"nandakisora": "nandakisora", "kirtima": "kirti-ma", "harivallabha": "hari-vallabha", "srutikirti": "sruti-kirti"}
@@ -1400,7 +1575,8 @@ several many some two three group everybody together chorus congregation lecture
 question questions translated translator translating
 caller callers passer frenchman banker bicyclist golfers impersonalist organizer spokesman leader assistant baby local locals
 representative rep councillor city chief cid church theology yoga mensa guild new older irish malaysian mauritius scottish swiss
-indonesian south sankirtana initiate various or mataji bhakta bhaktin buddhist jain muni pastor pastors introduction""".split())
+indonesian south sankirtana initiate various or mataji bhakta bhaktin buddhist jain muni pastor pastors introduction
+follower distance from foreman coordinator event vendor on boat resident responds recites""".split())
 _FEMALE_TITLE = re.compile(r"^(?:mrs|ms|miss|srimati|shrimati|smt|madame|mme|mlle|lady)\b\.?\s+")
 
 
@@ -1413,8 +1589,10 @@ def _name_like(p):
             and not (set(re.findall(r"[a-z]+", fold(p))) & _ORG_WORDS))
 
 
-def person_parts(raw):
-    """Split a recipient string into individual names when it is clearly a list of people."""
+def person_parts(raw, known=None):
+    """Split a recipient string into individual names when it is clearly a list of people. With `known` (identity keys
+    of people named elsewhere): a line that also holds an office, a group or an address ("ISKCON Calcutta, Subala,
+    Madhudvisa, …", "Name, 1234 Street, Los Angeles") gives the names of the people it lists, if any."""
     s = squash(raw or "")
     s = re.split(r"\s+[—–]\s+", s)[0].strip(" ,;")
     if not s:
@@ -1425,6 +1603,12 @@ def person_parts(raw):
         names = [p for p in parts if fold(p).strip(". ") not in _FILLER]
         if names and len(parts) >= 2 and all(_name_like(p) for p in names):
             return names
+        if known is not None and len(parts) >= 2:
+            listed = [p for p in names if _name_like(p) and compact(person_base(p)) in known]
+            if len(listed) >= 2 or (listed and listed[0] == names[0]):
+                return listed
+            if _name_like(parts[0]) and any(re.search(r"\d", p) for p in parts[1:]):
+                return [parts[0]]                  # a name, then the address
     return [s]
 
 
@@ -1475,6 +1659,8 @@ def speaker_class(name):
             return "junk"
     if all(w in _NUMBER_WORDS for w in re.split(r"[\s-]+", fold(n))):
         return "junk"
+    if any(w[:1].islower() and fold(w).strip(".'") not in _LOWER_OK for w in toks[1:]):
+        return "generic"    # somebody described by a role ("Kavirāja assistant", "Rukmiṇī's father", "Guest from Germany"): no person page
     return "cand"
 
 
@@ -1815,6 +2001,16 @@ def main():
             cat_inferred[r["id"]] = cat
     for i, cat in cat_inferred.items():
         lec_by_id[i]["cat"] = cat
+    cat_repaired = {}
+    for r in lectures:
+        if r["col"] != "CONV" or r["cat"] != "regular_class":
+            continue
+        twins = [lec_by_id[i] for i, c in dup_of.items() if c == r["id"]] + ([lec_by_id[dup_of[r["id"]]]] if r["id"] in dup_of else [])
+        cat = next((t["cat"] for t in twins if t["cat"] not in ("regular_class", "unknown")), None) or default_kind_repair(r["id"], r["t"])
+        if cat:
+            cat_repaired[r["id"]] = cat
+    for i, cat in cat_repaired.items():
+        lec_by_id[i]["cat"] = cat
 
     qa_all = []
     qa_weak = 0
@@ -1990,6 +2186,7 @@ def main():
 
     # letters --------------------------------------------------------------
     letter_rows = []
+    letters_cut = []
     undated_letters = 0
     unresolved_replies = 0
     for r in letters:
@@ -2029,7 +2226,12 @@ def main():
                     refs.append(vid)
         refs.sort(key=order_key)
         raw_to = r["to"] if isinstance(r["to"], str) else ""
-        parts = person_parts(raw_to)
+        parts = person_parts(raw_to, raw_names)
+        if raw_to.rstrip().endswith("...") and len(parts) > 1:
+            # the source cuts recipient_name at 242 characters: the names that go on in the address are read from there
+            more = [x.strip() for x in re.split(r"\s*,\s*", squash(_PARENS.sub(" ", r["addr"]))) if x.strip()]
+            parts += [x for x in more if _name_like(x) and compact(person_base(x)) in raw_names and x not in parts]
+            letters_cut.append(r["id"])
         keys = [person_add(nm, "T", r["id"], d) for nm in parts]
         to_disp = squash(re.split(r"\s+[—–]\s+", raw_to)[0]) or "Unknown"
         row = {"id": r["id"], "d": d, "loc": name, "place": slug, "to": to_disp, "_k": keys[0], "_ks": keys, "wc": r["wc"],
@@ -2124,7 +2326,12 @@ def main():
             nm, c = item
             return (c * (3 if any(ord(ch) > 127 for ch in nm) else 1), c, nm)
         name = max(p["names"].items(), key=weight)[0]
-        slug = PERSON_SLUG.get(key) or slugify(p["bases"].get(name, name)) or slugify(name) or key or "unknown"
+        base_name = p["bases"].get(name, name)
+        if not p["T"]:
+            # a speaker's page keeps the address it had when the source's speaker field had lost an abbreviated title
+            # ("Dr. Wolfe" → wolfe, "Prof. Olivier" → olivier; "Professor Lacombe" kept it: professor-lacombe)
+            base_name = re.sub(r"^(?:dr|prof|lt|capt|col)\.?\s+", "", base_name)
+        slug = PERSON_SLUG.get(key) or slugify(base_name) or slugify(name) or key or "unknown"
         base_slug, i = slug, 2
         while slug in used:
             slug = "%s-%d" % (base_slug, i)
@@ -2148,7 +2355,9 @@ def main():
     for key, p in people.items():
         p["T"].sort(key=lambda i: (letter_date.get(i) or "9999", i))
         p["L"].sort(key=lambda i: (lecture_date.get(i) or "9999", i))
-        stub = {"slug": p["slug"], "name": p["name"], "letters": len(p["T"]), "talks": len(p["L"]), "first": p["first"], "last": p["last"]}
+        # talks are recordings: the second file of a recording the source holds twice (dupOf) is not counted again
+        stub = {"slug": p["slug"], "name": p["name"], "letters": len(p["T"]), "talks": len({dup_of.get(i, i) for i in p["L"]}),
+                "first": p["first"], "last": p["last"]}
         people_rows.append(stub)
         detail = dict(stub)
         detail.update({"letterIds": p["T"], "lectureIds": p["L"],
@@ -2688,6 +2897,9 @@ def main():
         "occurrences": sum(r["n"] for r in unresolved_rows), "refs": len(unresolved_rows),
         "reasons": reasons, "byReason": {k: by_reason[k] for k in UNRESOLVED_REASONS if k in by_reason},
         "list": unresolved_rows})
+    # a quiet note beside a text whose source file is known to be wrong (verse page, prose chapter page)
+    source_note, notes["sourceNotes"] = source_notes(set(verse_by_id) | {r["id"] for r in prose})
+    write_json("source_notes.json", source_note)
 
     # ------------------------------------------------------------------ manifest
     src = {}
@@ -2811,12 +3023,14 @@ def main():
                                       reverse=True)[:8],
                     "daysKnownOnlyByCountryOrState": region_days},
         "people": {"total": len(people_rows), "recipients": sum(1 for r in people_rows if r["letters"]),
-                   "speakers": sum(1 for r in people_rows if r["talks"]), "both": sum(1 for r in people_rows if r["letters"] and r["talks"])},
+                   "speakers": sum(1 for r in people_rows if r["talks"]), "both": sum(1 for r in people_rows if r["letters"] and r["talks"]),
+                   "lettersUnderSeveralPeople": sum(1 for r in letter_rows if r.get("toSlugs")),
+                   "recipientListCutInSource": letters_cut},
         "qa": {"total": len(qa_all), "withPersonPage": sum(1 for q in qa_all if q["whoSlug"]), "duplicatesDropped": qa_dupes,
                "talksWithQa": sum(1 for r in lecture_rows if r["qa"]),
                "endingWithQuestionMark": sum(1 for q in qa_all if q["q"].rstrip(" \"'”’)").endswith("?")),
                "readFrom": "segments[].text: a turn runs from one speaker mark of the transcript to the next",
-               "speakerMarksRead": qa_stat["marks"], "wordsBeforeTheFirstMark": qa_stat["wordsBeforeTheFirstMark"],
+               "speakerMarksRead": qa_stat["marks"], "wordsWithoutAMark": qa_stat["wordsWithoutAMark"],
                "marksInDevanagari": qa_stat["marksInDevanagari"], "marksOfTwoSpeakers": qa_stat["marksOfTwoSpeakers"],
                "marksOfPrabhupadaWithOthers": qa_stat["marksOfPrabhupadaWithOthers"],
                "turnsWithQuestionMarkAnsweredByPrabhupada": qa_stat["askedAndAnswered"],
@@ -2830,7 +3044,11 @@ def main():
                "notOnePieceOfTheTranscript": qa_stat["notOnePieceOfTheTranscript"]},
         "lectures": {"files": len(lecture_rows), "filesSharingAnInternalIdWithAnotherFile": dup_lecture_files,
                      "duplicateRecordings": len(dup_of), "duplicatePairs": sorted(dup_pairs)[:400],
-                     "categoryInferred": cat_inferred, "withTopicVerses": sum(1 for r in lecture_rows if r.get("tv"))},
+                     "categoryInferred": cat_inferred,
+                     "categoryRepaired": {"note": "conversation-collection files whose source kind is the default regular_class: "
+                                                  "kind of the other file of the recording, else from the title or the file code",
+                                          "count": len(cat_repaired), "byKind": dict(Counter(cat_repaired.values())), "files": cat_repaired},
+                     "withTopicVerses": sum(1 for r in lecture_rows if r.get("tv"))},
         "speakers": {"distinctLabels": len(sp_class), "generic": sum(1 for c in sp_class.values() if c == "generic"),
                      "namedOnceWithoutAPage": {"distinct": len(junk_speakers), "turns": sum(junk_speakers.values()),
                                                "top": junk_speakers.most_common(25)}},

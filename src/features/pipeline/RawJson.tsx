@@ -23,7 +23,10 @@ async function fetchRaw(url: string): Promise<{ text: string; value: unknown; wi
   try { return s4Redact(text); } catch { throw new Error("not JSON"); }
 }
 
-/** Save a text as a file (used when something was withheld: the download then comes from memory, never from the raw file). */
+/**
+ * Save the text the viewer holds as a file. Download always comes from memory: what was withheld stays withheld (A8b-02),
+ * and no second request is made, so it works without the pass cookie (A15-13).
+ */
 function saveText(text: string, name: string) {
   const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
   const a = document.createElement("a");
@@ -133,9 +136,7 @@ export function RawJson({ file, defaultOpen = false, className }: { file: S4File
         {open && q.data && (
           <>
             <CopyButton text={q.data.text} label="Copy JSON" />
-            {q.data.withheld.length > 0
-              ? <button type="button" onClick={() => saveText(q.data!.text, file.name)} className="btn btn-sm max-sm:h-11"><Download aria-hidden className="size-3.5" /> Download</button>
-              : <a href={file.url} download={file.name} className="btn btn-sm max-sm:h-11"><Download aria-hidden className="size-3.5" /> Download</a>}
+            <button type="button" onClick={() => saveText(q.data!.text, file.name)} className="btn btn-sm max-sm:h-11"><Download aria-hidden className="size-3.5" /> Download</button>
             <label className="ml-auto inline-flex items-center gap-1.5 text-xs text-muted">Expand
               <select value={depth} onChange={(e) => setDepth(Number(e.target.value))} className={SELECT}>
                 <option value={1}>1 level</option><option value={2}>2 levels</option><option value={3}>3 levels</option>

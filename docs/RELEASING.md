@@ -142,7 +142,7 @@ The release stops at the first stage that fails.
 | lovable build | the tree that will be pushed builds with `bunx vite build`, with the clone's own `.env` | Lovable's own build: Lovable builds the pushed commit again when you publish |
 | lovable typecheck | `bunx tsc --noEmit` passes in the clone (Lovable's build does not run it) | — |
 | server lock | on the server bundle of that build, 56 checks with `curl`: pages stay reachable, data is refused without a pass, a session is opened only for an approved person, data is served with a pass, forged passes are refused (section 6) | see the limits below |
-| browser lock | in Chromium, 35 checks with the pass cookie and 7 in a browser that drops it: what a signed-out, waiting, blocked, approved and administrator reader sees and can load (section 6) | see the limits below |
+| browser lock | in Chromium, 58 checks with the pass cookie and 7 in a browser that drops it: what a signed-out, waiting, blocked, approved and administrator reader sees and can load (section 6) | see the limits below |
 | commit + push | the Lovable repository has the release | that the site changed: publish, then check from outside (section 5) |
 
 **Why the browser stage builds a second time.** The address of the login backend is built into the pages. A browser
@@ -214,19 +214,23 @@ number can change with the data.
 | Forged and broken passes | 12 | another user id, a later expiry, a changed signature, a truncated, empty, random or wrong-version pass, a login token used as a pass (in the header and as `Bearer`), an expired pass, a pass signed with another secret → 401; a pass made by a second implementation of the documented format → 200 |
 | Sign-out and other methods | 3 | `DELETE` clears the cookie; `PUT` on the session and `POST` on a data file → 405 |
 
-**Browser suite** — `scripts/release/e2e_lock.cjs`, 35 checks, with the pass cookie.
+**Browser suite** — `scripts/release/e2e_lock.cjs`, 58 checks, with the pass cookie.
 
 | Group | Checks | What is checked |
 | --- | --- | --- |
-| Signed out | 5 | a deep link shows the landing page, not the verse; no data request leaves the browser; no page error; clean console; a data request made by hand is refused |
-| Waiting | 3 | the waiting screen; no data served; no page error |
+| Signed out | 8 | a deep link shows the landing page, not the verse; no data request leaves the browser; no page error; clean console; a data request made by hand is refused; the sign-in page names nothing inside and carries the privacy note; a deep link comes back with its #fragment after sign-in; words carried in a sign-in link's address are not shown |
+| Waiting | 4 | the waiting screen; no data served; no page error; no promise of approval, and whom to tell |
 | Blocked | 3 | the blocked screen; no data served; no page error |
-| Approved | 12 | the app renders and loads data; requests carry the pass header; the session is opened once or twice, not for every request; no page error; clean console; the pass cookie is set and HttpOnly; a verse page renders; search returns results (it waits up to 20 seconds and prints the time); every request for the search index succeeds; the cookie alone opens data; `/me` has a sign-out control |
-| Sign-out | 3 | back at the landing page; the pass cookie is gone; data is refused again |
+| Approved | 13 | the app renders and loads data; requests carry the pass header; the session is opened once or twice, not for every request; no page error; clean console; the pass cookie is set and HttpOnly; the note kept for offline use holds no address and no role; a verse page renders; search returns results (it waits up to 20 seconds and prints the time); every request for the search index succeeds; the cookie alone opens data; `/me` has a sign-out control |
+| Sign-out | 5 | back at the landing page; the pass cookie is gone; data is refused again; no return address is left; reading places and recent pages are gone from the device |
+| Outages | 4 | database down while the device remembers an approval → "cannot verify", not the app; database never answers → "cannot verify" with Retry and Sign out; token refused → renewed once, then the sign-in page says the sign-in ran out; a stored sign-in that ran out → the sign-in page says so |
 | Administrator | 4 | the waiting request is listed; the people tab lists everyone; no page error; clean console |
+| Deciding | 7 | refusing a request asks first; Enter in the reason field confirms; "Move back to waiting" puts the person back and the focus stays on the page; a lost connection is told in a plain sentence; an address already listed is reported as unchanged; a role taken away closes the page; no page error |
+| Administrator layout | 2 | the Access page is as wide as My Atlas; at 375 pixels the four tabs fit, controls are 44 pixels and text 12 pixels or more |
 | Ordinary reader | 1 | the access page refuses |
-| Phone | 1 | the landing page does not scroll sideways at 390 pixels |
+| Phone | 3 | the landing page does not scroll sideways at 390 pixels; its controls are 44 pixels and its text 12 pixels or more; the e-mail card by keyboard |
 | Approving | 3 | approving empties the waiting list; no page error; the person approved a moment ago gets in |
+| Blocked, then restored | 1 | the open blocked screen lets the person in by itself once access is restored |
 
 **Browser suite without the pass cookie** — `scripts/release/e2e_lock_nocookie.cjs`, 7 checks. The harness drops
 the cookie, as an embedded preview does when the browser refuses third-party cookies.

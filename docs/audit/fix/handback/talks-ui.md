@@ -29,10 +29,12 @@ Owns `src/features/lectures/**` except `lib.ts` and `Transcript.tsx` (talks-text
 
 ## In progress
 
-- Talk page (`LecturePage.tsx`), one pass for: A10b-08 / A2a-22 (questions of the talk, new `TalkQuestions.tsx`),
-  A13-09 / A13-23 ("More about this talk" sheet from the sticky bar, new `TalkMore.tsx`), A13-11 and A9b-23 (sticky
-  bar flush under the header; the part menu shrinks), A2a-06 (unknown id), A12-13 (print), A10b-02 (recording name),
-  A2a-32 (the last small targets), sem's request A9d-09 (transcript measure 41rem).
+- 06:35 — talk page pass written (`LecturePage.tsx`, new `TalkQuestions.tsx`, new `TalkMore.tsx`; `src/lib/data.ts`
+  no longer asks twice for a missing file). The real build fails on two other builders' half-written exports
+  (`me/sync.ts` claimDevice, `search/pagefind.ts` firstOfKind), so my checks run on a COPY of the tree built by
+  `shadow.sh` in my scratch folder, where those two exports get no-op stand-ins (real tree untouched). Now: browser
+  checks with `talkcheck.cjs` (modes questions, bar, sheet, unknown, print, targets), then marking A10b-08, A2a-22,
+  A13-09, A13-23, A13-11, A9b-23, A2a-06, A12-13, A10b-02, A2a-32. Left after that: A9c-13, A10b-38; requests.
 
 ## Foreign files touched
 

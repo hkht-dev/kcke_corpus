@@ -7,7 +7,7 @@ import { catLabel, fmtDate, rawPath, to, verseLabel } from "@/lib/refs";
 import { usePrefs } from "@/lib/store";
 import { useIdle } from "@/lib/stage4";
 import type { LectureCol, LectureStub, RawLecture } from "@/lib/types";
-import { ErrorState, Page, PageHeader, nf } from "@/components/ui";
+import { ErrorState, NotFoundState, Page, PageHeader, isNotFound, nf } from "@/components/ui";
 import { AuthorityBadge } from "@/components/AuthorityBadge";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { VerseRef } from "@/components/RichText";
@@ -26,6 +26,7 @@ import { FIND_MAX, FIND_MIN, buildFindIndex, canHighlight, clearPaint, findAll, 
 import { arrival, clearPos, keepPlace, loadPos, markShown, savePos, type TalkPos } from "./position";
 import { QUESTIONS_ANCHOR, TalkQuestionsCard } from "./TalkQuestions";
 import { TalkMoreSheet, type TalkBlock } from "./TalkMore";
+import { TalkSongs } from "@/features/songs/TalkSongs";
 
 /** The keys the handler in LecturePage adds, for the "?" list of shortcuts ("On this page"). */
 const PAGE_KEYS: PageKey[] = [
@@ -448,9 +449,12 @@ export default function LecturePage() {
       <Page>
         {/* as tall as the screen, like the placeholder it replaces: the footer stays below instead of jumping up */}
         <div className="min-h-dvh">
-          <PageHeader crumbs={[{ label: "Talks", to: to.lectures() }, { label: id }]} title="Talk not found" lede="This talk is not in the corpus, or its file could not be loaded." />
-          <ErrorState error={lec.error} />
-          <Link to={to.lectures()} className="mt-6 inline-block text-accent underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Browse all talks</Link>
+          {/* an id that matches no talk: the one "not found" answer; a request that failed: said so, with "Try again" (A9a-12, A9a-15) */}
+          {isNotFound(lec.error) ? <NotFoundState thing="Talk" id={id} crumbs={[{ label: "Talks", to: to.lectures() }, { label: id }]} back={{ label: "All talks", to: to.lectures() }} /> : <>
+            <PageHeader crumbs={[{ label: "Talks", to: to.lectures() }, { label: id }]} title="The talk could not be loaded" />
+            <ErrorState error={lec.error} />
+            <Link to={to.lectures()} className="mt-6 inline-block text-accent underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Browse all talks</Link>
+          </>}
         </div>
       </Page>
     );
@@ -485,7 +489,7 @@ export default function LecturePage() {
     <Page wide>
       <motion.div aria-hidden className="fixed inset-x-0 top-[var(--header-h,3.5rem)] z-30 h-[3px] origin-left bg-accent" style={{ scaleX: reduce ? progress : spring }} />
       <PageHeader
-        crumbs={[{ label: "Talks", to: to.lectures() }, { label: COL_LABEL[col], to: `${to.lectures()}?col=${col}` }, { label: year ?? "Undated", to: year ? `${to.lectures()}?y=${year}` : undefined }]}
+        crumbs={[{ label: "Talks", to: to.lectures() }, { label: COL_LABEL[col], to: `${to.lectures()}?col=${col}` }, { label: year ?? "Undated", to: year ? `${to.lectures()}?y=${year}` : undefined }, { label: meta.title }]}
         eyebrow={<span className="inline-flex items-center gap-2"><span className="size-2 rounded-full" style={{ background: talkKindColor(meta.cat) }} />{catLabel(meta.cat)}</span>}
         title={meta.title}
         lede={occasion}
@@ -527,6 +531,8 @@ export default function LecturePage() {
           </p>
         )}
         {twin && <TwinNote other={twin} second={!!stub?.dupOf} />}
+        {/* the song whose title this talk's title names (songs package, A7a-18); nothing for every other talk */}
+        <TalkSongs id={id} className="font-sans" />
       </div>
 
       <div className="grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,1fr)_19rem] xl:grid-cols-[3.5rem_minmax(0,1fr)_20rem]">

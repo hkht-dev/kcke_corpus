@@ -5,19 +5,19 @@
  * and, between the columns, what else the chosen talks have in common: the other verses cited in all of them.
  * The choice lives in the address (?a=…&b=…&c=…&n=3&all=1), so a comparison can be bookmarked or sent to a reader. */
 import { useMemo, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArrowUpRight, Minus, Plus } from "lucide-react";
-import { useLecture, useLectureMap, useVerse, useXref } from "@/lib/data";
+import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router-dom";
+import { ArrowUpRight, BookOpen, Minus, Plus } from "lucide-react";
+import { useLecture, useLectureMap, useXref } from "@/lib/data";
 import type { LectureStub, RawSegment } from "@/lib/types";
-import { catLabel, fmtDate, rawPath, to, verseBook, verseLabel } from "@/lib/refs";
-import { ErrorState, nf, Page, PageHeader } from "@/components/ui";
+import { BOOK_TITLES, catLabel, divisionLabel, fmtDate, rawPath, to, verseBook, verseLabel } from "@/lib/refs";
+import { ErrorState, isNotFound, NotFoundState, nf, Page, PageHeader } from "@/components/ui";
 import { Inline, RichText, VerseRef } from "@/components/RichText";
 import { RefContext, TurnView } from "@/features/lectures/Transcript";
 import { VERSE_CHIP, makeResolver, nameKey, parseTalk, readTime, showsName, voiceOfTurn, voicesOf, type Turn, type Voice } from "@/features/lectures/lib";
 import { cn } from "@/lib/cn";
 import { btn, Segmented, SourceLink } from "./bits";
-import { BodySkeleton, TextSkeleton } from "./skeleton";
-import { fullLabel, parseId, sameVerse, useDocTitle } from "./lib";
+import { BodySkeleton, PAGE_FILL, TextSkeleton } from "./skeleton";
+import { canonicalId, fullLabel, parseId, sameVerse, useDocTitle, useResolvedVerse, VerseNotFound } from "./lib";
 import { dropLoneAsterisk } from "./wordforword";
 
 interface Option { id: string; stub: LectureStub; segs: number[]; topical: boolean }
@@ -47,15 +47,28 @@ function isTopical(stub: LectureStub, verseId: string): boolean {
 }
 const dateLine = (s: LectureStub, month: "long" | "short" = "long") => (s.d ? fmtDate(s.d, { year: "numeric", month, day: "numeric" }) : "Undated");
 
+/** The verse is found as on the verse page (A1a-18): an address typed another way (/compare/bg_2_13, BG_02_13) is
+ *  brought to the file's own name, a verse inside a grouped text to the group's file (BG_6_22 → BG_6_20), and a verse
+ *  that does not exist gets "Verse not found" — nothing is asked of the citation index before the file is known. */
 export default function Compare() {
   const { id = "" } = useParams();
-  const verse = useVerse(id);
-  const x = useXref(id);
+  const loc = useLocation();
+  const stem = canonicalId(id);
+  if (stem !== id) return <Navigate replace to={to.compare(stem) + loc.search} />;
+  return <CompareVerse key={id} id={id} />;
+}
+
+function CompareVerse({ id }: { id: string }) {
+  const loc = useLocation();
+  const r = useResolvedVerse(id);
+  const own = r.data?.id === id;
+  const verse = own ? r.data!.verse : undefined;
+  const x = useXref(own ? id : undefined);
   const lm = useLectureMap();
   const [sp, setSp] = useSearchParams();
   const [mobile, setMobile] = useState(0);
-  const label = fullLabel(id, verse.data);
-  useDocTitle(`Compare talks on ${label}`);
+  const label = fullLabel(id, verse);
+  useDocTitle(r.isError ? "Verse not found" : `Compare talks on ${label}`);
 
   const options = useMemo<Option[]>(() => {
     if (!x.data || !lm.data) return [];
@@ -94,9 +107,25 @@ export default function Compare() {
     return [...first].filter((r) => !sameVerse(r, id) && rest.every((s) => s.has(r)));
   }, [picks, id]);
 
-  const loading = x.isLoading || lm.isLoading;
+  /* the verse, the talks that cite it and their titles come in together: nothing is put above the placeholder while
+     it stands, so nothing below it jumps (A1a-03) */
+  const loading = !verse || x.isLoading || lm.isLoading;
   const dated = options.filter((o) => o.stub.d).map((o) => o.stub.d!).sort();
   const classes = options.filter((o) => o.topical).length;
+  if (r.data && !own) return <Navigate replace to={to.compare(r.data.id) + loc.search} />;       // one verse of a grouped text
+  // an address that names no verse of the scriptures: the one "not found" answer, not "Talks on XX_9_9" (A9a-12, A1a-18)
+  const missing = !(verseBook(id) in BOOK_TITLES) || r.error instanceof VerseNotFound || (r.isError && isNotFound(r.error));
+  if (missing) {
+    const chKey = r.error instanceof VerseNotFound ? r.error.chapterKey : null;
+    return (
+      <Page className={PAGE_FILL}>
+        <NotFoundState thing="Verse" id={id} crumbs={[{ label: "Scriptures", to: to.library() }, { label: id }]} back={{ label: "Browse the scriptures", to: to.library() }}>
+          {chKey && <Link to={to.chapter(chKey)} className={btn}><BookOpen className="size-4" aria-hidden />Open {divisionLabel(chKey)}</Link>}
+        </NotFoundState>
+      </Page>
+    );
+  }
+  if (r.isError) return <Page className={PAGE_FILL}><PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: id }]} title={`Talks on ${label}`} /><ErrorState error={r.error} title="This verse could not be loaded." /></Page>;
   const col = Math.min(mobile, n - 1);
   return (
     <Page wide>
@@ -104,7 +133,7 @@ export default function Compare() {
         crumbs={[{ label: "Scriptures", to: to.library() }, { label: label, to: to.verse(id) }, { label: "Compare talks" }]}
         eyebrow="Side by side"
         title={<>Talks on {label}</>}
-        lede={options.length ? <>
+        lede={!loading && options.length ? <>
           <span className="tabular-nums text-ink">{nf(options.length)}</span> recorded {options.length === 1 ? "talk cites" : "talks cite"} this verse
           {dated.length > 1 && dated[0].slice(0, 4) !== dated[dated.length - 1].slice(0, 4) && <>, from {dated[0].slice(0, 4)} to {dated[dated.length - 1].slice(0, 4)}</>}
           {classes > 0 && classes < options.length && <>; <span className="tabular-nums text-ink">{nf(classes)}</span> of them {classes === 1 ? "is a class" : "are classes"} on the verse itself</>}.
@@ -112,10 +141,10 @@ export default function Compare() {
         </> : undefined}
       />
 
-      {verse.data && (
+      {!loading && verse && (
         <figure className="card mx-auto mb-8 max-w-3xl p-5 text-center sm:p-7">
-          <div lang="sa-Latn" className="whitespace-pre-line font-serif text-lg italic leading-relaxed text-muted">{(verse.data.verse_text_iast || verse.data.verse_text || "").replace(/\n{2,}/g, "\n")}</div>
-          <figcaption className="mt-4 text-pretty font-serif text-lg font-semibold leading-snug text-ink"><Inline text={dropLoneAsterisk(verse.data.translation)} /></figcaption>
+          <div lang="sa-Latn" className="whitespace-pre-line font-serif text-lg italic leading-relaxed text-muted">{(verse.verse_text_iast || verse.verse_text || "").replace(/\n{2,}/g, "\n")}</div>
+          <figcaption className="mt-4 text-pretty font-serif text-lg font-semibold leading-snug text-ink"><Inline text={dropLoneAsterisk(verse.translation)} /></figcaption>
           <Link to={to.verse(id)} className="mt-3 inline-flex items-center gap-1 text-sm text-accent hover:underline max-sm:min-h-11">Open {label}<ArrowUpRight className="size-3.5" aria-hidden /></Link>
         </figure>
       )}
@@ -132,7 +161,8 @@ export default function Compare() {
           </div>
         ) : (
           <>
-            <div className="mb-4 flex items-center gap-2">
+            {/* on paper: the talks, not the controls (A1a-20) */}
+            <div className="no-print mb-4 flex items-center gap-2">
               <Segmented label="Passages shown" value={whole ? "all" : "rel"} onChange={(v) => patch({ all: v === "all" ? "1" : null })}
                 options={[
                   { value: "rel", label: <><span className="sm:hidden">Passages</span><span className="max-sm:hidden">Passages on the verse</span></>, title: "Only the segments that cite or discuss this verse" },
@@ -156,14 +186,15 @@ export default function Compare() {
             )}
 
             {/* a phone shows one talk at a time; the switch stays in reach while the passage scrolls */}
-            <div className="sticky top-14 z-10 -mx-4 mb-3 border-b border-line bg-bg/95 px-4 py-2 backdrop-blur md:hidden">
+            <div className="no-print sticky top-14 z-10 -mx-4 mb-3 border-b border-line bg-bg/95 px-4 py-2 backdrop-blur md:hidden">
               <Segmented label="Talk shown" value={String(col)} onChange={(v) => setMobile(Number(v))} className="w-full [&>button]:flex-1 [&>button]:justify-center"
                 options={picks.map((p, i) => ({ value: String(i), label: p?.stub.d ? fmtDate(p.stub.d, { year: "numeric", month: "short" }) : `Talk ${i + 1}` }))} />
             </div>
-            <div className={cn("grid grid-cols-1 gap-5 md:gap-6", n === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
+            {/* on paper every talk is printed: two side by side, three one after another under their own headings (A1a-20) */}
+            <div className={cn("grid grid-cols-1 gap-5 md:gap-6", n === 3 ? "md:grid-cols-3 print:grid-cols-1" : "md:grid-cols-2 print:grid-cols-2 print:gap-5 print:text-[10pt]")}>
               {picks.map((p, i) => (
                 <Column key={`${i}-${p?.id}`} slot={i} option={p} options={options} taken={picks.filter((o, j) => j !== i && o).map((o) => o!.id)} verseId={id} verseName={label} whole={whole}
-                  onPick={(lid) => patch({ [SLOTS[i]]: lid })} className={i === col ? "" : "hidden md:block"} />
+                  onPick={(lid) => patch({ [SLOTS[i]]: lid })} className={i === col ? "" : "hidden md:block print:block"} />
               ))}
             </div>
           </>
@@ -221,7 +252,7 @@ function Column({ slot, option, options, taken, verseId, verseName, whole, onPic
       <header className="-mx-1 border-b border-line bg-bg px-1 pb-3 md:sticky md:top-14 md:z-10 md:pt-3">
         <label className="sr-only" htmlFor={`cmp-${slot}`}>Choose talk {slot + 1}</label>
         <select id={`cmp-${slot}`} value={option.id} onChange={(e) => onPick(e.target.value)}
-          className="w-full truncate rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-accent max-sm:min-h-11">
+          className="no-print w-full truncate rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-accent max-sm:min-h-11">
           {topical.length > 0 && <optgroup label="Classes on this verse">{topical.map((o) => <option key={o.id} value={o.id} disabled={taken.includes(o.id)}>{optionLabel(o)}</option>)}</optgroup>}
           {rest.length > 0 && <optgroup label="Talks that cite it">{rest.map((o) => <option key={o.id} value={o.id} disabled={taken.includes(o.id)}>{optionLabel(o)}</option>)}</optgroup>}
         </select>

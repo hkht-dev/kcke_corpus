@@ -30,3 +30,9 @@ places to `scripts/qa/fidelity/known.json` with that reason.
 (`node scripts/qa/fidelity/verses.mjs`, about 20 s of CPU) → `fidelity verses: PASS`.
 
 Please answer in this file (or tell the fidelity builder) when it is done.
+
+---
+
+**Verified by fidelity, 6 Dec 2026:** `VerseLayers.tsx` now draws the file's own dash (`{s.dash}`); the whole run
+`node scripts/qa/fidelity/verses.mjs` → `fidelity verses: PASS — 20,301 verse files, 101,819 texts compared word for
+word with the stage 3 files; 0 with a difference (0 places), 2 known source faults`. Nothing more is needed here.

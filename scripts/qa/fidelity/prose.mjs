@@ -7,7 +7,7 @@
    cache — no parser of the check's own. The text is every block the page marks with `data-p` (the number of the file's
    paragraph the block stands for: the page's own addresses #pN); the page's heading is its <header>.
 
-   The file's side: `full_chapter_text` (the front matter of the Gītā: `full_text`), read as scripts/qa/fidelity/lib.mjs
+   The file's side: `full_chapter_text` (the front matter of the Gītā: `full_text`), read as scripts/qa/fidelity/_lib.mjs
    states, and with the mark-up of the source's conversion read as mark-up, not words:
      · ">" at the start of a line (a quoted passage), a line of three or more "-", "*" or "_" (a rule),
      · the pipes of a table row and a row of dashes under its head ("| a | b |", "|---|---|"),
@@ -18,15 +18,16 @@
    "Chapter 5"). The same for words the page takes off the front of the first paragraph ("Chapter 1 The Perfection of
    Yoga" run into the text). A file that holds only its heading must have every word in the header. Where the page sets
    a speaker's name apart in a block of its own ("Bob:" / "... may find God unattractive") and the reading runs the two
-   together, the difference is layout (lib.mjs, layoutOnly), not a difference of words.
+   together, the difference is layout (_lib.mjs, layoutOnly), not a difference of words.
 
      node scripts/qa/fidelity/prose.mjs [--only=BBD_CH04,POP_CH03] [--limit=N] [--out=report.json] [--show=N]
 
-   One summary line; exit code 1 on any difference that is not a known fault of the source (scripts/qa/fidelity/known.json). */
+   One summary line, printed last; exit code 1 on any difference that is not a known fault of the source
+   (scripts/qa/fidelity/known.json), 2 when the check could not run. The release runs it (stage "fidelity"). */
 import path from "node:path";
-import { INDEX, REACT_EXPORTS, Report, STAGE3, appModule, cli, diffWords, find, findAll, invisible, jsonFiles, pageWords, parseHtml, readJSON, readSource, stemOf, textOf, SEP } from "./lib.mjs";
+import { INDEX, REACT_EXPORTS, Report, STAGE3, appModule, cli, diffWords, find, findAll, invisible, jsonFiles, pageWords, parseHtml, readJSON, readSource, stemOf, textOf, SEP } from "./_lib.mjs";
 
-const opts = cli();
+const opts = cli("prose");
 const report = new Report("prose", opts);
 const app = await appModule("prose", `${REACT_EXPORTS}
 export { ProseChapter } from "@/features/reader/Prose";

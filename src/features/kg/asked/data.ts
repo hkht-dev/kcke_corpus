@@ -11,9 +11,11 @@ import { CAT_GROUPS, catGroup, talkInLens, type CatGroup } from "@/features/lect
 import { human } from "../atlas/shared";
 
 /* ------------------------------------------------------------------ URL state */
-/** `who` values that are not a person: an asker the transcript labels but does not name, and no asker recorded at all. */
+/** `who` values that are not a person: an asker the transcript labels but does not name, no asker recorded at all, and
+    the questions Śrīla Prabhupāda himself put to those present (marked by a reviewed list: KgAskedItem.own, whoIx -3). */
 export const UNNAMED = "_unnamed";
 export const UNRECORDED = "_none";
+export const OWN = "_own";
 export type Sort = "date" | "-date";
 export interface Filters {
   y: number | null; type: string | null; cat: CatGroup | null; tag: string | null; who: string | null; ans: 0 | 1 | null;
@@ -110,7 +112,7 @@ function hayOf(t: Table): string[] {
 export interface Person { slug: string; name: string; n: number }
 export interface Facets {
   /** index into TypeGroups.keys */ type: Uint8Array;
-  /** ≥ 0: index into people · -1: labelled but not named · -2: no asker recorded */ who: Int32Array;
+  /** ≥ 0: index into people · -1: labelled but not named · -2: no asker recorded · -3: Śrīla Prabhupāda's own question */ who: Int32Array;
   people: Person[]; slugIndex: Map<string, number>;
 }
 export interface FacetState { facets: Facets | null; done: number; total: number; error: unknown; retry: () => void }
@@ -119,7 +121,8 @@ export const shardPath = (id: string) => `asked/${id}.json`;
 
 /** The two facets as columns of asked/all.json — `types` (the kinds), `people` ([slug, name] of every asker with a
     person page) and two more elements in every row: the index of its kind, and of its asker (-1: labelled but not
-    named, -2: none recorded; anything below is read as "none recorded"). The generator writes them from its next run
+    named, -2: none recorded, -3: Śrīla Prabhupāda's own question; anything else below 0 is read as "none recorded").
+    The generator writes them from its next run
     (request A9c-04); a table without them, or with one index out of range, gives null and the year files are read
     instead — the page never shows a figure from a column it cannot trust. */
 export function facetsFromColumns(all: KgAskedAll, index: KgAskedIndex): Facets | null {
@@ -141,7 +144,7 @@ export function facetsFromColumns(all: KgAskedAll, index: KgAskedIndex): Facets 
     if (typeof ti !== "number" || !Number.isInteger(ti) || ti < 0 || ti >= typeOf.length) return null;
     if (typeof wi !== "number" || !Number.isInteger(wi) || wi >= people.length) return null;
     type[i] = typeOf[ti];
-    who[i] = wi >= -1 ? wi : -2;
+    who[i] = wi >= -1 || wi === -3 ? wi : -2;
     if (wi >= 0) people[wi].n++;
   }
   return { type, who, people, slugIndex };
@@ -190,7 +193,7 @@ export function useFacets(all: KgAskedAll | undefined, index: KgAskedIndex | und
             if (w === undefined) { w = people.length; slugIndex.set(it.whoSlug, w); people.push({ slug: it.whoSlug, name: it.who, n: 0 }); names.push(new Map()); }
             who[i] = w; people[w].n++;
             names[w].set(it.who, (names[w].get(it.who) ?? 0) + 1);
-          } else who[i] = it.who ? -1 : -2;
+          } else who[i] = it.own ? -3 : it.who ? -1 : -2;
         }
         done++;
         setState((s) => ({ ...s, done }));
@@ -233,7 +236,7 @@ export interface Counts {
   /** totals of the two answer states with every filter but the answer filter itself */ yes: number; no: number;
   cat: number[]; tag: number[];
   /** null while it cannot be counted yet */ type: number[] | null;
-  people: Int32Array | null; unnamed: number; unrecorded: number;
+  people: Int32Array | null; unnamed: number; unrecorded: number; /** his own questions */ own: number;
   /** questions inside the time lens (all of them when no lens is set) */ inLens: number;
 }
 const Y = 1, T = 2, C = 4, G = 8, W = 16, A = 32;
@@ -248,7 +251,7 @@ export function countAtlas(t: Table, index: KgAskedIndex, facets: Facets | null,
   const cat = CAT_GROUPS.map(() => 0), tag = t.tags.map(() => 0);
   const type = facets ? groups.keys.map(() => 0) : null;
   const people = facets ? new Int32Array(facets.people.length) : null;
-  let unnamed = 0, unrecorded = 0, yes = 0, no = 0, inLens = 0;
+  let unnamed = 0, unrecorded = 0, own = 0, yes = 0, no = 0, inLens = 0;
 
   const tokens = fold(f.q).split(/\s+/).filter(Boolean);
   const hay = tokens.length ? hayOf(t) : null;
@@ -258,7 +261,8 @@ export function countAtlas(t: Table, index: KgAskedIndex, facets: Facets | null,
   const ft = f.tag ? t.tagIndex.get(f.tag) ?? -2 : -1;                       // -2: a theme the data does not know: nothing matches
   const fty = f.type ? groups.index.get(f.type) ?? -2 : -1;
   const NONE = -9;
-  const fw = !f.who ? NONE : f.who === UNNAMED ? -1 : f.who === UNRECORDED ? -2 : facets ? facets.slugIndex.get(f.who) ?? -3 : NONE;
+  // a person the data does not know matches nothing (-4)
+  const fw = !f.who ? NONE : f.who === UNNAMED ? -1 : f.who === UNRECORDED ? -2 : f.who === OWN ? -3 : facets ? facets.slugIndex.get(f.who) ?? -4 : NONE;
   const pending = !facets && !!(f.type || f.who);
 
   const { year, ans, rows } = t, catOf = t.cat;
@@ -285,7 +289,7 @@ export function countAtlas(t: Table, index: KgAskedIndex, facets: Facets | null,
     if ((m & ~G) === 0) for (const x of tg) tag[x]++;
     if (facets) {
       if ((m & ~T) === 0) type![facets.type[i]]++;
-      if ((m & ~W) === 0) { const w = facets.who[i]; if (w >= 0) people![w]++; else if (w === -1) unnamed++; else unrecorded++; }
+      if ((m & ~W) === 0) { const w = facets.who[i]; if (w >= 0) people![w]++; else if (w === -1) unnamed++; else if (w === -3) own++; else unrecorded++; }
     }
   }
   let matches = out.subarray(0, k);
@@ -302,7 +306,7 @@ export function countAtlas(t: Table, index: KgAskedIndex, facets: Facets | null,
     }
     matches = rev;
   }
-  return { matches, pending, years, yearYes, yearNo, yes, no, cat, tag, type, people, unnamed, unrecorded, inLens };
+  return { matches, pending, years, yearYes, yearNo, yes, no, cat, tag, type, people, unnamed, unrecorded, own, inLens };
 }
 
 /** The kinds of question straight from the index, grouped as the chart groups them (used until the year files are read). */

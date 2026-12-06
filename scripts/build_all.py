@@ -25,8 +25,8 @@
 
 A builder whose script does not exist is skipped. "Inputs changed" is decided from a key per builder — the SHA-256 of
 its script, of the checksum list(s) of the mirror(s) it reads (public/index/SHA256SUMS.txt for stage 3,
-data/stage4.SHA256SUMS.txt for stage 4), of the reviewed lists the generators read (scripts/overrides/*.json) and of the
-scripts of the builders it depends on. The key of the last successful run is kept in public/index/build_state.json,
+data/stage4.SHA256SUMS.txt for stage 4), of the reviewed lists it reads, itself or through the index
+(scripts/overrides/*.json, those its script names), and of the scripts of the builders it depends on. The key of the last successful run is kept in public/index/build_state.json,
 which is committed with the generated files, so a fresh checkout (CI) knows what is up to date. A builder also runs
 when the folder it writes is missing.
 
@@ -147,12 +147,23 @@ def stage4_id():
     return sums_id(SUMS4) or listing_id(STAGE4)
 
 
-def overrides_id():
-    """Identity of the reviewed lists (scripts/overrides/*.json): a change there re-makes what is built from them."""
+def overrides_id(*scripts):
+    """Identity of the reviewed lists (scripts/overrides/*.json) that the given generator scripts read — a list counts
+    as read by a script that names its file (all of them do: read_override("authorship.json") …). Pass the builder's own
+    script and those of the builders whose files it reads: a change in a list re-makes what is built from it, and a
+    list that only another generator reads (concept_merges.json for the digest) does not make the index stale."""
     try:
         found = sorted(n for n in os.listdir(OVERRIDES) if n.endswith(".json"))
     except OSError:
         found = []
+    text = ""
+    for s in scripts:
+        try:
+            with open(script(s), encoding="utf-8") as f:
+                text += f.read()
+        except OSError:
+            pass
+    found = [n for n in found if n in text]
     if not found:
         return "none"
     return sha("".join("%s\0%s\n" % (n, file_id(os.path.join(OVERRIDES, n))) for n in found).encode())[:20]
@@ -186,7 +197,7 @@ def script(name):
 # name, script, command, inputs (callables → identity strings), builders it depends on, folder/file that must exist afterwards
 BUILDERS = [
     dict(name="index", script="build_index.py", cmd=lambda: [sys.executable, script("build_index.py")],
-         inputs=lambda: [stage3_id(), source_commit(), overrides_id()], after=[], out=lambda: os.path.join(INDEX, "manifest.json")),
+         inputs=lambda: [stage3_id(), source_commit(), overrides_id("build_index.py")], after=[], out=lambda: os.path.join(INDEX, "manifest.json")),
     dict(name="songs", script="build_songs.py", cmd=lambda: [sys.executable, script("build_songs.py")],
          inputs=lambda: [stage3_id("songs/")], after=[], out=lambda: os.path.join(INDEX, "songs")),
     dict(name="graph", script="build_graph.py", cmd=lambda: [sys.executable, script("build_graph.py"), "--index", INDEX],
@@ -199,7 +210,7 @@ BUILDERS = [
          cmd=lambda: [sys.executable, script("build_kg.py"), "--src", STAGE4, "--out", KG, "--index", INDEX, "--corpus", MIRROR],
          # also the stage 3 mirror and the index: asked/ reads the talk transcripts, and every label, date and place
          # comes from public/index — a re-made index must re-make the digest
-         inputs=lambda: [stage4_id(), stage3_id(), overrides_id()], after=["index"], out=lambda: KG),
+         inputs=lambda: [stage4_id(), stage3_id(), overrides_id("build_kg.py", "build_index.py")], after=["index"], out=lambda: KG),
     dict(name="search", script="build_search.mjs", cmd=lambda: ["node", script("build_search.mjs")],
          inputs=lambda: [stage3_id()], after=[], out=lambda: PAGEFIND),
     # search by meaning (docs/SEM_NOTES.md): needs numpy scipy gensim scikit-learn umap-learn snowballstemmer; without
@@ -207,7 +218,7 @@ BUILDERS = [
     # `needs`: without these packages the script changes nothing — build_all then does not start it and does not
     # record it; `skip_code`: the same said by the script itself (exit 3 = "skipped, nothing changed").
     dict(name="sem", script="sem/build_sem.py", cmd=lambda: [sys.executable, script("sem/build_sem.py"), "--out", os.path.join(INDEX, "sem")],
-         inputs=lambda: [stage3_id(), overrides_id()], after=["index"], out=lambda: os.path.join(INDEX, "sem"),
+         inputs=lambda: [stage3_id(), overrides_id("sem/build_sem.py", "build_index.py")], after=["index"], out=lambda: os.path.join(INDEX, "sem"),
          needs=SEM_NEEDS, skip_code=EXIT_SKIPPED),
     # The two below write into the checkout itself, not into the generated folders (`writes`), and stand last, so that
     # a fault in a document tool never keeps a data builder from running. The census is keyed by the stage 4 mirror and

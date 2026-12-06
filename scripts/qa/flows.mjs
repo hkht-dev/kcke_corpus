@@ -84,7 +84,8 @@ Options:
 What fails a flow: an expectation that does not hold, a wait that runs out, an uncaught error in the page, an error
 written to the browser console, a request answered with 4xx or 5xx. A flow that expects an error says so
 (allowConsole / allowFailed: lists of regular expressions, or t.allow(re) while it runs); a request that the flow
-answers itself (page.route) is not counted. FLOWS_CONSOLE=note in the environment turns console errors and failed
+answers itself (page.route) is not counted, nor a 404 for a file the app asks for knowing it may not exist (the
+knowledge layer of one item: public/kg/unit/…). FLOWS_CONSOLE=note in the environment turns console errors and failed
 requests back into notes that do not fail a flow (say so in the release notes when you use it).
 
 Ids (verses, talks, letters, people, days, songs, concepts) are taken from public/index and public/kg, never written
@@ -201,6 +202,11 @@ const VIEW = MOBILE ? { width: 375, height: 760 } : { width: 1360, height: 900 }
 /* noise that says nothing about the feature under test */
 const IGNORE_CONSOLE = [/ResizeObserver loop/i, /Download the React DevTools/i, /\[vite\]/i];
 const IGNORE_FAILED = [/favicon/, /\/pagefind\/.*\.pf_meta/];
+/* files the app asks for knowing that they may not exist, and draws nothing when they do not — the knowledge layer of
+   one verse, talk, letter or chapter ("no data (404) → it renders nothing", src/features/kg/panel/KnowledgePanel.tsx):
+   a 404 there is an answer, not a fault; any other status still is. Whether the panel shows where a file exists is
+   the flow 14.8-panel's to check */
+const MAY_BE_ABSENT = [/\/kg\/unit\/[a-z]\/[^/?#]+\.json(?:[?#]|$)/];
 /* "Failed to load resource: the server responded with a status of 404 (Not Found)" is the browser's own line for a
    failed request: the response watch below reports the same fault with its address, so it is counted there, once */
 const RESOURCE_LINE = /^Failed to load resource: the server responded with a status of \d+/;
@@ -249,7 +255,8 @@ function stretch(proto, names) {
 
 async function attempt(flow, n) {
   pace.factor = paceNow();
-  const f = pace.factor, limit = Math.round(TIMEOUT * f);
+  // a flow that walks many pages may ask for more time than --timeout (flow.timeout, in seconds; never less)
+  const f = pace.factor, limit = Math.round(Math.max(TIMEOUT, (flow.timeout ?? 0) * 1000) * f);
   const ctx = await browser.newContext({
     viewport: VIEW, deviceScaleFactor: 1, isMobile: MOBILE && BROWSER !== "firefox", hasTouch: MOBILE, reducedMotion: MOTION ? "no-preference" : "reduce",
     serviceWorkers: "block", timezoneId: "UTC", locale: "en-US", baseURL: BASE, permissions: flow.permissions ?? [],
@@ -296,6 +303,7 @@ async function attempt(flow, n) {
     p.on("pageerror", (e) => { const s = String(e?.message ?? e); if (!allow.some((re) => re.test(s))) rec.pageErrors.push(s.slice(0, 300)); });
     p.on("response", (r) => {
       if (r.status() < 400 || byTest.has(r.request())) return;
+      if (r.status() === 404 && MAY_BE_ABSENT.some((re) => re.test(r.url()))) return;
       const line = `${r.status()} ${r.url().replace(BASE, "")}`.slice(0, 200);
       if (allowFailed.some((re) => re.test(r.url())) || allow.some((re) => re.test(line))) return;
       rec.failedRequests.push(line);

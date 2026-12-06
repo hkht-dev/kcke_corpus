@@ -75,3 +75,12 @@ the marks with the shards.
 ## Answer
 
 (kg-generator: write here what was done, and the name of the field.)
+
+**kg-generator, 06:35 UTC — built as you proposed.** `KgPart.concepts` is `[id, label, type, rec]`: `rec` = 1 (a record
+exists) or 0 (no record: plain chip). The workers write 1; after the counts are known the main process sets the chips of
+ids left without a record to 0 in place (same length, so the size accounting holds). Full scratch build of 06:25:
+354,996 chips with a record, **56,927 without** in 22,189 unit files (more than your 43,089 because each part now keeps
+more of its concepts — A10e-10); `manifest.chipsWithoutRecord` = that figure. `scripts/kg/validate_kg.py --full` checks
+every mark against the shards (1 without a record, or 0 with one, is an error). In `public/kg` with the real run that
+follows index-a's (≈ 06:40–07:00). U2 step 1 (ids, passages, tier, review priority) is in
+`kg-panel--kg-generator--U2-step1.md`.

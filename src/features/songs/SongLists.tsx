@@ -1,7 +1,7 @@
 import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Music2 } from "lucide-react";
-import { Page, PageHeader, Loading, ErrorState, Empty, nf } from "@/components/ui";
+import { Page, PageHeader, Loading, ErrorState, Empty, NotFoundState, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import {
   useSongIndex, useSongAuthors, useSongBooks, useSongMoods, useSongRagas, songTo, searchKey, sortKey, authorName, hasSiteName, ragaId,
@@ -75,7 +75,7 @@ export function SongBookPage() {
 
   if (idx.isLoading || books.isLoading) return <Page className="min-h-dvh"><Loading /></Page>;
   if (idx.error || books.error) return <Page><ErrorState error={idx.error ?? books.error} /></Page>;
-  if (!book) return <Page><Empty>This songbook is not in the collection. <Link to={songTo.library()} className="text-accent underline">All songbooks</Link></Empty></Page>;
+  if (!book) return <Page><NotFoundState thing="Songbook" id={id} crumbs={[ROOT, { label: "Songbooks", to: songTo.library("books") }, { label: id }]} back={{ label: "All songbooks", to: songTo.library("books") }} /></Page>;
   const authors = new Set(book.songs.map(([, sid]) => byId.get(sid)?.aid).filter(Boolean));
   const shown = rows.filter((r) => r.kind === "song").length;
   const loose = book.id === OTHER_SONGS;   // a list of the songs that stand in no songbook, not a book
@@ -121,7 +121,7 @@ export function SongAuthorPage() {
 
   if (idx.isLoading || authors.isLoading) return <Page className="min-h-dvh"><Loading /></Page>;
   if (idx.error || authors.error) return <Page><ErrorState error={idx.error ?? authors.error} /></Page>;
-  if (!author) return <Page><Empty>This author is not in the collection. <Link to={songTo.library("authors")} className="text-accent underline">All authors</Link></Empty></Page>;
+  if (!author) return <Page><NotFoundState thing="Author" id={id} crumbs={[ROOT, { label: "Ācāryas", to: songTo.library("authors") }, { label: id }]} back={{ label: "All authors", to: songTo.library("authors") }} /></Page>;
   const shown = rows.filter((r) => r.kind === "song").length;
   const name = unknown ? "Author not named" : authorName(author.id, author.name);
   return (
@@ -184,7 +184,7 @@ export function SongRagaPage() {
   const songs = useMemo(() => (raga ? (idx.data?.songs ?? []).filter((s) => s.raga === raga.name).sort(byTitle) : []), [idx.data, raga]);
   if (idx.isLoading || ragas.isLoading) return <Page className="min-h-dvh"><Loading /></Page>;
   if (idx.error || ragas.error) return <Page><ErrorState error={idx.error ?? ragas.error} /></Page>;
-  if (!raga) return <Page><Empty>No song names this rāga. <Link to={songTo.ragas()} className="text-accent underline">All rāgas</Link></Empty></Page>;
+  if (!raga) return <Page><NotFoundState thing="Rāga" id={id} crumbs={[ROOT, { label: "Rāgas", to: songTo.ragas() }, { label: id }]} back={{ label: "All rāgas", to: songTo.ragas() }} /></Page>;
   return (
     <Page>
       <ListHeader crumbs={[ROOT, { label: "Rāgas", to: songTo.ragas() }, { label: raga.name }]} eyebrow="Rāga" title={raga.name}
@@ -203,7 +203,7 @@ export function SongMoodPage() {
   const songs = useMemo(() => (idx.data?.songs ?? []).filter((s) => s.moods.includes(id)).sort(byTitle), [idx.data, id]);
   if (idx.isLoading || moods.isLoading) return <Page className="min-h-dvh"><Loading /></Page>;
   if (idx.error || moods.error) return <Page><ErrorState error={idx.error ?? moods.error} /></Page>;
-  if (!mood) return <Page><Empty>No song is classed under this mood. <Link to={songTo.library("az")} className="text-accent underline">All songs</Link></Empty></Page>;
+  if (!mood) return <Page><NotFoundState thing="Mood" id={id} crumbs={[ROOT, { label: "A–Z", to: songTo.library("az") }, { label: id }]} back={{ label: "All songs", to: songTo.library("az") }} /></Page>;
   const tagged = (idx.data?.songs ?? []).filter((s) => s.moods.length > 0).length;
   return (
     <Page>

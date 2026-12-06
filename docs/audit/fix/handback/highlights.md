@@ -3,8 +3,10 @@
 Builder of work package **highlights** (owns `src/features/highlights/**`). Running record; kept current while working.
 
 ## State
-- In progress: step 2 — writing the code (store.ts first, then sync.ts, dom.ts, SelectionToolbar.tsx,
-  HighlightsPage.tsx, QuoteCard.tsx, paint.ts). Nothing marked yet.
+- In progress: step 3 — code written (store.ts, sync.ts, dom.ts, SelectionToolbar.tsx, HighlightsPage.tsx,
+  QuoteCard.tsx, paint.ts), type check clean for my files (shared check 06:26 UTC); building and checking in a real
+  browser. Nothing marked yet.
+- Answered the request `requests/highlights--me-page--A13-18.md` (all three points done; answer written in the file).
 
 ## Design decided (so a successor need not re-derive it)
 - **A7b-01 kind of text.** Every highlight carries `kind`: "text" (a passage of the source) or "kg" (AI-extracted

@@ -1,35 +1,116 @@
 {
- "note": "Speed budgets per route, checked by scripts/qa/budgets.mjs (roadmap U14). A budget is today's figure plus a margin: a page may get lighter, not heavier. kb = everything fetched until the page settled, gzip; dataKb = /index, /kg, /corpus and /pagefind files; cls = layout shift at 1440 px, clsPhone at 375 px; drawnMs = heading on screen (local server). goals = the targets of the review (roadmap U14, finding A9c-18), printed beside the figures, not enforced.",
+ "note": "Speed budgets per route, checked by scripts/qa/budgets.mjs (roadmap U14). A budget is today's figure plus a margin: a page may get lighter, not heavier. kb = everything fetched until the page settled, gzip; dataKb = /index, /kg, /corpus and /pagefind files; cls = layout shift at 1440 px, clsPhone at 375 px; drawnMs = heading on screen (local server). goals = the targets the review proposed (finding A9c-18: page total and data per kind, first search result, layout shift at both widths, the shell's script, CSS and fonts), printed beside the figures, not enforced.",
  "goals": {
-  "reading": { "kb": 600, "dataKb": 100 },
-  "list": { "kb": 1000, "dataKb": 200 },
-  "picture": { "kb": 1000, "dataKb": 300 },
-  "globe": { "kb": 1300, "dataKb": 300 },
-  "catalogue": { "kb": 1000, "dataKb": 500 },
-  "home": { "kb": 600 },
-  "search": { "kb": 1500, "requests": 25 },
+  "reading": {
+   "kb": 700,
+   "dataKb": 100
+  },
+  "list": {
+   "kb": 900,
+   "dataKb": 200
+  },
+  "picture": {
+   "kb": 1000,
+   "dataKb": 300
+  },
+  "globe": {
+   "kb": 1300,
+   "dataKb": 300
+  },
+  "catalogue": {
+   "kb": 1000,
+   "dataKb": 500
+  },
+  "home": {
+   "kb": 600
+  },
+  "search": {
+   "kb": 800,
+   "requests": 25
+  },
   "cls": 0.05,
-  "shell": { "scriptKb": 250, "cssKb": 35, "fontKb": 250 }
+  "shell": {
+   "scriptKb": 250,
+   "cssKb": 35,
+   "fontKb": 150
+  }
  },
  "routes": {
-  "home": { "route": "/", "kind": "home" },
-  "library": { "route": "/read", "kind": "list" },
-  "verse": { "route": "/verse/BG_2_13", "kind": "reading" },
-  "verse-cc": { "route": "/verse/CC_ADI_01_001", "kind": "reading" },
-  "talk-long": { "route": "/lectures/770111_CONV_INDIA", "kind": "reading" },
-  "letter": { "route": "/letters/LTR_19470712_MAHATMA_GANDHI_001", "kind": "reading" },
-  "prose-chapter": { "route": "/books/BBD/BBD_CH01", "kind": "reading" },
-  "song": { "route": "/songs/SONG_A_GLIMPSE_INTO_THE_PATH_OF_LOVING_ATTACHMENT", "kind": "reading" },
-  "talks": { "route": "/lectures", "kind": "list" },
-  "letters": { "route": "/letters", "kind": "list" },
-  "songs": { "route": "/songs", "kind": "list" },
-  "knowledge": { "route": "/knowledge", "kind": "list" },
-  "search": { "route": "/search?q=surrender", "kind": "search" },
-  "meaning": { "route": "/meaning?q=pleasure%20and%20pain%20come%20and%20go", "kind": "search" },
-  "timeline": { "route": "/timeline", "kind": "picture" },
-  "globe": { "route": "/globe", "kind": "globe" },
-  "kg-atlas": { "route": "/knowledge/atlas", "kind": "picture" },
-  "kg-questions": { "route": "/knowledge/questions", "kind": "catalogue" },
-  "kg-asked": { "route": "/knowledge/asked", "kind": "catalogue" }
+  "home": {
+   "route": "/",
+   "kind": "home"
+  },
+  "library": {
+   "route": "/read",
+   "kind": "list"
+  },
+  "verse": {
+   "route": "/verse/BG_2_13",
+   "kind": "reading"
+  },
+  "verse-cc": {
+   "route": "/verse/CC_ADI_01_001",
+   "kind": "reading"
+  },
+  "talk-long": {
+   "route": "/lectures/770111_CONV_INDIA",
+   "kind": "reading"
+  },
+  "letter": {
+   "route": "/letters/LTR_19470712_MAHATMA_GANDHI_001",
+   "kind": "reading"
+  },
+  "prose-chapter": {
+   "route": "/books/BBD/BBD_CH01",
+   "kind": "reading"
+  },
+  "song": {
+   "route": "/songs/SONG_A_GLIMPSE_INTO_THE_PATH_OF_LOVING_ATTACHMENT",
+   "kind": "reading"
+  },
+  "talks": {
+   "route": "/lectures",
+   "kind": "list"
+  },
+  "letters": {
+   "route": "/letters",
+   "kind": "list"
+  },
+  "songs": {
+   "route": "/songs",
+   "kind": "list"
+  },
+  "knowledge": {
+   "route": "/knowledge",
+   "kind": "list"
+  },
+  "search": {
+   "route": "/search?q=surrender",
+   "kind": "search"
+  },
+  "meaning": {
+   "route": "/meaning?q=pleasure%20and%20pain%20come%20and%20go",
+   "kind": "search"
+  },
+  "timeline": {
+   "route": "/timeline",
+   "kind": "picture"
+  },
+  "globe": {
+   "route": "/globe",
+   "kind": "globe"
+  },
+  "kg-atlas": {
+   "route": "/knowledge/atlas",
+   "kind": "picture"
+  },
+  "kg-questions": {
+   "route": "/knowledge/questions",
+   "kind": "catalogue"
+  },
+  "kg-asked": {
+   "route": "/knowledge/asked",
+   "kind": "catalogue"
+  }
  }
 }

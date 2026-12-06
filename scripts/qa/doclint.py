@@ -7,11 +7,16 @@
 Checks, over README.md, CLAUDE.md, HANDOFF.md and docs/*.md (not docs/audit/ or docs/reviews/, which are records of
 their day):
   path     every repository path a document names (scripts/…, src/…, docs/…, lovable/…, supabase/…, .github/…,
-           public/…, data/…) exists — brace lists ({a,b}) are expanded, globs and <placeholders> are skipped
+           public/…, data/…) exists — brace lists ({a,b}) are expanded; globs, <placeholders>, placeholder words
+           (…/id.json, …/BOOK/), working folders of a run (*.tmp, _quarantine) are skipped; a path of the Lovable
+           project counts when lovable/overlay/ has it; a path that is not here, on a line about another repository
+           (the source / upstream, Lovable, its clone), in dated history, or under data/stage3 (the source's folder),
+           is not reported
   npm      every `npm run <name>` is a script of package.json
   count    "<n> addresses" next to the page test, "<n> flows" next to the behaviour tests: equal to what the scripts
            count today (`smoke.mjs --list`, `flows.mjs --list`), unless the line is dated history (a date, a time or
-           "release <n>" on the same line)
+           "release <n>" on the line or at the start of its list item or paragraph) or the number is quoted output
+           inside `code`
   building a 🔨 row in docs/FEATURE_TRACKER.md while HANDOFF.md says that nothing is being built
 Prints one line per finding: <file>:<line> <check> <what>.
 """
@@ -21,7 +26,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 STRICT = "--strict" in sys.argv
 DOCS = ["README.md", "CLAUDE.md", "HANDOFF.md"] + sorted(
     os.path.join("docs", f) for f in os.listdir(os.path.join(ROOT, "docs")) if f.endswith(".md"))
-PATH_RE = re.compile(r"(?<![\w./-])((?:scripts|src|docs|lovable|supabase|\.github|public|data)/[\w./{},@*<>+-]*[\w}/*>])")
+PATH_RE = re.compile(r"(?<![\w./@-])((?:scripts|src|docs|lovable|supabase|\.github|public|data)/[\w./{},@*<>+-]*[\w}/*>])")
+PLACEHOLDER = re.compile(r"(^|/)(id|ids|kind|x|n|name|slug|code|stem|file|folder|BOOK|CODE|ID|KIND|COL\w*|partIdsuffix)(\.\w+)?(/|$)")
+OTHER_REPO = re.compile(r"\b(upstream|in the source|the source's|source repository|Lovable|clone|kkce-kg-poc)\b", re.I)
+NEW_BLOCK = re.compile(r"^\s{0,1}([-*+] |\d+\. |#|\||$)")
 NPM_RE = re.compile(r"npm run ([\w:.-]+)")
 DATED = re.compile(r"\b(20\d\d-\d\d-\d\d|\d{1,2} (Dec|Nov|Jan)\w* 20\d\d|\d\d:\d\d( UTC)?|release \d+|releases? \d+[–-]\d+)\b", re.I)
 
@@ -36,10 +44,10 @@ def expand(p):
 
 def exists(p):
     p = p.rstrip(".,;:)")
-    if any(c in p for c in "*<>") or "…" in p:
-        return True                                   # a pattern or a placeholder, not a path
+    if any(c in p for c in "*<>{}") or "…" in p or PLACEHOLDER.search(p) or ".tmp" in p or "_quarantine" in p:
+        return True                                   # a pattern, a placeholder or a working folder, not a path
     full = os.path.join(ROOT, p)
-    if os.path.exists(full):
+    if os.path.exists(full) or os.path.exists(os.path.join(ROOT, "lovable/overlay", p)):
         return True
     # "src/features/me/AccessGate" (no extension): accept a file with any extension
     d, base = os.path.split(full)
@@ -62,18 +70,30 @@ for doc in DOCS:
     if not os.path.exists(full):
         continue
     in_code = False
+    dated = False                                     # the list item or paragraph this line belongs to is dated
+    other = False                                     # … or speaks of another repository
+    lovable_doc = os.path.basename(doc).startswith("LOVABLE_")
     for i, line in enumerate(open(full, encoding="utf-8"), 1):
         if line.lstrip().startswith("```"):
             in_code = not in_code
+        if NEW_BLOCK.match(line):
+            dated = other = False
+        if DATED.search(line):
+            dated = True
+        if lovable_doc or OTHER_REPO.search(line):
+            other = True
         for m in PATH_RE.finditer(line):
+            if m.group(1).count("{") != m.group(1).count("}"):
+                continue                              # a brace list broken over two lines
             for p in expand(m.group(1)):
-                if not exists(p):
+                if not exists(p) and not other and not dated and not p.startswith("data/stage3"):
                     findings.append((doc, i, "path", f"{p} does not exist"))
         for m in NPM_RE.finditer(line):
-            if m.group(1) not in scripts:
+            if m.group(1) not in scripts and not lovable_doc:
                 findings.append((doc, i, "npm", f"npm run {m.group(1)}: package.json has no such script"))
-        if DATED.search(line):
+        if dated:
             continue
+        line = re.sub(r"`[^`]*`", "", line)           # quoted output ("`73 of 74 addresses passed`") is an example
         if n_addresses is not None and re.search(r"smoke|page test", line, re.I):
             for m in re.finditer(r"\b(\d{2,3}) addresses\b", line):
                 if int(m.group(1)) != n_addresses:

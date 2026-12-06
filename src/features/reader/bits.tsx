@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Check, Copy, FileJson, Minus, Plus } from "lucid
 import { cn } from "@/lib/cn";
 import { to } from "@/lib/refs";
 import { usePrefs } from "@/lib/store";
+import { useBackCloses } from "@/components/ui";
 import { useCopied } from "./lib";
 
 /** Hairline — diamond — hairline. */
@@ -148,6 +149,7 @@ export function MenuButton({ button, label, title, children, align = "start", cl
   panelClassName?: string;
 }) {
   const [open, setOpen] = useState(false);
+  useBackCloses(open, () => setOpen(false));          // on a phone, Back closes the panel instead of leaving the page (A13-04)
   const root = useRef<HTMLSpanElement>(null), trigger = useRef<HTMLButtonElement>(null), panel = useRef<HTMLDivElement>(null);
   const id = useId();
   const items = () => Array.from(panel.current?.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]") ?? []);

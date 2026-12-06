@@ -33,10 +33,22 @@ Step 1 (05:50–): re-check what the first builder left.
   hold at its place is no longer printed from the metadata; 0 letters concerned today, re-checked: identical).
 - Done: niceDate old vs new over all 2,300 distinct letter dates: 0 differences; 487 ms → 9.5 ms (Node).
 - Done: fresh build `dist` (05:52), served on 5304.
-- Running: page-level check of 369 letter pages (the 54 of the review, 132 whose parse changed, 120 random):
-  `br2/pagetext2.mjs` → `br2/sample_run2.log` (325 of 369 identical so far, 06:16).
-- Done (06:16): the behaviour flows are in the repository: `scripts/qa/flows/audit-letters-people.mjs` (10 flows,
-  one per finding; picked up by `scripts/qa/flows.mjs` by name). Next: run them on 5304, desktop and phone.
+- Done: page-level check of 369 letter pages in Chromium (the 54 of the review, 132 whose parse changed, 120 random):
+  369 of 369 hold their file's text character for character (white space aside), no console error
+  (`br2/pagetext2.mjs` → `br2/sample_run2.log`).
+- Done (06:12): the behaviour flows are in the repository: `scripts/qa/flows/audit-letters-people.mjs` (10 flows,
+  one per finding; picked up by `scripts/qa/flows.mjs` by name). On 5304: desktop 10 of 10 pass but one skipped
+  (`audit-people-asked`: the counts are not in the index yet), phone 8 of 8 pass (2 desktop-only skipped); with
+  `11.6-letters`. On the build before the fixes (5305) 7 of 8 fail, and the toolbar flow fails there on a phone.
+- Done: /letters old vs new build, 3 runs each alternating (load ≈ 80): 6,604 `toLocaleDateString` calls before the
+  list → 0 (44–326 cached `format` calls); longest task 4.0–6.1 s → 1.0–1.9 s; list usable 8.3–11.0 s → 5.0–6.6 s.
+- Done: at 375 and 1440 px in light, dark and sepia: stamp text 12/16/20 px (no 11 px); the airmail stripe holds
+  only the letters colour and its tint (no books colour); no year buttons in the calendar at 375 (28 at 1440, the
+  years with letters). The Year picker's button measured 42 px at 375 (the pill is 44 px, its border takes 2):
+  `max-sm:h-11` added to the button in `parts.tsx` (06:26).
+- Waiting: a fresh build of the tree (06:14–): the tree does not build at the moment because of other packages'
+  edits in progress (`src/features/search`, `src/features/me`: missing exports); a loop builds as soon as it can.
+- Running: headings of 201 long-addressee letters at 375 px (`br/h1all.mjs`).
 - Judged the first builder's change to the closing (`closingStart` in `letterText.ts`): sound. In 69 letters the file's
   `closing_signature` begins mid-sentence ("… engaged | in the service of the Lord. …") and the old page set the rest
   of the letter in the italic sign-off; now no sentence is cut. The 37 closings that differ from the file's mark are

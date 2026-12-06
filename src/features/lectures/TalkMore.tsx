@@ -5,7 +5,7 @@ import { Sheet, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { ConstellationLink } from "@/features/letters/parts";
-import { catLabel, fmtDate, to } from "@/lib/refs";
+import { catLabel, to } from "@/lib/refs";
 import { talkKindColor } from "./lib";
 import { QUESTIONS_ANCHOR, useTalkQuestions } from "./TalkQuestions";
 

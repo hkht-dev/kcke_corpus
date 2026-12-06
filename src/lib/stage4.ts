@@ -122,6 +122,10 @@ export interface S4Collection {
   parts: { expected: number; found: number; distinctExpected: number; distinctFound: number };
   stage4Files: number; stage4Bytes: number;
   orphans: number; unexpected: number; unreadable: number; quarantined: number; empty: number; aliases: number; explicitNames: number; structureIssues: number;
+  /** `empty` counts stage 4 FILES (a stray copy beside a counted file included); `emptyParts` the counted parts (segments, chunks …) whose file is empty */
+  emptyParts?: number;
+  /** stage 3 files (texts) carrying each flag — what a "?fl=" list shows (files shared by alias twins count once as files, twice as texts) */
+  flagged?: Partial<Record<S4FlagName, number>>;
   counts: S4Counts;
   versions: Record<string, number>; prompts: Record<string, number>; models: Record<string, number>; efforts: Record<string, number>; modelSelfReports: number;
   review: S4Review; dates: S4Dates; groups: S4GroupSet[]; notes: string[];
@@ -137,7 +141,7 @@ export interface S4Summary {
   totals: {
     stage3Files: number; complete: number; partial: number; none: number; excluded: number;
     partsExpected: number; partsFound: number; stage4Files: number; stage4Bytes: number;
-    counts: S4Counts; empty: number; unreadable: number; orphans: number; unexpected: number; quarantined: number; aliases: number;
+    counts: S4Counts; empty: number; emptyParts?: number; unreadable: number; orphans: number; unexpected: number; quarantined: number; aliases: number;
   };
   order: S4CollectionKey[];
   collections: Record<S4CollectionKey, S4Collection>;
@@ -188,7 +192,8 @@ export interface S4DetailItem {
   folder?: string;                      // lectures: stage 3 folder
   book?: string; split?: [part: number, of: number];   // prose: book code; chapter split into several stage 3 files
   plan?: string; dup?: string;          // songs: upstream extraction plan; duplicate of song id
-  t?: string; d?: string;               // title (lecture title, letter recipient, chapter title, song title) and ISO date (lectures, letters)
+  t?: string; d?: string;               // title (lecture title, letter recipient, chapter title — else its section, song title) and ISO date (lectures, letters)
+  e?: number;                           // verses: the last verse of a file that holds several (SB_5_16_13 holds 13–14)
   rel: string;                          // stage 3 mirror path, relative to CORPUS_BASE
 }
 export interface S4DetailShard {
@@ -210,7 +215,9 @@ export interface S4Orphans {
   unexpected: { folder: string; file: string; bytes: number; part: string; stage3: string[]; note: string }[];
   unreadable: { folder: string; file: string; bytes: number; error: string }[];
   quarantined: {
-    source: string; path: string;
+    /** "record": the sync's record of the folder (data/stage4_quarantine.json) · "folder": read from the folder itself ·
+     *  "not available" — older indexes: "stage4", "fallback", "carried over …". `carried`: copied from an earlier build. */
+    source: string; path: string; commit?: string; carried?: boolean;
     files: { file: string; batch: string; bytes: number; part: string; collection: S4CollectionKey | null; reason: string; stage3: string[] }[];
     notes: { file: string; batch: string; text: string }[];
   };
@@ -370,7 +377,8 @@ export interface S4Item {
   lectureFolder: string | null; // lectures: stage 3 folder (BG_v2 …)
   split: [number, number] | null;
   plan: string | null; duplicateOf: string | null;   // songs
-  title: string | null;         // lecture title / letter recipient / chapter title / song title (verses: build with verseLabel)
+  title: string | null;         // lecture title / letter recipient / chapter title (else its section) / song title (verses: build with verseLabel)
+  end: number | null;           // verses: last verse of a file that holds several
   date: string | null;          // ISO date of the talk or letter (may end in -00 when the day or month is unknown)
 }
 
@@ -425,7 +433,7 @@ export function s4DecodeItem(shard: S4DetailShard, id: string): S4Item | null {
     kgId: kind !== "s" && present > 0 ? it.same ?? id : null,
     verdicts, worstVerdict: worst, versions: [...versions], models: [...models], firstDate, lastDate, empty, irregular,
     book: it.book ?? null, lectureFolder: it.folder ?? null, split: it.split ?? null, plan: it.plan ?? null, duplicateOf: it.dup ?? null,
-    title: it.t ?? null, date: it.d ?? null,
+    title: it.t ?? null, date: it.d ?? null, end: it.e ?? null,
   };
 }
 
@@ -520,13 +528,16 @@ export function useStage4Status(kind?: S4Kind | null, id?: string | null, enable
 
 /* ───────────────────────────── formatting ───────────────────────────── */
 
-/** File size in the 1024-based units the rest of the site uses (source browser): 5,958,145,407 bytes reads "5.55 GB". */
+/**
+ * File size in decimal units (kB, MB, GB = 1,000ⁿ bytes), as `ls -l --si`, GitHub and the hand-over notes count them:
+ * 5,964,768,577 bytes read "5.96 GB" (audit A6a-14). Number and unit never part at a line break.
+ */
 export function s4Bytes(n: number | null | undefined): string {
-  const v = n ?? 0, sp = "\u00a0";   // number and unit never part at a line break
-  if (v < 1024) return `${v}${sp}B`;
-  if (v < 1024 * 1024) return `${(v / 1024).toFixed(v < 10 * 1024 ? 1 : 0)}${sp}KB`;
-  if (v < 1024 ** 3) return `${(v / 1024 / 1024).toFixed(v < 10 * 1024 * 1024 ? 2 : 1)}${sp}MB`;
-  return `${(v / 1024 ** 3).toFixed(2)}${sp}GB`;
+  const v = n ?? 0, sp = "\u00a0";
+  if (v < 1000) return `${v}${sp}B`;
+  if (v < 999_500) return `${(v / 1e3).toFixed(v < 9_950 ? 1 : 0)}${sp}kB`;
+  if (v < 999_950_000) return `${(v / 1e6).toFixed(v < 9_995_000 ? 2 : 1)}${sp}MB`;
+  return `${(v / 1e9).toFixed(2)}${sp}GB`;
 }
 /** Share as a percentage, rounded to one decimal, that never rounds a gap away: 99.96 % reads "99.9%", only a true 100 % reads "100%". */
 export function s4Pct(part: number, whole: number): string {

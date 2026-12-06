@@ -7,7 +7,7 @@ import { useDays, useLectureMap, useLetter, useLetters } from "@/lib/data";
 import { catLabel, rawPath, to, verseLabel } from "@/lib/refs";
 import type { LetterStub, RawLetter } from "@/lib/types";
 import { cn } from "@/lib/cn";
-import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { ErrorState, Loading, NotFoundState, Page, PageHeader, isNotFound, nf } from "@/components/ui";
 import { Inline, VerseRef } from "@/components/RichText";
 import { AuthorityBadge } from "@/components/AuthorityBadge";
 import { BookmarkButton } from "@/components/BookmarkButton";
@@ -124,9 +124,12 @@ export default function LetterPage() {
   if (letter.error && !stub && !index.data && !index.isError) return holding;      // is it in the index at all?
   if (!raw && !letter.error) return holding;
   if (letter.error && !stub) {
+    const crumbs = [{ label: "Letters", to: to.letters() }, { label: id }];
+    // an id that matches no letter: the one "not found" answer; a request that failed: said so, with "Try again" (A9a-12, A9a-15)
+    if (isNotFound(letter.error)) return <Page><NotFoundState thing="Letter" id={id} crumbs={crumbs} back={{ label: "All letters", to: to.letters() }} /></Page>;
     return (
       <Page>
-        <PageHeader crumbs={[{ label: "Letters", to: to.letters() }, { label: id }]} title="Letter not found" />
+        <PageHeader crumbs={crumbs} title="The letter could not be loaded" />
         <ErrorState error={letter.error} />
         <Link to={to.letters()} className="mt-6 inline-flex items-center gap-2 text-accent hover:underline"><ArrowLeft className="size-4" />Back to all letters</Link>
       </Page>

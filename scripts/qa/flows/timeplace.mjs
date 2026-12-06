@@ -181,6 +181,25 @@ export default [
     },
   },
   {
+    id: "3.5-day-edges", rows: ["3.5"], title: "A day in the life at its edges: an impossible date says so; the day after 14 November 1977 is not shown as a day of his life",
+    async run(t) {
+      const { page } = t;
+      const DAY = "src/features/timeplace/DayPage.tsx";
+      t.step("open /day/1970-02-30");
+      await t.go("/day/1970-02-30", { wait: "main" });
+      const bad = await until(async () => { const s = (await page.locator("main").innerText()).replace(/\s+/g, " "); return /is not a date/.test(s) ? s : null; }, "““1970-02-30” is not a date”", { timeout: 15_000 });
+      t.expect(await page.locator('main a[href="/today"]').count() > 0, "a way on from the impossible date (On this day)", bad.slice(0, 120), DAY);
+      const days = t.index("public/index/days.json") ?? {};
+      const after = "1977-11-15", rec = days[after];
+      await t.go(`/day/${after}`, { wait: "main h1" });
+      const lede = await until(async () => { const s = (await page.locator("main").innerText()).replace(/\s+/g, " "); return /disappearance/.test(s) ? s : null; }, `the page of ${after} to name the disappearance on 14 November 1977`, { timeout: 15_000 });
+      t.expect(/14 November 1977/.test(lede), "the day of disappearance, 14 November 1977, named and linked", lede.slice(0, 200), DAY);
+      t.expect(await page.locator('main a[href="/day/1977-11-14"]').count() > 0, "a link to /day/1977-11-14", "none", DAY);
+      // what the source dates to that day is still listed, as files of the collection — never as his own day
+      t.expect(rec ? /dated this day/.test(lede) : /No record of this collection is dated to it/.test(lede), rec ? `the records dated ${after} (days.json) said to be dated after the disappearance` : `no record dated ${after} (days.json)`, lede.slice(0, 200), DAY);
+    },
+  },
+  {
     id: "3.6-today", rows: ["3.6", "11.8"], title: "On this day: the home block and /today count what the day index holds; next day and back; a year opens its day",
     async run(t) {
       const { page } = t;

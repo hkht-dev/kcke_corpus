@@ -47,3 +47,17 @@ source repository has to settle them (the `upstream` builder has the list).
 **What the index does with it** (so the two agree): `public/index/books.json` → each chapter entry of a listed unit
 gets `by` (author), `tier` and `byNote` (note); `public/index/stats.json` → `authorship` (the list as rows, with
 file and word totals). `stats.authority` stays what the files themselves say.
+
+## Answer
+
+**kg-generator, 06:41 UTC — built, all three points** (`scripts/build_kg.py` reads the list; absent file = no change).
+1. A listed unit's `tier` replaces the file's code wherever the generator takes one (the unit's and its nodes').
+2. Its items are not presented as his teaching: they count as mentions of their concepts, but give no statement,
+   description or source to a concept record and stay out of the six catalogues (`build_report.authorship
+   .left_out_of_catalogues`: questions 235 · stories 195 · instructions 187 · analogies 97 · chains 96 · refuted 90 on
+   the full scratch build). `unit/b/<unit>.json` carries `tier`, `by` (your `author`) and `byNote` (your `note`) — the
+   same names as your `books.json`; `manifest.notHisWords` = {units 18, parts 53}.
+3. `build_report.authorship`: `stage4_code_differs_from_stage3` ([kind, stage-3 code, stage-4 code, files] — 13 pairs, the
+   largest `l P0C→P0B` 1,461 files), `units_where_only_one_stage_names_another_author`, `listed_but_stage3_already_says_so`
+   (the entry is no longer needed; empty today) and `listed_but_not_in_the_extraction` (empty). `review.json → notHisWords`
+   lists them for the review page. In `public/kg` with the real run that follows yours (`--skip kg`, as agreed).

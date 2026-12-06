@@ -10,7 +10,7 @@
    interface inside them — a section's label (class "label"), the copy-link buttons of a paragraph ("no-print") —
    is not text.
 
-   The file's side is read as scripts/qa/fidelity/lib.mjs states (link code → its label, emphasis marks are not words,
+   The file's side is read as scripts/qa/fidelity/_lib.mjs states (link code → its label, emphasis marks are not words,
    white space is layout). In the word-for-word and the translation every asterisk is a mark of emphasis (that is the
    convention of these fields; a mark whose partner is missing in the file emphasises nothing and is not printed); in a
    purport an asterisk without a partner in its line is a character — the footnote marks of the Śrīmad-Bhāgavatam
@@ -19,11 +19,12 @@
 
      node scripts/qa/fidelity/verses.mjs [--only=BG_2_13,SB_1_01_001] [--limit=N] [--out=report.json] [--show=N]
 
-   One summary line; exit code 1 on any difference that is not a known fault of the source (scripts/qa/fidelity/known.json). */
+   One summary line, printed last; exit code 1 on any difference that is not a known fault of the source
+   (scripts/qa/fidelity/known.json), 2 when the check could not run. The release runs it (stage "fidelity"). */
 import path from "node:path";
-import { REACT_EXPORTS, Report, STAGE3, appModule, cli, find, findAll, hasClass, invisible, jsonFiles, parseHtml, readJSON, readPage, readSource, stemOf, textOf } from "./lib.mjs";
+import { REACT_EXPORTS, Report, STAGE3, appModule, cli, find, findAll, hasClass, invisible, jsonFiles, parseHtml, readJSON, readPage, readSource, stemOf, textOf } from "./_lib.mjs";
 
-const opts = cli();
+const opts = cli("verses");
 const report = new Report("verses", opts);
 const app = await appModule("verses", `${REACT_EXPORTS}
 export { VerseLayers } from "@/features/reader/VerseLayers";

@@ -681,7 +681,8 @@ def main():
     try:
         rows_ = json.load(open(os.path.join(a.out, "concepts", "search.json"), encoding="utf-8"))
         low, rest = {}, {}
-        for cid, _lab, _typ, n in rows_:
+        for row_ in rows_:                                    # [id, label, type, n, otherNames?]
+            cid, n = row_[0], row_[3]
             low.setdefault(cid.lower(), []).append((n, cid))
             rest.setdefault(cid.partition("_")[2].lower(), []).append((n, cid))
         case_tw = sorted((sorted(v, reverse=True) for v in low.values() if len(v) > 1), key=lambda v: -v[1][0])
@@ -692,6 +693,12 @@ def main():
         w("  `Concept_SriCaitanyaMahaprabhu` / `Concept_LordCaitanya`). All of them are separate records here; nothing is merged by guesswork.")
     except Exception:
         pass
+    sn, mg = R.get("same_name") or {}, R.get("merges") or {}
+    if sn:
+        w("  Each record names the others that carry the same name (`same`: %s records under %s names), so a page can say \"also recorded" % (nf(sn.get("records", 0)), nf(sn.get("names", 0))))
+        w("  as\". Records are merged only by a reviewed decision: `scripts/overrides/concept_merges.json` (a group counts once a person has")
+        w("  filled in `approved`; `scripts/kg/merge_candidates.py` proposes groups), and an old id then answers through")
+        w("  `concepts/redirects.json` — this build: %s ids merged, %s redirects." % (nf(mg.get("reviewed_table_entries", 0)), nf(mg.get("redirects", 0))))
     w("- **Review load**: " + ", ".join("%s %s" % (k, nf(v)) for k, v in RV["confidence"]) + " claims per confidence bucket.")
     w("")
     raw_census(w)

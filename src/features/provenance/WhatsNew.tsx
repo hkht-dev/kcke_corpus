@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { CircleAlert, GitCommitHorizontal, Minus, Pencil, Plus } from "lucide-react";
+import { GitCommitHorizontal, Minus, Pencil, Plus } from "lucide-react";
 import { useChangelog, useManifest } from "@/lib/data";
 import { fmtDate, to } from "@/lib/refs";
 import { S4_KIND, S4_ORDER, s4Folder, s4Suffix, s4To, useStage4Summary, type S4Kind } from "@/lib/stage4";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { Empty, ErrorState, Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import type { SyncEntry } from "@/lib/types";
 import { renderedRoute } from "./SourceBrowser";
 import { Fig, useBuildState, useChangelogStage4, useKgSource } from "./figures";
+import { NeedsALook, type GuardedEntry } from "./syncGuard";
 
 const TOP = ["verses", "lectures", "letters", "other_texts", "songs"];
 /** Sample paths may carry a repo prefix; keep the part relative to corpus/stage3. */
@@ -22,11 +22,8 @@ const day = (iso: string | undefined | null) => (iso ? iso.slice(0, 10) : null);
 const time = (iso: string | undefined | null) => { if (!iso) return ""; const d = new Date(iso); return Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"; };
 const ms = (iso: string | undefined | null) => { const t = iso ? Date.parse(iso) : NaN; return Number.isNaN(t) ? null : t; };
 
-/** What a sync of either mirror records (index/changelog.json, index/changelog_stage4.json — scripts/changelog.py).
- *  `byFolder` and `unexpected` are written from the sync of 6 December 2026 on; older entries have only the counts and
- *  the first 20 paths of each kind. */
-interface Unexpected { kind: string; n: number; say: string; stop?: boolean; samples?: string[] }
-type Entry = SyncEntry & { byFolder?: Record<string, { added?: number; changed?: number; removed?: number }>; unexpected?: Unexpected[] };
+/** What a sync of either mirror records (index/changelog.json, index/changelog_stage4.json — scripts/changelog.py). */
+type Entry = GuardedEntry;
 type Mirror = "texts" | "knowledge";
 interface Row { e: Entry; mirror: Mirror }
 
@@ -132,21 +129,6 @@ function Samples({ e, mirror, kind }: { e: Entry; mirror: Mirror; kind: (typeof 
   );
 }
 
-/** What a sync did that a sync is not expected to do (scripts/changelog.py classify(): texts removed, a verse changed, a
- *  file outside the known folders or with a name the folder does not use) — review idea A6a-34. */
-function NeedsALook({ items }: { items: Unexpected[] }) {
-  return (
-    <div role="note" className="mt-4 rounded-xl border border-warn/40 bg-warn/10 p-3 text-sm">
-      <div className="flex items-center gap-2 font-medium text-ink"><CircleAlert aria-hidden className="size-4 text-warn" />Needs a look</div>
-      <ul className="mt-1.5 list-disc space-y-1 pl-5 text-muted">
-        {items.map((u, i) => (
-          <li key={i}>{u.say}{u.samples?.length ? <> — e.g. <code className="break-all font-mono text-xs text-ink" data-id="">{u.samples[0]}</code></> : null}{u.stop ? <span className="font-medium text-danger"> A release waits until this is acknowledged.</span> : null}</li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 const SEEN_KEY = "vani-whats-new-seen";
 /** The newest sync this reader has already seen on this device (kept like the reading history: on the device only). */
 function useSeen(latest: string | null) {
@@ -238,9 +220,9 @@ export default function WhatsNew() {
       {(lastText || lastKg || manifest) && (
         <div className="mb-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat label="Texts synced" value={<span className="text-2xl" data-fig-text="texts.syncedAt" data-value={lastText?.syncedAt ?? manifest?.generatedAt}>{fmtDate(day(lastText?.syncedAt ?? manifest?.generatedAt))}</span>}
-            sub={<>{lastText ? `${time(lastText.syncedAt)} · ` : ""}{commit ? <>commit <code className="font-mono" data-fig-text="texts.commit" data-value={commit}>{commit.slice(0, 7)}</code></> : "commit not recorded"}</>} />
+            sub={<>{lastText ? <><span data-fig-text="texts.syncedAt.time" data-value={lastText.syncedAt}>{time(lastText.syncedAt)}</span> · </> : ""}{commit ? <>commit <code className="font-mono" data-fig-text="texts.commit" data-value={commit}>{commit.slice(0, 7)}</code></> : "commit not recorded"}</>} />
           <Stat label="Knowledge files synced" value={lastKg ? <span className="text-2xl" data-fig-text="knowledge.syncedAt" data-value={lastKg.syncedAt}>{fmtDate(day(lastKg.syncedAt))}</span> : <span className="text-2xl">—</span>}
-            sub={lastKg ? <>{time(lastKg.syncedAt)} · commit <code className="font-mono" data-fig-text="knowledge.commit" data-value={lastKg.commit}>{lastKg.commit.slice(0, 7)}</code></> : log4.isLoading ? "…" : "no sync recorded"} />
+            sub={lastKg ? <><span data-fig-text="knowledge.syncedAt.time" data-value={lastKg.syncedAt}>{time(lastKg.syncedAt)}</span> · commit <code className="font-mono" data-fig-text="knowledge.commit" data-value={lastKg.commit}>{lastKg.commit.slice(0, 7)}</code></> : log4.isLoading ? "…" : "no sync recorded"} />
           <Stat label="Source files" value={<Fig k="texts.total" v={lastText?.total ?? manifest?.counts.files} />} sub={<Link to={to.source()} className="hover:text-accent touch-target">Browse the source files →</Link>} />
           <Stat label="Knowledge files" value={<Fig k="knowledge.total" v={lastKg?.total} />} sub={<Link to={s4To.dashboard()} className="hover:text-accent touch-target">Extraction coverage →</Link>} />
         </div>
@@ -250,7 +232,7 @@ export default function WhatsNew() {
         : log.isError && !noLog ? <ErrorState error={log.error} />
         : rows.length === 0 ? (
           <div className="card"><Empty>
-            No sync has been recorded yet.{manifest ? <> The indexes were last generated on {fmtDate(day(manifest.generatedAt))} from <Fig k="counts.files" v={manifest.counts.files} /> source files.</> : null}
+            No sync has been recorded yet.{manifest ? <> The indexes were last generated on <span data-fig-text="index.generatedAt" data-value={day(manifest.generatedAt) ?? ""}>{fmtDate(day(manifest.generatedAt))}</span> from <Fig k="counts.files" v={manifest.counts.files} /> source files.</> : null}
             {" "}<Link to={to.source()} className="text-accent underline">Browse the source files</Link>.
           </Empty></div>
         )
@@ -264,14 +246,14 @@ export default function WhatsNew() {
                 return (
                   <li key={`${mirror}-${e.syncedAt}-${e.commit}`} className="relative pb-8 pl-6 sm:pl-8">
                     <span aria-hidden className={cn("absolute -left-[9px] top-1.5 grid size-[18px] place-items-center rounded-full border-2 border-bg", i === 0 ? "bg-accent" : "bg-line")} />
-                    <article className="card p-5 sm:p-6">
+                    <article className="card p-5 sm:p-6" data-entry={`${mirror}:${e.syncedAt}`}>
                       <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                         <h3 className="h-card">
                           <span data-fig-text="entry.syncedAt" data-value={e.syncedAt}>{fmtDate(day(e.syncedAt))}</span>
                           {i === 0 && <span className="ml-3 rounded-full bg-accent-soft px-2.5 py-0.5 align-middle font-sans text-xs font-medium text-accent">Latest</span>}
                           {fresh && <span className="ml-2 rounded-full bg-success/12 px-2.5 py-0.5 align-middle font-sans text-xs font-medium text-success">New since your last visit</span>}
                         </h3>
-                        <span className="text-xs tabular-nums text-faint" data-id="">{time(e.syncedAt)}</span>
+                        <span className="text-xs tabular-nums text-faint" data-fig-text="entry.syncedAt.time" data-value={e.syncedAt}>{time(e.syncedAt)}</span>
                       </header>
                       <p className={cn("mt-1 text-xs font-semibold uppercase tracking-wide", mirror === "texts" ? "text-muted" : "text-accent")}>{mirror === "texts" ? "Source texts" : "Knowledge files"}</p>
                       {mirror === "knowledge" && <KgNotice compact className="mt-2 w-fit" />}

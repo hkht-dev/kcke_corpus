@@ -19,11 +19,15 @@ visualisation. Every defect removed and every rough edge polished is visible to 
    file outside your area, make the smallest possible change and list it in your hand-back.
 3. `src/` must type-check at every step: write an export before the import that needs it; run
    `npx tsc --noEmit -p .` (≈5 s) after every multi-file change. Releases are made from whatever the tree holds at a
-   moment when it type-checks — a broken tree blocks every release.
+   moment when it type-checks — a broken tree blocks every release. When many builders work at once the coordinator
+   may run one shared check (`scripts/ops/tsc_loop.sh`); read its latest result with
+   `LOCK_DIR=<the coordinator's lock folder> bash scripts/ops/tsc_status.sh <your folder>`.
 4. Builders do NOT run git commands that write (no add/commit/push/stash/checkout/reset). The coordinator commits
    (`scripts/ops/savepoint.sh`) and releases (`scripts/ops/wait_and_release.sh`, `docs/RELEASING.md`).
 5. Do NOT start `vite dev` servers (file-watcher limits). Test on a production build:
-   `BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build --outDir <your scratch>/dist --emptyOutDir` (≈3 s), then
+   `BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build --outDir <your scratch>/dist --emptyOutDir` (≈3 s; Vite 8 allows
+   one build of this project at a time and otherwise stops with "Found another Vite build process" — a build into
+   your own scratch folder may add `--bypass-lock`), then
    `node scripts/qa/serve.mjs --dist <your scratch>/dist --port <your port>` (serves public/ and data/stage4 next to
    the build, SPA fallback) and drive it with Playwright (`require('playwright')`; `chromium.launch()`; never install
    Playwright). Kill your own server when done; never kill a process you did not start.
@@ -138,7 +142,8 @@ Already wired for you (do not edit App.tsx / Layout.tsx unless they are in your 
 - `src/lib/store.ts` now has the global time lens: `useTimeLens()` → `{from, to, setLens, clearLens}` and `inLens(date, lens)`.
 - Stable exports other features will import later: `EmbedButton` (features/embed/EmbedButton.tsx, props `{kind,id,className?}`),
   `RelatedVerses` (features/network/RelatedVerses.tsx, props `{id,className?}`).
-- The browser tab title is set automatically from the page's `<h1>`; do not set document.title yourself.
+- The browser tab title is set automatically (`src/features/shell/title.ts`: the page's name in the site menu, else
+  its `main h1` with what places it); a page that needs another title calls `usePageTitle(…)` from that file.
 - Generated index files may or may not exist yet when you start (check `ls public/index`). The full-text index is at
   `public/pagefind/`.
 - The machine has 4 cores shared by ~20 builders: avoid long CPU-heavy loops; never run the full `vite build`.
@@ -159,4 +164,6 @@ Already wired for you (do not edit App.tsx / Layout.tsx unless they are in your 
   `kcke_song_extraction_ready_v1.0`: `song_profile{title,title_hi,author_as_found,author_id,book_memberships[],source_url_en}`,
   `full_chapter_text` with "Stanza N / Lyric: / Translation:" blocks, `stanza_index[]`, authority profiles — translations are
   by an unnamed translator, authority S5 "reference only"). Feature folder `src/features/songs/`.
-- Stage-4 raw files live OUTSIDE this repo at `/tmp/claude-0/s/770239987828/scratchpad/poc-main/data/stage4/` (read-only).
+- Stage-4 raw files are mirrored inside this repository at `data/stage4/` (read-only, like stage 3; served at
+  `/corpus/stage4/…`, helpers in `src/lib/stage4.ts`). An earlier wave named a temporary copy in a session's scratch
+  folder here; use the mirror instead.

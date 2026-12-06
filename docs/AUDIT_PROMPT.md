@@ -47,7 +47,9 @@ workflow / multi-agent orchestration for it), then merge their findings yourself
   `playwright install` there); Python 3 with numpy; Bun only if you rehearse the Lovable build.
 - Build and serve the app the way the builders do (no lock and no sign-in in this plain build, so every screen is
   visible): `BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build --outDir <scratch>/dist --emptyOutDir`, then
-  `node scripts/qa/serve.mjs --dist <scratch>/dist --port <port>` (one port per agent). Never use `vite dev`.
+  `node scripts/qa/serve.mjs --dist <scratch>/dist --port <port>` (one port per agent). Never use `vite dev`. Vite 8
+  runs one build of a project at a time and otherwise stops with "Found another Vite build process": agents that build
+  at once, each into its own scratch folder, add `--bypass-lock`.
 - Existing tests you can reuse: `node scripts/qa/smoke.mjs --base <url> [--mobile] [--themes dark,light,sepia]`
   (every address), `node scripts/qa/flows.mjs --base <url> [--mobile]` (the click-through tests; `--list` prints
   each one with the tracker row it covers), `scripts/qa/phone_overflow.cjs`, `scripts/qa/liveprobe.cjs` (the live
@@ -100,7 +102,9 @@ plus one short paragraph of what it could not check and why.
    senior devotees can approve or correct AI-extracted items; an "ask" box that answers only with Śrīla Prabhupāda's
    own passages; search by meaning and hybrid search; songs in the knowledge layer; audio, if recordings come;
    other languages; reading plans and continuity across devices; roles (administrator, reviewer, reader);
-   data hosting beyond Git (6 GB today) and the content lock on GitHub; per-page titles from the server; continuous
+   data hosting beyond Git (6 GB today) and the content lock on GitHub; per-page titles from the server (only for a
+   library that has been opened: on the locked site a head rendered by the server would tell a visitor who is not let
+   in what the page holds — owner's decision of 6 Dec 2026, `CLAUDE.md` rule 3); continuous
    tests on every push; monitoring and backups; performance budgets; privacy-respecting usage figures.
 4. In chat: the summary, the ten most important findings, and the five upgrades you would do first.
 

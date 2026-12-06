@@ -168,7 +168,7 @@ function FileRows({ items, dir }: { items: FileEntry[]; dir: string }) {
               {/* the whole row opens the file (R12: a 48–64 px target); "Read" lies above it */}
               <div className="relative flex h-full items-center gap-3 border-b border-line/60 px-4 hover:bg-raised/60">
                 <FileJson aria-hidden className="size-4 shrink-0 text-faint" />
-                <Link to={to.source(p)} title={x.name}
+                <Link to={to.source(p)} title={x.name} data-id=""
                   className="min-w-0 flex-1 font-mono text-sm text-ink after:absolute after:inset-0 after:content-[''] hover:text-accent sm:truncate max-sm:line-clamp-2 max-sm:break-all max-sm:leading-5">
                   {x.name}
                 </Link>
@@ -208,7 +208,7 @@ function DirView({ dir }: { dir: string }) {
   if (missing) return <NotInMirror path={dir} why="The mirror has no folder of that name." />;
   return (
     <Page>
-      <PageHeader crumbs={crumbsFor(dir)} eyebrow="Provenance" title={dir ? dir.split("/").pop() : "Source files"}
+      <PageHeader crumbs={crumbsFor(dir)} eyebrow="Provenance" title={dir ? <span data-id="">{dir.split("/").pop()}</span> : "Source files"}
         lede={dir ? (DIR_LABEL[dir.split("/").pop()!] ?? undefined)
           : "The untouched stage-3 mirror, exactly as synced. Every page of this site is rendered from these JSON files — browse them, verify their checksums, download the originals."}
         actions={<CopyButton text={`corpus/stage3/${dir}`} className={btn}>Copy path</CopyButton>} />
@@ -218,7 +218,7 @@ function DirView({ dir }: { dir: string }) {
         : list.isError ? (
           <div className="space-y-4">
             <ErrorState error={list.error} />
-            <p className="text-sm text-muted">The directory listing for this folder is not available. If you know a file’s path you can still open it directly, e.g. <Link className="text-accent underline" to={to.source("letters/LTR_19730109_MR_ROBERT_KEENE_001.json")}>letters/LTR_19730109_MR_ROBERT_KEENE_001.json</Link>.</p>
+            <p className="text-sm text-muted">The directory listing for this folder is not available. If you know a file’s path you can still open it directly, e.g. <Link className="text-accent underline" to={to.source("letters/LTR_19730109_MR_ROBERT_KEENE_001.json")} data-id="">letters/LTR_19730109_MR_ROBERT_KEENE_001.json</Link>.</p>
           </div>
         ) : (
           <>
@@ -235,7 +235,7 @@ function DirView({ dir }: { dir: string }) {
                     <Link to={to.source(join(d.name))} className="card group flex h-full items-start gap-3 p-4 transition-colors hover:border-accent/60">
                       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><Folder aria-hidden className="size-5" /></span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-mono text-sm text-ink group-hover:text-accent">{d.name}/</span>
+                        <span className="block truncate font-mono text-sm text-ink group-hover:text-accent" data-id="">{d.name}/</span>
                         {DIR_LABEL[d.name] && <span className="mt-0.5 block text-xs text-muted">{DIR_LABEL[d.name]}</span>}
                         {(d.count != null || d.size != null) && <span className="mt-1 block text-xs text-faint">{d.count != null ? <><Fig k={`tree.${join(d.name)}.files`} v={d.count} /> files</> : ""}{d.count != null && d.size != null ? " · " : ""}{d.size != null ? <span className="tabular-nums" data-id="">{fmtBytes(d.size)}</span> : ""}</span>}
                       </span>
@@ -350,7 +350,7 @@ function FileView({ path }: { path: string }) {
 
   return (
     <Page>
-      <PageHeader crumbs={crumbsFor(path)} eyebrow="Source file · shown unaltered" title={<span className="break-all font-mono text-2xl sm:text-3xl">{name}</span>} />
+      <PageHeader crumbs={crumbsFor(path)} eyebrow="Source file · shown unaltered" title={<span className="break-all font-mono text-2xl sm:text-3xl" data-id="">{name}</span>} />
 
       {/* one row of actions (R12 — finding A6a-38): the rendered page first; on a phone the lesser actions show their
           icon only, and "Containing folder" is left to the breadcrumb */}
@@ -368,8 +368,8 @@ function FileView({ path }: { path: string }) {
         : (
           <>
             <dl className="card mt-5 grid grid-cols-1 gap-x-6 gap-y-4 p-5 sm:grid-cols-[auto_auto_minmax(0,1fr)]">
-              <div><dt className="label">Size</dt><dd className="mt-1 font-display text-xl tabular-nums" data-id="">{fmtBytes(d.bytes)}<span className="ml-2 font-sans text-xs text-faint">{nf(d.bytes)} bytes</span></dd></div>
-              <div><dt className="label">{Array.isArray(d.json) ? "Items" : "Top-level keys"}</dt><dd className="mt-1 font-display text-xl tabular-nums" data-id="">{topKeys != null ? nf(topKeys) : "—"}</dd></div>
+              <div><dt className="label">Size</dt><dd className="mt-1 font-display text-xl tabular-nums" data-fig-text="file.bytes" data-value={d.bytes}>{fmtBytes(d.bytes)}<span className="ml-2 font-sans text-xs text-faint">{nf(d.bytes)} bytes</span></dd></div>
+              <div><dt className="label">{Array.isArray(d.json) ? "Items" : "Top-level keys"}</dt><dd className="mt-1 font-display text-xl tabular-nums" data-fig-text="file.keys" data-value={topKeys ?? ""}>{topKeys != null ? nf(topKeys) : "—"}</dd></div>
               <div className="min-w-0">
                 <dt className="label flex items-center gap-1.5"><ShieldCheck className="size-3.5 text-success" />SHA-256 · computed in your browser</dt>
                 <dd className="mt-1 flex flex-wrap items-center gap-2">
@@ -405,7 +405,7 @@ function FileView({ path }: { path: string }) {
                     <>
                       {d.parseError && <p className="mb-3 text-sm text-danger">This file is not valid JSON ({d.parseError}); showing the raw text.</p>}
                       <pre tabIndex={0} role="region" aria-label="Raw text of the file" className="scrollbar-thin max-h-[75vh] overflow-auto whitespace-pre-wrap break-words font-mono text-[13px] leading-6 text-ink" data-id="">{rawAll ? d.text : d.text.slice(0, RAW_CLIP)}</pre>
-                      {!rawAll && d.text.length > RAW_CLIP && <button type="button" className={cn(btn, "mt-3")} onClick={() => setRawAll(true)}>Show the remaining {nf(d.text.length - RAW_CLIP)} characters</button>}
+                      {!rawAll && d.text.length > RAW_CLIP && <button type="button" className={cn(btn, "mt-3")} onClick={() => setRawAll(true)}>Show the remaining <span data-fig-text="file.remainingChars" data-value={d.text.length - RAW_CLIP}>{nf(d.text.length - RAW_CLIP)}</span> characters</button>}
                     </>
                   )}
               </TabPanel>

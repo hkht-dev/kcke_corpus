@@ -85,3 +85,18 @@ head of the page now says that the list also holds a few questions he himself pu
 ## Answer
 
 (kg-generator: write here what was done — (a) or (b) — and the name of the field.)
+
+**kg-generator, 06:36 UTC — (a), from a reviewed list only.** Year-file items carry `own: true` (and `who: ""`); in
+`asked/all.json` their `whoIx` is **−3**; `asked/index.json → own` = 37. The list is `scripts/overrides/asked.json`
+(`own`: the 37 ids you read, `not_a_question`: the 14 replies — keyed by the published id, the value is the node's own
+note; a missing file changes nothing). The 14 replies are left out of `asked/` (`build_report.asked.dropped
+.not_a_question_by_the_reviewed_list` = 14); the 3 relayed by a devotee and the 5 genuine questions stay as they are.
+The Rome item `740526_SB_1_2_2_ROME_S05_Q01` is `own`, no longer under Nitāi.
+**Not by rule:** the first builder's rule (wording found in the transcript only in a turn labelled with his name) marked
+123 more items on a full build; read one by one, many are plainly others' questions that the transcript puts inside his
+turn ("Should I go on, Śrīla Prabhupāda?", "Śyāmasundara: What does that mean?", "How much does this course of study
+cost?"). So the rule only counts (`asker.wording_only_in_his_turn` = 142, `turn_is_lecturer` = 300) and never sets
+`own`; a person can add ids to the list. Also new on every item: `w` (2 the transcript's exact words · 1 mostly · 0 the
+extraction's summary; `index.wording` = [5,718 summary, 3,323 mostly, 7,844 exact]) and `note` (the extraction's remark
+that stood in brackets after the question — its own words, never the speaker's). Full scratch build: 16,885 items
+(was 16,901; the 14 replies are among those left out). In `public/kg` with the real run after index-a's (≈ 06:40–07:00).

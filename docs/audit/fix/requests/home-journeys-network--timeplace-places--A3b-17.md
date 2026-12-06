@@ -53,3 +53,13 @@ I have written the page owners a short request each (`timeplace-days--timeplace-
 the lists ("Read them in date order, visit by visit: Śrīla Prabhupāda in <place>"). A place without a path shows
 neither. Checked in a browser on the twelve places and on a place without a path; behaviour test
 `audit-place-journey` in `scripts/qa/flows/audit-timeplace-places.mjs`.
+
+## 4. Added 06:35 UTC — for A3b-30 (a stay of a place page "as a reading path")
+
+The place page now tells each stay (`/places/<slug>?stay=<day>`: came from, went on to, what was spoken, whom the
+letters went to, every record in date order). The review also asked for "this stay as a reading path". The place
+journey (`in-<slug>`) is that path, but it can only be opened at its start, and its visits are counted by a gap of
+`VISIT_GAP_DAYS` days, not by the travel record's stays — so a stay cannot name "its" visit. If the journey page
+accepted a date, `?at=<yyyy-mm-dd>` → open (and scroll to) the section that holds that date, the stay panel would
+link "Read this stay in the guided journey" → `/journeys/in-<slug>?at=<first day of the stay>`. Nothing to do if you
+would rather not; the stay panel already lists every record of the stay in date order.

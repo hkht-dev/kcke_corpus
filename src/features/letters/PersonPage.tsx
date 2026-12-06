@@ -8,13 +8,14 @@ import { kgTo, kgUrl } from "@/lib/kg";
 import { catLabel, to, verseLabel } from "@/lib/refs";
 import type { LectureStub, LetterStub } from "@/lib/types";
 import { cn } from "@/lib/cn";
-import { Empty, ErrorState, Page, PageHeader, Stat, nf } from "@/components/ui";
+import { Empty, ErrorState, NotFoundState, Page, PageHeader, Stat, isNotFound, nf } from "@/components/ui";
 import { VerseRef } from "@/components/RichText";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { s4To } from "@/lib/stage4";
 import { talkKindColor } from "@/features/lectures/lib";
 import { NODE_MIN_ITEMS } from "@/features/network/lib";
+import { NetworkPartners } from "@/features/network/Partners";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { CITED_VERSE, ChartTip, ConstellationLink, Holding, SectionTitle, Segmented, TallLoading, VirtualGrid } from "./parts";
 import { LetterCard } from "./LetterCard";
@@ -139,9 +140,11 @@ export default function PersonPage() {
 
   if (person.isLoading) return <Holding label="Finding this person…" />;
   if (person.error || !p) {
+    // a name that matches nobody: the one "not found" answer; a request that failed: said so, with "Try again" (A9a-12, A9a-15)
+    if (!person.error || isNotFound(person.error)) return <Page wide><NotFoundState thing="Person" id={slug} crumbs={[{ label: "People", to: to.people() }, { label: slug }]} back={{ label: "All people", to: to.people() }} /></Page>;
     return (
       <Page wide>
-        <PageHeader crumbs={[{ label: "People", to: to.people() }, { label: slug }]} title="Person not found" />
+        <PageHeader crumbs={[{ label: "People", to: to.people() }, { label: slug }]} title="This person could not be loaded" />
         <ErrorState error={person.error ?? new Error("No record for this person")} />
         <Link to={to.people()} className="mt-6 inline-flex items-center gap-2 text-accent hover:underline"><ArrowLeft className="size-4" />Back to people</Link>
       </Page>
@@ -191,6 +194,7 @@ export default function PersonPage() {
           </Link>
         )}
       </nav>
+      <NetworkPartners slug={p.slug} talks={nFiles} lensOn={lens.active} />
 
       {!ready ? <TallLoading label="Collecting letters and talks…" /> : (
         <>

@@ -21,8 +21,7 @@ import { TopProgress } from "./shell/Progress";
 import { Footer } from "./shell/Footer";
 import { applyTheme } from "./shell/theme";
 import { ShortcutKey } from "./shell/keys";
-import { useRestoreWhenTall } from "./shell/place";
-import { usePageArrival } from "./shell/focus";
+import { useKeepPlace } from "./shell/place";
 import { useChromeAway } from "./shell/away";
 
 // The stored theme is applied, and stale-chunk recovery switched on, when the app starts (src/App.tsx): this layout is
@@ -38,10 +37,9 @@ export function Layout() {
   useEffect(() => setOpen(false), [loc.pathname]);
   // The tab title: the page's own if it sets one, else its name in the menu or its heading (features/shell/title).
   useTabTitle(loc.key);
-  // Back to a page that has to load again (after a reload) returns to the place it was left (shell/place).
-  useRestoreWhenTall();
-  // A new page takes focus at its h1; Back and Forward say the page's name (shell/focus).
-  const arrived = usePageArrival();
+  // Back and Forward return to the row or paragraph that was left, also after a reload (shell/place). Focus moves to a
+  // new page's h1, and Back / Forward say the page's name, in features/shell/title (useTabTitle above).
+  useKeepPlace();
   // Phones, reading pages: the header and the tab bar make way while the reader scrolls down (shell/away).
   useChromeAway(loc.pathname);
   useEffect(() => {
@@ -102,7 +100,6 @@ export function Layout() {
       <VerseDrawer /><CommandPalette /><Tracker /><SelectionToolbar /><Shortcuts /><ArriveMark />
       {/* display:contents wrapper: lets the bottom-anchored journey bar clear the mobile tab bar (see index.css) */}
       <div data-above-tabbar className="contents"><JourneyBar /></div>
-      <p role="status" aria-live="polite" aria-atomic="true" className="sr-only" data-shell="arrived">{arrived}</p>
       <ScrollRestoration getKey={(l) => (l.key === "default" ? l.pathname + l.search : l.key)} />
     </div>
     </MotionConfig>

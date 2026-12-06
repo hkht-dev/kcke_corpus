@@ -9,19 +9,20 @@
    not the letter's text. (The letter list is given empty: the heading, the rail and the neighbours are not text of
    the letter, and the text block does not depend on them.)
 
-   The file's side: `body_text`, then `postscript`, read as scripts/qa/fidelity/lib.mjs states (white space is layout,
+   The file's side: `body_text`, then `postscript`, read as scripts/qa/fidelity/_lib.mjs states (white space is layout,
    link code → label, a pair of asterisks within a line marks emphasis, a lone asterisk is a character).
    The page sets the parts of a letter apart (body, closing, signature, typist's reference, postscript); where the file
    runs two of them together without a space ("Hope you are wellYours affectionately,"), the page's own block boundary
-   between them is layout, not a change of the text (lib.mjs, layoutOnly). The page never joins what the file separates.
+   between them is layout, not a change of the text (_lib.mjs, layoutOnly). The page never joins what the file separates.
 
      node scripts/qa/fidelity/letters.mjs [--only=LTR_19700610_ISHAN_001] [--limit=N] [--out=report.json] [--show=N]
 
-   One summary line; exit code 1 on any difference that is not a known fault of the source (scripts/qa/fidelity/known.json). */
+   One summary line, printed last; exit code 1 on any difference that is not a known fault of the source
+   (scripts/qa/fidelity/known.json), 2 when the check could not run. The release runs it (stage "fidelity"). */
 import path from "node:path";
-import { REACT_EXPORTS, Report, STAGE3, appModule, cli, find, invisible, jsonFiles, pageWords, parseHtml, readJSON, readSource, stemOf, textOf } from "./lib.mjs";
+import { REACT_EXPORTS, Report, STAGE3, appModule, cli, find, invisible, jsonFiles, pageWords, parseHtml, readJSON, readSource, stemOf, textOf } from "./_lib.mjs";
 
-const opts = cli();
+const opts = cli("letters");
 const report = new Report("letters", opts);
 const app = await appModule("letters", `${REACT_EXPORTS}
 export { default as LetterPage } from "@/features/letters/LetterPage";

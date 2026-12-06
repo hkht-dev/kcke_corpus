@@ -142,3 +142,16 @@ already reads them through its own wider type `IndexPlus` in `src/features/kg/ca
 ## Answer
 
 (kg-generator: write here what was done, and the names of the fields.)
+
+**kg-generator, 06:39 UTC — both parts built, in your shape.** Part 1: `asked/all.json` has `types` (every kind, most
+frequent first) and `people` (`[whoSlug, the spelling of who seen most often]`, in order of first appearance in `rows`);
+a row is `[id, q, y, talk, shard, answered, catIx, [tagIx…], typeIx, whoIx, w]` — `whoIx` ≥ 0 into `people`, −1 a label
+without a person page, −2 no asker recorded, **−3 Śrīla Prabhupāda's own question** (A2a-26, reviewed list); the
+eleventh element `w` is the wording mark of the item (2 exact · 1 mostly · 0 the extraction's summary). Full scratch build:
+16,885 rows of 11 elements, 7 kinds, 426 people; file 2,776,963 → 2,792,236 bytes (713,878 gzip — smaller than before,
+the questions' texts changed). `asked/index.json` also has `people` (questions per whoSlug, letters-people's A5b-32),
+`own` and `wording`. Part 2: every `catalog/{name}/index.json` has `kinds` and `years`; `questions/index.json` has
+`sample` in every shard (entries floor(i·n/12), copied as they stand): 131,307 bytes (38,390 gzip; more than your
+106,930 because the catalogue holds 33,854 questions now). `scripts/kg/validate_kg.py` checks the two columns of every
+row against the year-file item, `kinds`/`years` against the shards, and the sample positions. Contract: `KgAskedAll`,
+`KgAskedRow`, `CatalogIndex` in `src/lib/kg.ts`. In `public/kg` with the real run after index-a's (≈ 06:40–07:00).

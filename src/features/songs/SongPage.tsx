@@ -1,7 +1,7 @@
 import { useEffect, useMemo, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ExternalLink, FileJson, Languages, Mic, Music2, ShieldCheck } from "lucide-react";
-import { Page, PageHeader, Loading, ErrorState, Segmented, nf } from "@/components/ui";
+import { Page, PageHeader, Loading, ErrorState, NotFoundState, Segmented, isNotFound, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { AuthorityBadge } from "@/components/AuthorityBadge";
 import { fmtDate, to } from "@/lib/refs";
@@ -59,9 +59,11 @@ export default function SongPage() {
   const stub = idx.data?.songs.find((s) => s.id === id);
   if (song.isLoading) return <Page className="min-h-dvh"><Loading label="Opening the song…" /></Page>;   // as tall as the window: the footer does not jump
   if (song.error || !song.data) {
+    // an id that matches no song: the one "not found" answer; a request that failed: said so, with "Try again" (A9a-12, A9a-15)
+    if (!stub && (!song.error || isNotFound(song.error))) return <Page><NotFoundState thing="Song" id={id} crumbs={[{ label: "Songs", to: songTo.library() }, { label: id }]} back={{ label: "All songs", to: songTo.library() }} /></Page>;
     return (
       <Page>
-        <PageHeader crumbs={[{ label: "Songs", to: songTo.library() }, { label: stub?.t ?? id }]} eyebrow={<span className="text-songs">Song</span>} title={stub?.t ?? "Song not found"}
+        <PageHeader crumbs={[{ label: "Songs", to: songTo.library() }, { label: stub?.t ?? id }]} eyebrow={<span className="text-songs">Song</span>} title={stub?.t ?? "The song could not be loaded"}
           lede={stub?.first ? <span className="font-serif italic">{stub.first}</span> : undefined} />
         <ErrorState error={song.error ?? "This song is not in the collection."} />
       </Page>

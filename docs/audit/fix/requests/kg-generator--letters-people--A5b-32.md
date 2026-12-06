@@ -26,3 +26,9 @@ nothing about the atlas.
 `KgAskedIndex`: `people?: Record<string, number>;   // questions per whoSlug (the breakdown of withPerson)`
 
 If you would rather write a file of its own (`kg/asked/people.json`, the same object), say so here and I read that.
+
+**kg-generator, 06:40 UTC — built**, in `asked/index.json` as you asked: `people: { "<whoSlug>": n, … }`, most questions
+first (`KgAskedIndex.people` in `src/lib/kg.ts`). Full scratch build: 426 people, 9,898 questions (tamala-krsna 976 ·
+pusta-krsna 614 · svarupa-damodara 418 · patel 384 · hari-sauri 321); file 2.9 → 9.5 KB. Slugs are the index's
+(`index/qa`'s rule), so they follow index-b's people pages. In `public/kg` with the real run after index-a's
+(≈ 06:40–07:00).

@@ -203,7 +203,7 @@ export function StanzaBlock({ s, songId, view, columns, wfw, canon, authority, s
         {englishSide && (
           <div className={cn("min-w-0", two && "lg:col-start-2")}>
             {kind === "own" && (
-              <div data-cite-label={`stanza ${s.n}, reference translation`}>
+              <div data-cite-label={`stanza ${s.n}, reference translation, translator unnamed`}>
                 <div className="label mb-2">{englishLabel("own")}</div>
                 <div className="prose-reading text-ink/90">
                   {s.translation.map((para, i) => <p key={i} className={i === s.translation.length - 1 && !s.extended.length ? "!mb-0" : undefined}><SongText text={para} /></p>)}
@@ -265,7 +265,7 @@ export function SingStanza({ s, canon, authority, sourceUrl, english, current, o
         </div>
       )}
       {english && kind === "own" && (
-        <div data-cite-label={`stanza ${s.n}, reference translation`} className={cn(small, "mx-auto mt-[0.9em] max-w-[46rem] text-muted")}>
+        <div data-cite-label={`stanza ${s.n}, reference translation, translator unnamed`} className={cn(small, "mx-auto mt-[0.9em] max-w-[46rem] text-muted")}>
           <div className="mb-1 text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-faint">{englishLabel("own")}</div>
           {s.translation.map((para, i) => <p key={i} className="mt-1"><SongText text={para} /></p>)}
           {s.extended.map((para, i) => <p key={`x${i}`} className="mt-1"><SongText text={para} /></p>)}

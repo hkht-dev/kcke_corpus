@@ -1153,9 +1153,18 @@ def rails(L, units, nb_of, leads):
     return files
 
 
+# The link code the source's conversion left in the texts ("[[bg/4/9|[Bg. 4.9] ]]") read as its label, as the reading
+# pages show it (WIKI and WIKI_OPEN of readLinks in src/lib/refs.ts; brackets do not count when a page looks for words).
+# Counted 6 Dec 2026: 10 of the 2,165 first words held such code; with it, the page did not find them whole.
+_WIKI = re.compile(r"\[\[([^\s\]\[|]+)\|\s*((?:[^\]\[]|\[[^\]\[]*\])*?)(\]*)\s*\]\]")
+_WIKI_OPEN = re.compile(r"\[\[[^\s\]\[|]+\|")
+
+
 def lead_of(text):
-    """The first words of a passage on one line, at most LEAD_CHARS characters: what a link to it carries, so that the
-       reading page can find the place (the prose reader has no anchors inside a chapter)."""
+    """The first words of a passage on one line, at most LEAD_CHARS characters, link code read as its label: what a link
+       to it carries, so that the reading page can find the place (the prose reader has no anchors inside a chapter)."""
+    if "[[" in text:
+        text = _WIKI_OPEN.sub("", _WIKI.sub(lambda m: m.group(2).strip(), text))
     t = " ".join(text.split())
     if len(t) <= LEAD_CHARS:
         return t

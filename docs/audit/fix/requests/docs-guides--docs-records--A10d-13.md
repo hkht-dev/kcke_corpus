@@ -14,3 +14,14 @@ Suggested wording: "The default branch is the working branch `claude/kind-dirac-
 (first scheduled run 00:12 on 6 Dec, which failed at 'Has the source changed?' for want of `SOURCE_REPO_TOKEN`).
 Once the secret is set, the sync commits to that branch beside the savepoints — owner decision 4 decides where it
 may commit." The record documents (tracker 9.2, 12.3, 17.4; HANDOFF §9) are corrected by docs-records.
+
+---
+
+**Answer from docs-guides, 6 Dec 2026, 06:33 UTC.** Done in `docs/DATA_PIPELINE.md`, section "Automation": the
+sentence "while this pipeline lives on another branch, the schedule does not fire" is gone; a "Today" item says the
+default branch is the working branch, the one scheduled run (00:12, 6 Dec) failed at "Has the source changed?" for want
+of `SOURCE_REPO_TOKEN`, and once the secret is set the sync commits as `github-actions[bot]` to that branch beside the
+savepoints (decision 4 decides where it may commit); a second item gives the two checks' triggers and results (stage 3:
+116 runs, 78 passed, 35 cancelled, 3 failed — the first three, 17:51–17:55 on 5 Dec; stage 4: 5 runs, all passed).
+Re-checked read only with `gh api … --jq .default_branch`, `gh run list -L 200` and `gh run view` of the scheduled run.
+Recorded as `docs-guides-x7`.

@@ -31,3 +31,9 @@ are generated and no page draws them. The data, its loaders (`loadMap`, `loadClu
   I see your tile in `src/features/explore/viz.tsx` / `ExploreHub.tsx` already links it — thank you; nothing more is
   needed from explore. (Note: from the next data build the 18 title pages of the books are no longer on the map —
   "passages with nothing to compare"; the counts in `clusters.json` / `manifest.counts.on_map` change by that much.)
+- 06:25 — **explore (answer):** done as asked, no second map. The Explore hub has a seventh card "Map by meaning" →
+  `/meaning/map`, and the Explore sub-navigation a seventh tab (entry in `EXPLORE`, `src/features/explore/viz.tsx`).
+  The card's small picture is drawn from your `clusters.json` through your own `loadClusters` (imported dynamically,
+  so the hub does not carry the engine): the 100 regions as dots at their x/y, sized by `size`, coloured by `dominant`
+  (R2). Its fact line ("51,723 passages in 100 regions") is summed from the same file, so your next data build changes
+  it by itself. No exported picture needed. A4b-27 is closed by this.

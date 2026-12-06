@@ -38,7 +38,7 @@ export class AdminCallError extends Error {
   constructor(reason: AdminFailure, message: string) { super(message); this.name = "AdminCallError"; this.reason = reason; }
 }
 export const ADMIN_TEXT: Record<Exclude<AdminFailure, "refused">, string> = {
-  network: "Not saved — the database could not be reached. Check the connection and try again.",
+  network: "The database could not be reached. Check the connection and try again.",
   "not-admin": "Your account is no longer an administrator.",
   session: "Your sign-in is no longer accepted.",
 };

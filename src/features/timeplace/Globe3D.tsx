@@ -109,13 +109,14 @@ export default function Globe3D({ world, points, arcs, current, focus, activeSlu
     controls.autoRotate = !reduced; controls.autoRotateSpeed = 0.5; controls.enableDamping = true; controls.minDistance = 125; controls.maxDistance = 560;
     const stop = () => { controls.autoRotate = false; };
     el.addEventListener("pointerdown", stop); el.addEventListener("wheel", stop, { passive: true }); el.addEventListener("touchstart", stop, { passive: true }); el.addEventListener("keydown", stop);
+    const settle = window.setTimeout(stop, 5000);     // movement that starts by itself stops within 5 s (WCAG 2.2.2; finding A9b-26)
     // a place asked for before the globe arrived (the address names it) is what the globe opens on: no swing from India
     const f0 = data.current.focus;
     if (f0) { controls.autoRotate = false; openedOn.current = f0.n; }
     g.pointOfView(f0 ? { lat: f0.lat, lng: f0.lng, altitude: f0.altitude ?? 1.7 } : { lat: 22, lng: 58, altitude: 2.2 }, 0);
     return () => {
       el.removeEventListener("pointerdown", stop); el.removeEventListener("wheel", stop); el.removeEventListener("touchstart", stop); el.removeEventListener("keydown", stop);
-      window.clearTimeout(tags.current.timer); tags.current.timer = 0; window.clearTimeout(readyTimer); cancelAnimationFrame(raf);
+      window.clearTimeout(tags.current.timer); tags.current.timer = 0; window.clearTimeout(readyTimer); window.clearTimeout(settle); cancelAnimationFrame(raf);
       try { g.pauseAnimation(); g._destructor(); } catch { /* already gone */ }
       el.replaceChildren(); gRef.current = null;
     };

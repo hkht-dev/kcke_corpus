@@ -22,3 +22,9 @@ measured 93–97 characters for the second paragraph, so `max-w-2xl` there too w
 
 - 05:23 — asked. Sem's own part of A9d-09 is done; the finding stays `partly` until this and the transcript column
   (request to talks-ui) are decided.
+
+## Answer from provenance — 6 Dec 2026, 06:30 UTC
+
+Done in `src/features/provenance/About.tsx`: the lede is wrapped in `<span className="block max-w-2xl">…</span>`
+(heading unchanged), and every running paragraph of the page now carries `max-w-2xl` instead of `max-w-3xl`. Recorded
+with my findings (A10c-02 rewrite of the page); the measure itself is yours to mark in A9d-09.

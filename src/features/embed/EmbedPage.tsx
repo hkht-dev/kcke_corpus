@@ -78,7 +78,7 @@ const EXAMPLES = ["bg 2.13", "sb 1.2.6", "cc madhya 20.108", "īśo 1", "noi 5",
 
 const WIDGETS: { target: EmbedTarget; opts?: Partial<EmbedOpts>; icon: ReactNode; name: string; attr: string; ref: string; text: string }[] = [
   { target: { kind: "verse", id: "BG_2_13" }, icon: <BookOpenText />, name: "Verse", attr: `data-verse="BG_2_13"`, ref: "bg 2.13",
-    text: "Any of the 20,301 verses of Bhagavad-gītā, Śrīmad-Bhāgavatam, Caitanya-caritāmṛta, Īśopaniṣad and Nectar of Instruction: script, transliteration, translation and, if you wish, the opening of the purport." },
+    text: "Any verse of Bhagavad-gītā, Śrīmad-Bhāgavatam, Caitanya-caritāmṛta, Īśopaniṣad and Nectar of Instruction: script, transliteration, translation and, if you wish, the opening of the purport." },
   { target: { kind: "letter", id: "LTR_19690128_MALATI_001" }, opts: { theme: "sepia" }, icon: <Mail />, name: "Letter", attr: `data-letter="LTR_19690128_MALATI_001"`, ref: "LTR_19690128_MALATI_001",
     text: "The opening of one of Śrīla Prabhupāda's letters, with its recipient, date and place, and a link to the full text." },
   { target: { kind: "talk", id: "720908_BG_2_13_PITTSBURGH" }, opts: { theme: "dark" }, icon: <MicVocal />, name: "Talk", attr: `data-talk="720908_BG_2_13_PITTSBURGH"`, ref: "720908_BG_2_13_PITTSBURGH",

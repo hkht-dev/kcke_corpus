@@ -31,7 +31,7 @@ function RelatedCard({ row, top, index }: { row: RelatedRow; top: number; index:
           <ArrowUpRight className="size-4" />
         </Link>
       </div>
-      <div className="mt-2 h-1 overflow-hidden rounded-full bg-raised" role="presentation">
+      <div className="mt-2 h-1 overflow-hidden rounded-full bg-raised" role="presentation" title={`Strength of the link: ${pct}% of the strongest`}>
         <div className="h-full rounded-full bg-verses" style={{ width: `${pct}%` }} />
       </div>
       <div className="mt-1.5 text-xs tabular-nums text-muted">Together in {shared} places</div>
@@ -62,7 +62,9 @@ export function RelatedVerses({ id, className }: { id: string; className?: strin
         </Link>
       </div>
       <p className="mb-3 max-w-2xl text-sm text-muted">
-        Verses cited in the same lecture passages, letters, chapters and purports as {verseLabel(id)}. The bar shows how strongly each travels with it.
+        Verses cited in the same lecture passages, letters, chapters and purports as {verseLabel(id)}, the closest first. The bar
+        shows how close: the places the two share, weighed against how often each is cited at all — so a longer bar can stand
+        beside fewer places in common.
       </p>
       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
         {rows.map((r, i) => <RelatedCard key={r[0]} row={r} top={top} index={i} />)}

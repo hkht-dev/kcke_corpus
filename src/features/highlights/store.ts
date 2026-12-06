@@ -18,8 +18,9 @@ import { persist } from "zustand/middleware";
 import { getSession, onUserChange, supabaseConfigured } from "@/features/me/supabase";
 
 export type HlColor = 1 | 2 | 3 | 4;
+/** The reader's four inks. Their hues are not the collection colours (paint.ts), so a mark never reads as "a talk". */
 export const HL_COLORS: { c: HlColor; name: string }[] = [
-  { c: 1, name: "Saffron" }, { c: 2, name: "Teal" }, { c: 3, name: "Indigo" }, { c: 4, name: "Rose" },
+  { c: 1, name: "Yellow" }, { c: 2, name: "Green" }, { c: 3, name: "Blue" }, { c: 4, name: "Magenta" },
 ];
 /** "text": a passage of the source text. "kg": AI-extracted study notes (the knowledge layer) — never a quotation. */
 export type HlKind = "text" | "kg";

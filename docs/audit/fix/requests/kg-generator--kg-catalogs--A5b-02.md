@@ -73,3 +73,15 @@ chip and the line under the question box must show the same figure from the firs
 ## Answer
 
 (kg-generator: write here what was done.)
+
+**kg-generator, 06:37 UTC — built, all four points.** (1) At the source: a `answers_questions` entry that is the id of a
+question node is replaced by that node's wording, or skipped (`skip:question_title_is_id`), so the next real question
+of the chunk takes its place; and in the catalogue loop an entry whose title (after `cut()`) matches your identifier test
+is left out (`cat_left_out:title_is_an_id:<name>`). (2) `(kind, uid, seg, title)` is taken once per catalogue
+(`cat_left_out:written_twice:<name>`); an item id stands for one entry only. (3) `index.total`, `shards[].n` and
+`manifest.catalogued` count what the files hold. (4) `scripts/kg/validate_kg.py`: an identifier title or a repeated
+`(src, title)` in one catalogue is an error. Full scratch build, counted by program over every shard file: 0
+identifier titles, 0 repeats, `index.total` = entries in the files for all six (questions 33,854 · analogies 19,871 ·
+refuted 13,638 · chains 5,853 · instructions 12,083 · stories 10,265 — larger than before because the catalogues have
+their own allowance now, A10e-10). Items also carry `id` (unique in its catalogue: key saved items by it — A10e-03),
+`pr`, `tier`, `at` (the source passage). In `public/kg` with the real run after index-a's (≈ 06:40–07:00).

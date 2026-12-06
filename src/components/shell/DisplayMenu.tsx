@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Coffee, Moon, RotateCcw, Sun, type LucideIcon } from "lucide-react";
 import { usePrefs, type Theme } from "@/lib/store";
 import { cn } from "@/lib/cn";
+import { ShortcutsSwitch } from "@/features/shell/Shortcuts";
 
 /** Swatches are literal on purpose: each tile previews its own theme whatever theme is active. */
 const THEMES: { id: Theme; label: string; icon: LucideIcon; bg: string; ink: string; accent: string; line: string }[] = [
@@ -90,7 +91,7 @@ export function DisplayMenu({ className }: { className?: string }) {
   }, [open]);
   return (
     <div ref={root} className={cn("shrink-0 sm:relative", className)} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false); }}>
-      <button ref={btn} type="button" aria-label={`Display settings — theme: ${theme}`} title="Theme and reading size" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}
+      <button ref={btn} type="button" aria-label={`Display settings — theme: ${theme}`} title="Theme, reading size and keyboard" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}
         className={cn("grid size-11 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink lg:size-9", open && "border-line-strong text-ink")}>
         <Icon aria-hidden className="size-4" />
       </button>
@@ -101,6 +102,8 @@ export function DisplayMenu({ className }: { className?: string }) {
           <ThemeSwitch />
           <div className="eyebrow mb-2.5 mt-5">Reading size</div>
           <ReadingSize />
+          <div className="eyebrow mb-1 mt-5">Keyboard</div>
+          <ShortcutsSwitch />
         </div>
       )}
     </div>

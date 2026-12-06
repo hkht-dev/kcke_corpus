@@ -19,6 +19,7 @@ import { ErrorState, Page, PageHeader, Skeleton, Spinner, nf } from "@/component
 import { cn } from "@/lib/cn";
 import { corpusUrl, getJSON } from "@/lib/data";
 import { usePageTitle } from "@/features/shell/title";
+import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
 import { withMark } from "./arrive";
 import { arrange, cardKey, closestSentences, KINDS, unitsOf, type Card, type Excerpt, type Manifest, type SemKind } from "./core";
 import { describe, isMissing, loadLeads, loadManifest, loadSearch, loadUnits, search, textOf, type SearchCore, type SearchResult, type UnitInfo } from "./engine";
@@ -102,6 +103,12 @@ function useMeaning(q: string, kinds: SemKind[], warm: boolean) {
   return { run: now, core: core ?? kept?.core ?? null, busy, retry: () => setAttempt((a) => a + 1) };
 }
 
+/** The keys this page handles itself, for the "?" list of shortcuts ("On this page"). */
+const PAGE_KEYS: PageKey[] = [
+  { keys: ["/"], label: "Go to the search box" },
+  { keys: ["↓"], label: "Next result" }, { keys: ["↑"], label: "Previous result" }, { keys: ["Esc"], label: "Back to the search box" },
+];
+
 export default function SemPage() {
   const [sp, setSp] = useSearchParams();
   const urlQ = (sp.get("q") ?? "").trim();
@@ -131,6 +138,7 @@ export default function SemPage() {
   useEffect(() => { setText(urlQ); }, [urlQ]);
   useEffect(() => { inputRef.current?.focus({ preventScroll: true }); }, []);
   // "/" focuses the box from anywhere on the page
+  usePageKeys(PAGE_KEYS);
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;

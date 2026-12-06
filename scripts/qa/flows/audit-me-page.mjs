@@ -71,9 +71,9 @@ export default [
     id: "audit-me-A7b-05-offline-checked", rows: ["8.2", "10.1"], title: "A7b-05 — a book whose offline copy the browser dropped is not shown as “Saved”",
     async run(t) {
       const { page } = t;
-      if (!(await page.evaluate(() => "caches" in window).catch(() => true))) throw new SkipFlow("this browser has no Cache Storage");
       await plant(t, { "vani-offline": { ISO: { files: 24, bytes: 399000, savedAt: Date.now() - 3600e3 } } });
       await t.go("/me");
+      if (!(await page.evaluate(() => "caches" in window))) throw new SkipFlow("this browser has no Cache Storage here");
       const row = page.locator("#offline li").filter({ hasText: "Īśopaniṣad" });
       await until(async () => /Not saved on this device/.test(await row.innerText()), "“Not saved on this device” for a book with no cache");
       const note = await storage(page, "vani-offline");
@@ -158,11 +158,32 @@ export default [
     async run(t) {
       const { page } = t;
       await page.goto("/login", { waitUntil: "domcontentloaded" });
-      await page.locator("main h1").first().waitFor();
-      const h1 = (await page.locator("main h1").first().innerText()).trim();
-      if (h1 === "Sign in") { t.warn("this build offers optional sign-in: /login is its form"); return; }
-      await page.waitForURL("**/me", { timeout: 8000 });
-      t.expect(h1 === "My Atlas", "My Atlas instead of a page that repeats its account bar", h1, LOGIN);
+      const at = () => new URL(page.url()).pathname;
+      const heading = async () => (await page.locator("main h1").first().innerText().catch(() => "")).trim();
+      await until(async () => at() === "/me" || (await heading()) === "Sign in", "My Atlas, or the optional sign-in form", { timeout: 10_000 });
+      if (at() !== "/me") { t.warn("this build offers optional sign-in: /login is its form"); return; }
+      await until(async () => (await heading()) === "My Atlas", "the heading “My Atlas”", { timeout: 10_000 });
+      t.expect(at() === "/me", "My Atlas instead of a page that repeats its account bar", at(), LOGIN);
+    },
+  },
+  {
+    id: "audit-me-A7b-39-last-week", rows: ["8.2"], title: "A7b-39 — “Last week” on My Atlas, made on the device: time, days, the part read most, new highlights and bookmarks",
+    async run(t) {
+      const { page } = t; const ch = t.need("chapter");
+      // Monday of last week, 00:00 in the flows' time zone (UTC)
+      const n = new Date(); const mon = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()) - (((n.getUTCDay() + 6) % 7) + 7) * 86400e3;
+      const key = (d) => new Date(mon + d * 86400e3).toISOString().slice(0, 10), at = (d) => mon + d * 86400e3 + 10 * 3600e3;
+      await plant(t, {
+        "vani-time": timeStore({ [key(1)]: { total: 1800, bySection: { talks: 1800 } }, [key(3)]: { total: 600, bySection: { scriptures: 600 } }, [key(-5)]: { total: 900, bySection: { letters: 900 } } }),
+        "vani-saved": savedStore([{ kind: "verse", id: ch.verses[1], title: ch.verses[1], href: `/verse/${ch.verses[1]}`, savedAt: at(4) }]),
+        "vani-highlights": hlStore([{ ...highlight(ch.verses[0], "", 1), createdAt: at(2), updatedAt: at(2) }]),
+      });
+      await t.go("/me");
+      const card = page.locator("#week");
+      await card.waitFor();
+      const text = (await card.innerText()).replace(/\s+/g, " ");
+      t.expect(/40 min of reading on 2 days · most time in Talks · 1 new highlight · 1 new bookmark\./.test(text), "“40 min of reading on 2 days · most time in Talks · 1 new highlight · 1 new bookmark.”", text.slice(0, 200), ME);
+      t.expect(/The week before: 15 min\./.test(text), "“The week before: 15 min.”", text.slice(0, 200), ME);
     },
   },
   {

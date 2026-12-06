@@ -23,7 +23,7 @@ const PAGE_SIZE = 120;
 const day = (ms: number) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 const stamp = () => new Date().toISOString().slice(0, 10);
 const anchorOrder = (a: string | null) => { const m = a?.match(/\d+/); return m ? Number(m[0]) : -1; };
-const colorName = (c: number) => HL_COLORS.find((x) => x.c === c)?.name ?? "Saffron";
+const colorName = (c: number) => HL_COLORS.find((x) => x.c === c)?.name ?? "Yellow";
 const plural = (n: number, one: string, many: string) => `${nf(n)} ${n === 1 ? one : many}`;
 
 /** What a page is, in words a reader knows — never the file's id ("Talk · 19 February 1966", not "/lectures/660219_…"). */

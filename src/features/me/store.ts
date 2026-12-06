@@ -360,6 +360,8 @@ export interface SavedItem {
 export const savedKey = (kind: string, id: string) => `${kind}:${id}`;
 const keyOf = (i: { kind: string; id: string }) => savedKey(i.kind, i.id);
 const cap = (a: string[], n = 1000) => (a.length > n ? a.slice(a.length - n) : a);
+/** The bookmark as one the account has not been seen to hold. */
+const unseen = (i: SavedItem): SavedItem => { const c = { ...i }; delete c.seen; return c; };
 /** A note that says nothing is no note. */
 export const noteOf = (s: string | null | undefined): string | null => (typeof s === "string" && s.trim() ? s : null);
 
@@ -401,11 +403,15 @@ interface SavedState {
   toggle: (t: { kind: string; id: string; title: string; href: string }) => boolean;
   setNote: (kind: string, id: string, note: string) => void;
   remove: (kind: string, id: string) => void;
-  /** put back a bookmark that was just removed (undo): same title, note and date */
+  /** put back a bookmark that was just removed (undo): same title, note and date; sent again even if its removal was */
   restore: (item: SavedItem) => void;
   /** add bookmarks from an export file: missing ones are added, a note is never replaced by none */
   restoreMany: (list: unknown) => { added: number; notes: number };
-  markAllDirty: () => void;
+  /**
+   * every bookmark to be sent again. `asNew`: also forget what the account was seen to hold, so that a bookmark it
+   * lacks is put back rather than taken for one deleted elsewhere (after a deletion that may have half failed)
+   */
+  markAllDirty: (asNew?: boolean) => void;
   markPushed: (pushed: string[], deleted: string[]) => void;
   /** after a sync the account is the truth; keep only local rows that are still unsent */
   replaceFromRemote: (remote: SavedItem[]) => void;
@@ -436,7 +442,8 @@ export const useSaved = create<SavedState>()(persist((set, get) => ({
   restore: (item) => set((s) => {
     const k = keyOf(item);
     if (s.items.some((i) => keyOf(i) === k)) return s;
-    const items = [...s.items, item].sort((a, b) => b.savedAt - a.savedAt);
+    // put back on purpose: sent as new, even if its removal has reached the account
+    const items = [...s.items, unseen(item)].sort((a, b) => b.savedAt - a.savedAt);
     return { items, dirty: cap([...s.dirty.filter((x) => x !== k), k]), removed: s.removed.filter((x) => x !== k) };
   }),
   restoreMany: (list) => {
@@ -456,7 +463,10 @@ export const useSaved = create<SavedState>()(persist((set, get) => ({
     if (added) askToKeepStorage();
     return { added, notes };
   },
-  markAllDirty: () => set((s) => ({ dirty: cap(s.items.map(keyOf), 5000) })),
+  markAllDirty: (asNew) => set((s) => ({
+    dirty: cap(s.items.map(keyOf), 5000),
+    items: asNew ? s.items.map(unseen) : s.items,
+  })),
   markPushed: (pushed, deleted) => set((s) => ({ dirty: s.dirty.filter((k) => !pushed.includes(k)), removed: s.removed.filter((k) => !deleted.includes(k)) })),
   replaceFromRemote: (remote) => set((s) => {
     const dirty = new Set(s.dirty); const removed = new Set(s.removed);
@@ -657,6 +667,30 @@ export const DEVICE_TRACES: { key: string; what: string }[] = [
   { key: "vani-journeys", what: "the stops you visited on guided journeys" },
   { key: "vani-palette-recent", what: "the pages you last opened from quick search" },
 ];
+
+/* ------------------------------------------------------------------ a last resort for the error screen */
+/** the reading record itself: every field is checked when it is read back (see the head of this file), so it can stay */
+const RECORD_KEYS = /^vani-(time|saved|progress|highlights)$/;
+/** the note that lets this device in (features/me/access.ts): never removed here */
+const ACCESS_KEYS = /^vani-(access|return)$/;
+/**
+ * Remove what this site stored in this browser (review finding A7b-08), for the error screen to offer after the
+ * reader confirms, followed by a reload. `keepRecord` (the default) keeps reading time, bookmarks, notes, progress and
+ * highlights and removes everything else: settings, places reached, recent pages, the state of other features. Without
+ * it the record goes too — what had reached the account comes back at the next sync, the rest is lost.
+ * The sign-in and the access note stay. Returns how many keys were removed.
+ */
+export function resetSiteStorage({ keepRecord = true }: { keepRecord?: boolean } = {}): number {
+  try {
+    const keys: string[] = [];
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const k = window.localStorage.key(i);
+      if (k && k.startsWith("vani-") && !ACCESS_KEYS.test(k) && !(keepRecord && RECORD_KEYS.test(k))) keys.push(k);
+    }
+    keys.forEach((k) => window.localStorage.removeItem(k));
+    return keys.length;
+  } catch { return 0; }
+}
 
 /* ------------------------------------------------------------------ formatting */
 /**

@@ -17,10 +17,11 @@ import type { LectureStub, LetterStub } from "@/lib/types";
 import { fmtDate, rawPath, to, verseLabel } from "@/lib/refs";
 import { Inline, VerseRef } from "@/components/RichText";
 import { BookmarkButton } from "@/components/BookmarkButton";
-import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { Empty, ErrorState, Loading, NotFoundState, Page, PageHeader, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { MiniMap } from "./MiniMap";
 import { useLensFilter } from "@/features/shell/TimeLens";
+import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
 import { Stage4Dot, s4To, useStage4Status } from "@/features/pipeline";
 import {
   DAY, DateJump, KeyDateNote, LANES, LAST_DAY, LaneIcon, SeriesKey, addDays, btn, dayTally, fmtRange, foldRecordings, isIso, isoToMs, keyDatesOn, laneOfCat,
@@ -178,6 +179,9 @@ function DayQuestions({ date, ids }: { date: string; ids: Set<string> }) {
   );
 }
 
+/** The keys the handler in DayPage adds, for the "?" list of shortcuts ("On this page"). */
+const PAGE_KEYS: PageKey[] = [{ keys: ["←"], label: "Previous day with records" }, { keys: ["→"], label: "Next day with records" }];
+
 export default function DayPage() {
   const { date = "" } = useParams(); const nav = useNavigate();
   const days = useDays(); const lm = useLectureMap(); const tm = useLetterMap(); const places = usePlaces(); const stays = useStays();
@@ -229,6 +233,7 @@ export default function DayPage() {
   const stripQuiet = strip.some((s) => quietOf(s) > 0);
   const stripMax = Math.max(1, ...strip.map((s) => s.nL + s.T));
 
+  usePageKeys(PAGE_KEYS);
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement | null)?.closest?.("input,textarea,select,[contenteditable]")) return;
@@ -237,7 +242,7 @@ export default function DayPage() {
     window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h);
   }, [prev, next, nav]);
 
-  if (!valid) return <Page wide><Empty>“{date}” is not a date. <Link to={to.today()} className="text-accent underline">See on this day</Link></Empty></Page>;
+  if (!valid) return <Page wide><NotFoundState thing="Day" crumbs={[{ label: "Timeline", to: to.timeline() }, { label: date }]} back={{ label: "On this day", to: to.today() }} lede={<>“<span className="break-all">{date}</span>” is not a date. A day’s address gives the year, the month and the day, as in 1973-12-09.</>} /></Page>;
   const total = lm.data && tm.data ? talks.length + letters.length : (entry?.L?.length ?? 0) + (entry?.T?.length ?? 0);
   const stayLen = stay ? Math.round((isoToMs(stay.to) - isoToMs(stay.from)) / DAY) + 1 : 0;
   const stayDay = stay ? Math.round((isoToMs(date) - isoToMs(stay.from)) / DAY) + 1 : 0;

@@ -72,9 +72,10 @@ The sitemaps always list every route of the corpus, whatever `--only` / `--limit
 With the Vite plugin the second command is not needed — any host that just runs `vite build` gets the pages:
 
 ```ts
-// vite.config.ts
+// vite.config.ts (abridged): the plugin is added only to an open build, made on purpose with VITE_REQUIRE_ACCESS=0;
+// every other build gets privateHead() (noindex) and no prerender
 import prerender from "./scripts/seo/vite-plugin-prerender.mjs";
-export default defineConfig({ plugins: [react(), tailwindcss(), prerender()], /* … */ });
+plugins: [react(), tailwindcss(), stage4Files(), ...(open ? [openHead(), prerender()] : [privateHead()])],
 ```
 
 `PRERENDER=0 vite build` skips it; `PRERENDER_ONLY=sections` / `PRERENDER_LIMIT=50` narrow it. A prerender error is logged

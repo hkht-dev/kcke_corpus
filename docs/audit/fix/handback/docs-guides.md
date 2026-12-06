@@ -5,7 +5,7 @@ RELEASING.md, UPSTREAM_REPORT.md) where they say something untrue or stale. Each
 or the data, never against another document.
 Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/docs-guides`.
 
-## State — 06:45 UTC
+## State — 06:33 UTC
 
 - In progress: the read-through of the first-read guides against the code (docs-guides-x4 …).
 

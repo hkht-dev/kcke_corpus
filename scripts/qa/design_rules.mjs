@@ -10,7 +10,9 @@
  *   a uppercase   a class string with `uppercase` but neither `.label` nor `.eyebrow` (R3/R4: small caps are .label)
  *   b shadow      shadow-sm|md|lg|xl|2xl|inner or shadow-[…] instead of shadow-e1/e2/e3 (R5)
  *   c card-pad    a `.card` class string with a padding other than p-4 / p-5 / p-6 (R5)
- *   d tiny-text   text-[10px] / text-[11px] / text-[0.5…0.6875rem] / text-[9px] (R12: at least 12 px; chart ticks 11)
+ *   d tiny-text   a text size in px or rem below 12 px: text-[11px], text-[8.5px], text-[0.6875rem] … (R12: at least
+ *                 12 px; chart ticks 11). Not in a picture exported with html-to-image (a share card is drawn at its own
+ *                 scale and saved as an image)
  *   e accent-bg   a hand-made button: solid `bg-accent` (not -soft, not with an opacity) with a button's padding, outside
  *                 .btn-primary (R6/R7)
  *   f h1          a hand-written <h1> outside components/ui.tsx PageHeader (R3/R4)
@@ -51,6 +53,7 @@ for (const file of files) {
   const rel = path.relative(ROOT, file).replace(/\\/g, "/");
   const raw = fs.readFileSync(file, "utf8");
   const css = file.endsWith(".css");
+  const picture = /from\s+["']html-to-image["']/.test(raw);
   const src = stripComments(raw, css);
   const lines = src.split("\n");
   const add = (rule, line, text) => hits.push({ rule, file: rel, line, text: String(text).replace(/\s+/g, " ").trim().slice(0, 110) });
@@ -72,7 +75,7 @@ for (const file of files) {
       for (const m of ln.matchAll(/<h1[\s>]/g)) if (!rel.endsWith("components/ui.tsx")) add("f", line, ln.slice(Math.max(0, m.index - 10), m.index + 80));
     }
     for (const m of ln.matchAll(/(?<![\w-])shadow-(?:sm|md|lg|xl|2xl|inner|\[[^\]]+\])(?![\w-])/g)) add("b", line, m[0]);
-    for (const m of ln.matchAll(/text-\[(?:9|10|11)px\]|text-\[0?\.(?:5|6)\d*rem\]/g)) add("d", line, m[0]);
+    if (!picture) for (const m of ln.matchAll(/text-\[(\d+(?:\.\d+)?)px\]|text-\[(0?\.\d+)rem\]/g)) if ((m[1] ? Number(m[1]) : Number(m[2]) * 16) < 12) add("d", line, m[0]);
     for (const m of ln.matchAll(/(?<![\w])(?:--c-convo|(?:text|bg|border|fill|stroke|from|to|via|ring|decoration)-convo)(?![\w])/g)) add("g", line, m[0]);
     // (the full name "… Swami Prabhupāda" and the speaker label of a transcript, "Prabhupāda:", are the source's own)
     for (const m of ln.matchAll(/Prabhupāda(?![:*])/g)) { const before = ln.slice(Math.max(0, m.index - 12), m.index); if (!/(Śrīla|Swami)(\s|&nbsp;|\\u00a0| )$/.test(before)) add("h", line, ln.slice(Math.max(0, m.index - 40), m.index + 40)); }

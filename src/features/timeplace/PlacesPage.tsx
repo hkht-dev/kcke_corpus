@@ -169,7 +169,13 @@ export default function PlacesPage() {
                 <div key={g.country} role="rowgroup" data-country={g.country}>
                   {/* the country with its own sums, in the columns of the table */}
                   <div role="row" className={cn("flex items-center gap-3 border-b border-line bg-raised/40 px-4 py-2 text-sm", gi > 0 && "border-t")}>
-                    <div role="rowheader" className="min-w-0 flex-1 truncate"><span className="font-semibold text-ink">{g.country}</span> <span className="text-xs tabular-nums text-muted">· {nf(g.rows.length)} {g.rows.length === 1 ? "place" : "places"}</span></div>
+                    <div role="rowheader" className="min-w-0 flex-1 truncate">
+                      {/* a country among others narrows the list to itself (the filter field and the address say so) */}
+                      {groups.length > 1 && g.country !== NO_COUNTRY
+                        ? <button type="button" onClick={() => { setQ(g.country); writeQ(g.country); }} title={`Only the places in ${g.country}`} className="font-semibold text-ink underline-offset-4 hover:text-accent hover:underline focus-visible:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{g.country}<span className="sr-only">: show only its places</span></button>
+                        : <span className="font-semibold text-ink">{g.country}</span>}
+                      {" "}<span className="text-xs tabular-nums text-muted">· {nf(g.rows.length)} {g.rows.length === 1 ? "place" : "places"}</span>
+                    </div>
                     <div role="cell" className="w-16 text-right font-semibold tabular-nums text-ink sm:w-20">{g.talks ? nf(g.talks) : <span className="font-normal text-faint">—</span>}</div>
                     <div role="cell" className="w-16 text-right font-semibold tabular-nums text-ink sm:w-20">{g.letters ? nf(g.letters) : <span className="font-normal text-faint">—</span>}</div>
                     <div role="cell" className="hidden w-32 text-right text-xs tabular-nums text-muted md:block">{shortDate(g.first)}</div>

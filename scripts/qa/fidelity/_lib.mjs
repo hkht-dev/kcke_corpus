@@ -16,7 +16,14 @@
    Nothing else is changed: a character the page adds, drops or re-types is a difference.
 
    Known faults of the SOURCE (and only those) are listed in ./known.json, each with its reason; a difference listed
-   there does not fail the check. Everything else does (exit code 1). */
+   there does not fail the check. Everything else does (exit code 1).
+
+   The release runs the checks (scripts/release/release.sh, stage "fidelity"; docs/audit/fix/requests/
+   fidelity--release-ops--U16.md): every top-level scripts/qa/fidelity/*.mjs whose name does not begin with "_" (this
+   file and the lists are not run), with no arguments, from a test folder of the released commit. So everything is found
+   from this file's own place, never from the working directory; exit code 0 = every text as in the file, 1 = a
+   difference, 2 = the check could not run; the last line printed is the one-sentence summary; with FIDELITY_OUT set,
+   the report (report.json) and the bundle of the app's code are written there and nothing into the repository. */
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -26,10 +33,21 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 export const STAGE3 = path.join(ROOT, "public/corpus/stage3");
 export const INDEX = path.join(ROOT, "public/index");
 
-/* ------------------------------------------------------------------ command line */
-/** --only=ID,ID (ids or file stems) · --limit=N · --out=report.json · --show=N (differences printed, default 30) · --quiet */
-export function cli(argv = process.argv.slice(2)) {
-  const o = { only: null, limit: 0, out: null, show: 30, quiet: false, verbose: false };
+/* ------------------------------------------------------------------ command line, and a check that cannot run */
+const OUT = process.env.FIDELITY_OUT || null;
+let KIND = "check";
+/** The check could not run (no data, the app's code would not build, a fault of the check itself): one line, exit 2. */
+export function cannotRun(msg) {
+  console.log(`fidelity ${KIND}: COULD NOT RUN — ${String(msg).split("\n")[0]}`);
+  process.exit(2);
+}
+/** `kind` names the check in its summary line. --only=ID,ID (ids or file stems) · --limit=N · --out=report.json (default
+ *  $FIDELITY_OUT/report.json) · --show=N (differences printed, default 30) · --quiet */
+export function cli(kind, argv = process.argv.slice(2)) {
+  KIND = kind;
+  process.on("uncaughtException", (e) => cannotRun(e?.stack ? `${e.message} (${e.stack.split("\n")[1]?.trim() ?? ""})` : e));
+  process.on("unhandledRejection", (e) => cannotRun(e?.message ?? e));
+  const o = { only: null, limit: 0, out: OUT ? path.join(OUT, "report.json") : null, show: 30, quiet: false, verbose: false };
   for (const a of argv) {
     const [k, v = ""] = a.replace(/^--/, "").split("=");
     if (k === "only") o.only = new Set(v.split(",").filter(Boolean));
@@ -45,24 +63,30 @@ export function cli(argv = process.argv.slice(2)) {
 
 /* ------------------------------------------------------------------ the application's own code */
 /** Bundle the given module source (ES exports of the app's modules, "@/…" imports allowed) with the project's Vite into a
- *  server-side module and import it. The bundle lives in node_modules/.cache (so that its imports of react, react-dom …
- *  resolve to the project's own copies) and is deleted again when the process ends. */
+ *  server-side module and import it. The bundle lives in node_modules/.cache — with FIDELITY_OUT set, in that folder,
+ *  next to a link to node_modules — so that its imports of react, react-dom … resolve to the project's own copies; it
+ *  is deleted again when the process ends. */
 export async function appModule(name, source) {
-  const { build } = await import(pathToFileURL(path.join(ROOT, "node_modules/vite/dist/node/index.js")).href);
-  const react = (await import(pathToFileURL(path.join(ROOT, "node_modules/@vitejs/plugin-react/dist/index.js")).href)).default;
-  const dir = path.join(ROOT, "node_modules/.cache/vani-fidelity", `${name}-${process.pid}-${Date.now().toString(36)}`);
-  fs.mkdirSync(dir, { recursive: true });
-  const entry = path.join(dir, "entry.tsx");
-  fs.writeFileSync(entry, source);
+  const modules = path.join(ROOT, "node_modules");
+  const stamp = `${name}-${process.pid}-${Date.now().toString(36)}`;
+  const dir = OUT ? path.join(OUT, `.build-${stamp}`) : path.join(modules, ".cache/vani-fidelity", stamp);
   process.on("exit", () => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* gone */ } });
-  await build({
-    configFile: false, envFile: false, root: ROOT, publicDir: false, logLevel: "error", mode: "production",
-    plugins: [react()],
-    resolve: { alias: { "@": path.join(ROOT, "src") } },
-    build: { ssr: entry, outDir: path.join(dir, "dist"), emptyOutDir: true, minify: false, sourcemap: false, copyPublicDir: false, reportCompressedSize: false,
-      rollupOptions: { output: { format: "esm", entryFileNames: "app.mjs" } } },
-  });
-  return import(pathToFileURL(path.join(dir, "dist/app.mjs")).href);
+  try {
+    const { build } = await import(pathToFileURL(path.join(modules, "vite/dist/node/index.js")).href);
+    const react = (await import(pathToFileURL(path.join(modules, "@vitejs/plugin-react/dist/index.js")).href)).default;
+    fs.mkdirSync(dir, { recursive: true });
+    if (OUT) fs.symlinkSync(modules, path.join(dir, "node_modules"), "dir");
+    const entry = path.join(dir, "entry.tsx");
+    fs.writeFileSync(entry, source);
+    await build({
+      configFile: false, envFile: false, root: ROOT, publicDir: false, logLevel: "error", mode: "production",
+      plugins: [react()],
+      resolve: { alias: { "@": path.join(ROOT, "src") } },
+      build: { ssr: entry, outDir: path.join(dir, "dist"), emptyOutDir: true, minify: false, sourcemap: false, copyPublicDir: false, reportCompressedSize: false,
+        rollupOptions: { output: { format: "esm", entryFileNames: "app.mjs" } } },
+    });
+    return await import(pathToFileURL(path.join(dir, "dist/app.mjs")).href);
+  } catch (e) { return cannotRun(`the app's code could not be built or loaded: ${e?.message ?? e}`); }
 }
 /** The exports every check needs besides its own components. */
 export const REACT_EXPORTS = `
@@ -76,6 +100,7 @@ export { MemoryRouter, Routes, Route } from "react-router-dom";
 export const readJSON = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 /** Every *.json under a folder, sorted (path relative to the folder). */
 export function jsonFiles(dir) {
+  if (!fs.existsSync(dir)) cannotRun(`no folder ${path.relative(ROOT, dir)}`);
   const out = [];
   const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (e.name.endsWith(".json")) out.push(p); } };
   walk(dir);
@@ -135,20 +160,35 @@ const BLOCK = new Set(["address", "article", "aside", "blockquote", "br", "dd", 
 export const invisible = (n) => n.attrs["aria-hidden"] === "true" || "hidden" in n.attrs || hasClass(n, "sr-only") || n.tag === "svg" || n.tag === "style" || n.tag === "script";
 /** Where the page sets text apart (a block boundary, a line break): U+2029, which is white space for words(). */
 export const SEP = "\u2029";
-/** The text a node prints: blocks and line breaks are separated by SEP, inline elements run on. `skip(node)` leaves a
- *  node out. */
+/** A flex or grid container (Tailwind's `flex`, `inline-flex`, `grid`, `inline-grid`, without a screen-size prefix): its
+ *  children are laid out as blocks of their own (CSS "blockification"), as the browser's own text of the page
+ *  (innerText, a copied selection) has them. */
+const FLEXBOX = ["flex", "inline-flex", "grid", "inline-grid"];
+/** The text a node prints: blocks and line breaks are separated by SEP, inline elements run on; the children of a
+ *  flex or grid container are blocks (a run of text among them one block). `skip(node)` leaves a node out. */
 export function textOf(node, skip = invisible) {
   let out = "";
-  const walk = (x) => {
+  const inner = (x) => {
+    if (!FLEXBOX.some((c) => hasClass(x, c))) { for (const c of x.children) walk(c); return; }
+    let text = false;
+    for (const c of x.children) {
+      if (typeof c === "string") { if (!text) out += SEP; out += c; text = true; continue; }
+      if (text) out += SEP;
+      text = false;
+      walk(c, true);
+    }
+    if (text) out += SEP;
+  };
+  const walk = (x, item = false) => {
     if (typeof x === "string") { out += x; return; }
     if (skip(x)) return;
-    const block = BLOCK.has(x.tag);
+    const block = item || BLOCK.has(x.tag);
     if (block) out += SEP;
-    for (const c of x.children) walk(c);
+    inner(x);
     if (block) out += SEP;
   };
   if (typeof node === "string") return node;
-  for (const c of node.children) walk(c);
+  inner(node);
   return out;
 }
 
@@ -274,16 +314,18 @@ export function layoutOnly(h, breaks) {
 
 /* ------------------------------------------------------------------ the report */
 export class Report {
-  constructor(kind, opts) { this.kind = kind; this.opts = opts; this.t0 = Date.now(); this.items = 0; this.fields = 0; this.same = 0; this.diffs = []; this.knownHits = 0; this.layout = 0; this.errors = []; this.notes = []; this.known = knownFor(kind); }
+  constructor(kind, opts) { this.kind = kind; this.opts = opts; this.t0 = Date.now(); this.items = 0; this.fields = 0; this.same = 0; this.diffs = []; this.knownHits = 0; this.layout = 0; this.layoutPlaces = []; this.seen = new Set(); this.errors = []; this.notes = []; this.known = knownFor(kind); }
   /** compare one field of one item: `src` and `page` are word lists. `breaks` (pageWords): accept differences of
    *  layout only (layoutOnly) — for a page that sets apart parts the file may run together. */
   compare(id, field, src, page, { breaks } = {}) {
     this.fields++;
+    this.seen.add(id);
     if (src.length === page.length && src.every((w, i) => w === page[i])) { this.same++; return true; }
     const hunks = diffWords(src, page);
     if (!hunks) { this.diffs.push({ id, field, hunks: null, line: `too different to list (${src.length} words in the file, ${page.length} on the page)` }); return false; }
     const real = hunks.filter((h) => !layoutOnly(h, breaks));
     this.layout += hunks.length - real.length;
+    for (const h of hunks) if (!real.includes(h)) this.layoutPlaces.push({ id, field, show: showHunk(src, h) });
     const open = real.filter((h) => !isKnown(this.known, id, field, h));
     this.knownHits += real.length - open.length;
     if (!open.length) { this.same++; return true; }
@@ -297,7 +339,7 @@ export class Report {
     const o = this.opts, secs = ((Date.now() - this.t0) / 1000).toFixed(1);
     const nHunks = this.diffs.reduce((s, d) => s + (d.hunks ? d.hunks.length : 1), 0);
     const items = new Set(this.diffs.map((d) => d.id)).size;
-    const stale = this.known.filter((k) => !k.used);
+    const stale = this.known.filter((k) => !k.used && this.seen.has(k.id));   // an entry for a file that was compared
     if (!o.quiet) {
       let shown = 0;
       for (const d of this.diffs) {
@@ -309,7 +351,8 @@ export class Report {
       for (const n of this.notes) console.log(`  note: ${n}`);
       if (stale.length) console.log(`  note: ${stale.length} entr${stale.length === 1 ? "y" : "ies"} of known.json for ${this.kind} no longer occur${stale.length === 1 ? "s" : ""} — remove ${stale.length === 1 ? "it" : "them"}: ${stale.slice(0, 5).map((k) => `${k.id} ${k.field}`).join(", ")}${stale.length > 5 ? " …" : ""}`);
     }
-    if (o.out) fs.writeFileSync(o.out, JSON.stringify({ kind: this.kind, what, items: this.items, fields: this.fields, same: this.same, known: this.knownHits, layout: this.layout, differences: this.diffs, errors: this.errors, notes: this.notes, staleKnown: stale.map(({ used, ...k }) => k) }, null, 1));
+    if (o.out) { fs.mkdirSync(path.dirname(path.resolve(o.out)), { recursive: true }); fs.writeFileSync(o.out, JSON.stringify({ kind: this.kind, what, items: this.items, fields: this.fields, same: this.same, known: this.knownHits, layout: this.layout, differences: this.diffs, errors: this.errors, notes: this.notes, staleKnown: stale.map(({ used, ...k }) => k), layoutPlaces: this.layoutPlaces }, null, 1)); }
+    if (!this.items) cannotRun(`no ${what} to compare${o.only || o.limit ? " (--only / --limit left none)" : ""}`);
     const ok = this.diffs.length === 0 && this.errors.length === 0;
     const nf = (n) => n.toLocaleString("en-US");
     console.log(`fidelity ${this.kind}: ${ok ? "PASS" : "FAIL"} — ${nf(this.items)} ${what}, ${nf(this.fields)} texts compared word for word with the stage 3 files; ${nf(items)} with a difference (${nf(nHunks)} places)${this.knownHits ? `, ${nf(this.knownHits)} known source faults` : ""}${this.layout ? `, ${nf(this.layout)} places where the page sets apart parts the file runs together` : ""}${this.errors.length ? `, ${nf(this.errors.length)} errors` : ""} (${secs} s)`);

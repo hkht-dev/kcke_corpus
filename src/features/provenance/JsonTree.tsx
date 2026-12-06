@@ -82,7 +82,7 @@ const Node = memo(function Node({ k, v, level, depth, comma }: { k?: string; v: 
  */
 export function JsonTree({ value, depth = 1, className }: { value: unknown; depth?: number; className?: string }) {
   return (
-    <div className={cn("overflow-x-auto font-mono text-[13px] leading-6 text-ink", className)}>
+    <div className={cn("overflow-x-auto font-mono text-[13px] leading-6 text-ink", className)} data-id="">
       <Node v={value} level={0} depth={depth} comma={false} />
     </div>
   );

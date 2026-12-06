@@ -1,6 +1,6 @@
 // What a visitor who is NOT signed in gets from the published site, in a real browser.
 //   node scripts/qa/liveprobe.cjs [out dir] [base url]
-//   defaults: out dir ./liveprobe-out, base https://vani-atlas.lovable.app
+//   defaults: out dir $TMPDIR/vani-liveprobe (outside the checkout), base https://vani-atlas.lovable.app
 // For each address and width: HTTP status, time to network idle, <h1>, sideways scroll, console errors, number of
 // requests, and — the point of the check — how many requests went to the data folders (/index /kg /corpus /pagefind).
 // On the locked site every address must show the sign-in page ("Vāṇī Atlas" h1) and make NO data request.
@@ -8,7 +8,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 (async () => {
-  const out = process.argv[2] || 'liveprobe-out';
+  const out = process.argv[2] || require('path').join(process.env.TMPDIR || '/tmp', 'vani-liveprobe');
   const base = (process.argv[3] || 'https://vani-atlas.lovable.app').replace(/\/$/, '');
   const host = new URL(base).host;
   fs.mkdirSync(out, { recursive: true });

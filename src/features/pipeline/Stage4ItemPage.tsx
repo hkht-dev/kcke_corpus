@@ -10,6 +10,8 @@ import { cn } from "@/lib/cn";
 import { to, verseLabel } from "@/lib/refs";
 import { kgTo } from "@/lib/kg";
 import { KgNotice } from "@/features/kg/KgNotice";
+import { bareTitle } from "@/features/reader/proseText";
+import { usePageTitle } from "@/features/shell/title";
 import {
   S4_COLLECTION, S4_COUNT_KEYS, S4_COUNT_LABELS, S4_MAIN_KEYS, S4_VERDICT_LABEL, isS4Kind, s4Bytes, s4To, useStage4For, useStage4Summary,
   type S4CountKey, type S4Item, type S4Kind, type S4Part,
@@ -27,11 +29,22 @@ const MAIN_LABEL: Partial<Record<S4CountKey, string>> = {
   analogies: "Analogies", refuted: "Views answered", instructions: "Instructions", stories: "Stories & events", chains: "Processes", terms: "Sanskrit terms",
 };
 
-/** The text as its own page names it. */
+/** The text as its own reading page names it: a verse with its range ("SB 5.16.13–14"), a chapter without the number some
+ *  files put in front of its title, a front-matter piece by its section ("Foreword"; the index carries it as the title). */
 function textTitle(kind: S4Kind, item: S4Item): string {
-  if (kind === "v") return verseLabel(item.id);
+  if (kind === "v") return `${verseLabel(item.id)}${item.end ? `–${item.end}` : ""}`;
   if (kind === "t") return item.title ? `To ${item.title}` : "Letter";
+  if (kind === "b") return (item.title && bareTitle(item.title)) || item.id;
   return item.title ?? item.id;
+}
+/** The record kinds the study notes show: a text whose files hold none of them would open an empty notes page (A6a-21). */
+const NOTES_KEYS: S4CountKey[] = ["chunks", "concepts", "claims", "cites", "questions", "analogies", "refuted", "instructions", "stories", "chains"];
+const hasNotes = (item: S4Item) => NOTES_KEYS.some((k) => item.counts[k] > 0);
+function noNotes(kind: S4Kind, item: S4Item, unit: string): string {
+  if (item.status === "excluded") return `No study notes: none are planned for this ${unit}.`;
+  if (kind === "s") return "No study notes: songs have not been extracted yet.";
+  if (item.exists) return `No study notes: ${item.present === 1 ? "its knowledge file holds" : "its knowledge files hold"} no concepts, key points or other records to show.`;
+  return `No study notes: nothing has been extracted from this ${unit} yet.`;
 }
 function describe(kind: S4Kind, item: S4Item): string {
   const when = item.date ? ` · ${dateWords(item.date)}` : "";
@@ -96,6 +109,8 @@ function PartRow({ kind, part, single }: { kind: S4Kind; part: S4Part; single: b
 function ItemView({ kind, id }: { kind: S4Kind; id: string }) {
   const { data: item, isLoading, isError, error, refetch } = useStage4For(kind, id);
   const summary = useStage4Summary().data;
+  // the tab names the text as its reading page does, with the date of a talk or a letter (440 talks are called "Room Conversation")
+  usePageTitle(item ? textTitle(kind, item) : id, item?.date && (kind === "l" || kind === "t") ? dateWords(item.date) : null, "Extraction coverage");
   const collection = S4_COLLECTION[kind];
   const name = COLL_SHORT[collection];
   const crumbs = (last: string) => [{ label: "Extraction coverage", to: s4To.dashboard() }, { label: name, to: s4To.collection(collection) }, { label: last }];
@@ -140,7 +155,7 @@ function ItemView({ kind, id }: { kind: S4Kind; id: string }) {
     <Page wide>
       <PageHeader crumbs={crumbs(title)} eyebrow={`Knowledge file · ${KIND_LABEL[kind]}`}
         title={<span className="break-words [overflow-wrap:anywhere]">{title}</span>}
-        lede={<>{describe(kind, item)} · <span className="font-mono text-base">{id}</span>. {statusSentence(kind, item.status, item.present, item.expected)}</>}
+        lede={<>{describe(kind, item)} · <span className="font-mono text-base">{id}</span>{id.endsWith(".") ? "" : "."} {statusSentence(kind, item.status, item.present, item.expected)}</>}
         actions={route3 ? <Button to={route3} variant="primary" icon={<BookOpen />} className="max-sm:h-11">Read the {unit}</Button> : undefined} />
       <KgNotice className="mb-6" />
 
@@ -170,7 +185,7 @@ function ItemView({ kind, id }: { kind: S4Kind; id: string }) {
           </div>
           <div className="mt-3 space-y-3">
             <PathLine label={!item.folder ? "Folder" : item.present === 1 ? "File" : "Folder"}
-              path={!item.folder ? "none yet: no knowledge files have been made for this collection" : item.present === 1 ? item.files[0].repoPath : `data/stage4/${item.folder}/`} />
+              path={!item.folder ? (item.status === "excluded" ? `none: no knowledge file is planned for this ${unit}` : "none yet: no knowledge files have been made for this collection") : item.present === 1 ? item.files[0].repoPath : `data/stage4/${item.folder}/`} />
             {item.exists && item.empty === item.present && <p className="text-sm text-warn">{item.present === 1 ? "The file is" : "All of them are"} empty: no concepts and no key points were extracted.</p>}
             {item.exists && (
               <p className="text-sm text-muted [overflow-wrap:anywhere]">
@@ -189,9 +204,9 @@ function ItemView({ kind, id }: { kind: S4Kind; id: string }) {
             {item.duplicateOf && <p className="text-sm text-muted">Upstream marks this song as a duplicate of <Link to={s4To.item("s", item.duplicateOf)} className="break-all font-mono text-[0.8125rem] text-accent hover:underline">{item.duplicateOf}</Link>.</p>}
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
-            {kg && item.kgId
+            {kg && item.kgId && hasNotes(item)
               ? <Button to={kgTo.unit(kg, item.kgId)} icon={<Sparkles />} size="sm" className="max-sm:h-11">Study notes</Button>
-              : <span className="text-sm text-muted">{kind === "s" ? "No study notes: songs have not been extracted yet." : `No study notes: nothing has been extracted from this ${unit}.`}</span>}
+              : <span className="text-sm text-muted">{noNotes(kind, item, unit)}</span>}
           </div>
         </div>
       </section>
@@ -219,6 +234,7 @@ function ItemView({ kind, id }: { kind: S4Kind; id: string }) {
               ? (item.exists ? `One knowledge file is made from this ${unit}.` : `One knowledge file is to be made from this ${unit}; it has not been extracted yet.`)
               : `Each ${one} of the ${unit} has its own knowledge file: ${nf(item.present)} of ${nf(item.expected)} are extracted.`}
             {item.empty > 0 && <> {nf(item.empty)} {item.empty === 1 ? "is" : "are"} empty.</>}
+            {item.exists && <> Text of the {unit} quoted inside a file is the extraction program&apos;s copy and can differ from the source in spelling; the {unit} itself is on its reading page.</>}
           </p>
         )}
         {item.expected === 0 ? (

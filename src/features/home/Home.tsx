@@ -126,7 +126,7 @@ function Hero({ manifest, quick, failed, onRetry }: { manifest: T.Manifest | und
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm">
               <span className="text-faint">Most cited:</span>
               {quick.map((id) => (
-                <Link key={id} to={to.verse(id)} className="rounded-full border border-line bg-surface/70 px-3 py-1 text-muted backdrop-blur transition hover:border-accent/60 hover:text-accent">
+                <Link key={id} to={to.verse(id)} className="touch-target rounded-full border border-line bg-surface/70 px-3 py-1 text-muted backdrop-blur transition hover:border-accent/60 hover:text-accent">
                   {verseLabel(id)}
                 </Link>
               ))}
@@ -218,8 +218,8 @@ function VerseOfTheDay({ source, failed, onRetry }: { source: VerseSource | unde
         )
       ) : (
         <>
-          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-            <Link to={to.verse(id)} className="hover:text-accent">{verseLabel(id)}</Link>
+          <h2 className="mt-3 h-section">
+            <Link to={to.verse(id)} className="touch-target hover:text-accent">{verseLabel(id)}</Link>
             <span className="ml-3 align-middle font-sans text-sm font-normal text-muted">{BOOK_TITLES[verseBook(id)]}</span>
           </h2>
           {v.isLoading && <div className="mt-6 h-40 animate-pulse rounded-xl bg-raised" aria-busy="true" />}
@@ -322,7 +322,7 @@ function Surprise({ manifest }: { manifest: T.Manifest | undefined }) {
     <motion.div {...fadeUp} className="card flex flex-1 flex-col gap-5 p-6 sm:p-7">
       <div>
         <div className="eyebrow">Serendipity</div>
-        <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight">Open the corpus anywhere</h2>
+        <h2 className="mt-2 h-section">Open the corpus anywhere</h2>
         <p className="mt-2 text-muted">
           A verse, a talk, a letter, a book chapter or a song, chosen at random from the whole library — each text as likely as any other. You may land in a 1947 letter, a morning walk, or the middle of the Tenth Canto.
         </p>
@@ -373,7 +373,7 @@ function Composition({ words, failed }: { words: Record<string, number> | undefi
       <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         {parts.map((p) => (
           <li key={p.key}>
-            <Link to={p.href} className="group flex items-center gap-2">
+            <Link to={p.href} className="group flex items-center gap-2 max-sm:min-h-11">
               <span className={cn("size-2 shrink-0 rounded-full", TONE[p.tone].dot)} />
               <span className="truncate text-muted group-hover:text-accent">{p.label}</span>
               <span className="ml-auto shrink-0 tabular-nums text-ink">{pct(p.n)}%</span>
@@ -438,7 +438,7 @@ function Areas({ manifest }: { manifest: T.Manifest | undefined }) {
                 <span aria-hidden className={cn("absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100", t.bar)} />
                 <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl", t.soft, t.text)}><a.Icon className="size-5" /></span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-display text-lg font-semibold tracking-tight text-ink sm:mt-4 sm:text-xl">{a.title}</h3>
+                  <h3 className="h-card sm:mt-4">{a.title}</h3>
                   <div className="flex flex-wrap items-baseline gap-x-2 sm:mt-1">
                     <span className={cn("font-display text-2xl font-semibold tabular-nums sm:text-3xl", t.text)}>{a.figure}</span>
                     <span className="text-sm text-muted">{a.unit}</span>
@@ -473,7 +473,7 @@ function MostDiscussed({ top, failed }: { top: [string, number][] | undefined; f
   return (
     <section aria-label="Most discussed verses">
       <SectionTitle eyebrow="Cross-references" title="Most discussed verses"
-        actions={<Link to={to.explore()} className="inline-flex items-center gap-1 text-sm text-muted hover:text-accent">See the citation map <ArrowRight className="size-4" /></Link>} />
+        actions={<Link to={to.explore()} className="inline-flex items-center gap-1 text-sm text-muted hover:text-accent max-sm:min-h-11">See the citation map <ArrowRight className="size-4" /></Link>} />
       <ol className="scrollbar-thin -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
         {(top ? rows : Array.from({ length: 8 }, () => null)).map((r, i) => {
           if (!r) return <li key={i} aria-hidden className="card h-28 w-56 shrink-0 animate-pulse bg-raised/40 sm:w-auto" />;
@@ -510,14 +510,14 @@ function KnowledgeTile() {
   return (
     <motion.section {...fadeUp} aria-labelledby="home-knowledge-title" className="card flex min-w-0 flex-1 flex-col p-5 sm:p-6 lg:basis-2/5">
       <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent"><Sparkles aria-hidden className="size-3.5" /> Knowledge layer</div>
-      <h2 id="home-knowledge-title" className="mt-1 font-display text-2xl font-semibold text-ink">Concepts, key points and questions</h2>
+      <h2 id="home-knowledge-title" className="mt-1 h-section">Concepts, key points and questions</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted">
         A study map drawn from the texts{c ? <> — <span className="tabular-nums text-ink">{nf(c.concepts)}</span> concepts, <span className="tabular-nums text-ink">{nf(c.claims)}</span> key points and <span className="tabular-nums text-ink">{nf(c.questions)}</span> questions</> : null}, each one linked back to the verse, talk, letter or chapter it came from.
       </p>
       <KgNotice className="mt-4" />
       <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5 text-sm">
-        <Link to={to.knowledge()} className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">Open the knowledge hub <ArrowRight aria-hidden className="size-4" /></Link>
-        <Link to={kgTo.atlas()} className="text-muted hover:text-accent">Concept galaxy</Link>
+        <Link to={to.knowledge()} className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline max-sm:min-h-11">Open the knowledge hub <ArrowRight aria-hidden className="size-4" /></Link>
+        <Link to={kgTo.atlas()} className="text-muted hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Concept galaxy</Link>
       </div>
     </motion.section>
   );
@@ -600,9 +600,9 @@ export default function Home() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Three decades</div>
-                  <h2 className="mt-1 font-display text-2xl font-semibold text-ink sm:text-3xl">The pulse of the corpus</h2>
+                  <h2 className="mt-1 h-section">The pulse of the corpus</h2>
                 </div>
-                <Link to={to.timeline()} className="inline-flex items-center gap-1 text-sm text-muted hover:text-accent">Open the timeline <ArrowRight className="size-4" /></Link>
+                <Link to={to.timeline()} className="inline-flex items-center gap-1 text-sm text-muted hover:text-accent max-sm:min-h-11">Open the timeline <ArrowRight className="size-4" /></Link>
               </div>
               <p className="mt-1 text-sm text-muted">Talks and letters, year by year. Select a year to step into it.</p>
               <div className="mt-auto pt-6">{chart}</div>

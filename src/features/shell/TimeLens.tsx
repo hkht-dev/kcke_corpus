@@ -18,7 +18,7 @@ import { CalendarRange, X } from "lucide-react";
 import { inLens, useTimeLens } from "@/lib/store";
 import { getJSON, indexUrl, useLectures, useManifest, useStats } from "@/lib/data";
 import type { Days } from "@/lib/types";
-import { nf } from "@/components/ui";
+import { nf, useBackCloses } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { trapTab } from "./dom";
 
@@ -282,6 +282,7 @@ interface Drag { kind: DragKind; anchor: number; grab: number; width: number; st
 interface Choice { sel: Range; exact: { from: string; to: string } | null; dirty: boolean }
 
 function LensPopover({ anchor, onClose }: { anchor: RefObject<HTMLElement | null>; onClose: (refocus: boolean) => void }) {
+  useBackCloses(true, () => onClose(false));          // on a phone, Back closes the lens instead of leaving the page (A13-04)
   const from = useTimeLens((s) => s.from), to = useTimeLens((s) => s.to);
   const setLens = useTimeLens((s) => s.setLens), clearLens = useTimeLens((s) => s.clearLens);
   const [choice, setChoice] = useState<Choice>(() => ({ sel: lensToRange(from, to), exact: null, dirty: false }));
