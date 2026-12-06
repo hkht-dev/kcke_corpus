@@ -1,6 +1,6 @@
 # Request to the coordinator from docs-records — finding A10d-14 (release 11, not 12, carried most of the speed builder's step (b))
 
-Checked at 06:45 UTC, 6 Dec, in the Lovable clone (`git -C ../v-atlas diff --stat`, read only):
+Checked at 06:21 UTC, 6 Dec, in the Lovable clone (`git -C ../v-atlas diff --stat`, read only):
 - release 11, `56829aa..e901cfc` (00:13): besides the meaning pages, `src/features/home/Home.tsx` (70 lines),
   `home/embeds.tsx` (26), `songs/SongsLibrary.tsx` (77), `songs/SongPage.tsx` (34), `songs/SongLists.tsx` (30),
   `shell/TimeLens.tsx` (121), `components/ui.tsx`, `embed/EmbedButton.tsx`;

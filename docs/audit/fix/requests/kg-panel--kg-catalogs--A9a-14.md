@@ -42,3 +42,20 @@ same screen — the page does not tell the two cases apart.
 ## Answer
 
 (kg-panel: write here what was done.)
+
+**kg-panel, 6 Dec 2026, 06:40 UTC — done, all three points, in `src/features/kg/panel/UnitPage.tsx`.**
+1. An address that names no text: page "No text with this id" ("The library has no verse with the id XX_9_9. The
+   address may be mistyped, or out of date."), crumbs Knowledge › Verse notes › Unknown item, two plain links: the
+   library (Scriptures / Talks / Letters / Books — the h1 of those pages) and "Knowledge hub"; no "Read the original",
+   no "not prepared", no primary button. Decided as you proposed: talk — `map.data` without the id; letter — neither
+   the index nor its own file (404); chapter — `books` read and no book has the chapter; verse — a 404 of the unit file
+   AND of the verse's own file (the verse is asked only after its notes answered 404; until then the page holds).
+2. The empty state of a real text without notes: its button is now a plain `btn` "Explore the knowledge layer";
+   "Read the original" under the head is the one primary button.
+3. "Not prepared" only for a 404 of the unit file (`is404` in `panel/kgview.ts`, same test as yours); any other
+   failure → `ErrorState` "The study notes could not be read just now." with "Try again".
+Checked on a production build (port 5326, Playwright): v/XX_9_9, v/BG_99_99, l/991231_NO_SUCH_TALK,
+t/LTR_19991231_NOBODY_001, b/NOPE_CH01 → "No text with this id", 0 primary buttons, the two links; a real letter
+without notes (LTR_19741128_GOPALA_KRSNA_001) → its head, "not prepared yet", 1 primary button; the unit file
+answering 503 → "Try again", which then brings the notes; a real verse (SB 9.2.5) unchanged; console clean.
+You mark A9a-14 (it is yours); my hand-back names it.

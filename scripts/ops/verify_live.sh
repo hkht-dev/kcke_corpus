@@ -11,7 +11,8 @@
 #   - the public head says nothing about the inside (owner's decision, 6 Dec 2026): <title>, description and the link
 #     preview's title and description are the fixed ones on the home page and on deep links, and so is the install
 #     manifest (EXPECT_TITLE / EXPECT_DESCRIPTION, when the owner changes the wording);
-#   - robots.txt keeps crawlers out of the data folders.
+#   - robots.txt keeps crawlers out of the data folders;
+#   - the data repository on GitHub refuses an anonymous request (only a note while it is public; PRIVATE_REPO=1).
 # /pagefind/pagefind.js is library code and is served (by design). The last line starts with "RESULT:". Exit code 0 =
 # live and locked; 1 = a check failed, or the deployment did not go live within 12 minutes; 2 = the site did not answer.
 # VERIFY_JSON=<file> also writes the result as JSON (time, deployment id, failures) for the release record.
@@ -100,4 +101,15 @@ else
   miss=""; for d in /index/ /corpus/ /kg/ /pagefind/; do printf '%s\n' "$R" | grep -qx "Disallow: $d" || miss="$miss $d"; done
   if [ -n "$miss" ]; then bad "robots.txt does not keep crawlers out of:$miss"; else echo "robots.txt: the data folders are disallowed"; fi
 fi
+# The data repository: the site reads the data from GitHub at the pinned commit. While the repository is public anyone
+# can read the data there without approval (owner's decision; A8b-23): a note. Once it is private, PRIVATE_REPO=1 (in
+# .github/workflows/live-watch.yml) makes an anonymous answer with the data a failure.
+RAW="${DATA_RAW_URL:-https://raw.githubusercontent.com/hkht-dev/kcke_corpus/HEAD/public/index/manifest.json}"
+rc=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$RAW" 2>/dev/null || true)
+case "$rc" in
+  401|403|404) echo "data repository: an anonymous request is refused ($rc)" ;;
+  200) if [ "${PRIVATE_REPO:-0}" = 1 ]; then bad "the data repository gives the data to an anonymous request ($RAW)"
+       else echo "data repository: public — the data can be read on GitHub without approval (owner's decision; PRIVATE_REPO=1 makes it a failure)"; fi ;;
+  *) echo "data repository: no clear answer (http ${rc:-none}) — not judged" ;;
+esac
 if [ -z "$FAILS" ]; then finish 0 "live and locked ($NOW)"; else finish 1 "CHECK FAILED — $(printf '%s' "$FAILS" | grep -c .) problem(s), see the lines marked !! above"; fi

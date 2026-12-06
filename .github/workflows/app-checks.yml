@@ -1,0 +1,129 @@
+name: App checks
+
+# The checks of scripts/release/release.sh that need neither the Lovable clone nor the lock harness, on GitHub's
+# machines: the sync guard, type check, globe module, build, links check and fidelity checks (job "code"), then the
+# smoke test, the looks pass and the behaviour tests at desktop and phone size against a build served next to the data
+# (job "browser"). docs/RELEASING.md §6, "On GitHub".
+#
+# Not on every push: the working branch takes a save every ten minutes, often in the middle of someone's work. It runs
+#   - when a release is recorded: scripts/ops/record_release.py writes releases/<n>.json, and the save that carries it
+#     is pushed — the checks then run on exactly the tree of that save;
+#   - by hand: Actions → App checks → Run workflow (choose the branch; the browser job can be left out).
+# No secret is used or needed, and none may be added here. Reports: the run's artifacts (14 days).
+
+on:
+  push:
+    paths: ["releases/**"]
+  workflow_dispatch:
+    inputs:
+      browser:
+        description: "also the browser job (smoke test, looks, behaviour tests) — checks out the 5.7 GB of data/stage4"
+        type: boolean
+        default: true
+      flows_mobile:
+        description: "behaviour tests at phone size too"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    name: sync guard, type check, build, links, fidelity
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # everything except the 6 GB stage-4 mirror, which none of these checks reads
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/data/stage4/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install the dependencies (package-lock.json)
+        run: npm ci --no-audit --no-fund
+      - name: Sync guard (scripts/changelog.py check)
+        run: python3 -B scripts/changelog.py check
+      - name: Type check
+        run: npx tsc --noEmit -p .
+      - name: Globe module made from the installed packages
+        run: if [ -f scripts/vendor/globe_gl.mjs ]; then node scripts/vendor/globe_gl.mjs --check; else echo "no scripts/vendor/globe_gl.mjs"; fi
+      - name: Build (as the release builds it)
+        run: BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build --outDir "$RUNNER_TEMP/dist" --emptyOutDir
+      - name: Links — every reference in the data leads somewhere (scripts/qa/links.py)
+        run: python3 -B scripts/qa/links.py --out "$RUNNER_TEMP/reports/links/map.json"
+      - name: Fidelity — the texts on the page are the texts of the source (scripts/qa/fidelity/)
+        run: |
+          n=0
+          for f in scripts/qa/fidelity/*.mjs scripts/qa/fidelity/*.cjs scripts/qa/fidelity/*.py; do
+            [ -f "$f" ] || continue
+            case "$(basename "$f")" in _*|lib.*) continue ;; esac      # helpers are not checks
+            name=$(basename "$f"); name="${name%.*}"; out="$RUNNER_TEMP/reports/fidelity/$name"; mkdir -p "$out"
+            echo "== $f"
+            case "$f" in
+              *.py) FIDELITY_OUT="$out" python3 -B "$f" ;;
+              *)    FIDELITY_OUT="$out" node "$f" ;;
+            esac
+            n=$((n + 1))
+          done
+          echo "$n fidelity check(s) passed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: code-reports
+          path: ${{ runner.temp }}/reports
+          if-no-files-found: ignore
+          retention-days: 14
+
+  browser:
+    name: smoke test, looks, behaviour tests
+    if: github.event_name == 'push' || inputs.browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4      # the whole tree: pages read stage-4 files (data/stage4) through the QA server
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install the dependencies (package-lock.json)
+        run: npm ci --no-audit --no-fund
+      - name: Playwright with Chromium (a tool of the tests, not a dependency of the site; nothing is saved)
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Build (as the release builds it)
+        run: BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build --outDir "$RUNNER_TEMP/dist" --emptyOutDir
+      - name: QA server — the build next to the data (scripts/qa/serve.mjs)
+        run: |
+          nohup node scripts/qa/serve.mjs --dist "$RUNNER_TEMP/dist" --port 4825 > "$RUNNER_TEMP/serve.log" 2>&1 &
+          for i in $(seq 1 60); do curl -fsS -o /dev/null http://127.0.0.1:4825/ && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/serve.log"; exit 1
+      - name: Smoke test — every address, dark theme, desktop
+        run: node scripts/qa/smoke.mjs --base http://127.0.0.1:4825 --out "$RUNNER_TEMP/reports/smoke"
+      - name: Looks — the reading pages and lists in light and sepia, desktop and phone (as SMOKE_LOOKS_ONLY of release.sh)
+        run: >-
+          node scripts/qa/smoke.mjs --base http://127.0.0.1:4825 --out "$RUNNER_TEMP/reports/smoke-looks"
+          --themes light,sepia --mobile
+          --only "/verse/BG_2_13,/read/BG,/books/,/lectures,/letters,/songs,/search,/today,/people/,/knowledge/concept/,/timeline,/places/,/me,/login"
+      - name: Behaviour tests — desktop
+        run: node scripts/qa/flows.mjs --base http://127.0.0.1:4825 --out "$RUNNER_TEMP/reports/flows"
+      - name: Behaviour tests — phone
+        if: github.event_name == 'push' || inputs.flows_mobile
+        run: node scripts/qa/flows.mjs --base http://127.0.0.1:4825 --out "$RUNNER_TEMP/reports/flows-mobile" --mobile
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-reports
+          path: ${{ runner.temp }}/reports
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { BookOpenText, Users, X } from "lucide-react";
 import { Inline } from "@/components/RichText";
@@ -6,9 +6,10 @@ import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { ExplorerShell, ROW, useExplorer, type Explorer } from "./Explorer";
 import { CardFoot, CardShell, CardTitle, Eyebrow, Facet, VirtualGrid, soft, useCatalogCtx, useLanes } from "./parts";
-import { isNodeId, tallyExtra, xkey, xkeys, xlabel, xwords, type Row } from "./lib";
+import { castAliases, isNodeId, tallyExtra, xkey, xkeys, xlabel, xwords, type Row } from "./lib";
 
-export function StoryCard({ row, who, onWho }: { row: Row; who?: string; onWho?: (key: string) => void }) {
+/** who: the key of the chosen person's group; alias: castAliases(…).map, to know which names of the card belong to it */
+export function StoryCard({ row, who, onWho, alias }: { row: Row; who?: string; onWho?: (key: string) => void; alias?: Map<string, string> }) {
   const { it } = row;
   const { domain, concept } = useCatalogCtx();
   // the characters as extracted; spellings of one name are shown once, under the first of them (see xkey); a node id
@@ -31,7 +32,7 @@ export function StoryCard({ row, who, onWho }: { row: Row; who?: string; onWho?:
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <Users className="size-3.5 text-faint" aria-label="Who appears" />
           {cast.slice(0, 8).map(([k, c]) => {
-            const on = !!who && k === who;
+            const on = !!who && (alias?.get(k) ?? k) === who;
             // people are not collections: neutral chips; the chosen one takes the one selected look (accent on accent-soft)
             const cls = cn("chip !py-0.5", on ? "!border-accent/50 !bg-accent-soft !text-accent" : "!bg-raised !text-muted");
             return onWho
@@ -76,28 +77,36 @@ function CastFilter({ ex, who, typed, cast }: { ex: Explorer; who: string; typed
 const KEYS = ["who", "whoq"];
 export default function StoriesPage() {
   const [params] = useSearchParams();
-  const who = xkey(params.get("who") ?? "");
-  const typed = who ? "" : params.get("whoq") ?? "";
+  const who0 = xkey(params.get("who") ?? "");
+  const typed = who0 ? "" : params.get("whoq") ?? "";
+  // names the data links to one record are one person (castAliases); the join grows as domains are read, so the filter
+  // reads it through a ref and its signature changes with it
+  const aliasRef = useRef<Map<string, string>>(new Map());
+  const [joined, setJoined] = useState("");
   const extra = useMemo(() => {
-    if (who) return { sig: `=${who}`, keys: KEYS, test: (r: Row) => xkeys(r).includes(who) };
+    if (who0) return { sig: `=${who0}#${joined}`, keys: KEYS, test: (r: Row) => { const a = aliasRef.current, g = a.get(who0) ?? who0; return xkeys(r).some((k) => (a.get(k) ?? k) === g); } };
     const words = xwords(typed);
     return words.length
       ? { sig: `~${words.join(" ")}`, keys: KEYS, test: (r: Row) => xkeys(r).some((k) => words.every((w) => k.includes(w))) }
       : { sig: "", keys: KEYS, test: () => true };
-  }, [who, typed]);
+  }, [who0, typed, joined]);
   const ex = useExplorer("stories", { extra });
-  const cast = useMemo(() => tallyExtra(ex.loaded.rows), [ex.loaded.rows]);
+  const aliases = useMemo(() => castAliases(ex.loaded.rows), [ex.loaded.rows]);
+  useEffect(() => { aliasRef.current = aliases.map; setJoined(aliases.sig); }, [aliases]);
+  const alias = aliases.map;
+  const who = who0 && (alias.get(who0) ?? who0);
+  const cast = useMemo(() => tallyExtra(ex.loaded.rows, alias), [ex.loaded.rows, alias]);
   // `?who=` of an older link may hold a part of a name: once everything is read and no name is exactly that, read it as typed text
   const { exact, set } = ex;
   const stale = !!who && exact && !cast.some((c) => c[0] === who);
   useEffect(() => { if (stale) set({ who: null, whoq: params.get("who") }); }, [stale, set, params]);
   const lanes = useLanes([[1000, 2]]);
-  const onWho = (key: string) => set({ who: key === who ? null : key, whoq: null });
+  const onWho = (key: string) => set({ who: (alias.get(key) ?? key) === who ? null : alias.get(key) ?? key, whoq: null });
   return (
-    <ExplorerShell ex={ex} card={(r) => <StoryCard row={r} who={who} />} placeholder="Filter stories… try “Prahlāda”, “Ajāmila”, “elephant”"
+    <ExplorerShell ex={ex} card={(r) => <StoryCard row={r} who={who} alias={alias} />} placeholder="Filter stories… try “Prahlāda”, “Ajāmila”, “elephant”"
       filters={cast.length > 0 ? <CastFilter ex={ex} who={who} typed={typed} cast={cast} /> : undefined}>
       <VirtualGrid key={`${ex.viewKey}|${lanes}`} items={ex.view.list} lanes={lanes} gap={16} getKey={(r) => r.id}
-        estimate={(r) => 290 + Math.ceil((r.it.text?.length ?? 0) / (lanes > 1 ? 62 : 48)) * 27} render={(r) => <StoryCard row={r} who={who} onWho={onWho} />} />
+        estimate={(r) => 290 + Math.ceil((r.it.text?.length ?? 0) / (lanes > 1 ? 62 : 48)) * 27} render={(r) => <StoryCard row={r} who={who} onWho={onWho} alias={alias} />} />
     </ExplorerShell>
   );
 }

@@ -319,10 +319,10 @@ const lazyIndex = <R,>(file: string, enabled: boolean) =>
   // same query key as src/lib/data.ts, so pages that use usePeople()/usePlaces()/useBooks() share the cache
   useQuery({ queryKey: ["index", file], queryFn: () => getJSON<R>(indexUrl(file)), enabled, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1 });
 
-type NameKind = "book" | "place" | "person" | "song" | "concept";
+type NameKind = "book" | "place" | "person" | "song" | "concept" | "journey";
 /** The entries of one kind that the typed text finds, best first; `best` is the rank of the first (see `rank`). */
 export interface NameGroup { kind: NameKind; heading: string; best: number; entries: Entry[] }
-const HEADING: Record<NameKind, string> = { book: "Books", place: "Places", person: "People", song: "Songs", concept: "Concepts" };
+const HEADING: Record<NameKind, string> = { book: "Books", place: "Places", person: "People", song: "Songs", concept: "Concepts", journey: "Journeys" };
 
 /** The lists the names come from, loaded on first use and prepared once. `deep` adds the 17,000 concepts of the knowledge layer. */
 function useNameSources(enabled: boolean, deep: boolean) {
@@ -453,7 +453,7 @@ type Block =
   | { kind: "cmd"; best: number; cmds: Cmd[] }
   | (NameGroup & { kind: Exclude<NameKind, "concept"> });
 /** Among groups that match equally well: pages, commands, then the larger things before the smaller. */
-const ORDER: Record<Block["kind"], number> = { page: 0, cmd: 1, book: 2, place: 3, person: 4, song: 5 };
+const ORDER: Record<Block["kind"], number> = { page: 0, cmd: 1, book: 2, place: 3, person: 4, song: 5, journey: 6 };
 /** An exact name and a name the thing also goes by are one class; so are first words and their aliases, and so on. */
 const tier = (r: number) => Math.ceil(r / 10);
 
@@ -540,6 +540,15 @@ function PaletteDialog() {
   }, [query, refs.data]);
   // The concepts (a large list) are fetched once a word of three letters is typed — not for a reference such as "bg 2.13"
   useEffect(() => { if (!jump && t?.w.some((w) => /[a-z]{3}/.test(w))) setDeep(true); }, [jump, t]);
+  // Single journeys are worked out from twelve indexes, the talks and letters among them (about 590 kB compressed): too
+  // much for every ⌘K. They are loaded when the typed text asks for them ("journey london", "journeys 1976") and from
+  // then on listed for any text, in this visit.
+  const askJourneys = !!t?.w.some((w) => w.startsWith("journ"));
+  const [wantJourneys, setWantJourneys] = useState(false);
+  const [journeys, setJourneys] = useState<Journey[] | null>(null);
+  useEffect(() => { if (askJourneys) setWantJourneys(true); }, [askJourneys]);
+  const journeyNames = useMemo(() => (journeys ?? []).map((j, i) => { const n = [nameOf(j.title), nameOf(j.family)]; return { j, i, n, hay: hayOf(n) }; }), [journeys]);
+  const journeysPending = askJourneys && !journeys;
 
   /** Everything the typed text names, in the order it is listed. */
   const found = useMemo(() => {
@@ -553,9 +562,13 @@ function PaletteDialog() {
     if (acts.list.length) blocks.push({ kind: "cmd", best: acts.best, cmds: acts.list.map((x) => x.c) });
     let concepts: NameGroup | null = null;
     for (const g of findNames(src, t)) { if (g.kind === "concept") concepts = g; else blocks.push(g as Block); }
+    // "journey london": the word that asks for the journeys is not part of their names
+    const tj = askJourneys ? typedOf(wordsOf(query).filter((w) => !w.startsWith("journ")).join(" ")) : t;
+    const paths = tj && journeyNames.length ? pick(journeyNames, (x) => (may(x.hay, tj) ? best(x.n, tj) : 0), (x) => -x.i, 6) : null;
+    if (paths?.list.length) blocks.push({ kind: "journey", heading: HEADING.journey, best: paths.best, entries: paths.list.map(({ j }) => ({ id: `journey:${j.slug}`, label: j.title, sub: j.blurb, href: to.journey(j.slug), icon: "journey" })) });
     blocks.sort((a, b) => tier(b.best) - tier(a.best) || ORDER[a.kind] - ORDER[b.kind]);
     return { strong: blocks.filter((b) => b.best >= STRONG), weak: blocks.filter((b) => b.best < STRONG), related, concepts };
-  }, [t, typed, pages, cmds, src]);
+  }, [t, typed, query, pages, cmds, src, askJourneys, journeyNames]);
 
   const go = (e: Recent) => {
     setRecent(pushRecent(e));
@@ -599,7 +612,7 @@ function PaletteDialog() {
   const showHits = query.length >= 2 && live.docs.length > 0;
   const searching = query.length >= 2 && live.status === "loading";
   const showAll = query.length >= 2 && live.status !== "missing";
-  const nothing = !!query && !jump && !found?.strong.length && !found?.weak.length && !found?.related.length && !found?.concepts && !showHits && !searching;
+  const nothing = !!query && !jump && !found?.strong.length && !found?.weak.length && !found?.related.length && !found?.concepts && !showHits && !searching && !journeysPending;
   const elsewhere = query.length >= 3 && !jump;
   const counted = live.status === "ready" && live.q === query && live.total > 0;
 
@@ -626,6 +639,7 @@ function PaletteDialog() {
       contentClassName="vani-pal fixed left-1/2 top-2 z-[71] w-[min(94vw,44rem)] -translate-x-1/2 outline-none sm:top-[max(1rem,11vh)]"
       className="popover flex max-h-[calc(var(--pal-vh,100dvh)-1rem)] flex-col overflow-hidden rounded-2xl sm:max-h-[min(78dvh,40rem)]">
       <style>{PALETTE_CSS}</style>
+      {wantJourneys && !journeys && <JourneyFeed onReady={setJourneys} />}
       <div className="border-b border-line">
         <div className="flex items-center gap-2 pl-4 pr-1.5 sm:gap-3 sm:pr-3">
           {searching ? <LoaderCircle className="size-5 shrink-0 animate-spin text-accent" aria-hidden /> : <Search className="size-5 shrink-0 text-faint" aria-hidden />}
@@ -667,6 +681,11 @@ function PaletteDialog() {
         )}
 
         {found?.strong.map(block)}
+        {journeysPending && (
+          <Group heading={HEADING.journey}>
+            <p className="flex items-center gap-2 px-3 py-2 text-sm text-faint"><LoaderCircle className="size-4 shrink-0 animate-spin" aria-hidden />Working out the journeys…</p>
+          </Group>
+        )}
         {found && found.related.length > 0 && <Group heading="Related sections">{found.related.map(pageRow)}</Group>}
 
         {(showAll || showHits) && (
@@ -739,6 +758,14 @@ function PaletteDialog() {
       </div>
     </Command.Dialog>
   );
+}
+
+/** Mounted once the journeys are asked for: loads their indexes (shared with the journeys pages) and hands the list up
+ *  once — an empty one when they cannot be worked out. */
+function JourneyFeed({ onReady }: { onReady: (list: Journey[]) => void }) {
+  const { list, pending } = useJourneys();
+  useEffect(() => { if (!pending) onReady(list); }, [pending, list, onReady]);
+  return null;
 }
 
 /* ------------------------------------------------------------------ rows */

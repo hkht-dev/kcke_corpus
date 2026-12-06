@@ -409,15 +409,50 @@ export function xkeys(r: Row): string[] {
   if (!k) { k = (r.it.extra ?? []).map((e) => xkey(String(e ?? ""))).filter(Boolean); extraKeys.set(r, k); }
   return k;
 }
+/** Names the data links to one concept record are one person: the stories carry `extraIds` beside `extra` (the record
+    of a cast member where the part names exactly that concept), so "Nārada" and "Nārada Muni", "Yaśodā" and "mother
+    Yaśodā" are joined under the key used most often. A key with the mark of an initiated name (dāsa, dāsī, brahmacārī) is
+    never joined with one without it (Vāmanadeva dāsa is not Lord Vāmanadeva). Keys without a record keep the spelling
+    fold of `xkey`. map: key → the key of its group (only keys that differ from theirs); sig: changes when the map does. */
+const INITIATED = /\b(?:das|dasa|dasi|brahmacari)\b/;
+export function castAliases(rows: Row[]): { map: Map<string, string>; sig: string } {
+  const count = new Map<string, number>(), parent = new Map<string, string>();
+  const find = (x: string): string => { let r = x; while (parent.has(r) && parent.get(r) !== r) r = parent.get(r)!; parent.set(x, r); return r; };
+  const firstOf = new Map<string, string[]>();   // record id -> its first key without / with the initiated mark
+  for (const r of rows) {
+    const ks = xkeys(r), ex = r.it.extra ?? [], ids = Array.isArray(r.it.extraIds) ? r.it.extraIds : null;
+    for (let i = 0, j = 0; i < ex.length; i++) {
+      if (!String(ex[i] ?? "").trim()) continue;
+      const k = ks[j++]; if (!k) continue;
+      count.set(k, (count.get(k) ?? 0) + 1);
+      const id = ids?.[i];
+      if (typeof id !== "string" || !id) continue;
+      const slot = INITIATED.test(k) ? 1 : 0;
+      let f = firstOf.get(id); if (!f) firstOf.set(id, f = []);
+      if (f[slot] === undefined) f[slot] = k;
+      else { const a = find(f[slot]), b = find(k); if (a !== b) parent.set(b, a); }
+    }
+  }
+  const groups = new Map<string, string[]>();
+  for (const k of parent.keys()) { const g = find(k); const l = groups.get(g); if (l) l.push(k); else groups.set(g, [k]); }
+  const map = new Map<string, string>();
+  for (const keys of groups.values()) {
+    if (keys.length < 2) continue;
+    const head = keys.reduce((a, b) => { const d = (count.get(b) ?? 0) - (count.get(a) ?? 0); return d > 0 || (d === 0 && b < a) ? b : a; });
+    for (const k of keys) if (k !== head) map.set(k, head);
+  }
+  return { map, sig: map.size ? hash53([...map].sort((a, b) => (a[0] < b[0] ? -1 : 1)).join("|")).toString(36) : "" };
+}
 /** Tally of `extra` values across rows: [key, label, count], most frequent first. The label of a key is the spelling
-    the rows use most often for it (a spelling written out before a node id). */
-export function tallyExtra(rows: Row[]): [string, string, number][] {
+    the rows use most often for it (a spelling written out before a node id). With `alias` (castAliases) the keys of one
+    group are counted as one. */
+export function tallyExtra(rows: Row[], alias?: Map<string, string>): [string, string, number][] {
   const m = new Map<string, { n: number; spell: Map<string, number> }>();
   for (const r of rows) {
     const ks = xkeys(r); const ex = r.it.extra ?? []; const once = new Set<string>();   // a row counts once per key
     for (let i = 0, j = 0; i < ex.length; i++) {
       const label = String(ex[i] ?? "").trim(); if (!label) continue;
-      const k = ks[j++]; if (!k || once.has(k)) continue;
+      const raw = ks[j++]; const k = raw && (alias?.get(raw) ?? raw); if (!k || once.has(k)) continue;
       once.add(k);
       let e = m.get(k); if (!e) { e = { n: 0, spell: new Map() }; m.set(k, e); }
       e.n++;

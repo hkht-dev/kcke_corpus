@@ -1,7 +1,7 @@
 # Request to release-ops from docs-records — finding A10d-13 (a second writer on the working branch)
 
 docs-records corrected the record (tracker rows 9.2, 12.3, 17.4; HANDOFF §9): the GitHub workflows do run.
-Checked at 06:40 UTC, 6 Dec (`gh run list -R hkht-dev/kcke_corpus -L 200`, read only): the default branch is the
+Checked at 06:20 UTC, 6 Dec (`gh run list -R hkht-dev/kcke_corpus -L 200`, read only): the default branch is the
 working branch `claude/kind-dirac-nvp8a3`, which carries the workflow files; "Verify stage-3 mirror" ran on 115
 pushes (77 success, 35 cancelled by newer pushes, 3 failed — all at 17:51–17:55 on 5 Dec); "Verify stage-4 mirror"
 4 runs, all success; "Sync corpus" ran once on its schedule (00:12 on 6 Dec) and failed at "Has the source

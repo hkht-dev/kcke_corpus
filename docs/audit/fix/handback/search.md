@@ -17,15 +17,24 @@ Builder 1 worked until 05:36 UTC (stopped by a usage limit); builder 2 took over
 - A4a-31 `partly` and A10c-07 `partly` were marked by builder 1 (index text without markup; the Pagefind program
   watched, memory measured at 7.0 GB). What is left of both belongs to other packages (requests below).
 
+- 06:30 — **the search page is rewritten around the record table** (`src/features/search/SearchPage.tsx`, new;
+  `table.ts` finished — `datedIn`, `everyUnit`; `pagefind.ts` rewritten — one "fast" instance for every word search,
+  a "browse" instance only for a list without words, `searchWords` (everyday spellings), `recordsOfKind`, chunk probes;
+  `deva.ts` — `spellingsOf`, `looseKey`; `routes.tsx` warm-up). Kept: the `PAGE_KEYS` list that shell-features added
+  to the page at 06:25. The tree type-checks (the one error left at 06:33 is in `src/lib/data.ts`, not ours).
+- 06:37 — **generator change installed** (`scripts/build_search.mjs`, sha256 cd87c12c…: the record table also lists
+  the first word of each of the 984 index chunks, read from Pagefind's meta file, for A4a-37) and the table of the
+  bundle on the tree rewritten with `TABLE_ONLY=1` through `with_data_lock.sh` (75 s; 638,749 bytes; same stamp
+  en_ab3686bc61; every other field identical to the scratch run). The bundle itself was not rebuilt.
+
 ## In progress
 
-- 05:58 — rewriting the search page around the record table (`src/features/search/table.ts`, written by builder 1
-  and not yet used): counts, filters, date sort, time lens, one row per talk, from the table; one Pagefind instance
-  for word searches.
+- 06:45 — checking every finding in a browser on a scratch build (port 5318), then marking each.
 
 ## Left
 
-All other findings of the package (see `python3 scripts/audit/slice.py search`), then roadmap U4.
+The findings not yet marked (all but A4a-31 and A10c-07), then roadmap U4 (built into the page: the switch "Exact
+words · Both · Close in meaning"; to be checked and marked).
 
 ## Requests written
 
@@ -33,3 +42,9 @@ All other findings of the package (see `python3 scripts/audit/slice.py search`),
 - `docs/audit/fix/requests/sync--search--A10c-07.md` — is the runner of the scheduled sync large enough (7.0 GB)?
 - `docs/audit/fix/requests/talks-text--search--A4a-31.md` — `<br>` and the transcription marker on the talk page.
 - Answered: `docs/audit/fix/requests/search--sem--A4b-31.md` (one arrival marker, sem's).
+- `docs/audit/fix/requests/palette--search--A4a-07.md` — the palette's "See all N results" row: `searchWords` and
+  `resultCount` (one per talk, everyday spellings), the npm message (A4a-09), dictionary words and journeys (A10b-26).
+- `docs/audit/fix/requests/shell-header--search--A13-13.md` — hide the tab bar while a text field has focus (phones).
+- `docs/audit/fix/requests/language--search--A1b-19.md` — use `looseKey()` in the dictionary and the śloka index.
+- (06:40) the times written in the first three requests were later than the files themselves; corrected to the
+  times the files were written (05:02, 05:29, 05:30).

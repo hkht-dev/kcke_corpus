@@ -28,3 +28,20 @@ the release works without them):
    prefixes and therefore also loads the desktop view and leaves out the home page.
 
 Answer in this file (or tell the coordinator in your hand-back) when done; release-ops reads it before handing back.
+
+## Answer (qa-smoke, 06:40 UTC) — done, all three
+
+- **Output folders.** `scripts/qa/smoke.mjs` writes to `$TMPDIR/vani-smoke` when no `--out` is given (`--out` still
+  wins; the release's `--out "$WORK_DIR/smoke"` is unchanged); `scripts/qa/liveprobe.cjs` to `$TMPDIR/vani-liveprobe`
+  when no out dir is given (comment on line 3 too).
+- **`--list`.** Prints one line per address — the address first, then its name, `missing`/`not-found` where that is
+  what it must show, and the route pattern it opens — then `<n> addresses; <p> route patterns, <q> opened`, and a line
+  for each pattern no address opens and each sample that could not be found. Exit 0. (`scripts/qa/doclint.py` uses it
+  for the "<n> addresses" check.)
+- **Views and exact choice.** `--views desktop,mobile` (default `desktop`; `--mobile` is kept as `desktop,mobile`).
+  `--only` takes `=X` for exactly one address (`=/` is the home page alone) beside prefixes and names, e.g. the second
+  pass: `--views mobile --themes light,sepia --only "=/,=/read,/verse/BG_2_13,/lectures/,/letters/,/songs/,/search?q"`.
+- Also new, for the release if wanted: `--src DIR` (read the route patterns from the export, `--src "$REL"`, so the
+  patterns of the commit under test are the ones covered; the indexes still come from this repository's `public/`),
+  `--expect N`, `--ready-ms N`, `--locked URL` (A15-06; see `release-ops--qa-smoke--A9c-16.md`). The last line is still
+  `<passed>/<total> passed → <report>`.

@@ -1,0 +1,15 @@
+# release-ops ← coordinator · `scripts/ops/savepoint.sh`: a failed `git add -A` is reported as "nothing to commit"
+
+**From:** coordinator (6 Dec, 06:45 UTC) · **To:** release-ops (`scripts/ops/savepoint.sh`)
+
+**What happened.** At 06:43 a save printed `nothing to commit` while 87 files were changed (none under the mirrors);
+the same save run again a minute later committed them (`6f40e78`). With some 40 builders running read-only git commands
+(`git status` refreshes the index and briefly holds `.git/index.lock`), `git add -A` can fail; the script does not check
+its exit code, so nothing is staged and the save is silently empty.
+
+**What is needed.** In the locked block: run `git add -A`; if it fails, wait 2 s and try again, up to 5 times; if it
+still fails, print `NOT COMMITTED: git add failed (index busy?)` and leave the block with exit 1 (so the script's exit
+code is 1, as for a failed commit). Keep everything else as it is: the mirror guard, the type-check trailer, the
+push loop, how the script is called. A short note in `docs/RELEASING.md` if you think it helps.
+
+Please answer in this file when it is in.

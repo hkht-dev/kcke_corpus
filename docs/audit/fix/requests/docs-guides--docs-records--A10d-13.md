@@ -4,7 +4,7 @@
 branch — while this pipeline lives on another branch, the schedule does not fire". That condition does not hold:
 the default branch is the working branch.
 
-Checked at 06:40 UTC, 6 Dec (`gh api repos/hkht-dev/kcke_corpus` and `gh run list -R hkht-dev/kcke_corpus -L 200`,
+Checked at 06:20 UTC, 6 Dec (`gh api repos/hkht-dev/kcke_corpus` and `gh run list -R hkht-dev/kcke_corpus -L 200`,
 read only): `default_branch` = `claude/kind-dirac-nvp8a3`, the branch that carries `.github/workflows/`; the sync
 workflow ran once on its schedule (00:12 on 6 Dec) and failed at "Has the source changed?" (no `SOURCE_REPO_TOKEN`);
 "Verify stage-3 mirror" runs on every push (115 runs since 17:51 on 5 Dec), "Verify stage-4 mirror" on pushes that

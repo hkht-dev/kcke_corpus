@@ -1,10 +1,10 @@
 # Request to release-ops from docs-records — finding A10d-08 (the Lovable clone must be on `main`)
 
 docs-records wrote the branch step into HANDOFF.md §3 step 1 ("Branches": widen the fetch refspec of a single-branch
-clone, `git checkout -B main origin/main` in v-atlas, the working branch here; tried on a single-branch clone at 06:40).
+clone, `git checkout -B main origin/main` in v-atlas, the working branch here; tried on a single-branch clone at 06:19).
 The second half of the finding is in `scripts/release/release.sh`, which is yours.
 
-Checked against the code at 06:40 UTC, 6 Dec: `release.sh:96–103` takes whatever branch the Lovable clone is on
+Checked against the code at 06:19 UTC, 6 Dec: `release.sh:96–103` takes whatever branch the Lovable clone is on
 (`L_BRANCH`) and pushes `HEAD` to that branch's upstream; with no upstream it dies "branch … has no upstream branch
 to push to" without saying that Lovable builds `main` only. After the obvious repair (`git push -u origin <session
 branch>`) a release would push to a branch Lovable never builds and still report "released".

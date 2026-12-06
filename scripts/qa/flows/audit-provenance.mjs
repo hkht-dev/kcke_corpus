@@ -39,7 +39,7 @@ async function collect(page, scope = "main") {
       const el = n.parentElement;
       if (!el || skip(el) || (el.checkVisibility && !el.checkVisibility())) continue;
       const s = n.textContent;
-      for (const m of s.matchAll(/\d[\d,.]*/g)) loose.push({ num: m[0], before: s.slice(Math.max(0, m.index - 12), m.index), after: s.slice(m.index + m[0].length, m.index + m[0].length + 12) });
+      for (const m of s.matchAll(/\d+(?:[.,]\d+)*/g)) loose.push({ num: m[0], before: s.slice(Math.max(0, m.index - 12), m.index), after: s.slice(m.index + m[0].length, m.index + m[0].length + 12) });
     }
     return { figs, facts, loose };
   });
@@ -54,6 +54,8 @@ function isName({ num, before, after }) {
 /** The shown text of a fact: a commit by its first 7 characters, a time as HH:MM UTC, a date with its day and year. */
 function factText(k, v, text) {
   if (/commit$/i.test(k)) return text === String(v).slice(0, 7);
+  if (/^\d+$/.test(String(v))) return text.includes(nf(Number(v))) || text.includes(compact(Number(v)));
+  if (!/^\d{4}-\d{2}-\d{2}/.test(String(v))) return text.includes(String(v));
   const d = new Date(v);
   if (Number.isNaN(d.getTime())) return text.includes(String(v));
   if (/\.time$/.test(k)) return text === `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")} UTC`;
@@ -261,7 +263,7 @@ export default [
         const h1 = (await page.locator("main h1").first().innerText()).trim();
         t.expect(h1 === "No such file in the mirror", `“No such file in the mirror” for ${url}`, h1, SRC);
         t.expect(!/shown unaltered/i.test(await page.locator("main").innerText()), "nothing presented as a source file", "“Source file · shown unaltered”", SRC);
-        const out = asked.filter((p) => /^\/corpus\/stage4\//.test(p) || /\.\./.test(p));
+        const out = asked.filter((p) => !p.startsWith("/source/") && (/^\/corpus\/stage4\//.test(p) || /\.\.|%2e%2e/i.test(p)));
         t.expect(!out.length, "no request outside the mirror", out.join(", "), SRC);
       }
       const book = v.id.split("_")[0];
@@ -321,12 +323,18 @@ export default [
       await t.go("/open-data", { wait: "main [data-path]" });
       const figs = await settled(t, ["counts.files"]);
       check(t, { figs: figs.figs.filter((f) => f.k === "counts.files"), facts: [], loose: [] }, { "counts.files": t.index("public/index/manifest.json").counts.files }, {}, OPEN);
-      const optional = [["public/index/figures.json", "/index/figures.json"], ["public/index/unresolved.json", "/index/unresolved.json"], ["public/kg/review_critical.json", "/kg/review_critical.json"]];
-      const there = optional.filter(([f]) => fs.existsSync(path.join(ROOT, f))).map(([, p]) => p);
-      if (there.length) await until(async () => { const p = await page.locator("main [data-path]").evaluateAll((els) => els.map((e) => e.getAttribute("data-path"))); return there.every((x) => p.includes(x)); }, `the cards of ${there.join(", ")}`, { timeout: 10_000 });
-      else await page.waitForTimeout(1500);   // the presence checks (HEAD) have answered
+      // the optional files: shown when the data says they are there (the manifest of the generator that writes them, the
+      // review file that names the critical list) — the page never asks for a file that may answer 404
+      const m = t.index("public/index/manifest.json"), review = readJSON("public/kg/review.json");
+      const optional = [["public/index/figures.json", "/index/figures.json", m.counts.songs !== undefined], ["public/index/unresolved.json", "/index/unresolved.json", m.counts.songs !== undefined],
+        ["public/kg/review_critical.json", "/kg/review_critical.json", !!review?.critical?.file]];
+      const there = optional.filter(([, , on]) => on).map(([, p]) => p);
+      await until(async () => { const p = await page.locator("main [data-path]").evaluateAll((els) => els.map((e) => e.getAttribute("data-path"))); return p.includes("/kg/manifest.json") && there.every((x) => p.includes(x)); }, `the cards${there.length ? ` of ${there.join(", ")}` : ""}`, { timeout: 10_000 });
       const paths = await page.locator("main [data-path]").evaluateAll((els) => els.map((e) => e.getAttribute("data-path")));
-      for (const [f, p] of optional) t.expect(paths.includes(p) === fs.existsSync(path.join(ROOT, f)), `a card for ${p} exactly when ${f} exists`, paths.includes(p) ? "shown" : "not shown", OPEN);
+      for (const [f, p, on] of optional) {
+        t.expect(paths.includes(p) === on, `a card for ${p} exactly when the data says it is there (${on})`, paths.includes(p) ? "shown" : "not shown", OPEN);
+        if (on) t.expect(fs.existsSync(path.join(ROOT, f)), `${f} on disk, as the data says`, "missing", OPEN);
+      }
       const res = paths.map((p) => new RegExp(`^${p.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\\?\{[^}]+\\?\}/g, "[^/]+")}$`));
       const covered = (p) => res.some((re) => re.test(p));
       const under = (p) => paths.some((x) => x.startsWith(p));

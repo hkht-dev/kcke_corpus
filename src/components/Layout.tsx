@@ -80,8 +80,9 @@ export function Layout() {
             <TimeLensChip />
             {/* the account widgets belong to features/me; below lg every header control is a 44 px target */}
             <div className="contents max-lg:[&>a]:h-11 max-lg:[&>a]:min-w-11 max-lg:[&>a]:justify-center"><HeaderMe /></div>
-            {/* theme and reading size: one tap on every width, the page staying in view below the panel */}
-            <DisplayMenu />
+            {/* theme and reading size: one tap from 360 px up, the page staying in view below the panel (narrower phones
+                have no room for a sixth 44 px control: there they stay in the menu sheet) */}
+            <DisplayMenu className="max-[22.5rem]:hidden" />
             <button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}
               className="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink lg:hidden">
               <Menu aria-hidden className="size-4" />
