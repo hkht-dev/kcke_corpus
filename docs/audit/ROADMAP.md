@@ -598,6 +598,16 @@ Each line is a finding of kind "idea" in `findings.jsonl`, with the problem it a
 | A11-23 | Run a core set of behaviour tests on the locked build with the test reader signed in | M |
 | A11-24 | Test what readers really have — a slow phone, Safari and Firefox, and an accessibility pass | M |
 
+### Fidelity of the texts
+
+| Id | Upgrade | Effort |
+|---|---|---|
+| A12-14 | A release check "words on the page = words of the transcript" for every talk, and print talks from the transcript text | M |
+| A12-15 | A release check that no reading page shows mark-up code ("[[", "]]", "##", a lone "*") | S |
+| A12-16 | Character-for-character tests of letters, songs and the word-for-word field as a stage of every release | M |
+| A12-17 | Show a speaker the source only inferred as uncertain, not as fact | M |
+| A12-18 | "report a difference with the source" beside "View source JSON", and a line that says when the text was last checked against its file | M |
+
 ### Signed-in reader on the locked copy
 
 | Id | Upgrade | Effort |

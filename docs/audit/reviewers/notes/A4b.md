@@ -3,7 +3,7 @@
 Reviewed: production build of commit `4274632bd` on `http://127.0.0.1:4908`; re-check of the changed parts (rails on
 talk and letter pages, documents) at `c2ee82182` on `:4934` and in `S/src-new/`, `S/docs-r14/`. The explore pictures,
 the constellation and the meaning page are byte-identical in both commits (checked with `diff -rq`).
-36 findings: critical 0, high 1, medium 17, low 13, plus 5 ideas. Evidence folder: `S/agents/A4b/` (scripts `*.cjs`, results `*.json`, `shots/`, `matrix/`).
+38 findings: critical 0, high 1, medium 17, low 15, plus 5 ideas. Evidence folder: `S/agents/A4b/` (scripts `*.cjs`, results `*.json`, `shots/`, `matrix/`).
 
 ## (a) What was checked
 
@@ -37,7 +37,7 @@ the constellation and the meaning page are byte-identical in both commits (check
 | R2 (one colour per collection; kinds of talk from `TALK_KIND_COLOR`) | pass | Trends legend colours equal `TALK_KIND_COLOR`; atlas, flows, heat, meaning badges use the collection colours (`ui.tsx` KIND_META); `viz.tsx` still reads `--c-convo` for its palette (no new use seen on screen) |
 | R3 (themes) | pass | all 14 addresses legible in dark, light and sepia (screenshots viewed) |
 | R4 (typography of the texts) | pass | meaning excerpts are set in the reading serif as block quotations (`meaning2.json` card-anatomy) |
-| R5 (states: loading, empty, error) | partly | /meaning has loading, empty (unknown / common), missing and error states; the pictures' loading state is too short and causes the jump (A4b-01) |
+| R5 (states: loading, empty, error) | partly | /meaning has loading, empty (unknown words / too common), 'being prepared' and error states with 'Try again' (the error names a file and a status code); it has no 'nothing close' state; the pictures' loading state is too short and causes the jump (A4b-01); the constellation answers unknown ids and kinds in plain words |
 | R6 (links and navigation) | fail | Flows canto links carry an anchor the book page ignores; atlas/heat state not in the address; /search does not link to /meaning |
 | R7 (keyboard and focus) | partly | Flows blocks, treemap tiles, constellation list, meaning results: reachable with visible ring; sunburst arcs: no indicator; heat cells and word-bubble focus: weak or none |
 | R8 (only `<KgNotice/>` for the knowledge layer) | n.a. / pass | no knowledge-layer content on these pages; /meaning shows texts only and carries no AI notice in its main area |
@@ -77,6 +77,14 @@ the constellation and the meaning page are byte-identical in both commits (check
 - Measured claims: question test 38.65 % vs 36.81 % (lexical half alone 38.57 %), other-words test 21.3 % vs 18.5 %
   (won 18, lost 4) — manifest, page, tracker and notes agree.
 - Ten everyday questions: 4 good, 4 partly, 2 poor (first three passages; `meaning1.desktop.json`).
+- "Close in meaning" block: 8 items on every page tried (2 verses, 1 prose chapter, 2 talks, 2 letters); 3 requests,
+  1.47–1.50 MB raw (about 0.34 MB gzip) on first use; layout shift 0–0.0014; rows 51–87 px at 375 px.
+- Where results land: talk result → its part at the top of the window; book result → top of the page, the sentence
+  9,696 px down (of 23,984); verse result → top, the sentence at 1,164 px (of 3,603).
+- Citations of single verses, talks whose text carries the reference vs talks whose reference fields carry it:
+  Bg. 2.13 549 / 24, Bg. 18.66 753 / 24, Bg. 7.14 360 / 9, SB 1.1.1 393 / 394 (`bg_verses_text_vs_fields.json`).
+- Raw link markup '[[bg/6/4|[Bg. 6.4] ]]' in the book files: 530 places in 75 chapters (`raw_markup_books.txt`).
+- Pulse on the home page: 1975 = 564 talks + 790 letters; the timeline for 1975 says 1,354 (equal).
 
 ## (e) Not checked, and why
 
@@ -88,7 +96,16 @@ the constellation and the meaning page are byte-identical in both commits (check
 - Heat: a tap on an uncited SB or Cc. cell at 375 px (by the code it opens the chapter; not reproduced by touch).
 - Relevance beyond ten questions; the builder's test set was not re-run (figures taken from the manifest; the
   validator was run and passed).
-- Items still open at the time of writing are listed at the end of this file.
+- Constellation: re-centring by a click on a canvas node (the script found no tooltip while scanning a three-node
+  graph; re-centring from the list, which does the same navigation, works); the in-page "Back" button was not pressed;
+  drag and zoom of the canvas; behaviour at 375 px (screenshots only).
+- The pictures under an active time lens (the pulse dims the years outside the lens by code; not exercised).
+- The phone menu's entry "Search by meaning" was seen in the list (present), not tapped.
+- `?like=` addresses of /meaning (the code and one matrix screenshot only).
+- The error state of /meaning was provoked once (posting files answered with 500); a failing excerpt source could not
+  be provoked reliably (the build's service worker fetched the file past the test's interception).
+- Sepia and light were looked at for every address of the area at 1440 px and for part of them at 375 px
+  (about 35 screenshots viewed out of 150).
 
 ## (f) Five best upgrade ideas (also as `idea` findings)
 
