@@ -201,7 +201,7 @@ export default [
         await until(async () => (await notice(page).count()) > 0, "the AI notice on the view of the verse's knowledge", { timeout: 10_000 });
         const glance = page.locator('main section[aria-label="At a glance"]');
         await glance.waitFor({ timeout: 15_000 });
-        const figures = (await glance.locator("dd").allInnerTexts()).map(num);
+        const figures = (await glance.locator("dd, [data-figure]").allInnerTexts()).map(num);   // [data-figure]: the <Stat> tiles since A9d-11
         t.expect(figures.length > 0 && figures.every((n) => n > 0), "“At a glance” counting at least one kind of note, each above 0", figures.join(", ") || "none", "src/features/kg/panel/UnitPage.tsx");
         t.step("Back");
         await page.goBack();

@@ -26,13 +26,19 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
   with written rules, and release tooling that tests the lock before anything is published.
 - **The data is complete and verified**: 32,705 stage 3 files unchanged; 50,933 stage 4 files byte-identical to the
   source; 31,095 of 32,705 texts (95.1 %) have their stage 4 file — every verse, talk and book chapter; 6,538 of
-  6,582 letters (the source added the last 44 at 04:43 on 6 Dec; not mirrored yet — a sync is due); songs have no
-  stage 4 upstream yet (specified there: `HANDOFF.md` §7 item 5).
+  6,582 letters (the source added the last 44 at 04:43 on 6 Dec); songs have no
+  stage 4 upstream yet (specified there: `HANDOFF.md` §7 item 5). **In the tree for release 15, not yet released**
+  (the coordinator's data run, part 1, saved as `fa88b43`): the 44 letters are mirrored — 50,977 stage 4 files,
+  31,139 of 32,705 texts (95.2 %) covered, every letter among them; the knowledge digest rebuilt (31,541 files,
+  validator passed at 08:15); 1,405,238 references checked, none broken (08:22); and the five fidelity checks pass —
+  every verse, talk, letter, book section and song drawn by the site's own code says word for word what its source
+  file says (tracker 17.7).
 - **What "partly verified" means:** in every release each address of the smoke list loads without errors in a real
   browser, in dark at desktop width (82 addresses in releases 11–14; the review ran them in three themes at desktop and
   phone width: 491 of 492 loads passed), and since 23:31 a second suite **uses** the features the way a reader would:
   49 click-through tests over 48 tracker rows (🧪 in the tracker), all passing, and part of every release since release 9.
-  The audit build widens both for the next release: 129 addresses over every route pattern, 189 flows over 69 rows,
+  The audit build widens both for the next release: 129 addresses over every route pattern, 276 flows over 77 rows
+  (08:23),
   the reading pages and lists also in light and sepia at both widths, and the flows at phone width (tracker 17.1, 17.9).
   Still not covered by any automatic test: the 3D globe, constellation and concept galaxy (pictures), offline
   reading, Safari/Firefox and real phones, and the site as a signed-in reader sees it on the live service.
@@ -41,7 +47,11 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
   (`/knowledge/time`, new), with the Question atlas checked figure by figure against the data.
 - **Being worked on now:** the audit build (since 04:34 UTC on 6 Dec): about forty builders correct the findings of
   the independent end-to-end review, one work package each (`docs/audit/fix/`, HANDOFF §6); what of it is live is in
-  HANDOFF §5. Finished before it (all live by release 14, 01:58 UTC): **search by meaning** (`/meaning`, release 11; "Close in meaning" on every reading
+  HANDOFF §5. By 08:24, 26 packages had handed back; what they built stands in the tracker rows as "in the tree, not yet
+  released" (release 15, the first audit batch, is being prepared) — among it: songs that say which stanzas show Śrīla
+  Prabhupāda's translation, talk pages drawn word for word from the transcript, with the speakers as the transcript marks them, eighteen
+  pieces by other writers no longer shown as his words, a map by meaning, a stay-by-stay globe, and many fixes for
+  phones and keyboards. Finished before it (all live by release 14, 01:58 UTC): **search by meaning** (`/meaning`, release 11; "Close in meaning" on every reading
   page since release 13); talk and letter pages that no longer move while they load (layout shift 0.59–0.93 → 0.000,
   release 12); the speed work — the first search (0.6–0.9 s instead of 3–5 s), a sign-in page without the application
   behind it, a lighter home page, and a time lens that counts like the lists (releases 8–12).
@@ -54,7 +64,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 |---|---|---|---|
 | 1.1 | Layered verse page (Devanagari, IAST, word-for-word, translation, purport) | 🟡 | Bengali script font (21:19). Checked 23:05 on a production build in three themes and two widths: keys, focus mode, print (3 pages instead of 6), no reflow when fonts arrive within 2.5 s. Next: the same on the live site signed in. |
 | 1.2 | Living word-for-word (tap a word: meaning and every other verse) | 🟡 | Split sandhi for the last 1.4 % of words (3,404 of 242,778); page through all verses of a word. |
-| 1.3 | Jump anywhere (⌘K: `bg 2.13`, a name, a date) | 🟡 | Commands above "See all results"; natural-language dates later. |
+| 1.3 | Jump anywhere (⌘K: `bg 2.13`, a name, a date) | 🟡 | In the tree, not yet released: every menu section and Explore view, commands (Surprise me, time lens, zen mode, reading size, themes), holy places before people, a Close button on phones. Natural-language dates later. |
 | 1.4 | Chapter as one scroll with a minimap, position remembered | 🟡 | Keep the position in the account across devices. |
 | 1.5 | Shareable verse cards and "copy with citation" | 🟡 | Re-check on a phone. |
 | 1.6 | Light, dark, sepia; font size; keyboard | 🟡 | One pass in Safari and Firefox. |
@@ -67,26 +77,26 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | 2.6 | Often quoted together (added) | 🟡 | Spot-check each book. |
 | 3.1 | Master timeline 1947–1977 | 🟡 | Keyboard focus for the dots. |
 | 3.2 | Drag a period to filter the whole site (time lens) | 🟡 | Since releases 11–12 the lens counts like the lists (each recording once; month- or year-dated items in every period that touches them) and no longer wraps or jumps on phones. Next: a phone layout for its year buttons; lens presets for known tours. |
-| 3.3 | 3D globe, travels month by month | 🟡 | Travel arcs in real order. |
-| 3.4 | City pages | 🟡 | Photos and temple history if such data appears. |
+| 3.3 | 3D globe, travels month by month | 🟡 | In the tree, not yet released: speed, a camera that follows, and the journey stay by stay in true order with its address (`?stay=`); the globe's script 708 KB gzip instead of 967. Later: day-level scrubbing. |
+| 3.4 | City pages | 🟡 | In the tree: the twelve entries that name only a country, state or district are listed without a point (100 of 112 on the map); filter, sort and grouping by country in the address; the twelve largest places lead to their guided journey. Photos and temple history if such data appears. |
 | 3.5 | A day in the life | 🟡 | Bookmark button. |
 | 3.6 | On this day | 🟡 | — |
 | 4.1 | Person pages (letters + conversations in one timeline) | 🟡 | Alias table for spiritual vs. legal names. |
-| 4.2 | Questions people asked Śrīla Prabhupāda | 🟡 | Now also the **Question atlas** (16,901 questions by year, kind and asker; live since 22:21; every figure checked against the data at 23:15). Group similar questions. |
-| 4.3 | Correspondence network | 🟡 | The network and the person pages count every recipient of a shared letter; the letters list and its recipient filter still know only the first (row 11.6). Later: reply chains. |
+| 4.2 | Questions people asked Śrīla Prabhupāda | 🟡 | Now also the **Question atlas** (16,901 questions by year, kind and asker; live since 22:21; every figure checked against the data at 23:15; 16,885 in the digest rebuilt for release 15, each saying whose wording it is). In the tree: one switch over the three question lists; a talk page and a person page lead to their questions. Group similar questions. |
+| 4.3 | Correspondence network | 🟡 | The network and the person pages count every recipient of a shared letter; the letters list and its recipient filter still know only the first in release 14 (row 11.6) — in the tree they know every recipient, and the network keeps its view in the address and lists all its people for the keyboard. Later: reply chains. |
 | 5.1 | Sanskrit dictionary from all word-for-word pairs | 🟡 | English → Sanskrit reverse index; lemma grouping. |
 | 5.2 | Śloka index by first line | 🟡 | Skip "uvāca" lines; search any pāda. |
 | 5.3 | Forgiving search (`krsna` = `kṛṣṇa`, Devanagari input) | 🟡 | Re-test with the faster search (live since release 9). |
 | 6.1 | Instant search with filters | 🟡 | First search fixed (live since release 9): first results in ≈ 0.6–0.9 s on a calm machine, `?kind=` links 0.8–1.4 s (it was 3–6 s); counts no longer show whole-archive numbers while loading. Next: a place filter; measure signed in on the live site. |
 | 6.2 | Serendipity (verse of the day, surprise me) | 🟡 | "Because you read…" later. |
-| 6.3 | Guided journeys (70 journeys) | 🟡 | Walk one end to end on a phone. |
-| 6.4 | **Search by meaning** | 🟡 | **Built (release 11; on talks and letters since release 13).** Runs in the reader's browser with a model trained on the corpus (no outside service). Measured: the right passage in the top 10 for 38.6 % of 3,464 questions vs 36.8 % for word search; thoughts in other words 21.3 vs 18.5; letters are better served by word search (said on the page). "Close in meaning" on every reading page. Next: a map of the corpus by meaning; a link from word search. |
+| 6.3 | Guided journeys (70 journeys) | 🟡 | Release 14 counts the second file of a recording as a separate talk (412 stops); in the tree every journey holds a recording once, and the place journeys are named "Śrīla Prabhupāda in …". Walk one end to end on a phone. |
+| 6.4 | **Search by meaning** | 🟡 | **Built (release 11; on talks and letters since release 13).** Runs in the reader's browser with a model trained on the corpus (no outside service). Measured: the right passage in the top 10 for 38.6 % of 3,464 questions vs 36.8 % for word search; thoughts in other words 21.3 vs 18.5; letters are better served by word search (said on the page). "Close in meaning" on every reading page. In the tree, not yet released: "Map by meaning" (`/meaning/map`), "No close passage" when nothing holds half the thought, one continuous excerpt, a result that opens at its passage and marks it, the index loaded at the first keystroke. Next: meaning inside the main search. |
 | 7.1 | Corpus atlas | ✅ | Add songs and the knowledge layer to the picture. |
 | 7.2 | Verse heat grids | 🟡 | Keyboard access; split by who quoted. |
 | 7.3 | Trends | ✅ | Topic trends, and since release 8 **Themes over time** (`/knowledge/time`): subjects and concepts that rose and fell, divided by what each year holds. |
 | 7.4 | Sanskrit words picture (added) | 🟡 | Light and sepia by eye. |
 | 7.5 | Explore hub and corpus pulse (added) | ✅ | — |
-| 8.1 | Reading-time tracking (active time only) | 🟡 | The cut-offs are tested in every release (flow `8.1-time`). Next: two windows at once, a session across midnight, the songs pages. |
+| 8.1 | Reading-time tracking (active time only) | 🟡 | The cut-offs are tested in every release (flow `8.1-time`). In the tree, not yet released: two windows count once, the day turns at midnight, a text counts after ten seconds of attention, songs and knowledge pages count (the account keeps them once the owner applies `docs/owner/0005_lock_rules.sql` section 3). |
 | 8.2 | Private dashboard — **My Atlas** | 🟡 | Year calendar and time-by-section bars live (release 9). Not checked: signed-in sync. |
 | 8.3 | Carry-over between device and account | 🟡 | One full test with one account on two devices. |
 | 8.4 | Reading progress, bookmarks, notes, continue reading | 🟡 | Export to PDF; study groups later. |

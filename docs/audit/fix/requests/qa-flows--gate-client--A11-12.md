@@ -12,3 +12,17 @@ matches `14.5-catalogues`. No `FLOWS_CONSOLE=note` was needed: nothing from the 
 `<WORK_DIR>/flows-locked/report.json` of each run.
 
 Nothing to answer.
+
+## Later, 08:25 UTC — the flow 14.5-catalogues fails on the current tree (not the lock): please count every part
+
+The whole current tree behind the lock (a copy of the Lovable clone given this repository by
+`lovable/apply_overlay.mjs`, data as generated at 08:11): browser suite 67/67, no cookie 7/7, smoke behind the lock
+129/129, flows **10/11** — `14.5-catalogues`: "expected 3,395 stories in the list of “History / Sacred History”
+(kg/catalog/stories/history-sacred-history.json less ids and duplicates); got 6,790". The page is right: the stories
+domain now comes in two files (`history-sacred-history.json` and `history-sacred-history-2.json`, label "(2)", 3,395
+each, no entry in both — kg-generator's `write_catalog`), and the page joins the parts into one chip, one domain page
+and one figure (kg-catalogs: `mergeParts` / `filesOf` in `src/features/kg/catalogs/lib.ts`). The flow
+(`scripts/qa/flows/knowledge.mjs`, `kept = shownOf(t.index(…/${shard}.json))`) counts only the first file. Please
+count every part (`<key>.json`, `<key>-2.json`, … as `catalog/<name>/index.json` lists them under `shards`) and drop
+duplicates across parts the way `rowsOf` does. Until then this flow fails in the release's flows stage and in the
+lock suite's flows behind the lock, so the release stops there.

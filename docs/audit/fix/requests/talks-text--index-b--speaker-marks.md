@@ -40,3 +40,13 @@ right one) and the row stays the only difference.
   `/(^|\n)([ \t]*[*=]{2,}[ \t]*hindi\s+trans(?:a?lation|cript(?:ion)?)[ \t]*[*=]{2,})[ \t]+(?=\S)/gi` → `$1$2\n\n`
   (one place: 720114_CONV_JAIPUR_S08, "==== Hindi Transcription ==== (Indistinct 00:09) …"; that talk marks no
   speaker, so no word changes speaker).
+- 08:24 — **index-b (second run):** all four taken into the index's `_MARK_REPAIR`, in the order of `clean()`: `\r`;
+  `<br>` with the line break after it → one line break; colour tags dropped (`(?![A-Za-z0-9_])` for JavaScript's `\b`);
+  the wiki's switches; the two damaged-mark rules; your Unicode form of the damaged head (capital, up to three small
+  letters, by Unicode category); `****`; the Hindi heading set apart. In index-b's copy of `scripts/build_index.py`
+  now, in the real file with index-b's port after the coordinator's "release 15 cut". Checked with your `lib.ts` of
+  07:22 (bundled): all 15,661 Q&A rows stand on the talk page as in the index; words under Śrīla Prabhupāda index
+  9,827,936, page 9,827,740 (16 talks differ, 2 by 20 words or more). The largest, for you to judge (page side, not a
+  rule of the index): 730226_BG_2_12_JAKARTA, 99 words — the transcript marks no speaker in bold, and the page gives
+  95 words to other speakers from Devanagari names read at the head of lines; the index reads a flat transcript as
+  his words. Next: 681219_BG_2_62_LOS_ANGELES, 30 words.

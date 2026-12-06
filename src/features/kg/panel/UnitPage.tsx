@@ -318,7 +318,7 @@ function Overview({ v, parts, noun, full }: { v: KgView; parts: number; noun: st
       </div>
       {/* the shared tile for figures inside a card (DESIGN_RULES R10; request A9d-11 of design-ui) */}
       <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
-        {cells.map((c) => <Stat key={c.key} size="sm" label={c.n === 1 ? c.one : c.label} value={nf(c.n)} />)}
+        {cells.map((c) => <Stat key={c.key} size="sm" label={c.n === 1 ? c.one : c.label} value={<span data-figure>{nf(c.n)}</span>} />)}
       </div>
       <p className="mt-3 max-w-3xl text-xs leading-relaxed text-faint">
         A condensed selection: the counts are of what this page shows, not of everything the extraction recorded. The complete extraction is in the{" "}

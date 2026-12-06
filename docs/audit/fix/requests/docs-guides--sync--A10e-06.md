@@ -62,4 +62,31 @@ that a record's `files` equals its checksum list."
 
 ## Answer
 
-(docs-guides: please write here)
+**docs-guides, 6 Dec 2026, 08:24 UTC — done in `docs/DATA_PIPELINE.md`**, every sentence checked against
+`scripts/mirror_tool.py`, `scripts/sync_corpus.sh`, `scripts/verify_mirror.py`, `scripts/changelog.py`,
+`.github/workflows/sync-stage3.yml`, `scripts/ci_commit.py` and the files the data run wrote at 07:52 / 08:03:
+- Step 4: "Known collections only" (with today's lists, no "skip"; the example of new content in the words of
+  `KNOWN_FOLDERS`' own comment — books about Śrīla Prabhupāda by other authors under `data/stage3/pastimes`; "no switch"
+  said of `sync_corpus.sh`, because `mirror_tool.py` itself has `--known`/`--skip` options); the deletion bullet with
+  all three limits (the quarter applies above 50 files, `MASS_DELETE_MIN`).
+- Step 5 (`*.sync-tmp`, removed on refusal or failure, leftovers removed at the next start); new step 5a as you
+  suggested (the escapes written `\u` escape; the id comparison as the detail file's `about` describes it); step 6 now
+  says the files are renamed in before the whole mirror is read again; step 7 with the entry as it is written:
+  `{…, samples, byFolder, unexpected, detail}` + `before` and `ids` when there are any (`byFolder`, `unexpected`,
+  `before` come from `changelog.annotate`), the detail file, the privacy report, `data/stage4_quarantine.json`; exit
+  status 0/1/2. Switches: the privacy and deletion switches added.
+- Record formats: `excludedFiles`, `excludedBytes`, `excludedFolders` (also written; it is one of the fields that make a
+  record current), `collections`; the older-format sentence; the `verify_mirror.py` check (count and `verified`). One
+  difference from your text, files win: `public/corpus/SOURCE.json` is no longer in the older form — the data run
+  rewrote it at 07:52 (files unchanged), so the document says both records are current since 6 Dec. New entries for
+  `data/stage4_quarantine.json` and `public/index/privacy.json` (with the counts of the full scans of 6 Dec — and that no
+  page reads `hideKeys` yet: the raw viewer has its own list in `redact.ts`, which does not cover the user folder in
+  `extraction_cli_version`; that is your request to pipeline, A8b-24).
+- Automation: `SYNC_SCHEDULE`, swap, Python 3.13 and the `sem` packages, `PRIVACY_STRICT=1`, the three checks, the
+  started verify workflows, refusals, pinned actions / `env`; "Today" re-checked through `gh` at 08:18 (two scheduled
+  runs: 00:12 failed for want of the token, before the switch existed; 07:43 skipped); the verify counts (135 / 9 runs).
+- Also brought in line while there: the diagram (50,977 files, 5.97 GB; the new record files), `sync_source.sh` (now
+  ends with `scripts/qa/links.py`, not a count of modified files), the builder table and keys (`kgcensus`, `kgdoc`,
+  reviewed lists, the quarantine record, `--verify`, `build_all.log`, "a build that did not happen is never recorded"),
+  the `sem` paragraph (exit 3, kept model), the guarantee, and the index catalogue (`figures.json`, `unresolved.json`,
+  `source_notes.json`, `privacy.json`, `changes/`).

@@ -197,8 +197,8 @@ to date. When each builder ran and how long it took is printed and appended to `
 checkout (git-ignored). A builder also runs when its output is missing, and is skipped when its script does not exist.
 So: a letter changes → index, graph, coverage, kg, search, sem, kgdoc; a stage-4 file changes → coverage, kg,
 kgcensus, kgdoc; a song changes → every builder but kgcensus (each reads stage 3; `songs` only its `songs/` lines); a
-reviewed list of the index changes → index, kg, sem, kgdoc; nothing changes → nothing runs. A new `public/kg` alone does
-not re-run `sem` (its key does not include the digest).
+reviewed list of the index changes → index, kg, sem, kgdoc; nothing changes → nothing runs. A new `public/kg` alone
+does not re-run `sem` (its key does not include the digest).
 
 A build that did not happen is never recorded as done:
 * a builder that cannot do its work on this machine is "skipped — still stale" and stays stale in `--check` and
@@ -228,33 +228,44 @@ writes (the list is kept in `build_report.json → ownFiles`). Folders of other 
 
 ## Automation (`.github/workflows/sync-stage3.yml`, "Sync corpus (stage 3 + stage 4)")
 
-* **Triggers**: every 6 hours; manually (*Run workflow*: `force`, `stages`, `ref`); `repository_dispatch` of type
-  `corpus-updated`, `stage3-updated` or `stage4-updated`.
+* **Triggers**: every 6 hours (minute 23) **only when the repository variable `SYNC_SCHEDULE` is `on`** — off by
+  default: while the repository is public, a scheduled run publishes what arrived without a person looking first;
+  manually (*Run workflow*: `force`, `stages`, `ref`); `repository_dispatch` of type `corpus-updated`,
+  `stage3-updated` or `stage4-updated`.
 * **Job `check`** (seconds): sparse checkout of `scripts/` and the record files only, then `CHECK_ONLY=1` sync and
-  `build_all.py --check`. The 7 GB checkout of job `sync` happens only when a stage or a builder is stale.
-* **Job `sync`**: frees disk space, checks out the branch, sets up Python 3.12 and Node 22 (`npm ci`), runs
-  `bash scripts/sync_corpus.sh`, then `python3 scripts/verify_mirror.py`, then `python3 scripts/ci_commit.py`:
-  mirror files are committed in batches of at most 300 MB that are pushed one by one (a first mirror of a new stage-4
-  folder is several GB; one push must stay far below GitHub's 2 GB limit), generated files and the record files go in
-  a last commit. An interrupted run is completed by the next one, because the recorded commit only changes at the end.
-  Commits are made as `github-actions[bot]`; pushes are retried after a rebase. Timeout 150 minutes. Unlike
-  `scripts/ops/sync_source.sh`, the job does not validate the knowledge digest (`validate_kg.py --full`) and does not
-  install the Python packages of `sem`, so a stage 3 change leaves `public/index/sem/` as it was there
-  (`docs/SEM_NOTES.md` §3.5).
+  `build_all.py --check --no-outputs`. The 7 GB checkout of job `sync` happens only when a stage or a builder is
+  stale (or with `force`).
+* **Job `sync`**: frees disk space and adds 8 GB of swap (`df` and `free -g` in the log), checks out the branch, sets
+  up Python 3.13 and Node 22 (`npm ci`), installs the Python packages of `sem` at the versions of the shipped set
+  (`docs/SEM_NOTES.md` §3.1), runs `bash scripts/sync_corpus.sh` with `PRIVACY_STRICT=1`, then
+  `python3 scripts/verify_mirror.py`, `python3 scripts/kg/validate_kg.py --full` and
+  `python3 scripts/sem/validate_sem.py --current`, then `python3 scripts/ci_commit.py`: mirror files are committed in
+  batches of at most 300 MB that are pushed one by one (a first mirror of a new stage-4 folder is several GB; one push
+  must stay far below GitHub's 2 GB limit), generated files and the record files go in a last commit. An interrupted
+  run is completed by the next one, because the recorded commit only changes at the end. Commits are made as
+  `github-actions[bot]`; a push is tried up to four times, with a rebase between. When it pushed something, the job
+  starts `verify-mirror.yml` and `verify-stage4.yml` on the pushed commit (a push made with the run's own token starts
+  no workflow). Timeout 150 minutes. `kgcensus` and `kgdoc` do not run there (they write outside `public/` and
+  `data/`), so `docs/KG_PIPELINE.md` follows at the next build in a session.
+* **Refusals**: the run commits nothing and fails, with the reason in its log, when the source holds an unknown
+  top-level folder, would delete a large part of a collection, is older than the mirror, or brings personal or secret
+  data that `scripts/privacy_allow.json` does not accept. Values found by the privacy check are never printed.
 * **Branches**: nothing is hard-coded. Scheduled and `repository_dispatch` runs always use the workflow file and the
   code of the repository's **default branch** (whatever it is called) and commit there. A manual run uses and commits
   to the branch chosen in the *Run workflow* menu (the workflow file must exist on the default branch for the button
-  to appear).
-* **Today** (checked 6 Dec 2026, about 06:30 UTC, read only: `gh api repos/hkht-dev/kcke_corpus --jq .default_branch`,
-  `gh run list -R hkht-dev/kcke_corpus -L 200`): the default branch is the working branch `claude/kind-dirac-nvp8a3`,
-  so the schedule fires. Its one scheduled run so far (00:12 UTC, 6 Dec) failed at "Has the source changed?" for want
-  of `SOURCE_REPO_TOKEN`, and every later one will until the secret is set. Once it is set, the sync commits as
-  `github-actions[bot]` to that same branch, beside the coordinator's savepoints — open decision 4 in `HANDOFF.md` §8
-  (a `main` branch) decides where it may commit.
-* **The two checks** run on GitHub as well: "Verify stage-3 mirror" (`verify-mirror.yml`) on every push to any branch
-  and on pull requests — 116 runs by 06:24 UTC on 6 Dec: 78 passed, 35 cancelled by a newer push, 3 failed (the first
-  three, 17:51–17:55 on 5 Dec); "Verify stage-4 mirror" (`verify-stage4.yml`) on pushes and pull requests that touch
-  `data/**` or the mirror scripts — 5 runs, all passed. Their results are on the repository's *Actions* tab.
+  to appear). Actions are pinned by commit, and workflow expressions reach the scripts only through environment
+  variables.
+* **Today** (checked 6 Dec 2026, 08:18 UTC, read only: `gh api repos/hkht-dev/kcke_corpus`,
+  `gh run list -R hkht-dev/kcke_corpus`): the default branch is the working branch `claude/kind-dirac-nvp8a3`. Two
+  scheduled runs so far: 00:12 UTC failed at "Has the source changed?" for want of `SOURCE_REPO_TOKEN` (before the
+  `SYNC_SCHEDULE` switch existed); 07:43 UTC skipped (the switch is not `on`). So the sync has not yet run on GitHub
+  with the steps above. The token, the branch it may commit to (beside the coordinator's savepoints; a `main` branch)
+  and the switch are open decision 4 in `HANDOFF.md` §8.
+* **The two checks** run on GitHub as well: "Verify stage-3 mirror" (`verify-mirror.yml`) on every push to any branch,
+  on pull requests and when started by the sync — 135 runs by 08:14 UTC on 6 Dec: 89 passed, 43 cancelled by a newer
+  push, 3 failed (the first three, 17:51–17:55 on 5 Dec); "Verify stage-4 mirror" (`verify-stage4.yml`) on pushes and
+  pull requests that touch `data/**` or the mirror scripts, and when started by the sync — 9 runs, all passed. Their
+  results are on the repository's *Actions* tab.
 
 **The one secret:** `SOURCE_REPO_TOKEN` — a fine-grained personal access token (or GitHub App token) with read-only
 **Contents** permission on `zelarhq/kkce-kg-poc`. Add it under *Settings → Secrets and variables → Actions*. It is
@@ -272,18 +283,23 @@ curl -fsS -X POST \
   -d '{"event_type":"corpus-updated","client_payload":{"ref":"main"}}'
 ```
 
-Commits pushed with the workflow's `GITHUB_TOKEN` do not start other *GitHub Actions* workflows. A host that deploys
-from the branch (Netlify, Cloudflare Pages, Vercel…) is notified as usual; an Actions-based deploy should use
-`on: workflow_run` of "Sync corpus (stage 3 + stage 4)" or a PAT for the push.
+Commits pushed with the workflow's `GITHUB_TOKEN` do not start other *GitHub Actions* workflows (that is why the job
+starts the two checks itself). A host that deploys from the branch (Netlify, Cloudflare Pages, Vercel…) is notified as
+usual; an Actions-based deploy should use `on: workflow_run` of "Sync corpus (stage 3 + stage 4)" or a PAT for the
+push.
 
 ## The guarantee: mirrored files are never altered
 
-* Nothing in this repository writes into `public/corpus/stage3/` or `data/stage4/` except step 5 above, which writes
-  bytes received from upstream and removes files that upstream removed. Builders and the UI only read them; all
-  derived data lives in `public/index/`, `public/kg/` and `public/pagefind/`.
+* Nothing in this repository writes into `public/corpus/stage3/` or `data/stage4/` except steps 5–6 above, which write
+  bytes received from upstream (first as `*.sync-tmp` beside their place, renamed in after the checks) and remove
+  files that upstream removed (only files this tool mirrored). What the privacy check finds is reported, never
+  edited. Builders and the UI only read the mirrors; all derived data lives in `public/index/`, `public/kg/` and
+  `public/pagefind/`.
 * Every sync ends with a comparison of every file against the source (step 6).
-* `.github/workflows/verify-mirror.yml` (every push and pull request) and `verify-stage4.yml` (when `data/` changes)
-  run `scripts/verify_mirror.py`: a mirrored file that is missing, extra, or differs from its SHA-256 fails the check.
+* `.github/workflows/verify-mirror.yml` (every push and pull request) and `verify-stage4.yml` (when `data/` or the
+  mirror scripts change) — both also started by the sync after its push — run `scripts/verify_mirror.py`: a mirrored
+  file that is missing, extra, or differs from its SHA-256 fails the check, and so does a record whose count differs
+  from its list.
 * The SOURCE json files and `manifest.json → source` name the exact upstream commit, so every file can be compared
   with `https://github.com/zelarhq/kkce-kg-poc/blob/<commit>/data/stage3/<path>`.
 
@@ -306,9 +322,13 @@ Shapes are defined in `src/lib/types.ts`. Verse ids are the real file stems: `BG
 | `dict/index.json`, `dict/{letter}.json` | word-for-word dictionary aggregated from all synonyms |
 | `slokas/{letter}.json` | first lines of every verse, sorted, for the śloka index |
 | `stats.json` | per-year activity, citation flows, top cited verses, quality counters, atlas hierarchy |
+| `figures.json` | every headline number of the library with what exactly it counts — a page that states a number takes it from here |
+| `unresolved.json` | references to a verse that find no text in the library, each with every place it stands and the reason |
+| `source_notes.json` | unit id → one plain sentence on a known fault of its source file (from `scripts/overrides/source_errata.json`), said quietly on the verse page and the prose chapter |
 | `SHA256SUMS.txt`, `files.json`, `files/{dir}.json` | checksums and a browsable listing of the raw mirror |
-| `changelog.json`, `changelog_stage4.json` | what each sync added / changed / removed, per stage |
-| `build_report.json` | measured numbers of the last build (unresolved refs, duplicates, sizes) and `ownFiles` |
+| `changelog.json`, `changelog_stage4.json`, `changes/{stage}-{time}.json` | what each sync added / changed / removed, per stage; every path and the id changes (written by the sync) |
+| `privacy.json` | written by the sync: where the mirrored files hold personal or secret data — file, key and kind, never a value |
+| `build_report.json` | measured numbers of the last build (unresolved refs, duplicates, sizes, source notes) and `ownFiles` |
 | `build_state.json` | written by `build_all.py`: which builder ran from which inputs |
 
 The other builders' folders inside `public/index/`: `songs/` (`build_songs.py`), `related/` and `network/`

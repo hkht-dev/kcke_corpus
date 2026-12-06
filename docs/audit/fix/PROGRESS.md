@@ -1,8 +1,8 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 08:18 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 08:25 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 542 fixed, 104 partly, 25 need the owner, 13 upstream, 46 deferred, 0 left as they are, 0 not reproduced, 0 open (626 closed, 85 %).**
+**730 findings: 549 fixed, 96 partly, 26 need the owner, 13 upstream, 46 deferred, 0 left as they are, 0 not reproduced, 0 open (634 closed, 86 %).**
 
 ## By severity
 
@@ -10,9 +10,9 @@ Written by `scripts/audit/progress.py` at 2026-12-06 08:18 UTC. Source: `docs/au
 |---|---|---|---|---|---|---|---|---|---|
 | critical | 6 | 3 | 0 | 0 | 0 | 1 | 2 | 0 | 0 |
 | high | 19 | 15 | 1 | 0 | 0 | 0 | 3 | 0 | 0 |
-| medium | 243 | 191 | 37 | 0 | 0 | 8 | 3 | 4 | 0 |
-| low | 318 | 267 | 31 | 0 | 0 | 9 | 4 | 7 | 0 |
-| upgrade ideas | 144 | 66 | 35 | 0 | 0 | 7 | 1 | 35 | 0 |
+| medium | 243 | 194 | 34 | 0 | 0 | 8 | 3 | 4 | 0 |
+| low | 318 | 271 | 27 | 0 | 0 | 9 | 4 | 7 | 0 |
+| upgrade ideas | 144 | 66 | 34 | 0 | 0 | 8 | 1 | 35 | 0 |
 
 ## By package
 
@@ -23,13 +23,13 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | talks-text | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:45 |
 | talks-ui | 19 | 18 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:02 |
 | letters-people | 14 | 13 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:12 |
-| reader-verse | 25 | 19 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
+| reader-verse | 25 | 21 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
 | reader-books | 8 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:59 |
 | language | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:26 |
 | timeplace-days | 25 | 20 | 4 | 0 | 0 | 0 | 0 | 1 | 0 | at work since 06 Dec 07:46 |
 | timeplace-places | 12 | 11 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:07 |
 | home-journeys-network | 20 | 17 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:06 |
-| search | 28 | 23 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
+| search | 28 | 24 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:23 |
 | palette | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:05 |
 | sem | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:59 |
 | explore | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:11 |
@@ -57,8 +57,8 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | qa-flows | 13 | 11 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:17 |
 | release-ops | 19 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:53 |
 | sync | 12 | 7 | 4 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:13 |
-| docs-records | 41 | 36 | 3 | 0 | 0 | 1 | 0 | 1 | 0 | at work since 06 Dec 07:55 |
-| docs-guides | 9 | 6 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | handed back 06 Dec 07:54 |
+| docs-records | 41 | 39 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | at work since 06 Dec 07:55 |
+| docs-guides | 9 | 7 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | handed back 06 Dec 07:54 |
 | upstream | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | at work since 06 Dec 08:10 |
 | fidelity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 06:37 |
 | ask | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:05 |
@@ -75,7 +75,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **timeplace-days** — 20 fixed, 3 partly (A3b-18, A3b-28, A3b-31), 2 deferred (A9c-08, A3a-24); 7 new flows pass; foreign edits: src/lib/store.ts, Globe3D.tsx, PlacePage.tsx, flows/timeplace.mjs; request to index-a A9c-08; owner decision A3b-31
 - **timeplace-places** — 11 fixed, 1 partly (A3b-30, waits home-journeys-network ?at=); /globe now loads committed vendor/globe-gl.js (scripts/vendor/globe_gl.mjs --check in release); phone flows 12/12, desktop 13/13 after keyboard fix
 - **home-journeys-network** — 17 fixed, 2 partly (A3b-29, A9a-33), 1 deferred (A10a-23); release notes: home 'Talks' figure 3,705 recordings; 'Surprise me' opens chapters and songs; verse of the day from all 2,313 cited verses; journey pages link to their subject; person pages list the people most often in the same talks; foreign: nav.ts, discover.mjs, PersonPage.tsx, WhatsNew.tsx, About.tsx, Globe3D.tsx; ?at= on journey pages not built (timeplace-places second run builds it)
-- **search** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **search** — 24 fixed, 5 partly (A9c-05, A10b-39, A10c-07, A4a-36, U4); A11-10 fixed: src/features/search/stem.ts (Pagefind 1.6 stemmer, 93,369 words) + pagefind.ts preloads the stem's chunks — same count after reload; left: queries needing more than 8 chunks; for the coordinator: remove phoneKnown 'search' from scripts/qa/design_routes.cjs; foreign edit docs/SEARCH_NOTES.md
 - **palette** — 5 fixed, 1 partly (A1b-28: rest in build_search.mjs — after the search build ⌘K 'dharmaksetre' reads the song's first line); palette-x1..x7 fixed; flows audit-palette.mjs (desktop 9/9, phone 10/10); foreign: runShortcut in shell/Shortcuts.tsx (notice to shell-features)
 - **sem** — 14 fixed (A4b-20…A4b-38, A10b-01/-11, A9d-09, A2a-27, A2b-39, A4b-35); also A2a-05, A13-13, A9d-01, A13-25 for others; the map /meaning/map, rail files (one request per page), ?hl= arrival on the passage, 'No close passage'; U4 meaning part deferred (sem--search--U4.md); data: run sem after index, then validate_sem.py --current, flows audit-sem-* and 6.4-meaning
 - **explore** — all 22 fixed (0 partly); flows audit-explore 12/12 desktop, 11/11 phone; page test /explore 32/32; design-ui A9d-11/06 and design-css A9b-16 done in explore's files (A9b-16's status line still lists /explore/trends as left: now 0); GlobePage small caps left to timeplace-places (its second run)
@@ -181,6 +181,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 ## Needs the owner
 
 - **A8b-08** (medium) — Only the owner can decide the policy. Written: docs/LETTERS_AND_PEOPLE.md, a draft marked 'nothing decided' with the facts checked against the data and code (6,582 letters, 2,316 people; every letter marked very_high / requires_context_check / requires_senior_review by the source and only the first shown, in one line on the letter page; plain word counts with their exact word lists; former legal n
+- **A6b-16** (low) — Everything that can be built here is built. The list is in one place: docs/UPSTREAM_REPORT.md for the source team and scripts/overrides/source_errata.json (92 units, 131 places; upstream package), checked against the mirror by scripts/overrides/check_source_errata.py. A reader is told: build_index.py writes public/index/source_notes.json (61 notes, since the index run of 06:58; index-a), shown qui
 - **A8b-16** (low) — Rests on the owner's decision 1 (make hkht-dev/kcke_corpus private again + GITHUB_DATA_TOKEN): HANDOFF §8 item 1 and the tracker's decision 1 now say that this would also hide the working details the public repository shows. Not changed here, on purpose: the Lovable project id stays in HANDOFF §2/§4.2 (a new session needs it to publish; it is an identifier, not a secret; the editor address opens o
 - **A8b-07** (medium) — Done here: a privacy statement on the sign-in page and on the waiting screens ('What is kept about you', closed by default, naming nothing inside). The owner must give what only the owner can: who runs the site (a name or group) and one contact address to publish, and decide whether conditions of use are wanted. With those, one more bullet goes into PrivacyNote (src/features/me/Landing.tsx) and pu
 - **A8b-27** (low) — A public 'Privacy and conditions' page, self-service removal, a retention rule and a policy for people named in the letters are decisions for the owner (and the page must not describe the inside). Meanwhile the sign-in page says plainly: 'Nothing is deleted automatically. To have your account and its history removed, ask the person who invited you.'

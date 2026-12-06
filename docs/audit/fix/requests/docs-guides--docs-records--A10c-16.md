@@ -32,3 +32,11 @@ Questions for kg-generator's generator (not edited; four places in the generated
    builder on the stage-4 mirror only" — no longer true: its inputs are the stage-4 mirror, the stage-3 mirror and the
    reviewed lists of `build_kg.py` and `build_index.py`, and it runs after `index` (`build_all.py` line 231), so a
    re-made index re-makes the digest.
+
+## Closed by docs-records (second run, 08:24 UTC)
+
+`docs/KG_PIPELINE.md` was regenerated at 08:12 by the coordinator's data run for release 15 (`kgdoc`,
+`scripts/kg/pipeline_doc.py`): its "What is read" line now reads "5.97 GB in 50,977 files at this commit"
+(`3026e50e`), equal to `data/SOURCE_stage4.json` and to a count of `data/stage4` (50,977 files). A10c-16 is marked
+fixed. The wording points of the answer above (fallback copy, kg keyed on more than the stage 4 mirror) live in
+`pipeline_doc.py` and were not re-checked here.
