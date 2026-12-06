@@ -1,5 +1,5 @@
 // The locked site in a real browser: the built server bundle (lock on) under harness.mjs + the mock login backend.
-// 67 checks. Normally run by locktest.sh, which builds a copy of the Lovable tree against the mock and starts both.
+// 68 checks. Normally run by locktest.sh, which builds a copy of the Lovable tree against the mock and starts both.
 //
 //   node scripts/release/e2e_lock.cjs [base=http://127.0.0.1:4853]
 //     MOCK=<address of mock_login_backend.mjs>   default http://127.0.0.1:4852 (the build under test must point at it)
@@ -211,6 +211,16 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     t('approved: sign-out control exists on /me', hasOut > 0);
     if (hasOut) {
       // sign-out ends with a fresh load of the page: the checks below look at that page, not at the one before it
+      // the service worker is told that access ended ("vani-lock", public/sw.js), so an answer still on its way is not
+      // kept: the messages this page posts to it are noted in sessionStorage, which outlives the reload of the tab
+      const swInControl = await page.evaluate(async () => {
+        if (!('serviceWorker' in navigator)) return false;
+        for (const t0 = Date.now(); !navigator.serviceWorker.controller && Date.now() - t0 < 15000; ) await new Promise((r) => setTimeout(r, 250));
+        if (!navigator.serviceWorker.controller) return false;
+        const post = ServiceWorker.prototype.postMessage;
+        ServiceWorker.prototype.postMessage = function (m, ...rest) { try { const l = JSON.parse(sessionStorage.getItem('__swmsgs') || '[]'); l.push(m?.type ?? String(m)); sessionStorage.setItem('__swmsgs', JSON.stringify(l)); } catch {} return post.call(this, m, ...rest); };
+        return true;
+      });
       const reloaded = page.waitForEvent('load', { timeout: 30000 }).then(() => true, () => false);
       const t0 = Date.now();
       await out.click();
@@ -230,6 +240,9 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
       const left = await page.evaluate((keys) => keys.filter((k) => localStorage.getItem(k) !== null), TRACES);
       const synced = await page.evaluate(() => { try { return JSON.parse(localStorage.getItem('vani-time') || '{}').state?.syncedUser ?? null; } catch { return 'unreadable'; } });
       t('sign-out: reading places and recent pages are gone from the device', left.length === 0 && synced === null, `left: ${left.join(', ') || 'none'} · syncedUser ${synced}`);
+      const told = await page.evaluate(() => JSON.parse(sessionStorage.getItem('__swmsgs') || '[]'));
+      const kept = await page.evaluate(async () => ('caches' in window ? (await caches.keys()).filter((n) => n.startsWith('vani-') && !/^vani-(shell|assets)-/.test(n)) : []));
+      t('sign-out: the service worker is told ("vani-lock") and no data cache is left', swInControl && told.includes('vani-lock') && kept.length === 0, `worker in control ${swInControl} · posted ${told.join(', ') || 'nothing'} · data caches left: ${kept.join(', ') || 'none'}`);
     }
     await ctx.close(); }
 

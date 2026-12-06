@@ -86,4 +86,5 @@ probes `probe_crumbs.cjs`, `probe_cls.cjs`, `probe_sing.cjs`, `probe_look.cjs`);
 - **Foreign files edited this run:** songs/SingAlong, shell/Shortcuts, shell/TimeLens, pipeline/embeds,
   provenance/WhatsNew, embed/Configurator, embed/EmbedPage, lectures/Transcript, sem/SemPage.
 - **Requests answered:** songs--design-ui--A9b-31 (done), songs--design-ui--A9d-11 (agreed), explore--design-ui--A9d-11 (closed).
+- **Page test:** `smoke.mjs --only` /embed, a song (+ ?sing=1), /verse/SB_2_01_000, a talk, /meaning (with their sub-addresses), dark, phone: 22/22 (load ~44 on the machine). Server on 5536 stopped.
 - **Not checked:** WebKit/Firefox; the locked build (no gate file touched; useModal's change is opt-in); Windows forced colours.

@@ -187,7 +187,7 @@ The release stops at the first stage that fails.
 | lovable build | the tree that will be pushed builds with `bunx vite build`, with the clone's own `.env` | Lovable's own build: Lovable builds the pushed commit again when you publish |
 | lovable typecheck | `bunx tsc --noEmit` passes in the clone (Lovable's build does not run it) | — |
 | server lock | on the server bundle of that build, the checks of `test_server_lock.sh` with `curl` (188 on 6 Dec, about a minute): pages stay reachable, data is refused without a pass, a session is opened only for an approved person, data is served with a pass, forged passes are refused (section 6) | see the limits below |
-| browser lock | in Chromium, 67 checks with the pass cookie and 7 in a browser that drops it: what a signed-out, waiting, blocked, approved and administrator reader sees and can load (section 6); and ten core behaviour flows and every address of the smoke test as an approved reader behind the lock | see the limits below |
+| browser lock | in Chromium, 68 checks with the pass cookie and 7 in a browser that drops it: what a signed-out, waiting, blocked, approved and administrator reader sees and can load (section 6); and ten core behaviour flows and every address of the smoke test as an approved reader behind the lock | see the limits below |
 | commit + push | the Lovable repository has the release | that the site changed: publish, then check from outside (section 5) |
 
 **Why the browser stage builds a second time.** The address of the login backend is built into the pages. A browser
@@ -342,7 +342,7 @@ reader's rows.
 | Forged and broken passes | 12 | another user id, a later expiry, a changed signature, a truncated, empty, random or wrong-version pass, a login token used as a pass (in the header and as `Bearer`), an expired pass, a pass signed with another secret → 401; a pass made by a second implementation of the documented format → 200 |
 | Sign-out and other methods | 3 | `DELETE` clears the cookie; `PUT` on the session and `POST` on a data file → 405 |
 
-**Browser suite** — `scripts/release/e2e_lock.cjs`, 67 checks, with the pass cookie.
+**Browser suite** — `scripts/release/e2e_lock.cjs`, 68 checks, with the pass cookie.
 
 | Group | Checks | What is checked |
 | --- | --- | --- |
@@ -350,7 +350,7 @@ reader's rows.
 | Waiting | 5 | the waiting screen; no data served; no page error; no promise of approval, and whom to tell; "Withdraw my request" asks first, then removes the request — or, while the database cannot (owner's update 0005 not applied), says so quietly, without an error |
 | Blocked | 3 | the blocked screen; no data served; no page error |
 | Approved | 13 | the app renders and loads data; requests carry the pass header; the pass is asked for once on a page load; no page error; clean console; the pass cookie is set and HttpOnly; the note kept for offline use holds no address and no role; a verse page renders; search returns results (it waits up to 90 seconds and prints the time); every request for the search index succeeds; the cookie alone opens data; `/me` has a sign-out control |
-| Sign-out | 5 | back at the landing page; the pass cookie is gone; data is refused again; no return address is left; reading places and recent pages are gone from the device |
+| Sign-out | 6 | back at the landing page; the pass cookie is gone; data is refused again; no return address is left; reading places and recent pages are gone from the device; the service worker is told that access ended ("vani-lock") and no data cache is left |
 | Outages | 4 | database down while the device remembers an approval → "cannot verify", not the app; database never answers → "cannot verify" with Retry and Sign out; token refused → renewed once, then the sign-in page says the sign-in ran out; a stored sign-in that ran out → the sign-in page says so |
 | Administrator | 4 | the waiting request is listed; the people tab lists everyone; no page error; clean console |
 | Deciding | 7 | refusing a request asks first; Enter in the reason field confirms; "Move back to waiting" puts the person back and the focus stays on the page; a lost connection is told in a plain sentence; an address already listed is reported as unchanged; a role taken away closes the page; no page error |
