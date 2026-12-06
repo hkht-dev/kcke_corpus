@@ -559,6 +559,8 @@ function ChapterView({ code, stem, book, entry, pending }: { code: string; stem:
         </div>
       )}
       <motion.article initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="measure mx-auto">
+        {/* a known fault of the source file (A1a-15): said once, quietly, at the head of the text — never in its type */}
+        {source.note && <p className="mb-6 text-xs text-muted"><span className="font-medium">Source file:</span> {source.note}</p>}
         <div ref={text}>
           {blocks.length ? <ProseBody blocks={blocks} flash={place.flash} /> : <p className="py-10 text-center text-muted">This chapter has no text in the source file.</p>}
         </div>
