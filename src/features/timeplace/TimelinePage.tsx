@@ -8,7 +8,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { brushX, easeCubicInOut, easeCubicOut, scaleUtc, select, zoom as d3zoom, zoomIdentity, type BrushBehavior, type ZoomBehavior, type ZoomTransform } from "d3";
 import { ArrowRight, ChevronLeft, ChevronRight, Download, Focus, Maximize2, Minus, Plus } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useLetters, usePlaces } from "@/lib/data";
+import { usePlaces } from "@/lib/data";
 import type { LectureStub, LetterStub, Stay } from "@/lib/types";
 import { catLabel, fmtDate, to } from "@/lib/refs";
 import { BookmarkButton } from "@/components/BookmarkButton";
@@ -17,10 +17,11 @@ import { cn } from "@/lib/cn";
 import { useTimeLens } from "@/lib/store";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import {
-  DAY, DateJump, KEY_DATES, LANES, LetterRow, NOTE_MAX_WORDS, REGIONS, REGION_EDGE, TOUCH, TalkRow, VirtualList, alpha, distanceKm, fmtRange, iconBtn, isIso, isoToMs, laneOfCat, msToIso,
-  partialDate, partialSpan, readTranscriptNote, regionOf, regionPaint, useMedia, useRecordings, useSize, useStays, useThemeColors, type KeyDate as KeyDateBase,
+  DAY, DateJump, KEY_DATES, LANES, LaneIcon, LetterRow, NOTE_MAX_WORDS, REGIONS, REGION_EDGE, TOUCH, TalkRow, VirtualList, alpha, distanceKm, fmtRange, iconBtn, isIso, isoToMs, msToIso,
+  partialDate, partialNote, partialSpan, readTranscriptNote, recordDate, regionOf, regionPaint, useMedia, useSize, useStays, useThemeColors, type KeyDate as KeyDateBase,
 } from "./shared";
 import { periodPath } from "./period";
+import { laneOfRecord, loadFullRecords, thinCat, thinOf, useFullRecord, useTimelineRecords, type FullRecord } from "./dayData";
 
 const FULL: [number, number] = [Date.UTC(1947, 0, 1), Date.UTC(1978, 0, 1)];
 const MIN_SPAN = DAY;                                  // one day can fill the chart
@@ -60,7 +61,7 @@ type Hit =
 function buildItems(talks: LectureStub[], letters: LetterStub[]): Item[] {
   const out: Item[] = [];
   for (const l of letters) if (isIso(l.d)) { const ms = isoToMs(l.d); if (ms >= FULL[0] && ms < FULL[1]) out.push({ ms, day: Math.round(ms / DAY), lane: 0, stack: 0, let: l }); }
-  for (const l of talks) if (isIso(l.d)) { const ms = isoToMs(l.d); if (ms >= FULL[0] && ms < FULL[1]) out.push({ ms, day: Math.round(ms / DAY), lane: laneOfCat(l.cat), stack: 0, lec: l }); }
+  for (const l of talks) if (isIso(l.d)) { const ms = isoToMs(l.d); if (ms >= FULL[0] && ms < FULL[1]) out.push({ ms, day: Math.round(ms / DAY), lane: laneOfRecord(l), stack: 0, lec: l }); }
   out.sort((a, b) => a.ms - b.ms || a.lane - b.lane);
   let prev = -1; const cnt = [0, 0, 0, 0, 0];
   for (const it of out) { if (it.day !== prev) { cnt.fill(0); prev = it.day; } it.stack = cnt[it.lane]++; }
@@ -83,15 +84,23 @@ const itemHref = (it: Item) => (it.lec ? to.lecture(it.lec.id) : to.letter(it.le
 /** Talk files read to see whether they hold a transcript: id → the source's note, null when the file holds a transcript,
     undefined while it is being read (or could not be). Only files short enough to be a note are ever opened. */
 type Notes = Map<string, string | null | undefined>;
+/** Full rows of records read from timeline.json (dayData.ts): id → the row, undefined while its year file is on its way. */
+type Fulls = Map<string, FullRecord | undefined>;
 /** What one item is: "Class", "Letter" — "Recording, no transcript" for a talk file that holds only a note of the source
     (see shared.tsx). "" while such a short file has not been read yet: its kind is left out then, never guessed. */
-const itemKind = (it: Item, notes: Notes) => {
+const itemKind = (it: Item, notes: Notes, fulls?: Fulls) => {
   const l = it.lec; if (!l) return "Letter";
+  const t = thinOf(l);
+  if (t) {      // from timeline.json: its row carries the note of a file without a transcript; lanes 1 and 2 name their category
+    if (t.note != null) return "Recording, no transcript";
+    const cat = thinCat(t) || (fulls?.get(l.id)?.l as LectureStub | undefined)?.cat;
+    return cat == null ? "" : catLabel(cat || "talk");
+  }
   if (l.wc > NOTE_MAX_WORDS) return catLabel(l.cat || "talk");
   const n = notes.get(l.id); return n === undefined ? "" : n === null ? catLabel(l.cat || "talk") : "Recording, no transcript";
 };
 /** "Class · 14 March 1973 · Calcutta" */
-const itemLine = (it: Item, notes: Notes) => [itemKind(it, notes), fmtDate(msToIso(it.ms)), it.lec?.loc ?? it.let?.loc].filter(Boolean).join(" · ");
+const itemLine = (it: Item, notes: Notes, fulls?: Fulls) => [itemKind(it, notes, fulls), fmtDate(msToIso(it.ms)), it.lec?.loc ?? it.let?.loc].filter(Boolean).join(" · ");
 const laneWord = (lane: number, n: number) => (n === 1 ? LANES[lane].one : LANES[lane].label).toLowerCase();
 /** A sum over every kind is a number of records: a talk file can hold a recording without a transcript, so "talks" would say too much. */
 const records = (n: number) => `${nf(n)} ${n === 1 ? "record" : "records"}`;
@@ -121,7 +130,7 @@ function axisTicks(t0: number, t1: number, pxDay: number): { t: number; label: s
 }
 
 export default function TimelinePage() {
-  const rec = useRecordings(); const letters = useLetters(); const journey = useStays(); const places = usePlaces();      // stays: none runs past the day of disappearance
+  const rec = useTimelineRecords(); const journey = useStays(); const places = usePlaces();      // stays: none runs past the day of disappearance
   const nav = useNavigate();
   const [params, setParams] = useSearchParams();
   const colors = useThemeColors();
@@ -131,7 +140,7 @@ export default function TimelinePage() {
 
   // the site-wide time lens narrows everything on this page (chart, overview, year counts, the feed and the tray) to its period
   const lensFilter = useLensFilter();
-  const items = useMemo(() => (rec.talks && letters.data ? buildItems(rec.talks.filter((l) => lensFilter.test(l.d)), letters.data.filter((l) => lensFilter.test(l.d))) : []), [rec.talks, letters.data, lensFilter]);
+  const items = useMemo(() => (rec.talks && rec.letters ? buildItems(rec.talks.filter((l) => lensFilter.test(l.d)), rec.letters.filter((l) => lensFilter.test(l.d))) : []), [rec.talks, rec.letters, lensFilter]);
   const byDay = useMemo(() => { const m = new Map<number, Item[]>(); for (const it of items) { const a = m.get(it.day); if (a) a.push(it); else m.set(it.day, [it]); } return m; }, [items]);
   const placeBy = useMemo(() => new Map((places.data ?? []).map((p) => [p.slug, p])), [places.data]);
   const stays = useMemo<StayX[]>(() => (journey.data ?? []).filter((s) => isIso(s.from) && isIso(s.to)).map((s) => {
@@ -152,21 +161,22 @@ export default function TimelinePage() {
   const events = useMemo<KeyDate[]>(() => {
     const out: KeyDate[] = KEY_DATES.map((e) => ({ ...e, ms: isoToMs(e.date) }));      // from the biography; the two "first" dates below are read from the indexes
     let firstLetter: LetterStub | null = null, firstTalk: LectureStub | null = null;
-    for (const l of letters.data ?? []) if (isIso(l.d) && (!firstLetter || l.d < firstLetter.d!)) firstLetter = l;
+    for (const l of rec.letters ?? []) if (isIso(l.d) && (!firstLetter || l.d < firstLetter.d!)) firstLetter = l;
     for (const l of rec.talks ?? []) if (isIso(l.d) && (!firstTalk || l.d < firstTalk.d!)) firstTalk = l;
     if (firstLetter) out.push({ date: firstLetter.d!, ms: isoToMs(firstLetter.d!), label: `Earliest dated letter in this collection${firstLetter.loc ? ` (${firstLetter.loc})` : ""}`, short: "Earliest letter", from: "records" });
     if (firstTalk) out.push({ date: firstTalk.d!, ms: isoToMs(firstTalk.d!), label: `First recorded talk in this collection${firstTalk.loc ? ` (${firstTalk.loc})` : ""}`, short: "First recorded talk", from: "records" });
     return out.sort((a, b) => a.ms - b.ms);
-  }, [letters.data, rec.talks]);
+  }, [rec.letters, rec.talks]);
   /** Records whose day (or month) is not known: they cannot sit on the axis, so they are listed beside it. */
   const loose = useMemo(() => {
     const dated: Loose[] = []; let undatedLetters = 0, undatedTalks = 0;
     const inLens = (a: string, b: string) => !lensFilter.active || ((!lensFilter.to || a <= lensFilter.to) && (!lensFilter.from || b >= lensFilter.from));
     for (const l of rec.talks ?? []) { const p = partialDate(l); if (p) { const [a, b] = partialSpan(p); if (inLens(a, b)) dated.push({ key: l.id, from: a, to: b, lec: l }); } else if (!l.d) undatedTalks++; }
-    for (const l of letters.data ?? []) { const p = partialDate(l); if (p) { const [a, b] = partialSpan(p); if (inLens(a, b)) dated.push({ key: l.id, from: a, to: b, let: l }); } else if (!l.d) undatedLetters++; }
+    for (const l of rec.letters ?? []) { const p = partialDate(l); if (p) { const [a, b] = partialSpan(p); if (inLens(a, b)) dated.push({ key: l.id, from: a, to: b, let: l }); } else if (!l.d) undatedLetters++; }
+    if (rec.undated) [undatedTalks, undatedLetters] = rec.undated;      // timeline.json holds no undated record: counts.json counts them
     dated.sort((a, b) => a.from.localeCompare(b.from) || a.to.localeCompare(b.to));
     return { dated, undatedLetters, undatedTalks };
-  }, [rec.talks, letters.data, lensFilter]);
+  }, [rec.talks, rec.letters, rec.undated, lensFilter]);
   const yearLanes = useMemo(() => { const c: Record<number, number[]> = {}; for (const it of items) { const y = new Date(it.ms).getUTCFullYear(); (c[y] ??= [0, 0, 0, 0, 0])[it.lane]++; } return c; }, [items]);
   const yearCounts = useMemo(() => Object.fromEntries(Object.entries(yearLanes).map(([y, a]) => [y, a.reduce((p, n) => p + n, 0)])) as Record<number, number>, [yearLanes]);
   const maxYear = useMemo(() => Math.max(1, ...Object.values(yearCounts)), [yearCounts]);
@@ -176,9 +186,9 @@ export default function TimelinePage() {
   const journeyYears = useMemo(() => {
     const ys = new Set<string>(); let first = "9999";
     for (const l of rec.talks ?? []) { const y = (l.d ?? l.dp ?? "").slice(0, 4); if (!y) continue; ys.add(y); if (l.d && y < first) first = y; }
-    for (const l of letters.data ?? []) { const y = (l.d ?? l.dp ?? "").slice(0, 4); if (y) ys.add(y); }
+    for (const l of rec.letters ?? []) { const y = (l.d ?? l.dp ?? "").slice(0, 4); if (y) ys.add(y); }
     return new Set([...ys].filter((y) => y >= first));
-  }, [rec.talks, letters.data]);
+  }, [rec.talks, rec.letters]);
 
   /* ---- state that lives outside React for 60fps drawing ---- */
   const lens = useTimeLens();
@@ -214,11 +224,14 @@ export default function TimelinePage() {
   /* a single item is named for what it is: a short talk file is read the first time it is named (tooltip, keyboard, download) */
   const qc = useQueryClient();
   const notesRef = useRef<Notes>(new Map());
+  const fullsRef = useRef<Fulls>(new Map());
   const noteCame = useRef<() => void>(() => {});                // puts the tooltip and the spoken line right once a file has been read
   const lineOf = useCallback((it: Item) => {
-    const l = it.lec; const seen = notesRef.current;
-    if (l && l.wc <= NOTE_MAX_WORDS && !seen.has(l.id)) { seen.set(l.id, undefined); void readTranscriptNote(qc, l).then((n) => { if (n !== undefined) { seen.set(l.id, n); noteCame.current(); } }); }
-    return itemLine(it, seen);
+    const l = it.lec; const seen = notesRef.current; const fulls = fullsRef.current;
+    if (l && thinOf(l)) {      // read from timeline.json: the kind of a conversation or another talk comes with its year file
+      if (itemKind(it, seen, fulls) === "" && !fulls.has(l.id)) { fulls.set(l.id, undefined); void loadFullRecords(qc, [l]).then((m) => { const f = m.get(l.id); if (f) { fulls.set(l.id, f); noteCame.current(); } }); }
+    } else if (l && l.wc <= NOTE_MAX_WORDS && !seen.has(l.id)) { seen.set(l.id, undefined); void readTranscriptNote(qc, l).then((n) => { if (n !== undefined) { seen.set(l.id, n); noteCame.current(); } }); }
+    return itemLine(it, seen, fulls);
   }, [qc]);
   const targetRef = useRef<[number, number] | null>(null);      // where a running fly-to is heading; null when the view is at rest
   const rafRef = useRef(0); const tweenRef = useRef(0); const rangeTimer = useRef(0); const hintTimer = useRef(0); const brushing = useRef(false);
@@ -718,7 +731,7 @@ export default function TimelinePage() {
     for (let i = i0; i < i1; i++) { const it = items[i]; counts[it.lane]++; if (enabled[it.lane]) out.push(it); }
     return { list: out, counts };
   }, [items, day0, day1, enabled]);
-  const looseHere = useMemo(() => loose.dated.filter((p) => p.from <= toIso && p.to >= fromIso && enabled[p.lec ? laneOfCat(p.lec.cat) : 0]), [loose, fromIso, toIso, enabled]);
+  const looseHere = useMemo(() => loose.dated.filter((p) => p.from <= toIso && p.to >= fromIso && enabled[p.lec ? laneOfRecord(p.lec) : 0]), [loose, fromIso, toIso, enabled]);
   const jumpNearest = () => {
     if (!items.length) return; const mid = (range[0] + range[1]) / 2; const i = Math.min(items.length - 1, lowerBound(items, mid));
     const it = items[i]; flyTo(it.ms - 45 * DAY, it.ms + 45 * DAY);
@@ -782,7 +795,7 @@ export default function TimelinePage() {
     else if (k === "Escape") { if (cursorRef.current) dropCursor(); else e.currentTarget.blur(); }
   };
 
-  const loading = rec.isLoading || letters.isLoading; const error = rec.error ?? letters.error;
+  const loading = rec.isLoading; const error = rec.error;
   const spanDays = day1 - day0 + 1;
   const activeYear = new Date(day0 * DAY).getUTCFullYear() === new Date(day1 * DAY).getUTCFullYear() ? new Date(day0 * DAY).getUTCFullYear() : null;
   /** the calendar year in view when the view is exactly one whole year (1 January to 31 December); `oneYear` when that year has a journey */
@@ -811,10 +824,13 @@ export default function TimelinePage() {
   const goDate = (iso: string) => { if (isIso(iso)) { const ms = isoToMs(iso); if (ms >= FULL[0] && ms < FULL[1]) flyTo(ms - 3 * DAY, ms + 4 * DAY); } };
   /** The items in view as a file: a reading list in Markdown, or a table (CSV). Titles, dates, places and addresses — nothing else. */
   const saveList = async (kind: "md" | "csv") => {
-    const origin = window.location.origin; const rows = feed.list; const seen = notesRef.current;
+    const origin = window.location.origin; const rows = feed.list; const seen = notesRef.current; const fulls = fullsRef.current;
     // the few talk files short enough to hold only a note of the source are read first: the list names each item for what it is
-    await Promise.all(rows.flatMap((it) => (it.lec && it.lec.wc <= NOTE_MAX_WORDS && seen.get(it.lec.id) === undefined ? [readTranscriptNote(qc, it.lec).then((n) => { seen.set(it.lec!.id, n); })] : [])));
-    const what = (it: Item) => itemKind(it, seen);
+    await Promise.all(rows.flatMap((it) => (it.lec && !thinOf(it.lec) && it.lec.wc <= NOTE_MAX_WORDS && seen.get(it.lec.id) === undefined ? [readTranscriptNote(qc, it.lec).then((n) => { seen.set(it.lec!.id, n); })] : [])));
+    // records read from timeline.json whose kind their row does not say: their year files are read first, for the same reason
+    const unnamed = rows.flatMap((it) => (it.lec && itemKind(it, seen, fulls) === "" ? [it.lec] : []));
+    if (unnamed.length) for (const [id, f] of await loadFullRecords(qc, unnamed)) fulls.set(id, f);
+    const what = (it: Item) => itemKind(it, seen, fulls);
     const where = (it: Item) => it.lec?.loc ?? it.let?.loc ?? "";
     const cell = (s: string) => { const t = /^[=+\-@]/.test(s) ? `'${s}` : s; return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };      // a cell is never read as a formula
     const text = kind === "csv"
@@ -950,7 +966,7 @@ export default function TimelinePage() {
               <p className="mt-1 text-xs text-muted">The axis holds records with a full date. {looseHere.length > 0 ? `Where the source gives only a month or a year, the record is listed here whenever that period is in view.` : "No record dated to a month or a year only falls in this view."}</p>
               {looseHere.length > 0 && (
                 <ul className="mt-2 grid grid-cols-1 gap-x-4 sm:grid-cols-2">
-                  {looseHere.map((p) => <li key={p.key}>{p.lec ? <TalkRow l={p.lec} /> : <LetterRow l={p.let!} />}</li>)}
+                  {looseHere.map((p) => <li key={p.key}><RecordRow l={p.lec ?? p.let!} /></li>)}
                 </ul>
               )}
               {loose.undatedLetters + loose.undatedTalks > 0 && (
@@ -994,12 +1010,42 @@ export default function TimelinePage() {
               <div className="card p-1.5">
                 <VirtualList items={feed.list} height="70vh" estimate={66} resetKey={`${day0}-${lanesKey}`}
                   getKey={(it) => (it.lec ? it.lec.id : it.let!.id)}
-                  render={(it) => (it.lec ? <TalkRow l={it.lec} also={rec.second?.get(it.lec.id)?.length} /> : <LetterRow l={it.let!} />)} />
+                  render={(it) => <RecordRow l={it.lec ?? it.let!} also={it.lec ? rec.second?.get(it.lec.id)?.length : undefined} />} />
               </div>
             )}
           </section>
         </>
       )}
     </Page>
+  );
+}
+
+/** A row of the lists under the chart. A record read from timeline.json (a stand-in, dayData.ts) is shown with its full
+    row as soon as its year file has come; until then (or if that file fails) with what its row of timeline.json says —
+    title, date, place —, its kind named only where the row says it exactly. */
+function RecordRow({ l, also }: { l: LectureStub | LetterStub; also?: number }) {
+  const f = useFullRecord(l);
+  if (!f) return <ThinRow l={l} />;
+  return "col" in f.l ? <TalkRow l={f.l} also={also ?? (f.also || undefined)} /> : <LetterRow l={f.l} />;
+}
+function ThinRow({ l }: { l: LectureStub | LetterStub }) {
+  const t = thinOf(l); const talk = "col" in l; const lane = t?.lane ?? 0; const quiet = talk && t?.note != null;
+  const kind = !talk ? "Letter" : quiet ? "Recording" : t && thinCat(t) ? catLabel(thinCat(t)) : "";
+  const note = partialNote(l);
+  return (
+    <Link to={talk ? to.lecture(l.id) : to.letter(l.id)} className="group flex gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-colors hover:border-line hover:bg-raised/60 focus-visible:border-accent focus-visible:outline-none">
+      {quiet
+        ? <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-raised text-muted"><LaneIcon lane={5} className="size-3.5" /></span>
+        : <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg" style={{ background: `color-mix(in srgb, var(${LANES[lane].cssVar}) 16%, transparent)`, color: `var(${LANES[lane].cssVar})` }}><LaneIcon lane={lane} className="size-3.5" /></span>}
+      <span className="min-w-0 flex-1">
+        <span className="block truncate font-medium text-ink group-hover:text-accent">{talk ? (l as LectureStub).t || l.id : `Letter to ${(l as LetterStub).to || "unknown recipient"}`}</span>
+        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
+          {kind && <span style={quiet ? undefined : { color: `var(${LANES[lane].cssVar})` }}>{kind}</span>}
+          <span className="tabular-nums">{recordDate(l)}{note && <span className="text-faint"> ({note})</span>}</span>
+          {l.loc && <span>{l.loc}</span>}
+          {quiet && <span className="text-faint">no transcript</span>}
+        </span>
+      </span>
+    </Link>
   );
 }

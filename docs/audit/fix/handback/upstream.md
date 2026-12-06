@@ -5,7 +5,15 @@
 **Owns:** `docs/UPSTREAM_REPORT.md`, `scripts/overrides/**` — except `authorship.json` and `chapter_titles.json`
 (index-a's) and `asked.json`, `concept_merges.json` (kg-generator's), which their packages wrote and keep.
 
-## State: done (6 Dec 2026, about 06:55 UTC) — all three findings marked `upstream`
+## Final run (6 Dec 2026, from 08:47 UTC) — in progress
+
+Folding every `upstream` mark (13 findings in `docs/audit/fix/status/*.jsonl`) and the five requests addressed to this
+package (docs-records A10e-13, kg-generator A10e-15, songs A7a-36, sync A10e-04, talks-text A12-01) into
+`docs/UPSTREAM_REPORT.md`; every list re-found in the mirror by program (scratch `/tmp/claude-0/s/494554464780/scratchpad/b/upstream/`).
+Found on the way: the stage 4 mirror was synced at 08:03 UTC to source commit `3026e50e4` (44 new letter files), so
+§ 5 now counts 7,727 files with a local path (was 7,683). `scripts/overrides/**` edits wait for `RELEASE15_CUT`.
+
+## State of the first run: done (6 Dec 2026, about 06:55 UTC) — all three findings marked `upstream`
 
 `python3 scripts/audit/slice.py upstream --open` shows nothing. The coordinator runs this package once more at the
 end of the build to fold in what other builders mark `upstream` later (how: last section).

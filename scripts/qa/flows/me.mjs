@@ -20,13 +20,23 @@ const today = () => new Date().toISOString().slice(0, 10);      // the browser r
 const seconds = async (page) => { const s = await storage(page, "vani-time"); const d = s?.state?.days ?? {}; return Object.values(d).reduce((a, x) => a + (x.total ?? 0), 0); };
 const near = (x, want, slack = 6) => Math.abs(x - want) <= slack;
 
-/** Open a letter with the clock under the test's control; returns the letter. */
+/** Open a letter with the clock under the test's control; returns the letter. The page's clock starts at noon (UTC, as
+ *  the browser) of today: the minutes the test lets pass never cross midnight, which would file them under two days. */
 async function openWithClock(t) {
   const { page } = t; const letter = t.need("letter");
-  await page.clock.install();
+  await page.clock.install({ time: new Date(`${today()}T12:00:00Z`) });
   await t.go(`/letters/${letter.id}`, { wait: "main h1" });
   await page.clock.runFor(1600);      // the tracker notes the page as "last read" after 1.5 s
   return letter;
+}
+/** Stop the page's clock now. pauseAt needs a moment still ahead of the page's clock, read from the page; on a busy
+ *  machine more than the margin can pass before Playwright pauses ("Cannot fast-forward to the past" — why 8.1-time
+ *  failed now and then). The clock is stopped by then, so a second reading from the stopped clock cannot miss. */
+async function pauseClock(page) {
+  for (let i = 0; ; i++) {
+    const at = await page.evaluate(() => Date.now() + 500);
+    try { await page.clock.pauseAt(at); return; } catch (e) { if (i >= 2 || !/to the past/i.test(String(e?.message ?? e))) throw e; }
+  }
 }
 const activity = async (page) => { await page.mouse.move(300, 420); await page.mouse.move(320, 440); };
 
@@ -37,7 +47,7 @@ export default [
       const { page } = t; const letter = await openWithClock(t);
       // from here the page's time moves only when the test moves it: on a busy machine the seconds the test itself
       // takes would otherwise be counted too (the reader stays "active" on a text for minutes)
-      await page.clock.pauseAt(await page.evaluate(() => Date.now() + 500));
+      await pauseClock(page);
       const s0 = await seconds(page);
       // the letter's own figure already holds the seconds counted while the page loaded (before the pause): note them
       // with s0, so that both figures are compared from the same moment (me-data, requests/qa-flows--me-data--A7b-17.md)
@@ -67,7 +77,8 @@ export default [
       const item = st?.state?.items?.[`/letters/${letter.id}`];
       const total = Object.values(st?.state?.days ?? {}).reduce((a, x) => a + (x.total ?? 0), 0) - s0;      // the same reading
       t.expect(!!item && near(item.seconds - i0, total, 6), `the time filed under this letter (${total} s since the start, ${i0} s before it)`, JSON.stringify(item), TRACKER);
-      t.expect((st?.state?.days?.[today()]?.bySection?.letters ?? 0) >= total - 1, "the time filed under the Letters section of today", JSON.stringify(st?.state?.days?.[today()]), TRACKER);
+      const day = await page.evaluate(() => new Date().toISOString().slice(0, 10));      // the page's day (its clock)
+      t.expect((st?.state?.days?.[day]?.bySection?.letters ?? 0) >= total - 1, "the time filed under the Letters section of today", JSON.stringify(st?.state?.days?.[day]), TRACKER);
     },
   },
   {

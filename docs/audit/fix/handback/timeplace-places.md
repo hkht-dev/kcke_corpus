@@ -1,13 +1,15 @@
 # Hand-back — timeplace-places (globe, places, place pages, mini map)
 
-**Status: done** — 6 Dec 2026, 07:50 UTC. Second builder, from 05:50 UTC; the first builder was stopped at 05:36 UTC
-by a usage limit (its edits saved in commit 22a5f58).
+**Status: done** — 6 Dec 2026, 08:52 UTC (second run). Second builder, from 05:50 UTC, handed back at 07:50; the first
+builder was stopped at 05:36 UTC by a usage limit (its edits saved in commit 22a5f58). Second run: begun at 08:07 in
+another account's session that ended at about 08:25 (its work saved in commit f34478e013, 08:18), continued and
+finished from 08:47 in this one — see "Second run" below.
 
 Owns `src/features/timeplace/{GlobePage,Globe3D,PlacesPage,PlacePage,MiniMap}.tsx`. Scratch folder
 `/tmp/claude-0/s/770239987828/scratchpad/w5/timeplace-places` (browser scripts and results); ports 5314 and 5315
 (servers stopped at the end).
 
-## Findings (12): fixed 11, partly 1
+## Findings (12): fixed 12
 
 | ID | status (time of the mark, UTC) | what |
 |---|---|---|
@@ -22,7 +24,30 @@ Owns `src/features/timeplace/{GlobePage,Globe3D,PlacesPage,PlacePage,MiniMap}.ts
 | A9c-07 | fixed (06:27) | trimmed globe.gl module: /globe JavaScript 967 → 708 KB gzip |
 | A3b-27 | fixed (07:11) | step "Month / Stay": the journey stay by stay, the month's stays numbered, `?stay=`, Copy link |
 | A3b-17 | fixed (07:44) | place, year, verse and book pages lead to their journeys (this package: the place page; the others by their owners on request) |
-| A3b-30 | **partly** (07:26) | stays told, country grouping and filter, country / state / district entries named; **left:** a stay "as a reading path" (needs the journey page to open at a date, asked of home-journeys-network), photographs and temple history (no data) |
+| A3b-30 | fixed (08:52, second run; partly at 07:26) | stays told, country grouping and filter, country / state / district entries named; a stay "as a reading path": the journey page opens at a date (`?at=`) and the stay panel links to it; photographs and temple history: no data in the corpus |
+
+## Second run (08:07–08:25 in another account's session; 08:52 finished here)
+
+Task: `?at=<date>` on journey pages and the stay link (A3b-30); GlobePage's two hand-written small caps → `.label`
+(A9d-06, design-ui's, note in `explore--design-ui--A9d-11.md`).
+
+- **Found in the tree** (saved at 08:18, nothing recorded yet): `src/features/journeys/JourneyPage.tsx` (foreign,
+  home-journeys-network's; 47 lines, the coordinator's task) — `stopAt()` and the `?at=` block: the stop of that day,
+  else the first after it, marked (`aria-current="step"`, accent border, "From <day>" on `StopRow`) and brought into view
+  when the reader arrives by a link, not on Back / Forward / reload, and no longer once the reader scrolls, taps or
+  presses a key; a malformed, impossible or too-late day opens at the start; progress untouched. `PlacePage.tsx`: the
+  stay panel's "Read this stay in the guided journey" → `/journeys/in-<slug>?at=<first day>`. Flows `audit-journey-at`,
+  `audit-journey-at-start`. The GlobePage strings had been made plain `.label` (08:22), dropping the accent.
+- **Done here:** the stay link only for a stay with a record of its own (a stay without one would open the journey at a
+  later visit; the present index has none, so a guard); GlobePage ~341 and ~347 → `label … text-accent` (the accent
+  marks where the journey stands, as the legs and the months so far; `.label` alone made it faint). A3b-30 marked fixed.
+  Answers appended to `home-journeys-network--timeplace-places--A3b-17.md` (§4 built) and `explore--design-ui--A9d-11.md`
+  (GlobePage done; for design-ui's A9d-06 count).
+- **Checked:** QA build 08:48 on port 5502. Flows `audit-journey-at`, `audit-journey-at-start`, `audit-place-address`,
+  `audit-globe-stay` pass on desktop and on the phone (`--mobile`); the whole flow file 15/15 on desktop (the phone-only
+  one skipped). Playwright (`readout.cjs` in `/tmp/claude-0/s/494554464780/scratchpad/b/timeplace-places/`): the read-out
+  at 1440 and 375 in dark, light, sepia — 11 px / 12 px, accent colour of each theme, no console error. `npx tsc --noEmit
+  -p .`: no error in timeplace or journeys (two in `src/features/ask/AskPage.tsx`, another builder's edit in progress).
 
 ## Where the first builder stopped, and what became of it
 
@@ -109,8 +134,8 @@ Written by this package (`docs/audit/fix/requests/`):
 - `index-a--…--A3b-13` — recordings and `kind` in `places.json`: done by index-a (07:05), used here.
 - `release-ops--…--A9c-07` — `globe_gl.mjs --check` in the release: done (06:32).
 - `palette--…`, `timeplace-days--…`, `reader-books--…`, `talks-ui--…`, `reader-verse--…--A3b-17`: built (checked here,
-  07:45); `home-journeys-network--…--A3b-17`: its lookups are in `definitions.ts`; **§4 is still open** — the journey
-  page opening at a date (`?at=`), for a stay's "Read this stay in the guided journey".
+  07:45); `home-journeys-network--…--A3b-17`: its lookups are in `definitions.ts`; §4 (the journey page
+  opening at a date, `?at=`) built by this package's second run in their `JourneyPage.tsx`, noted in the file.
 - `home-journeys-network--…--A3b-24` (note on its h1), `qa-flows--…--A3b-14` (note on one flow line): nothing to do.
 - **`talks-ui--…--A3b-18` (07:02, open)** — `/qa?place=<slug>`, with the place-page link line ready for them to add.
 
@@ -128,9 +153,8 @@ kept), A3b-18 (timeplace-days, four decisions), A9d-25 (kg-atlas, built).
 
 - Upgrading globe.gl, three-globe, three-render-objects or three: `node scripts/vendor/globe_gl.mjs`, then commit the
   module (the release check stops otherwise).
-- When the journey page opens at a date: one line in the stay panel of `PlacePage.tsx`, then A3b-30 can be closed.
-  When `/qa` reads `?place=`: talks-ui adds the place-page link.
+- When `/qa` reads `?place=`: talks-ui adds the place-page link.
 
 ## Stopped at
 
-Finished, 07:50 UTC: every finding marked, servers on 5314 and 5315 stopped.
+Finished, 08:52 UTC (second run): every finding marked; server on 5502 stopped.

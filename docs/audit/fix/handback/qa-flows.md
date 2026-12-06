@@ -147,3 +147,27 @@ changed; a flow goes into the tree only after it passes at desktop and phone siz
   part as `mergeParts` does and the count covers all of them. Build of the tree of 08:27: old version fails (“expected
   3,395 … got 6,790”), new one passes at desktop and phone size, twice each. Answer in
   `requests/qa-flows--gate-client--A11-12.md`.
+
+## Second run, continued (6 Dec, 08:47– UTC, another session) — in progress
+
+New scratch: `/tmp/claude-0/s/494554464780/scratchpad/b/qa-flows/` (`tree/`: a copy of the runner that loads the
+flow files through symlinks to the tree, real copies only of files being changed). Ports 5516 / 5517. Build of the
+tree of 08:47 (`dist/`).
+
+- **08:52 — why `8.1-time` was flaky: found and fixed** (`scripts/qa/flows/me.mjs`). Two causes, both in the test:
+  1. The flow paused the page's clock with `page.clock.pauseAt(<page's Date.now() + 500>)`. Playwright refuses a
+     moment already behind the page's clock ("clock.pauseAt: Error: Cannot fast-forward to the past"), and on a busy
+     machine more than 0.5 s can pass between reading the clock and pausing it. Reproduced: with 0.8 s between the two
+     the old flow fails with exactly that error. New `pauseClock()`: if Playwright says "to the past", the clock is
+     already stopped by then, so a second reading from the stopped clock cannot miss. With 0.8 s and 1.5 s of delay
+     injected: passes.
+  2. The page's clock started at the real time, and the test lets about 5 minutes pass on it: a run in the last
+     minutes before midnight UTC files the seconds under two days, and both 8.1-time ("the Letters section of today")
+     and 8.2-dashboard ("2 minutes today") fail — reproduced with the clock set to 23:58:30. The clock now starts at
+     noon UTC of today (`openWithClock`), and the day is read from the page.
+  The earlier cause (the letter's seconds counted before the pause, me-data's note) was fixed in the first run.
+  Checked: 8.1-time, 8.2-dashboard, 8.4-bookmark, 8.5-highlight at desktop and phone size, twice each: 4/4 every time.
+- **6.1-search (A11-10): the page was at fault, and search fixed it** (answer in
+  `requests/search--qa-flows--A11-10.md`, 08:16: Pagefind extends a word's stem only over the index chunks already
+  loaded; typing loaded more of them than a reload). The flow is right as it is (it compares the count before and
+  after the reload). Check on the build of 08:47 below.
