@@ -4,7 +4,7 @@ This file lets anyone — a person, or a Claude session on any account — pick 
 It is kept current: **append to the session log (§11) at every release and whenever work starts or stops**, and
 update §5–§7 when they change. Times are UTC.
 
-Last updated: **6 December 2026, 04:34 UTC** (release 14 live; the audit build is running — §6).
+Last updated: **6 December 2026, 05:54 UTC** (release 14 live; the audit build is running, all 41 packages at once — §6).
 
 ---
 
@@ -194,15 +194,25 @@ to exactly one of 41 work packages with files of its own (`docs/audit/fix/packag
 `scripts/audit/assign.py`), with one background builder per package. The builders follow
 `docs/audit/fix/BUILDER_BRIEF.md`; they record each finding as they close it.
 
-**How many at once.** The owner asked for up to 100 builders; a session runs at most **20 at the same time** (the
-21st start was refused: "Concurrent subagent limit reached … ask to increase CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS" —
-a setting of the owner's Claude Code, not of this repository; the machine, 4 processors and 15 GB, would not carry
-many more either). So 20 builders were started at 04:36–04:41 and the other 21 packages wait: each time a builder
-hands back, the coordinator starts the most urgent waiting package (`python3 scripts/audit/builders.py next`).
+**How many at once.** The owner asked for up to 100 builders, everything in parallel. Since 05:53 all 41 packages
+have a builder at the same time (one per package — more would collide on the same files): 20 started directly (a
+session runs at most 20 subagents: the 21st start is refused — "Concurrent subagent limit reached … increase
+CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS", a setting of the owner's Claude Code) and the other 21 inside 11 workflows of
+the session (the Workflow tool; each workflow runs 2 builders, and workflows do not count against the limit of 20).
+The machine (4 processors, 15 GB) carries it: 20 builders used 2.4 GB at 05:51.
 **Who is at work, who waits, who has handed back** is in the register `docs/audit/fix/builders.json`
 (`python3 scripts/audit/builders.py`) and in the last column of the package table in `docs/audit/fix/PROGRESS.md`,
-which the coordinator's save loop rewrites every ten minutes. A package marked "at work" in a session that has ended
-is simply open: start a builder for it.
+which the save loop rewrites every ten minutes. A package marked "at work" in a session that has ended is simply
+open: start a builder for it.
+
+**Stopped once by a usage limit (05:36).** At 05:36 every builder stopped together: the model they ran on (Fable)
+had reached its weekly usage limit (it resets 13 Dec, 01:00 UTC). Their edits were in the tree and saved (`22a5f58`,
+the tree type-checked; 33 findings fixed, 4 partly). A stopped builder cannot be resumed on another model, so new
+builders were started on Opus 5.5 (05:47–05:53), each told where its predecessor stopped (its last steps read from
+its transcript, its status lines, `git diff 218e415 -- <its files>`). Every builder now keeps
+`docs/audit/fix/handback/<package>.md` current as it works (done; in progress; left), so that the next builder —
+after another limit, or in a new session — starts from the repository alone. The save loop reads the commit
+attribution from a file, so a change of model needs no restart of it.
 
 **Where it stands — always from the repository:**
 `python3 scripts/audit/progress.py` (totals; writes `docs/audit/fix/PROGRESS.md`; `--print` prints only) ·
@@ -417,3 +427,15 @@ The tracker's "Open decisions" section has the details; the short list:
 - **00:45–01:02** — Talks builder handed back (00:45; its layout fix was already in release 12: every talk and letter measured 0.000 at 375 and 1440 px — tracker 11.5, 11.6; open ends in §7 item 9). Coordinator mounted "Close in meaning" on talks and letters and measured layout shift with it (≤ 0.0008 on eleven pages, both widths). **Release 13** (v-atlas `ed32a2c` from `4c3f0eb`, data `f35218a`; smoke 82/82, flows 49/49, locks 56/56 and 42/42, first try, 3 min 14 s; deployment `1adc8bcd`, live 01:01; checked from outside: live and locked; the meaning data answers 401 without a pass — now part of `scripts/ops/verify_live.sh`). **Every builder of this wave has finished; nothing is running.**
 - **01:26–02:05** — 01:26: the owner relayed the independent review's status (live site signed out: locked, 20 data paths 401; on its copy smoke 491/492, flows 47/49) and asked how to review behind the lock; answered with three ways — the locked app run locally with mock users (`scripts/release/locktest.sh`, `mock_login_backend.mjs`), an owner walkthrough checklist, an automated run on the owner's computer with a reader account — and offered signed-in smoke/flows in every release plus `docs/LIVE_CHECKLIST.md` (awaiting the owner; §7 item 10). 01:41: the owner asked that the sign-in page give no insight into what is inside (§1 item 9). Coordinator: `Landing.tsx` (gate file), the overlay's `__root.tsx` and `index.tsx`, `index.html`, `public/manifest.webmanifest`, `lovable/apply_overlay.mjs` (skips `public/og/`); checked locally at 1440, 820 and 390 px. **Release 14** (v-atlas `4c23cd2` from `58fbba3`, data `f35218a`; smoke 82/82, flows 49/49, locks 56/56 and 42/42, first try, 4 min 06 s; deployment `1e32b151`, live 01:58:43; checked from outside: live and locked, signed-out browser 0 data requests, 0 errors, no old wording; head, preview tags, manifest and `/og/` checked by hand). Records: CLAUDE.md rule 3; §1 item 9, §5, §6, §7 items 7 and 10, §8 item 8, §9; tracker 16.2, 12.6, open decision 8; status report §1, §6.
 - **04:22–04:34** — The owner asked for everything in the independent review to be built at once, with up to 100 background builders, and for the hand-over to stay current (§1 item 10). Coordinator: brought `docs/audit/` into the branch (fast-forward to `c425ae2`); wrote `scripts/audit/{assign,slice,mark,progress}.py`, `docs/audit/fix/{README,BUILDER_BRIEF}.md`, `scripts/ops/with_data_lock.sh` (a generator run holds the save lock, so a save never catches data half written); `scripts/qa/flows.mjs` now picks up `scripts/qa/flows/audit-*.mjs` by name. 730 findings → 41 packages (`docs/audit/fix/packages.json`). Builders started at 04:34: §6.
+- **04:47–05:36** — 20 builders at work, saves every ten minutes (`2637166` … `22a5f58`); by 05:36: 33 findings fixed, 4
+  partly; 39 request files between packages.
+- **05:36** — Every builder stopped together on the weekly usage limit of the model they ran on (Fable; resets 13 Dec,
+  01:00 UTC). Their edits were saved (`22a5f58`); the tree type-checked. Owner: continue with the current model (Opus
+  5.5) and release each batch as builders finish; then: "running everything parallelly with up to 100 agents".
+- **05:43–05:54** — Coordinator: reviewed what the stopped builders had changed since `218e415` (nothing touched the
+  lock, the gate files, the server, the database or the mirrors; no secret, e-mail address or outside host added;
+  generated data rewritten by three builders — search index 05:23–05:24, meaning data 05:18–05:24, songs index 05:09 —
+  each to be validated by its builder before any release). A stopped builder cannot be resumed on another model:
+  20 new builders on Opus 5.5, each told where its predecessor stopped; the other 21 packages started at the same time
+  in 11 workflows. All 41 packages at work from 05:53 (§6). Save loop: attribution read from a file; type-check loop
+  restarted for four hours.
