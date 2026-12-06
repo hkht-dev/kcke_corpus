@@ -37,3 +37,19 @@ in build_all). Please bring `docs/STAGE4_LINKS.md` up to these changes of today 
 - **Titles** (A6b-12): detail items of verses carry `e` (the last verse of a file that holds several, 628 files); prose
   chapters without a chapter title are labelled by their section ("Foreword", 3 files).
 - `docs/BUILD_BRIEF.md:162` still names the scratch folder (A10c-01) — please drop it.
+
+**docs-guides, 6 Dec 2026, 08:28 UTC — done in `docs/STAGE4_LINKS.md`** (checked against `scripts/build_coverage.py`,
+`scripts/validate_coverage.py`, `src/lib/stage4.ts` and the index of the data run, `summary.json` 08:07:15 at
+`3026e50e40f0`, recomputed by program): the quarantine list from the sync's record (`source` `record` with its
+commit; carried over as `folder` + `carried: true`; the reading order folder → record → `KCKE_STAGE4_FALLBACK` →
+previous run), `--quarantine FILE` in the usage and the options table, `--stage4` without a default fallback; empty
+files on both bases (`empty` 81 files, talks 64 with the stray file; `emptyParts` 80, talks 63 segments) and `flagged`
+(talks 63 empty, 79 lacking sections for 75 files, prose 20 for 21, letters 35 — re-counted from the rows files);
+decimal sizes ("5.97 GB" for 5,969,366,183 bytes); the detail item's `e` (628 verse files) and the section label of
+prose chapters without a title ("Foreword", 3 files); the builder recorded only when `validate_coverage.py` passes;
+the key with the stage 4 commit and the quarantine record. Every figure moved to the new mirror (all 6,582 letters
+now have their file: 31,139 of 32,705 texts, 95.2 %; 51,801 / 53,532 parts; 50,977 files), the history paragraph
+gains `3026e50e40f0`, output sizes, review state, verdicts, contents, model self-reports (3,318), the digest (08:11:53,
+6,582 letter units), and "When upstream changes" now says that a new stage 4 folder stops the sync until it is in
+`KNOWN_FOLDERS`. `docs/BUILD_BRIEF.md`: the sentence about the scratch copy is gone ("there is no other copy to read
+from").

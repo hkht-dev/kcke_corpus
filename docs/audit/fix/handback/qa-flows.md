@@ -133,3 +133,17 @@ machine at load 75–100 on 4 processors (waits ×4). Logs and report.json of ea
   opens the matrix), timeplace-days' selectors in 3.1-timeline and 3.6-today, timeplace-places' line in 3.4-place.
 - The flows use the present app: the release builds the tree it releases, so flows changed here follow pages that
   other builders changed this morning (listed under Verification).
+
+## Second run (6 Dec, 08:17– UTC) — in progress
+
+Task: flows for the tracker rows without one (A11-11), why `8.1-time` is flaky, and — first, at the coordinator's
+request — `14.5-catalogues`. Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/qa-flows2` (a copy of the runner
+there loads flow files from `tree/scripts/qa/flows/`: symlinks to the tree's files, real copies only of the files being
+changed; a flow goes into the tree only after it passes at desktop and phone size twice). Ports 5355 / 5356.
+
+- **08:28 — `14.5-catalogues` fixed** (gate-client's report: release 15 would stop at it). The stories domain
+  “History / Sacred History” now comes in two files (`history-sacred-history.json` + `-2.json`, 3,395 each); the page
+  joins them (`mergeParts`, 6,790), the flow counted only the first. New `domainFiles()` in `knowledge.mjs` finds every
+  part as `mergeParts` does and the count covers all of them. Build of the tree of 08:27: old version fails (“expected
+  3,395 … got 6,790”), new one passes at desktop and phone size, twice each. Answer in
+  `requests/qa-flows--gate-client--A11-12.md`.

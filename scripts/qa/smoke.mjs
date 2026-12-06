@@ -131,7 +131,7 @@ const RAW_ROUTES = [
   ["/letters", "letters"], let_ && [`/letters/${enc(let_.id)}`, "letter"],
   ["/people", "people"], person && [`/people/${enc(person.slug)}`, "person"], ["/people/network", "people-network"],
   ["/timeline", "timeline"], ["/globe", "globe"], ["/places", "places"], place && [`/places/${enc(place.slug)}`, "place"],
-  lec && [`/day/${lec.d}`, "day"], ["/today", "today"],
+  lec && [`/day/${lec.d}`, "day"], ["/today", "today"], lec && [`/period/${lec.d.slice(0, 4)}`, "period"],
   ["/dictionary", "dictionary"], ["/dictionary/dharma", "word"], ["/slokas", "slokas"], ["/search?q=surrender", "search"], ["/search", "search-empty"],
   semData && ["/meaning?q=pleasure%20and%20pain%20come%20and%20go", "meaning"], semData && ["/meaning", "meaning-empty"], semMap && ["/meaning/map", "meaning-map"],
   ["/explore", "explore"], ["/explore/atlas", "explore-atlas"], ["/explore/flows", "explore-flows"], ["/explore/heat", "explore-heat"],

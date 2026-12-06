@@ -11,7 +11,7 @@ that file says what is done, what was in progress and what is left. Refresh this
 | talks-text | handed back | 5 / 1 / 0 / 0 / 0 / 0 | A9b-19 (partly) | `docs/audit/fix/handback/talks-text.md` |
 | talks-ui | handed back | 18 / 0 / 0 / 0 / 1 / 0 | A9c-13 (deferred) | `docs/audit/fix/handback/talks-ui.md` |
 | letters-people | handed back | 13 / 1 / 0 / 0 / 0 / 0 | A5b-32 (partly) | `docs/audit/fix/handback/letters-people.md` |
-| reader-verse | **at work** | 19 / 6 / 0 / 0 / 0 / 0 | A1a-03 (partly), A1a-23 (partly), A1b-08 (partly), A1a-05 (partly), A1a-25 (partly), A9b-34 (partly) | `docs/audit/fix/handback/reader-verse.md` |
+| reader-verse | handed back (08:29) | 21 / 4 / 0 / 0 / 0 / 0 | A1a-03 (partly), A1b-08 (partly), A1a-25 (partly), A9b-34 (partly) | `docs/audit/fix/handback/reader-verse.md` |
 | reader-books | handed back | 6 / 2 / 0 / 0 / 0 / 0 | A10c-03 (partly), A1a-22 (partly) | `docs/audit/fix/handback/reader-books.md` |
 | language | handed back | 5 / 0 / 0 / 0 / 0 / 0 | — | `docs/audit/fix/handback/language.md` |
 | timeplace-days | **at work** | 20 / 4 / 0 / 0 / 1 / 0 | A3b-18 (partly), A9c-08 (partly), A3a-24 (deferred), A3b-28 (partly), A3b-31 (partly) | `docs/audit/fix/handback/timeplace-days.md` |
@@ -21,7 +21,7 @@ that file says what is done, what was in progress and what is left. Refresh this
 | palette | handed back | 5 / 1 / 0 / 0 / 0 / 0 | A1b-28 (partly) | `docs/audit/fix/handback/palette.md` |
 | sem | handed back | 14 / 0 / 0 / 0 / 0 / 0 | — | `docs/audit/fix/handback/sem.md` |
 | explore | handed back | 22 / 0 / 0 / 0 / 0 / 0 | — | `docs/audit/fix/handback/explore.md` |
-| kg-panel | **at work** | 8 / 0 / 0 / 0 / 0 / 0 | — | `docs/audit/fix/handback/kg-panel.md` |
+| kg-panel | handed back (08:31) | 8 / 0 / 0 / 0 / 0 / 0 | — | `docs/audit/fix/handback/kg-panel.md` |
 | kg-atlas | handed back | 24 / 0 / 1 / 0 / 0 / 0 | A10e-02 (needs-owner) | `docs/audit/fix/handback/kg-atlas.md` |
 | kg-catalogs | handed back | 11 / 1 / 0 / 0 / 0 / 0 | A9b-22 (partly) | `docs/audit/fix/handback/kg-catalogs.md` |
 | kg-generator | handed back | 8 / 11 / 1 / 1 / 6 / 0 | A10b-17 (deferred), A10b-18 (partly), A10e-03 (partly), A10e-10 (partly), A5a-03 (partly), A5a-09 (partly), A5a-10 (partly), A5b-07 (partly), A10b-19 (deferred), A10b-20 (partly), A10b-36 (partly), A10e-15 (upstream), A10e-19 (partly), A5a-27 (deferred), A5a-28 (needs-owner), A5b-31 (partly), A5b-35 (deferred), A10b-37 (deferred), A10e-18 (deferred) | `docs/audit/fix/handback/kg-generator.md` |

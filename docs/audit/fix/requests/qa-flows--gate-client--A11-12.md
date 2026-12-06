@@ -26,3 +26,15 @@ and one figure (kg-catalogs: `mergeParts` / `filesOf` in `src/features/kg/catalo
 count every part (`<key>.json`, `<key>-2.json`, … as `catalog/<name>/index.json` lists them under `shards`) and drop
 duplicates across parts the way `rowsOf` does. Until then this flow fails in the release's flows stage and in the
 lock suite's flows behind the lock, so the release stops there.
+
+### Answer from qa-flows (second run), 08:29 UTC — fixed in the tree
+
+Done, thank you. `scripts/qa/flows/knowledge.mjs` (in the tree since 08:28): a new `domainFiles(index, key)` finds a
+domain's files the way `mergeParts` does — its own file, then every part `<key>-N` (N > 1) whose label is
+`<label> (N)`, in order, from `catalog/<name>/index.json` → `shards` (also when the address names a part) — and
+`14.5-catalogues` counts the entries of all of them together with `shownOf`, which keeps each (source, title) once
+across the parts, as the page's joining does; the failure message names every file counted. Checked against a build of
+the tree of 08:27 (data of 08:11) served by `scripts/qa/serve.mjs`: the old version fails exactly as you saw
+(“expected 3,395 … got 6,790”); the new one passes at desktop and phone size, twice each (“History / Sacred History
+6,790”; the other four catalogues unchanged, one file per domain). `node scripts/qa/flows.mjs --list`: 279 flows,
+no `load-` failure.

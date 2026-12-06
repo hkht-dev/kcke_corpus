@@ -11,7 +11,7 @@
    shows its whole period whatever the time lens; it can make the period the lens. */
 import { useMemo, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Focus, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarRange, Focus, MapPin } from "lucide-react";
 import { usePeople, usePlaces } from "@/lib/data";
 import type { LectureStub, LetterStub, Place, Stay } from "@/lib/types";
 import { fmtDate, to, verseLabel } from "@/lib/refs";
@@ -63,13 +63,14 @@ function Stays({ p, stays, placeOf }: { p: Period; stays: Stay[]; placeOf: Map<s
         {shown.map((s) => {
           const pl = placeOf.get(s.place); const len = dayNum(s.to) - dayNum(s.from) + 1;
           return (
-            <li key={`${s.place}:${s.from}`} className="flex items-baseline gap-2.5 py-1.5 text-sm">
-              <span aria-hidden className="size-2.5 shrink-0 self-center rounded-[3px]" style={{ background: REGIONS[regionOf(pl?.country)].css, boxShadow: `inset 0 0 0 1px ${REGION_EDGE}` }} />
+            <li key={`${s.place}:${s.from}`} className="flex flex-wrap items-baseline gap-x-2.5 py-1.5 text-sm">
+              <span aria-hidden className="size-2.5 shrink-0 rounded-[3px]" style={{ background: REGIONS[regionOf(pl?.country)].css, boxShadow: `inset 0 0 0 1px ${REGION_EDGE}` }} />
               <span className="min-w-0 flex-1 truncate">
                 <Link to={`${to.place(s.place)}?stay=${s.from}`} className="font-medium text-ink hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{pl?.name ?? s.place}</Link>
                 {pl?.country && <span className="text-faint"> · {pl.country}</span>}
               </span>
-              <span className="shrink-0 text-xs tabular-nums text-muted">{fmtRange(s.from, s.to)}{len > 1 && <span className="text-faint"> · {count(len, "day")}</span>}</span>
+              {/* on a phone the dates take a line of their own, under the place */}
+              <span className="shrink-0 text-xs tabular-nums text-muted max-sm:basis-full max-sm:pl-5">{fmtRange(s.from, s.to)}{len > 1 && <span className="text-faint"> · {count(len, "day")}</span>}</span>
             </li>
           );
         })}
@@ -186,12 +187,13 @@ export default function PeriodPage() {
         actions={<>
           {inCollection(prev) && <Link to={periodPath(prev.from, prev.to)} className={btn} aria-label={`The period before: ${periodLabel(prev)}`} title={periodLabel(prev)}><ArrowLeft className="size-4" aria-hidden /><span className="hidden sm:inline">{periodLabel(prev)}</span></Link>}
           {inCollection(next) && <Link to={periodPath(next.from, next.to)} className={btn} aria-label={`The period after: ${periodLabel(next)}`} title={periodLabel(next)}><span className="hidden sm:inline">{periodLabel(next)}</span><ArrowRight className="size-4" aria-hidden /></Link>}
-          <Link to={`${to.timeline()}?from=${p.from}&to=${p.to}`} className={btn}>Open on the timeline</Link>
+          {/* on a phone the toolbar keeps one row (R12): the two longer actions show their icon, and say their name to a screen reader */}
+          <Link to={`${to.timeline()}?from=${p.from}&to=${p.to}`} className={cn(btn, "whitespace-nowrap")} aria-label="Open on the timeline" title="Open on the timeline"><CalendarRange className="size-4 sm:hidden" aria-hidden /><span className="max-sm:hidden">Open on the timeline</span></Link>
           {!everyYear && (
             <button type="button" aria-pressed={lensHere} onClick={() => (lensHere ? clearLens() : setLens(p.from, p.to))}
               title={lensHere ? "Clear the time lens: every page shows all years again" : "Limit the whole site — talks, letters, places and people — to this period"}
-              className={cn(btn, lensHere && "border-accent bg-accent-soft text-accent hover:text-accent")}>
-              <Focus className="size-3.5" aria-hidden />{lensHere ? "Time lens on" : "Use as time lens"}
+              aria-label={lensHere ? "Time lens on" : "Use as time lens"} className={cn(btn, "whitespace-nowrap", lensHere && "border-accent bg-accent-soft text-accent hover:text-accent")}>
+              <Focus className="size-4 sm:size-3.5" aria-hidden /><span className="max-sm:hidden">{lensHere ? "Time lens on" : "Use as time lens"}</span>
             </button>
           )}
           <BookmarkButton kind="period" id={`${p.from}..${p.to}`} title={label} href={periodPath(p.from, p.to)} />

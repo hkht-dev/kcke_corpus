@@ -24,6 +24,18 @@ function shownOf(items) {
   return seen.size;
 }
 
+/** The files of a catalogue's domain: its own, then — where the generator cut it into parts, "<key>-2", "<key>-3" …
+ *  labelled "<label> (2)" … — every part in order; the page joins them into one domain (mergeParts / filesOf in
+ *  src/features/kg/catalogs/lib.ts). `key` may name the domain or one of its parts. */
+function domainFiles(index, key) {
+  const shards = (index?.shards ?? []).filter((x) => x && x.key);
+  const partOf = (x) => { const m = /^(.+)-(\d+)$/.exec(x.key); const base = m && shards.find((b) => b.key === m[1]); return m && base && +m[2] > 1 && x.label === `${base.label} (${m[2]})` ? [base.key, +m[2]] : null; };
+  const self = shards.find((x) => x.key === key);
+  const base = (self && partOf(self)?.[0]) ?? key;
+  const parts = shards.map((x) => [x.key, partOf(x)]).filter(([, p]) => p && p[0] === base).sort((a, b) => a[1][1] - b[1][1]).map(([k]) => k);
+  return [base, ...parts];
+}
+
 /** Scroll down until the knowledge panel is drawn: it is fetched only when it comes within about two screens. */
 async function reachPanel(page, what) {
   const panel = page.locator("section[data-kg-panel]");
@@ -150,12 +162,14 @@ export default [
         await dom.click();
         await page.waitForURL(new RegExp(`/knowledge/${name}/[^/?]+`));
         const n = await catalogueCount(page, noun, `the ${name} of the domain`);
-        // the list shows the domain's file less the entries the page leaves out on purpose (a title that is an id, an
-        // exact duplicate: rowsOf in src/features/kg/catalogs/lib.ts) — counted here from the file the same way
-        const shard = new URL(page.url()).pathname.split("/").pop();
-        const kept = shownOf(t.index(`public/kg/catalog/${name}/${shard}.json`));
+        // the list shows the domain's file — every file of it, where the generator cut it into parts — less the entries
+        // the page leaves out on purpose (a title that is an id, an exact duplicate, within a file or across its parts:
+        // rowsOf and the joining of parts in src/features/kg/catalogs/lib.ts) — counted here from the files the same way
+        const shard = decodeURIComponent(new URL(page.url()).pathname.split("/").pop());
+        const files = domainFiles(t.index(`public/kg/catalog/${name}/index.json`), shard);
+        const kept = shownOf(files.flatMap((k) => t.index(`public/kg/catalog/${name}/${k}.json`) ?? []));
         const label = text.replace(/[\d,]+$/, "").trim();
-        t.expect(n === kept, `${nf(kept)} ${name} in the list of “${label}” (kg/catalog/${name}/${shard}.json less ids and duplicates)`, nf(n), "src/features/kg/catalogs/lib.ts");
+        t.expect(n === kept, `${nf(kept)} ${name} in the list of “${label}” (kg/catalog/${name}/${files.join(".json + ")}.json less ids and duplicates)`, nf(n), "src/features/kg/catalogs/lib.ts");
         // the chip counts the generator's figure, which still includes those entries: a known fault, reported
         // (docs/audit/fix/requests/kg-generator--qa-flows--A5b-30.md) — noted until the figures agree, then checked
         if (domN && domN !== kept) t.warn(`/knowledge/${name}: the chip of “${label}” says ${nf(domN)}, the list ${nf(kept)} (entries left out by the page are still counted by scripts/build_kg.py; request kg-generator--qa-flows--A5b-30)`);

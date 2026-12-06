@@ -375,6 +375,20 @@ when lock-server's second run has handed back (same folder; the lock-suite check
    `src/components/shell/nav.ts:33` (shell-header) and the flow `scripts/qa/flows/audit-design-css.mjs:52–53`
    (`/Listen/`) together, once shell-header and design-css have handed back; the owner may reverse it when the
    recordings come to the site (roadmap U7).
+9. reader-verse's follow-ups (hand-back 08:29): **A1a-03** — `/read` still shifts by 0.04 at 768 px and 0.088 at
+   375 px because the figure tiles in `Library.tsx` wrap once the figures load; give it to reader-books or design-ui
+   (details: `docs/audit/fix/requests/reader-books--reader-verse--A1a-03.md`, follow-up). **A1b-08** — a breadcrumb
+   trail that wraps on a phone leaves each row a 32–36 px tap band: accept, or ask design-ui for more row spacing.
+   Close reader-books' **A1a-22** (the verse-page part is answered). For design-css: with reduced motion on,
+   `src/index.css` still runs every transition for 0.01 ms, so code that measures right after a style change reads
+   the old values. `scripts/qa/flows/audit-reader-verse.mjs` and 17 new `known.json` entries go in the next release.
+10. kg-panel's follow-ups (hand-back 08:31; all 8 of its findings fixed): A9b-22 and A2a-05 closed by the coordinator.
+    **A10a-10** stays partly: the embed frame's tab has no date — `src/features/embed/frame.tsx:87`
+    `usePageTitle(label.replace(" — ", " · "))` → pass the date for talks and letters (shared-build never answered
+    `requests/shared-build--pipeline--A10a-10.md`). **A9d-11 / A9d-06**: kg-panel's tiles and eyebrows are done; the
+    other owners' parts remain. The small shift left on talk and letter pages comes from the right-column cards
+    (talks-ui, letters-people). The release takes `scripts/qa/flows/audit-kg-panel.mjs` and the 14.8-panel change in
+    `knowledge.mjs` (it reads the new `<Stat>` figures).
 
 The builders of the wave before (wave 4, 22:20–01:02 on 5–6 Dec: meaning, time, perf, reader, knowledge,
 talks-time-me, flows) are recorded in §11 (entries 22:20 to 00:45); the open ends they left are in §7.

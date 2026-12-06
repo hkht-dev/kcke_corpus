@@ -165,5 +165,4 @@ Already wired for you (do not edit App.tsx / Layout.tsx unless they are in your 
   `full_chapter_text` with "Stanza N / Lyric: / Translation:" blocks, `stanza_index[]`, authority profiles — translations are
   by an unnamed translator, authority S5 "reference only"). Feature folder `src/features/songs/`.
 - Stage-4 raw files are mirrored inside this repository at `data/stage4/` (read-only, like stage 3; served at
-  `/corpus/stage4/…`, helpers in `src/lib/stage4.ts`). An earlier wave named a temporary copy in a session's scratch
-  folder here; use the mirror instead.
+  `/corpus/stage4/…`, helpers in `src/lib/stage4.ts`); there is no other copy to read from.
