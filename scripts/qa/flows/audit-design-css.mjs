@@ -158,10 +158,12 @@ export default [
       await page.goBack();
       await page.waitForURL("**/lectures");
       await sleep(2500);
-      const back = await page.evaluate((href) => {
-        const a = [...document.querySelectorAll(`main a[href="${href}"]`)].find((x) => !x.closest(".sticky"));
+      const back = await page.evaluate(({ href, at }) => {
+        // the copy of the link nearest to where the one followed stood (a list may link one talk twice)
+        const near = (x) => Math.abs(x.getBoundingClientRect().top + scrollY - at);
+        const a = [...document.querySelectorAll(`main a[href="${href}"]`)].filter((x) => !x.closest(".sticky") && x.getBoundingClientRect().height > 0).sort((p, q) => near(p) - near(q))[0];
         return { y: Math.round(scrollY), top: a ? Math.round(a.getBoundingClientRect().top) : null, vh: innerHeight };
-      }, left.href);
+      }, { href: left.href, at: left.y + left.top });
       t.metric("rowShift", back.top == null ? "gone" : back.top - left.top);
       t.expect(Math.abs(back.y - left.y) < back.vh, `the window within one screen of ${left.y} px`, `${back.y} px`, LAYOUT);
       // the shell puts the link that was followed back where it stood (src/components/shell/place.ts, A9a-01)

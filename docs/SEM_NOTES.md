@@ -420,8 +420,9 @@ Decisions:
 
 ## 8. Sizes
 
-Figures of the run of 07:05–07:41 on 6 Dec (its manifest); the coordinator's run for release 15 writes the shipped
-set, whose `manifest.json` has the exact numbers (`first_query`, `rail`, `files`).
+Figures of the set in `public/index/sem` (built 6 Dec 08:25 by the data run; measured from its files and its
+`manifest.json`, which has the exact numbers: `first_query`, `rail`, `files`). Gzip at level 6, the level the builder
+measures with; the first-query figures leave out `manifest.json`, which the page already has.
 
 | What | Raw | gzip |
 |---|---|---|
