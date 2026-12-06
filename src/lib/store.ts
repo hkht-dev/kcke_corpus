@@ -112,6 +112,12 @@ const periodOf = (x: unknown): Period | null => {
   if (from === undefined || to === undefined || (from && to && from > to)) return null;
   return everyYear(from, to) ? { from: null, to: null } : { from, to };
 };
+/** The period an entry holds, as text to compare ("" for none). */
+const stepOf = (st: Record<string, unknown>) => (STEP in st ? JSON.stringify(periodOf(st[STEP])) : "");
+/** The period of the entry shown. A step back between two entries that hold the same period is no step of the lens: it
+ *  is a layer of the phone layout going (its entry is a copy of the page's: components/ui.tsx), whichever of the two
+ *  hears the step back first, and the period chosen meanwhile stays. */
+let here = stepOf(entry());
 function takeStep() {
   const p = pending;
   if (!p) return;
@@ -130,6 +136,7 @@ function takeStep() {
   try {
     window.history.replaceState({ ...base, [STEP]: p.prev }, "");
     window.history.pushState({ ...base, idx: idx + 1, [STEP]: p.next }, "");
+    here = stepOf(entry());
   } catch { /* the history cannot be written: the change stands, without a step */ }
 }
 if (typeof window !== "undefined") {
@@ -145,10 +152,12 @@ if (typeof window !== "undefined") {
 }
 /** Back or Forward between two entries of the same page (the step entries share the router's key; the router itself
  *  sees nothing change: same address, same key, same state): that entry's period is put back. A step back that closes a
- *  layer of the phone layout never arrives here (components/ui.tsx stops it first, in the capture phase). */
+ *  layer of the phone layout is stopped by components/ui.tsx — or, where it arrives here first, is known by `here`. */
 function stepBack(e: PopStateEvent) {
-  const st = asObject(e.state);
-  if (routerKey == null || !(STEP in st) || keyOf(st) !== routerKey) return;      // another page: the router's business
+  const st = asObject(e.state), left = here;
+  here = stepOf(st);
+  // not a step of the lens: an entry without a period, a layer going (the same period), or another page (the router's)
+  if (routerKey == null || !here || here === left || keyOf(st) !== routerKey) return;
   const p = periodOf(st[STEP]), lens = useTimeLens.getState();
   if (!p || (p.from === lens.from && p.to === lens.to)) return;
   if (pending) { window.clearTimeout(pending.timer); pending = null; }
@@ -160,7 +169,7 @@ if (typeof window !== "undefined") window.addEventListener("popstate", stepBack)
  *  same page from a return to another page. */
 export function useLensSteps(): void {
   const key = useLocation().key;
-  useLayoutEffect(() => { routerKey = key; }, [key]);
+  useLayoutEffect(() => { routerKey = key; here = stepOf(entry()); }, [key]);
   useLayoutEffect(() => () => { routerKey = null; }, []);
 }
 /** True when a date falls inside the active lens (undated items pass only when no lens is set). */
