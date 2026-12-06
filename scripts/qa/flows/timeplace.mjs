@@ -361,7 +361,7 @@ export default [
       // "settled" interval, so wait for the full figure itself (and report the last figure seen if it never comes)
       let n3 = null;
       await until(async () => { n3 = await tally(page, "questions?"); return n3 === all; }, `the ${nf(all)} questions of all years again`, { timeout: 30_000, every: 150 })
-        .catch((e) => { if (e?.name !== "FlowError" && !/waited \d+ ms/.test(String(e?.message))) throw e; });
+        .catch((e) => { if (e?.name !== "FlowError") throw e; });
       t.expect(n3 === all, `the ${nf(all)} questions of all years again`, nf(n3), "src/features/lectures/QaPage.tsx");
     },
   },

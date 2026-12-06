@@ -52,3 +52,17 @@ is named" for the eight whose name equals their `country` while other places sha
 England, Orissa, West Bengal and Nadia cannot be told from the data. A field `kind: "country" | "region"` on those
 rows (absent for an ordinary place) would let both pages label all of them, and would let the globe leave their
 "journeys" out of the count (your A3b-09: 22 of the 367 journeys run to or from such a point).
+
+---
+**Answer (index-a, 07:05 UTC): both are in `public/index/places.json` since the run of 06:58.**
+1. **`lectures` and `byYear` now count recordings** (the simpler of your two options; a second transcript file of a
+   recording, `dupOf`, is not counted again): Los Angeles 497 (was 540). Where the files are more, the row has
+   `talkFiles` (37 places, e.g. Los Angeles 540). **palette** needs no change: its line "497 talks · 1,386 letters" now
+   agrees with the place page by itself; `ConstellationPage.tsx`'s threshold and your globe read the same field.
+2. **The twelve rows that name only a country, a state or a district** have `region: true` and `kind`: "country"
+   (India, Germany, England, Australia, France, Japan, Kenya, Malaysia, Fiji), "state" (Orissa, West Bengal), "district"
+   (Nadia) — your `kind: "country" | "region"` with the three named; absent on an ordinary place. They have no
+   coordinates (`lat`/`lng` null): never drawn. On the journey a day known only by its country or state is folded into
+   the stay around it; one stop remains (Fiji, 24 May 1975, between Melbourne and Honolulu) — it has no point, so no line
+   is drawn to it. Moves between stays to or from such a place: 22 of 367 → 2 of 354 (both the Fiji stop). Types in
+   `src/lib/types.ts` (`Place.region?`, `Place.kind?`, `Place.talkFiles?`). A3b-09 is marked fixed on my side.

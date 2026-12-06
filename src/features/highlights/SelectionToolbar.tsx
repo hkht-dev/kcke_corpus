@@ -17,6 +17,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BookA, Check, Highlighter, Image as ImageIcon, LibraryBig, NotebookPen, Quote, Search, StickyNote, Trash2, Undo2, X } from "lucide-react";
 import { to } from "@/lib/refs";
+import { usePrefs } from "@/lib/store";
 import { cn } from "@/lib/cn";
 import { usePageKeys, useShortcutPrefs, type PageKey } from "@/features/shell/Shortcuts";
 import { capture, citation, copyText, creditFor, IGNORE_SEL, KG_SEL, mainOf, pageKind, permalink, sectionOf, singleWord, sourceLine, type Captured } from "./dom";
@@ -28,12 +29,16 @@ const QuoteCard = lazy(() => import("./QuoteCard"));
 
 interface Snap extends Captured { key: string; path: string; touch: boolean; /** a reading page: the words can be stored and cited */ quotable: boolean }
 interface ShareData { quote: string; title: string; url: string; credit: "bbt" | "song" | null }
-interface Toast { id: number; text: string; undo?: () => void }
+interface Toast { id: number; text: string; undo?: () => void; action?: string }
 const INTERACTIVE = "a, button, input, textarea, select, label, summary, [role='button'], [data-vani-ui]";
 /** icon buttons: 36 px with a mouse, 44 px on a touch screen (design rule R12) */
 const iconBtn = (touch: boolean) => cn("grid shrink-0 place-items-center rounded-xl text-muted outline-none transition-colors hover:bg-[var(--hover)] hover:text-ink focus-visible:bg-[var(--hover)] focus-visible:text-ink focus-visible:ring-2 focus-visible:ring-accent/60", touch ? "size-11" : "size-9");
 const swatchBtn = (touch: boolean) => cn("group grid shrink-0 place-items-center rounded-lg outline-none focus-visible:bg-[var(--hover)] focus-visible:ring-2 focus-visible:ring-accent/60", touch ? "size-11" : "h-9 w-8");
 const NOTE_LABEL = "AI-extracted, pending review";
+/** the place on a verse page (dom.ts sectionLabel) → the reader's layer switch that hides it (src/lib/store.ts) */
+type Layer = "purport" | "translation" | "synonyms";
+const LAYER_OF: Record<string, Layer | undefined> = { purport: "purport", translation: "translation", "word-for-word": "synonyms" };
+const LAYER_NAME: Record<Layer, string> = { purport: "purport", translation: "translation", synonyms: "word-for-word" };
 const TOOLBAR_KEYS: readonly PageKey[] = [{ keys: ["h"], label: "With text selected: go to the highlight toolbar (arrow keys move along it, Esc closes it)" }];
 
 /** A bug in this optional layer must never take the page down with it. */
@@ -138,7 +143,7 @@ function Highlights() {
   const busyUntil = useRef(0);
   const dismissed = useRef<string | null>(null);
 
-  const say = useCallback((text: string, undo?: () => void) => setToast({ id: Date.now(), text, undo }), []);
+  const say = useCallback((text: string, undo?: () => void, action?: string) => setToast({ id: Date.now(), text, undo, action }), []);
   useEffect(() => {
     if (!toast) return;
     const t = window.setTimeout(() => setToast((cur) => (cur?.id === toast.id ? null : cur)), toast.undo ? 6000 : toast.text.length > 80 ? 6500 : 2200);
@@ -221,6 +226,16 @@ function Highlights() {
         const closed = box.querySelector("button[aria-expanded]")?.getAttribute("aria-expanded") === "false";
         say(closed ? "This study note is in the knowledge layer box — open “Study notes” to see it marked."
           : "This study note is not in the part of the knowledge layer box shown now: it may be under another of its tabs, or its words have changed.");
+        return;
+      }
+      // in a layer of the verse page the reader has switched off (purport, translation, word for word): offer to show it
+      const layer = h.kind === "text" && /^\/(verse|read)\//.test(h.path) ? LAYER_OF[(h.section ?? "").split(",")[0].trim()] : undefined;
+      if (layer && !usePrefs.getState().layers[layer]) {
+        say(`These words are in the ${LAYER_NAME[layer]}, which is switched off.`, () => {
+          wanted.current = id;
+          usePrefs.getState().toggleLayer(layer);
+          window.setTimeout(repaint, 400);
+        }, `Show the ${LAYER_NAME[layer]}`);
         return;
       }
       useHighlights.getState().setMissing(id, true);
@@ -394,7 +409,7 @@ function Highlights() {
               <span className={toast.undo ? "" : "pr-2"}>{toast.text}</span>
               {toast.undo && (
                 <button type="button" onClick={() => { toast.undo?.(); setToast(null); }} className="flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent max-sm:min-h-11">
-                  <Undo2 className="size-3.5" />Undo
+                  {toast.action ? toast.action : <><Undo2 className="size-3.5" />Undo</>}
                 </button>
               )}
             </div>

@@ -12,3 +12,8 @@ rule, so that one size reads the same everywhere.
 ## Answer
 
 (provenance: please write here)
+
+## Answer from provenance — 6 Dec 2026, 07:08 UTC
+
+Done: `fmtBytes` in `src/features/provenance/SourceBrowser.tsx` is now `s4Bytes` from `@/lib/stage4` (decimal units), so
+675,159,034 bytes read "675.2 MB" on /source as on the coverage pages; Data files uses the same function.

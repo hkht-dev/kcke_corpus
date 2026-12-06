@@ -99,6 +99,33 @@ export default [
     },
   },
   {
+    id: "audit-day-people", rows: ["3.5"],
+    title: "A3b-28 — a day names the people of its records: the letters' recipients and the talks' other voices, each a link to their page",
+    async run(t) {
+      const { page } = t; const { L, T, D } = data(t);
+      const P = t.index("public/index/people.json"); if (!P) throw new SkipFlow("the people index is missing");
+      const known = new Set(P.map((p) => p.slug)), lec = new Map(L.map((l) => [l.id, l])), let_ = new Map(T.map((l) => [l.id, l]));
+      const of = (d) => {
+        const wrote = [...new Set((D[d].T ?? []).map((i) => let_.get(i)).filter(Boolean).flatMap((l) => l.toSlugs ?? (l.toSlug ? [l.toSlug] : [])))].filter((s) => known.has(s));
+        const voices = [...new Set((D[d].L ?? []).map((i) => lec.get(i)).filter((l) => l && !l.dupOf).flatMap((l) => l.sp ?? []))].filter((s) => known.has(s));
+        return { wrote, voices };
+      };
+      // a day with both, and few enough that the card shows them all at once (up to 14)
+      const d = Object.keys(D).sort().find((k) => { const o = of(k); return o.wrote.length && o.voices.length && o.wrote.length + o.voices.length <= 14; });
+      if (!d) throw new SkipFlow("no day has both a letter to a known person and a talk with another voice");
+      const { wrote, voices } = of(d);
+      await t.go(`/day/${d}`, { wait: "main h1" });
+      const card = page.locator("main section", { has: page.locator("#day-people") });
+      await card.first().waitFor({ timeout: 20_000 });
+      const hrefs = await card.first().locator("li a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+      const want = [...wrote, ...voices].map((s) => `/people/${s}`);
+      t.expect(JSON.stringify(hrefs) === JSON.stringify(want), `${d}: chips for ${wrote.join(", ")} (letters to) and ${voices.join(", ")} (other voices), in that order`, hrefs.join(" "), DAY);
+      t.step(`open ${want[0]}`);
+      await card.first().locator("li a").first().click();
+      await page.waitForURL((u) => u.pathname === want[0], { timeout: 15_000 });
+    },
+  },
+  {
     id: "audit-day-dates", rows: ["3.5"],
     title: "A3b-02 — a date that does not exist (29 February of a common year, a 13th month, 31 April) is “not a date”, not another, empty day",
     async run(t) {

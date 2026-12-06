@@ -233,8 +233,11 @@ function StayPanel({ s, nth, total, place, talks, lets, also, personName, placeN
         {d.who.length > 0 && <div><dt className={dt}>Letters went most often to</dt><dd className={dd}>{d.who.map((r, i) => <span key={r.slug}>{i > 0 && " · "}<Link to={to.person(r.slug)} className={inkLink}>{personName(r.slug, r.name)}</Link> <span className="tabular-nums">{nf(r.n)}</span></span>)}<span className="mt-1 block text-xs text-faint">{countedBy(d.several)}</span></dd></div>}
       </dl>
       <div className="mt-4 flex flex-wrap gap-2">
-        <Link to={s.href} className="btn btn-sm">{oneDay ? "Open this day" : "This stay on the timeline"}<ArrowRight aria-hidden className="size-3.5" /></Link>
-        <Link to={`${to.globe()}?m=${s.from.slice(0, 7)}&place=${place.slug}`} className="btn btn-sm">On the globe, {fmtDate(`${s.from.slice(0, 7)}-01`, { month: "long", year: "numeric" })}<ArrowRight aria-hidden className="size-3.5" /></Link>
+        <Link to={s.href} className="btn btn-sm max-sm:h-11">{oneDay ? "Open this day" : "This stay on the timeline"}<ArrowRight aria-hidden className="size-3.5" /></Link>
+        {/* a place on the map: the globe opens on this very stay, stepping stay by stay (?stay=); else on its month */}
+        {place.lat != null && place.lng != null
+          ? <Link to={`${to.globe()}?stay=${s.from}`} className="btn btn-sm max-sm:h-11">This stay on the globe<ArrowRight aria-hidden className="size-3.5" /></Link>
+          : <Link to={`${to.globe()}?m=${s.from.slice(0, 7)}&place=${place.slug}`} className="btn btn-sm max-sm:h-11">On the globe, {fmtDate(`${s.from.slice(0, 7)}-01`, { month: "long", year: "numeric" })}<ArrowRight aria-hidden className="size-3.5" /></Link>}
       </div>
       {d.items.length > 0 && (
         <>
@@ -370,6 +373,7 @@ export default function PlacePage() {
         actions={<div className="flex flex-wrap items-center gap-2">
           <ConstellationLink kind="place" id={place.slug} button>Constellation<span className="sr-only">: everything tied to {place.name}</span></ConstellationLink>
           {journey && <Link to={to.journey(journey)} className="btn btn-sm" title={`Guided journey: ${journeyTitle}`}><Route aria-hidden className="size-4" />Guided journey<span className="sr-only">: {journeyTitle}</span></Link>}
+          {allTalks.length + allLets.length > 0 && <Link to={`/search?place=${encodeURIComponent(place.slug)}`} className="btn btn-sm" data-search-place>Search here<span className="sr-only">: the talks and letters from {place.name}</span></Link>}
           <BookmarkButton kind="place" id={place.slug} title={place.name} href={to.place(place.slug)} />
         </div>} />
 

@@ -12,7 +12,9 @@
 #     preview's title and description are the fixed ones on the home page and on deep links, and so is the install
 #     manifest (EXPECT_TITLE / EXPECT_DESCRIPTION, when the owner changes the wording);
 #   - robots.txt keeps crawlers out of the data folders;
-#   - the data repository on GitHub refuses an anonymous request (only a note while it is public; PRIVATE_REPO=1).
+#   - the data repository on GitHub refuses an anonymous request (only a note while it is public; PRIVATE_REPO=1);
+#   - from the release that carries them (EXPECT_HEADERS, see below): /pagefind/pagefind-ui.js refused, the frame-ancestors
+#     and permissions policies on /, the fixed preview picture.
 # /pagefind/pagefind.js is library code and is served (by design). The last line starts with "RESULT:". Exit code 0 =
 # live and locked; 1 = a check failed, or the deployment did not go live within 12 minutes; 2 = the site did not answer.
 # VERIFY_JSON=<file> also writes the result as JSON (time, deployment id, failures) for the release record.
@@ -60,6 +62,23 @@ for p in /index/manifest.json /index/letters.json /index/stage4/summary.json /in
 done
 c=$(curl -s -o /dev/null -I -w '%{http_code}' --max-time 20 "$U/index/manifest.json"); printf "HEAD /index/manifest.json → %s\n" "$c"; [ "$c" = 401 ] || bad "HEAD /index/manifest.json answers $c without a pass"
 printf "/pagefind/pagefind.js → %s (library code, served by design)\n" "$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$U/pagefind/pagefind.js")"
+# From the first release with lock-server's changes of 6 Dec (A8a-03, O-01, O-03): the Pagefind interface file is
+# refused, / sends a frame-ancestors and a permissions policy, the preview picture is the fixed icon. EXPECT_HEADERS=1
+# makes these decide; default 1 when a deployment id is given (right after releasing the current tree), 0 for "-" (the
+# outside watch: set it to 1 there once such a release is live). With 0 they are printed as notes.
+EXPECT_HEADERS="${EXPECT_HEADERS:-$([ "$D" != - ] && echo 1 || echo 0)}"
+soft() { if [ "$EXPECT_HEADERS" = 1 ]; then bad "$*"; else echo "  note (not yet required; EXPECT_HEADERS=0): $*"; fi; }
+echo "--- the lock's headers and the preview picture (EXPECT_HEADERS=$EXPECT_HEADERS)"
+c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$U/pagefind/pagefind-ui.js"); echo "/pagefind/pagefind-ui.js → $c"
+[ "$c" = 401 ] || soft "/pagefind/pagefind-ui.js answers $c without a pass (want 401: only pagefind.js and pagefind-worker.js are public, A8a-03)"
+H=$(curl -sI --max-time 15 "$U/" 2>/dev/null | tr -d '\r'); csp=$(printf '%s\n' "$H" | grep -i '^content-security-policy:' | head -n 1); pp=$(printf '%s\n' "$H" | grep -i '^permissions-policy:' | head -n 1)
+echo "${csp:-no content-security-policy}"; echo "${pp:-no permissions-policy}"
+for k in "frame-ancestors" "'self'" "https://lovable.dev" "https://*.lovable.dev"; do printf '%s' "$csp" | grep -qF -- "$k" || { soft "/ does not send content-security-policy: frame-ancestors 'self' https://lovable.dev https://*.lovable.dev (O-01)"; break; }; done
+for k in 'camera=()' 'microphone=()' 'geolocation=()' 'payment=()' 'usb=()'; do printf '%s' "$pp" | grep -qF -- "$k" || { soft "/ does not send permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=() (O-01)"; break; }; done
+IMG=$(curl -s --max-time 20 "$U/" | grep -oiE '<meta[^>]+(og|twitter):image[^>]*>' | grep -oiE 'content="[^"]*"' | sed -E 's/^content="//; s/"$//' | sort -u)
+echo "preview pictures: ${IMG:-none}" | tr '\n' ' '; echo
+[ -n "$IMG" ] || soft "the home page names no preview picture (want /icons/icon-512.png, O-03)"
+for i in $IMG; do case "$i" in */icons/icon-512.png) ;; *) soft "the link preview shows $i, not /icons/icon-512.png — the host still injects its screenshot: tell the owner (O-03)"; break ;; esac; done
 echo "--- what a visitor can read (want title \"$EXPECT_TITLE\", description \"$EXPECT_DESCRIPTION\")"
 HEADPY='import html.parser, json, sys
 want_t, want_d, what = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -109,7 +128,7 @@ rc=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$RAW" 2>/dev/null || 
 case "$rc" in
   401|403|404) echo "data repository: an anonymous request is refused ($rc)" ;;
   200) if [ "${PRIVATE_REPO:-0}" = 1 ]; then bad "the data repository gives the data to an anonymous request ($RAW)"
-       else echo "data repository: public — the data can be read on GitHub without approval (owner's decision; PRIVATE_REPO=1 makes it a failure)"; fi ;;
+       else echo "data repository: public — the data can be read on GitHub without approval (owner decision 1, docs/OWNER_STEPS_LOCK_SERVER.md §1; PRIVATE_REPO=1 makes it a failure)"; fi ;;
   *) echo "data repository: no clear answer (http ${rc:-none}) — not judged" ;;
 esac
 if [ -z "$FAILS" ]; then finish 0 "live and locked ($NOW)"; else finish 1 "CHECK FAILED — $(printf '%s' "$FAILS" | grep -c .) problem(s), see the lines marked !! above"; fi

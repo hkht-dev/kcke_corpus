@@ -124,6 +124,7 @@ function useAboutFigures() {
       recipients: people ? people.filter((p) => p.letters > 0).length : figureOf(figs, "letterRecipients"),
       letterPlaces: places ? places.filter((p) => p.letters > 0).length : figureOf(figs, "letterPlaces"),
       songWords: c?.songWords ?? figureOf(figs, "wordsSongs") ?? stats?.songs?.words,
+      recordings: figureOf(figs, "talks"),
       kg: cover ? { files: cover.totals.stage4Files, covered: cover.totals.complete, sources: cover.totals.stage3Files, waiting: cover.totals.none,
         songsWaiting: cover.collections?.songs?.none, songs: cover.collections?.songs?.stage3Files, commit: cover.source?.commit, repo: cover.source?.repo } : undefined,
     };
@@ -162,9 +163,9 @@ export default function About() {
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <Stat label="Verses" tone="verses" value={<Fig k="counts.verses" v={c?.verses} />} sub={manifest ? <FigN k="verseBooks" v={manifest.verseBooks.length} one="verse book" many="verse books" /> : undefined} />
-        <Stat label="Talks" tone="lectures" value={<Fig k="counts.lectures" v={c?.lectures} />} sub="lectures & conversations" />
+        <Stat label="Talk transcripts" tone="lectures" value={<Fig k="counts.lectures" v={c?.lectures} />} sub={F.recordings != null ? <FigN k="talks.recordings" v={F.recordings} one="recording" many="recordings" /> : "lectures & conversations"} />
         <Stat label="Letters" tone="letters" value={<Fig k="counts.letters" v={c?.letters} />} />
-        <Stat label="Book chapters" tone="books" value={<Fig k="counts.bookChapters" v={c?.bookChapters} />} sub={manifest ? <FigN k="proseBooks" v={manifest.proseBooks.length} one="prose book" many="prose books" /> : undefined} />
+        <Stat label="Prose-book files" tone="books" value={<Fig k="counts.bookChapters" v={c?.bookChapters} />} sub={manifest?.prose ? <><FigN k="prose.chapters" v={manifest.prose.chapters} one="chapter" many="chapters" /> in <FigN k="prose.books" v={manifest.prose.books} one="book" many="books" /></> : manifest ? <FigN k="proseBooks" v={manifest.proseBooks.length} one="prose book" many="prose books" /> : undefined} />
         <Stat label="Songs" tone="songs" value={<Fig k="songs.files" v={F.songs} />} sub="of the ācāryas" />
         <Stat label="Source files" value={<Fig k="counts.files" v={c?.files} />} sub={<Link to={to.source()} className={cn("hover:text-accent", small)}>browse them →</Link>} />
       </div>
@@ -178,7 +179,7 @@ export default function About() {
         <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="card p-5 sm:p-6">
             <h3 className="h-card flex items-center gap-2"><BookOpen aria-hidden className="size-5 text-verses" />Verse books</h3>
-            <p className="mt-2 text-sm text-muted">Each verse is one file with Devanagari, transliteration, word-for-word synonyms, translation and purport.</p>
+            <p className="mt-2 max-w-prose text-sm text-muted">Each verse is one file with Devanagari, transliteration, word-for-word synonyms, translation and purport.</p>
             <ul className="mt-4 divide-y divide-line text-sm">
               {(manifest?.verseBooks ?? []).map((b) => (
                 <li key={b.book} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 py-2">
@@ -191,12 +192,13 @@ export default function About() {
           </div>
           <div className="card p-5 sm:p-6">
             <h3 className="h-card flex items-center gap-2"><Library aria-hidden className="size-5 text-books" />Prose books</h3>
-            <p className="mt-2 text-sm text-muted">Chapter-by-chapter texts, with every scripture citation linked to its verse.</p>
+            <p className="mt-2 max-w-prose text-sm text-muted">Chapter-by-chapter texts, with every scripture citation linked to its verse.</p>
             <ul className="mt-4 grid grid-cols-1 gap-x-6 text-sm sm:grid-cols-2">
               {(manifest?.proseBooks ?? []).map((b) => (
                 <li key={b.code} className="flex items-baseline justify-between gap-3 border-b border-line py-1.5 max-sm:py-0">
                   <Link to={to.proseBook(b.code)} className={cn("min-w-0 text-ink hover:text-accent", lineLink)}>{b.title}</Link>
-                  <span className="shrink-0 text-faint"><Fig k={`proseBook.${b.code}.chapters`} v={b.chapters} /> ch.</span>
+                  <span className="shrink-0 text-faint">{b.numbered == null ? <><Fig k={`proseBook.${b.code}.chapters`} v={b.chapters} /> ch.</>
+                    : <>{b.numbered > 0 ? <><Fig k={`proseBook.${b.code}.numbered`} v={b.numbered} /> ch.</> : null}{b.numbered !== b.chapters ? <>{b.numbered > 0 ? " · " : ""}<FigN k={`proseBook.${b.code}.chapters`} v={b.chapters} one="file" many="files" /></> : null}</>}</span>
                 </li>
               ))}
               {!manifest && <li className="py-2 text-faint">Loading…</li>}
@@ -204,7 +206,7 @@ export default function About() {
           </div>
           <div className="card p-5 sm:p-6">
             <h3 className="h-card flex items-center gap-2"><Mic aria-hidden className="size-5 text-lectures" />Talks</h3>
-            <p className="mt-2 text-sm text-muted">
+            <p className="mt-2 max-w-prose text-sm text-muted">
               <Fig k="counts.lectures" v={c?.lectures} className="text-ink" /> transcripts{words?.lectures ? <> (<Fig k="words.lectures" v={words.lectures} fmt="compact" /> words)</> : null}, divided into segments with speaker turns preserved — classes, morning walks, room conversations, interviews.
               {c?.qa ? <> <Fig k="counts.qa" v={c.qa} className="text-ink" /> audience questions are indexed with their answers.</> : null}
             </p>
@@ -212,7 +214,7 @@ export default function About() {
           </div>
           <div className="card p-5 sm:p-6">
             <h3 className="h-card flex items-center gap-2"><Mail aria-hidden className="size-5 text-letters" />Letters</h3>
-            <p className="mt-2 text-sm text-muted">
+            <p className="mt-2 max-w-prose text-sm text-muted">
               <Fig k="counts.letters" v={c?.letters} className="text-ink" /> letters{words?.letters ? <> (<Fig k="words.letters" v={words.letters} fmt="compact" /> words)</> : null} to <Fig k="letters.recipients" v={F.recipients} className="text-ink" /> recipients, written from <Fig k="letters.places" v={F.letterPlaces} className="text-ink" /> places.
               {F.noDate != null && F.yearOnly != null && stats ? <>{" "}<Fig k="letters.noDate" v={F.noDate} /> carry no date{F.yearOnly > 0 ? <> and <Fig k="letters.yearOnly" v={F.yearOnly} /> only the year</> : null}; the letter being answered is not yet identified for <Fig k="letters.unresolvedReplies" v={stats.quality.unresolvedReplies} />.</> : null}
             </p>
@@ -220,7 +222,7 @@ export default function About() {
           </div>
           <div className="card p-5 sm:p-6 lg:col-span-2">
             <h3 className="h-card flex items-center gap-2"><Music aria-hidden className="size-5 text-songs" />Songs of the ācāryas</h3>
-            <p className="mt-2 max-w-2xl text-sm text-muted">
+            <p className="mt-2 max-w-prose text-sm text-muted">
               <Fig k="songs.files" v={F.songs} className="text-ink" /> songs of the ācāryas and other poets, one file each: the lyric with its English rendering{stats?.songs ? <> — <Fig k="songs.stanzas" v={stats.songs.stanzas} /> stanzas by <Fig k="songs.authors" v={stats.songs.authors} /> named authors in <Fig k="songs.songbooks" v={stats.songs.songbooks} /> songbooks</> : null}. Their files do not name the translator of the English, so the songs are kept as reference (tier S5, below).
             </p>
             <Link to={to.songs()} className={cn("mt-3 text-sm text-accent hover:underline", lineLink)}>Browse the songs <ArrowRight aria-hidden className="size-4" /></Link>
@@ -313,7 +315,7 @@ export default function About() {
 
       <section className="card mt-12 flex flex-wrap items-start gap-4 p-5 sm:p-6">
         <ShieldCheck aria-hidden className="size-6 shrink-0 text-success" />
-        <div className="min-w-0 flex-1 space-y-2 text-sm leading-relaxed text-muted">
+        <div className="min-w-0 max-w-prose flex-1 space-y-2 text-sm leading-relaxed text-muted">
           <p><span className="font-medium text-ink">Texts © The Bhaktivedanta Book Trust International, Inc.</span> All rights reserved. The source files are shown unaltered; indexes, links and visualisations are generated from them and add no word to the texts. The one addition is the knowledge layer — AI-extracted, pending review, always labelled and never shown as a quotation.</p>
           <p className="flex items-start gap-2"><Lock aria-hidden className="mt-0.5 size-4 shrink-0 text-faint" /><span>A private library: the server gives its pages and files only to readers approved by an administrator.</span></p>
         </div>

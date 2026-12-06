@@ -34,7 +34,7 @@ function Terms({ s, scope }: { s: S4Summary; scope: S4Collection | null }) {
   const t = (f: (c: S4Collection) => number) => colls.reduce((a, c) => a + f(c), 0);
   const rows: [term: string, meaning: string, figure: string][] = [
     ["Stage 3", "The source texts as they are stored: one JSON file per verse, talk, letter, book chapter or song.", `${nf(t((c) => c.stage3Files))} files`],
-    ["Stage 4", "The knowledge files: what the AI model extracted from a stage 3 file, or from each of its parts. Pending human review.", `${nf(t((c) => c.stage4Files))} files · ${s4Bytes(t((c) => c.stage4Bytes))}`],
+    ["Stage 4", "The knowledge files of a stage 3 file, or of each of its parts (AI-extracted, pending review).", `${nf(t((c) => c.stage4Files))} files · ${s4Bytes(t((c) => c.stage4Bytes))}`],
     ["Part", "What one stage 4 file is made from: a verse, a segment of a talk, a letter, a chunk of a book chapter or of a song.", `${nf(t((c) => c.parts.found))} of ${nf(t((c) => c.parts.expected))} found`],
     ["Complete · partial · none", "A stage 3 file with all, some or none of its stage 4 files. The public pages say: has a file · partly extracted · waiting.", `${nf(t((c) => c.complete))} · ${nf(t((c) => c.partial))} · ${nf(t((c) => c.none))}`],
     ["Excluded", "A stage 3 file marked upstream as not to be extracted; it counts under “none”. The public pages say: not planned.", nf(t((c) => c.excluded))],
@@ -94,7 +94,7 @@ function Contents({ s, scope }: { s: S4Summary; scope: S4Collection | null }) {
   const tipOf = (k: S4CountKey, total: number) => <TipRows title={label(k)} rows={[...colls.map((c) => [COLL_SHORT[c.key], nf(c.counts[k])] as [string, ReactNode]), ...(colls.length > 1 ? [["Total", nf(total)] as [string, ReactNode]] : [])]} />;
   return (
     <Figure title="What the stage 4 files contain"
-      lede={<>Records in the {nf(colls.reduce((a, c) => a + c.stage4Files, 0))} raw files, by kind{colls.length > 1 ? " and collection" : ""}; bar length is the number of records. These are counts of AI-extracted records, not of approved knowledge.</>}
+      lede={<>Records in the {nf(colls.reduce((a, c) => a + c.stage4Files, 0))} raw files, by kind{colls.length > 1 ? " and collection" : ""}; bar length is the number of records. These are counts of records (AI-extracted, pending review), not of approved knowledge.</>}
       legend={colls.length > 1 ? <Legend items={colls.map((c) => ({ label: COLL_SHORT[c.key], color: SERIES[c.key] }))} /> : undefined}
       chart={
         <ul className="space-y-1.5">

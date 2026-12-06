@@ -89,12 +89,15 @@ export function ProgressRing({ value, size = 44, stroke = 4, label, children }: 
 }
 
 /** Sparkline of thin stacked bars (one colour per kind), anchored to a baseline; hovering or focusing a bar reads out
-    its period and value in the caption. With onPick the bars are buttons that jump into the itinerary. */
-export function Spark({ data, height = 36, onPick, className }: { data: SparkData; height?: number; onPick?: (b: Bucket) => void; className?: string }) {
+    its period and value in the caption. With onPick the bars are buttons that jump into the itinerary. Under the bars
+    the scale is written out (R11): what a bar counts and the highest value, and a key to the colours when the strip
+    mixes kinds — `legend={false}` where the page already names the unit and the kinds above the strip. */
+export function Spark({ data, height = 36, onPick, className, legend = true }: { data: SparkData; height?: number; onPick?: (b: Bucket) => void; className?: string; legend?: boolean }) {
   const [hover, setHover] = useState<number | null>(null);
   const b = hover != null ? data.buckets[hover] : null;
   const first = data.buckets[0], last = data.buckets[data.buckets.length - 1];
   const what = `${data.mode === "words" ? "Words" : "Stops"} per ${data.unit}`;
+  const kinds = KIND_ORDER.filter((k) => data.buckets.some((bk) => bk.parts.some(([kind]) => kind === k)));
   return (
     <figure className={cn("m-0 min-w-0", className)}>
       <div role={onPick ? "group" : "img"} aria-label={`${what}, from ${first.label} to ${last.label}. Highest: ${nf(data.max)}.`}
@@ -111,9 +114,19 @@ export function Spark({ data, height = 36, onPick, className }: { data: SparkDat
             : <div key={i} title={title} onMouseEnter={() => setHover(i)} className={cls}>{bars}</div>;
         })}
       </div>
-      <figcaption className="mt-1 flex justify-between gap-2 text-[11px] tabular-nums text-faint max-sm:text-xs">
-        <span className="min-w-0 truncate">{b ? b.label : first.label}</span>
-        <span className={cn("min-w-0 truncate text-right", b ? "shrink-0 text-muted" : "max-w-[48%]")}>{b ? bucketValue(b, data.mode) : last.label}</span>
+      <figcaption className="mt-1 text-xs tabular-nums text-faint">
+        <span className="flex justify-between gap-2">
+          <span className="min-w-0 truncate">{b ? b.label : first.label}</span>
+          <span className={cn("min-w-0 truncate text-right", b ? "shrink-0 text-muted" : "max-w-[48%]")}>{b ? bucketValue(b, data.mode) : last.label}</span>
+        </span>
+        <span className="mt-0.5 flex flex-wrap items-center justify-between gap-x-3">
+          <span>{legend ? `${what.toLowerCase()} · ` : ""}highest {data.mode === "words" ? `${nf(data.max)} words` : nf(data.max)}</span>
+          {legend && kinds.length > 1 && (
+            <span className="inline-flex items-center gap-2">
+              {kinds.map((k) => <span key={k} className="inline-flex items-center gap-1"><span aria-hidden className="size-2 rounded-[2px]" style={fillOf(k)} />{KIND[k].many}</span>)}
+            </span>
+          )}
+        </span>
       </figcaption>
     </figure>
   );

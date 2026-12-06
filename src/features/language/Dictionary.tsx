@@ -7,7 +7,7 @@ import { fold, to } from "@/lib/refs";
 import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import type { DictEntry, DictShard } from "@/lib/types";
-import { firstLetter, Gloss, hasEntries, Hit, letterName, LetterTabs, letterTabId, plainGloss, readQuery, ROMAN_INITIALS, SearchBox, shardOf, squash, TranslitNote, VirtualList } from "./shared";
+import { firstLetter, Gloss, hasEntries, Hit, letterName, LetterTabs, letterTabId, LooseNote, looseKeys, looseTyped, plainGloss, readQuery, ROMAN_INITIALS, SearchBox, shardOfTyped, squash, TranslitNote, VirtualList } from "./shared";
 
 /** n = the number of verses whose word-for-word gives the word (a word given twice in one verse counts once);
  *  meanings = how many meanings it has (`mn` where the index lists fewer than there are); hitN = the count of the
@@ -74,9 +74,10 @@ export default function Dictionary() {
 
   const query = useMemo(() => readQuery(q), [q]);             // Devanagari is read as IAST: कृष्ण is searched as kṛṣṇa
   const sq = query.key;
-  // A typed word opens the letter it begins with. Without one the chosen letter is open — or, when that letter has no
-  // words (an unknown ?l= in the address), the first letter that has.
-  const letter = mode === "word" && sq ? shardOf(query.text) : hasEntries(tab, counts) || !settled ? tab : firstLetter(counts);
+  // A typed word opens the letter it begins with (an everyday spelling such as "Brindavan": the letter of the texts'
+  // spelling, V). Without one the chosen letter is open — or, when that letter has no words (an unknown ?l= in the
+  // address), the first letter that has.
+  const letter = mode === "word" && sq ? shardOfTyped(query.text) : hasEntries(tab, counts) || !settled ? tab : firstLetter(counts);
   // The file of a letter is asked for only when it can exist: by the table of letters, and until that is here by the alphabet.
   const open = hasEntries(letter, counts);
   const undecided = !open && !settled;
@@ -111,9 +112,11 @@ export default function Dictionary() {
   }, [mode, allLoaded]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const f = fold(query.text);                                 // what the meanings are searched for
-  const rows = useMemo(() => {
+  // loose: nothing is written as typed, and the list shows what reads like it in the spelling of the texts
+  const { rows, loose } = useMemo((): { rows: Row[]; loose: boolean } => {
+    const list = (found: Row[], wide = false) => ({ rows: found, loose: wide });
     if (mode === "meaning") {
-      if (f.length < 2) return [];
+      if (f.length < 2) return list([]);
       const whole = new RegExp(`(^|[^a-z])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z]|$)`);
       // rank: 0 a meaning IS the query · 1 the query is a whole word of a meaning · 2 it is part of a word;
       // within a rank, words that are translated this way most often come first
@@ -130,10 +133,10 @@ export default function Dictionary() {
         }
         if (rank < 3) hits.push({ r: { w: r.w, key: r.key, n: r.n, top: hit, meanings: r.meanings, byUse: r.byUse, hitN }, rank, weight });
       }
-      return hits.sort((a, b) => a.rank - b.rank || b.weight - a.weight || byFreq(a.r, b.r)).map((x) => x.r);
+      return list(hits.sort((a, b) => a.rank - b.rank || b.weight - a.weight || byFreq(a.r, b.r)).map((x) => x.r));
     }
-    if (query.unreadable) return [];                          // nothing of what was typed can be looked up: no list, a message
-    if (!sq) return sort === "freq" ? [...base].sort(byFreq) : base;
+    if (query.unreadable) return list([]);                    // nothing of what was typed can be looked up: no list, a message
+    if (!sq) return list(sort === "freq" ? [...base].sort(byFreq) : base);
     const exact: Row[] = [], prefix: Row[] = [], inside: Row[] = [];
     for (const r of base) {
       if (r.key === sq) exact.push(r); else if (r.key.startsWith(sq)) prefix.push(r); else if (r.key.includes(sq)) inside.push(r);
@@ -145,7 +148,22 @@ export default function Dictionary() {
     const nearness = (r: Row) => (r.w === typed ? 0 : r.w.toLowerCase() === lower ? 1 : fold(r.w) === folded ? 2 : 3);
     exact.sort((a, b) => nearness(a) - nearness(b) || (sort === "freq" ? byFreq(a, b) : 0));
     if (sort === "freq") { prefix.sort(byFreq); inside.sort(byFreq); }
-    return [...exact, ...prefix, ...inside];
+    if (exact.length || prefix.length || inside.length) return list([...exact, ...prefix, ...inside]);
+    // Nothing under the letter is written as typed: compare in the forgiving key of search (A1b-19), so that an everyday
+    // spelling finds the word as the texts spell it ("Krishna" kṛṣṇa, "shastra" śāstra, "Vrindavan" vṛndāvana): first
+    // the words that read exactly like it, the most frequent first (kṛṣṇa before kṛṣṇā), then those that begin with it.
+    const want = looseTyped(query.text);
+    if (!want.length) return list([]);
+    const keys = looseKeys(base, (r) => r.w);
+    const same: Row[] = [], starts: Row[] = [], holds: Row[] = [];
+    base.forEach((r, i) => {
+      const k = keys[i];
+      if (want.includes(k)) same.push(r); else if (want.some((t) => k.startsWith(t))) starts.push(r); else if (want.some((t) => k.includes(t))) holds.push(r);
+    });
+    same.sort(byFreq);
+    if (sort === "freq") { starts.sort(byFreq); holds.sort(byFreq); }
+    const found = [...same, ...starts, ...holds];
+    return list(found, found.length > 0);
   }, [mode, f, sq, query.text, query.unreadable, base, everything, sort]);
 
   const maxN = useMemo(() => rows.reduce((m, r) => Math.max(m, r.n), 1), [rows]);
@@ -158,7 +176,7 @@ export default function Dictionary() {
   }, [index.data]);
 
   // choosing a letter clears a typed word that does not belong under it
-  const pickTab = (l: string) => { setTab(l); if (mode === "word" && q && (!sq || shardOf(query.text) !== l)) setQ(""); };
+  const pickTab = (l: string) => { setTab(l); if (mode === "word" && q && (!sq || shardOfTyped(query.text) !== l)) setQ(""); };
   // a letter the alphabet allows but the index has no file for (only possible while the table of letters is missing)
   const missing = mode === "word" && shard.isError && /^404\b/.test(String((shard.error as Error | null)?.message ?? ""));
   const loading = mode === "word" ? undecided || shard.isLoading : !allDone && everything.length === 0;
@@ -185,6 +203,7 @@ export default function Dictionary() {
         <ModeSwitch mode={mode} onChange={setMode} />
       </div>
       <TranslitNote query={query} />
+      {loose && <LooseNote typed={query.text} />}
 
       {mode === "word" && (
         <div className="mt-4">

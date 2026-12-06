@@ -89,6 +89,8 @@ function check(t, got, E, T, file) {
   t.expect(!typed.length, "no number on the page that is not drawn from the data (marked data-fig / data-fig-text / data-id)", typed.slice(0, 4).join(" · "), file);
 }
 
+/** What a generator writes while it runs (sem.tmp/, x.json.tmp, .hidden) is not a family of files. */
+const TEMP = /\.tmp$|^\./;
 const readJSON = (rel) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8")); } catch { return null; } };
 
 /** Rules for /about, from the same files the page reads. */
@@ -114,9 +116,11 @@ function aboutRules(t) {
     "kg.files": cov?.totals.stage4Files, "kg.covered": cov?.totals.complete, "kg.sources": cov?.totals.stage3Files, "kg.waiting": cov?.totals.none,
     "kg.songsWaiting": cov?.collections?.songs?.none,
     "tier.S5": st.songs?.authority?.S5,
+    // files, and beside them what a reader counts: recordings (A10c-13), chapters of the prose books (A10c-03)
+    "talks.recordings": fig("talks"), "prose.chapters": m.prose?.chapters, "prose.books": m.prose?.books,
   };
   for (const b of m.verseBooks) Object.assign(E, { [`verseBook.${b.book}.verses`]: b.verses, [`verseBook.${b.book}.divisions`]: b.divisions, [`verseBook.${b.book}.words`]: b.words });
-  for (const b of m.proseBooks) E[`proseBook.${b.code}.chapters`] = b.chapters;
+  for (const b of m.proseBooks) Object.assign(E, { [`proseBook.${b.code}.chapters`]: b.chapters, [`proseBook.${b.code}.numbered`]: b.numbered });
   for (const [k, n] of Object.entries(st.authority ?? {})) E[`tier.${k}`] = n;
   for (const [k, n] of Object.entries(st.verification ?? {})) E[`verification.${k}`] = n;
   for (const [k, n] of Object.entries(st.songs?.verification ?? {})) E[`songs.verification.${k}`] = n;
@@ -315,7 +319,7 @@ export default [
     },
   },
   {
-    id: "audit-prov-source-tabs", rows: ["9.1"], desktop: true, title: "Source file: Tree / Raw text are tabs with panels, moved between with the arrow keys (A6a-13)",
+    id: "audit-prov-source-tabs", rows: ["9.1"], desktop: true, title: "Source file: Tree / Raw text are tabs with panels, moved between with the arrow keys (A6a-13); Download original saves the exact bytes",
     async run(t) {
       const { page } = t; const v = t.need("verse");
       const rel = `verses/${v.id.split("_")[0]}/${v.id}.json`;
@@ -334,6 +338,11 @@ export default [
       await until(async () => (await panel.isVisible()) && (await panel.innerText()).includes(v.id), "the raw text panel with the file's text");
       const pre = panel.locator("pre").first();
       t.expect((await pre.getAttribute("tabindex")) === "0", "the raw text can be scrolled with the keyboard (tabindex 0)", await pre.getAttribute("tabindex"), SRC);
+      t.step("Download original");
+      const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 15_000 }), page.getByRole("link", { name: "Download original" }).first().click()]);
+      const saved = await dl.path();
+      const want = fs.readFileSync(path.join(ROOT, "public/corpus/stage3", rel));
+      t.expect(dl.suggestedFilename() === `${v.id}.json` && Buffer.compare(fs.readFileSync(saved), want) === 0, `${v.id}.json saved byte for byte (the bytes the page received, no second request: A15-13)`, `${dl.suggestedFilename()}, ${fs.statSync(saved).size} bytes`, SRC);
     },
   },
   {
@@ -347,6 +356,7 @@ export default [
       // review file that names the critical list) — the page never asks for a file that may answer 404
       const m = t.index("public/index/manifest.json"), review = readJSON("public/kg/review.json");
       const optional = [["public/index/figures.json", "/index/figures.json", m.counts.songs !== undefined], ["public/index/unresolved.json", "/index/unresolved.json", m.counts.songs !== undefined],
+        ["public/index/source_notes.json", "/index/source_notes.json", m.counts.songs !== undefined],
         ["public/kg/review_critical.json", "/kg/review_critical.json", !!review?.critical?.file]];
       const there = optional.filter(([, , on]) => on).map(([, p]) => p);
       await until(async () => { const p = await page.locator("main [data-path]").evaluateAll((els) => els.map((e) => e.getAttribute("data-path"))); return p.includes("/kg/manifest.json") && there.every((x) => p.includes(x)); }, `the cards${there.length ? ` of ${there.join(", ")}` : ""}`, { timeout: 10_000 });
@@ -361,6 +371,7 @@ export default [
       const left = [];
       for (const [disk, web] of [["public/index", "/index"], ["public/kg", "/kg"]]) {
         for (const d of fs.readdirSync(path.join(ROOT, disk), { withFileTypes: true })) {
+          if (TEMP.test(d.name)) continue;
           const p = `${web}/${d.name}`;
           if (d.isDirectory() ? !under(`${p}/`) : !covered(p)) left.push(p);
         }
@@ -369,6 +380,7 @@ export default [
       for (const [disk, web] of [["public/index/songs", "/index/songs"], ["public/index/network", "/index/network"], ["public/index/stage4", "/index/stage4"], ["public/kg/concepts", "/kg/concepts"]]) {
         if (!fs.existsSync(path.join(ROOT, disk))) continue;
         for (const d of fs.readdirSync(path.join(ROOT, disk), { withFileTypes: true })) {
+          if (TEMP.test(d.name)) continue;
           const p = `${web}/${d.name}`;
           if (d.isDirectory() ? !under(`${p}/`) : !covered(p)) left.push(p);
         }

@@ -10,3 +10,10 @@ Done in the index: `figures.json` (index-a's) holds both with what each counts �
 
 **Asked:** `src/features/provenance/About.tsx:165` (`Stat label="Talks"`, `counts.lectures`) — show `figures.talks`
 there, or label it "transcript files"; `:208` ("3,854 transcripts") is right as it stands (it counts files and says so).
+
+## Answer from provenance — 6 Dec 2026, 07:08 UTC
+
+Done in `src/features/provenance/About.tsx`: the tile is now "Talk transcripts" 3,854 (`counts.lectures`, still part of the
+sum that adds up to the files of the mirror) with "3,705 recordings" beneath it (`figures.talks`, key `talks.recordings`;
+shown when figures.json is served). The Talks card ("3,854 transcripts …") is unchanged. Checked by
+`audit-prov-about-figures` (every figure against the data on disk), passing on a build of 07:06.

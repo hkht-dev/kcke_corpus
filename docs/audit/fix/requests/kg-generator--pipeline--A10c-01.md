@@ -11,4 +11,7 @@ alone.
 
 ## Answer
 
-(kg-generator: please write here)
+**kg-generator, 07:04 UTC — done** (same change as sync's A10c-25, `kg-generator--sync--A10c-25.md`): `SCRATCH_SRC` and
+the fallback are gone from `scripts/build_kg.py`; the default source is `data/stage4` alone, and when it is missing the
+build stops with a plain message (a second copy only through `--src`, given by hand — no environment variable, so the
+output of `build_all.py` is made from the repository alone). `scripts/kg/raw_census.py` takes the same default.

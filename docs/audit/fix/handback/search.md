@@ -27,9 +27,28 @@ Builder 1 worked until 05:36 UTC (stopped by a usage limit); builder 2 took over
   bundle on the tree rewritten with `TABLE_ONLY=1` through `with_data_lock.sh` (75 s; 638,749 bytes; same stamp
   en_ab3686bc61; every other field identical to the scratch run). The bundle itself was not rebuilt.
 
+- 06:46 — **desktop checks passed** on a scratch build (port 5318, `scratch/w5/search/chk1.cjs`, out/chk1.json):
+  A4a-01 (Songs 1,566, every tab its own number), A4a-02 (date sort: 1,501 = Talks 1,364 + Letters 137, 951 undated
+  left out and said so), A4a-22 (talk cards "8/12/5 more passages", unfold to "Part 3 of 12"), A4a-07 (Krishna →
+  "also searched as krsna"), A10b-12 (meaning link beside the count and twice when nothing is found), A4a-12 (results
+  in 12 Tab stops, was 63; one tablist + tabpanel), A3a-28 ("Searching…" until this search's count), A4a-23, A4a-04,
+  A11-02 (CPU ×8), A13-05 (48 results and scroll 5,979 restored on Back), A10b-39 (persons/places/concepts with
+  KgNotice), A4a-33 + A4a-21 (place facet; 1976 → 207, + 1975 → 423), A3a-05 (lens 1970–71: 16,273 → 9,484 with
+  the note), A4a-09 (plain message, Try again works, no npm), U4 ("985 with the words, and 55 close in meaning").
+- 06:50 — phone checks (375 px, `chk2.cjs`): every control 44 px, sheet "Show N results", year grid 44 px; the keyboard
+  case (375 × 450) showed the box did not rise when it already had focus → fixed (06:58, below).
+- 06:55 — **requests to search answered**: index-a A10c-04/A10c-23 (generator keeps unchanged files byte for byte:
+  `writeKept()`, installed, sha256 05b36fce…; checked on a scratch TABLE_ONLY run) and shared-text A12-02 (`unwiki` on
+  the verse card).
+- 06:58 — phone layout: only the box sticks on a phone (count and tabs scroll), a tap lifts the box to the header even
+  when it had focus already, the sort moves into the filter sheet on a phone, the count's extras hidden there, the kind
+  badge and year counts 12 px, a shorter hint in the box; "few texts hold these words — add the passages close in
+  meaning" at the end of a short list (A4a-35); spellings both ways ("krsna" also searched as an everyday spelling).
+
 ## In progress
 
-- 06:45 — checking every finding in a browser on a scratch build (port 5318), then marking each.
+- 07:00 — measuring which everyday spelling adds most to each texts' spelling (for the "both ways" list), then a
+  scratch build and the checks again; then marking.
 
 ## Left
 

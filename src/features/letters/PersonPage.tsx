@@ -277,24 +277,24 @@ const FeedCard = memo(function FeedCard({ it, layer, name }: { it: Item; layer?:
   if (it.kind === "T") {
     if (it.letter) return <LetterCard l={it.letter} layer={layer} toName={it.letter.to !== name && !isJointAddress(it.letter.to) && sameSpelling(it.letter.to, name) ? name : undefined} />;
     return (
-      <article role="listitem" className="card flex h-full min-w-0 flex-col justify-center p-4">
+      <div role="listitem" className="h-full min-w-0"><article className="card flex h-full min-w-0 flex-col justify-center p-4">
         <Link to={to.letter(it.id)} className="truncate font-sans text-base font-semibold text-ink hover:text-accent">Letter {it.id}</Link>
         <p className="mt-1 text-sm text-faint">This letter is not in the letter index.</p>
-      </article>
+      </article></div>
     );
   }
   const t = it.talk;
   return (
-    <article role="listitem" className="group relative flex h-full min-w-0 gap-3 overflow-hidden rounded-2xl border border-line bg-surface p-4 transition-[transform,border-color,box-shadow] duration-200 focus-within:border-accent hover:-translate-y-0.5 hover:border-lectures/50 hover:shadow-e2">
+    <div role="listitem" className="h-full min-w-0"><article className="group relative flex h-full min-w-0 gap-3 overflow-hidden rounded-2xl border border-line bg-surface p-4 transition-[transform,border-color,box-shadow] duration-200 focus-within:border-accent hover:-translate-y-0.5 hover:border-lectures/50 hover:shadow-e2">
       <div aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-lectures/12 text-lectures"><Mic className="size-4" /></div>
       <div className="flex min-w-0 flex-1 flex-col">
         <h3 className="line-clamp-2 font-sans text-base font-semibold leading-snug text-ink">
           <Link to={to.lecture(it.id)} className="outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-accent">{t?.t || it.id}</Link>
         </h3>
         <div className="mt-1 flex min-w-0 items-center gap-1.5 text-xs text-muted">
-          {isFullDate(it.d) ? <Link to={to.day(it.d)} className="relative z-10 shrink-0 font-medium tabular-nums hover:text-accent">{niceDate(it.d, true)}</Link> : <span className="shrink-0 font-medium">{niceDate(it.d, true)}</span>}
+          {isFullDate(it.d) ? <Link to={to.day(it.d)} className="relative z-10 -my-1 shrink-0 py-1 font-medium tabular-nums hover:text-accent">{niceDate(it.d, true)}</Link> : <span className="shrink-0 font-medium">{niceDate(it.d, true)}</span>}
           {t?.loc && <MapPin className="ml-1 size-3 shrink-0 text-faint" aria-hidden />}
-          {t?.loc && (t.place ? <Link to={to.place(t.place)} className="relative z-10 truncate hover:text-accent">{t.loc}</Link> : <span className="truncate">{t.loc}</span>)}
+          {t?.loc && (t.place ? <Link to={to.place(t.place)} className="relative z-10 -my-1 truncate py-1 hover:text-accent">{t.loc}</Link> : <span className="truncate">{t.loc}</span>)}
         </div>
         <div className="mt-auto flex min-w-0 items-center gap-3 pt-1.5 text-xs text-faint">
           {t && <span className="chip shrink-0 !px-2 !py-0"><span className="size-1.5 rounded-full" style={{ background: talkKindColor(t.cat) }} aria-hidden />{catLabel(t.cat)}</span>}
@@ -302,7 +302,7 @@ const FeedCard = memo(function FeedCard({ it, layer, name }: { it: Item; layer?:
           {t && t.refs.length > 0 && <span className="min-w-0 truncate tabular-nums">{plural(t.refs.length, "verse")} cited</span>}
         </div>
       </div>
-    </article>
+    </article></div>
   );
 });
 
@@ -494,6 +494,22 @@ function ActivityTimeline({ items, lens, month, onMonth }: { items: Item[]; lens
   };
   const name = (d: { m: number; y: number }) => `${MONTHS[d.m - 1]} ${d.y}`;
   const summary = [maxL > 0 ? `${plural(model.nL, "letter")} received` : "", maxT > 0 ? plural(model.nT, "talk") : ""].filter(Boolean).join(" and ");
+
+  // R11: no chart with fewer than five marks — a sentence says when instead (the Month filter stays in the toolbar of
+  // the list). While a month is chosen the chart stays, so that the choice can be seen and cleared (finding A9d-22).
+  const marked = months.filter((d) => d.letters + d.talks > 0);
+  if (marked.length < 5 && month === null) {
+    const when = (k: "letters" | "talks") => {
+      const xs = marked.filter((d) => d[k] > 0).map((d) => `${name(d)}${d[k] > 1 ? ` (${d[k]})` : ""}`);
+      return xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs[0];
+    };
+    const said = [model.nL > 0 ? `${plural(model.nL, "letter")} received in ${when("letters")}` : "", model.nT > 0 ? `${plural(model.nT, "talk")} in ${when("talks")}` : ""].filter(Boolean).join("; ");
+    return (
+      <section aria-label="Activity over time" className="mt-3 px-1 text-sm text-muted">
+        <p>{said}.{model.undated > 0 && ` ${plural(model.undated, "item")} without a known month ${model.undated === 1 ? "is" : "are"} listed below.`}</p>
+      </section>
+    );
+  }
 
   return (
     <section aria-label="Activity over time" className="card mt-3 overflow-hidden p-4 sm:p-6">

@@ -5,6 +5,7 @@ import { CORPUS_BASE, INDEX_BASE, useManifest, useStats } from "@/lib/data";
 import { divisionKey, rawPath, to, xrefShard } from "@/lib/refs";
 import { KG_BASE, conceptShard, useKgManifest, useKgReview } from "@/lib/kg";
 import { STAGE4_BASE, s4Folder, s4Shard, s4Suffix } from "@/lib/stage4";
+import { s4MaskEmails } from "@/features/pipeline/redact";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { Page, PageHeader } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -49,7 +50,7 @@ function TryIt({ url, blocked, text: asText }: { url: string; blocked?: string; 
     const t0 = performance.now();
     try {
       const r = await fetch(url);
-      const text = await r.text();
+      const text = s4MaskEmails(await r.text());   // an e-mail address in a raw stage 4 file is never shown (audit A8b-02)
       const ms = Math.round(performance.now() - t0);
       const html = (r.headers.get("content-type") ?? "").includes("text/html");
       let json: unknown; let error: string | null = null;
@@ -131,6 +132,7 @@ export default function OpenData() {
     { path: "xref/{shard}.json", type: "XrefShard", example: `xref/${xrefShard(v)}.json`, what: "Reverse citations: verse id → every lecture segment (L), letter (T), book chapter (B) and purport (V) that cites it. Sharded by book, canto or līlā." },
     { path: "citecounts.json", type: "CiteCounts", example: "citecounts.json", what: "Verse id → total number of citations across the corpus (only verses cited at least once)." },
     { path: "unresolved.json", type: "Unresolved", example: "unresolved.json", optional: true, what: "References to a verse that find no text in the library, with the reason — the work list behind “that canto is not in the library yet”." },
+    { path: "source_notes.json", type: "SourceNotes", example: "source_notes.json", optional: true, what: "Known faults of a source file (a scanning error, residue in a translation …): verse or chapter id → one plain sentence, shown beside the text until the source is corrected. The files themselves stay as they are." },
     { path: "lectures.json", type: "LectureStub[]", example: "lectures.json", what: "Every lecture and conversation: title, date, location and place slug, category, words, segments, verses discussed, whether it has audience Q&A, other speakers." },
     { path: "letters.json", type: "LetterStub[]", example: "letters.json", what: "Every letter: date, place, recipient and person slug, words, opening snippet, verses cited." },
     { path: "books.json", type: "ProseBook[]", example: "books.json", what: "The prose books with their chapters (file stem, number, title, words)." },
@@ -212,7 +214,7 @@ export default function OpenData() {
   // the optional files, from what the data says of them — never by asking for a file that may answer 404
   const present = useMemo(() => {
     const p = new Set<string>();
-    if (hasFiguresFile(manifest)) { p.add(`${INDEX_BASE}/figures.json`); p.add(`${INDEX_BASE}/unresolved.json`); }
+    if (hasFiguresFile(manifest)) for (const f of ["figures.json", "unresolved.json", "source_notes.json"]) p.add(`${INDEX_BASE}/${f}`);
     if (kgReview?.critical?.file) p.add(`${KG_BASE}/${kgReview.critical.file}`);
     return p;
   }, [manifest, kgReview]);

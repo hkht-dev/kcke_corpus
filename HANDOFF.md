@@ -109,10 +109,14 @@ Repository layout (the README has the full table):
 6. **Before changing anything**, look at the end of the session log (§11) and `git log -5` on both repositories: if
    another session is still working (commits in the last hour), coordinate instead of running a second coordinator.
 7. **Start the source watch** (stopped at 23:32 on 5 Dec at the owner's request, to be restarted by the next
-   session): `SOURCE_DIR=/home/user/kkce-kg-poc bash scripts/ops/watch_source.sh 420` as a background task; it ends
-   with `SOURCE MOVED` when `zelarhq/kkce-kg-poc` has new commits. Then compare `git -C ../kkce-kg-poc diff --stat
-   <old>..<new> -- data/stage3 data/stage4`: sync (§4) only if one of those two folders changed, then release. The
-   last commit seen is in §5 ("Source watched").
+   session): `SOURCE_DIR=/home/user/kkce-kg-poc bash scripts/ops/watch_source.sh 420` as a background task. It
+   fetches the source every 420 s and ends with `SOURCE MOVED … data changed, sync needed:` and the files added /
+   changed / deleted per folder; commits that touch neither `data/stage3` nor `data/stage4` are reported and the watch
+   goes on. Then sync (§4.3) and release. By hand: `git -C ../kkce-kg-poc fetch -q origin main && git -C ../kkce-kg-poc
+   diff --stat HEAD FETCH_HEAD -- data/stage3 data/stage4`. Do not go by the source's commit subject: its "new KG
+   outputs" counts verse files only. The last commit seen is in §5 ("Source watched"). **Waiting now** (read at 06:52 on
+   6 Dec): the source added 44 letter extractions at 04:43 on 6 Dec (commit `3026e50e`), the 44 letters still without
+   a knowledge file; stage 3 is unchanged (tracker 15.1).
 
 ## 4. Day-to-day operations
 
@@ -152,13 +156,22 @@ Then **publish** (Lovable connector):
 
 ### 4.3 New content in the source repository
 ```bash
-SOURCE_DIR=../kkce-kg-poc bash scripts/ops/watch_source.sh      # background; returns when the source has new commits
+SOURCE_DIR=../kkce-kg-poc bash scripts/ops/watch_source.sh      # background; returns when data/stage3 or data/stage4 changed
 SOURCE_DIR=../kkce-kg-poc bash scripts/ops/sync_source.sh       # mirror stage 3 + 4 unchanged, rebuild, validate, verify
 ```
-Look at what changed first (`git -C ../kkce-kg-poc diff --stat HEAD origin/main`): commits that touch only
-`reports/` or `registry/` need no sync. After a sync: `ALLOW_MIRROR=1 bash scripts/ops/savepoint.sh "data: …"` (a
+Look at what changed first: the watch prints the counts per folder; by hand, `git -C ../kkce-kg-poc fetch -q origin
+main && git -C ../kkce-kg-poc diff --stat HEAD FETCH_HEAD -- data/stage3 data/stage4` (commits outside those two
+folders need no sync; the source's commit subject is no guide). After a sync: `ALLOW_MIRROR=1 bash scripts/ops/savepoint.sh "data: …"` (a
 save without `ALLOW_MIRROR=1` leaves every change under the two mirrors out and prints a warning — the guard against a
-builder touching them by mistake), then release (the release pins the new data commit). The sync refuses unknown files, mass deletions and an older source (`docs/DATA_PIPELINE.md`).
+builder touching them by mistake), then release (the release pins the new data commit). The sync refuses (exit 2, nothing changed): an unknown top-level
+folder upstream (a new kind of content — added to `KNOWN_FOLDERS` in `scripts/mirror_tool.py` only by the owner's
+decision), unknown files in a mirror, deleting more than a quarter of a mirror, more than 5 % (and more than 20 files)
+of one collection, or every file of a folder (`ALLOW_MASS_DELETE=1` after a look), an older source, and — with
+`PRIVACY_STRICT=1`, which the GitHub workflow sets — personal or secret data in new files that
+`scripts/privacy_allow.json` does not accept (§8 item 14). Its summary lists every changed or removed path; the full
+lists go to `public/index/changes/<stage>-<time>.json` (named in the changelog entry), the privacy report to
+`public/index/privacy.json` (where personal data sits, never a value; written by the first sync with the check), the
+names of the files the source set aside to `data/stage4_quarantine.json` (`docs/DATA_PIPELINE.md`).
 
 ### 4.4 Quality checks
 - Production build without copying the data: `BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build --outDir <dir> --emptyOutDir`
@@ -348,7 +361,11 @@ The tracker's "Open decisions" section has the details; the short list:
    Lovable — today every file can be read on GitHub whatever the site does.
 2. Further administrators and the first readers to approve (also proves the waiting/approval flow live).
 3. Google only, or e-mail sign-in links as well (e-mail not yet tried with a real account).
-4. A `main` branch as default, and the `SOURCE_REPO_TOKEN` secret for the scheduled GitHub sync.
+4. The scheduled GitHub sync: the secret `SOURCE_REPO_TOKEN` (read access to the source), the branch it commits to
+   (scheduled runs commit to the default branch, today the working branch, beside the savepoints), and the repository
+   variable `SYNC_SCHEDULE=on` to switch the schedule on (off by default since 6 Dec: while the repository is public
+   every run publishes what arrived). Until then: run it by hand (Actions → "Sync corpus" → Run workflow) or use
+   `scripts/ops/sync_source.sh`.
 5. May approved readers see the AI-extracted layer as it is, labelled "pending review"?
 6. Song translations are "translator unnamed, reference only" in the data: show with that label, or hide?
 7. Embeds, link previews, search-engine pages: on hold because of the lock — drop, or allow a small public surface?
@@ -363,6 +380,19 @@ The tracker's "Open decisions" section has the details; the short list:
     reviewed list `scripts/overrides/source_errata.json`, report for the source team `docs/UPSTREAM_REPORT.md`. To
     switch them off: give every entry an empty `note` and rebuild the index. Owner: send the report to the source team
     (its §6.1, e-mail addresses in 378 files, is the urgent part).
+13. **May a letter page show where the letter was sent** — the town and country only (findings A10b-24, A2b-37; the
+    index builder prepared it and left it off). Letters were written to people, some still living: the owner decides.
+13. **Letters and the people named in them** (finding A8b-08; draft, nothing decided): which letters are shown, whether
+    former legal names in brackets stay, a standing notice on /letters and /people (inside the lock), whether the
+    source's "requires senior review" mark is shown, how machine-extracted statements about named persons are treated
+    (with 5), and how a person asks for a correction or removal — the channel is the owner's and is never written into
+    the repository. Facts and options: `docs/LETTERS_AND_PEOPLE.md`.
+14. **What the sync's privacy check accepts** (finding A8b-24; set by the audit build, 6 Dec, to be confirmed):
+    `scripts/privacy_allow.json` accepts two known cases in stage 4 — the e-mail address in
+    `source_record.input_file_trace.input_file_supplied_by` (the raw viewer withholds it) and the local Windows user
+    folder in `extraction_metadata.extraction_cli_version`. A new value at either place, or personal data anywhere
+    else, stops the unattended sync until a person looks. Confirm, or ask the source team to remove both (A8b-03,
+    `docs/UPSTREAM_REPORT.md`).
 
 ## 9. Known faults and traps
 
@@ -416,6 +446,8 @@ The tracker's "Open decisions" section has the details; the short list:
 | `docs/SEARCH_NOTES.md`, `docs/SEO.md` | full-text search; previews and search engines (only for an open build) |
 | `docs/SEM_NOTES.md` | search by meaning: the data, its generator, the packages it needs and how to rebuild it |
 | `docs/AUDIT_PROMPT.md` | the prompt for an independent end-to-end review in another account or session (read-only; ten parallel reviewers; gap matrix, connection map, defects, roadmap for later stages) — written 23:50 at the owner's request |
+| `docs/UPSTREAM_REPORT.md` | what the source repository's maintainers are asked to correct, for the owner to pass on (written by the audit build, 6 Dec) |
+| `docs/LETTERS_AND_PEOPLE.md` | letters and the people named in them: what the site holds, and the draft policy awaiting the owner (draft, nothing decided; §8 item 12) |
 
 ## 11. Session log (append-only; newest last)
 

@@ -52,6 +52,22 @@ export const shortYear = (y: number) => `’${String(y).slice(2)}`;
 export const shareAt = (series: number[], parts: number[], i: number): number | null => (parts[i] >= MIN_PARTS ? series[i] / parts[i] : null);
 export const thin = (tl: KgTimeline, kind: Kind, i: number) => tl.parts[kind][i] < MIN_PARTS;
 
+/** How densely a year is tagged: the subject-area tags and the concept mentions its parts carry on average. A year far
+    below the typical one (under 88 % of the median of the drawn years) is "thinly tagged" — its shares run lower partly
+    for that reason, not only because the subject was spoken of less (review finding A5b-29: the talk segments of 1977
+    carry 6.5 tags each, the other years 7.5 to 7.8). Read from the file, so a later extraction that evens it out
+    removes the note by itself. */
+export interface Density { year: number; tags: number; mentions: number }
+const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return !s.length ? 0 : s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+export function tagDensity(tl: KgTimeline, kind: Kind): { thin: Density[]; typical: { tags: number; mentions: number } } {
+  const rows: Density[] = axisOf(tl).idx.filter((i) => !thin(tl, kind, i)).map((i) => {
+    const p = tl.parts[kind][i];
+    return { year: tl.years[i], tags: tl.domains.reduce((s, d) => s + (d[kind][i] ?? 0), 0) / p, mentions: (tl.mentions[kind][i] ?? 0) / p };
+  });
+  const typical = { tags: median(rows.map((r) => r.tags)), mentions: median(rows.map((r) => r.mentions)) };
+  return { thin: rows.filter((r) => r.tags < typical.tags * 0.88), typical };
+}
+
 export interface Pool { n: number; of: number; share: number | null }
 /** Share over several years taken together (mentions summed over parts summed), or null without enough parts. */
 export function pooled(series: number[], parts: number[], idx: number[]): Pool {

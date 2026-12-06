@@ -4,7 +4,7 @@ import { Search, X } from "lucide-react";
 import { fold } from "@/lib/refs";
 import { cn } from "@/lib/cn";
 import { compact, nf } from "@/components/ui";
-import { devanagariToIast, hasDevanagari } from "@/features/search/deva";
+import { devanagariToIast, hasDevanagari, looseKey, spellingsOf } from "@/features/search/deva";
 
 export const LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
 /** Shard key for a word / first line: a–z of the diacritic-folded text, "_" otherwise (same rule as the index builder). */
@@ -58,6 +58,37 @@ export function TranslitNote({ query, className }: { query: Typed; className?: s
   return (
     <p role="status" data-translit className={cn("mt-2 text-xs text-muted", className)}>
       Searched as <b lang="sa-Latn" className="font-semibold text-ink">{query.text}</b> <span className="text-faint">— transliterated from Devanagari</span>
+    </p>
+  );
+}
+
+/* ───────────────────────────── everyday spellings (A1b-19) ───────────────────────────── */
+
+/** The letter a typed text is looked up under: its own first letter — or, for an everyday spelling of a name that the
+ *  texts begin with another letter ("Brindavan", "Braj" → vṛndāvana, vraja), the first letter of the texts' spelling
+ *  (search's list of everyday spellings, features/search/deva.ts). */
+export const shardOfTyped = (text: string): string => shardOf(spellingsOf(text) ?? text);
+/** The forgiving key of search (`looseKey`, features/search/deva.ts) of a head-word or a first line read as ONE word —
+ *  hyphens and spaces go first, so that "dharma kshetre" meets dharma-kṣetre: sh/ṣ/ś → s, ch → c, w → v, ee → i,
+ *  oo → u, "ri" for ṛ → r, a final a dropped. "Krishna" meets kṛṣṇa, "shastra" śāstra, "Vrindavan" vṛndāvana. */
+const looseOf = (s: string) => looseKey(s.replace(/[^\p{L}\p{M}]+/gu, ""));
+/** The keys a typed text is compared with: the text read as one word, and read word by word (each word through the list
+ *  of everyday spellings: "Shrimad Bhagwatam" → śrīmad-bhāgavatam). A key of fewer than two letters finds nothing. */
+export const looseTyped = (s: string): string[] => [...new Set([looseOf(s), looseKey(s).replace(/\s+/g, "")])].filter((k) => k.length >= 2);
+const looseCache = new WeakMap<object, string[]>();
+/** The forgiving keys of a list, in its order: made once per list, and only when asked for — some ten thousand
+ *  head-words take a few tenths of a second, so the pages ask only when the letters as typed match nothing. */
+export function looseKeys<X>(rows: X[], text: (r: X) => string): string[] {
+  let keys = looseCache.get(rows);
+  if (!keys) { keys = rows.map((r) => looseOf(text(r))); looseCache.set(rows, keys); }
+  return keys;
+}
+/** Under a search box, when the list shows what the typed text reads like in the spelling of the texts. */
+export function LooseNote({ typed, className }: { typed: string; className?: string }) {
+  return (
+    <p role="status" data-loose className={cn("mt-2 text-xs text-muted", className)}>
+      Nothing here is written “<span className="text-ink">{typed}</span>”: shown is what reads like it in the spelling of the
+      texts <span className="text-faint">(ś or ṣ for sh, c for ch, ṛ for ri, diacritics added)</span>.
     </p>
   );
 }

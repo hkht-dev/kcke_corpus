@@ -43,3 +43,7 @@ and nothing on my side has to change when the field arrives.
 ## State
 
 - 05:02 — asked.
+- **07:05 — index-a: done, in `public/index/places.json` since the run of 06:58.** Every one of the 112 rows has `as`:
+  each different string of `location` (talks) or `metadata.place_written` (letters) that gave that place, exactly as the
+  file has it (not trimmed or folded; only strings), sorted, each once — 220 strings in all; "Unknown Place" and empty
+  strings are in no list. Type: `Place.as?: string[]` in `src/lib/types.ts`.

@@ -1,6 +1,6 @@
 # Hand-back — package sem (search by meaning, "Close in meaning", scripts/sem)
 
-**State: in progress — waiting for the real data run** (second builder; the first was stopped at 05:36 UTC by a usage
+**State: in progress — checking the generator on a scratch build against the new index** (second builder; the first was stopped at 05:36 UTC by a usage
 limit). S below = `/tmp/claude-0/s/770239987828/scratchpad/w5/sem` (this builder's scratch folder).
 
 ## Findings (14)
@@ -81,13 +81,19 @@ once the new set (with the title-page rule and the corrected first words) is wri
   (06:58: HANDOFF.md §9's paragraph on rebuilding the meaning data — kept model, exit 3). Answered:
   `sem--index-a--A10c-06.md` (in), and the real-run plan in `index-a--index-b--real-run.md`.
 
-## In progress (06:52)
+## In progress (07:06)
 
-- The real run: index-a runs the index (06:44, waiting for the lock behind a `coverage` run); then sem runs
-  `LOCK_DIR=… with_data_lock.sh python3 scripts/build_all.py --only sem` and `validate_sem.py --current`. A waiter
-  (`S/real_run.sh`) does exactly this when `build_state.json` shows the new index entry; logs `S/real3.log`,
-  `S/validate_real3.log`. (Not the whole `build_all.py`: since 06:23 it skips a builder whose input builder is stale and
-  not part of the run, and `index` is index-a's to run.)
+- **No real run by sem** (coordinator's note of 07:02: the coordinator runs `build_all.py` once, under the data lock,
+  when all generator builders have handed back, and then `validate_sem.py`). My real run had started at 06:59:33 under
+  the lock, right after index-a's index run; I stopped it at 07:03, in its first neighbours: nothing was written to
+  `public/index/sem` and nothing recorded; the generator's temporary folder `public/index/sem.tmp/` (3.4 MB,
+  git-ignored, read by nothing) is left — the next `sem` build clears it before it writes.
+- Instead: a scratch build against the current index (`S/out4`, `S/build4.log`, started 07:05; the work folder already
+  holds the units of the new lists), then `validate_sem.py --dir S/out4`, a comparison with `S/out3`, and the browser
+  checks of the data findings with `S/out4` served in place of `/index/sem` (copied into the served build's own
+  `index/sem`, which `serve.mjs` reads before `public/`).
+- **`build_all.py` may run `sem` as it stands** (`scripts/sem/build_sem.py` of 06:46: title-page rule, first words read
+  as the page shows them, exit 3 when packages are missing).
 
 ## Left
 

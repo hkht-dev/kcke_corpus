@@ -298,6 +298,11 @@ export default function GlobePage() {
   /* the stays of the month on the route, in their order (step "Stay": numbered in the side panel, each one a step) */
   const monthRoute = useMemo(() => (overview ? [] : route.flatMap((s, i) => (s.from <= monthEnd && s.to >= monthStart ? [{ s, i }] : []))), [route, monthStart, monthEnd, overview]);
   const stayNo = cur ? { n: monthRoute.findIndex((x) => x.s === cur) + 1, of: monthRoute.length } : null;
+  const stayList = useRef<HTMLOListElement>(null);
+  useEffect(() => {      // the stay shown stays in view inside its list (the list scrolls, never the page)
+    const ol = stayList.current, b = ol?.querySelector<HTMLElement>('[aria-current="step"]');
+    if (ol && b && (b.offsetTop < ol.scrollTop || b.offsetTop + b.offsetHeight > ol.scrollTop + ol.clientHeight)) ol.scrollTop = b.offsetTop - 2;
+  }, [cur]);
   const outside = lens.active && ((!!lens.to && monthStart > lens.to) || (!!lens.from && monthEnd < lens.from));
 
   return (
@@ -481,12 +486,15 @@ export default function GlobePage() {
               {byStay && monthRoute.length > 0 ? (
                 <div className="mt-2 border-t border-line pt-2">
                   <div className="text-xs text-faint">The stays of this month, in the order of the record:</div>
-                  <ol className="mt-1.5 flex flex-wrap gap-1.5">
+                  {/* a list of its own height, so that the page does not jump while the journey plays; the stay shown is kept in view */}
+                  <ol ref={stayList} className="scrollbar-thin relative mt-1 max-h-36 space-y-px overflow-y-auto">
                     {monthRoute.map(({ s, i }, k) => (
                       <li key={s.from}>
                         <button type="button" onClick={() => { setPlaying(false); goStay(i); }} aria-current={cur === s ? "step" : undefined}
-                          className={cn("chip transition-colors hover:border-accent hover:text-ink max-sm:min-h-11 max-sm:px-3", cur === s && "border-accent/40 bg-accent-soft text-accent")}>
-                          <span className="tabular-nums text-faint">{nf(k + 1)}</span> {bySlug.get(s.place)?.name ?? s.place} <span className="tabular-nums text-faint">{fmtRange(s.from, s.to)}</span>
+                          className={cn("flex w-full items-baseline gap-2 rounded-lg px-2 py-1 text-left text-xs transition-colors hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent max-sm:min-h-11 max-sm:items-center", cur === s && "bg-accent-soft")}>
+                          <span className="w-4 shrink-0 text-right tabular-nums text-faint">{nf(k + 1)}</span>
+                          <span className={cn("min-w-0 flex-1 truncate font-medium", cur === s ? "text-accent" : "text-ink")}>{bySlug.get(s.place)?.name ?? s.place}</span>
+                          <span className="shrink-0 tabular-nums text-muted">{fmtRange(s.from, s.to)}</span>
                         </button>
                       </li>
                     ))}

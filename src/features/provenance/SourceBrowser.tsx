@@ -5,6 +5,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { Check, ChevronRight, Copy, Download, ExternalLink, FileJson, Folder, GitCommitHorizontal, ShieldCheck } from "lucide-react";
 import { corpusUrl, getJSON, indexUrl, useManifest } from "@/lib/data";
 import { fmtDate, to } from "@/lib/refs";
+import { s4Bytes } from "@/lib/stage4";
 import { Empty, ErrorState, Loading, Page, PageHeader, TabPanel, Tabs, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { Stage4Pair } from "@/components/Guarded";
@@ -14,12 +15,9 @@ import { Fig, utcDay } from "./figures";
 
 /* ------------------------------------------------------------------ helpers */
 
-export const fmtBytes = (n: number | null | undefined) => {
-  if (n == null) return "—";
-  if (n < 1024) return `${n} B`;
-  if (n < 1024 * 1024) return `${(n / 1024).toFixed(n < 10 * 1024 ? 1 : 0)} kB`;
-  return `${(n / 1024 / 1024).toFixed(2)} MB`;
-};
+/** Sizes in decimal units (kB, MB, GB = 1,000ⁿ bytes), as the coverage pages give them (s4Bytes): one size reads the
+ *  same everywhere (request A6a-14 from pipeline). */
+export const fmtBytes = (n: number | null | undefined) => (n == null ? "—" : s4Bytes(n));
 
 /** Where a source file is rendered in the app, or null for files without a page. */
 export function renderedRoute(path: string): string | null {
@@ -263,7 +261,7 @@ function DirView({ dir }: { dir: string }) {
 
 /* ------------------------------------------------------------------ file */
 
-interface Loaded { bytes: number; text: string; json: unknown; parseError: string | null; sha: string | null }
+interface Loaded { bytes: number; raw: ArrayBuffer; text: string; json: unknown; parseError: string | null; sha: string | null }
 async function loadFile(path: string): Promise<Loaded> {
   const r = await fetch(corpusUrl(path));
   if (!r.ok) throw new Error(`${r.status} ${path}`);
@@ -279,7 +277,17 @@ async function loadFile(path: string): Promise<Loaded> {
     const d = await crypto.subtle.digest("SHA-256", buf);
     sha = Array.from(new Uint8Array(d), (b) => b.toString(16).padStart(2, "0")).join("");
   }
-  return { bytes: buf.byteLength, text, json, parseError, sha };
+  return { bytes: buf.byteLength, raw: buf, text, json, parseError, sha };
+}
+
+/** "Download original": saves the bytes this page received — and hashed — under the file's name. No second request,
+ *  so the download needs no pass cookie (a browser that refuses it, a pass that ran out: request A15-13) and is exactly
+ *  the file whose SHA-256 is shown. */
+function saveBytes(raw: ArrayBuffer, name: string) {
+  const href = URL.createObjectURL(new Blob([raw], { type: "application/json" }));
+  const a = Object.assign(document.createElement("a"), { href, download: name });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(href), 10_000);
 }
 
 const RAW_CLIP = 200_000;
@@ -357,7 +365,7 @@ function FileView({ path }: { path: string }) {
       {d && (
         <div className="flex flex-wrap gap-2 max-sm:-mx-4 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4 max-sm:py-1 max-sm:[scrollbar-width:none] max-sm:*:shrink-0 max-sm:[&::-webkit-scrollbar]:hidden">
           {page && <Link to={page} className="btn btn-primary max-sm:h-11"><ExternalLink aria-hidden className="size-4" />Open rendered page</Link>}
-          <a href={url} download={name} className={cn(btn, iconOnPhone)} aria-label="Download original" title="Download original"><Download aria-hidden className="size-4" /><span className="max-sm:sr-only">Download original</span></a>
+          <a href={url} download={name} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); saveBytes(d.raw, name); }} className={cn(btn, iconOnPhone)} aria-label="Download original" title="Download original"><Download aria-hidden className="size-4" /><span className="max-sm:sr-only">Download original</span></a>
           <CopyButton text={path} className={cn(btn, iconOnPhone)} label="Copy path"><span className="max-sm:sr-only">Copy path</span></CopyButton>
           <a href={url} target="_blank" rel="noreferrer" className={cn(btn, iconOnPhone)} aria-label="Raw URL (opens in a new tab)" title="Raw URL"><ExternalLink aria-hidden className="size-4" /><span className="max-sm:sr-only">Raw URL</span></a>
           <Link to={to.source(parent)} className={cn(btn, "max-sm:hidden")}><Folder aria-hidden className="size-4" />Containing folder</Link>

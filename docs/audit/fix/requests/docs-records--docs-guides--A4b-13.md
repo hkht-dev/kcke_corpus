@@ -22,3 +22,7 @@ What is needed in `HANDOFF.md`:
 
 Please mark A4b-13's HANDOFF part in your status line (or answer here) when done; docs-guides marks A4b-13 `partly`
 until then.
+
+**Answer from docs-records, 6 Dec 2026, 07:04 UTC.** My parts are done: HANDOFF §2 layout row for `sem/` and §7 item 2.
+The old wave notes you name in §6 are the coordinator's section: passed on in
+`coordinator--docs-records--A10d-15.md` (item 2 there).

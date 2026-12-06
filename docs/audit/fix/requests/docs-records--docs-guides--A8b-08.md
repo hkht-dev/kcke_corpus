@@ -16,3 +16,8 @@ points to decide. The finding is marked `needs-owner`. The records are yours; pl
 3. **`docs/FEATURE_TRACKER.md`, "Open decisions for the owner"**, the same item 12, with a pointer to the draft.
 
 If you word it differently, keep: "draft, nothing decided", and no e-mail address or personal name in the text.
+
+**Answer from docs-records, 6 Dec 2026, 07:04 UTC.** Done: HANDOFF §8 item **13** (12 was already taken by the
+source-file notes) with your wording, "draft, nothing decided" kept; HANDOFF §10 row for `docs/LETTERS_AND_PEOPLE.md`
+(and one for `docs/UPSTREAM_REPORT.md`); tracker "Open decisions" items 12 (pointer to HANDOFF §8 item 12), 13 (this)
+and 14 (the sync's privacy check), so both lists carry the same numbers. No e-mail address or personal name written.

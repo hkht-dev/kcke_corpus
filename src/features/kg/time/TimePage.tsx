@@ -7,6 +7,8 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, Plus, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useStats } from "@/lib/data";
+import { useTimeLens } from "@/lib/store";
+import { lensLabel, useLensFilter } from "@/features/shell/TimeLens";
 import { kgTo, useKgTimeline, type ConceptSearchRow, type KgTimeline } from "@/lib/kg";
 import { Empty, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { KgNotice } from "@/features/kg/KgNotice";
@@ -15,7 +17,7 @@ import { ShapeMark, pct, points } from "../asked/viz";
 import { AreaPanel, BaseChart, CompareChart, Spark, slotColor, slotShape, type Line } from "./charts";
 import {
   KIND, KINDS, MAX_LINES, MIN_AREA_PARTS, MIN_MENTIONS, MIN_PARTS, addLine, areasOf, axisOf, dropLine, moversOf, partsTagged, pooled, readView,
-  sameName, shareAt, spanLabel, thin, writeIds, type Area, type Concept, type Kind, type Row,
+  sameName, shareAt, spanLabel, tagDensity, thin, writeIds, type Area, type Concept, type Kind, type Row,
 } from "./lib";
 
 type Patch = Record<string, string | null>;
@@ -62,7 +64,7 @@ export default function TimePage() {
   const head = (
     <>
       <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Themes over time" }]} eyebrow="Knowledge layer" title="Themes over time"
-        lede={<>How the subject areas and concepts of the teachings rise and fall across the years, in the dated talks and letters, as a machine reading of the texts found them. Every figure is a share of what was recorded in a year — of its talk segments, or of its letters — so a year does not weigh more because more of it was recorded.</>} />
+        lede={<>How the subject areas and concepts of the teachings rise and fall across the years, in the dated talks and letters, as the knowledge layer records them. Every figure is a share of what was recorded in a year — of its talk segments, or of its letters — so a year does not weigh more because more of it was recorded.</>} />
       <KgNotice className="mb-6" />
     </>
   );
@@ -99,6 +101,11 @@ function Body({ tl, sp, set }: { tl: KgTimeline; sp: URLSearchParams; set: (p: P
   const toggle = (id: string) => (view.ids.includes(id) ? remove(id) : add(id));
   const full = view.ids.filter(Boolean).length >= MAX_LINES;
   const early = spanLabel(tl, ax.early), late = spanLabel(tl, ax.late), span = spanLabel(tl, ax.idx);
+  // the header's time lens narrows the lists of this area, but a theme over time needs every year: say so (A5b-29)
+  const lens = useLensFilter(); const clearLens = useTimeLens((st) => st.clearLens);
+  const dens = useMemo(() => tagDensity(tl, kind), [tl, kind]);
+  const thinYears = dens.thin.map((d) => d.year).join(", ");
+  const thinNote = dens.thin.length ? <> The shares of {thinYears} run lower partly because {dens.thin.length === 1 ? "that year’s" : "those years’"} {K.many} are tagged more thinly (see “What each year holds”).</> : null;
 
   return (
     <>
@@ -107,13 +114,19 @@ function Body({ tl, sp, set }: { tl: KgTimeline; sp: URLSearchParams; set: (p: P
           options={KINDS.map((k) => ({ value: k.k, label: <><span aria-hidden className="size-2 rounded-full" style={{ background: k.color }} />{k.label}<span className="tabular-nums text-faint">{nf(ax.idx.reduce((s, i) => s + tl.parts[k.k][i], 0))}</span></>, title: `Shares of the ${k.many} of each year` }))} />
         <p className="text-sm text-muted">Every figure below is a share of the {K.many} of a year, {span}.</p>
       </div>
+      {lens.active && (
+        <p role="note" className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-accent/30 bg-accent-soft/60 px-3 py-2 text-sm text-muted max-sm:py-1">
+          <span>The time lens is set to <b className="font-semibold text-ink">{lensLabel(lens.from, lens.to, true)}</b>. These curves always cover {span}: a theme is followed across all the years, so the lens does not narrow this page.</span>
+          <button type="button" onClick={clearLens} className="inline-flex items-center font-medium text-accent underline-offset-4 hover:underline max-sm:min-h-11">Clear the lens</button>
+        </p>
+      )}
 
       <Base tl={tl} kind={kind} />
 
       <Section title="Subject areas" className="!mt-12"
         hint={<Choice label="Subject areas as" value={view.areasTable ? "table" : "chart"} onChange={(v) => set({ areas: v === "table" ? "table" : null })} options={[{ value: "chart", label: "Charts" }, { value: "table", label: "Table" }]} />}>
         <p className="measure mb-5 text-sm text-muted">
-          For each of the {nf(areas.rose.length + areas.steady.length + areas.fell.length)} subject areas with at least {nf(MIN_AREA_PARTS)} tagged {K.many}: the share of each year’s {K.many} tagged with it. Each small chart has its own scale, marked at its top line. The figures compare {early} with {late}; the change is in percentage points, and a change under a tenth of the earlier share counts as steady. Press a chart to open the subject area.
+          For each of the {nf(areas.rose.length + areas.steady.length + areas.fell.length)} subject areas with at least {nf(MIN_AREA_PARTS)} tagged {K.many}: the share of each year’s {K.many} tagged with it. Each small chart has its own scale, marked at its top line. The figures compare {early} with {late}; the change is in percentage points, and a change under a tenth of the earlier share counts as steady.{thinNote} Press a chart to open the subject area.
         </p>
         {view.areasTable ? <AreasTable tl={tl} kind={kind} /> : (
           <div className="space-y-8">
@@ -151,7 +164,7 @@ function Body({ tl, sp, set }: { tl: KgTimeline; sp: URLSearchParams; set: (p: P
           <Choice label="Comparison as" value={view.cmpTable ? "table" : "chart"} onChange={(v) => set({ cmp: v === "table" ? "table" : null })} options={[{ value: "chart", label: "Chart" }, { value: "table", label: "Table" }]} />
         </span>}>
         <p className="measure mb-5 text-sm text-muted">
-          Up to {MAX_LINES} of the {nf(tl.concepts.length)} concepts against each other: the share of each year’s {K.many} that mention them. {sp.get("c") == null ? <>It opens on a set chosen to show curves of different shapes. </> : null}Press a line or a name to open the concept and the passages it comes from.
+          Up to {MAX_LINES} of the {nf(tl.concepts.length)} concepts against each other: the share of each year’s {K.many} that mention them. {sp.get("c") == null ? <>It opens on a set chosen to show curves of different shapes. </> : null}Press a line or a name to open the concept and the passages it comes from; a year read on the chart, or a year of the table, leads to the questions asked in the talks of that year.{thinNote}
         </p>
         <div className="card p-4 sm:p-6">
           <ConceptSearch rows={searchRows} onPick={(r) => add(r[0])} placeholder="Add a concept — try “gurukula”" className="max-w-md" limit={10} />
@@ -200,6 +213,8 @@ function Base({ tl, kind }: { tl: KgTimeline; kind: Kind }) {
     return a != null && b != null ? { a, b } : null;
   }, [stats, kind, tl, ax]);
   const out = tl.leftOut;
+  const dens = useMemo(() => tagDensity(tl, kind), [tl, kind]);
+  const one = (n: number) => n.toFixed(1);
   return (
     <section aria-labelledby="time-base" className="card mt-6 p-4 sm:p-6">
       <h2 id="time-base" className="h-card">What each year holds</h2>
@@ -214,6 +229,9 @@ function Base({ tl, kind }: { tl: KgTimeline; kind: Kind }) {
           <li>{thinYears.length
             ? <>A year with fewer than {MIN_PARTS} {K.many} gets no share: {thinYears.join(", ")} {thinYears.length === 1 ? "is" : "are"} greyed and marked “too few”.</>
             : <>A year with fewer than {MIN_PARTS} {K.many} would get no share; every year from {ax.years[0]} has more.</>}</li>
+          {dens.thin.map((d) => (
+            <li key={d.year}>The {K.many} of {d.year} are tagged more thinly than those of a typical year: {one(d.tags)} subject-area tags and {one(d.mentions)} concept mentions each, against {one(dens.typical.tags)} and {one(dens.typical.mentions)}. The shares of {d.year} therefore run lower partly for that reason — read a fall into {d.year} with care.</li>
+          ))}
           {mix && <li>What was recorded changes too: classes on the scriptures are {Math.round(mix.a * 100)}% of the recordings of {early} and {Math.round(mix.b * 100)}% of {late}; the rest are conversations, walks and other occasions, so subjects of conversation rise partly for that reason. <Link to={TRENDS} className="text-accent hover:underline">Talks by kind, year by year</Link></li>}
           <li className="text-faint">Not on the time axis: {nf(out.v.units)} verses and {nf(out.b.units)} book chapters, which carry no date{out.t.units ? <>, and {nf(out.t.units)} letters</> : null}{out.l.units ? <>{out.t.units ? " and" : ", and"} {nf(out.l.units)} talks</> : null}{out.t.units || out.l.units ? " without a known year" : ""}.</li>
         </ul>
@@ -372,7 +390,9 @@ function CompareTable({ tl, kind, lines }: { tl: KgTimeline; kind: Kind; lines: 
         <tbody>
           {ax.idx.map((i, j) => (
             <tr key={i} className="border-t border-line/60 hover:bg-[var(--hover)]">
-              <th scope="row" className="px-2 py-1.5 text-left font-normal text-muted">{tl.years[i]}</th>
+              <th scope="row" className="px-2 py-1.5 text-left font-normal text-muted">
+                <Link to={`${kgTo.asked()}?y=${tl.years[i]}`} title={`The questions asked in the talks of ${tl.years[i]}`} className="underline-offset-4 hover:text-accent hover:underline max-md:inline-flex max-md:min-h-11 max-md:items-center">{tl.years[i]}</Link>
+              </th>
               <td className={cn("px-2 py-1.5 text-right", thin(tl, kind, i) ? "text-faint" : "text-muted")}>{nf(tl.parts[kind][i])}{thin(tl, kind, i) ? " · too few" : ""}</td>
               {lines.map((l) => (
                 <td key={l.id} className="px-2 py-1.5 text-right text-ink">

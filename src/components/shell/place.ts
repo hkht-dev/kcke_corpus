@@ -78,16 +78,18 @@ export function useKeepPlace(): void {
   // Where the reader is: noted when the scrolling rests, at a click (the moment a link is followed: that link is the one
   // to find again) and when the tab goes.
   useEffect(() => {
-    let t = 0;
+    let t = 0, clicked = -Infinity;
     const note = (e?: Event) => {
       window.clearTimeout(t);
+      if (e?.type === "click") clicked = performance.now();
       const a = e?.type === "click" && e.target instanceof Element ? e.target.closest<HTMLAnchorElement>("#content main a[href]") : null;
       const r = a && !a.closest(MOVES_ALONE) ? a.getBoundingClientRect() : null;
       const l = r && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight ? { href: a!.getAttribute("href")!, top: r.top } : firstLink();
       places.delete(key);                            // most recent last: the oldest go first when the store is trimmed
       places.set(key, l ? { y: Math.round(window.scrollY), ...l } : { y: Math.round(window.scrollY) });
     };
-    const rest = () => { window.clearTimeout(t); t = window.setTimeout(note, 150); };
+    // (not in the moments after a click: the next page's code may still be on its way, and the link followed is the place)
+    const rest = () => { window.clearTimeout(t); if (performance.now() - clicked > 1500) t = window.setTimeout(note, 150); };
     const leave = () => { note(); persist(); };
     window.addEventListener("scroll", rest, { passive: true });
     document.addEventListener("click", note, true);
@@ -107,11 +109,17 @@ export function useKeepPlace(): void {
     if (!want || (want.y <= 0 && !want.href)) return;
     const root = document.documentElement;
     const events = ["wheel", "touchstart", "keydown", "mousedown"] as const;
-    let live = true, quiet = 0, height = -1, tick = 0;
+    let live = true, quiet = 0, height = -1, tick = 0, tall = false;
     /** One correction; true when the place is where it was left. */
     const settle = (): boolean => {
       if (!live) return false;
       const a = want.href ? sameLink(want) : null;
+      if (!tall && (a || root.scrollHeight - window.innerHeight >= want.y - 1)) {
+        // the page has arrived: from now on ten seconds to settle (until then it may take long to load: 30 s)
+        tall = true;
+        window.clearTimeout(giveUp);
+        giveUp = window.setTimeout(() => stop(), 10_000);
+      }
       if (a) {
         const d = a.getBoundingClientRect().top - want.top!;
         if (Math.abs(d) <= 1) return true;
@@ -131,7 +139,7 @@ export function useKeepPlace(): void {
       if (ok && quiet >= 12) stop(); else if (live) tick = window.setTimeout(loop, 120);
     };
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => { settle(); }) : null;
-    const giveUp = window.setTimeout(() => stop(), 10_000);
+    let giveUp = window.setTimeout(() => stop(), 30_000);
     function stop() {
       if (!live) return;
       live = false;

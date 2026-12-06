@@ -712,6 +712,14 @@ def main():
         w("  as\". Records are merged only by a reviewed decision: `scripts/overrides/concept_merges.json` (a group counts once a person has")
         w("  filled in `approved`; `scripts/kg/merge_candidates.py` proposes groups), and an old id then answers through")
         w("  `concepts/redirects.json` — this build: %s ids merged, %s redirects." % (nf(mg.get("reviewed_table_entries", 0)), nf(mg.get("redirects", 0))))
+    gn = R.get("gone") or {}
+    if gn:
+        w("- **Ids that are no longer published** (`gone.json`, for saved items and old links): every concept record, source unit and")
+        w("  question put to Śrīla Prabhupāda that the previous build had and this one has not, with the day and the id that took its")
+        w("  place (an approved merge or a renaming the sync recorded in `public/index/changes/`), kept from build to build; ids the sync")
+        w("  recorded as now standing for something else are listed under `reassigned`. Now %s ids (%s with a successor), %s re-assigned%s." % (
+            nf(gn.get("ids", 0)), nf(gn.get("withSuccessor", 0)), nf(gn.get("reassigned", 0)),
+            "" if gn.get("compared") else "; this build was not compared with a previous one of the same scope"))
     w("- **Review load**: " + ", ".join("%s %s" % (k, nf(v)) for k, v in RV["confidence"]) + " claims per confidence bucket.")
     w("")
     raw_census(w)

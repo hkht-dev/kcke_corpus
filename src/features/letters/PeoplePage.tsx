@@ -87,7 +87,7 @@ export default function PeoplePage() {
 const PersonCard = memo(function PersonCard({ p }: { p: PersonStub }) {
   const years = activeYears(p);
   return (
-    <article role="listitem" className="group relative flex h-full min-w-0 items-center gap-3 rounded-2xl border border-line bg-surface p-3.5 transition-[transform,border-color,box-shadow] duration-200 focus-within:border-accent hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-e2">
+    <div role="listitem" className="h-full min-w-0"><article className="group relative flex h-full min-w-0 items-center gap-3 rounded-2xl border border-line bg-surface p-3.5 transition-[transform,border-color,box-shadow] duration-200 focus-within:border-accent hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-e2">
       <div aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full border border-line bg-raised font-sans text-base font-semibold text-muted">{initials(p.name)}</div>
       <div className="min-w-0 flex-1">
         <h3 className="font-sans text-base font-semibold leading-tight text-ink">
@@ -99,7 +99,7 @@ const PersonCard = memo(function PersonCard({ p }: { p: PersonStub }) {
           {years && <span className="tabular-nums text-faint">{years}</span>}
         </div>
       </div>
-    </article>
+    </article></div>
   );
 });
 

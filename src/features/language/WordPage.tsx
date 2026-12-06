@@ -7,10 +7,10 @@ import { BOOK_TITLES, fold, to, verseBook, verseLabel } from "@/lib/refs";
 import { Empty, ErrorState, Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { VerseRef } from "@/components/RichText";
 import { BookmarkButton } from "@/components/BookmarkButton";
-import { hasDevanagari } from "@/features/search/deva";
+import { hasDevanagari, spellingsOf } from "@/features/search/deva";
 import { cn } from "@/lib/cn";
 import type { DictEntry, DictIndex, DictWordFile } from "@/lib/types";
-import { BOOK_BG, BOOK_TEXT, Gloss, hasEntries, letterName, readQuery, ROMAN_INITIALS, shardOf, squash } from "./shared";
+import { BOOK_BG, BOOK_TEXT, Gloss, hasEntries, letterName, readQuery, ROMAN_INITIALS, shardOfTyped, squash } from "./shared";
 
 const BOOK_ORDER = ["BG", "SB", "CC", "ISO", "NOI"];
 /* An entry of the index (src/lib/types.ts DictEntry) comes in one of two shapes, and the page reads both:
@@ -86,7 +86,7 @@ export default function WordPage() {
   const query = useMemo(() => readQuery(raw), [raw]);
   // the headwords are in Unicode NFC; an address typed or pasted in decomposed form (NFD) is looked up as the same word
   const word = (query.transliterated ? query.text : raw).normalize("NFC");
-  const letter = shardOf(word);
+  const letter = shardOfTyped(word);                                 // "Brindavan" is looked up under V, as vṛndāvana
   // A word in Roman letters can begin with 21 letters; their files are asked for at once. For any other first sign
   // ("#", or f q w x z — an English word) the table of letters says whether there is a file: none is asked for in vain.
   const roman = ROMAN_INITIALS.includes(letter);
@@ -99,7 +99,10 @@ export default function WordPage() {
 
   // exact key first; then the same letters in small type ("Kṛṣṇa" selected in a translation → kṛṣṇa, "Rāma" → rāma);
   // then the most frequent entry that matches when diacritics are folded (so /dictionary/krsna works);
-  // then one that matches when hyphens and spaces are dropped as well (dharmaksetre → dharma-kṣetre)
+  // then one that matches when hyphens and spaces are dropped as well (dharmaksetre → dharma-kṣetre);
+  // then, for an everyday spelling of search's list, the word as the texts spell it ("Krishna" → kṛṣṇa, "shastra" →
+  // śāstra: what the selection toolbar sends for a word chosen in a letter). Only that list, never a looser key: a page
+  // opened at once must be the word meant, and "sheet" is not sīta.
   const hit = useMemo(() => {
     const d = shard.data as Record<string, DictEntry> | undefined;
     if (!d) return undefined;
@@ -110,6 +113,8 @@ export default function WordPage() {
     const f = fold(word); let best: string | undefined;
     for (const k in d) if (fold(k) === f && (!best || d[k].n > d[best].n)) best = k;
     if (!best) { const s = squash(word); if (s) for (const k in d) if (squash(k) === s && (!best || d[k].n > d[best].n)) best = k; }
+    const texts = best ? null : spellingsOf(word);
+    if (texts) { const s = squash(texts); if (s) for (const k in d) if (squash(k) === s && (!best || d[k].n > d[best].n)) best = k; }
     return best ? { w: best, e: d[best] } : undefined;
   }, [shard.data, word]);
 
@@ -224,6 +229,11 @@ export default function WordPage() {
       {asked && hasDevanagari(asked) && (
         <p role="status" data-translit className="-mt-4 mb-6 text-xs text-muted">
           <span lang="sa" className="deva text-sm text-ink">{asked}</span> read as <b lang="sa-Latn" className="font-semibold text-ink">{w}</b> <span className="text-faint">— transliterated from Devanagari</span>
+        </p>
+      )}
+      {asked && !hasDevanagari(asked) && squash(asked) !== squash(w) && (
+        <p role="status" data-also className="-mt-4 mb-6 text-xs text-muted">
+          “<span className="text-ink">{asked}</span>” is written <b lang="sa-Latn" className="font-semibold text-ink">{w}</b> in the texts <span className="text-faint">— an everyday spelling</span>
         </p>
       )}
 

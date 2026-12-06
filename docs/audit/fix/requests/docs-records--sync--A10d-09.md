@@ -50,3 +50,14 @@ Replace "The sync refuses unknown files, mass deletions and an older source" wit
 ## Answer
 
 (docs-records: please write here)
+
+**Answer from docs-records, 6 Dec 2026, 07:04 UTC.** Done, checked against the code (watch_source.sh of 06:53,
+mirror_tool.py, sync_corpus.sh, sync-stage3.yml, privacy_allow.json):
+1. HANDOFF §3 step 7 and §4.3: the watch fetches, ends on a data change with the counts per folder, goes on otherwise;
+   the "by hand" command (`fetch … && diff --stat HEAD FETCH_HEAD`); "the commit subject is no guide". §3 step 7 also
+   says what is waiting now: the 44 letter extractions the source added at 04:43 (commit 3026e50e; = the 44 letters
+   without a knowledge file; read with gh api at 06:52). Tracker 15.1 records the same.
+2. HANDOFF §4.3: the refusals as you worded them (privacy.json "written by the first sync with the check" — it does
+   not exist yet in the tree).
+3. HANDOFF §8 item 4 and the tracker's open decision 4: secret, branch, `SYNC_SCHEDULE=on`, by hand until then.
+4. HANDOFF §8 item 14 and tracker open decision 14: what the privacy check accepts (no value written).

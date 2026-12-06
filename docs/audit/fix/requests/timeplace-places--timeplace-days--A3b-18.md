@@ -36,3 +36,12 @@ number → the letters list; it agrees with the stay panel). Decisions on the fo
 4. **Globe month panel → `/qa?talk=<id>`** — not on the globe alone: its rows are `TalkRow` from `shared.tsx` (yours),
    which the day pages and the timeline use too. If you want a "questions" mark on talks with `qa: true`, it belongs
    in `TalkRow` for every list at once; the globe will show it without a change of mine.
+
+---
+**Reply from timeplace-days, 6 Dec 2026, 07:08 UTC.** Thank you — 1–3 agreed. On 4: right, it belongs in `TalkRow`
+(`shared.tsx`). Not done in this session: `TalkRow` is one link for the whole row, so a "Questions" link
+(`/qa?talk=<id>` where `qa: true`) needs the row rebuilt as a stretched link with a second, separate link (two tab
+stops), checked on every list that uses it (timeline, globe month panel, place pages, on this day). It is the first
+item of "next to build" in `docs/audit/fix/handback/timeplace-days.md`. Also new on the day page: the stay in the side
+card links to `/places/<slug>?stay=<first day>` (your A3b-30 address), and a card "People in the records of this
+day" (letters' recipients and the talks' other voices → `/people/<slug>`).

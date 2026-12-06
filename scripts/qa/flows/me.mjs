@@ -85,10 +85,11 @@ export default [
     async run(t) {
       const { page } = t; const letter = t.need("letter");
       await t.go(`/letters/${letter.id}`, { wait: "main h1" });
-      const title = await until(async () => { const b = page.locator('main button[aria-label^="Bookmark: "]').first(); return (await b.count()) ? (await b.getAttribute("aria-label")).slice("Bookmark: ".length) : null; }, "a Save (bookmark) button");
+      // the button's name begins with the word it shows: "Save: <title>", once saved "Saved: <title>" (finding A9b-12)
+      const title = await until(async () => { const b = page.locator('main button[aria-pressed][aria-label^="Save: "]').first(); return (await b.count()) ? (await b.getAttribute("aria-label")).slice("Save: ".length) : null; }, "a Save (bookmark) button");
       t.step("Save");
-      await page.getByRole("button", { name: `Bookmark: ${title}` }).click();
-      const saved = page.getByRole("button", { name: `Remove bookmark: ${title}` });
+      await page.getByRole("button", { name: `Save: ${title}`, exact: true }).click();
+      const saved = page.getByRole("button", { name: `Saved: ${title}`, exact: true });
       await saved.waitFor();
       t.expect((await saved.getAttribute("aria-pressed")) === "true", "the button pressed", await saved.getAttribute("aria-pressed"), "src/components/BookmarkButton.tsx");
       t.step("Add a note");
@@ -119,25 +120,34 @@ export default [
       await cont.first().click();
       await page.waitForURL(`**/letters/${letter.id}`);
       t.step("the letter is no longer saved");
-      await page.getByRole("button", { name: `Bookmark: ${title}` }).waitFor();
+      await page.getByRole("button", { name: `Save: ${title}`, exact: true }).waitFor();
     },
   },
   {
-    id: "8.5-highlight", rows: ["8.5"], title: "Highlight a passage: painted, kept after a reload, found and deleted on My highlights", desktop: true,
+    // on a phone (--mobile) the same flow by touch: the paragraph is selected as a long press and its handles leave it
+    // (the toolbar reads the selection itself on a touch screen — SelectionToolbar.tsx), and every control is tapped
+    id: "8.5-highlight", rows: ["8.5"], title: "Highlight a passage: painted, kept after a reload, found and deleted on My highlights (mouse or touch)",
     async run(t) {
       const { page } = t; const letter = t.need("letter");
+      const press = (loc) => (t.mobile ? loc.tap() : loc.click());
       await t.go(`/letters/${letter.id}`, { wait: "main h1" });
       const para = page.locator("main p").filter({ hasText: /\w{4,}(\s+\w+){12,}/ }).first();
       await para.waitFor({ timeout: 10_000 });
-      t.step("select a paragraph (triple click)");
-      await para.click({ clickCount: 3 });
+      if (t.mobile) {
+        t.step("select a paragraph (as a long press and the selection handles do)");
+        await para.scrollIntoViewIfNeeded();
+        await para.evaluate((p) => { const r = document.createRange(); r.selectNodeContents(p); const s = getSelection(); s.removeAllRanges(); s.addRange(r); });
+      } else {
+        t.step("select a paragraph (triple click)");
+        await para.click({ clickCount: 3 });
+      }
       const bar = page.getByRole("toolbar", { name: "Selected text" });
       await until(() => bar.evaluate((el) => getComputedStyle(el).visibility === "visible"), "the selection toolbar", { timeout: 5000 });
       const chosen = (await page.evaluate(() => String(window.getSelection()))).trim();
       // the first of the reader's inks, whatever it is called (store.ts HL_COLORS: Yellow, Green, Blue, Magenta)
       const ink = bar.getByRole("button", { name: /^Highlight in \S/ }).first();
-      t.step(await ink.getAttribute("aria-label") ?? "the first ink");
-      await ink.click();
+      t.step(`${t.mobile ? "tap" : "click"} ${await ink.getAttribute("aria-label") ?? "the first ink"}`);
+      await press(ink);
       const stored = await until(async () => { const h = await storage(page, "vani-highlights"); const list = h?.state?.items ?? h?.state?.highlights ?? []; return Array.isArray(list) && list.length ? list : null; }, "the highlight saved (vani-highlights)");
       const painted = () => page.evaluate(() => { let n = 0; if (globalThis.CSS?.highlights) for (const [k, v] of CSS.highlights) if (/^vani-hl-\d$/.test(k)) n += v.size; return n; });
       await until(async () => (await painted()) > 0, "the passage painted (CSS highlight)");
@@ -150,6 +160,7 @@ export default [
       const words = chosen.split(/\s+/).filter((w) => /^[A-Za-z]{6,}$/.test(w));
       const word = words[0] ?? chosen.split(/\s+/)[0];
       const box = page.getByPlaceholder("Search quotes, notes and sources…");
+      if (t.mobile) await box.tap();
       await box.fill(word);
       const del = page.getByRole("button", { name: "Delete this highlight" });
       await until(async () => (await del.count()) === 1, `the highlight found by “${word}”`);
@@ -158,7 +169,7 @@ export default [
       await box.fill("");
       await until(async () => (await del.count()) === 1, "the highlight listed again");
       t.step("Delete this highlight");
-      await del.click();
+      await press(del);
       await until(async () => (await del.count()) === 0, "the highlight gone from the list");
       // removed from the device at once (Undo puts it back; the deletion itself is kept apart, as a tombstone for the sync)
       await until(async () => { const h = await storage(page, "vani-highlights"); const list = h?.state?.items ?? h?.state?.highlights ?? []; return !list.some((x) => !x.deleted && !x.del); }, `the highlight gone from the device (vani-highlights held ${stored.length} before; src/features/highlights/store.ts)`, { timeout: 6000 });

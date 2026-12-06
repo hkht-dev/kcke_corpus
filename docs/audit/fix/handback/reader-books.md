@@ -68,6 +68,16 @@ Received and answered (answer at the end of each file):
 - `src/features/home/Home.tsx` (home-journeys-network), `src/features/explore/ExploreHub.tsx` (explore):
   "Book chapters" reads `manifest.prose?.chapters ?? counts.bookChapters` (three expressions).
 
+## Done after 06:46 (checked on the 07:02 build of the real tree, which builds again)
+
+- A12-06 (shared-build's request): the nine files that end with the next chapter's heading — `tail` in proseText.ts,
+  the note in Prose.tsx; check_prose 0 failures, exactly the nine files.
+- A3b-17 (timeplace-places' request): reading-plan links on /books/<code>, /read/BG, /read/ISO/ISO, /read/NOI/NOI.
+- Quotation rule of Prose.tsx measures lines as they read (`unwiki`), as RichText does: 0 of 9,856 paragraphs change.
+- `check_dom.mjs` now reads the file's link code with the app's own reader (`unwiki`, line by line): its old
+  normalisation took a "]]" off the page text, which the page rightly shows once ("[Cc. Ādi 17.31]]" in SSR, the
+  closing bracket of an outer bracket — shared-text's rule); that was the one difference of the 06:51 run.
+
 ## Behaviour tests
 
 `scripts/qa/flows/audit-reader-books.mjs` (9 flows): audit-prose-text, audit-prose-place, audit-continue-reading,

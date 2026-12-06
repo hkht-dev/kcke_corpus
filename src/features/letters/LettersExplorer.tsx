@@ -217,6 +217,8 @@ export default function LettersExplorer() {
             {/* the key of the sparkle on the cards (kg feature, KnowledgeBadge): its figure is a count of that layer (review finding A5b-24) */}
             <span><Sparkles aria-hidden className="mr-1 inline size-3 align-[-2px] text-accent" /><span className="sr-only">The sparkle </span>with a number counts the key points in a letter's layer</span>
             {s4c.none > 0 && <span><span aria-hidden className="mr-1 inline-block size-2.5 rounded-full border border-danger align-[-1px]" />marks the {nf(s4c.none)} whose layer has not been extracted yet</span>}
+            {/* the same letters on the coverage page, which links back here (finding A6a-35) */}
+            {onlyNone && <Link to={`${s4To.collection("letters")}?st=waiting#list`} className="text-accent underline-offset-4 hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Their status on the coverage page</Link>}
           </>
         )}
       </div>

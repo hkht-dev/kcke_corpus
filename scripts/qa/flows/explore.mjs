@@ -41,7 +41,9 @@ export default [
     },
   },
   {
-    id: "7.2-heat", rows: ["7.2"], title: "Verse heat grid: hovering a cell names the verse and its citations; a click opens it", desktop: true,
+    // on a phone (--mobile) by touch: a finger has no hover, so the first tap names the verse under the grid, Next steps
+    // to the following verse, and “Open the verse” opens it (HeatPage.tsx `choose`)
+    id: "7.2-heat", rows: ["7.2"], title: "Verse heat grid: hovering (or, on a phone, tapping) a cell names the verse and its citations; it opens the verse",
     async run(t) {
       const { page } = t;
       const ch1 = t.index("public/index/verses/ch/BG_1.json");
@@ -51,6 +53,32 @@ export default [
       await canvas.scrollIntoViewIfNeeded();
       await page.waitForTimeout(300);
       const box = await canvas.boundingBox();
+      if (t.mobile) {
+        const second = ch1?.verses?.[1];
+        const chosen = page.getByRole("group", { name: "The verse of the chosen cell" });
+        const said = async () => ((await chosen.count()) ? (await chosen.innerText()).replace(/\s+/g, " ") : "");
+        t.step("tap the first cell of the grid");
+        await page.touchscreen.tap(box.x + 33, box.y + 5);
+        await chosen.waitFor({ timeout: 10_000 });
+        if (firstVerse) {
+          await until(async () => (await said()).includes(firstVerse.label), `the chosen verse named under the grid (${firstVerse.label})`, { timeout: 8000 }).catch(() => {});
+          const s = await said();
+          t.expect(s.includes(firstVerse.label) && /cited [\d,]+×|not cited/.test(s), `${firstVerse.label} and its citations under the grid`, s.slice(0, 120), "src/features/explore/HeatPage.tsx");
+        }
+        t.expect(/\/explore\/heat/.test(page.url()), "the first tap only chooses (the page stays)", page.url(), "src/features/explore/HeatPage.tsx");
+        if (second) {
+          t.step("tap Next");
+          await chosen.getByRole("button", { name: "Next" }).tap();
+          await until(async () => (await said()).includes(second.label), `the next verse named (${second.label})`, { timeout: 8000 });
+        }
+        const want = second ?? firstVerse;
+        t.step("tap “Open the verse”");
+        await chosen.getByRole("link", { name: "Open the verse" }).tap();
+        await page.waitForURL(/\/verse\//, { timeout: 10_000 });
+        if (want) t.expect(page.url().endsWith(`/verse/${want.id}`), `/verse/${want.id}`, page.url(), "src/features/explore/HeatPage.tsx");
+        await heading(page, (s) => !/heat/i.test(s), "the verse page");
+        return;
+      }
       t.step("hover the first cell of the grid");
       await page.mouse.move(box.x + 33, box.y + 5);
       const tip = page.getByRole("tooltip").filter({ hasText: "Cited elsewhere" });
@@ -131,12 +159,13 @@ export default [
     id: "7.5-hub", rows: ["7.5"], title: "Explore hub: the headline numbers are the index's; a year of the corpus pulse opens the timeline on that year",
     async run(t) {
       const { page } = t;
-      const c = t.index("public/index/manifest.json")?.counts, q = t.index("public/index/stats.json")?.quality;
+      const m = t.index("public/index/manifest.json"), c = m?.counts, q = t.index("public/index/stats.json")?.quality;
       t.expect(!!c, "index/manifest.json with its counts", "none", "scripts/build_index.py");
       const talks = (t.index("public/index/lectures.json") ?? []).filter((l) => !l.dupOf).length;
       t.expect(talks === c.lectures - (q?.duplicateRecordings ?? 0), `the talks of lectures.json (${nf(talks)}, each recording once) to be the manifest's ${nf(c.lectures)} less the ${nf(q?.duplicateRecordings ?? 0)} second files`, nf(c.lectures - (q?.duplicateRecordings ?? 0)), "scripts/build_index.py");
       await t.go("/explore", { wait: "main h1" });
-      const want = { Verses: c.verses, Talks: talks, Letters: c.letters, "Book chapters": c.bookChapters };
+      // book chapters: the chapters themselves (manifest prose.chapters), not every prose file (front matter included)
+      const want = { Verses: c.verses, Talks: talks, Letters: c.letters, "Book chapters": m.prose?.chapters ?? c.bookChapters };
       const got = await until(async () => {
         const tiles = await page.evaluate((labels) => Object.fromEntries([...document.querySelectorAll("main .label")].filter((l) => labels.includes(l.textContent.trim())).map((l) => [l.textContent.trim(), (l.parentElement?.parentElement?.querySelector(".font-display")?.textContent ?? "").trim()])), Object.keys(want));
         return Object.keys(want).every((k) => /\d/.test(tiles[k] ?? "")) ? tiles : null;
@@ -161,7 +190,7 @@ export default [
     id: "2.5-flows", rows: ["2.5"], title: "Citation flows: a canto's block opens the Bhāgavatam on that canto; Back returns to the diagram",
     async run(t) {
       const { page } = t;
-      await t.go("/explore/flows", { wait: "main h1" });
+      await t.go("/explore/flows?view=flows", { wait: "main h1" });      // the diagram: a phone opens the table (Matrix) unless the address asks
       const blocks = page.locator('main svg g[role="link"]');
       await until(async () => (await blocks.count()) > 3, "the blocks of the diagram (each a link)", { timeout: 20_000 });
       const labels = await blocks.evaluateAll((gs) => gs.map((g) => g.getAttribute("aria-label") ?? ""));
@@ -184,8 +213,44 @@ export default [
       t.expect(new RegExp(`(^|\\D)${canto}(\\D|$)`).test(said), `canto ${canto} chosen on the book page`, `“${said}”`, "src/features/reader/BookToc.tsx");
       t.step("Back");
       await page.goBack();
-      await page.waitForURL("**/explore/flows");
+      await page.waitForURL((u) => new URL(u).pathname === "/explore/flows");
       await until(async () => (await blocks.count()) > 3, "the diagram again after Back", { timeout: 20_000 });
+    },
+  },
+  {
+    // row 2.4: the graph and the list beside it hold the same connections (ConstellationPage.tsx); an item of the list
+    // re-centres the constellation — address, side panel and trail — and "Back to the previous centre" returns
+    id: "2.4-constellation", rows: ["2.4"], title: "Constellation: an item listed around a verse re-centres it (address, panel, trail); Back to the previous centre returns",
+    timeout: 120,
+    async run(t) {
+      const { page } = t; const v = t.need("verse");
+      const press = (loc) => (t.mobile ? loc.tap() : loc.click());
+      const side = page.locator('main aside[aria-label^="Connections of "]');
+      const centre = async () => ((await side.count()) ? (await side.getAttribute("aria-label")).replace(/^Connections of /, "") : "");
+      const home = `/constellation/verse/${encodeURIComponent(v.id)}`;
+      await t.go(home, { wait: "main h1" });
+      const items = side.locator("section[aria-label] li button");
+      await until(async () => (await items.count()) > 0, `the connections of ${v.id} listed beside the graph`, { timeout: 30_000 });
+      const first = await centre();
+      const pick = items.first();
+      const label = ((await pick.innerText()).split("\n")[0] ?? "").trim();
+      t.step(`choose “${label}” in the list`);
+      await pick.scrollIntoViewIfNeeded();
+      await press(pick);
+      await page.waitForURL((u) => /^\/constellation\/[a-z]+\/[^/]+$/.test(new URL(u).pathname) && new URL(u).pathname !== home, { timeout: 20_000 });
+      const kindNow = new URL(page.url()).pathname.split("/")[2];
+      const now = await until(async () => { const c = await centre(); return c && c !== first ? c : null; }, "the side panel to name the new centre", { timeout: 20_000 });
+      const key = (s) => fold(s).replace(/[^a-z0-9]+/g, " ").trim();
+      const head = (s) => key(s).split(" ").slice(0, 2).join(" ");
+      t.expect(key(now).includes(head(label)) || key(label).includes(head(now)), `the new centre to be “${label}”`, `“${now}” (${kindNow})`, "src/features/network/ConstellationPage.tsx");
+      await until(async () => (await side.locator("section[aria-label] li").count()) > 0 || /No connections are recorded/.test(await side.innerText()), `the connections of “${now}”`, { timeout: 30_000 });
+      const trail = page.getByRole("navigation", { name: "Where you have been" });
+      const crumbs = (await trail.innerText()).replace(/\s+/g, " ");
+      t.expect(key(crumbs).includes(head(first)), `the trail to keep ${first}`, crumbs.slice(0, 120), "src/features/network/ConstellationPage.tsx");
+      t.step("Back to the previous centre");
+      await press(trail.getByRole("button", { name: "Back to the previous centre" }));
+      await page.waitForURL((u) => new URL(u).pathname === home, { timeout: 20_000 });
+      await until(async () => (await centre()) === first, `the side panel to name ${first} again`, { timeout: 20_000 });
     },
   },
 ];

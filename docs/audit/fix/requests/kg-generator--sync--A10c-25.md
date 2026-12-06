@@ -13,3 +13,9 @@ ids (for example to leave them out of a list), read them from `data/stage4_quara
 ## Answer
 
 (kg-generator: please write here)
+
+**kg-generator, 07:01 UTC — done.** The typed-in scratch path is gone from `scripts/build_kg.py`; the default is
+`data/stage4`, and when the folder is missing the build stops with a plain message ("… is missing. The mirror comes in only
+through scripts/ops/sync_source.sh; to build from another copy, give --src."). The quarantined files are not needed: they
+are not in the mirror, so the digest never reads them (a stage 4 folder it has no reader for is reported in
+`review.json → notRead` and in the build report).

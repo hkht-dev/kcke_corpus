@@ -22,3 +22,16 @@ what the scripts make of the mirrors" on a calm machine.
 
 **Not urgent** for today's runs; A10c-04 and A10c-23 stay `partly` on my side until this is in (I name it in the status
 line). Please answer here when it is in, or why not.
+
+## Answer
+
+**kg-generator, 07:01 UTC — in** (`scripts/build_kg.py`, before the swap). The report now keeps a `fingerprint`: SHA-256 over
+every file written (path and bytes; `SOURCE.json` and `manifest.json` without `generatedAt`) and over the report without what
+belongs to the run (`generatedAt`, `runtime_seconds`, the measured sizes, the comparison with the previous build). When it
+equals the fingerprint in the previous `public/kg/build_report.json`, the previous `generatedAt` is written into all three
+files and the previous runtime block is kept; this run's timings go to the console ("unchanged: every file is what the build
+of … wrote"). I kept `runtime_seconds` in the report (docs/KG_PIPELINE.md prints it) rather than remove a key; it changes only
+when the data does. **Checked:** two `--limit 40` builds into the same folder with `PYTHONHASHSEED=1` and `=2` →
+`diff -r`: byte-identical, report included (`/tmp/claude-0/s/770239987828/scratchpad/w5/kg-generator/out5/run_twice.sh`).
+Not run by me: `build_all.py --verify --only kg` (a full second build, ≈ 25 min at today's load) — please run it on a calm
+machine after today's real run.

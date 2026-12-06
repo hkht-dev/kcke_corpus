@@ -508,6 +508,7 @@ function Ego({ kind, id, landing }: { kind: Kind; id: string; landing: boolean }
   return (
     <Page wide>
       <PageHeader eyebrow="Explore" title="Constellation" lede={LEDE}
+        crumbs={[{ label: "Explore", to: to.explore() }, landing ? { label: "Constellation" } : { label: "Constellation", to: toConstellation() }, ...(landing ? [] : [{ label: title }])]}
         actions={<>
           <button type="button" onClick={surprise} className="btn max-sm:h-11"><Shuffle className="size-4" />Surprise me</button>
           <Link to={toPeopleNetwork()} className="btn max-sm:h-11" title="The people as a network: who spoke in the same talks"><Waypoints className="size-4" aria-hidden />Network</Link>

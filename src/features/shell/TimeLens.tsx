@@ -14,9 +14,10 @@ import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerE
 import { createPortal } from "react-dom";
 import { useQuery } from "@tanstack/react-query";
 import { create } from "zustand";
-import { CalendarRange, X } from "lucide-react";
+import { CalendarRange, MapPin, X } from "lucide-react";
 import { inLens, useTimeLens } from "@/lib/store";
-import { getJSON, indexUrl, useLectures, useManifest, useStats } from "@/lib/data";
+import { getJSON, indexUrl, useJourney, useLectures, useManifest, usePlaces, useStats } from "@/lib/data";
+import { fold } from "@/lib/refs";
 import type { Days } from "@/lib/types";
 import { nf, useBackCloses } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -248,6 +249,47 @@ const Bars = memo(function Bars({ bins, width, yMax }: { bins: Bin[]; width: num
 /* ------------------------------------------------------------------ a date field */
 /** A day typed or picked. The value on screen follows `value` except while the reader is in the field, so a half-typed
  *  date is never overwritten; a complete date is handed on at once, and leaving the field shows what was taken. */
+/** The stays of the journey index (index/journey.json, in order), named by place (index/places.json): a few letters of
+ *  the place or a year narrow the list; choosing one sets the period to its days. Fetched when the list is first opened. */
+function StayList({ onChoose }: { onChoose: (from: string, to: string) => void }) {
+  const journey = useJourney(), places = usePlaces();
+  const [q, setQ] = useState("");
+  const stays = useMemo(() => {
+    const names = new Map((places.data ?? []).map((p) => [p.slug, p.name] as const));
+    return (journey.data ?? []).filter((s) => s.from <= LAST_DAY).map((s, i) => {
+      const to = s.to > LAST_DAY ? LAST_DAY : s.to, name = names.get(s.place) ?? s.place, label = lensLabel(s.from, to);
+      return { i, from: s.from, to, name, label, hay: fold(`${name} ${label} ${s.from.slice(0, 4)} ${to.slice(0, 4)}`) };
+    });
+  }, [journey.data, places.data]);
+  const tokens = fold(q).split(/\s+/).filter(Boolean);
+  const hits = tokens.length ? stays.filter((s) => tokens.every((t) => s.hay.includes(t))) : stays;
+  return (
+    <div className="mt-1.5">
+      <input type="search" value={q} onChange={(e) => setQ(e.target.value)} autoFocus spellCheck={false} placeholder="Place or year, e.g. Los Angeles 1970"
+        aria-label="Find a stay by place or year" className="input h-9 w-full text-sm" />
+      {journey.isError ? <p role="status" className="mt-1.5 text-sm text-muted">The stays could not be loaded.</p>
+        : !journey.data ? <p role="status" className="mt-1.5 text-sm text-muted">Loading the stays…</p>
+        : (
+          <>
+            <p role="status" className="sr-only">{hits.length === 1 ? "1 stay" : `${nf(hits.length)} stays`}</p>
+            <ul aria-label="Stays, in order" className="scrollbar-thin mt-1.5 max-h-48 overflow-y-auto overscroll-contain rounded-lg border border-line">
+              {hits.map((s) => (
+                <li key={s.i}>
+                  <button type="button" onClick={() => onChoose(s.from, s.to)}
+                    className={cn("flex min-h-9 w-full items-center justify-between gap-3 px-3 py-1 text-left text-sm transition-colors hover:bg-[var(--hover)] focus-visible:bg-[var(--hover)]", TOUCH_H)}>
+                    <span className="min-w-0 truncate text-ink">{s.name}</span>
+                    <span className="shrink-0 text-xs tabular-nums text-muted">{s.label}</span>
+                  </button>
+                </li>
+              ))}
+              {!hits.length && <li className="px-3 py-2 text-sm text-muted">No stay matches “{q.trim()}”.</li>}
+            </ul>
+          </>
+        )}
+    </div>
+  );
+}
+
 function DateField({ label, value, onCommit }: { label: string; value: string; onCommit: (iso: string) => void }) {
   const ref = useRef<HTMLInputElement>(null);
   const [text, setText] = useState(value);
@@ -296,6 +338,7 @@ function LensPopover({ anchor, onClose }: { anchor: RefObject<HTMLElement | null
   const choose = useCallback((r: Range) => setChoice((c) => (c.dirty && !c.exact && sameRange(c.sel, r) ? c : { sel: r, exact: null, dirty: true })), []);
   const [monthMode, setMonthMode] = useState(() => !yearAligned(lensToRange(from, to)));
   const [spanFrom, setSpanFrom] = useState<number | null>(null);
+  const [staysOpen, setStaysOpen] = useState(false);
   const [hover, setHover] = useState<Range | null>(null);
   const [dragging, setDragging] = useState(false);
   const titleId = useId();
@@ -456,14 +499,18 @@ function LensPopover({ anchor, onClose }: { anchor: RefObject<HTMLElement | null
     }
     setMonthMode(false);
   };
-  const setDate = (edge: "from" | "to", iso: string) => {
-    const v = iso < FIRST_DAY ? FIRST_DAY : iso > LAST_DAY ? LAST_DAY : iso;
-    let f = edge === "from" ? v : period?.from ?? FIRST_DAY, t = edge === "to" ? v : period?.to ?? LAST_DAY;
-    if (f > t) { if (edge === "from") t = f; else f = t; }
+  /** A period given by its days (typed dates, a stay): whole months are kept as months, any other span to the day. */
+  const chooseDays = (f: string, t: string) => {
     const whole = wholeMonths({ from: f, to: t });
     setChoice({ sel: whole ?? lensToRange(f, t), exact: whole ? null : { from: f, to: t }, dirty: true });
     if (whole && !yearAligned(whole)) setMonthMode(true);
     setSpanFrom(null);
+  };
+  const setDate = (edge: "from" | "to", iso: string) => {
+    const v = iso < FIRST_DAY ? FIRST_DAY : iso > LAST_DAY ? LAST_DAY : iso;
+    let f = edge === "from" ? v : period?.from ?? FIRST_DAY, t = edge === "to" ? v : period?.to ?? LAST_DAY;
+    if (f > t) { if (edge === "from") t = f; else f = t; }
+    chooseDays(f, t);
   };
   const toggleMonths = () => {
     if (monthMode && !exact) setSel(([a, b]) => [Math.floor(a / 12) * 12, Math.ceil(b / 12) * 12]);   // back to whole years: widen, never drop a month
@@ -654,6 +701,14 @@ function LensPopover({ anchor, onClose }: { anchor: RefObject<HTMLElement | null
       <div role="group" aria-label="Exact dates" className="mt-3 flex gap-3">
         <DateField label="From" value={period?.from ?? FIRST_DAY} onCommit={(v) => setDate("from", v)} />
         <DateField label="To" value={period?.to ?? LAST_DAY} onCommit={(v) => setDate("to", v)} />
+      </div>
+      {/* the stays of the journey as ready-made periods: a place and its days */}
+      <div className="mt-2">
+        <button type="button" aria-expanded={staysOpen} onClick={() => setStaysOpen((o) => !o)}
+          className={cn("inline-flex items-center gap-1.5 text-sm text-accent underline-offset-4 hover:underline", TOUCH_H)}>
+          <MapPin aria-hidden className="size-3.5" />{staysOpen ? "Hide the stays" : "Choose a stay: place and dates"}
+        </button>
+        {staysOpen && <StayList onChoose={(f, t) => { chooseDays(f, t); setStaysOpen(false); }} />}
       </div>
 
       {/* presets: one row (sideways on a phone) */}

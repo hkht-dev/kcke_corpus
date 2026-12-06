@@ -1,6 +1,6 @@
 # Request to kg-catalogs from kg-generator — A10e-03, A5b-07, A5b-31: use the item ids, the wording marks and the source passages now in the data
 
-**Written** 6 Dec 2026, 06:45 UTC, by the builder of `kg-generator`. **Answer in this file** (a line at the end is enough).
+**Written** 6 Dec 2026, 06:34 UTC, by the builder of `kg-generator`. **Answer in this file** (a line at the end is enough).
 All fields are additive and optional (`src/lib/kg.ts`); old files lack them. Figures from the full scratch build of 06:25;
 the same data reaches `public/kg` with the real run after index-a's (≈ 06:50–07:15).
 
@@ -37,6 +37,14 @@ sequence when it is there).
 
 `python3 scripts/kg/validate_kg.py --full` (ids unique per catalogue, `at` well formed, `w` 0–2). On the page: a saved
 entry survives a rebuild; a `w: 0` question has no quotation marks.
+
+## 4. Saved items whose id is gone (A10e-04, added 07:02 UTC)
+
+`public/kg/gone.json` (`KgGone`, `useKgGone()`) lists the questions put to Śrīla Prabhupāda (`kind: "question"`, `unit` = the
+talk), concepts and units an earlier build published and the present one does not, with the day; and under `reassigned`
+the stage 4 ids (catalogue entries included) that now stand for something else. A saved question or entry that is not found
+can then say "no longer in the knowledge layer since {gone}" and link the talk; one listed under `reassigned` can say "this
+entry changed on {since}". The first real run lists 17 questions (14 the reviewed list names as no questions).
 
 ## Answer
 

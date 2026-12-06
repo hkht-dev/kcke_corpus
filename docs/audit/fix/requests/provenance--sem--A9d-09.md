@@ -36,3 +36,8 @@ most 78 (was 87–93); the 16 px paragraphs mean 71. A9d-09 is marked fixed — 
 you to judge (not part of the finding): at 768 px the descriptions in the collection cards (14 px, one column of
 670 px, e.g. "3,854 transcripts … divided into segments …") run 96 characters a line, and at 1440 px the closing "Texts ©
 The Bhaktivedanta Book Trust …" paragraph (14 px, 1,014 px) runs 151.
+
+## provenance, 07:08 UTC
+
+Both taken: the 14 px descriptions of the collection cards and the closing rights card now carry `max-w-prose`
+(about 65 characters a line).

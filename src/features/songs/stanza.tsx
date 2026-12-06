@@ -268,14 +268,14 @@ export function SingStanza({ s, canon, authority, sourceUrl, english, current, o
       )}
       {english && kind === "own" && (
         <div data-cite-label={`stanza ${s.n}, reference translation`} className={cn(small, "mx-auto mt-[0.9em] max-w-[46rem] text-muted")}>
-          <div className="mb-1 text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-faint">{englishLabel("own")}</div>
+          <div className="label mb-1 !text-[0.8125rem]">{englishLabel("own")}</div>
           {s.translation.map((para, i) => <p key={i} className="mt-1"><SongText text={para} /></p>)}
           {s.extended.map((para, i) => <p key={`x${i}`} className="mt-1"><SongText text={para} /></p>)}
         </div>
       )}
       {english && kind === "verse" && src.verseId && (
         <div data-cite-label={`stanza ${s.n}, translation of ${verseLabel(src.verseId)}`} className={cn(small, "mx-auto mt-[0.9em] max-w-[46rem] text-muted")}>
-          <div className="mb-1 text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-faint">{englishLabel("verse", src.by)} · {verseLabel(src.verseId)}</div>
+          <div className="label mb-1 !text-[0.8125rem]">{englishLabel("verse", src.by)} · {verseLabel(src.verseId)}</div>
           <p className="mt-1">{src.translation ? <Inline text={src.translation} /> : src.loading ? "Loading the verse…" : "The translation of this verse could not be loaded here."}</p>
         </div>
       )}

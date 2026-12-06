@@ -242,7 +242,7 @@ export const SegmentView = memo(function SegmentView({ seg, turns, refs, voices,
     <section id={anchor} data-seg={n} aria-label={`Segment ${n}`}
       className={cn("-mx-3 scroll-mt-32 rounded-3xl px-3 pb-2 transition-[background-color,box-shadow] duration-700 sm:-mx-5 sm:px-5", flash ? "bg-accent-soft/70 shadow-[0_0_0_1px_var(--accent)]" : "bg-transparent")}>
       <header data-nofind className="group flex flex-wrap items-center gap-x-3 gap-y-1 pb-3 pt-7 font-sans">
-        <button type="button" onClick={copy} aria-label={`Copy link to segment ${n}`} title="Copy link to this segment"
+        <button type="button" onClick={copy} aria-label={`${copied ? "Copied" : anchor}: copy link to segment ${n}`} title="Copy link to this segment"
           className="flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-semibold tabular-nums tracking-wider text-muted hover:border-accent hover:text-accent max-sm:min-h-11 max-sm:px-3">
           {copied ? <Check className="size-3" /> : <Link2 className="size-3" />}{copied ? "Copied" : anchor}
         </button>

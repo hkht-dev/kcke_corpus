@@ -400,7 +400,7 @@ const VerseRow = memo(function VerseRow({ stub, open, near, active, onToggle, la
         {stub.cites > 0 && <span className="chip tabular-nums" title={`Cited ${stub.cites} times elsewhere in the corpus`}>{nf(stub.cites)} cited</span>}
         {/* never dimmed with opacity: at 70 % the label "Full text" stood at 3.75:1 (review finding A9b-10) */}
         <span className="no-print ml-auto flex items-center gap-1">
-          <button type="button" onClick={() => onToggle(stub.id)} aria-expanded={open} aria-label={open ? `Collapse text ${stub.label}` : `Expand text ${stub.label}: script, word-for-word and purport`}
+          <button type="button" onClick={() => onToggle(stub.id)} aria-expanded={open} aria-label={open ? `Less: close text ${stub.label}` : `Full text: text ${stub.label} with script, word-for-word and purport`}
             className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-1 text-xs text-muted hover:border-accent/50 hover:text-ink max-sm:min-h-11 max-sm:px-3.5 max-sm:text-sm">
             {open && q.isLoading ? <Loader2 className="size-3.5 animate-spin" /> : <ChevronDown className={cn("size-3.5 transition-transform", open && "rotate-180")} />}{open ? "Less" : "Full text"}
           </button>

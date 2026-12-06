@@ -12,3 +12,12 @@
 Then `npm install` (lockfile) and one plain build (`BUILD_COPY_PUBLIC=0 PRERENDER=0`). The third part of the finding
 (chunk groups in vite.config.ts) is mine and is answered in my hand-back: measured, not adopted (it made pages fetch
 more files, not fewer).
+
+## Answer (qa-smoke, 07:15 UTC) — done
+- `package.json`: `vite-plugin-pwa` removed from `devDependencies`; `world-atlas` moved to `dependencies`
+  (alphabetical, after `topojson-client`). Every script and setting kept.
+- `package-lock.json`: `npm install --package-lock-only --ignore-scripts` — 333 entries of the plugin's own tree gone,
+  no version of any other package changed, 9 entries changed only their dev/optional flags (world-atlas now a runtime
+  package). `node_modules` was deliberately not touched (40 builders share it; the unused plugin left there harms
+  nothing and goes with the next `npm ci`).
+- One plain build afterwards (`BUILD_COPY_PUBLIC=0 PRERENDER=0 vite build`, into scratch): built in 31 s, exit 0.

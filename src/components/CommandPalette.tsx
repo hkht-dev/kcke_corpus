@@ -418,9 +418,11 @@ interface LiveHits {
   total: number;
   /** false while the record table, which says what a result is, has not arrived: no number is promised then */
   exact: boolean;
+  /** the words are nowhere in the texts, in any year */
+  none: boolean;
   status: "idle" | "loading" | "ready" | "missing";
 }
-const NO_HITS: LiveHits = { q: "", docs: [], total: 0, exact: false, status: "idle" };
+const NO_HITS: LiveHits = { q: "", docs: [], total: 0, exact: false, none: false, status: "idle" };
 /**
  * Debounced top-N full-text hits, found and counted as the search page finds and counts them (review findings A4a-07,
  * A4a-22): the same word search ("Krishna" also as the texts spell it, krsna), one row and one count per talk, inside
@@ -446,14 +448,14 @@ function useLiveHits(q: string, fallback: string | null, enabled: boolean, from:
         const listed = asListed(res, kinds, period);
         const hits = kinds ? bestOfEachKind(listed, kinds) : listed;
         const docs = exactTitleFirst(await Promise.all(hits.slice(0, n).map((h) => h.data())), q);
-        if (id === run.current) setState({ q, docs, total: kinds ? resultCount(listed, kinds) : 0, exact: !!kinds, status: "ready" });
+        if (id === run.current) setState({ q, docs, total: kinds ? resultCount(listed, kinds) : 0, exact: !!kinds, none: !res.length, status: "ready" });
         if (!kinds) {
           loadKindIndex().then((k) => {
             if (id === run.current) setState((s) => ({ ...s, total: resultCount(asListed(res, k, period), k), exact: true }));
           }).catch(() => {});
         }
       } catch (e) {
-        if (id === run.current) setState({ q, docs: [], total: 0, exact: false, status: e instanceof SearchIndexMissing ? "missing" : "ready" });
+        if (id === run.current) setState({ q, docs: [], total: 0, exact: false, none: false, status: e instanceof SearchIndexMissing ? "missing" : "ready" });
       }
     }, 140);
     return () => clearTimeout(t);
@@ -498,6 +500,7 @@ function PaletteDialog() {
   useBackCloses(open, () => setOpen(false));          // on a phone, Back closes the palette instead of leaving the page (A13-04)
   const { theme, setTheme, readingScale } = usePrefs();
   const lensFrom = useTimeLens((s) => s.from), lensTo = useTimeLens((s) => s.to);
+  const lensOn = !!(lensFrom || lensTo);
   const admin = useAccess((s) => s.isAdmin) && accessRequired;
   const navigate = useNavigate();
   const phone = usePhone();
@@ -554,7 +557,7 @@ function PaletteDialog() {
 
   const zen = open && document.documentElement.classList.contains("zen");
   const cmds = useMemo(() => {
-    const pct = `Now ${Math.round(readingScale * 100)}%`, lensOn = !!(lensFrom || lensTo);
+    const pct = `Now ${Math.round(readingScale * 100)}%`;
     const size = ["font size", "text size", "reading size"];
     const list: Cmd[] = [];
     if (canRun) list.push({ id: "do:random", label: "Surprise me", sub: "Open a talk, a letter or a verse at random", Icon: Dices, also: ["random", "something at random", "open something at random", "lucky", "shuffle"], hint: "r" });
@@ -567,7 +570,7 @@ function PaletteDialog() {
     for (const th of THEMES) list.push({ id: `theme:${th.theme}`, label: `${th.label} theme`, Icon: th.Icon, also: [th.label, `${th.label} mode`, "theme", "appearance", "colours", "colors", ...th.also], on: th.theme === theme });
     list.push({ id: "help:shortcuts", label: "Keyboard shortcuts", Icon: Keyboard, also: ["shortcuts", "keys", "hotkeys", "help"], hint: "?" });
     return list.map((c) => ({ c, n: [c.label, ...c.also].map(nameOf) }));
-  }, [readingScale, lensFrom, lensTo, zen, theme]);
+  }, [readingScale, lensOn, lensFrom, lensTo, zen, theme]);
 
   const jump = useMemo<Entry | null>(() => {
     const r = resolveRef(parseRef(query), refs.data);
@@ -646,7 +649,11 @@ function PaletteDialog() {
 
   const showHits = query.length >= 2 && live.docs.length > 0;
   const searching = query.length >= 2 && live.status === "loading";
-  const showAll = query.length >= 2 && live.status !== "missing";
+  // "See all results" stays while the text search could not be loaded (the search page tries again, and says so if it
+  // cannot); it goes only when the words are nowhere in the texts — then the meaning search is the next row
+  const showAll = query.length >= 2 && !(live.status === "ready" && live.q === query && live.none);
+  // the words are in the texts, but only in talks and letters outside the time lens
+  const lensHidesAll = lensOn && query.length >= 2 && live.status === "ready" && live.q === query && !live.none && !live.docs.length;
   const nothing = !!query && !jump && !found?.strong.length && !found?.weak.length && !found?.related.length && !found?.concepts && !showHits && !searching && !journeysPending;
   const elsewhere = query.length >= 3 && !jump;
   // the number the search page will show, or none: never a count of Pagefind's records (A4a-07)
@@ -700,7 +707,9 @@ function PaletteDialog() {
               {live.status === "missing"
                 // on the site this is a dropped connection or an expired pass, never a missing build (A4a-09)
                 ? <>No match in names or sections. <span className="text-faint">The text search could not be loaded just now.{import.meta.env.DEV && " Development: the index is built with npm run search-index."}</span></>
-                : <>Nothing found for “{query}”.</>}
+                : lensHidesAll
+                  ? <>Nothing for “{query}” in the time lens {lensLabel(lensFrom, lensTo, true)}.</>
+                  : <>Nothing found for “{query}”.</>}
             </p>
           )}
         </div>
@@ -726,12 +735,19 @@ function PaletteDialog() {
         {found && found.related.length > 0 && <Group heading="Related sections">{found.related.map(pageRow)}</Group>}
 
         {(showAll || showHits) && (
-          <Group heading={<span className="flex items-baseline justify-between gap-3"><span className="label">In the texts</span>{showHits && counted && <span className="text-xs tabular-nums text-faint">{plural(live.total, "result", "results")}{(lensFrom || lensTo) && ` · time lens ${lensLabel(lensFrom, lensTo, true)}`}</span>}</span>}>
+          <Group heading={<span className="flex items-baseline justify-between gap-3"><span className="label">In the texts</span>{showHits && counted && <span className="text-xs tabular-nums text-faint">{plural(live.total, "result", "results")}{lensOn && ` · time lens ${lensLabel(lensFrom, lensTo, true)}`}</span>}</span>}>
             {showAll && (
               <Command.Item value={`all:${query}`} onSelect={() => go({ label: `Search “${typed}”`, sub: "Full-text search", href: to.search(typed), icon: "search" })} className={cn(ITEM, "items-center")}>
                 <IconBox><TextSearch className="size-4" /></IconBox>
                 <span className="min-w-0 flex-1 truncate">{counted ? (live.total === 1 ? "See the one result for " : `See all ${nf(live.total)} results for `) : "See all results for "}<b className="font-semibold text-ink">“{query}”</b>{plan.transliterated && <span className="text-faint"> · from Devanagari</span>}</span>
                 <CornerDownLeft className="size-3.5 shrink-0 text-faint" aria-hidden />
+              </Command.Item>
+            )}
+            {lensHidesAll && (
+              // the palette stays open: the same words, all years
+              <Command.Item value="lens:clear:texts" onSelect={() => useTimeLens.getState().clearLens()} className={cn(ITEM, "items-center")}>
+                <IconBox><CalendarX className="size-4" /></IconBox>
+                <span className="min-w-0 flex-1 truncate">Clear the time lens <span className="text-faint">· found in talks and letters of other years</span></span>
               </Command.Item>
             )}
             {showHits && live.docs.map((d, i) => {

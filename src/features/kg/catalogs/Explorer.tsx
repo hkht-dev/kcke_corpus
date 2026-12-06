@@ -106,6 +106,14 @@ export function SurpriseButton({ ex, className, compact }: { ex: Explorer; class
 function DomainRail({ ex }: { ex: Explorer }) {
   const [open, setOpen] = useState(false);
   const shards = useMemo(() => [...(ex.index?.shards ?? [])].sort((a, b) => b.n - a.n), [ex.index]);
+  // on a phone the row scrolls sideways: the chosen domain is brought into it (A13-14: it stood 1,558 px to the right)
+  const row = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const r = row.current; const el = r?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!r || !el || r.scrollWidth <= r.clientWidth) return;
+    const a = r.getBoundingClientRect(), b = el.getBoundingClientRect();
+    r.scrollLeft += b.left - a.left - (a.width - b.width) / 2;
+  }, [ex.shard, shards.length]);
   if (!ex.index || shards.length === 0) return null;
   const keep = new URLSearchParams(ex.sp); keep.delete("pick");
   const qs = keep.toString() ? `?${keep}` : "";
@@ -126,7 +134,7 @@ function DomainRail({ ex }: { ex: Explorer }) {
   const fig = (active: boolean, n: number) => <> <span className={cn("tabular-nums", !active && "text-faint")}>{nf(n)}</span></>;
   return (
     <nav aria-label="Domains" className="mb-4">
-      <div className={cn("flex gap-1.5 pb-1", open ? "flex-wrap" : "overflow-x-auto scrollbar-thin sm:flex-wrap sm:overflow-visible")}>
+      <div ref={row} className={cn("flex gap-1.5 pb-1", open ? "flex-wrap" : "overflow-x-auto scrollbar-thin sm:flex-wrap sm:overflow-visible")}>
         <Link to={`${kgTo.catalog(ex.name)}${qs}`} aria-current={!ex.shard ? "page" : undefined} className={chip(!ex.shard)}>All domains{allFigure != null && fig(!ex.shard, allFigure)}</Link>
         {shown.map((s) => {
           const n = figure(s.key);

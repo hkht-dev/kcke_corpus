@@ -28,7 +28,7 @@
 #                QA server) are those of the released commit, run against this repository's data folders — scripts,
 #                expected numbers and build are one commit, also when an earlier commit is released again.
 #                tree: the tests of the working folder (e.g. when an earlier commit's own tests are broken)
-#   LINKS=0 · FIDELITY=0 · FLOWS=0 · FLOWS_MOBILE=0 · SMOKE_LOOKS=0   skip that stage or part (say why in the notes)
+#   LINKS=0 · FIDELITY=0 · DB_RULES=0 · FLOWS=0 · FLOWS_MOBILE=0 · SMOKE_LOOKS=0   skip that stage or part (say why)
 #   SMOKE_LOOKS  the themes of the second smoke pass, default light,sepia (desktop and phone width)
 #   SMOKE_LOOKS_ONLY  its addresses (prefixes, as smoke.mjs --only), default: the reading pages and lists below
 #   FLOWS_FAIL_ON_FLAKY=1  a flow that failed once and passed on its retry stops the release too (default: it is named
@@ -50,7 +50,9 @@
 #    be made from the installed packages — scripts/vendor/globe_gl.mjs --check)
 #   links              every reference in the data leads to something that exists (scripts/qa/links.py, no browser)
 #   fidelity           the texts on the page are the texts of the source: every scripts/qa/fidelity/*.{mjs,cjs,py}
-#                      of the commit (none yet: the stage says so and passes)
+#                      of the commit, not those named in FIDELITY_SKIP (a commit without any: the stage says so)
+#   db rules           the database rules person by person on a throwaway PostgreSQL 16, socket only
+#                      (supabase/tests/test_rules.sh, lock-server's; DB_RULES=0 skips it where PostgreSQL 16 is missing)
 #   smoke              every address of the app in a real browser, dark theme, desktop (scripts/qa/smoke.mjs)
 #   looks              the reading pages and lists again in the light and sepia themes, at desktop and phone width
 #   flows              behaviour tests: each feature used as a reader would (scripts/qa/flows.mjs), on the same server,
@@ -288,6 +290,27 @@ if [ "${FIDELITY:-1}" != 0 ]; then
   fi
 fi
 
+# ---- the database rules ------------------------------------------------------------------------------------------
+# supabase/tests/test_rules.sh of the commit: the migrations applied twice to a stand-in for Supabase on a throwaway
+# PostgreSQL 16 (its own temporary folder, a socket, no TCP port), then what each kind of person may do. Last line
+# "RESULT: n passed, m failed"; exit 2 when PostgreSQL 16 is missing (PG_BIN) — DB_RULES=0 then, and say why.
+DB_RES="not run (DB_RULES=0)"
+if [ "${DB_RULES:-1}" != 0 ]; then
+  if [ -f "$REL/supabase/tests/test_rules.sh" ]; then
+    stage "db rules" "the database rules person by person on a throwaway PostgreSQL 16 (supabase/tests/test_rules.sh)"
+    rc=0; run_in "$REL" "$LOGS/db-rules.log" env -u WORK_DIR bash supabase/tests/test_rules.sh || rc=$?
+    DB_RES=$(grep '^RESULT:' "$LOGS/db-rules.log" | tail -n 1 || true); DB_RES="${DB_RES#RESULT: }"
+    if [ "$rc" != 0 ]; then
+      { grep -E '^FAIL' "$LOGS/db-rules.log" | head -n 20 | sed 's/^/    /'; } || true
+      show_tail "$LOGS/db-rules.log" 5
+      die "the database rules failed (exit $rc): ${DB_RES:-no result} (log: $LOGS/db-rules.log)"
+    fi
+    say "db rules — ${DB_RES:-passed}"
+  else
+    DB_RES="not run (supabase/tests/test_rules.sh is not in commit ${COMMIT:0:12})"; say "db rules — $DB_RES"
+  fi
+fi
+
 # ---- further checks, by name (EXTRA_CHECKS; qa-smoke's scripts) -------------------------------------------------------
 # Each prints one line per item and a summary line; exit 1 = a fault (the release stops), 2 = could not run. doclint
 # only reports. design and strict compare with baselines that are regenerated after the audit build (--update).
@@ -396,7 +419,7 @@ write_record() {   # write_record <released | rehearsal | nothing to release> [<
     if [ -n "$papp" ]; then stat=$(git -C "$REPO" diff --shortstat "$papp" "$COMMIT" 2>/dev/null | sed 's/^ *//' || true); fi
   fi
   R_OUTCOME="$1" R_VATLAS="${2:-}" R_LUP="${L_UPSTREAM:-}" R_APP="$COMMIT" R_DATA="$DATA" R_UPSTREAM="$UPSTREAM" R_SLUG="$SLUG" \
-  R_PUSH="$PUSH" R_TESTS_FROM="$TESTS_FROM" R_LINKS="${LINKS_RES:-}" R_FID="${FID_RES:-}" R_SMOKE="${OKS:-}/${ALL:-}" \
+  R_PUSH="$PUSH" R_TESTS_FROM="$TESTS_FROM" R_LINKS="${LINKS_RES:-}" R_FID="${FID_RES:-}" R_DB="${DB_RES:-}" R_SMOKE="${OKS:-}/${ALL:-}" \
   R_LOOKS="${LOOKS_RES:-}" R_FLOWS="${FLOWS_RES:-}" R_EXTRA="${EXTRA_RES:-}" R_SERVER="${SERVER_LOCK:-}" R_BROWSER="${BROWSER_LOCK:-}" \
   R_ELAPSED="$(elapsed)" R_TESTED="${TESTED:-}" R_PREV="$pn" R_PREV_APP="$papp" R_PREV_DATA="$pdata" R_STAT="$stat" \
   python3 - "$WORK_DIR/release.json" <<'PY'
@@ -411,7 +434,7 @@ rec = {
     "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "outcome": e["R_OUTCOME"],
     "app": e["R_APP"], "data": e["R_DATA"], "branch": e["R_UPSTREAM"], "repository": e["R_SLUG"],
     "vatlas": g("R_VATLAS"), "vatlas_branch": g("R_LUP"), "pushed": e["R_OUTCOME"] == "released", "tests_from": e["R_TESTS_FROM"],
-    "checks": {"typecheck": "passed", "build": "passed", "links": g("R_LINKS"), "fidelity": g("R_FID"),
+    "checks": {"typecheck": "passed", "build": "passed", "links": g("R_LINKS"), "fidelity": g("R_FID"), "db_rules": g("R_DB"),
                "smoke": None if e.get("R_SMOKE") in (None, "", "/") else e["R_SMOKE"], "looks": g("R_LOOKS"), "flows": g("R_FLOWS"), "further": g("R_EXTRA"),
                "server_lock": g("R_SERVER"), "browser_lock": g("R_BROWSER")},
     "elapsed": g("R_ELAPSED"), "summary": g("R_TESTED"), "since_previous_release": prev,
@@ -478,7 +501,7 @@ if ! sub "$LOGS/locktest.log" "$HERE/locktest.sh"; then
 fi
 BROWSER_LOCK="${SUB%% (*}"
 say "browser lock — $BROWSER_LOCK"
-TESTED="app ${COMMIT:0:12}, data ${DATA:0:12}: links $LINKS_RES; fidelity $FID_RES; smoke $OKS/$ALL; looks $LOOKS_RES; flows $FLOWS_RES${EXTRA_RES:+; $EXTRA_RES}; server lock $SERVER_LOCK; browser lock $BROWSER_LOCK"
+TESTED="app ${COMMIT:0:12}, data ${DATA:0:12}: links $LINKS_RES; fidelity $FID_RES; db rules $DB_RES; smoke $OKS/$ALL; looks $LOOKS_RES; flows $FLOWS_RES${EXTRA_RES:+; $EXTRA_RES}; server lock $SERVER_LOCK; browser lock $BROWSER_LOCK"
 
 # ---- commit + push ------------------------------------------------------------------------------------------------
 CHANGED=$(git -C "$LOVABLE_DIR" status --porcelain | wc -l | tr -d ' ')

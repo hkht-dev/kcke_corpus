@@ -17,3 +17,13 @@ than the earliest `d.slice(0, 4)` of the talks index and has at least one dated 
 
 **Also useful from my side:** `/places/<slug>?stay=<day>` opens the stay that holds that day on the place page (new,
 A3b-30) — the day page could link "this stay" that way; and `shared.tsx` is untouched by me.
+
+---
+**Done by timeplace-days, 6 Dec 2026, 06:37 UTC.** `TimelinePage.tsx`: when the view is exactly one calendar year
+(`?year=1976`, or `?from=1976-01-01&to=1976-12-31`, or the year button), the line under the period ends with
+"The year 1976, a guided journey →" (`to.journey("year-1976")`). Which years: the rule of `definitions.ts` ("year by
+year"), computed in the page from the whole collection (not the lens): from the first year with a dated talk on, a year
+that holds a talk or letter dated at least to its year. Checked in the browser: 1966, 1973, 1977 show the link and open
+"The year …" (not "not found"); 1965, 1960, a year minus one day and a month show none. The flow
+`audit-timeline-partial` (scripts/qa/flows/audit-timeplace-days.mjs) clicks it. The day page's side card now also
+links the stay to `/places/<slug>?stay=<first day>`, as you suggested.

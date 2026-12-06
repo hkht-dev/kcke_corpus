@@ -242,6 +242,17 @@ closed() { # closed <label> <status of a data file without a pass> [settings…]
   t "$label: nobody gets a pass" '503 {"ok":false,"reason":"unavailable","detail":"not_configured"}' "$(code_body -X POST -H 'Authorization: Bearer aaa.approved.zzz' $B/api/access/session)"
 }
 
+echo "--- the login stand-in keeps each made-up reader's rows, as the database does (the browser suites rely on it)"
+SB=(-H 'apikey: pk_test' -H 'Content-Type: application/json')
+lcurl -o /dev/null -X POST $MOCK/__reset
+t "a reader saves a bookmark" 201 "$(code "${SB[@]}" -H 'Authorization: Bearer aaa.approved.zzz' -X POST -d '{"user_id":"11111111-1111-4111-8111-111111111111","kind":"verse","item_id":"BG_2_13","note":"n1"}' $MOCK/rest/v1/saved_items)"
+t "…it comes back on the next read, with its note" "BG_2_13 n1" "$(body "${SB[@]}" -H 'Authorization: Bearer aaa.approved.zzz' "$MOCK/rest/v1/saved_items?select=item_id,note" | json 'd.map((r) => r.item_id + " " + r.note).join(",")')"
+t "…another reader does not see it" "0" "$(body "${SB[@]}" -H 'Authorization: Bearer aaa.admin.zzz' "$MOCK/rest/v1/saved_items?select=item_id" | json 'd.length')"
+t "…nobody writes a row for someone else" 403 "$(code "${SB[@]}" -H 'Authorization: Bearer aaa.approved.zzz' -X POST -d '{"user_id":"22222222-2222-4222-8222-222222222222","kind":"verse","item_id":"BG_1_1"}' $MOCK/rest/v1/saved_items)"
+lcurl -o /dev/null "${SB[@]}" -H 'Authorization: Bearer aaa.approved.zzz' -X POST -d '{}' $MOCK/rest/v1/rpc/delete_my_data
+t "…\"Delete my data\" empties it" "0" "$(body "${SB[@]}" -H 'Authorization: Bearer aaa.approved.zzz' "$MOCK/rest/v1/saved_items?select=item_id" | json 'd.length')"
+lcurl -o /dev/null -X POST $MOCK/__reset
+
 echo "--- a missing or blank setting: the lock stays on and refuses (fail closed)"
 if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bundle again" 43; else
   # without a signing secret nothing can be checked: 503; with one, passes are still checked: 401
@@ -295,7 +306,7 @@ if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bu
 fi
 
 echo "--- a private data repository read with GITHUB_DATA_TOKEN (GitHub's raw file host imitated by the mock)"
-if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bundle again" 12; else
+if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bundle again" 14; else
   variant "GitHub with the right token" "$U" "$K" "$S" "DATA_ORIGIN=" "GITHUB_DATA_TOKEN=$TEST_DATA_TOKEN" "GITHUB_RAW_STANDIN=$MOCK/__github"
   P3=$(open_pass)
   lcurl -o /dev/null -X POST -d '{"reset":true}' $MOCK/__data
@@ -303,7 +314,17 @@ if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bu
   t "with a pass: served from the repository" 200 "$(code -H "X-Vani-Pass: $P3" $B/index/manifest.json)"
   t "the bytes are those of the repository file" "$(sha16 < "$REPO/public/index/manifest.json")" "$(body -H "X-Vani-Pass: $P3" $B/index/manifest.json | sha16)"
   t "stage 4 comes from data/stage4" 200 "$(code -H "X-Vani-Pass: $P3" $B/corpus/stage4/kg_extracted_v8/BG_2_13_kg_v8_claude.json)"
-  t "the answer names the snapshot (x-data-ref)" yes "$(hdr -H "X-Vani-Pass: $P3" $B/kg/manifest.json | grep -qiE '^x-data-ref: [0-9a-z._/-]{1,12}$' && echo yes || echo no)"
+  # the pinned data commit of the tree under test (lovable/apply_overlay.sh writes it into src/vani/data-ref.ts)
+  WANT_REF=$(grep -oE '"[0-9a-f]{40}"' "$(dirname "$OUT")/src/vani/data-ref.ts" 2>/dev/null | head -n 1 | tr -d '"' | cut -c1-12)
+  if [ -n "$WANT_REF" ]; then
+    t "the answer names the pinned data commit (x-data-ref = src/vani/data-ref.ts)" "x-data-ref: $WANT_REF" "$(hdr -H "X-Vani-Pass: $P3" $B/kg/manifest.json | grep -i '^x-data-ref')"
+  else
+    t "the answer names the snapshot (x-data-ref; no data-ref.ts next to the bundle)" yes "$(hdr -H "X-Vani-Pass: $P3" $B/kg/manifest.json | grep -qiE '^x-data-ref: [0-9a-z._/-]{1,12}$' && echo yes || echo no)"
+  fi
+  hdr -H "X-Vani-Pass: $P3" $B/index/books.json > "$TMP/etag.hdr"
+  t "an answer from the source says so (x-data-cache: MISS; the edge cache exists only on the host)" "x-data-cache: MISS" "$(grep -i '^x-data-cache' "$TMP/etag.hdr")"
+  ETAG=$(grep -i '^etag:' "$TMP/etag.hdr" | cut -d' ' -f2-)
+  t "with the etag of that answer the next request is answered 304 (GitHub asked with If-None-Match)" 304 "$(code -H "X-Vani-Pass: $P3" -H "If-None-Match: ${ETAG:-none}" $B/index/books.json)"
   t "every request to GitHub carried the token (Authorization: Bearer …)" yes "$(body $MOCK/__data | json 'd.log.length >= 4 && d.log.every((r) => r.auth === "expected") ? "yes" : JSON.stringify(d.log)')"
   t "…for <repo>/<ref>/public/… and <repo>/<ref>/data/stage4/…" yes "$(body $MOCK/__data | json 'd.log.some((r) => /^\/hkht-dev\/kcke_corpus\/[^/]+\/public\/index\/manifest\.json$/.test(r.path)) && d.log.some((r) => /^\/hkht-dev\/kcke_corpus\/[^/]+\/data\/stage4\/kg_extracted_v8\//.test(r.path)) ? "yes" : JSON.stringify(d.log.map((r) => r.path))')"
   hdr -H "X-Vani-Pass: $P3" $B/index/manifest.json > "$TMP/gh.hdr"; body -H "X-Vani-Pass: $P3" $B/index/manifest.json > "$TMP/gh.body"

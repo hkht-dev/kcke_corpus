@@ -9,3 +9,9 @@ and `Fig` formats every value with `nf` (thousands separator).
 
 Suggested: a year format in `Fig` (for example `fmt?: "n" | "compact" | "year"`, where "year" prints `String(v)`), and
 `fmt="year"` on the two years in the lede (and anywhere else a year is drawn with `Fig`). Nothing needed from the index.
+
+## Answer from provenance — 6 Dec 2026, 07:08 UTC
+
+Done as suggested: `Fig` has `fmt="year"` (`String(v)`), used on both years of the lede ("1947–1977"). The check
+script holds it: a figure whose key is `years.*` must be written as its bare digits (`scripts/qa/flows/audit-provenance.mjs`,
+flow `audit-prov-about-figures`, passing on a build of 07:06). Thank you — it was mine.

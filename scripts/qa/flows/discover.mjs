@@ -48,7 +48,8 @@ export default [
       t.step("the Letters tab");
       await page.locator('main [data-kind-tab="Letter"]').click();
       await until(async () => (await page.locator('main [data-kind-tab="Letter"]').getAttribute("aria-selected")) === "true", "the Letters tab selected");
-      const letters = await until(async () => { const c = await count(page); return c.n < all.n ? c : null; }, "fewer results than all kinds together");
+      // compared with the settled total (the first count can be read while the list still fills, on a busy machine)
+      const letters = await until(async () => { const c = await count(page); return c.n < settled.n ? c : null; }, `fewer results than the ${nf(settled.n)} of all kinds together`);
       await until(async () => { const hs = await page.locator(HITS).evaluateAll((as) => as.map((a) => a.getAttribute("href"))); return hs.length > 0 && hs.every((h) => h.startsWith("/letters/")) ? hs : null; }, "only letters in the results");
       const letterTab = async () => num(((await page.locator('main [data-kind-tab="Letter"]').textContent()) ?? "").match(/([\d,]+)\s*$/)?.[1]);
       const t0tab = Date.now();
@@ -76,14 +77,19 @@ export default [
       const best = labels.reduce((a, l) => (num(l.split(":")[1]) > num(a.split(":")[1]) ? l : a), labels[0]);
       const [y, yn] = [best.split(":")[0], num(best.split(":")[1])];
       await page.locator(`main aside[aria-label="Filters"] [role="checkbox"][aria-label="${best}"]`).click();
-      const inYear = await until(async () => { const c = await count(page); return c.n !== letters.n ? c : null; }, `the results of ${y}`);
-      t.expect(inYear.n === yn, `${nf(yn)} results, the number the ${y} filter showed`, nf(inYear.n), "src/features/search/SearchPage.tsx");
-      const hs = await page.locator(HITS).evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-      t.expect(hs.every((h) => h.startsWith(`/letters/LTR_${y}`)), `only letters of ${y}`, hs.slice(0, 4).join(", "), "src/features/search/SearchPage.tsx");
+      let inYear = null;
+      await until(async () => { inYear = await count(page); return inYear.n === yn; }, `the results of ${y}`, { timeout: 20_000 }).catch((e) => { if (e?.name !== "FlowError") throw e; });
+      t.expect(inYear?.n === yn, `${nf(yn)} results, the number the ${y} filter showed`, inYear ? nf(inYear.n) : "no count", "src/features/search/SearchPage.tsx");
+      // the count can change a moment before the list does: wait for the list (and report it if it never follows)
+      const hrefs = () => page.locator(HITS).evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+      const ofYear = (xs) => xs.length > 0 && xs.every((h) => h.startsWith(`/letters/LTR_${y}`));
+      const hs = await until(async () => { const xs = await hrefs(); return ofYear(xs) ? xs : null; }, `only letters of ${y} in the list`, { timeout: 15_000 }).catch(() => hrefs());
+      t.expect(ofYear(hs), `only letters of ${y}`, hs.slice(0, 4).join(", ") || "no results listed", "src/features/search/SearchPage.tsx");
       t.step("reload: the query and both filters stay");
       await page.reload({ waitUntil: "domcontentloaded" });
-      const again = await count(page);
-      t.expect(again.n === inYear.n, `${nf(inYear.n)} results after a reload`, nf(again.n), "src/features/search/SearchPage.tsx");
+      let again = null;
+      await until(async () => { again = await count(page); return again.n === inYear.n; }, `${nf(inYear.n)} results after a reload`, { timeout: 20_000 }).catch((e) => { if (e?.name !== "FlowError") throw e; });
+      t.expect(again?.n === inYear.n, `${nf(inYear.n)} results after a reload`, again ? nf(again.n) : "no count", "src/features/search/SearchPage.tsx");
     },
   },
   {

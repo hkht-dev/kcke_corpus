@@ -23,13 +23,15 @@
 //    /__github/<owner>/<repo>/<ref>/<path>  GitHub's raw file host for a PRIVATE repository: it answers 404 unless the
 //                                           request carries  Authorization: Bearer <TEST_DATA_TOKEN>  (or "token …"),
 //                                           like GitHub; <path> is public/… or data/stage4/… of this repository
-//                                           (whatever <ref> says: the working folder is served)
+//                                           (whatever <ref> says: the working folder is served); with an ETag, and
+//                                           304 for a matching If-None-Match, as GitHub does
 //    POST /__data {"status":429,"times":3}  the next 3 data requests are answered with that status
 //    POST /__data {"reset":true}            forget the log and any planned failures
 //    GET  /__data                           { requests, log: [{ method, path, auth }] }; auth is none | expected | other
 //                                           (the token itself is never written down)
 // For debugging:  GET /__calls (how often my_access was asked) · GET /__log (the last 400 requests)
 import http from "node:http";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -277,7 +279,14 @@ function dataRequest(req, res, url) {
   }
   const file = dataFile(inRepo);
   if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) return plain(404, "404: Not Found");
-  res.writeHead(200, { "Content-Type": DATA_TYPES[path.extname(file)] ?? "application/octet-stream", "Content-Length": fs.statSync(file).size });
+  const head = { "Content-Type": DATA_TYPES[path.extname(file)] ?? "application/octet-stream", "Content-Length": fs.statSync(file).size };
+  if (github) {
+    // GitHub's raw host sends a strong ETag and answers If-None-Match with 304 (the site-layout stand-in sends none)
+    const etag = `"${crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex").slice(0, 32)}"`;
+    if (String(req.headers["if-none-match"] || "").split(",").some((t) => t.trim() === etag)) { res.writeHead(304, { ETag: etag }); return res.end(); }
+    head.ETag = etag;
+  }
+  res.writeHead(200, head);
   if (req.method === "HEAD") return res.end();
   fs.createReadStream(file).pipe(res);
 }

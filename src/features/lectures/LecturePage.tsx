@@ -123,7 +123,8 @@ function OtherTalks({ verses, all, selfId, twinId }: { verses: string[]; all: Le
       {onShown.map((l) => <TalkLink key={l.id} l={l} />)}
       {citingShown.length > 0 && <div className="label mt-2">{on.length ? "Also cited in" : "Cited in"} · {nf(citing.length)} {citing.length === 1 ? "talk" : "talks"}</div>}
       {citingShown.map((l) => <TalkLink key={l.id} l={l} />)}
-      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+      {/* on a phone each of these is a 44 px target (design rule R12) */}
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs max-sm:gap-y-0 max-sm:[&>*]:inline-flex max-sm:[&>*]:min-h-11 max-sm:[&>*]:items-center">
         {total > 6 && <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className="text-accent hover:underline">{more ? "Show fewer" : `Show ${Math.min(40, total) - 6} more`}</button>}
         <VerseRef id={cur} className="text-xs">Read {verseLabel(cur)}</VerseRef>
         {on.length > 0 && <Link to={`${to.lectures()}?tv=${refKey(cur)}`} className="text-muted hover:text-accent">All classes on it →</Link>}
@@ -165,7 +166,7 @@ function Rail({ segs, active, onJump, onFind, onMore }: { segs: { n: number; wc:
         {segs.map((s) => (
           <li key={s.n} className="flex min-h-[5px]" style={{ flexGrow: Math.max(40, s.wc) }}>
             <button type="button" onClick={() => onJump(s.n)} aria-current={s.n === active ? "step" : undefined}
-              aria-label={`Segment ${s.n} of ${total}, ${readTime(s.wc)}`} title={`S${pad2(s.n)} · ${nf(s.wc)} words${s.refs ? ` · ${s.refs} verse${s.refs > 1 ? "s" : ""}` : ""}${s.qa ? " · Q&A" : ""}`}
+              aria-label={`${pad2(s.n)}: segment ${s.n} of ${total}, ${readTime(s.wc)}`} title={`S${pad2(s.n)} · ${nf(s.wc)} words${s.refs ? ` · ${s.refs} verse${s.refs > 1 ? "s" : ""}` : ""}${s.qa ? " · Q&A" : ""}`}
               className="group flex w-full items-stretch justify-end gap-1.5 focus-visible:outline-2 focus-visible:outline-accent">
               <span className={cn("self-center font-sans text-[10px] tabular-nums leading-none", s.n === active ? "text-accent" : "text-transparent group-hover:text-muted")}>{pad2(s.n)}</span>
               <span className="flex w-1.5 flex-col justify-center gap-0.5">

@@ -228,31 +228,36 @@ export default [
     },
   },
   {
-    id: "1.5-share", rows: ["1.5"], title: "Copy with citation, paragraph link and a PNG share card of a verse",
-    permissions: ["clipboard-read", "clipboard-write"], desktop: true,
+    // on a phone (--mobile) the same flow by touch: every control tapped, the menu closed by its own button, and the
+    // paragraph link taken from the “¶ n” button the phone shows under each paragraph (VerseLayers.tsx PurportPara)
+    id: "1.5-share", rows: ["1.5"], title: "Copy with citation, paragraph link and a PNG share card of a verse (mouse or touch)",
+    permissions: ["clipboard-read", "clipboard-write"],
     async run(t) {
       const { page } = t; const v = t.need("verse");
+      const press = (loc, o) => (t.mobile ? loc.tap(o) : loc.click(o));
       await t.go(`/verse/${v.id}`, { wait: 'main section[aria-label="Translation"]' });
       t.step("Verse actions → Copy with citation");
       const actions = page.getByRole("button", { name: "Verse actions: copy, share card, embed" });
       const menu = page.getByRole("group", { name: "Verse actions: copy, share card, embed" });
-      await actions.click();
-      await menu.getByRole("button", { name: /Copy with citation/ }).click();
+      await press(actions);
+      await press(menu.getByRole("button", { name: /Copy with citation/ }));
       const clip = await until(async () => { const s = await page.evaluate(() => navigator.clipboard.readText()); return s?.includes(`/verse/${v.id}`) ? s : null; }, "the citation on the clipboard", { timeout: 4000 });
       const tr = (await page.locator('main section[aria-label="Translation"]').innerText()).replace(/^Translation\s*/i, "").trim().slice(0, 40);
       t.expect(fold(clip).replace(/\s+/g, " ").includes(fold(tr).replace(/\s+/g, " ").slice(0, 30)), "the translation in the copied text", clip.slice(0, 160), VERSE_FILE);
-      await page.keyboard.press("Escape");
-      const para = page.locator('main section[aria-label="Purport"] button[aria-label^="Copy link to paragraph"]').first();
+      if (!t.mobile) await page.keyboard.press("Escape");
+      else if (await menu.isVisible()) await actions.tap({ force: true });       // a phone has no Escape key
+      // the paragraph's own link: on a wide screen beside it (shown on hover), on a phone the “¶ n” under it
+      const para = page.locator('main section[aria-label="Purport"] button[aria-label^="Copy link to paragraph"]').filter({ visible: true }).first();
       // the verse has a purport (ids.mjs picks a much-cited Bhagavad-gītā verse): its paragraphs carry the link button
       t.expect(await para.count() > 0, "a “Copy link to paragraph” button in the purport", "none", VERSE_FILE);
       const label = await para.getAttribute("aria-label");
       const n = label.match(/\d+/)[0];
       t.step(`copy the link to paragraph ${n}`);
-      await para.click({ force: true });
+      if (t.mobile) { await para.scrollIntoViewIfNeeded(); await para.tap(); } else await para.click({ force: true });
       await until(async () => (await page.evaluate(() => navigator.clipboard.readText())).endsWith(`/verse/${v.id}#p${n}`), `the paragraph link (#p${n}) on the clipboard`, { timeout: 4000 });
       t.step("Verse actions → Share card → Download PNG");
-      await actions.click();
-      await menu.getByRole("button", { name: "Share card", exact: true }).click();
+      await press(actions);
+      await press(menu.getByRole("button", { name: "Share card", exact: true }));
       const dlg = page.getByRole("dialog", { name: "Share this verse as an image" });
       await dlg.waitFor();
       // the card shows THIS verse: the beginning of its translation as the source file has it
@@ -261,7 +266,7 @@ export default [
       const want = words(src?.translation ?? "").split(" ").slice(0, 6).join(" ");
       const onCard = await until(async () => { const s = words(await dlg.innerText()); return s.includes(want) ? s : null; }, "the translation on the card", { timeout: 8000 }).catch(async () => words(await dlg.innerText()));
       t.expect(!!want && onCard.includes(want), `the card to show the translation of ${v.id} (“${want} …”)`, onCard.slice(0, 160), "src/features/reader/ShareCard.tsx");
-      const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 25_000 }), dlg.getByRole("button", { name: /Download PNG/ }).click()]);
+      const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 25_000 }), press(dlg.getByRole("button", { name: /Download PNG/ }))]);
       const file = await dl.path();
       const size = file ? fs.statSync(file).size : 0;
       t.expect(/\.png$/i.test(dl.suggestedFilename()) && size > 5000, "a PNG image of the verse", `${dl.suggestedFilename()} (${size} bytes)`, "src/features/reader/ShareCard.tsx");
@@ -281,7 +286,7 @@ export default [
       }, fs.readFileSync(file).toString("base64"));
       t.metric("cardInkShare", Math.round(ink.share * 10000) / 10000);
       t.expect(ink.share > 0.01, "letters in the middle of the PNG", `${(ink.share * 100).toFixed(2)} % of its points on an edge (${ink.w} × ${ink.h})`, "src/features/reader/ShareCard.tsx");
-      await dlg.getByRole("button", { name: "Close share card" }).click();
+      await press(dlg.getByRole("button", { name: "Close share card" }));
       await dlg.waitFor({ state: "detached" });
     },
   },

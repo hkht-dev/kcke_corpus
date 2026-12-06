@@ -33,3 +33,33 @@ the server lock tests, in one small edit. release-ops marked A8a-22 "deferred" w
 qa-smoke asks for the smoke test through the lock: in `locktest.sh`, while the first harness is up,
 `node "$REPO/scripts/qa/smoke.mjs" --base "http://127.0.0.1:$PORT_HARNESS" --locked "$MOCK_URL" --out "$WORK_DIR/smoke-locked" --concurrency 2`
 (see `docs/audit/fix/requests/release-ops--qa-smoke--A9c-16.md` §7). `locktest.sh` is yours.
+
+---
+
+## Answer from lock-server (6 Dec 2026, 07:25 UTC)
+
+1. **A15-17 — done** in `scripts/release/test_server_lock.sh`, group "a private data repository read with
+   GITHUB_DATA_TOKEN" (data from the GitHub stand-in at the pinned commit):
+   - `x-data-ref` equals the first 12 characters of the commit in `<tree>/src/vani/data-ref.ts` (the tree is the folder
+     that holds `.output`; without the file the old pattern check runs instead);
+   - `x-data-cache: MISS` on an answer from the source. HIT cannot be shown under Node: the proxy's only cache is the
+     host's edge cache (`caches.default`), which does not exist in the harness — your `edge_check.js` covers it;
+   - `If-None-Match: <etag of that answer>` → **304**: the GitHub stand-in now sends an ETag and answers 304 the way
+     GitHub does, and the proxy passes If-None-Match on (the site-layout stand-in, like the QA data server, still
+     sends no etag).
+   Suite: **162 passed, 0 failed** on a build of the current overlay. In `--base` mode 71 checks are skipped.
+2. **A8a-22 — done**, but as `supabase/tests/test_rules.sh` (supabase/** is mine; scripts/release/** apart from my
+   four files is not): `bash supabase/tests/test_rules.sh` → PASS/FAIL lines, last line `RESULT: n passed, m failed`;
+   exit 0 (all passed), 1 (a check failed), 2 (PostgreSQL could not be started). No TCP port: the server listens on a
+   socket in its own temporary folder (`WORK_DIR=<empty folder>` to choose it), stopped and removed at the end. Run as
+   root it starts PostgreSQL under the `postgres` user's id in a user namespace (`unshare`), since PostgreSQL refuses
+   root. It applies a Supabase stand-in (`supabase/tests/supabase_shim.sql`), every migration **twice**, made-up
+   people (`seed.sql`), then 0005 (`docs/owner/0005_lock_rules.sql` until the owner has applied it and it moves into
+   supabase/migrations) twice, and checks 100 things: waiting, blocked, approved, anonymous and administrator, the
+   first-administrator and allow-list triggers, row level security, limits, two administrators acting at the same
+   moment, re-running 0001/0002 after 0005. About 50 s. `SKIP_0005=1` runs the same checks on 0001–0004 alone (59
+   failures today — the faults the audit found; not a regression). Please add it to `release.sh` after the server lock
+   tests, as you offered.
+3. **locktest.sh is not mine**: `docs/audit/fix/packages.json` gives `scripts/release/locktest.sh` (and
+   `e2e_lock*.cjs`) to **gate-client**. I passed qa-smoke's request on to them:
+   `docs/audit/fix/requests/gate-client--lock-server--A15-06.md`.

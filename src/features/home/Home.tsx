@@ -19,6 +19,7 @@ import { FrontDoor } from "./FrontDoor";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { headingOnly } from "@/features/reader/proseText";
 import { GROUPS as JOURNEY_GROUPS } from "@/features/journeys/parts";
+import { hasFiguresFile, useFiguresFile } from "@/features/provenance/figures";
 import { CorpusPulseEmbed, OnThisDayEmbed, PipelineTeaserEmbed, SongsTeaserEmbed } from "./embeds";
 import { ShortcutKey } from "@/components/shell/keys";
 
@@ -77,14 +78,26 @@ const fetchIndex = <R,>(qc: QueryClient, p: string) =>
 
 /* ------------------------------------------------------------------ hero */
 
-function Hero({ manifest, quick, failed, onRetry }: { manifest: T.Manifest | undefined; quick: string[]; failed: boolean; onRetry: () => void }) {
+/** The talks as the talks list counts them: recordings, a recording the source keeps in two files counted once
+ *  (figures.json "talks"). An index written before that file existed has only the files: then they are called so. */
+interface TalkCount { value: number | undefined; files: boolean }
+function useTalkCount(manifest: T.Manifest | undefined): TalkCount {
+  const has = hasFiguresFile(manifest);
+  const q = useFiguresFile(has);
+  const recordings = q.data?.figures?.talks?.value;
+  if (recordings != null) return { value: recordings, files: false };
+  if (manifest && (!has || q.isError || q.data === null)) return { value: manifest.counts.lectures, files: true };
+  return { value: undefined, files: false };
+}
+
+function Hero({ manifest, talks, quick, failed, onRetry }: { manifest: T.Manifest | undefined; talks: TalkCount; quick: string[]; failed: boolean; onRetry: () => void }) {
   const setPalette = useUi((s) => s.setPaletteOpen);
   const c = manifest?.counts;
   const years = manifest?.years;
   // the five collections, and the places; a dot only where the figure is a collection's (the words: "Where the words are")
   const counters: { label: string; value: number | undefined; tone?: Tone; format?: (n: number) => string }[] = [
     { label: "Verses", value: c?.verses, tone: "verses" },
-    { label: "Talks", value: c?.lectures, tone: "lectures" },
+    { label: talks.files ? "Talk files" : "Talks", value: talks.value, tone: "lectures" },
     { label: "Letters", value: c?.letters, tone: "letters" },
     { label: "Book chapters", value: manifest?.prose?.chapters ?? c?.bookChapters, tone: "books" },   // chapters as /books counts them (A10c-03)
     { label: "Songs", value: songsOf(c), tone: "songs" },
@@ -100,7 +113,7 @@ function Hero({ manifest, quick, failed, onRetry }: { manifest: T.Manifest | und
 
       <div className="mx-auto max-w-5xl px-4 pb-12 pt-14 text-center sm:px-6 sm:pb-16 sm:pt-24">
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface/70 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.1em] text-muted backdrop-blur sm:text-xs sm:tracking-[0.16em]">
+          className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface/70 px-3 py-1 text-xs font-medium uppercase tracking-[0.06em] text-muted backdrop-blur max-[359px]:whitespace-normal sm:tracking-[0.16em]">
           <Sparkles className="size-3.5 text-accent" />
           The complete teachings{years ? <span className="tabular-nums"> · {years[0]}–{years[1]}</span> : null}
         </motion.div>
@@ -202,12 +215,12 @@ function VerseOfTheDay({ source, failed, onRetry }: { source: VerseSource | unde
           {v.data && (
             <>
               {v.data.verse_text_devanagari && (
-                <p lang={/[ঀ-৿]/.test(v.data.verse_text_devanagari) ? "bn" : "sa"} className={cn(/[ঀ-৿]/.test(v.data.verse_text_devanagari) ? "beng" : "deva", "mt-6 whitespace-pre-line text-center text-xl text-ink sm:text-2xl")}>{v.data.verse_text_devanagari}</p>
+                <p lang={/[ঀ-৿]/.test(v.data.verse_text_devanagari) ? "bn" : "sa"} className={cn(/[ঀ-৿]/.test(v.data.verse_text_devanagari) ? "beng" : "deva", "mt-6 whitespace-pre-line text-center text-[length:calc(1.25rem*var(--reading-scale,1))] text-ink sm:text-[length:calc(1.5rem*var(--reading-scale,1))]")}>{v.data.verse_text_devanagari}</p>
               )}
               {v.data.verse_text_iast && (
-                <p lang="sa-Latn" className="mt-4 whitespace-pre-line text-center font-serif text-base italic text-muted">{v.data.verse_text_iast}</p>
+                <p lang="sa-Latn" className="mt-4 whitespace-pre-line text-center font-serif text-[length:calc(1rem*var(--reading-scale,1))] italic text-muted">{v.data.verse_text_iast}</p>
               )}
-              <blockquote className="mt-6 border-verses/70 font-serif text-[1.0625rem] leading-relaxed text-ink sm:border-l-2 sm:pl-5 sm:text-xl">
+              <blockquote className="mt-6 border-verses/70 font-serif text-[length:calc(1.0625rem*var(--reading-scale,1))] leading-relaxed text-ink sm:border-l-2 sm:pl-5 sm:text-[length:calc(1.25rem*var(--reading-scale,1))]">
                 <Inline text={v.data.translation ?? ""} />
               </blockquote>
             </>
@@ -371,7 +384,7 @@ const MORE_WAYS: { label: string; href: string }[] = [
   { label: "My Atlas", href: to.me() },
 ];
 
-function Areas({ manifest }: { manifest: T.Manifest | undefined }) {
+function Areas({ manifest, talks }: { manifest: T.Manifest | undefined; talks: TalkCount }) {
   const c = manifest?.counts;
   const n = (v: number | undefined, f: (x: number) => string = nf) => (v == null ? "—" : f(v));
   const span = manifest ? `${manifest.years[0]}–${manifest.years[1]}` : "—";
@@ -383,7 +396,7 @@ function Areas({ manifest }: { manifest: T.Manifest | undefined }) {
       blurb: "The prose books, chapter by chapter, with every scripture citation linked." },
     { title: "Songs", href: to.songs(), tone: "songs", Icon: Music, figure: n(songsOf(c)), unit: "songs",
       blurb: "Songs of the ācāryas: the words of each song and its translation, by author and by songbook." },
-    { title: "Talks", href: to.lectures(), tone: "lectures", Icon: Mic, figure: n(c?.lectures), unit: "lectures & conversations",
+    { title: "Talks", href: to.lectures(), tone: "lectures", Icon: Mic, figure: n(talks.value), unit: talks.files ? "transcript files" : "lectures & conversations",
       blurb: "Classes, morning walks, room conversations and interviews — filter by year, place and kind." },
     { title: "Questions people asked", href: to.qa(), tone: "accent", Icon: MessageCircleQuestion, figure: n(c?.qa), unit: "questions answered",
       blurb: "Questions put to Śrīla Prabhupāda, each with the opening of his answer." },
@@ -526,6 +539,7 @@ function TrustStrip({ manifest }: { manifest: T.Manifest | undefined }) {
 export default function Home() {
   const manifestQ = useManifest(), statsQ = useStats(), citesQ = useCiteCounts();
   const manifest = manifestQ.data;
+  const talks = useTalkCount(manifest);
   const stats = statsQ.data;
   const top = stats?.topCited;
   const quick = useMemo(() => (top ?? []).slice(0, 4).map((t) => t[0]), [top]);
@@ -544,7 +558,7 @@ export default function Home() {
     // reducedMotion="user": people who ask for less motion get plain fades, no sliding or lifting
     <MotionConfig reducedMotion="user">
     <main>
-      <Hero manifest={manifest} quick={quick} failed={indexFailed} onRetry={retry} />
+      <Hero manifest={manifest} talks={talks} quick={quick} failed={indexFailed} onRetry={retry} />
       <div className="mx-auto w-full max-w-[1400px] space-y-14 px-4 py-10 sm:space-y-20 sm:px-6 sm:py-14">
         <div className="space-y-4">
           <FrontDoor manifest={manifest} />
@@ -559,7 +573,7 @@ export default function Home() {
 
         <section aria-label="Areas of the atlas">
           <SectionTitle eyebrow="Enter the atlas" title="Ways into one body of teaching" />
-          <Areas manifest={manifest} />
+          <Areas manifest={manifest} talks={talks} />
         </section>
 
         <MostDiscussed top={top} failed={statsQ.isError} />

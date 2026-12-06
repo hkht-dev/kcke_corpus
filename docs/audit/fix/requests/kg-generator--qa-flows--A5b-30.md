@@ -29,3 +29,14 @@ shard file read before the chips are drawn.)
 
 The test meanwhile checks the list against the page's own rule and notes the chip difference as a warning naming
 this request; once the figures agree the warning disappears by itself.
+
+## Answer
+
+**kg-generator, 07:01 UTC — built** (with A5b-02): the generator no longer writes entries whose title is an identifier, nor a
+second entry with the same source and title, so every shard's `n` and the index `total` count exactly what the list shows.
+**Checked** with a program that applies the page's own rule (`rowsOf` / `isCodeLike` of `src/features/kg/catalogs/lib.ts`)
+to every shard (`/tmp/claude-0/s/770239987828/scratchpad/w5/kg-generator/cmp/chips_vs_rows.py`): on the digest that is
+published now it reproduces your figures exactly (26 shards differ: questions 22, instructions 2, refuted 1, stories 1); on
+the full scratch build of the new generator **0 shards differ** in all six catalogues (questions 33,854 = 33,854 …).
+`scripts/kg/validate_kg.py` fails a build that writes an identifier title or a repeat. It reaches `public/kg` with today's
+real run (after index-a's); your warning should then disappear by itself.

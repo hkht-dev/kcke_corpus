@@ -2,7 +2,8 @@
  * back: a piece of a prose book that somebody else wrote names its author and does not carry Śrīla Prabhupāda's code
  * (A10e-01, tracker row 9.1; reviewed list scripts/overrides/authorship.json), and a chapter whose verse files carry
  * another chapter's title is shown under its own title, or under none (A5a-34, row 1.4; scripts/overrides/chapter_titles.json).
- * Every unit, author, code and title is taken from public/index and the stage 3 files, never written here. */
+ * Every unit, author, code and title is taken from the reviewed lists, public/index and the stage 3 files, never written
+ * here. The lists are the measure: an index built without them makes these flows fail, not skip. */
 import { SkipFlow, fold, heading, mainText } from "./lib.mjs";
 
 const PROSE = "src/features/reader/Prose.tsx", BADGE = "src/components/AuthorityBadge.tsx", CHAPTER = "src/features/reader/Chapter.tsx",
@@ -15,9 +16,10 @@ export default [
     id: "audit-index-a-by-others", rows: ["9.1"],
     title: "A10e-01 — a foreword or article that somebody else wrote says whose it is, its badge shows the corrected code, and the book's contents name the author",
     async run(t) {
-      const books = t.index("public/index/books.json") ?? [];
-      const rows = books.flatMap((b) => b.chapters.filter((c) => c.by && c.tier).map((c) => ({ code: b.code, c })));
-      if (!rows.length) throw new SkipFlow("books.json names no other author (an index built before scripts/overrides/authorship.json)");
+      const list = t.index("scripts/overrides/authorship.json");
+      const rows = Object.entries(list ?? {}).filter(([, e]) => e && e.book && e.author && e.tier)
+        .map(([id, e]) => ({ code: e.book, c: { id, by: e.author, tier: e.tier } }));
+      if (!rows.length) throw new SkipFlow("no reviewed list scripts/overrides/authorship.json");
       /* a piece signed by a person if there is one (the publishers' pieces are many), else the first */
       const { code, c } = rows.find((r) => !/^the\b/i.test(r.c.by)) ?? rows[0];
       t.step(`${c.id}: by ${c.by}, code ${c.tier}`);
@@ -36,9 +38,10 @@ export default [
     id: "audit-index-a-chapter-titles", rows: ["1.4"],
     title: "A5a-34 — a chapter whose verse files carry another chapter's title is headed by its own title (or by its number and what its closing line says it describes), on the chapter page and on its verses",
     async run(t) {
-      const fixed = t.index("public/index/manifest.json")?.chapterTitles ?? {};
+      const list = t.index("scripts/overrides/chapter_titles.json") ?? {};
+      const fixed = Object.fromEntries(Object.entries(list).filter(([, e]) => e && typeof e.title === "string").map(([k, e]) => [k, e.title.trim()]));
       const keys = Object.keys(fixed);
-      if (!keys.length) throw new SkipFlow("manifest.chapterTitles is empty (an index built before scripts/overrides/chapter_titles.json)");
+      if (!keys.length) throw new SkipFlow("no reviewed list scripts/overrides/chapter_titles.json");
       /* one chapter that gets its own title, and one that the source titles nowhere */
       for (const key of [keys.find((k) => fixed[k]), keys.find((k) => !fixed[k])].filter(Boolean)) {
         const book = key.split("_")[0];
@@ -52,9 +55,9 @@ export default [
           ? await heading(t.page, fixed[key], `${key} headed by its own title “${fixed[key]}”`)
           : (await t.page.locator("main h1").first().innerText()).trim();
         t.expect(!squash(h1).includes(squash(filed)), `${key} not to be headed “${filed}” (the title its files carry, which is another chapter's)`, h1, CHAPTER);
-        if (!fixed[key] && ch.describes) {
+        if (!fixed[key] && list[key].describes) {
           const text = squash(await mainText(t.page));
-          t.expect(text.includes(squash(`it describes ${ch.describes}`)), `${key} to say what its closing line says it describes`, text.slice(0, 200), CHAPTER);
+          t.expect(text.includes(squash(`it describes ${list[key].describes}`)), `${key} to say what its closing line says it describes`, text.slice(0, 200), CHAPTER);
         }
         await t.go(`/verse/${id}`);
         await t.page.locator("main h1").first().waitFor({ timeout: 20_000 });

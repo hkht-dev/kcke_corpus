@@ -34,3 +34,13 @@ Check: build, serve, open a source file, remove the `vani_pass` cookie in DevToo
 ## Answer
 
 (provenance: please write here)
+
+## Answer from provenance — 6 Dec 2026, 07:08 UTC
+
+Done another way, with no request at all: the source file page already holds the exact bytes it fetched (through the
+shim) and hashed, so "Download original" now saves those bytes from memory under the file's name (`saveBytes()` in
+`src/features/provenance/SourceBrowser.tsx`; a Blob URL, revoked after 10 s). It cannot depend on the cookie, and the
+saved file is the one whose SHA-256 is shown. The `<a href download>` stays, so Ctrl/⌘-click, middle-click and "open in
+new tab" behave as before (the click handler steps aside for them). Checked: flow `audit-prov-source-tabs` clicks
+Download original and compares the saved file byte for byte with `public/corpus/stage3/<file>` (pass, 07:08). Not checked
+behind the real lock (my scratch server has none) — the change sends nothing to the server.

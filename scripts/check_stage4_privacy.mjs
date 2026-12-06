@@ -75,7 +75,7 @@ const out = {
   files: 0, bytes: 0, byFolder: {}, withAtSign: 0, notJson: [],
   email: { files: 0, strings: 0, distinct: 0, byFolder: {}, byPath: {} },
   viewer: { filesRun: 0, withheldFiles: 0, withheldPlaces: 0, unchanged: 0, layoutKept: 0, rewrittenWhole: 0, leaks: 0 },
-  otherAtSigns: {}, code: { ok: true, files: [] }, generated: {}, seconds: 0, ok: false,
+  otherAtSigns: {}, code: { ok: true, files: [], masked: [] }, generated: {}, seconds: 0, ok: false,
 };
 const addresses = new Set();   // in memory only, to search the generated data for them; never printed or written
 
@@ -133,15 +133,26 @@ for (const f of walkFiles(STAGE4)) {
 out.viewer.leaks = failures.length;
 out.email.distinct = addresses.size;
 
-/* ── 3: the code — nothing else fetches or links a raw stage 4 file ── */
+/* ── 3: the code — nothing else fetches or links a raw stage 4 file without the viewer's redaction ──
+   Outside the viewer's own files, a file may reach raw stage 4 files only when it imports the redaction
+   (src/features/pipeline/redact.ts) and every response it reads is read as text straight into s4Redact or s4MaskEmails
+   (the Data files page's "Try it", for one). */
 const ALLOWED = new Set(["src/lib/stage4.ts", "src/features/pipeline/RawJson.tsx", "src/features/pipeline/Stage4ItemPage.tsx", "src/features/pipeline/redact.ts"]);
+const REDACT_IMPORT = /import\s*\{[^}]*\bs4(?:Redact|MaskEmails)\b[^}]*\}\s*from\s+["'](?:@\/features\/pipeline\/redact|(?:\.\.?\/)+(?:pipeline\/)?redact)["']/;
+function masksEveryRead(s) {
+  if (!REDACT_IMPORT.test(s)) return false;
+  const reads = [...s.matchAll(/await\s+[\w.]+\.(text|json|blob|arrayBuffer)\(\)/g)];
+  return reads.length > 0 && reads.every((m) => m[1] === "text" && /\bs4(?:Redact|MaskEmails)\(\s*$/.test(s.slice(Math.max(0, m.index - 40), m.index)));
+}
 for (const f of walkFiles(path.join(ROOT, "src"))) {
   if (!/\.(tsx?|mjs|js)$/.test(f)) continue;
   const r = rel(f).split(path.sep).join("/");
   const s = fs.readFileSync(f, "utf8");
   const rawUrl = /\bs4RawUrl\b|\bSTAGE4_BASE\b|corpus\/stage4|VITE_STAGE4_BASE/.test(s);
   const usesS4Url = /from\s+["'](?:@\/lib\/stage4|(?:\.\.?\/)+(?:lib\/)?stage4)["']/.test(s) && /\b(?:file|part|f|p|x)\.url\b/.test(s);
-  if ((rawUrl || usesS4Url) && !ALLOWED.has(r)) { out.code.ok = false; out.code.files.push(r); fail(`${r}: reaches raw stage 4 files without the viewer's redaction (use RawJson, or s4Redact from src/features/pipeline/redact.ts)`); }
+  if (!(rawUrl || usesS4Url) || ALLOWED.has(r)) continue;
+  if (masksEveryRead(s)) { out.code.masked.push(r); continue; }
+  out.code.ok = false; out.code.files.push(r); fail(`${r}: reaches raw stage 4 files without the viewer's redaction (use RawJson, or s4Redact / s4MaskEmails from src/features/pipeline/redact.ts on every response read)`);
 }
 const viewer = fs.readFileSync(path.join(ROOT, "src/features/pipeline/RawJson.tsx"), "utf8");
 if (!/return s4Redact\(text\)/.test(viewer)) { out.code.ok = false; fail("src/features/pipeline/RawJson.tsx: fetchRaw no longer returns s4Redact(text)"); }
@@ -195,7 +206,7 @@ const others = Object.entries(out.otherAtSigns).sort((a, b) => b[1] - a[1]);
 console.log(`  other at signs (not e-mail-like; letters and digits shown as x): ${nf(others.reduce((s, [, n]) => s + n, 0))}${others.length ? ":" : ""}`);
 for (const [ctx, n] of others.slice(0, 12)) console.log(`    ${n} × ${JSON.stringify(ctx)}`);
 console.log(`viewer (redact.ts) run over ${nf(out.viewer.filesRun)} files: ${nf(out.viewer.withheldFiles)} with something withheld (${nf(out.viewer.withheldPlaces)} places; layout kept ${nf(out.viewer.layoutKept)}, rewritten whole ${nf(out.viewer.rewrittenWhole)}), ${nf(out.viewer.unchanged)} handed out unchanged; the other ${nf(out.files - out.viewer.filesRun)} files have no at sign and are handed out unchanged`);
-console.log(`code: ${out.code.ok ? "only the raw-file viewer reaches raw stage 4 files, through redact.ts" : `PROBLEM in ${out.code.files.join(", ") || "RawJson.tsx"}`}`);
+console.log(`code: ${out.code.ok ? `only the raw-file viewer reaches raw stage 4 files, through redact.ts${out.code.masked.length ? `; ${out.code.masked.join(", ")} mask${out.code.masked.length === 1 ? "s" : ""} every response read` : ""}` : `PROBLEM in ${out.code.files.join(", ") || "RawJson.tsx"}`}`);
 for (const [d, r] of Object.entries(out.generated)) console.log(`generated ${d}: ${r.missing ? "not there (skipped)" : `${nf(r.files)} files (${nf(r.textFiles)} text data${r.opened ? `, ${nf(r.opened)} gzip opened` : ""}), ${nf(r.leaks)} with an address`}`);
 if (JSON_OUT) { fs.mkdirSync(path.dirname(path.resolve(JSON_OUT)), { recursive: true }); fs.writeFileSync(JSON_OUT, JSON.stringify(out, null, 1) + "\n"); console.log(`inventory written to ${JSON_OUT}`); }
 if (failures.length) {

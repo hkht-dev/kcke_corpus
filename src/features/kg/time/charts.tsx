@@ -193,6 +193,8 @@ export function CompareChart({ tl, kind, lines, onOpen, height = 300 }: { tl: Kg
   const box = useRef<HTMLDivElement>(null);
   const { tip, at, hide } = useTip();
   const [hot, setHot] = useState<{ j: number; s: number } | null>(null);
+  // the year and line read last stay under the chart as a way on (A5b-34): to the questions asked that year
+  const [last, setLast] = useState<{ j: number; s: number } | null>(null);
   const live = useId();
   const n = ax.idx.length;
   const thinAt = ax.idx.map((i) => thin(tl, kind, i));
@@ -209,7 +211,7 @@ export function CompareChart({ tl, kind, lines, onOpen, height = 300 }: { tl: Kg
   const paths = useMemo(() => lines.map((l) => lineOf(l.shares.map((v, j) => (v == null ? null : [x(j), y(v)] as const))) ?? ""), [lines, w, top, height]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // a reading that no longer exists (a line removed, the source switched) is dropped
-  useEffect(() => { setHot(null); hide(); }, [lines, kind, hide]);
+  useEffect(() => { setHot(null); setLast(null); hide(); }, [lines, kind, hide]);
 
   const reading = (j: number, s: number | null): ReactNode => {
     const i = ax.idx[j];
@@ -228,6 +230,7 @@ export function CompareChart({ tl, kind, lines, onOpen, height = 300 }: { tl: Kg
   };
   const show = (j: number, s: number | null, pin: boolean, clientX?: number, clientY?: number) => {
     setHot(s == null ? null : { j, s });
+    if (s != null && !thinAt[j]) setLast({ j, s });
     const el = box.current;
     if (pin && el && s != null) {
       const r = el.getBoundingClientRect(), v = lines[s]?.shares[j];
@@ -314,6 +317,15 @@ export function CompareChart({ tl, kind, lines, onOpen, height = 300 }: { tl: Kg
         <span id={live} aria-live="polite" className="sr-only">{said}</span>
       </div>
       <Tip tip={tip} />
+      {last && lines[last.s] && (
+        <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+          <span>In the talks of {ax.years[last.j]}:</span>
+          <Link to={`${kgTo.asked()}?y=${ax.years[last.j]}&q=${encodeURIComponent(askName(lines[last.s].c.label))}`} className="inline-flex items-center text-accent underline-offset-4 hover:underline max-sm:min-h-11">the questions that name “{askName(lines[last.s].c.label)}”</Link>
+          <Link to={`${kgTo.asked()}?y=${ax.years[last.j]}`} className="inline-flex items-center text-accent underline-offset-4 hover:underline max-sm:min-h-11">every question asked</Link>
+        </p>
+      )}
     </div>
   );
 }
+/** The name searched for among the questions: the label without a gloss in brackets ("Individual soul (jīva)" -> "Individual soul"). */
+const askName = (label: string) => label.replace(/\s*\([^()]*\)\s*$/, "").trim() || label;

@@ -1,6 +1,6 @@
 /* /journeys — the gallery of guided journeys, grouped by the way they cross the corpus. */
-import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CalendarDays, Clock, Footprints, Play, Search, X } from "lucide-react";
 import { Empty, ErrorState, Loading, Page, PageHeader, Stat } from "@/components/ui";
@@ -12,6 +12,8 @@ import { useJourneys } from "./useJourneys";
 import { GROUPS, KindLegend, ProgressRing, Spark } from "./parts";
 
 type Prog = ReturnType<typeof progressOf> & { t: number };
+/** The history entries whose anchor has been honoured: Back to one of them keeps the place the browser restores. */
+const anchored = new Set<string>();
 
 export default function GalleryPage() {
   const { list, pending, error, failed } = useJourneys();
@@ -33,6 +35,15 @@ export default function GalleryPage() {
   const completed = all.filter((p) => p.done >= p.total).length;
   const visitedStops = all.reduce((n, p) => n + p.done, 0);
   const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ block: "start" });
+  // An address with a group's anchor (/journeys#occasion: the talks list links there) opens at that group once the
+  // journeys are built — the browser's own jump comes before the section exists. Once per history entry.
+  const { hash, key } = useLocation();
+  const ready = list.length > 0;
+  useEffect(() => {
+    if (!ready || !hash || anchored.has(key)) return;
+    anchored.add(key);
+    document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ block: "start" });
+  }, [ready, hash, key]);
 
   return (
     <Page wide>

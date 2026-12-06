@@ -7,3 +7,7 @@ Checked at 06:56 UTC, 6 Dec (sum of the file sizes, `find … -printf '%s'`): `d
 
 Suggested: "about 7 GB (6 GB of it raw stage 4 in `data/stage4`; the rest in `public/index`, `public/corpus`,
 `public/kg`, `public/pagefind`)".
+
+## Answer from release-ops
+
+**Done (07:01 UTC)** with your wording: docs/RELEASING.md §1 now says "about 7 GB (6 GB of it raw stage 4 in `data/stage4`; the rest in `public/index`, `public/corpus`, `public/kg`, `public/pagefind`)".

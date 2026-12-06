@@ -328,6 +328,8 @@ export default function SearchPage() {
   const [text, setText] = useState(urlQ);
   const inputRef = useRef<HTMLInputElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
+  /** the count, the tabs and the chips: under the box (they stick with it from sm up) */
+  const statusRef = useRef<HTMLDivElement>(null);
   const here = useRef(location.pathname);
   /** the values of q this page wrote into the address (a slow device may still be catching up with them) */
   const written = useRef<string[]>([urlQ]);
@@ -344,9 +346,21 @@ export default function SearchPage() {
   /** a phone: a shorter hint in the box */
   const [phone] = useState(() => typeof window !== "undefined" && !!window.matchMedia?.(PHONE).matches);
 
+  /**
+   * A new list: when the reader is down in the old one, the top of the list comes back to just under the box (the
+   * router does not move the page — it would put it back at the very top on every change of words, A13-13).
+   */
+  const toListTop = useCallback(() => {
+    const sec = document.getElementById("search-results");
+    if (!sec) return;
+    const under = Math.max(stickyRef.current?.getBoundingClientRect().bottom ?? 0, statusRef.current?.getBoundingClientRect().bottom ?? 0);
+    const top = sec.getBoundingClientRect().top;
+    if (top < under - 1) window.scrollTo({ top: Math.max(0, window.scrollY + top - under - 8), behavior: "auto" });
+  }, []);
   const update = useCallback((change: (n: URLSearchParams) => void, push: boolean) => {
-    setSp((prev) => { const n = new URLSearchParams(prev); change(n); return n; }, { replace: !push });
-  }, [setSp]);
+    toListTop();
+    setSp((prev) => { const n = new URLSearchParams(prev); change(n); return n; }, { replace: !push, preventScrollReset: true });
+  }, [setSp, toListTop]);
   const writeQ = useCallback((next: string, push: boolean) => {
     written.current = [...written.current.slice(-29), next];
     update((n) => { if (next) n.set("q", next); else n.delete("q"); }, push);
@@ -640,7 +654,7 @@ export default function SearchPage() {
             className="sr-only focus:not-sr-only focus:mt-2 focus:rounded-full focus:bg-surface focus:px-3 focus:py-1.5 focus:text-sm focus:text-accent focus:ring-2 focus:ring-accent" data-skip="filters">Skip to the filters</a>
         </div>
       </div>
-      <div className="z-20 -mx-4 bg-bg/90 px-4 pb-2 backdrop-blur-md sm:sticky sm:-mx-6 sm:px-6" style={{ top: `calc(var(--header-h, 3.5rem) + ${boxH}px)` }} data-status-block>
+      <div ref={statusRef} className="z-20 -mx-4 bg-bg/90 px-4 pb-2 backdrop-blur-md sm:sticky sm:-mx-6 sm:px-6" style={{ top: `calc(var(--header-h, 3.5rem) + ${boxH}px)` }} data-status-block>
         <div className="flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-sm text-muted">
           <span className="tabular-nums" aria-live="polite" data-count-line>{countLine}</span>
           {urlQ && mode === "words" && !unavailable && <Link to={meaningLink} className="inline-flex min-h-11 items-center gap-1 text-accent underline-offset-4 hover:underline sm:min-h-0" data-meaning-link><Sparkles aria-hidden className="size-3.5" />Search by meaning</Link>}
@@ -679,7 +693,7 @@ export default function SearchPage() {
           )}
 
           {lensOn && listed && !unavailable && <LensNote period={period} outside={mode === "meaning" && urlQ ? null : listing?.outside ?? null} onClear={clearLens} />}
-          {sort !== "relevance" && !(mode === "meaning" && urlQ) && listing && listed && !unavailable && (
+          {sort !== "relevance" && !(mode === "meaning" && urlQ) && listing && listed && !unavailable && !nothing && (
             <p className="mb-3 text-sm text-muted" data-date-note>
               Sorted by date: only talks and letters carry a date, so only they are listed.
               {listing.undated > 0 && <> {nf(listing.undated)} {listing.undated === 1 ? "result" : "results"} without a date {listing.undated === 1 ? "is" : "are"} left out — <button type="button" className="text-accent underline-offset-4 hover:underline" onClick={() => pickSort("relevance")}>{urlQ ? "sort by best match" : "list in order"}</button> to see {listing.undated === 1 ? "it" : "them"}.</>}
@@ -695,7 +709,8 @@ export default function SearchPage() {
           {unavailable && <Unavailable onRetry={retry} />}
           {!listed && !unavailable && <Welcome onPick={pick} table={table} />}
 
-          {nothing && <NothingFound q={urlQ} mode={mode} narrowed={anyFilter} lens={lensOn} meaningLink={meaningLink} onClearFilters={clearFilters} onClearLens={clearLens} onMode={pickMode} />}
+          {nothing && <NothingFound q={urlQ} mode={mode} narrowed={anyFilter} lens={lensOn} meaningLink={meaningLink} onClearFilters={clearFilters} onClearLens={clearLens} onMode={pickMode}
+            undated={sort !== "relevance" && !(mode === "meaning" && urlQ) ? listing?.undated ?? 0 : 0} onBestMatch={() => pickSort("relevance")} />}
 
           {firstLoad && <SkeletonList />}
 
@@ -1045,10 +1060,24 @@ function Unavailable({ onRetry }: { onRetry: () => void }) {
   );
 }
 
-function NothingFound({ q, mode, narrowed, lens, meaningLink, onClearFilters, onClearLens, onMode }: {
+function NothingFound({ q, mode, narrowed, lens, meaningLink, onClearFilters, onClearLens, onMode, undated, onBestMatch }: {
   q: string; mode: Mode; narrowed: boolean; lens: boolean; meaningLink: string; onClearFilters: () => void; onClearLens: () => void; onMode: (m: Mode) => void;
+  /** sorted by date: how many were found that carry no date (they are the reason the list is empty) */
+  undated: number; onBestMatch: () => void;
 }) {
   const long = q.split(/\s+/).length >= 4;
+  if (undated > 0) {
+    // the real reason, not "try other words" (review finding A4a-02)
+    return (
+      <div className="card p-6 text-center sm:p-8" data-nothing="undated">
+        <p className="font-display text-xl text-ink">None of the {nf(undated)} {q ? (undated === 1 ? "result" : "results") : undated === 1 ? "text" : "texts"} carries a date</p>
+        <p className="mx-auto mt-2 max-w-md text-sm text-muted">Sorted by date, only talks and letters are listed: verses, book chapters and songs carry no date.</p>
+        <div className="mt-4 flex flex-wrap justify-center gap-2">
+          <button type="button" className="btn btn-primary" onClick={onBestMatch}>{q ? "Sort by best match" : "List in order"}</button>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="card p-6 text-center sm:p-8" data-nothing>
       <p className="font-display text-xl text-ink">{q ? <>Nothing found for “{q}”</> : "Nothing to list with these filters"}</p>

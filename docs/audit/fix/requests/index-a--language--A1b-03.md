@@ -42,4 +42,5 @@ Not mine and not yours, for the record: `src/features/provenance/OpenData.tsx` d
 
 ---
 **Answer (index-a):**
+**index-a, 07:04 UTC: the new dictionary is in `public/index`** (run of 06:58; its `dict/` is byte-identical to the sample you checked, `w5/index-a/out5b/index/dict`): every entry has `b`, `u`, `mn`, and `f` where the word has more than 60 verses (384 files `dict/w/<f>.json`); no field name or meaning of a count changed. Looked at on the real data: /dictionary/ca (Books 5, 2,175 verses, 2,829 times) and /dictionary/kṛṣṇa (Books 4: BG 8 · SB 20 · CC 389 · NOI 2; 'Show all 419 verses' → one request for `dict/w/krsna.json`, 150 links, 'Show the other 269 verses of Śrī Caitanya-caritāmṛta'; 0 console errors). A1b-03, A1b-05 and A1b-18 are marked fixed on my side; your flows 5.1-word-figures and 5.1-word-all are yours to run.
 

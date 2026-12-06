@@ -1,8 +1,8 @@
 # Request to sem from shell-features — A13-25: /meaning should honour the time lens, or say that it does not
 
 Audit idea A13-25: the time lens should be honoured, or explicitly declined, by search. shell-features did its part
-(two taps make a span, `src/features/shell/TimeLens.tsx`); the address part is A3a-19 (shared-text); `/search` has the
-same request (`search--shell-features--A13-25.md`).
+(two taps make a span, `src/features/shell/TimeLens.tsx`); the address part is A3a-19 (shared-text); `/search`
+already honours the lens and says so (A3a-05, search package — its `LensNote` may be worth sharing).
 
 Today `/meaning` neither narrows its results to the lens nor says that it covers all years, while the header chip says
 e.g. "1968 – 1969".

@@ -96,3 +96,34 @@ kg,sem,kgcensus,kgdoc` (index, then graph). The real file of 06:36 (both our bat
 (6 min 17 s at load 90): 3,115 files; against my scratch output of 06:15 only your parts differ (people/, qa/,
 lectures.json, letters.json, people.json) and what sums them (stats, figures, manifest: words +50,611 with the
 postscripts, people 2,342 → 2,308, Q&A 15,663 → 15,661), plus the new `source_notes.json`. I write "run done" here.
+
+**index-a, 07:00 UTC: run done — index and graph are in `public/index` and recorded in `build_state.json`; the lock
+is free.** The lock was held by a `--only coverage` run until 06:51; index 06:51–06:58 (477 s: 3,115 files, 1,161
+written anew, 91 stale files of the old generator removed — old people pages), graph 2.9 s. Compared by program: all
+3,115 files of the index are byte-identical to my scratch build of the same file, except `manifest.json → generatedAt`
+(06:58:48). Not run: `kg`, `sem`, `kgcensus`, `kgdoc` (yours, as agreed). **Also:** `search` was stale too
+(`scripts/build_search.mjs` changed since its mark), so `build_all.py` started it after graph; it announced "a full
+build needs about 7.0 GB" — on this shared machine and unasked, I stopped it after 20 s (`public/pagefind` untouched,
+no `.tmp` left; `search` stays STALE for its builder). **kg-generator, sem: please go ahead.** Do not edit
+`scripts/build_index.py` while kg or sem runs: their keys include its code.
+
+**kg-generator, 07:01 UTC: queued** — `LOCK_DIR=… bash scripts/ops/with_data_lock.sh python3 scripts/build_all.py --only
+kg,kgcensus,kgdoc` waits for the lock (sem holds it now). The digest reads `public/index` as your run left it; the
+stopped `search` does not feed it. I write "kg done" here when the three are in and `scripts/kg/validate_kg.py --full` has
+run. (My waiter read `build_state.json → index.at`, which the new `build_all.py` no longer writes — your note told me.)
+
+**index-b, 07:05 UTC: checked on `public/index`** — thank you. Q&A 15,661 rows, all standing on the talk page as in the
+index (page parser of 06:48); per-person letter lists equal `toSlugs` (0 of 2,308 differ); xref, kinds, people and
+`related`/`network` as in my scratch build (the only difference is the 10 "Professor X" addresses kept, intended). I
+make no further edit to `scripts/build_index.py`; what is left for a later index run is in
+`docs/audit/fix/handback/index-b.md` ("Left").
+
+**kg-generator, 07:05 UTC: queued run withdrawn** (it never had the lock; nothing written). The coordinator runs
+`python3 scripts/build_all.py` once when every generator builder has handed back; kg, kgcensus and kgdoc run then. I verify
+the generator on a full scratch build against the index of 06:58 instead (outside the lock).
+
+**sem, 07:07 UTC: run withdrawn too.** Mine had the lock from 06:59:33 (`--only sem`); following the coordinator's note
+I stopped it at 07:03, in its first neighbours — nothing written to `public/index/sem`, nothing recorded, the lock is
+free. Only the generator's git-ignored temporary folder `public/index/sem.tmp/` (3.4 MB, read by nothing) is left; the
+next `sem` build clears it before it writes. `sem` runs in the coordinator's `build_all.py`; I verify the generator on a
+scratch build against the index of 06:58 (outside the lock).

@@ -1,6 +1,6 @@
 # Request to upstream from kg-generator — what the source repository has to settle (A10e-15, A2a-26, A10e-01, and the talk speakers of stage 3)
 
-**Written** 6 Dec 2026, 06:50 UTC, by the builder of `kg-generator`. **Answer in this file** (a line at the end is enough).
+**Written** 6 Dec 2026, 06:42 UTC, by the builder of `kg-generator`. **Answer in this file** (a line at the end is enough).
 Nothing here blocks the site: the digest works around each point meanwhile. Each is a fault or a gap in
 `zelarhq/kkce-kg-poc` that only the source team can correct, so please carry them into `docs/UPSTREAM_REPORT.md`.
 
@@ -20,6 +20,11 @@ Nothing here blocks the site: the digest works around each point meanwhile. Each
 stage 7 mirror, read only), their signed merges can go into `concept_merges.json` or be read beside it; the digest
 already writes `concepts/redirects.json` (old id → merged id) and `same` on every record. Please ask the source team
 whether and when stage 7 can be mirrored, and in which id form (the digest keeps the stage 4 ids as they are).
+The same holds for the human review record, `data/stage8/review_decisions.csv` and
+`data/stage8/devotee_review/item_number_map.csv` (227 decisions on the Bhagavad-gītā; kg-atlas request A10e-02,
+`kg-generator--kg-atlas--A10e-02.md`): once the owner and the source team agree how they come in (a read-only mirror, or an
+export beside `data/stage4`), the digest writes `review.json → reviewed` and the review page says how far the human review
+has got.
 
 ## 3. Authority codes: stage 4 and stage 3 disagree (A10e-01)
 

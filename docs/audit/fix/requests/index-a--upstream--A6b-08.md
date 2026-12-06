@@ -43,3 +43,7 @@ unit that is not there is left out and named in `build_report.json → sourceNot
 Checked on your list of 06:17: 92 entries, 61 notes (7.5 KB), every file named is in the mirror. The file reaches
 `public/index` with the next real run of the index (see `index-a--index-b--real-run.md`, after 06:45 UTC); I add one
 line here when it is there. A change to the list makes the index stale (`build_all.py` keys cover `scripts/overrides/*.json`).
+
+**index-a, 07:05 UTC: it is there** — `public/index/source_notes.json`, 61 notes (run of 06:58; `build_report.json →
+sourceNotes`: 92 entries, 61 notes, no unknown unit). Since 07:04 a builder is keyed only by the lists its scripts name
+(`source_errata.json` is named in `build_index.py`, so a change to it re-makes the index, and through it kg and sem).

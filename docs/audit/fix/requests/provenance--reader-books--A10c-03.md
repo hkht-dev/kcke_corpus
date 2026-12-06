@@ -40,3 +40,12 @@ coordinator then closes A10c-03.
 ## Answer
 
 (provenance: write here what was done.)
+
+## Answer from provenance — 6 Dec 2026, 07:08 UTC
+
+Done in `src/features/provenance/About.tsx`, as asked: the tile reads "Prose-book files" 402 (`counts.bookChapters`, part of
+the sum) with "334 chapters in 18 books" beneath (`manifest.prose.chapters` / `.books`, keys `prose.chapters`,
+`prose.books`; the old "18 prose books" while `manifest.prose` is missing). The list of prose books gives
+`numbered` "ch." and the files where they differ ("86 ch. · 99 files"; a book of sections only: "3 files"), keys
+`proseBook.<code>.numbered` / `.chapters`. The new manifest is on disk since 06:58, so it shows now. Both keys are in
+the E table of `scripts/qa/flows/audit-provenance.mjs`; `audit-prov-about-figures` passes on a build of 07:06.

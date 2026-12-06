@@ -157,7 +157,9 @@ export default function LetterPage() {
 
       <div className="-mt-3 mb-8 flex flex-wrap items-center gap-2 text-sm">
         <Pill icon={<CalendarDays className="size-3.5" />} to={isFullDate(date) ? to.day(date) : undefined}>{niceDate(date)}</Pill>
-        {(stub?.loc ?? place) && <Pill icon={<MapPin className="size-3.5" />} to={stub?.place ? to.place(stub.place) : undefined}>{stub?.loc ?? place}</Pill>}
+        {/* the place as the letter's file gives it; where the index files the letter under another place ("Allston" under
+            Boston), that place page's name follows in brackets — the link leads there (finding A12-12) */}
+        {place && <Pill icon={<MapPin className="size-3.5" />} to={stub?.place ? to.place(stub.place) : undefined}>{place}{stub?.loc && !sameSpelling(stub.loc, place) && <span className="text-faint"> ({stub.loc})</span>}</Pill>}
         {(raw || stub) && <Pill icon={<ScrollText className="size-3.5" />}><span className="tabular-nums">{nf(raw?.word_count ?? stub?.wc)}</span> words</Pill>}
         {meta.recipient_role && <Pill>{titleCase(meta.recipient_role)}</Pill>}
         {replyTo && (replyStub

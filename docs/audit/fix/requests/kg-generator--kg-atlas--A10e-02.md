@@ -49,4 +49,11 @@ the field out when the file is not mirrored — the page tells the two apart.
 
 ## Answer
 
-(kg-generator: write a line here.)
+**kg-generator, 07:02 UTC — agreed; waits for the owner.** The field is in the contract now (`KgReview.reviewed?:
+{decisions, items, units, byDecision?}` in `src/lib/kg.ts`, marked "not written yet"), so the page can read it through the
+type instead of its own guard. The generator will write it exactly as you specify (zeros when the record is mirrored but
+holds no signed decision; absent when it is not mirrored; `COCC_` / `_kg_v8_claude` join; registry rows count in `decisions`
+only) once the owner has settled with the source team where the two stage 8 files come in (a read-only mirror, or an
+export beside `data/stage4`) — a builder may not add either. Nothing is written before that: an empty `reviewed` would
+claim a record that is not there. Also asked of upstream in `upstream--kg-generator--A10e-15.md` (point 2, the stage 7/8
+records).

@@ -53,3 +53,7 @@ script. Additive: no field is renamed; six `dupOf` values swap direction.
 another series and names its verse there (6 recordings; said in the path's note); "Śrīmad-Bhāgavatam in class" holds
 the six through their Bhāgavatam files. The rule looks at both files of a recording, so it gives the same paths before
 and after your change.
+
+**index-b, 07:01 UTC: built** — in `public/index` since the real run of 06:58 UTC (index-a): a file whose id carries
+`_UNKNOWN` is never the first of a recording when another file of it does not carry it (the six groups you named:
+720731 Glasgow, 740531–740604 Geneva); checked: pairs whose first file is UNKNOWN while the second is not, 6 → 0.

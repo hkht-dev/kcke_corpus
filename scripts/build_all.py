@@ -30,8 +30,10 @@ data/stage4.SHA256SUMS.txt for stage 4), of the reviewed lists it reads, itself 
 which is committed with the generated files, so a fresh checkout (CI) knows what is up to date. A builder also runs
 when the folder it writes is missing.
 
-The state file holds the keys and nothing else. When a builder ran and how long it took is printed and appended to
-build_all.log (beside the checkout's folders, never committed), so a run that changes no data changes no committed file.
+The state file holds, per builder, the key, the mirror commits its files are made from (`from`: texts = stage 3,
+knowledge = stage 4) and what its check said (`check`) — nothing that changes when the data does not. When a builder
+ran and how long it took is printed and appended to build_all.log (beside the checkout's folders, never committed), so
+a run that changes no data changes no committed file.
 
 A build that did not happen is never recorded as done:
   * a builder that cannot do its work on this machine is "skipped — still stale" and stays stale in --check and --list:
@@ -42,7 +44,11 @@ A build that did not happen is never recorded as done:
     these), but the exit code is 10 and the summary of the run says what is older than its inputs;
   * a builder that ran while a builder it is built from was stale and not part of the run (--only sem with a stale
     index) has written its files, but is not recorded: it runs again after the other one. One that writes into the
-    checkout itself (kgcensus, kgdoc) does not run at all then.
+    checkout itself (kgcensus, kgdoc) does not run at all then;
+  * a builder whose script, a script it is built from or a reviewed list it reads was edited while it ran (many people
+    work in this checkout) is not recorded: its files were made from what was there before, so it runs again;
+  * a builder with a check (coverage: scripts/validate_coverage.py) is recorded only when the check passes; a failed
+    check stops the build like a failed builder.
 kgcensus and kgdoc follow the knowledge digest: what the raw stage 4 files hold that the digest leaves out (about a
 minute; only when the stage 4 mirror or build_kg.py changed), and the document printed from the digest's own build
 report — so docs/KG_PIPELINE.md never describes the digest before the last one. Both write into this checkout and
@@ -82,6 +88,7 @@ STAGE4 = _loc("STAGE4_DIR", OUT_ROOT, "data", "stage4")
 SUMS3 = os.path.join(INDEX, "SHA256SUMS.txt")
 SUMS4 = _loc("STAGE4_SUMS", os.path.dirname(STAGE4), "stage4.SHA256SUMS.txt")
 SOURCE4_JSON = _loc("STAGE4_SOURCE_JSON", os.path.dirname(STAGE4), "SOURCE_stage4.json")
+QUARANTINE = os.path.join(os.path.dirname(STAGE4), "stage4_quarantine.json")   # the sync's record of quarantined stage 4 files
 KG = _loc("KG_DIR", os.path.dirname(INDEX), "kg")              # generated folders are siblings of the index folder
 PAGEFIND = _loc("PAGEFIND_DIR", os.path.dirname(INDEX), "pagefind")
 STATE = os.path.join(INDEX, "build_state.json")
@@ -194,42 +201,54 @@ def script(name):
     return os.path.join(ROOT, "scripts", name)
 
 
-# name, script, command, inputs (callables → identity strings), builders it depends on, folder/file that must exist afterwards
+# the scripts whose reviewed lists a builder reads (itself, or through the index it is built from) — see overrides_id()
+LISTS_INDEX, LISTS_KG, LISTS_SEM = ("build_index.py",), ("build_kg.py", "build_index.py"), ("sem/build_sem.py", "build_index.py")
+
+# name, script, command, inputs (callables → identity strings), builders it depends on, folder/file that must exist afterwards;
+# lists: see above; reads: the mirrors its files are made from ("texts" = stage 3, "knowledge" = stage 4), recorded as
+# `from` with the key; check: a command that must pass before the run is recorded (a failure stops the build)
 BUILDERS = [
     dict(name="index", script="build_index.py", cmd=lambda: [sys.executable, script("build_index.py")],
-         inputs=lambda: [stage3_id(), source_commit(), overrides_id("build_index.py")], after=[], out=lambda: os.path.join(INDEX, "manifest.json")),
+         inputs=lambda: [stage3_id(), source_commit(), overrides_id(*LISTS_INDEX)], after=[], out=lambda: os.path.join(INDEX, "manifest.json"),
+         lists=LISTS_INDEX, reads=("texts",)),
     dict(name="songs", script="build_songs.py", cmd=lambda: [sys.executable, script("build_songs.py")],
-         inputs=lambda: [stage3_id("songs/")], after=[], out=lambda: os.path.join(INDEX, "songs")),
+         inputs=lambda: [stage3_id("songs/")], after=[], out=lambda: os.path.join(INDEX, "songs"), reads=("texts",)),
     dict(name="graph", script="build_graph.py", cmd=lambda: [sys.executable, script("build_graph.py"), "--index", INDEX],
-         inputs=lambda: [stage3_id()], after=["index"], out=lambda: os.path.join(INDEX, "related")),
+         inputs=lambda: [stage3_id()], after=["index"], out=lambda: os.path.join(INDEX, "related"), reads=("texts",)),
     dict(name="coverage", script="build_coverage.py",
          cmd=lambda: [sys.executable, script("build_coverage.py"), "--stage3", MIRROR, "--stage4", STAGE4,
                       "--out", os.path.join(INDEX, "stage4")] + (["--commit", stage4_commit()] if stage4_commit() else []),
-         inputs=lambda: [stage3_id(), stage4_id(), stage4_commit()], after=[], out=lambda: os.path.join(INDEX, "stage4")),
+         # the sync's quarantine record decides which stage 4 files count as held back upstream (scripts/mirror_tool.py)
+         inputs=lambda: [stage3_id(), stage4_id(), stage4_commit(), file_id(QUARANTINE)], after=[], out=lambda: os.path.join(INDEX, "stage4"),
+         reads=("texts", "knowledge"),
+         # the pipeline package's validator: public/index/stage4 against itself and both mirrors (read only, about 10 s)
+         check=lambda: [sys.executable, script("validate_coverage.py"), "--index", os.path.join(INDEX, "stage4"),
+                        "--stage3", MIRROR, "--stage4", STAGE4, "--quiet"]),
     dict(name="kg", script="build_kg.py",
          cmd=lambda: [sys.executable, script("build_kg.py"), "--src", STAGE4, "--out", KG, "--index", INDEX, "--corpus", MIRROR],
          # also the stage 3 mirror and the index: asked/ reads the talk transcripts, and every label, date and place
          # comes from public/index — a re-made index must re-make the digest
-         inputs=lambda: [stage4_id(), stage3_id(), overrides_id("build_kg.py", "build_index.py")], after=["index"], out=lambda: KG),
+         inputs=lambda: [stage4_id(), stage3_id(), overrides_id(*LISTS_KG)], after=["index"], out=lambda: KG,
+         lists=LISTS_KG, reads=("texts", "knowledge")),
     dict(name="search", script="build_search.mjs", cmd=lambda: ["node", script("build_search.mjs")],
-         inputs=lambda: [stage3_id()], after=[], out=lambda: PAGEFIND),
+         inputs=lambda: [stage3_id()], after=[], out=lambda: PAGEFIND, reads=("texts",)),
     # search by meaning (docs/SEM_NOTES.md): needs numpy scipy gensim scikit-learn umap-learn snowballstemmer; without
     # them it changes nothing and exits 0. SEM_WORK=<folder> keeps its trained model between runs.
     # `needs`: without these packages the script changes nothing — build_all then does not start it and does not
     # record it; `skip_code`: the same said by the script itself (exit 3 = "skipped, nothing changed").
     dict(name="sem", script="sem/build_sem.py", cmd=lambda: [sys.executable, script("sem/build_sem.py"), "--out", os.path.join(INDEX, "sem")],
-         inputs=lambda: [stage3_id(), overrides_id("sem/build_sem.py", "build_index.py")], after=["index"], out=lambda: os.path.join(INDEX, "sem"),
-         needs=SEM_NEEDS, skip_code=EXIT_SKIPPED),
+         inputs=lambda: [stage3_id(), overrides_id(*LISTS_SEM)], after=["index"], out=lambda: os.path.join(INDEX, "sem"),
+         needs=SEM_NEEDS, skip_code=EXIT_SKIPPED, lists=LISTS_SEM, reads=("texts",)),
     # The two below write into the checkout itself, not into the generated folders (`writes`), and stand last, so that
     # a fault in a document tool never keeps a data builder from running. The census is keyed by the stage 4 mirror and
     # (through `after`) by build_kg.py, whose FAMILIES it reads; the document by the key of the digest itself.
     dict(name="kgcensus", script="kg/raw_census.py", writes="scripts/kg/raw_census.json",
          cmd=lambda: [sys.executable, script("kg/raw_census.py"), "--src", STAGE4, "--jobs", "2"],
-         inputs=lambda: [stage4_id()], after=["kg"], out=lambda: script("kg/raw_census.json")),
+         inputs=lambda: [stage4_id()], after=["kg"], out=lambda: script("kg/raw_census.json"), reads=("knowledge",)),
     dict(name="kgdoc", script="kg/pipeline_doc.py", writes="docs/KG_PIPELINE.md",
          cmd=lambda: [sys.executable, script("kg/pipeline_doc.py"), "--out", KG],
          inputs=lambda: [key_of(BY_NAME["kg"]), file_id(script("kg/raw_census.json"))], after=["kg", "kgcensus"],
-         out=lambda: os.path.join(ROOT, "docs", "KG_PIPELINE.md")),
+         out=lambda: os.path.join(ROOT, "docs", "KG_PIPELINE.md"), reads=("texts", "knowledge")),
 ]
 BY_NAME = {b["name"]: b for b in BUILDERS}
 
@@ -254,9 +273,10 @@ def load_state():
 
 
 def save_state(state):
-    """Keys only (and "marked" for a builder recorded without a run) — no time of day, no duration: the file is
-    committed, and a run that changes no data must leave it byte for byte as it was."""
-    state = {n: {k: v for k, v in e.items() if k in ("key", "marked")} for n, e in state.items() if isinstance(e, dict)}
+    """The key of each builder, "marked" for one recorded without a run, `from` (the mirror commits its files are made
+    from) and `check` (what its check said) — no time of day, no duration: the file is committed, and a run that changes
+    no data must leave it byte for byte as it was."""
+    state = {n: {k: v for k, v in e.items() if k in ("key", "marked", "from", "check")} for n, e in state.items() if isinstance(e, dict)}
     text = json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
     try:
         with open(STATE, encoding="utf-8") as f:
@@ -288,6 +308,26 @@ def held_back(b):
     if lacking:
         return "Python packages missing: %s" % ", ".join(lacking)
     return ""
+
+
+def edited(b):
+    """What of a builder's key people change by hand, perhaps while it runs: its script, the scripts of the builders it
+    is built from, the reviewed lists it reads. Taken before and after a run: when it differs, the files were made from
+    what was there before, and the run is not recorded. (The whole key cannot be compared: the index rewrites
+    SHA256SUMS.txt, which is part of it. The mirrors cannot change under the data lock.)"""
+    return [file_id(script(b["script"]))] + [file_id(script(BY_NAME[d]["script"])) for d in b["after"]] + \
+        ([overrides_id(*b["lists"])] if b.get("lists") else [])
+
+
+def made_from(b):
+    """The mirror commits a builder's files are made from — `texts` (stage 3) and `knowledge` (stage 4) — for the
+    "Generated data" block of What's new. No time of day: the state file is committed."""
+    out = {}
+    if "texts" in b.get("reads", ()) and source_commit() not in ("none", "None", ""):
+        out["texts"] = source_commit()
+    if "knowledge" in b.get("reads", ()) and stage4_commit():
+        out["knowledge"] = stage4_commit()
+    return out
 
 
 def stale_parents(b, state):
@@ -394,7 +434,7 @@ def main():
         log("%s: running scripts/%s (%s)" % (n, b["script"], why))
         if behind:
             log("%s: note — it is built from %s, stale and not part of this run: the result will not be recorded as up to date" % (n, " and ".join(behind)))
-        t0 = time.time()
+        t0, hand = time.time(), edited(b)
         r = subprocess.run(cmd, cwd=ROOT, env=env)
         took = time.time() - t0
         if r.returncode == b.get("skip_code", -1):
@@ -406,12 +446,27 @@ def main():
             log("%s: FAILED (exit %d) — later builders were not run" % (n, r.returncode))
             record_run(n, "FAILED (exit %d)" % r.returncode, took)
             return r.returncode or 1
+        check = None
+        if b.get("check") and os.path.isfile(b["check"]()[1]):
+            by = os.path.relpath(b["check"]()[1], ROOT)
+            c = subprocess.run(b["check"](), cwd=ROOT, env=env)
+            if c.returncode != 0:
+                log("%s: its check FAILED (%s, exit %d) — not recorded; later builders were not run" % (n, by, c.returncode))
+                record_run(n, "check FAILED: %s exit %d" % (by, c.returncode), took)
+                return c.returncode
+            check = {"by": by, "ok": True}
+        if edited(b) != hand:
+            log("%s: done in %.1fs — not recorded: its script, a script it is built from or a reviewed list changed while "
+                "it ran; it runs again" % (n, took))
+            record_run(n, "ran (%s) while its code or lists were edited: not recorded" % why, took)
+            skipped.append(n)
+            continue
         if behind:
             log("%s: done in %.1fs — not recorded: it runs again after %s" % (n, took, " and ".join(behind)))
             record_run(n, "ran (%s) from a stale %s: not recorded" % (why, " and ".join(behind)), took)
             skipped.append(n)
             continue
-        state[n] = {"key": key_of(b)}
+        state[n] = dict({"key": key_of(b)}, **{k: v for k, v in (("from", made_from(b)), ("check", check)) if v})
         save_state(state)
         log("%s: done in %.1fs" % (n, took))
         record_run(n, "ran (%s), key %s" % (why, state[n]["key"]), took)

@@ -50,3 +50,9 @@ Check I would run on the result: for every person, `{ l.id | slug ∈ (l.toSlugs
   head of the letter.
 - `LTR_UNDATED_SRIMAN_RADHA_MOHAN_DAS_B_001`: `to` is "Sriman Radha Mohan das Brahmacary, ISKCON Atlanta, ACBS/nkd" —
   the typist's reference has entered the addressee.
+
+**index-b, 07:01 UTC: built** — in `public/index` since the real run of 06:58 UTC (index-a): `letters.json → toSlugs` on
+315 letters (absent where the letter is under its `toSlug` only); `src/lib/types.ts` `LetterStub.toSlugs` is there.
+Your check, run on `public/index`: for every person, the letters naming them in `toSlugs ?? [toSlug]` equal
+`people/{slug}.json → letterIds` — 0 of 2,308 differ. Recipient lines are now split by names known elsewhere (A10b-34)
+and cut lists read on from the address (A2b-25): see `docs/audit/fix/handback/index-b.md` for what is left.

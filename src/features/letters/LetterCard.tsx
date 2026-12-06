@@ -27,7 +27,7 @@ export const LetterCard = memo(function LetterCard({ l, hideRecipient, layer, to
     </span>
   ) : <span aria-hidden className="text-center text-xs font-semibold uppercase leading-tight tracking-widest">No<br />date</span>;
   return (
-    <article role="listitem" className="group relative flex h-full min-w-0 overflow-hidden rounded-2xl border border-line bg-surface transition-[transform,box-shadow,border-color] duration-200 focus-within:border-accent hover:-translate-y-0.5 hover:border-letters/50 hover:shadow-e2">
+    <div role="listitem" className="h-full min-w-0"><article className="group relative flex h-full min-w-0 overflow-hidden rounded-2xl border border-line bg-surface transition-[transform,box-shadow,border-color] duration-200 focus-within:border-accent hover:-translate-y-0.5 hover:border-letters/50 hover:shadow-e2">
       {/* first in the document, last on the envelope */}
       {isFullDate(l.d)
         ? <Link to={to.day(l.d)} title={`${niceDate(l.d)}: everything from this day`} className={cn(stampBox, "relative z-10 order-last transition-colors hover:border-letters hover:bg-letters/20")}><span className="sr-only">{niceDate(l.d)}</span>{stamp}</Link>
@@ -56,6 +56,6 @@ export const LetterCard = memo(function LetterCard({ l, hideRecipient, layer, to
         </div>
       </div>
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-1 opacity-50" style={{ background: AIRMAIL }} />
-    </article>
+    </article></div>
   );
 });

@@ -82,8 +82,23 @@ const LISTS: Record<string, string> = {
 };
 /** everyday spelling → the texts' spelling */
 const EVERYDAY: Record<string, string> = Object.fromEntries(Object.entries(LISTS).flatMap(([corpus, everyday]) => everyday.split(" ").filter((e) => e !== corpus).map((e) => [e, corpus])));
-/** the texts' spelling → the most common everyday spelling (the first of its list) */
-const COMMON: Record<string, string> = Object.fromEntries(Object.entries(LISTS).map(([corpus, everyday]) => [corpus, everyday.split(" ")[0]]).filter(([corpus, e]) => e !== corpus));
+/**
+ * The texts' spelling → the everyday spelling searched with it, only where that spelling adds at least ten records of
+ * its own (measured on the bundle of 6 Dec 2026, en_ab3686bc61: "krishna" adds 2,887 records to "krsna", "vrindaban"
+ * 1,416 to "vrndavana", "swami" 7,070 to "svami"; "geeta", "shastra" or "shloka" add fewer than ten and are not
+ * searched). A shortened form that would also find other words ("shiv" finds Shivaji, "vraj" Vrajendra) is not used.
+ */
+const COMMON: Record<string, string> = {
+  krsna: "krishna", krsnas: "krishnas", radhakrsna: "radhakrishna", caitanya: "chaitanya", caritamrta: "charitamrita",
+  caitanyacaritamrta: "chaitanyacharitamrita", vrndavana: "vrindaban", vraja: "braj", navadvipa: "nabadwip", dvaraka: "dwarka",
+  kuruksetra: "kurukshetra", jagannatha: "jagannath", prabhupada: "prabhupad", sri: "shri", srila: "shrila", srimad: "shrimad",
+  bhagavata: "bhagwat", bhagavatam: "bhagwatam", bhagavad: "bhagwad", bhagavan: "bhagvan", siva: "shiva", visnu: "vishnu",
+  vaisnava: "vaishnava", vaisnavas: "vaishnavas", narayana: "narayan", rsi: "rishi", rsis: "rishis", maharsi: "maharishi",
+  upanisad: "upanishad", upanisads: "upanishads", asrama: "ashram", asramas: "ashrams", brahmacari: "brahmachari",
+  brahmacaris: "brahmacharis", sannyasa: "sanyas", sannyasi: "sanyasi", acarya: "acharya", acaryas: "acharyas", kirtana: "kirtan",
+  sankirtana: "sankirtan", harinama: "harinam", prasada: "prasad", svami: "swami", svamis: "swamis", sakti: "shakti",
+  sankara: "shankar", candra: "chandra", laksmi: "lakshmi", krpa: "kripa", ramayana: "ramayan", gauranga: "gaurang", haridasa: "haridas",
+};
 /** Lower case, diacritics off, punctuation out: how a word is looked up in the table above. */
 const plainWord = (w: string) => w.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[’']s$/, "s").replace(/[^a-z0-9]/g, "");
 function respell(text: string, map: Record<string, string>): string | null {

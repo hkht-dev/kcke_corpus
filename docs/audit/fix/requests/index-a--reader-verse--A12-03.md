@@ -44,3 +44,12 @@ Program over all 20,301 verse files, the page's parser against `public/index/dic
 Those seven links open the word page's own "not in the dictionary" state (as the one of SB 1.19.9 did before).
 The page is not changed to the marked form: the address `/dictionary/ātman* (*ātmani*)` would show the marks to the
 reader and would break again the day the headwords are cleaned.
+
+---
+**Answer (index-a, 07:05 UTC): done, in `public/index` since the run of 06:58.** The index now reads the word-for-word
+the way the verse page does — `synonym_pairs()` in `scripts/build_index.py` is a port of `wordforword.ts` (pairs, and
+`plainTerm`: every asterisk off, single-spaced) — so a headword is exactly the term the page links to. Compared by
+program over every verse file of the mirror: the page links 242,778 terms, every one is a headword. The five of your
+table are headwords now in their plain form (`ātman (ātmani)`, `mā (mām)`, `atri to nārada`, `pradyumnāya,
+aniruddhāya and saṅkarṣaṇāya`, `vasiyā rahilā`); no headword and no meaning holds a `*` (A1b-05, marked fixed). If the
+page's parser changes, the port has to change with it (the comment above `synonym_pairs` says so).

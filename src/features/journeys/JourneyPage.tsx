@@ -160,7 +160,7 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
         <h2 className="label">{spark.mode === "words" ? "Words" : "Stops"} per {spark.unit}</h2>
         <KindLegend j={j} />
       </div>
-      <Spark data={spark} height={76} onPick={(b) => { if (b.first >= 0) scrollToRow(rowOfStop[b.first]); }} />
+      <Spark data={spark} height={76} legend={false} onPick={(b) => { if (b.first >= 0) scrollToRow(rowOfStop[b.first]); }} />
     </div>
   ) : null;
 

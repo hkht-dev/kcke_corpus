@@ -237,6 +237,12 @@ export default [
       await t.go(`/read/${book}`, { wait: "main h1" });
       const listed = await page.locator("section[aria-labelledby='before-chapters'] a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
       t.expect(JSON.stringify(listed) === JSON.stringify(texts.map((c) => `/books/${fm.code}/${c.id}`)), `the ${texts.length} texts before the chapters listed in order`, listed.join(" "), TOC);
+      /* the book's reading plan offered under its title (request of timeplace-places, A3b-17): the Gītā a chapter a day */
+      if (book === "BG") {
+        const n = (t.index("public/index/verses/toc/BG.json")?.groups ?? []).flatMap((g) => g.divisions).length;
+        const plan = await page.locator('main header a[href^="/journeys/"]').first().getAttribute("href").catch(() => null);
+        t.expect(plan === `/journeys/bhagavad-gita-in-${n}-days`, `the reading plan /journeys/bhagavad-gita-in-${n}-days offered on /read/BG`, plan, TOC);
+      }
       const last = texts[texts.length - 1];
       await t.go(`/read/${book}/${first.key}`, { wait: "main article[data-vid]" });
       const prev = await page.locator('main a[rel="prev"]').first().getAttribute("href");

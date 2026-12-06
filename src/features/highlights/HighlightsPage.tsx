@@ -85,7 +85,7 @@ function toMarkdown(groups: Group[], total: number): string {
       const n = note(h); if (n.length) out.push(...n, "");
     }
     if (g.kg.length) {
-      out.push(`### Study notes on ${g.about} — ${NOTE_LABEL}`, "");
+      out.push(`### ${g.about === kindLine(g.path) ? "Study notes" : `Study notes on ${g.about}`} — ${NOTE_LABEL}`, "");
       for (const h of g.kg) {
         out.push(`- ${h.quote.replace(/\s*\n\s*/g, " ")} ([open](${origin}${hlHref(h)}) · ${colorName(h.color).toLowerCase()} · ${day(h.createdAt)})`);
         const n = note(h, "  "); if (n.length) out.push(...n);
@@ -270,7 +270,7 @@ export default function HighlightsPage() {
                 <section key={g.path} aria-label={g.title} className="[contain-intrinsic-size:auto_320px] [content-visibility:auto]">
                   <header className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-2">
                     <h2 className="h-section min-w-0"><GroupTitle g={g} /></h2>
-                    <span className="text-xs text-muted">{kindLine(g.path)}</span>
+                    {g.title !== kindLine(g.path) && <span className="text-xs text-muted">{kindLine(g.path)}</span>}
                     <span className="ml-auto flex items-center gap-2 text-xs tabular-nums text-muted">
                       {plural(g.text.length + g.kg.length, "entry", "entries")}
                       <button type="button" onClick={() => void copyGroup(g)} className="no-print inline-flex items-center gap-1 rounded-full px-2 py-1 hover:bg-[var(--hover)] hover:text-ink max-sm:min-h-11" title="Copy everything marked on this page, each with its citation"><Copy aria-hidden className="size-3.5" />Copy all</button>
@@ -284,7 +284,7 @@ export default function HighlightsPage() {
                   {g.kg.length > 0 && (
                     <div className={cn("rounded-2xl border border-dashed border-line p-3 sm:p-4", g.text.length > 0 && "mt-4")}>
                       <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-                        <h3 className="h-card min-w-0">Study notes on {g.about}</h3>
+                        <h3 className="h-card min-w-0">{g.about === kindLine(g.path) ? "Study notes" : <>Study notes on {g.about}</>}</h3>
                         <KgNotice compact className="!py-1" />
                       </div>
                       <ul className="grid grid-cols-1 gap-3">

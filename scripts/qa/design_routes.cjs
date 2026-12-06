@@ -45,7 +45,7 @@ module.exports = [
   R("explore-flows", "/explore/flows", 2, { wait: 2500 }),
   R("explore-constellation", "/explore/constellation", 2, { wait: 3500 }),
   R("explore-words", "/explore/words", 2, { wait: 2500 }),
-  R("search", "/search?q=surrender", 1, { wait: 2500 }),
+  R("search", "/search?q=surrender", 1, { wait: 2500, phoneKnown: { match: ["li. → right", "a.group flex min-h-11", "btn btn-ghost btn-sm -ml-2.5"], why: "request search--qa-smoke--A11-15" } }),
   R("songs", "/songs", 1),
   R("song", "/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA", 1),
   R("song-book", "/songs/books/SONGBK_SARANAGATI", 2),

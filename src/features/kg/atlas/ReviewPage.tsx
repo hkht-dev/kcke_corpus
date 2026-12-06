@@ -125,6 +125,7 @@ export default function ReviewPage() {
                     <summary className="flex min-h-11 cursor-pointer items-center text-accent hover:underline sm:min-h-0">All {nf(status.length)} wordings, as the extraction wrote them</summary>
                     <div className="scrollbar-thin mt-3 max-h-[26rem] overflow-auto rounded-xl border border-line" role="region" aria-label="Every status wording with its code" tabIndex={0}>
                       <table className="w-full min-w-[30rem] text-sm">
+                        <caption className="sr-only">Every status wording with its code</caption>
                         <thead className="sticky top-0 bg-raised text-left label">
                           <tr><th scope="col" className="px-3 py-2 font-semibold">Status</th><th scope="col" className="px-3 py-2 font-semibold">Code in the files</th><th scope="col" className="px-3 py-2 text-right font-semibold">Units</th><th scope="col" className="px-3 py-2 text-right font-semibold">Share</th></tr>
                         </thead>
@@ -182,6 +183,7 @@ export default function ReviewPage() {
                 <Section title="By collection" hint={`${nf(collections.length)} collections`}>
                   <div className="card scrollbar-thin overflow-x-auto" role="region" aria-label="By collection (the table moves sideways on a narrow screen)" tabIndex={0}>
                     <table className="w-full min-w-[620px] text-sm">
+                      <caption className="sr-only">By collection</caption>
                       <thead>
                         <tr className="border-b border-line text-left label">
                           <th scope="col" className="px-4 py-3 font-semibold">Collection</th>
@@ -289,6 +291,7 @@ function CodeTable({ rows, words, label, unit = "Count" }: { rows: [string, numb
   return (
     <div className="scrollbar-thin mt-3 max-h-[26rem] overflow-auto rounded-xl border border-line" role="region" aria-label={label} tabIndex={0}>
       <table className="w-full min-w-[26rem] text-sm">
+        <caption className="sr-only">{label}</caption>
         <thead className="sticky top-0 bg-raised text-left label">
           <tr><th scope="col" className="px-3 py-2 font-semibold">In words</th><th scope="col" className="px-3 py-2 font-semibold">Code in the files</th><th scope="col" className="px-3 py-2 text-right font-semibold">{unit}</th></tr>
         </thead>

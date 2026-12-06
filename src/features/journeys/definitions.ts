@@ -558,7 +558,12 @@ export function sparkOf(j: Journey): SparkData | null {
     j.sections.forEach((sec, si) => { for (let i = sec.start; i < sec.start + sec.count; i++) t.add(si, j.stops[i].kind, 1, i); });
     data = { mode: "count", unit: j.unit, buckets: t.done((i) => j.sections[i].label), max: 0 };
   }
-  if (data) { data.max = data.buckets.reduce((m, b) => Math.max(m, b.total), 0); if (data.buckets.length < 2 || !data.max) data = null; }
+  // R11: at least five buckets with a value, and bars that differ (eleven equal bars say nothing): otherwise no strip
+  if (data) {
+    data.max = data.buckets.reduce((m, b) => Math.max(m, b.total), 0);
+    const filled = data.buckets.filter((b) => b.total > 0);
+    if (filled.length < 5 || new Set(filled.map((b) => b.total)).size < 2) data = null;
+  }
   sparkCache.set(j, data);
   return data;
 }

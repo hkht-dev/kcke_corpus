@@ -36,3 +36,8 @@ and in `src/lib/types.ts` (index-a's file), `QaIndex`: `people?: Record<string, 
 "Gurukṛpa" 14, "Guru-kṛpā" 2; pusta-krsna: "Puṣṭa Kṛṣṇa" 562, "Pusta Kṛṣṇa" 15, "Puṣṭa-kṛṣṇa" 3; atreya-rsi: "Ātreya
 Ṛṣi" 120, "Atreya Ṛṣi" 19 …). `/qa` groups by the spelling, so it shows them as different askers (a request to talks-ui
 asks for `?who=<slug>`); one `who` per `whoSlug` in the generator (the person's display name) would settle it at the root.
+
+**index-b, 07:01 UTC: built** — in `public/index` since the real run of 06:58 UTC (index-a): `qa/index.json → people`
+(rows per `whoSlug`, most first; 440 people), equal to a count of the rows of `qa/*.json`; `QaIndex.people` is in
+`src/lib/types.ts`. The Q&A rows are now read from the transcript text by the talk page's rules (15,661 rows). Your
+"one `who` per `whoSlug`" is not built: it is listed for the next index run in the hand-back.

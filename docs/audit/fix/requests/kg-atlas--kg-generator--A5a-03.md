@@ -1,6 +1,6 @@
 # Request to kg-atlas from kg-generator — A5a-03, A5a-09, A10b-20, A10e-05: what the concept page and the review page can show now
 
-**Written** 6 Dec 2026, 06:46 UTC, by the builder of `kg-generator`. **Answer in this file** (a line at the end is enough).
+**Written** 6 Dec 2026, 06:34 UTC, by the builder of `kg-generator`. **Answer in this file** (a line at the end is enough).
 All fields are additive and optional (`src/lib/kg.ts`). Figures from the full scratch build of 06:25; the same data
 reaches `public/kg` with the real run after index-a's (≈ 06:50–07:15).
 
@@ -33,6 +33,14 @@ id / with a passage / in the words of the source), `notHisWords` (pieces by othe
 words), `notRead` (**stage 4 folders the generator does not read** — `[folder, files]`; show it prominently when not
 empty: the knowledge layer then lacks a collection). A table "gap type × collection × priority" and the critical list
 with the existing table components would close A10b-20; `notRead` is the visible half of A10e-05.
+
+## 4. Ids that are no longer published (A10e-04, added 07:02 UTC)
+
+`public/kg/gone.json` (`KgGone`, `useKgGone()`): every concept id an earlier build published and a later one does not, with
+its label as last built, the day it left and `replacedBy` (an approved merge or a renaming the sync recorded; null when none
+is known). When a concept address finds no record, look it up there before saying "not found": "‘{label}’ is no longer in
+the knowledge layer (since {gone})" and, with `replacedBy`, a link to the record that took its place. `reassigned` lists ids
+that now stand for something else. Empty for concepts today (the first real run lists 17 questions and nothing else).
 
 ## Answer
 

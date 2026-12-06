@@ -1,6 +1,6 @@
 # Request to kg-panel from kg-generator — U2 step 1: the digest now carries each item's id, the passage it rests on, its tier and review priority
 
-**Written** 6 Dec 2026, 06:30 UTC, by the builder of `kg-generator`. **Answer in this file** (a line at the end is enough).
+**Written** 6 Dec 2026, 06:25 UTC, by the builder of `kg-generator`. **Answer in this file** (a line at the end is enough).
 Everything is additive: no field a page reads was removed or renamed; old unit files (offline, a release before the
 rebuild) simply lack the new fields. The contract is `src/lib/kg.ts` (`KgPassage`, `KgTrace`, `kgItemId`, `KgUnit`,
 `KgPart`); this file says what the page should do with it.

@@ -26,6 +26,8 @@ export interface ParsedLetter {
   /** label the source put in front of the postscript, with its own punctuation: "P.S.", "NB:", "cc:" … */
   psLabel: string | null;
   postscript: string | null;
+  /** the file's `postscript` goes on with the letter (postscriptGoesOn): it is read here as part of the body */
+  joined: boolean;
 }
 
 const SIG_RE = /^(?:A\.?\s?C\.?\s?B(?:haktivedanta|\.)|Abhay\b|Goswami Abhay|Tridandi)/;
@@ -76,9 +78,40 @@ function closingStart(body: string, i: number, end: number): number | null {
   return last.length <= CLOSING_SHORT && CLOSING_FORMULA.test(last) ? s : null;
 }
 
+/** A label that opens a real postscript or note: "P.S.", "N.B.", "Encl.", "cc:", "copy to …", "p.t.o.". */
+const PS_HEAD_RE = /^(?:P\.?\s?S\b|N\.?\s?B\b|n\.?\s?b\b|p\.\s?s\b|c\.\s?c\b|cc\b|CC\b|[Pp]\.\s?[Tt]\.\s?[Oo]\b|E[Nn][Cc]|encl|Enclosure|[Cc]opy\b|Post\s?script)/;
+/** body_text ending in the line "A.C. Bhaktivedanta Swami" (and a typist's reference): where the source cut the letter. */
+const SIGNED_END = /(?:^|\n)[ \t]*A\.?\s?C\.?\s?Bhaktivedanta Swami[ \t]*(?:\n[ \t]*ACBS?\s*[/:][^\n]*)?$/;
+const SIGN_OFF = /\b(?:yours?|well[- ]?wisher|sincerely|affectionately|faithfully|obediently|respectfully|thanking you)\b[^.!?]{0,40}$/i;
+
+/** Does the file's `postscript` go on with the letter? The source ends body_text at the line "A.C. Bhaktivedanta Swami"
+ *  and files the rest as the postscript — also where the name stands inside the text: in a sentence ("He is | A.C.
+ *  Bhaktivedanta Swami | , a messenger from India …"), in a form ("in the name of", "Signed:"), or as the letterhead
+ *  above a letter that then stands whole in `postscript` ("A.C. Bhaktivedanta Swami | Camp Bombay July 28, 1965 My dear
+ *  Buro, …"): 77 files. That is no postscript. A real one follows a sign-off ("Your ever well-wisher,") or a finished
+ *  sentence, or opens with its label. */
+export function postscriptGoesOn(raw: RawLetter): boolean {
+  const ps = raw.postscript?.trim();
+  if (!ps || PS_HEAD_RE.test(ps)) return false;
+  const body = (raw.body_text ?? "").replace(/\r/g, "").trim();
+  const m = SIGNED_END.exec(body);
+  if (!m) return false;
+  const head = body.slice(0, m.index).trim();
+  if (!head) return true;                                                         // nothing but the letterhead
+  const last = head.slice(head.lastIndexOf("\n") + 1).trim();
+  return !(SIGN_OFF.test(last) || CLOSING_LINE.test(last) || /[.!?]["”’')\]]*$/.test(head));
+}
+
 export function parseLetter(raw: RawLetter): ParsedLetter {
   const meta = raw.metadata ?? ({} as RawLetter["metadata"]);
   let body = (raw.body_text ?? "").replace(/\r/g, "").trim();
+  // A postscript that goes on with the letter is read with it, in the file's order: on the same line where it begins
+  // inside a sentence (", a messenger …", "and the Zonal Secretary …"), else after a paragraph break.
+  const joined = postscriptGoesOn(raw);
+  if (joined) {
+    const ps = raw.postscript!.replace(/\r/g, "").trim();
+    body = `${body}${/^[,;:)\]]|^[a-z]/.test(ps) ? " " : "\n\n"}${ps}`;
+  }
   let address: string[] = [];
   let salutation = meta.salutation?.trim() || null;
   // A few files captured the whole letter as the "salutation" — then there is nothing to separate.
@@ -130,7 +163,7 @@ export function parseLetter(raw: RawLetter): ParsedLetter {
     }
   }
 
-  let postscript = raw.postscript?.trim() || null;
+  let postscript = joined ? null : raw.postscript?.trim() || null;
   let psLabel: string | null = null;
   if (glued) {
     if (PS_LABEL_RE.test(glued)) psLabel = glued;
@@ -145,7 +178,7 @@ export function parseLetter(raw: RawLetter): ParsedLetter {
   // A label with no postscript behind it ("p.t.o.", "Encs.") is a line of its own after the signature — never dropped.
   if (psLabel && !postscript) { after = after ? `${psLabel} ${after}` : psLabel; psLabel = null; }
 
-  return { address, salutation, body, closing, signature, typist, after, psLabel, postscript };
+  return { address, salutation, body, closing, signature, typist, after, psLabel, postscript, joined };
 }
 
 /* ---------- re-flow ----------

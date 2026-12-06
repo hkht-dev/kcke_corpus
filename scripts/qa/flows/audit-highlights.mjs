@@ -84,7 +84,7 @@ export default [
       await bar.getByRole("button", { name: /Highlight in/ }).nth(1).click();
       await t.go("/me/highlights");
       const main = page.locator("main");
-      await main.getByRole("heading", { name: /^Study notes on / }).waitFor();
+      await main.getByRole("heading", { name: /^Study notes\b/ }).waitFor();
       t.expect((await main.innerText()).includes(NOTICE), `“${NOTICE}” on the list`, "missing", LIST);
       const quotes = await main.locator("blockquote").allInnerTexts();
       t.expect(quotes.length === 1 && quotes[0].includes(tr.slice(0, 20)) && !quotes.some((q) => q.includes(kg.slice(0, 20))), "only the translation is set as a quotation", JSON.stringify(quotes), LIST);
@@ -92,7 +92,7 @@ export default [
       const [md] = await Promise.all([page.waitForEvent("download"), main.getByRole("button", { name: /Markdown/ }).click()]);
       const lines = fs.readFileSync(await md.path(), "utf8").split("\n");
       const at = lines.findIndex((l) => l.includes(kg.slice(0, 25)));
-      const head = lines.findIndex((l) => /^### Study notes on .+ — AI-extracted, pending review$/.test(l));
+      const head = lines.findIndex((l) => /^### Study notes( on .+)? — AI-extracted, pending review$/.test(l));
       t.expect(at > -1 && !lines[at].startsWith(">") && head > -1 && head < at, "in the Markdown the study note stands under its own heading, not as a > quotation", lines[at], LIST);
       t.step("Download as JSON");
       const [js] = await Promise.all([page.waitForEvent("download"), main.getByRole("button", { name: /JSON/ }).click()]);

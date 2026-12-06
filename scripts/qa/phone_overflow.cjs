@@ -5,7 +5,7 @@
 //   routes: scripts/qa/design_routes.cjs. Each page is judged once it is drawn: its heading (or the not-found screen)
 //   is there and no loading sign is left on screen (30 s at most). A page that was not drawn is reported as such,
 //   never as "nothing sticks out". Exit code 1 when a page did not load or something sticks out — except what a
-//   route's `phoneKnown: { match, why }` in design_routes.cjs names (an open finding of another package: reported as
+//   route's `phoneKnown: { match (a text or a list of texts of the reported line), why }` in design_routes.cjs names (an open finding of another package: reported as
 //   known, and reported again when it is no longer seen, so that the note is taken out).
 const { chromium } = require('playwright');
 const routes = require('./design_routes.cjs');
@@ -87,7 +87,7 @@ function drawn() {
       if (!ok) res[key] = { loaded: false, err: `not drawn within ${READY_MS / 1000} s` };
       else {
         const m = await p.evaluate(measure), k = r.phoneKnown;
-        const isKnown = (line) => !!k && line.includes(k.match);
+        const isKnown = (line) => !!k && [].concat(k.match).some((x) => line.includes(x));
         res[key] = { loaded: true, docW: m.docW, edge: m.edge.filter((x) => !isKnown(x)), stickOut: m.stickOut.filter((x) => !isKnown(x)),
           known: k ? [...m.edge, ...m.stickOut].filter(isKnown) : [], knownWhy: k ? k.why : undefined, knownGone: !!k && ![...m.edge, ...m.stickOut].some(isKnown) };
       }

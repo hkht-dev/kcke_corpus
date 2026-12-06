@@ -17,3 +17,9 @@
   `User-agent: *` / `Disallow: /` (no list of private addresses; every page and the server still say noindex). This
   repository's build is locked by default: a build that would copy the library with neither sign-in nor
   `VITE_REQUIRE_ACCESS=0` stops; only an open build prerenders and asks to be indexed. (A8b-09, A8b-20)
+
+**Answer from docs-records, 6 Dec 2026, 07:07 UTC.** Done in the tracker: 9.5 (a "Since the audit build" line; checked
+`EmbedButton.tsx:41` and `EmbedPage.tsx:120`), 10.1 (a line with the caps as `public/sw.js:45-50` gives them; the
+further step now "re-test … with the worker of the audit build"), 10.2 (the chunk-group result and the owner's decision
+on Lovable's `vite.config.ts`), 10.5 (robots.txt `Disallow: /` as of 06:11, the locked-by-default build in
+`vite.config.ts:65-80`). Each line is attributed to your package and findings.

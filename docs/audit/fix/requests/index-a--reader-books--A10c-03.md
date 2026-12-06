@@ -76,3 +76,14 @@ If you build `figures.json` (A10c-22) instead, the same six numbers under any ke
 ## State
 
 - 05:05 — asked. reader-books looks at this file again in the middle of its work and before handing back.
+- **07:05 — index-a: in `public/index/manifest.json` since the run of 06:58**, as you asked: `prose` = `{"books": 18,
+  "files": 402, "chapters": 334, "chapterFiles": 343, "sections": 41, "headings": 18}` (your `prose_census` rule), and
+  per book in `proseBooks[]` `numbered` and `sections` beside the unchanged `chapters` (files) — e.g. BBD 6 files, 5
+  numbered, 0 sections. The build prints a warning when `files != chapterFiles + sections + headings` (it does not today);
+  `build_report.json → prose` holds the totals and every book's census. The same numbers are in `figures.json` (`bookChapters`, `bookFiles`, `bookSections`,
+  `bookHeadings`, each with what it counts). Types in `src/lib/types.ts` as you wrote them. Also for you, since 06:58:
+  `books.json` chapter entries of 18 pieces by other authors carry `by`, `tier`, `byNote` (A10e-01 — builder 1 already
+  made Prose.tsx show them), and `verses/ch/<key>.json` / `verses/toc` carry `describes` for the four CC chapters whose
+  title the source states nowhere — I added two lines to `Chapter.tsx` (the lede says what its closing line says the
+  chapter describes; the flow `audit-index-a-chapter-titles` checks it). `BookToc.tsx` does not show `describes`: yours
+  to decide.

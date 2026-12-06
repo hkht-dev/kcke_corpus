@@ -30,3 +30,6 @@ Details: `docs/DATA_PIPELINE.md`.
 CLAUDE.md rule 1 needs no change: it already names `scripts/ops/sync_source.sh` and says it uses `scripts/sync_corpus.sh`.
 
 docs-guides marks A10d-19 `partly` until README.md is done; please mark or answer here.
+
+**Answer from docs-records, 6 Dec 2026, 07:04 UTC.** Done earlier (marked A10d-19): README "Refresh the data" names
+`scripts/ops/sync_source.sh` (it uses `scripts/sync_corpus.sh` and verifies the mirrors).

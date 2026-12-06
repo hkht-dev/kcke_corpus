@@ -6,7 +6,7 @@ import { BOOK_TITLES, to, verseBook, verseLabel } from "@/lib/refs";
 import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import type { Manifest } from "@/lib/types";
-import { BOOK_TEXT, firstLetter, hasEntries, Hit, letterName, LetterTabs, letterTabId, readQuery, SearchBox, shardOf, squash, TranslitNote, VirtualList } from "./shared";
+import { BOOK_TEXT, firstLetter, hasEntries, Hit, letterName, LetterTabs, letterTabId, LooseNote, looseKeys, looseTyped, readQuery, SearchBox, shardOfTyped, squash, TranslitNote, VirtualList } from "./shared";
 
 interface Row { line: string; id: string; key: string }
 const BOOKS = ["BG", "SB", "CC", "ISO", "NOI"];
@@ -28,7 +28,7 @@ export default function Slokas() {
   const sq = query.key;
   // A typed line opens the letter it begins with. Without one the chosen letter is open — or, when no first line
   // begins with it (F, Q, W, X, Z, an unknown ?l= in the address), the first letter that has lines.
-  const letter = sq ? shardOf(query.text) : hasEntries(tab, counts) || !settled ? tab : firstLetter(counts);
+  const letter = sq ? shardOfTyped(query.text) : hasEntries(tab, counts) || !settled ? tab : firstLetter(counts);
   // The file of a letter is asked for only when it can exist.
   const open = hasEntries(letter, counts);
   const undecided = !open && !settled;
@@ -46,17 +46,30 @@ export default function Slokas() {
 
   const base = useMemo<Row[]>(() => (shard.data ?? []).map(([line, id]) => ({ line, id, key: squash(line) })), [shard.data]);
   const byBook = useMemo(() => { const c: Record<string, number> = {}; for (const r of base) { const b = verseBook(r.id); c[b] = (c[b] ?? 0) + 1; } return c; }, [base]);
-  const rows = useMemo(() => {
-    if (query.unreadable) return [];                          // nothing of what was typed can be looked up: no list, a message
+  // loose: no first line has what was typed as it is written, and the list shows what reads like it in the spelling of the texts
+  const { rows, loose } = useMemo((): { rows: Row[]; loose: boolean } => {
+    if (query.unreadable) return { rows: [], loose: false };  // nothing of what was typed can be looked up: no list, a message
     const inBook = book ? base.filter((r) => verseBook(r.id) === book) : base;
-    if (!sq) return inBook;
+    if (!sq) return { rows: inBook, loose: false };
     const prefix: Row[] = [], inside: Row[] = [];
     for (const r of inBook) { if (r.key.startsWith(sq)) prefix.push(r); else if (r.key.includes(sq)) inside.push(r); }
-    return [...prefix, ...inside];
-  }, [base, sq, book, query.unreadable]);
+    if (prefix.length || inside.length) return { rows: [...prefix, ...inside], loose: false };
+    // As in the dictionary (A1b-19): an everyday spelling finds the line as the texts spell it ("sarva dharman
+    // parityajya" is found either way; "vande shri krishna", "dharma kshetre" only so).
+    const want = looseTyped(query.text);
+    if (!want.length) return { rows: [], loose: false };
+    const keys = looseKeys(base, (r) => r.line);                // made once per letter, for the whole letter
+    const starts: Row[] = [], holds: Row[] = [];
+    base.forEach((r, i) => {
+      if (book && verseBook(r.id) !== book) return;
+      const k = keys[i];
+      if (want.some((t) => k.startsWith(t))) starts.push(r); else if (want.some((t) => k.includes(t))) holds.push(r);
+    });
+    return { rows: [...starts, ...holds], loose: starts.length + holds.length > 0 };
+  }, [base, sq, book, query.text, query.unreadable]);
 
   // choosing a letter clears a typed line that does not belong under it
-  const pickTab = (l: string) => { setTab(l); if (q && (!sq || shardOf(query.text) !== l)) setQ(""); };
+  const pickTab = (l: string) => { setTab(l); if (q && (!sq || shardOfTyped(query.text) !== l)) setQ(""); };
   // a letter the alphabet allows but the index has no file for (404, or the SPA fallback page)
   const missing = shard.isError && /^404|JSON|Unexpected token/.test(String((shard.error as Error | null)?.message ?? ""));
   const name = letterName(letter);
@@ -81,6 +94,7 @@ export default function Slokas() {
 
       <SearchBox value={q} onChange={setQ} label="Find a verse by its first line" placeholder="sarva-dharman parityajya, karmany evadhikaras te, vande gurun…" />
       <TranslitNote query={query} />
+      {loose && <LooseNote typed={query.text} />}
       <div className="mt-4">
         {/* counting: the line of counts under the letters is kept from the first paint while the manifest is on its way,
             so that the row does not grow when the counts arrive (it goes only if the manifest has none) */}

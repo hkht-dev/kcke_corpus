@@ -26,15 +26,22 @@ Owns `src/features/lectures/**` except `lib.ts` and `Transcript.tsx` (talks-text
   measured pixel by pixel, old build vs new, three themes.
 - A10b-16 fixed (06:10) — the question switch on the three pages; one name for /qa ("Questions people asked") in the
   menu, shortcut list, home tile, My Atlas and the atlas button; the /qa eyebrow says what the page is.
+- A2a-06 fixed (06:44) — a 404 is asked for once (`src/lib/data.ts`), the "Talk not found" state keeps the full height.
+- A13-11 fixed (06:46) — sticky bar flush under the header (both when the header shows and when it is away), no
+  button outside the bar down to 320 px with text spacing.
+- A10b-08, A2a-22 fixed (07:00) — "Questions asked in this talk" card, `/qa?talk=<id>`.
+- A13-09, A13-23 fixed (07:01) — "More about this talk" sheet.
+- A12-13 fixed (07:02) — talk, letter and song pages print clean (small Edits in LetterPage, SongPage).
+- A10b-02 fixed (07:05) — the recording's file name on the talk page and in the sheet.
 
 ## In progress
 
-- 06:35 — talk page pass written (`LecturePage.tsx`, new `TalkQuestions.tsx`, new `TalkMore.tsx`; `src/lib/data.ts`
-  no longer asks twice for a missing file). The real build fails on two other builders' half-written exports
-  (`me/sync.ts` claimDevice, `search/pagefind.ts` firstOfKind), so my checks run on a COPY of the tree built by
-  `shadow.sh` in my scratch folder, where those two exports get no-op stand-ins (real tree untouched). Now: browser
-  checks with `talkcheck.cjs` (modes questions, bar, sheet, unknown, print, targets), then marking A10b-08, A2a-22,
-  A13-09, A13-23, A13-11, A9b-23, A2a-06, A12-13, A10b-02, A2a-32. Left after that: A9c-13, A10b-38; requests.
+- 07:05 — next: A2a-32 (small targets on /qa at 375 px), A9b-23 (text spacing: the talk page part is fixed and
+  measured; the truncated texts of other pages go to their owners), A10b-38 (check the three parts, then mark),
+  A9c-13 (long talk: measure long tasks first). Then the behaviour test, flows, smoke, hand-back.
+- My checks run on a COPY of the tree (`shadow.sh` in the scratch folder) because the real build fails on two other
+  builders' half-written exports (`me/sync.ts` claimDevice, `search/pagefind.ts` firstOfKind); in the copy those two
+  get no-op stand-ins. The real tree is never touched by it.
 
 ## Foreign files touched
 

@@ -15,31 +15,36 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 - **The sign-in page shows nothing about the inside** (owner's decision, release 14): the name, "A private library ·
   by invitation", the sign-in card and "How you get in". The page title, link-preview text and install manifest say
   only "Vāṇī Atlas — A private library, by invitation."; the figures are shown to members on the home page.
-- **The original list: 49 ideas.** 46 are built (3 fully verified ✅, 43 built and partly verified 🟡) — the last one,
+- **The original list: 44 ideas, and 5 added beside them (1.7, 2.6, 7.4, 7.5, 8.5) — 49 rows in §2.** 46 are built
+  (3 fully verified ✅, 43 built and partly verified 🟡) — the last one,
   search by meaning, since release 11 — and 3 are on hold because the site is locked (embeddable widgets, link previews,
   search-engine pages). Nothing on the list is untouched.
-- **Beyond the list** (58 more tracker rows): songs (1,566), the AI-extracted knowledge layer (hub, concept galaxy,
+- **Beyond the list** (59 more tracker rows, sections 11–17): songs (1,566), the AI-extracted knowledge layer (hub, concept galaxy,
   concept and subject pages, six catalogues, Question atlas, the knowledge view of any text, the panel on reading
   pages), stage 3 ↔ stage 4 coverage for every file, the access lock with an administrators' page, a design system
   with written rules, and release tooling that tests the lock before anything is published.
 - **The data is complete and verified**: 32,705 stage 3 files unchanged; 50,933 stage 4 files byte-identical to the
   source; 31,095 of 32,705 texts (95.1 %) have their stage 4 file — every verse, talk and book chapter; 6,538 of
   6,582 letters (44 not yet extracted upstream); songs have no stage 4 upstream.
-- **What "partly verified" means:** every page loads without errors in an automatic test of all 82 addresses
-  (three themes, desktop and phone), and since 23:31 a second suite **uses** the features the way a reader would:
+- **What "partly verified" means:** in every release each address of the smoke list loads without errors in a real
+  browser, in dark at desktop width (82 addresses in releases 11–14; the review ran them in three themes at desktop and
+  phone width: 491 of 492 loads passed), and since 23:31 a second suite **uses** the features the way a reader would:
   49 click-through tests over 48 tracker rows (🧪 in the tracker), all passing, and part of every release since release 9.
+  The audit build widens both for the next release: 129 addresses over every route pattern, 189 flows over 69 rows,
+  the reading pages and lists also in light and sepia at both widths, and the flows at phone width (tracker 17.1, 17.9).
   Still not covered by any automatic test: the 3D globe, constellation and concept galaxy (pictures), offline
   reading, Safari/Firefox and real phones, and the site as a signed-in reader sees it on the live service.
 - **Finished since the first version of this report** (live in release 8): the reading pages (design review done:
   steadier fonts, about 1,090 more scripture references open the verse, print, phone targets) and **Themes over time**
   (`/knowledge/time`, new), with the Question atlas checked figure by figure against the data.
-- **Being worked on now:** nothing — every builder has finished and its work is live (release 14, 01:58 UTC).
-  Finished since the last report: **search by meaning** (`/meaning`, release 11; "Close in meaning" on every reading
+- **Being worked on now:** the audit build (since 04:34 UTC on 6 Dec): about forty builders correct the findings of
+  the independent end-to-end review, one work package each (`docs/audit/fix/`, HANDOFF §6); what of it is live is in
+  HANDOFF §5. Finished before it (all live by release 14, 01:58 UTC): **search by meaning** (`/meaning`, release 11; "Close in meaning" on every reading
   page since release 13); talk and letter pages that no longer move while they load (layout shift 0.59–0.93 → 0.000,
   release 12); the speed work — the first search (0.6–0.9 s instead of 3–5 s), a sign-in page without the application
   behind it, a lighter home page, and a time lens that counts like the lists (releases 8–12).
 - **Needs the owner:** a true content lock (the repository is public), the first readers and further
-  administrators, and seven smaller decisions (§6).
+  administrators, and the other decisions in §6 (what each one blocks and what follows on the day).
 
 ## 2. The original list, idea by idea
 

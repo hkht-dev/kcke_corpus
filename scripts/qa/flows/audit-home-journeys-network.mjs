@@ -6,6 +6,8 @@ const DEFS = "src/features/journeys/definitions.ts";
 const BAR = "src/features/journeys/JourneyBar.tsx";
 const PAGE = "src/features/journeys/JourneyPage.tsx";
 const NET = "src/features/network/NetworkPage.tsx";
+const HOME = "src/features/home/Home.tsx";
+const DOOR = "src/features/home/FrontDoor.tsx";
 
 /** The cards of the gallery: slug → { title, text, stops, talks[], letters[] } (every number the card shows for a kind). */
 async function galleryCards(t) {
@@ -360,6 +362,196 @@ export default [
       t.expect(cut.length === 0, "every recipient's name that does not fit ends in an ellipsis", cut.slice(0, 4).join(", "), NET);
       await t.go("/constellation", { wait: "main h1", timeout: 30_000 });
       t.expect((await page.locator("main").getByRole("link", { name: /^Network$/ }).count()) === 1, "the constellation's button to the network called “Network”", await page.locator("main header a, main a.btn").allInnerTexts().then((a) => a.join(" | ")), "src/features/network/ConstellationPage.tsx");
+    },
+  },
+  {
+    id: "11.8-home-index-fails", rows: ["11.8-home"], title: "Home page with its index files failing: one line says so and offers “Try again”, the verse of the day says it could not be chosen; “Try again” brings the figures",
+    async run(t) {
+      const { page } = t;
+      const m = t.index("public/index/manifest.json");
+      if (!m?.counts) throw new SkipFlow("no manifest in this index");
+      t.allow(/\/index\/(manifest|stats|citecounts)\.json/);
+      let block = true;
+      await page.route(/\/index\/(manifest|stats|citecounts)\.json/, (r) => (block ? r.abort("failed") : r.continue()));
+      t.step("open the home page with manifest.json, stats.json and citecounts.json failing");
+      await t.go("/", { wait: "main h1" });
+      const alert = page.locator("main [role=alert]").filter({ hasText: "could not be loaded" }).first();
+      await alert.waitFor({ timeout: 20_000 }).catch(() => {});
+      t.expect(await alert.isVisible().catch(() => false), "a line “The library’s index could not be loaded just now” under the hero", "no such line", HOME);
+      const votd = page.locator("main article").first();
+      await until(async () => /could not be chosen/i.test(await votd.innerText().catch(() => "")), "the verse of the day to say it could not be chosen", { timeout: 20_000 }).catch(() => {});
+      t.expect(/could not be chosen/i.test(await votd.innerText()), "the verse of the day to say that today’s verse could not be chosen", (await votd.innerText()).replace(/\s+/g, " ").slice(0, 100), HOME);
+      t.expect((await votd.locator("[aria-busy=true]").count()) === 0, "no grey placeholder left busy in the verse of the day", "a busy placeholder", HOME);
+      t.step("let the files through again and press “Try again” under the hero");
+      block = false;
+      await alert.getByRole("button", { name: "Try again" }).click();
+      const want = nf(m.counts.verses);
+      await until(async () => (await page.locator("main dl dd").first().innerText().catch(() => "")).trim() === want, `the first figure to read ${want}`, { timeout: 20_000 }).catch(() => {});
+      t.expect((await page.locator("main dl dd").first().innerText()).trim() === want, `${want} verses in the hero (manifest.json)`, await page.locator("main dl dd").first().innerText(), HOME);
+      t.expect((await page.locator("main [role=alert]").filter({ hasText: "could not be loaded" }).count()) === 0, "the line gone once the index has come", "the line still there", HOME);
+    },
+  },
+  {
+    id: "6.2-home-surprise", rows: ["6.2"], title: "“Open the corpus anywhere”: five kinds — a verse, a talk, a letter, a book chapter, a song — each button opens a text of its kind; “Surprise me” opens one of them",
+    async run(t) {
+      const { page } = t;
+      const kinds = [["A verse", /^\/verse\//], ["A talk", /^\/lectures\//], ["A letter", /^\/letters\//], ["A chapter", /^\/books\/[^/]+\/[^/]+/], ["A song", /^\/songs\/[^/]+/]];
+      const dup = new Set((t.index("public/index/lectures.json") ?? []).filter((l) => l.dupOf).map((l) => l.id));
+      const press = async (name) => {
+        await t.go("/", { wait: "main h1" });
+        t.step(`press “${name}”`);
+        await page.getByRole("button", { name, exact: true }).first().click();
+        await page.waitForURL((u) => u.pathname !== "/", { timeout: 20_000 });
+        await until(async () => { const h = (await page.locator("main h1").first().innerText().catch(() => "")).trim(); return !!h && h !== "Vāṇī Atlas"; }, "the opened page's own heading", { timeout: 20_000 });
+        return { path: decodeURIComponent(new URL(page.url()).pathname), h1: (await page.locator("main h1").first().innerText()).trim() };
+      };
+      const text = (await (async () => { await t.go("/", { wait: "main h1" }); return page.locator("main").innerText(); })()).replace(/\s+/g, " ");
+      t.expect(/a book chapter or a song/i.test(text), "the card to name the five kinds it draws from", text.match(/Open the corpus anywhere.{0,160}/)?.[0], HOME);
+      for (const [name, re] of kinds) {
+        const r = await press(name);
+        t.expect(re.test(r.path), `“${name}” to open a page of its kind`, r.path, HOME);
+        t.expect(!/not found|could not/i.test(r.h1), "a page that exists", `${r.path}: ${r.h1}`, HOME);
+        if (name === "A talk") t.expect(!dup.has(r.path.split("/")[2]), "a talk that is not the second file of a recording", r.path, HOME);
+      }
+      for (let i = 0; i < 3; i++) {
+        const r = await press("Surprise me");
+        t.expect(kinds.some(([, re]) => re.test(r.path)), "“Surprise me” to open a verse, talk, letter, book chapter or song", r.path, HOME);
+        t.expect(!/not found|could not/i.test(r.h1), "a page that exists", `${r.path}: ${r.h1}`, HOME);
+      }
+    },
+  },
+  {
+    id: "6.2-home-verse-of-the-day", rows: ["6.2", "11.3"], title: "Verse of the day: one of the verses cited elsewhere (citecounts.json), the one today’s date picks, and the card says how it is chosen; one primary button on the page",
+    async run(t) {
+      const { page } = t;
+      const cites = t.index("public/index/citecounts.json");
+      if (!cites) throw new SkipFlow("no citecounts.json in this index");
+      const pool = Object.entries(cites).filter(([, n]) => n > 0).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+      await t.go("/", { wait: "main article h2 a" });
+      // the reader's own calendar date, as the page reads it
+      const day = await page.evaluate(() => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000); });
+      const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+      const step = [7919, 6007, 4999, 3001, 1009, 101, 1].find((p) => gcd(p, pool.length) === 1) ?? 1;
+      const [want, n] = pool[((day % pool.length) * step) % pool.length];
+      const href = decodeURIComponent((await page.locator("main article h2 a").first().getAttribute("href")) ?? "");
+      t.expect(href === `/verse/${want}`, `today’s verse ${want} (day ${day}, the cited verses in a fixed scattered order)`, href, HOME);
+      const card = (await page.locator("main article").first().innerText()).replace(/\s+/g, " ");
+      t.expect(card.includes(`Cited ${nf(n)} ${n === 1 ? "time" : "times"}`), `“Cited ${nf(n)} times” (citecounts.json)`, card.match(/Cited [\d,]+ \w+/)?.[0], HOME);
+      t.expect(card.includes(`from the ${nf(pool.length)} verses`), `the card to say it draws from the ${nf(pool.length)} cited verses`, card.slice(-160), HOME);
+      const books = new Set(pool.map(([id]) => id.split("_")[0]));
+      t.expect(books.size >= 5, "cited verses of all five books in the pool", [...books].join(", "), HOME);
+      const primary = await page.locator("main .btn-primary").evaluateAll((bs) => bs.filter((b) => b.getClientRects().length && getComputedStyle(b).visibility !== "hidden").map((b) => b.textContent.trim()));
+      t.expect(primary.length === 1 && /Surprise me/.test(primary[0]), "one primary button on the home page: “Surprise me”", primary.join(" | "), HOME);
+    },
+  },
+  {
+    id: "11.8-home-ways-in", rows: ["11.8-home"], title: "Home page: tiles for Songs and Journeys among the ways in, and links to Places, Network, Search and My Atlas; songs among the hero’s figures",
+    async run(t) {
+      const { page } = t;
+      const m = t.index("public/index/manifest.json");
+      await t.go("/", { wait: 'section[aria-label="Areas of the atlas"] h3' });
+      const tiles = await page.locator('section[aria-label="Areas of the atlas"] h3').allInnerTexts();
+      for (const want of ["Songs", "Journeys", "Scriptures", "Talks", "Letters"]) t.expect(tiles.includes(want), `a tile “${want}”`, tiles.join(", "), HOME);
+      const hrefs = new Set(await page.locator("main a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href"))));
+      for (const want of ["/journeys", "/songs", "/places", "/people/network", "/search", "/me"]) t.expect(hrefs.has(want), `a link to ${want} on the page`, [...hrefs].filter((h) => h.split("/").length <= 3).slice(0, 30).join(" "), HOME);
+      const songs = m?.counts ? (m.counts.songs ?? m.counts.files - m.counts.verses - m.counts.lectures - m.counts.letters - m.counts.bookChapters) : null;
+      if (songs != null) {
+        const figs = (await page.locator("main dl").first().innerText()).replace(/\s+/g, " ");
+        t.expect(figs.includes(`${nf(songs)} Songs`) || new RegExp(`${nf(songs)}\\s*•?\\s*songs`, "i").test(figs), `${nf(songs)} songs among the hero’s figures`, figs, HOME);
+      }
+    },
+  },
+  {
+    id: "10.3-home-rest", rows: ["10.3"], title: "The constellation behind the home hero comes to rest by itself (WCAG 2.2.2): no change in 1.5 s, 8 s after the page opens, with motion allowed",
+    async run(t) {
+      const { page } = t;
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await t.go("/", { wait: "main section canvas" });
+      const grab = () => page.evaluate(() => { const c = document.querySelector("main section canvas"); if (!c?.width) return null; const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let h = 0; const out = []; for (let i = 0; i < d.length; i += 4) { h = (d[i] * 3 + d[i + 1] * 5 + d[i + 2] * 7 + d[i + 3]) | 0; out.push(h); } return out; });
+      const diff = (a, b) => { let n = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) n++; return (100 * n) / a.length; };
+      await page.waitForTimeout(1200);
+      const a0 = await grab(); await page.waitForTimeout(600); const b0 = await grab();
+      t.step("wait 8 s without touching the page");
+      await page.waitForTimeout(8000);
+      const a = await grab(); await page.waitForTimeout(1500); const b = await grab();
+      if (!a || !b) throw new SkipFlow("no canvas drawn behind the hero (no 2D context)");
+      t.metric("movingAtStartPct", a0 && b0 ? +diff(a0, b0).toFixed(2) : null);
+      t.expect(diff(a, b) === 0, "a still picture 8 s after the page opens", `${diff(a, b).toFixed(2)} % of the pixels changed in 1.5 s`, "src/features/home/Constellation.tsx");
+    },
+  },
+  {
+    id: "11.8-home-front-door", rows: ["11.8-home", "6.3"], title: "Home page: a first visit shows three guided journeys to begin with (each opens); a reader in the middle of a journey is offered its next stop",
+    async run(t) {
+      const { page } = t;
+      await t.go("/", { wait: "main h1" });
+      await page.evaluate(() => { localStorage.removeItem("vani-last"); localStorage.removeItem("vani-journeys"); });
+      await t.go("/", { wait: "section[aria-labelledby=start-here] ol a" });
+      const paths = await page.locator("section[aria-labelledby=start-here] ol a").evaluateAll((as) => as.map((a) => ({ href: a.getAttribute("href"), title: a.querySelector("span span")?.textContent?.trim() ?? "" })));
+      t.expect(paths.length === 3, "three journeys under “Start here”", paths.length, DOOR);
+      for (const x of paths) {
+        await t.go(x.href, { wait: "main h1", timeout: 30_000 });
+        const h1 = (await page.locator("main h1").first().innerText()).trim();
+        t.expect(h1.startsWith(x.title), `“${x.title}” to open its journey`, h1, DOOR);
+      }
+      const lectures = t.index("public/index/lectures.json") ?? [];
+      const years = lectures.map((l) => l.d?.slice(0, 4)).filter(Boolean).sort();
+      const year = years[Math.floor(years.length / 2)];
+      if (!year) throw new SkipFlow("no dated talk in this index");
+      const slug = `year-${year}`;
+      t.step(`open the journey ${slug}, start it and mark the first stop as read`);
+      await t.go(`/journeys/${slug}`, { wait: "main h1", timeout: 30_000 });
+      const first = await page.locator("main").getByRole("link", { name: /^Start the journey/ }).first().getAttribute("href");
+      await t.go(first, { wait: "main h1", timeout: 30_000 });
+      const mark = page.getByRole("button", { name: /^Mark as read/ }).first();
+      await mark.click();
+      await until(async () => !!(await storage(page, "vani-journeys"))?.state?.p?.[slug]?.v?.length, "the first stop marked", { timeout: 10_000 });
+      await t.go("/", { wait: "main h1" });
+      const card = page.locator("main a").filter({ hasText: "Your journey" }).first();
+      await card.waitFor({ timeout: 30_000 });
+      const href = (await card.getAttribute("href")) ?? "";
+      t.expect(href.includes(`journey=${slug}`) && /[?&]stop=2\b/.test(href), `a card “Your journey” that opens stop 2 of ${slug}`, href, DOOR);
+      t.expect((await page.locator("section[aria-labelledby=start-here]").count()) === 0, "no “Start here” for a reader who has begun", "the strip still there", DOOR);
+    },
+  },
+  {
+    id: "4.3-person-partners", rows: ["4.3"], title: "A person’s page names the people most often in the same talks (each recording once); a number opens the network on the two of them, with as many talks",
+    async run(t) {
+      const { page } = t;
+      const net = peopleNet(t);
+      const lectures = t.index("public/index/lectures.json") ?? [];
+      const known = new Set(net.nodes.map((n) => n.id));
+      const recs = new Map();
+      for (const l of lectures) { const k = l.dupOf ?? l.id; const s = recs.get(k) ?? new Set(); for (const x of l.sp ?? []) if (known.has(x)) s.add(x); recs.set(k, s); }
+      const who = net.nodes.slice().sort((a, b) => b.talks - a.talks)[0];
+      const with_ = new Map();
+      for (const s of recs.values()) if (s.has(who.id)) for (const o of s) if (o !== who.id) with_.set(o, (with_.get(o) ?? 0) + 1);
+      const top = [...with_].sort((a, b) => b[1] - a[1])[0];
+      if (!top || top[1] < 2) throw new SkipFlow("no one shares two talks with the busiest speaker");
+      await t.go(`/people/${who.id}`, { wait: 'section[aria-label="Most often in the same talks"] ol a', timeout: 30_000 });
+      const card = page.locator('section[aria-label="Most often in the same talks"]');
+      const first = await card.locator("ol li").first().locator("a").evaluateAll((as) => as.map((a) => ({ href: a.getAttribute("href"), text: a.textContent.trim() })));
+      t.expect(first[0]?.href === `/people/${top[0]}`, `${top[0]} first (${top[1]} recordings shared with ${who.id})`, first[0]?.href, "src/features/network/Partners.tsx");
+      t.expect(num(first[1]?.text) === top[1], `${top[1]} talks beside that name`, first[1]?.text, "src/features/network/Partners.tsx");
+      t.step(`press “${first[1]?.text}”`);
+      await card.locator("ol li").first().locator("a").nth(1).click();
+      await until(async () => /: [\d,]+ talks? in which both speak/.test(await page.locator("main p.sr-only[aria-live]").first().textContent().catch(() => "")), "the network to show the tie", { timeout: 20_000 });
+      const line = (await page.locator("main p.sr-only[aria-live]").first().textContent()) ?? "";
+      t.expect(num(line.match(/: ([\d,]+) talks?/)?.[1]) === top[1], `the network’s tie of the two: ${top[1]} talks`, line, NET);
+    },
+  },
+  {
+    id: "6.3-journey-subject", rows: ["6.3"], title: "A journey page links back to its subject: a year to the timeline of that year, a place to its page, a verse to the verse",
+    async run(t) {
+      const { page } = t;
+      const cards = await galleryCards(t);
+      const pick = (re) => [...cards.keys()].find((s) => re.test(s));
+      const cases = [[pick(/^year-\d{4}$/), (s) => `/timeline?year=${s.slice(5)}`], [pick(/^in-/), (s) => `/places/${s.slice(3)}`], [pick(/^verse-/), (s) => `/verse/${s.slice(6)}`]].filter(([s]) => s);
+      t.expect(cases.length === 3, "a year, a place and a verse journey in the gallery", cases.map(([s]) => s).join(", "), DEFS);
+      for (const [slug, want] of cases) {
+        await t.go(`/journeys/${slug}`, { wait: "main h1", timeout: 30_000 });
+        const links = await page.locator("main a.btn").evaluateAll((as) => as.map((a) => decodeURIComponent(a.getAttribute("href") ?? "")));
+        t.expect(links.includes(want(slug)), `a link back to ${want(slug)}`, links.join(" | "), PAGE);
+      }
     },
   },
 ];

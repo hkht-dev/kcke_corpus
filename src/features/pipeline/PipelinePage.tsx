@@ -127,7 +127,7 @@ export default function PipelinePage() {
     return (
       <Page wide>
         <PageHeader eyebrow="Knowledge layer" title="Extraction coverage"
-          lede={<>Every text of the library is to have its knowledge file: the concepts, key points and questions an AI model extracted from it. {nf(done)} of the {nf(files)} texts have theirs{waiting ? <>; {nf(waiting)} are waiting</> : null}.</>}
+          lede={<>Every text of the library is to have its knowledge file: its concepts, key points and questions (AI-extracted, pending review). {nf(done)} of the {nf(files)} texts have theirs{waiting ? <>; {nf(waiting)} are waiting</> : null}.</>}
           actions={<Button to={kgTo.review()} size="sm" className="max-sm:h-11">Review status</Button>} />
         <KgNotice className="mb-6" />
         <Headline s={s} scope={null} />

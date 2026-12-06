@@ -136,10 +136,10 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
   const cur: Tab = tab && counts[tab] ? tab : (TABS.find((t) => counts[t.k])?.k ?? "L");
   const paramOf = (t: Tab) => TABS.find((x) => x.k === t)!.param;
   const pick = (t: Tab) => { setTab(t); setLimit(PAGE); patch({ in: paramOf(t) }); };
-  /** A year filters the talks and letters: from another tab, the list goes to the one that has that year's items. */
+  /** A year filters the talks and letters: from a tab that has nothing of that year, the list goes to the one that has. */
   const chooseYear = (y: string | null) => {
     const d = y ? byYear.find((b) => b.y === y) : undefined;
-    const to2: Tab | null = d && cur !== "L" && cur !== "T" ? (d.L ? "L" : "T") : null;
+    const to2: Tab | null = d && !(cur === "L" && d.L) && !(cur === "T" && d.T) ? (d.L ? "L" : "T") : null;
     setYear(y); if (to2) setTab(to2); setLimit(PAGE);
     patch({ y, ...(to2 ? { in: paramOf(to2) } : {}) });
   };

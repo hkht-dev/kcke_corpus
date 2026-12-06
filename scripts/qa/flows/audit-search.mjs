@@ -6,7 +6,7 @@
  *   never returns to the previous words · A4a-23 a reference opened with Enter pulls back to the search · A13-05 Back
  *   from a result loses the place · A10b-26/A10b-39 a name never offers its page · A4a-33/A4a-21 no place filter, one
  *   year at a time · A3a-05 the time lens ignored · A4a-09 "npm run search-index" told to readers · U4 words and
- *   meaning in one list.
+ *   meaning in one list · A4a-11/A13-13 (with --mobile) small controls on a phone, nothing seen above the keyboard.
  * Ids and figures are taken from the generated index (t.index, t.need), never written here. */
 import { fold, num, SkipFlow, sleep, until } from "./lib.mjs";
 
@@ -70,13 +70,14 @@ export default [
     },
   },
   {
-    id: "audit-search-spellings", rows: ["5.3", "6.1"], title: "“Krishna” is searched as the texts spell it too, and gives the same count on a fresh page as after other searches (A4a-07, A4a-37)",
+    id: "audit-search-spellings", rows: ["5.3", "6.1"], title: "“Krishna” and “krsna” are each searched in the other spelling too, and give the same count on a fresh page as after other searches (A4a-07, A4a-37)",
     async run(t) {
       const { page } = t;
       const fresh = await search(t, "Krishna");
       t.expect(/krsna/.test(fold(await page.locator("main [data-also]").innerText())), "“also searched as krsna”", "none", PF);
       const k = await search(t, "krsna");
-      t.expect(fresh >= k, "Krishna finds at least what krsna finds", `${fresh} vs ${k}`, PF);
+      t.expect(/krishna/.test(fold(await page.locator("main [data-also]").innerText().catch(() => ""))), "“also searched as krishna”", "none", PF);
+      t.expect(fresh === k, "Krishna and krsna find the same texts", `${fresh} vs ${k}`, PF);
       t.step("search kṛṣṇa, then Krishna again, in the same page");
       const box = page.locator(BOX);
       for (const q of ["kṛṣṇa", "Krishna"]) {
@@ -100,18 +101,23 @@ export default [
     },
   },
   {
-    id: "audit-search-keyboard", rows: ["6.1"], title: "Keyboard: the results come a few Tab stops after the box; the type tabs are a tab list over a tab panel (A4a-12)",
+    id: "audit-search-keyboard", rows: ["6.1"], desktop: true, title: "Keyboard: the results come a few Tab stops after the box, and a skip link leads to them; the type tabs are a tab list over a tab panel (A4a-12)",
     async run(t) {
       const { page } = t;
       await search(t, "surrender");
       await page.locator(HIT).first().waitFor({ timeout: 30_000 });
       await page.locator(BOX).focus();
       let stops = 0;
-      for (; stops < 25; stops++) {
+      for (; stops < 30; stops++) {
         await page.keyboard.press("Tab");
         if (await page.evaluate(() => document.activeElement?.hasAttribute("data-hit"))) break;
       }
-      t.expect(stops < 12, "the first result within 12 Tab stops of the box", `${stops + 1} stops`, PAGE);
+      // the box, its Clear button, two skip links, the meaning link, the tabs, the switch, the sort, then any pages that match the name
+      t.expect(stops < 16, "the first result within 16 Tab stops of the box (the filters come after the results)", `${stops + 1} stops`, PAGE);
+      await page.locator(BOX).focus();
+      for (let i = 0; i < 4 && !(await page.evaluate(() => document.activeElement?.getAttribute("data-skip") === "results")); i++) await page.keyboard.press("Tab");
+      await page.keyboard.press("Enter");
+      t.expect(await page.evaluate(() => !!document.activeElement?.hasAttribute("data-hit")), "“Skip to the results” puts focus on the first result", await page.evaluate(() => document.activeElement?.tagName), PAGE);
       t.expect((await page.locator('main [role="tabpanel"]#search-results').count()) === 1, "the results are the tab panel", 0, PAGE);
       await tab(t, "all").focus();
       await page.keyboard.press("ArrowRight");
@@ -180,7 +186,7 @@ export default [
     },
   },
   {
-    id: "audit-search-filters", rows: ["6.1"], title: "Place filter; several years at once, each with its number (A4a-33, A4a-21)",
+    id: "audit-search-filters", rows: ["6.1"], desktop: true, title: "Place filter; several years at once, each with its number (A4a-33, A4a-21)",
     async run(t) {
       const { page } = t;
       const all = await search(t, "surrender");
@@ -225,6 +231,39 @@ export default [
       t.step("Try again");
       await page.locator("main [data-retry]").click();
       t.expect((await counted(t)) > 0, "the results after Try again", 0, PAGE);
+    },
+  },
+  {
+    id: "audit-search-phone", rows: ["6.1"], title: "A phone: 44 px controls, the filters in a sheet that ends with “Show N results”, the sort inside it; with the keyboard up the box goes to the top and the count shows (A4a-11, A13-13)",
+    async run(t) {
+      const { page } = t;
+      if (!t.mobile) throw new SkipFlow("a phone check: run with --mobile");
+      await search(t, "surrender");
+      const low = async (sel) => (await page.locator(sel).evaluateAll((els) => els.filter((e) => e.offsetParent !== null).map((e) => Math.round(e.getBoundingClientRect().height)))).filter((h) => h < 44);
+      for (const [what, sel] of [["the type tabs", "main [data-kind-tab]"], ["Filters", "main [data-filters-button]"], ["the switch", 'main [role="radiogroup"] [role="radio"]'], ["Clear", 'main button[aria-label="Clear search"]']]) {
+        t.expect(!(await low(sel)).length, `${what} at least 44 px high`, (await low(sel)).join(", "), PAGE);
+      }
+      t.step("Filters");
+      await page.locator("main [data-filters-button]").tap();
+      const sheet = page.getByRole("dialog", { name: "Filters" });
+      await sheet.waitFor({ timeout: 10_000 });
+      t.expect((await sheet.locator("[data-sheet-sort]").count()) === 1, "the sort in the sheet", 0, PAGE);
+      t.expect(/^Show [\d,]+ results?$/.test(await sheet.locator("[data-sheet-done]").innerText()), "“Show N results” at the foot of the sheet", await sheet.locator("[data-sheet-done]").innerText(), PAGE);
+      const rows = await sheet.locator('[data-facet] button[role="checkbox"], [data-year-grid] button').evaluateAll((b) => b.map((e) => Math.round(e.getBoundingClientRect().height)).filter((h) => h > 0 && h < 44));
+      t.expect(!rows.length, "filter rows and years at least 44 px high", rows.join(", "), PAGE);
+      await sheet.locator("[data-sheet-done]").tap();
+      await until(async () => !(await sheet.isVisible().catch(() => false)), "the sheet closed");
+      t.step("the keyboard up: 375 × 450; tap the box and type");
+      await page.setViewportSize({ width: 375, height: 450 });
+      await t.go("/search", { wait: BOX });
+      await page.locator(BOX).tap();
+      await sleep(500);
+      await page.keyboard.type("why do we suffer", { delay: 20 });
+      await counted(t);
+      await sleep(600);
+      const at = await page.evaluate(() => ({ box: document.querySelector('main input[aria-label="Search the corpus"]')?.getBoundingClientRect().top ?? 999, count: document.querySelector("main [data-count-line]")?.getBoundingClientRect().bottom ?? 999 }));
+      t.expect(at.box < 130, "the box near the top", Math.round(at.box), PAGE);
+      t.expect(at.count < 380, "the count above the keyboard and the tab bar", Math.round(at.count), PAGE);
     },
   },
   {

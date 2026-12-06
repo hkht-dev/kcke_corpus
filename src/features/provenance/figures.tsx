@@ -34,8 +34,8 @@ async function optionalJSON<R>(path: string): Promise<R | null> {
 const useOptional = <R,>(path: string, enabled = true) =>
   useQuery({ queryKey: ["index-optional", path], queryFn: () => optionalJSON<R>(path), enabled, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1 });
 
-/** Whether the index on the server was written by the generator that also writes figures.json and unresolved.json
- *  (scripts/build_index.py, the same run adds counts.songs to manifest.json). Those two files are asked for only then:
+/** Whether the index on the server was written by the generator that also writes figures.json, unresolved.json and
+ *  source_notes.json (scripts/build_index.py, the same run adds counts.songs to manifest.json). They are asked for only then:
  *  a request that answers 404 counts as a fault in the page tests. */
 export const hasFiguresFile = (m: { counts: { songs?: number } } | undefined) => m?.counts?.songs !== undefined;
 /** index/figures.json — every headline number with what it counts. Until the index is rebuilt with it, the pages

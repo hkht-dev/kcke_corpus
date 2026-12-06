@@ -69,10 +69,13 @@ export function Layout() {
           <Brand compact />
           <MegaNav pathname={loc.pathname} className="ml-3 hidden lg:flex xl:ml-5" />
           <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <button type="button" onClick={search} aria-label="Search or jump to anything" aria-keyshortcuts="Meta+K Control+K"
+            {/* its name is the words it shows, at every width (WCAG 2.5.3 Label in Name, finding A9b-12): where only the icon
+                and the key show, "Search or jump" is there for screen readers alone */}
+            <button type="button" onClick={search} aria-keyshortcuts="Meta+K Control+K"
               className="group flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-line bg-surface px-[0.5625rem] text-sm text-muted shadow-e1 transition-colors hover:border-line-strong hover:text-ink sm:px-3 lg:h-9 lg:min-w-0 lg:px-[0.5625rem] xl:px-3 min-[87.5rem]:w-60">
               {/* five menu groups share this row: the search control is a wide pill from 1400px, a short one from xl, an icon between lg and xl */}
               <Search aria-hidden className="size-4 shrink-0 transition-colors group-hover:text-accent" />
+              <span className="sr-only xl:hidden">Search or jump</span>
               <span className="hidden xl:max-[87.5rem]:inline">Search</span>
               <span className="hidden flex-1 truncate text-left min-[87.5rem]:inline">Search or jump…</span>
               <ShortcutKey className="hidden sm:inline-flex lg:hidden xl:inline-flex" />

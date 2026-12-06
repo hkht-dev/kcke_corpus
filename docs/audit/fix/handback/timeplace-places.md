@@ -20,8 +20,8 @@ Owns `src/features/timeplace/{GlobePage,Globe3D,PlacesPage,PlacePage,MiniMap}.ts
 | A3b-17 | **partly** (06:20) | place page offers its guided journey; the other pages asked by six requests |
 | A9c-07 | **fixed** (06:31) | trimmed globe.gl module; /globe JS 967 → 708 KB gzip |
 | A3b-24 | **fixed** (06:28) | hover label above names, one label on flat map, caption at 375 px, page names Globe / Places / Journeys |
-| A3b-27 | open — being checked | speed control and follow camera built; day travel and directed route not yet |
-| A3b-30 | open — being checked | stay panel and "By country" built |
+| A3b-27 | open — browser check running (07:05) | speed, follow camera (first builder); step "Stay", numbered stays of the month, Copy link (second builder) |
+| A3b-30 | open — browser check running (07:05) | stay panel and "By country" (first builder); a country heading narrows the list (second builder) |
 
 ## Done by this (second) builder so far
 
@@ -33,5 +33,20 @@ Owns `src/features/timeplace/{GlobePage,Globe3D,PlacesPage,PlacePage,MiniMap}.ts
 - A3b-24: `src/features/journeys/GalleryPage.tsx` h1 "Guided journeys" → "Journeys" (one Edit; note to
   home-journeys-network), `scripts/prerender.mjs` `/globe` h1 → "Globe" (one Edit).
 
+- A3b-27 (globe, `GlobePage.tsx`): step "Month" / "Stay" beside the speed. Stay by stay, play and the two step buttons
+  walk the stays of the travel record in order (`?stay=<first day>` in the address, a day inside a stay opens it); the
+  marker stands at the stay's place, the journey so far ends with the arrival there and only the leg into it moves;
+  the legend says "stay n of m this month"; the side panel numbers the month's stays, each a button. "Copy link"
+  (the explore views' `CopyViewLink`) copies the address. The stay is kept as itself, not by its number, so a new
+  time lens cannot swap it for another.
+- A3b-30 (`PlacesPage.tsx`): in "By country", a country heading among others is a button that fills the filter with
+  the country (address `q=`), so the list holds that country only (checked: no country name is part of another
+  country's place names in the 112 places).
+- Requests answered: A9b-26 (home-journeys-network: the globe's 5 s settle timer, kept), A3b-18 (timeplace-days: four
+  decisions; a request to talks-ui for `/qa?place=`), A9d-25 (kg-atlas: size key and map title, built — see below).
+- A9d-25 for kg-atlas: `MiniMap` takes `sizeKey` (three round numbers 1 · 10 · 100 · 1,000 under the largest place,
+  drawn with the map's own scale and growing with the zoom as the circles do); `/places` titles its map "Where Śrīla
+  Prabhupāda spoke and wrote · circle size: …" and the sentence under the map loses "A larger circle means more".
+
 ## Stopped at
-(kept current while working)
+(kept current while working) 07:05 — browser checks of the stay steps and of /places running; then flows, marks.

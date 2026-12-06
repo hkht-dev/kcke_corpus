@@ -12,7 +12,7 @@ There are two repositories.
 
 | Repository | Holds |
 | --- | --- |
-| `kcke_corpus` — this one | the app (`src/`), the layer that fits it onto Lovable (`lovable/`), and all the data: about 1 GB in `public/index`, `public/corpus`, `public/kg`, `public/pagefind` and `data/stage4` |
+| `kcke_corpus` — this one | the app (`src/`), the layer that fits it onto Lovable (`lovable/`), and all the data: about 7 GB (6 GB of it raw stage 4 in `data/stage4`; the rest in `public/index`, `public/corpus`, `public/kg`, `public/pagefind`) |
 | the Lovable repository (`v-atlas`) | what Lovable builds and hosts: a TanStack Start project with the app copied on top. Your clone of it is called "the Lovable clone" below, `../v-atlas` in the examples |
 
 A release moves the **app** from the first to the second. The **data is never copied**: the published site reads
@@ -122,6 +122,7 @@ Settings, all optional except the first:
 | `TESTS_FROM` | `commit` | `commit`: the tests (`scripts/qa`) of the released commit, run against this repository's data folders — an earlier commit is tested with its own address list and flows. `tree`: the tests of the working folder (when an earlier commit's own tests are broken) |
 | `LINKS` | `1` | `0` skips the links check (say why in the release notes) |
 | `FIDELITY` | `1` | `0` skips the fidelity checks (say why in the release notes) |
+| `DB_RULES` | `1` | `0` skips the database rules (where PostgreSQL 16 is missing; say why) |
 | `FIDELITY_SKIP` | none | names of fidelity checks not to run, e.g. `"letters songs"` while a page fault they report is being fixed; the others still run (say why) |
 | `SMOKE_LOOKS` | `light,sepia` | the themes of the looks pass; `0` skips it (say why) |
 | `SMOKE_LOOKS_ONLY` | the reading pages and lists | the addresses of the looks pass (prefixes, as `smoke.mjs --only`) |
@@ -148,7 +149,7 @@ WORK_DIR/
   flows/          report.json, summary.txt and screenshots of failures, desktop;  flows-mobile/  the same, phone
   lovable-copy/   the copy of the Lovable tree that is built against the mock login backend
   logs/           one log per step (sync-guard.log, tsc.log, globe-check.log, build.log, links.log,
-                  fidelity-<name>.log, check-<name>.log, smoke.log, smoke-looks.log, flows-desktop.log,
+                  fidelity-<name>.log, db-rules.log, check-<name>.log, smoke.log, smoke-looks.log, flows-desktop.log,
                   flows-mobile.log, sync.log, lovable-build.log, lovable-tsc.log, server-lock.log, locktest.log,
                   e2e_lock.log, e2e_lock_nocookie.log, push.log, the servers' logs)
   shots/          screenshots of the browser suites (1-signed-out.png … nocookie-search.png)
@@ -173,14 +174,15 @@ The release stops at the first stage that fails.
 | build | the production build of the export succeeds (`vite build`, without prerendering) | this is the plain app of this repository, not the bundle Lovable serves |
 | links | every reference in the data leads to something that exists — talks, letters, verses and segments named by the indexes; the knowledge layer's sources, claims and concepts; people, places, days, songs (`scripts/qa/links.py`, about 800,000 references, no browser, under a minute). It writes the map of what links to what (`WORK_DIR/links/map.json`) | a link drawn by the app's own code (a route that does not exist); concept chips of an older digest without the `rec` mark (counted as not checked) |
 | fidelity | every check in `scripts/qa/fidelity/` passes: the text a page shows is the text of the source file, word for word (section 6) | texts no check covers yet |
+| db rules | `supabase/tests/test_rules.sh` of the commit: on a throwaway PostgreSQL 16 (its own temporary folder, a socket, no TCP port) the migrations are applied twice to a stand-in for Supabase, then what a waiting, blocked, approved, anonymous and administrator person may do is checked, including two administrators acting at the same moment (100 checks, about 50 s) | the real Supabase: its own roles, its auth service and Lovable Cloud's settings. Needs PostgreSQL 16 (`PG_BIN`); where it is missing, `DB_RULES=0` (say why) |
 | smoke | every address of `scripts/qa/smoke.mjs --list` (fixed addresses and ids taken from the indexes, so the number follows the data) opens in Chromium, dark theme, desktop: no page error, no console error, no failed request, no error page, no "not found", text on the page, no sideways scroll | the lock and sign-in (the plain build has neither); other browsers; the look of a page |
 | looks | the reading pages and the lists (`SMOKE_LOOKS_ONLY`) pass the same test in the light and sepia themes, at desktop and at phone width | that a theme looks right — only that nothing breaks in it |
 | flows | every flow of `scripts/qa/flows/` (`flows.mjs --list`) passes on the same server, at desktop size and then at phone size: switches, keys, deep links, Back, lists that narrow, a bookmark and a highlight that survive a reload, numbers that match the index files. A console error or a failed request fails a flow. A flow that fails is run once more; one that passes then is *flaky*: named in the RESULT line and in `release.json`, and it stops the release only with `FLOWS_FAIL_ON_FLAKY=1`. On the phone, flows that need a keyboard or a mouse are skipped | the lock and sign-in; WebGL and canvas pictures (globe, constellation, galaxy); offline reading; other browsers; the look of a page |
 | sync | Lovable's own new commits are in the clone (`git pull --ff-only`), and the overlay of the exported commit applies: the files it replaces are still the ones it knows, the dependencies merge, the data commit is recorded | — |
 | lovable build | the tree that will be pushed builds with `bunx vite build`, with the clone's own `.env` | Lovable's own build: Lovable builds the pushed commit again when you publish |
 | lovable typecheck | `bunx tsc --noEmit` passes in the clone (Lovable's build does not run it) | — |
-| server lock | on the server bundle of that build, 56 checks with `curl`: pages stay reachable, data is refused without a pass, a session is opened only for an approved person, data is served with a pass, forged passes are refused (section 6) | see the limits below |
-| browser lock | in Chromium, 58 checks with the pass cookie and 7 in a browser that drops it: what a signed-out, waiting, blocked, approved and administrator reader sees and can load (section 6) | see the limits below |
+| server lock | on the server bundle of that build, the checks of `test_server_lock.sh` with `curl` (162 on 6 Dec, about a minute): pages stay reachable, data is refused without a pass, a session is opened only for an approved person, data is served with a pass, forged passes are refused (section 6) | see the limits below |
+| browser lock | in Chromium, 58 checks with the pass cookie and 7 in a browser that drops it: what a signed-out, waiting, blocked, approved and administrator reader sees and can load (section 6); and ten core behaviour flows as an approved reader behind the lock | see the limits below |
 | commit + push | the Lovable repository has the release | that the site changed: publish, then check from outside (section 5) |
 
 **Why the browser stage builds a second time.** The address of the login backend is built into the pages. A browser
@@ -223,9 +225,13 @@ bash scripts/ops/verify_live.sh -          # no waiting: whatever is live now (t
 It waits up to 12 minutes until the site sends that id in `x-deployment-id`, then checks — and every check decides
 the result: the home page and a deep link answer 200 with `x-robots-tag: noindex`; the session endpoint says
 `enforced`, `ready` and not `valid`; ten data paths and a `HEAD` answer 401; the page head, the link preview and the
-install manifest carry only the fixed wording; robots.txt keeps crawlers out of the data folders; and it notes whether
-the data repository on GitHub answers an anonymous request (public today, the owner's decision; `PRIVATE_REPO=1`
-makes it a failure). Last line `RESULT: live and locked (<id>)`, exit 0; `RESULT: CHECK FAILED — …`, exit 1; exit 2
+install manifest carry only the fixed wording; robots.txt keeps crawlers out of the data folders; from the release
+that carries lock-server's changes of 6 Dec, `/pagefind/pagefind-ui.js` answers 401, `/` sends the frame-ancestors and
+permissions policies, and the preview picture is `/icons/icon-512.png` (`EXPECT_HEADERS`: 1 by default when a
+deployment id is given, 0 with `-` — then these are notes; set `EXPECT_HEADERS: "1"` in the live watch once such a
+release is live; `EXPECT_HEADERS=0` when going back to an older release); and it notes whether the data repository on
+GitHub answers an anonymous request (public today, owner decision 1 in `docs/OWNER_STEPS_LOCK_SERVER.md`;
+`PRIVATE_REPO=1` makes it a failure). Last line `RESULT: live and locked (<id>)`, exit 0; `RESULT: CHECK FAILED — …`, exit 1; exit 2
 when the site does not answer. By hand, the three that matter most:
 
 ```sh
@@ -299,7 +305,14 @@ aside), 1 = a new difference, 2 = could not run; its last line is its summary an
 checks draw the app's own page components and compare their text with the stage 3 files, word for word (letters,
 prose chapters, songs, verses; talks when they are added).
 
-**Server lock** — `scripts/release/test_server_lock.sh`, 56 checks.
+**Server lock** — `scripts/release/test_server_lock.sh`: 162 checks on 6 Dec, about a minute. It starts the bundle
+again in 17 settings (fail closed, data source, GitHub token); with `--base` (a bundle started by hand) the 71 checks
+that need to restart it are skipped. The groups below were the first 56; added on 6 Dec: the lock fails closed when a
+database setting is missing or blank; the data source (nothing fetched without a pass, a breaker per source); a
+private data repository read with `GITHUB_DATA_TOKEN` from a GitHub stand-in at the pinned commit (`x-data-ref` = the
+pinned commit, `x-data-cache: MISS`, `If-None-Match` → 304); the refusal page for a person who opens a data address;
+refused sign-in attempts limited per address; page headers and the preview picture; the login stand-in keeps each
+reader's rows.
 
 | Group | Checks | What is checked |
 | --- | --- | --- |
@@ -336,6 +349,12 @@ the cookie, as an embedded preview does when the browser refuses third-party coo
 | The app | 2 | it renders; a request without the header is refused, which shows that the cookie really is gone |
 | Search | 3 | it returns results (waits up to 20 seconds, prints the time); every request for the search index carries the header and succeeds; Pagefind did not start a worker |
 | Clean | 2 | no page error; clean console |
+
+**Flows behind the lock** — between the two suites, while the first harness and its mock still run, `locktest.sh`
+runs ten core behaviour flows of `scripts/qa/flows.mjs` as the approved reader (`--signin approved`: a talk at a
+segment, a letter, a book chapter, a song, a knowledge page and the catalogues, the time lens, word search and search
+by meaning — finding A11-12), all through the pass-protected data route. A failed flow fails the lock suite. It adds
+two to six minutes, depending on how busy the machine is.
 
 ### Behaviour tests
 
@@ -461,6 +480,7 @@ Look at the `RESULT:` line first, then at the log it names.
 | `… is on branch …, but Lovable builds main` | the Lovable clone is on another branch (a cloud session starts it on its own branch) | HANDOFF.md §3 step 1, "Branches"; or `LOVABLE_BRANCH=<branch>` if that is really meant |
 | `too shallow to find the data commit` | the clone's history ends at the newest data commit, so the pin cannot be trusted | `git fetch --deepen=500` (or `--unshallow`) |
 | `the globe module … is not made from the installed globe packages` | a globe package was upgraded and `src/features/timeplace/vendor/globe-gl.js` was not made again | `node scripts/vendor/globe_gl.mjs`, commit, push, release again |
+| `the database rules failed` | a rule of `supabase/migrations` (or `docs/owner/0005_lock_rules.sql`) lets a person do what they may not, or no longer lets them do what they may — the FAIL lines name the person and the action | `WORK_DIR/logs/db-rules.log`; the rules are lock-server's; exit 2 means PostgreSQL 16 could not start (`PG_BIN`, or `DB_RULES=0` with a reason) |
 | `the links check failed` | a reference in the data names something that does not exist (a renamed or withdrawn id) | the lines above and `WORK_DIR/links/map.json` (`broken`) name it; repair the generator; a fault of the source goes into `scripts/qa/links_known.json` with its finding |
 | `the fidelity check <name> failed` | the page shows a text that differs from the source file | `WORK_DIR/fidelity/<name>/report.json`; a page fault is fixed in the page; until then `FIDELITY_SKIP=<name>`, with the reason in the release notes |
 | a flow is `FLAKY` in the RESULT line | it failed once and passed on its retry — a timing-sensitive test, or a fault that shows only sometimes | look at `WORK_DIR/flows*/report.json` before the next release; run it alone with `--only <id>` |
@@ -476,7 +496,8 @@ Look at the `RESULT:` line first, then at the log it names.
 | --- | --- |
 | `scripts/release/release.sh` | the release, all stages |
 | `scripts/release/locktest.sh` | the two browser suites on a copy of the Lovable tree built against the mock |
-| `scripts/release/test_server_lock.sh` | the 56 server checks |
+| `scripts/release/test_server_lock.sh` | the server checks |
+| `supabase/tests/test_rules.sh` | the database rules on a throwaway PostgreSQL 16 (stage "db rules") |
 | `scripts/release/e2e_lock.cjs`, `e2e_lock_nocookie.cjs` | the browser suites |
 | `scripts/release/harness.mjs` | runs the built server bundle under Node, the way the host calls it |
 | `scripts/release/mock_login_backend.mjs` | the stand-in for the login backend |

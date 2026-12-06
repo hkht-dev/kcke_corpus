@@ -7,12 +7,19 @@ a usage limit; it had changed nothing in the repository — its work was a patch
 ## State (kept current)
 
 - **All 27 findings marked** (`docs/audit/fix/status/kg-generator.jsonl`): fixed 8 · partly 11 · needs-owner 1 ·
-  upstream 1 · deferred 6. U2 step 1: see below.
+  upstream 1 · deferred 6; and **`U2-step1` fixed** (data side; pages: kg-panel).
 - **Generator ported** into `scripts/build_kg.py` (06:13, then the talk-speaker fix 06:20–06:28) and
   `scripts/kg/validate_kg.py`; `scripts/kg/pipeline_doc.py` updated; `scripts/kg/merge_candidates.py` new.
-- **Real run:** waits for index-a's run of the index (`--skip kg,sem,kgcensus,kgdoc`); then this package runs
-  `LOCK_DIR=… bash scripts/ops/with_data_lock.sh python3 scripts/build_all.py --only kg,kgcensus,kgdoc` and
-  `python3 scripts/kg/validate_kg.py --full` (agreed in `requests/index-a--index-b--real-run.md`).
+- **Requests of other packages built 06:45–07:04** (their findings, answered in their files; they mark them):
+  index-a A10c-04 (a rebuild from unchanged sources leaves `public/kg` byte-identical: `fingerprint`); sync A10c-25 and
+  pipeline A10c-01 (no typed-in scratch path; plain error when `data/stage4` is missing); sync A10e-04
+  (`public/kg/gone.json`: ids no longer published, with successor and day); qa-flows A5b-30 (catalogue chips = rows the
+  list shows: 0 of 200 shards differ); kg-atlas A10e-02 (`review.json → reviewed`: contract field only — waits for the
+  owner, see "Not done").
+- **No real run by this package** (coordinator's note, 07:04: the coordinator runs `build_all.py` once at the end). The run I
+  had queued at 07:01 was withdrawn before it had the lock — nothing was written; `public/kg` is the digest of 5 Dec,
+  STALE in `build_all.py --list` (kg, kgcensus, kgdoc). Verified instead on a full scratch build against the index of
+  06:58, built over a copy of the published digest exactly as the real run will be (`out6/`, see "How it was checked").
 
 ## Judgement of the first builder's working copy
 
@@ -52,6 +59,14 @@ Read in full (2,345 lines of diff). Sound in design and kept, with these correct
   (A5a-10); asked: `own` 37, Rome item no longer under Nitāi, `w` 7,844 / 3,323 / 5,718 (A2a-26, A5b-07).
 - Scratch tests: an unknown stage 4 folder is reported (A10e-05); an interrupted run leaves the old output untouched
   (A10c-05); an approved merge group merges and writes redirects, validator passes (A5a-09/28).
+- Reproducible output (A10c-04): two `--limit 40` builds of the final code into one folder with `PYTHONHASHSEED=1` and `=2`
+  → the second says "unchanged", `diff -r` byte-identical, report and `gone.json` included (`out5/run_twice.sh`).
+- `gone.json` (A10e-04, `out5/gone_test.py`): the published digest against the full scratch build → 17 questions gone (the
+  14 reviewed "no questions" + 3), 0 concepts, 0 units; a synthetic sync record (renamed → `replacedBy`; re-assigned only
+  when still published); a `--limit` build is not compared with a full digest; an id that comes back leaves the list.
+- Catalogue chips (A5b-30, `cmp/chips_vs_rows.py`, the page's own `rowsOf` rule): published digest 26 shards differ (the
+  figures qa-flows found), full scratch build 0 of 200.
+- `npx tsc --noEmit`: 0 errors after the contract additions (07:00).
 - Scratch folder: `/tmp/claude-0/s/770239987828/scratchpad/w5/kg-generator/` (`out2/` full build and logs, `cmp/`
   comparison and checks, `spk/` speaker scans, `marks/` the mark commands).
 
@@ -68,6 +83,18 @@ names, `same`, claim passages). Per page it stays small (a verse file ≤ 12 KB,
 owner:** confirm the 456 MiB allowance (or lower `ALLOW_MB` / `UNIT_BLOCKS` / `PART_BUDGET` in `scripts/build_kg.py`
 and rebuild).
 
+## For the coordinator's `build_all.py` run
+
+- Run **kg, kgcensus and kgdoc** as `build_all.py` defines them — nothing extra to pass. kg needs the index of 06:58 (it
+  reads `public/index` and, since 06:25, imports `label_kind` / `clean_label` from `scripts/build_index.py`).
+- kg takes about 20–25 min at a load of 60–90 on this machine (map phase; ~1 min on a quiet one), the parent up to ~1 GB.
+  It writes `public/kg.tmp/` and swaps it in only when complete: if it stops or is **over the total allowance (exit 2)**,
+  `public/kg` stays as it was and the build report names the family that grew.
+- What the first run changes: `public/kg` 241 → ~396 MiB on disk (the U2 data; allowance 456), the new `gone.json` lists the
+  17 questions that are no longer published, `docs/KG_PIPELINE.md` and `scripts/kg/raw_census.json` are written anew.
+- After it: `python3 scripts/kg/validate_kg.py --full` (exit 1 on any error). A second `build_all.py` run with nothing changed
+  leaves `public/kg` byte-identical (`fingerprint`), so the data pin does not move.
+
 ## U2 step 1 (roadmap)
 
 Built in the data: every item keeps its stage 4 id (611,757 of 611,758), the passage of the source it rests on (claims
@@ -82,7 +109,8 @@ index-a A10e-01 (authorship list: tier, left out of catalogues and records, `by`
 A5a-05 (`rec` on chips: 56,927 without a record) · kg-atlas A5a-07 (fifth element `otherNames`) · kg-catalogs A2a-26
 (`own` from the reviewed list, `whoIx −3`), A5b-02 (no identifier titles, no repeats), A5b-15 (cast: labels, never cut,
 `extraIds`), A9c-04 (`types`/`people` and three row columns; `kinds`/`years`/`sample`) · letters-people A5b-32
-(`asked/index.json → people`). All built.
+(`asked/index.json → people`). All built. Later (06:45–07:04): index-a A10c-04, sync A10c-25 and A10e-04, pipeline
+A10c-01, qa-flows A5b-30 — built; kg-atlas A10e-02 — contract field, the data waits for the owner.
 
 ## Requests written
 
@@ -93,6 +121,8 @@ A5a-05 (`rec` on chips: 56,927 without a record) · kg-atlas A5a-07 (fifth eleme
 - `upstream--kg-generator--A10e-15.md` — take over `asked.json` / `concept_merges.json`; stage 7 registry; stage 3/4 code
   differences; the stage 3 speaker labels.
 - Note in `index-a--index-b--real-run.md`: `build_kg.py` imports `label_kind`/`clean_label` from `build_index.py`.
+- Added 07:02 to the kg-atlas and kg-catalogs requests: read `gone.json` for a concept address or a saved item that is not
+  found; added to the upstream request: the stage 8 review record (for `reviewed`).
 
 ## Foreign files touched
 
@@ -105,6 +135,10 @@ A5a-05 (`rec` on chips: 56,927 without a record) · kg-atlas A5a-07 (fifth eleme
 - Sanskrit terms (A10b-17/37), links between passages (A10b-19), the reviewer's record and the standing sample
   (A5a-27, A5b-35), the songs' reader (A10e-18): deferred with plans in their status lines.
 - Phrase labels without diacritics (A5a-10): need a reviewed spelling list; merges (A5a-09/28): need a person to approve.
+- Human review decisions in `review.json → reviewed` (kg-atlas A10e-02): the contract has the field; nothing is written until
+  the owner settles with the source team how `data/stage8/review_decisions.csv` and `item_number_map.csv` come in (a
+  read-only mirror or an export beside `data/stage4` — no builder may add either).
+- `build_all.py --verify --only kg` (a second full build) was not run; the reproducibility was shown on `--limit` builds.
 - Not checked in a browser: the pages read the new fields only after the kg-panel / kg-catalogs / kg-atlas changes.
 - `scripts/build_all.py` (index-a) does not take the data lock itself; real runs use `scripts/ops/with_data_lock.sh`.
 

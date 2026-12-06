@@ -186,6 +186,8 @@ export default [
       await until(async () => /^Letters/.test((await tabs.locator('[role="tab"][aria-selected="true"]').innerText()).trim()), "the Letters tab still selected after the reload");
       await panel.waitFor({ timeout: 10_000 });
       t.expect((await page.locator("#place-stay-title").innerText()).trim() === title, `the stay “${title}” still open after the reload`, await page.locator("#place-stay-title").innerText(), PLACE);
+      const globe = await panel.locator('a[href^="/globe?"]').first().getAttribute("href");
+      if (p.lat != null) t.expect(globe === `/globe?stay=${mine[1].from}`, `“This stay on the globe” opening the globe on this stay (A3b-27 / A3b-30)`, globe, PLACE);
       t.step("went on to: the next stay, on the page of its place");
       const next = panel.locator('dl a[href^="/places/"]').nth(1);
       if (await next.count()) {
@@ -376,6 +378,76 @@ export default [
         t.metric("globe script (KiB, unpacked)", g.kb);
         t.expect(!g.webgpu, "no three.js WebGPU renderer in the globe's script (src/features/timeplace/vendor/globe-gl.js leaves it out)", `${g.url}: WebGPU renderer inside`, GLOBE3D);
         t.expect(!g.h3, "no h3 hexagon library in the globe's script", `${g.url}: h3 inside`, GLOBE3D);
+      }
+    },
+  },
+  {
+    id: "audit-globe-stay", rows: ["3.3"], title: "A3b-27 — the globe, step “Stay”: a day in the address opens its stay, Next goes to the next stay of the record",
+    async run(t) {
+      const { page } = t; const { rows, journey } = world(t);
+      const P = new Map(rows.map((p) => [p.slug, p])), iso = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d ?? "");
+      const route = journey.filter((s) => iso(s.from) && iso(s.to) && P.get(s.place)?.lat != null);
+      // two stays at two places, one after the other in the same month, the first longer than a day
+      const i = route.findIndex((s, k) => route[k + 1] && s.from < s.to && s.place !== route[k + 1].place && s.from.slice(0, 7) === route[k + 1].from.slice(0, 7));
+      if (i < 0) throw new SkipFlow("no two stays at two places in one month");
+      const a = route[i], b = route[i + 1], A = P.get(a.place).name, B = P.get(b.place).name;
+      const stayInUrl = () => new URL(page.url()).searchParams.get("stay");
+      await t.go(`/globe?stay=${a.to}`, { wait: 'main [role="group"][aria-label="Step of the journey"]' });
+      await until(() => stayInUrl() === a.from, `?stay=${a.from} in the address: the stay at ${A} holds ${a.to}`, { timeout: 20_000 });
+      const pressed = await page.getByRole("group", { name: "Step of the journey" }).locator('[aria-pressed="true"]').innerText();
+      t.expect(pressed.trim() === "Stay", "step “Stay” on", pressed, GLOBE);
+      const marked = page.locator('main aside ol [aria-current="step"]');
+      await marked.waitFor({ timeout: 15_000 });
+      t.expect((await marked.innerText()).includes(A), `the stay at ${A} marked in the month's numbered stays`, await marked.innerText(), GLOBE);
+      t.step("Next stay");
+      await page.getByRole("button", { name: "Next stay" }).click();
+      await until(() => stayInUrl() === b.from, `?stay=${b.from}: the next stay of the record, at ${B}`, { timeout: 10_000 });
+      t.expect((await marked.innerText()).includes(B), `the stay at ${B} marked`, await marked.innerText(), GLOBE);
+      const legend = (await page.locator('main ul[aria-label^="In "]').innerText()).replace(/\s+/g, " ");
+      t.expect(legend.includes(`${A} → ${B}`), `the journey ${A} → ${B} in the legend over the globe`, legend, GLOBE);
+      t.step("Month");
+      await page.getByRole("group", { name: "Step of the journey" }).getByRole("button", { name: "Month" }).click();
+      await until(() => stayInUrl() == null, "no ?stay= once the steps are months", { timeout: 10_000 });
+    },
+  },
+  {
+    id: "audit-places-country", rows: ["3.4"], title: "A3b-30 — /places by country: a country's heading narrows the list to the places of that country",
+    async run(t) {
+      const { page } = t; const { rows } = world(t);
+      const byCountry = new Map(); for (const p of rows) if (p.country) byCountry.set(p.country, (byCountry.get(p.country) ?? 0) + 1);
+      if (byCountry.size < 2) throw new SkipFlow("fewer than two countries");
+      const [country, n] = [...byCountry].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+      await t.go("/places?by=country", { wait: 'main [role="table"] [data-country]' });
+      await page.locator(`main [data-country="${country}"] [role="rowheader"] button`).click();
+      await until(() => new URL(page.url()).searchParams.get("q") === country, `q=${country} in the address`, { timeout: 8000 });
+      const groups = await page.locator('main [role="table"] [data-country]').evaluateAll((els) => els.map((e) => e.getAttribute("data-country")));
+      t.expect(groups.length === 1 && groups[0] === country, `only ${country} left in the list`, groups.join(", "), PLACES);
+      const listed = await page.locator(`main [data-country="${country}"] [role="row"] a[href^="/places/"]`).count();
+      t.expect(listed === n, `the ${nf(n)} places of ${country}`, listed, PLACES);
+    },
+  },
+  {
+    id: "audit-places-key", rows: ["3.4"], title: "A9d-25 — /places: the map has a title and a key to its circle sizes, on the map's own scale",
+    async run(t) {
+      const { page } = t; const { rows } = world(t);
+      const top = rows.find((p) => p.lat != null && p.both > 0);
+      if (!top) throw new SkipFlow("no place on the map");
+      await t.go("/places", { wait: 'main svg [data-k]' });
+      const title = (await page.locator("main h2").first().innerText()).replace(/\s+/g, " ");
+      t.expect(/spoke and wrote/.test(title) && /circle size/.test(title), "a title over the map that names it and its circle size", title, PLACES);
+      const got = await page.evaluate((name) => {
+        const key = [...document.querySelectorAll("main div")].find((d) => d.firstElementChild?.textContent === "Circle sizes:");
+        const g = [...document.querySelectorAll("main svg [data-k][aria-label]")].find((e) => e.getAttribute("aria-label").startsWith(`${name}:`));
+        const core = g ? [...g.querySelectorAll("circle")].pop() : null;
+        return { text: key ? key.textContent.replace(/\s+/g, " ") : null, key: key ? [...key.querySelectorAll("svg")].map((s) => [+s.parentElement.textContent.replace(/\D/g, ""), +s.querySelector("circle").getAttribute("r")]) : [], top: core ? core.getBoundingClientRect().width / 2 : null };
+      }, top.name);
+      if (!got.text) throw new FlowError("no key to the circle sizes on the map", { expected: "“Circle sizes: 10 100 1,000 talks & letters” in a corner of the map", actual: "none", file: MAP });
+      t.metric("size key", got.text);
+      // the map's scale: radius 2.4 px for nothing, R px for the largest place, the square root between (MiniMap.tsx)
+      const R = got.top, max = top.both;
+      for (const [v, r] of got.key) {
+        const want = 2.4 + (R - 2.4) * Math.sqrt(v / max);
+        t.expect(Math.abs(r - want) < 0.75, `the key's circle for ${nf(v)} as large as a place with ${nf(v)} on the map (${want.toFixed(1)} px, from ${top.name}'s ${R.toFixed(1)} px for ${nf(max)})`, `${r.toFixed(1)} px`, MAP);
       }
     },
   },

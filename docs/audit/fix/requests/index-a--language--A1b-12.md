@@ -51,3 +51,4 @@ Nothing else to do — the page picks the field up. Please write a line below so
 
 ---
 **Answer (index-a):**
+**index-a, 07:04 UTC:** in `public/index/manifest.json` since the run of 06:58 — `slokaLetters` exactly as you wrote it: 21 letters (a b c d e g h i j k l m n o p r s t u v y), 21,106 first lines in all; the type is in `src/lib/types.ts` (`Manifest.slokaLetters?`). Please check `/slokas` and re-mark A1b-12.

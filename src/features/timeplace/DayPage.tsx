@@ -37,6 +37,9 @@ const an = (n: number) => (/^(8|11|18|8\d|8\d\d)$/.test(String(n)) ? "an" : "a")
 const listed = (parts: string[]) => (parts.length < 2 ? parts.join("") : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`);
 const cardLink = "inline-flex items-center gap-1 font-medium text-accent hover:underline max-sm:min-h-11";
 const quietLink = "inline-flex items-center gap-1.5 text-xs text-faint hover:text-accent max-sm:min-h-11";
+/** Words quoted from the records (a talk's opening, a letter's first lines, a question) follow the reader's text size
+    (Display menu → --reading-scale), as on the reading pages; labels and links around them keep theirs. */
+const quoted = { fontSize: "calc(1.02rem * var(--reading-scale, 1))" };
 
 function Refs({ refs }: { refs: string[] }) {
   if (!refs?.length) return null;
@@ -113,7 +116,7 @@ function TalkCard({ l, i, also, after }: { l: LectureStub; i: number; also?: Lec
         {l.qa && <span className="chip">Q&amp;A</span>}
       </div>
       <h3 className="h-card mt-2 text-xl"><Link to={to.lecture(l.id)} className="hover:text-accent">{l.t || l.id}</Link></h3>
-      {snippet ? <p className="measure mt-2 line-clamp-4 font-serif text-[1.02rem] leading-relaxed text-muted"><Inline text={snippet} /></p>
+      {snippet ? <p className="measure mt-2 line-clamp-4 font-serif leading-relaxed text-muted" style={quoted}><Inline text={snippet} /></p>
         : raw.isLoading ? <div className="mt-3 h-14 animate-pulse rounded-lg bg-raised" aria-hidden /> : null}
       <Refs refs={l.refs} />
       {!!also?.length && (
@@ -160,7 +163,7 @@ function LetterCard({ l, i }: { l: LetterStub; i: number }) {
       <h3 className="h-card mt-2 text-xl">
         <Link to={to.letter(l.id)} className="hover:text-accent">To {l.to || "an unknown recipient"}</Link>
       </h3>
-      {l.sn && <p className="measure mt-2 line-clamp-3 font-serif text-[1.02rem] leading-relaxed text-muted"><Inline text={l.sn.replace(/[…\s]+$/, "")} />…</p>}
+      {l.sn && <p className="measure mt-2 line-clamp-3 font-serif leading-relaxed text-muted" style={quoted}><Inline text={l.sn.replace(/[…\s]+$/, "")} />…</p>}
       <Refs refs={l.refs} />
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
         <Link to={to.letter(l.id)} className={cardLink}>Read the letter <ArrowRight className="size-3.5" aria-hidden /></Link>
@@ -192,7 +195,7 @@ function DayQuestions({ date, ids }: { date: string; ids: Set<string> }) {
               <li key={it.id}>
                 <Link to={to.lecture(it.lec, it.seg)} className="group block px-4 py-3 transition-colors hover:bg-raised/60">
                   <span className="text-xs text-muted">{it.who || "A questioner"} asked</span>
-                  <span className="measure mt-0.5 line-clamp-3 block font-serif text-[1.02rem] leading-relaxed text-ink group-hover:text-accent"><Inline text={it.q} /></span>
+                  <span className="measure mt-0.5 line-clamp-3 block font-serif leading-relaxed text-ink group-hover:text-accent" style={quoted}><Inline text={it.q} /></span>
                 </Link>
               </li>
             ))}
