@@ -377,7 +377,7 @@ by meaning — finding A11-12), all through the pass-protected data route. A fai
 two to six minutes, depending on how busy the machine is.
 
 **Smoke behind the lock** — right after the flows, on the same harness and mock, `scripts/qa/smoke.mjs --locked`
-opens every address of the smoke test (129 addresses, all route patterns) as the approved reader (finding A15-06,
+opens every address of the smoke test (132 addresses, all route patterns) as the approved reader (finding A15-06,
 runner by qa-smoke): besides its usual checks it fails a page that the sign-in page or an access screen stands in for.
 A failure fails the lock suite. It adds eight to fifteen minutes on a busy machine; `SMOKE_ONLY=<prefixes>` shortens
 it for a trial run (never for a release).

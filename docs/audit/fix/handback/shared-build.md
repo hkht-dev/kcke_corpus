@@ -78,7 +78,7 @@ release). The iPhone status-bar style (owner check, A9a-24). The lock suites (co
    public?); whether the worker may keep cookie-only search answers on the locked site (A9c-21, lock-server).
 3. After the release: `scripts/ops/verify_live.sh` (robots `Disallow: /`, manifest name/description).
 
-## Follow-up run — 6 Dec 2026, 08:57–09:25 UTC
+## Follow-up run — 6 Dec 2026, 08:57–09:19 UTC
 
 **Counts now: 16 findings — 12 fixed, 2 upstream (A12-06, A7a-16), 2 needs-owner (A15-01, A9c-11); none open.**
 
@@ -120,7 +120,8 @@ X-Vani-Pass`): new worker **18/18**, the first run's worker 12/18 (the six fault
 the worker: a verse opened once opens offline after a reload; /knowledge and a search opened online open offline.
 **Lock suites** on a throwaway Lovable copy with the overlay applied (scratch `lov/`, `apply_overlay.mjs --no-install
 --no-pin`, `bunx vite build` exit 0): `test_server_lock.sh` (PORT_BASE 5650) **188 passed, 0 failed**;
-`locktest.sh` (PORT_BASE 5650): LOCKTEST_RESULT.
+`locktest.sh` (PORT_BASE 5650): **74 passed, 0 failed** (browser suite 67, without the pass cookie 7; flows behind the
+lock 11/11; smoke behind the lock 132/132).
 **Request written:** `gate-client--shared-build--sw-lock.md` — one line in `lockDevice` posting `{type:"vani-lock"}`
 to the worker (the gap it closes: a late answer to the first request of its kind, when its cache did not exist yet).
 

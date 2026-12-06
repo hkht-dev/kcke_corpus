@@ -762,7 +762,9 @@ function PaletteDialog() {
           {searching ? <LoaderCircle className="size-5 shrink-0 animate-spin text-accent" aria-hidden /> : <Search className="size-5 shrink-0 text-faint" aria-hidden />}
           <Command.Input ref={inputRef} value={q} onValueChange={setQ} autoFocus placeholder={phone ? PLACEHOLDER_PHONE : PLACEHOLDER} enterKeyHint="go" autoCapitalize="none"
             className="h-14 w-full min-w-0 bg-transparent text-base text-ink outline-none placeholder:text-faint" />
-          <button type="button" onClick={() => setOpen(false)} onKeyDown={ownKeys} aria-label="Close" title="Close"
+          <button type="button" onClick={() => setOpen(false)} onKeyDown={ownKeys}
+            // named as it shows: "Esc" beside the word on a wide screen, the cross alone on a phone (WCAG 2.5.3, A11-24)
+            aria-label={phone ? "Close" : "Close (Esc)"} title={phone ? "Close" : "Close (Esc)"}
             className="btn btn-ghost btn-icon shrink-0 sm:h-8 sm:w-auto sm:rounded-lg sm:px-1.5">
             <X className="size-5 sm:hidden" aria-hidden />
             <kbd className="kbd hidden sm:inline-flex" aria-hidden>Esc</kbd>
@@ -771,22 +773,23 @@ function PaletteDialog() {
         {phone && !q && <p className="-mt-1 px-4 pb-2.5 text-xs text-faint">Try: bg 2.13 · 19 apr 1975 · a name · a song</p>}
       </div>
 
+      {/* outside the list: a listbox holds only options and groups (A11-24); the list is empty whenever this shows */}
+      <div role="status" aria-live="polite" className="px-2">
+        {nothing && (
+          <p className="px-3 py-8 text-center text-sm text-muted">
+            {live.status === "missing"
+              ? <>No match in names or sections.</>
+              : lensHidesAll
+                ? <>Nothing for “{query}” in the time lens {lensLabel(lensFrom, lensTo, true)}.</>
+                : <>Nothing found for “{query}”.</>}
+          </p>
+        )}
+      </div>
       <RowActions.Provider value={actions.current}>
       <Command.List ref={listRef} label="Suggestions" onPointerMove={() => { moved.current = true; }}
         // a finger that scrolls the list puts the keyboard away, so that the rows under it can be seen
         onTouchMove={() => { if (document.activeElement === inputRef.current) listRef.current?.focus({ preventScroll: true }); }}
         className="scrollbar-thin min-h-0 flex-1 overflow-y-auto overscroll-contain p-2 outline-none">
-        <div role="status" aria-live="polite">
-          {nothing && (
-            <p className="px-3 py-8 text-center text-sm text-muted">
-              {live.status === "missing"
-                ? <>No match in names or sections.</>
-                : lensHidesAll
-                  ? <>Nothing for “{query}” in the time lens {lensLabel(lensFrom, lensTo, true)}.</>
-                  : <>Nothing found for “{query}”.</>}
-            </p>
-          )}
-        </div>
 
         {jump && (
           <Group heading="Jump to">
@@ -903,7 +906,8 @@ function JourneyFeed({ onReady }: { onReady: (list: Journey[]) => void }) {
 }
 
 /* ------------------------------------------------------------------ rows */
-const ITEM = "flex cursor-pointer select-none items-start gap-3 rounded-xl px-3 py-2 text-sm text-muted outline-none transition-colors data-[selected=true]:bg-accent-soft data-[selected=true]:text-ink";
+/** The chosen row's faint lines take the muted ink: faint on accent-soft is under 4.5:1 in dark and light (A11-24). */
+const ITEM = "flex cursor-pointer select-none items-start gap-3 rounded-xl px-3 py-2 text-sm text-muted outline-none transition-colors data-[selected=true]:bg-accent-soft data-[selected=true]:text-ink data-[selected=true]:[&_.text-faint]:text-muted";
 const IconBox = ({ children, accent }: { children: ReactNode; accent?: boolean }) => (
   <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg border", accent ? "border-accent bg-accent text-accent-ink" : "border-line bg-bg text-muted")}>{children}</span>
 );

@@ -38,12 +38,13 @@ const KIND_ROW: { group: string; label: string }[] = [
   { group: "letters", label: "Letter" }, { group: "songs", label: "Song" },
 ];
 const samePath = (h: string | undefined): h is string => !!h && h.startsWith("/") && !h.startsWith("//");
+const pathOf = (h: string) => h.split(/[?#]/)[0];
 /** The last text of each kind with counted reading time (the reading record of this browser, useTime().items), leaving out
  *  the one "Continue reading" already offers. A scripture chapter page counts with the verses. */
 function lastOfEachKind(items: Record<string, ItemTime>, skip: string | undefined) {
   const best = new Map<string, { href: string; title: string; last: number }>();
   for (const [href, it] of Object.entries(items)) {
-    if (!samePath(href) || href === skip || !it.title) continue;
+    if (!samePath(href) || pathOf(href) === skip || !it.title) continue;
     const g = kindMeta(it.kind, href).group;
     const group = g === "chapters" ? "verses" : g;
     const prev = best.get(group);
@@ -59,7 +60,7 @@ export function FrontDoor({ manifest }: { manifest: T.Manifest | undefined }) {
   const days = useTime((s) => s.days);
   const goal = useTime((s) => s.goalMinutes);
   const todayKey = useTodayKey();
-  const kinds = useMemo(() => lastOfEachKind(items, last?.href), [items, last]);
+  const kinds = useMemo(() => lastOfEachKind(items, last ? pathOf(last.href) : undefined), [items, last]);
   if (!last && !journey) return <StartHere manifest={manifest} />;
   const counted = Object.values(days).some((d) => (d?.total ?? 0) > 0);
   return (
