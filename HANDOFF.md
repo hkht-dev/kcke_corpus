@@ -147,8 +147,9 @@ SOURCE_DIR=../kkce-kg-poc bash scripts/ops/watch_source.sh      # background; re
 SOURCE_DIR=../kkce-kg-poc bash scripts/ops/sync_source.sh       # mirror stage 3 + 4 unchanged, rebuild, validate, verify
 ```
 Look at what changed first (`git -C ../kkce-kg-poc diff --stat HEAD origin/main`): commits that touch only
-`reports/` or `registry/` need no sync. After a sync: savepoint with a `data:` message, then release (the release
-pins the new data commit). The sync refuses unknown files, mass deletions and an older source (`docs/DATA_PIPELINE.md`).
+`reports/` or `registry/` need no sync. After a sync: `ALLOW_MIRROR=1 bash scripts/ops/savepoint.sh "data: …"` (a
+save without `ALLOW_MIRROR=1` leaves every change under the two mirrors out and prints a warning — the guard against a
+builder touching them by mistake), then release (the release pins the new data commit). The sync refuses unknown files, mass deletions and an older source (`docs/DATA_PIPELINE.md`).
 
 ### 4.4 Quality checks
 - Production build without copying the data: `BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build --outDir <dir> --emptyOutDir`

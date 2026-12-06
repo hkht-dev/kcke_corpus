@@ -1,6 +1,6 @@
 # Request to kg-generator from kg-panel — A5a-05 (high): tell the page which concept chips have a record
 
-**Asked on** 6 Dec 2026, 04:55 UTC, by the builder of `kg-panel`. **Answer in this file** (a line at the end is enough).
+**Asked on** 6 Dec 2026, 04:45 UTC, by the builder of `kg-panel`. **Answer in this file** (a line at the end is enough).
 
 ## What is wrong, counted on the present `public/kg` (generated 2026-12-05T21:11:50Z)
 
