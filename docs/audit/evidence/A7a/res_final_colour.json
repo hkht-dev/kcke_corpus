@@ -1,0 +1,79 @@
+{
+ "suite": "final_colour",
+ "checks": [
+  {
+   "ok": false,
+   "what": "R2 (dark): the song page uses the songs colour somewhere in <main>",
+   "got": {
+    "songs": "rgb(196, 163, 255)",
+    "accent": "rgb(246, 185, 76)",
+    "usesSongs": 0,
+    "usesAccent": 54
+   }
+  },
+  {
+   "ok": false,
+   "what": "R2 (light): the song page uses the songs colour somewhere in <main>",
+   "got": {
+    "songs": "rgb(111, 65, 194)",
+    "accent": "rgb(166, 82, 6)",
+    "usesSongs": 0,
+    "usesAccent": 54
+   }
+  },
+  {
+   "ok": false,
+   "what": "R2 (sepia): the song page uses the songs colour somewhere in <main>",
+   "got": {
+    "songs": "rgb(99, 56, 159)",
+    "accent": "rgb(142, 69, 4)",
+    "usesSongs": 0,
+    "usesAccent": 54
+   }
+  }
+ ],
+ "notes": [
+  {
+   "what": "colours on a song page (dark)",
+   "got": {
+    "songs": "rgb(196, 163, 255)",
+    "accent": "rgb(246, 185, 76)",
+    "verses": "rgb(246, 185, 76)",
+    "inMainSongs": 0,
+    "inMainAccent": 54,
+    "navLinksUsingSongsColour": [
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "what": "colours on a song page (light)",
+   "got": {
+    "songs": "rgb(111, 65, 194)",
+    "accent": "rgb(166, 82, 6)",
+    "verses": "rgb(162, 85, 3)",
+    "inMainSongs": 0,
+    "inMainAccent": 54,
+    "navLinksUsingSongsColour": [
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "what": "colours on a song page (sepia)",
+   "got": {
+    "songs": "rgb(99, 56, 159)",
+    "accent": "rgb(142, 69, 4)",
+    "verses": "rgb(145, 75, 3)",
+    "inMainSongs": 0,
+    "inMainAccent": 54,
+    "navLinksUsingSongsColour": [
+     false,
+     false
+    ]
+   }
+  }
+ ]
+}

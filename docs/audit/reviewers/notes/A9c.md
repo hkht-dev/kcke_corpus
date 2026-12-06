@@ -4,7 +4,7 @@ Reviewer A9c, 6 Dec 2026. Reviewed commit `4274632bd` (my server `:4919`), re-ch
 build, `:4931`, the code of releases 11–13). Release 14 (`1814c1f3c`) changed only the sign-in page and the page head;
 no plain build has that page. Findings: `S/findings/A9c.jsonl` (22 lines). Matrix: row 10.2.
 
-## 0. The result in six lines
+## 0. The result in short
 
 - On a fast line the site is quick: first paint 64–104 ms, largest paint 0.2–0.9 s, first search result 0.49 s.
 - On a slow phone line (Slow 4G + processor ×4, 375 px) the first content shows after 2.1 s on every route, but the
@@ -13,9 +13,11 @@ no plain build has that page. Findings: `S/findings/A9c.jsonl` (22 lines). Matri
 - The weight of a cold page is 650–1,440 KB compressed on ordinary pages (globe 1,806 KB), 3.0–4.3 MB on four heavy
   ones (questions catalogue 3.0, search whole load 3.2, Question atlas 4.0, search by meaning 4.3 MB).
 - Fixed costs of every page: script ≈ 310 KB gzip, fonts 290 KB (6 files), CSS 31 KB.
-- Layout shift is 0.0001 on verse, chapter, talk, letter, people, song and search pages — and 0.26–0.70 on 12 of the
-  26 routes at 1440 px, always the same cause: the footer shows under the loading sign and jumps away (A9c-01).
-- Every claim of the project's documents that I could test is true (list in §3); the open points they name are open.
+- Layout shift is at most 0.0002 on verse, chapter, talk, letter, people and search pages (song 0.033, home 0.042)
+  — and 0.26–0.70 on 12 of the 26 routes at 1440 px, always the same cause: the footer shows under the loading sign
+  and jumps away (A9c-01).
+- Every figure in the project's documents that I could test is right (list in §3); three statements of row 10.2
+  are out of date; the open points the row names are open.
 
 ## 1. Method in five lines
 
@@ -145,7 +147,7 @@ Compressed sizes of a cold load; "data" = JSON, search index and vector files.
 
 | kind of page | total | data | today (routes inside / measured) |
 |---|---|---|---|
-| shell on every page | script ≤ 250 KB, CSS ≤ 35 KB, fonts ≤ 150 KB | – | script 310–381 KB, fonts 290–500 KB: 0 / 26; CSS 31 KB: 26 / 26 |
+| shell on every page | script ≤ 250 KB, CSS ≤ 35 KB, fonts ≤ 150 KB | – | script 310–410 KB (globe 956), fonts 290–500 KB: 0 / 26; CSS 31 KB: 26 / 26 |
 | home | ≤ 600 KB | ≤ 50 KB | 872 KB (fonts 500): 0 / 1 |
 | reading page (chapter, verse, talk, letter, song) | ≤ 700 KB | ≤ 100 KB | 802–1,438 KB: 0 / 6 |
 | list page (library, talks, letters, people, songs, dictionary, pipeline, My Atlas) | ≤ 900 KB | ≤ 200 KB | 6 / 8 (letters 1,185, dictionary 1,050 over) |
