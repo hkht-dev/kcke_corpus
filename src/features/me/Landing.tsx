@@ -180,7 +180,7 @@ export function Landing() {
       {/* observatory backdrop — decorative only */}
       <div aria-hidden className="aurora pointer-events-none absolute inset-x-0 top-0 -z-10 h-[44rem]" />
       <div aria-hidden className="grid-bg grid-fade pointer-events-none absolute inset-x-0 top-0 -z-10 h-[44rem]" />
-      <div aria-hidden className="deva pointer-events-none absolute inset-x-0 top-10 -z-10 select-none text-center text-[34vw] font-semibold leading-none text-ink/[0.035] sm:top-2 sm:text-[22vw]">वाणी</div>
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-10 -z-10 select-none text-center text-[34vw] leading-none text-ink/[0.035] sm:top-2 sm:text-[22vw]"><VaniWatermark className="mx-auto -my-[0.2775em] block h-[1.555em] w-auto" /></div>
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[34rem] -z-10 h-40 bg-gradient-to-b from-transparent to-bg" />
 
       <header className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
