@@ -160,8 +160,9 @@ export default function LetterPage() {
         {/* the place as the letter's file gives it; where the index files the letter under another place ("Allston" under
             Boston), that place page's name follows in brackets — the link leads there (finding A12-12) */}
         {place && <Pill icon={<MapPin className="size-3.5" />} to={stub?.place ? to.place(stub.place) : undefined}>{place}{stub?.loc && !sameSpelling(stub.loc, place) && <span className="text-faint"> ({stub.loc})</span>}</Pill>}
-        {/* the file's word_count is that of body_text; where the page reads the postscript with the letter, both count */}
-        {(raw || stub) && <Pill icon={<ScrollText className="size-3.5" />}><span className="tabular-nums">{nf(raw && parsed?.joined ? `${raw.body_text ?? ""} ${raw.postscript ?? ""}`.split(/\s+/).filter(Boolean).length : raw?.word_count ?? stub?.wc)}</span> words</Pill>}
+        {/* the words of the letter as this page prints it, body_text and postscript, as the index's wc counts them (the
+            file's word_count counts body_text only: "3 words" for a letter the source filed whole as its postscript, A12-10) */}
+        {(raw || stub) && <Pill icon={<ScrollText className="size-3.5" />}><span className="tabular-nums">{nf(raw ? `${raw.body_text ?? ""} ${raw.postscript ?? ""}`.split(/\s+/).filter(Boolean).length : stub?.wc)}</span> words</Pill>}
         {meta.recipient_role && <Pill>{titleCase(meta.recipient_role)}</Pill>}
         {replyTo && (replyStub
           ? <Pill icon={<CornerUpLeft className="size-3.5" />} to={to.letter(replyStub.id)}>In reply to an earlier letter</Pill>

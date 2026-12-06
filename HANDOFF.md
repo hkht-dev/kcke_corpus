@@ -571,7 +571,7 @@ The tracker's "Open decisions" section has the details; the short list:
   and EKC_CH01–05, UPSTREAM_REPORT §6.4 — were listed in `scripts/qa/fidelity/known.json`); the links check fails
   only because `public/kg` predates the new index (111 links in `kg/asked` to speaker labels the index no longer lists
   as people) — the knowledge rebuild clears it, then the release runs.
-- **07:20–07:45** — Handed back: timeplace-days (20 fixed, 3 partly, 2 deferred), index-a (7 fixed, 4 partly,
+- **07:20–07:30** — Handed back: timeplace-days (20 fixed, 3 partly, 2 deferred), index-a (7 fixed, 4 partly,
   2 upstream, 2 deferred), lock-server (4 fixed, 6 partly, 10 needs-owner, 6 deferred — the server lock now fails
   closed; server suite 162/162; owner's steps `docs/OWNER_STEPS_LOCK_SERVER.md`, linked from §8 item 1), pipeline (16
   fixed, 5 partly, 2 upstream, 1 deferred), language (all 10 fixed). Their follow-ups went to the owning packages as
