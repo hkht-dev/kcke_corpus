@@ -2,15 +2,16 @@
    the text last read, and the next stop of the guided journey last walked — and "where do I begin?" for a reader who
    has not: three guided journeys to start with, and where the library is described. Everything is read from this
    browser (localStorage "vani-last", the journeys' progress "vani-journeys"); nothing is sent anywhere. */
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Route } from "lucide-react";
+import { ArrowRight, BookOpen, Route, Timer } from "lucide-react";
 import { to } from "@/lib/refs";
 import type * as T from "@/lib/types";
 import { nf } from "@/components/ui";
 import { scripturePlanSlug, withJourney } from "@/features/journeys/definitions";
 import { progressOf, useProgress, useVisited } from "@/features/journeys/progress";
 import { useJourneys } from "@/features/journeys/useJourneys";
+import { kindMeta, useTime, useTodayKey, type ItemTime } from "@/features/me/store";
 import { Reveal } from "./reveal";
 
 interface Last { title: string; href: string }
@@ -31,15 +32,79 @@ function useLastJourney(): string | null {
   return best;
 }
 
+/** The kinds of reading the returning reader's row continues, each at the text of that kind read last (A9a-33). */
+const KIND_ROW: { group: string; label: string }[] = [
+  { group: "verses", label: "Scripture" }, { group: "books", label: "Book" }, { group: "talks", label: "Talk" },
+  { group: "letters", label: "Letter" }, { group: "songs", label: "Song" },
+];
+const samePath = (h: string | undefined): h is string => !!h && h.startsWith("/") && !h.startsWith("//");
+/** The last text of each kind with counted reading time (the reading record of this browser, useTime().items), leaving out
+ *  the one "Continue reading" already offers. A scripture chapter page counts with the verses. */
+function lastOfEachKind(items: Record<string, ItemTime>, skip: string | undefined) {
+  const best = new Map<string, { href: string; title: string; last: number }>();
+  for (const [href, it] of Object.entries(items)) {
+    if (!samePath(href) || href === skip || !it.title) continue;
+    const g = kindMeta(it.kind, href).group;
+    const group = g === "chapters" ? "verses" : g;
+    const prev = best.get(group);
+    if (!prev || it.last > prev.last) best.set(group, { href: samePath(it.resume) ? it.resume : href, title: it.title.split(" — ")[0], last: it.last });
+  }
+  return KIND_ROW.flatMap((k) => { const b = best.get(k.group); return b ? [{ ...k, ...b }] : []; });
+}
+
 export function FrontDoor({ manifest }: { manifest: T.Manifest | undefined }) {
   const [last] = useState(readLast);
   const journey = useLastJourney();
+  const items = useTime((s) => s.items);
+  const days = useTime((s) => s.days);
+  const goal = useTime((s) => s.goalMinutes);
+  const todayKey = useTodayKey();
+  const kinds = useMemo(() => lastOfEachKind(items, last?.href), [items, last]);
   if (!last && !journey) return <StartHere manifest={manifest} />;
+  const counted = Object.values(days).some((d) => (d?.total ?? 0) > 0);
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 [&>*:only-child]:md:col-span-2">
-      {last && <ContinueReading last={last} />}
-      {journey && <NextStop slug={journey} />}
+    <div className="space-y-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] [&>*:only-child]:md:col-span-2">
+        {last && <ContinueReading last={last} />}
+        {journey && <NextStop slug={journey} />}
+        {counted && <TodayGoal seconds={days[todayKey]?.total ?? 0} goal={goal} />}
+      </div>
+      {kinds.length > 0 && (
+        <nav aria-label="Continue each kind of reading" className="flex flex-wrap items-baseline gap-x-1 gap-y-1 text-sm">
+          <span className="label mr-2">Also continue</span>
+          {kinds.map((k, i) => (
+            <span key={k.group} className="inline-flex min-w-0 max-w-full items-baseline">
+              {i > 0 && <span aria-hidden className="mr-1 text-faint">·</span>}
+              <Link to={k.href} className="min-w-0 rounded px-1 text-muted [overflow-wrap:anywhere] hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
+                <span className="text-faint">{k.label}:</span> {k.title}
+              </Link>
+            </span>
+          ))}
+        </nav>
+      )}
     </div>
+  );
+}
+
+/** Today's reading against the reader's daily goal (both kept in this browser; the goal is set on My Atlas). Whole minutes
+ *  read, as My Atlas counts them. */
+function TodayGoal({ seconds, goal }: { seconds: number; goal: number }) {
+  const done = Math.floor(seconds / 60);
+  const pct = goal > 0 ? Math.min(100, (done / goal) * 100) : 0;
+  const met = goal > 0 && done >= goal;
+  return (
+    <Reveal>
+      <Link to={to.me()} className="card group flex h-full items-center gap-4 p-4 transition hover:border-accent/60 sm:p-5"
+        aria-label={`Today: ${nf(done)} of ${nf(goal)} minutes read${met ? ", the daily goal is reached" : ""}. Open My Atlas`}>
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-raised text-muted"><Timer aria-hidden className="size-5" /></span>
+        <span className="min-w-0 flex-1">
+          <span className="label block">Today’s reading</span>
+          <span className="mt-0.5 block font-display text-lg text-ink"><span className="tabular-nums">{nf(done)}</span> of <span className="tabular-nums">{nf(goal)}</span> minutes{met ? " — goal reached" : ""}</span>
+          <span aria-hidden className="mt-2 block h-1.5 overflow-hidden rounded-full bg-raised"><span className="block h-full rounded-full bg-accent" style={{ width: `${pct}%` }} /></span>
+        </span>
+        <ArrowRight aria-hidden className="size-5 shrink-0 text-faint transition group-hover:translate-x-1 group-hover:text-accent" />
+      </Link>
+    </Reveal>
   );
 }
 

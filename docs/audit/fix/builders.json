@@ -227,10 +227,11 @@
   "note": "12 fixed, 3 partly (A11-14, A15-06, A9b-30), 1 deferred (A12-16); U14 fixed; page test 90 route patterns, 129 addresses; after the build: rebuild baselines, EXTRA_CHECKS on, noUnusedLocals, axe-core decision"
  },
  "qa-flows": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 08:17",
   "runs": 2,
-  "note": "11 fixed, 2 partly (A11-11, A11-24); stricter flows: console errors and 4xx/5xx fail a flow (FLOWS_CONSOLE=note); 6.1-search FLAKY until search fixes A11-10"
+  "note": "8.1-time flakiness fixed (pauseAt to the past on a busy machine; midnight); 6.1 was the page, fixed by search, flow passes; new flows 10.3-axe (skipped until axe-core@4.14.1 is added as a dev dependency) and 16.6-quiet; 80/108 rows; requests to palette, search, docs-records",
+  "ended": "06 Dec 09:17"
  },
  "release-ops": {
   "state": "handed-back",
