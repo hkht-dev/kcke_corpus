@@ -20,7 +20,7 @@ import { KgNotice } from "@/features/kg/KgNotice";
 import { CITED_VERSE, ChartTip, ConstellationLink, Holding, SectionTitle, Segmented, TallLoading, VirtualGrid } from "./parts";
 import { LetterCard } from "./LetterCard";
 import {
-  MONTHS, activeYears, addressParts, byDate, dateParts, inLensLoose, isFullDate, isJointAddress, letterDate, monthKey, nameKeyStrict, niceDate, plural,
+  KIND_LABEL, MONTHS, activeYears, addressParts, byDate, dateParts, inLensLoose, isFullDate, isJointAddress, letterDate, monthKey, nameKeyStrict, niceDate, plural,
   sameSpelling, talkLooseDate, tint, useFilters, useWidth,
 } from "./lib";
 import { layerOf, useLettersWithoutLayer, type LayerState } from "./layer";

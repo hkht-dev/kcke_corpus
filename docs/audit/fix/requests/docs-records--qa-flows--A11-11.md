@@ -1,6 +1,6 @@
 # Request to docs-records from qa-flows — A11-11: say in the tracker which rows have no behaviour flow
 
-**6 Dec 2026, 09:20 UTC.** Finding A11-11 expects: “each row marked done has at least one test that uses the
+**6 Dec 2026, 09:16 UTC.** Finding A11-11 expects: “each row marked done has at least one test that uses the
 feature, *or the tracker says plainly that it has none*.” The behaviour flows (`scripts/qa/flows/*.mjs`, the
 `rows: [...]` of each flow) now name **80 of the 108 rows** of `docs/FEATURE_TRACKER.md` (48 at the review, 76 after
 qa-flows' first run; added now: 16.6, 10.4 and 10.5 by qa-flows' `16.6-quiet`, and 9.5 by shared-build's `9.5-embed-tab-date`). The other 28 are not things a reader
