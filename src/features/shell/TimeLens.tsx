@@ -561,13 +561,16 @@ function LensPopover({ anchor, onClose }: { anchor: RefObject<HTMLElement | null
         </div>
       </div>
 
-      {/* the same figures as a table, for readers who do not use the chart */}
+      {/* the same figures as a table, for readers who do not use the chart. The wrapper is the visually hidden box: a
+          table ignores the 1 px height of .sr-only, and its full height made the panel scroll on into empty space */}
       {yearly?.exact && (
-        <table className="sr-only">
-          <caption>Talks and letters per year</caption>
-          <thead><tr><th scope="col">Year</th><th scope="col">Talks</th><th scope="col">Letters</th></tr></thead>
-          <tbody>{Array.from({ length: YEARS }, (_, i) => <tr key={i}><th scope="row">{Y0 + i}</th><td>{yearly.L[i]}</td><td>{yearly.T[i]}</td></tr>)}</tbody>
-        </table>
+        <div className="sr-only">
+          <table>
+            <caption>Talks and letters per year</caption>
+            <thead><tr><th scope="col">Year</th><th scope="col">Talks</th><th scope="col">Letters</th></tr></thead>
+            <tbody>{Array.from({ length: YEARS }, (_, i) => <tr key={i}><th scope="row">{Y0 + i}</th><td>{yearly.L[i]}</td><td>{yearly.T[i]}</td></tr>)}</tbody>
+          </table>
+        </div>
       )}
     </div>,
     document.body,

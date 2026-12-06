@@ -6,13 +6,13 @@ import { indexUrl, useLectureMap, useLectures, useLetterMap, useLetters, usePers
 import { catLabel, to, verseLabel } from "@/lib/refs";
 import type { LectureStub, LetterStub } from "@/lib/types";
 import { cn } from "@/lib/cn";
-import { Empty, ErrorState, Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
+import { Empty, ErrorState, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { VerseRef } from "@/components/RichText";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { s4To } from "@/lib/stage4";
 import { talkKindColor } from "@/features/lectures/lib";
-import { CITED_VERSE, ChartTip, SectionTitle, Segmented, VirtualGrid } from "./parts";
+import { CITED_VERSE, ChartTip, Holding, SectionTitle, Segmented, TallLoading, VirtualGrid } from "./parts";
 import { LetterCard } from "./LetterCard";
 import {
   MONTHS, activeYears, addressParts, byDate, dateParts, inLensLoose, isFullDate, isJointAddress, letterDate, monthKey, nameKeyStrict, niceDate, plural,
@@ -116,7 +116,7 @@ export default function PersonPage() {
   }, [p, letters.data]);
   const bare = useMemo(() => (p && layer.none ? (p.letterIds ?? []).filter((id) => layer.none!.has(id)).length : 0), [p, layer.none]);
 
-  if (person.isLoading) return <Page wide><Loading label="Finding this person…" /></Page>;
+  if (person.isLoading) return <Holding label="Finding this person…" />;
   if (person.error || !p) {
     return (
       <Page wide>
@@ -159,7 +159,7 @@ export default function PersonPage() {
           : <Stat label="Heard at" value={ready ? plural(portrait.heardAt.length, "place") : "—"} sub={ready && portrait.heardAt[0] ? `most often ${portrait.heardAt[0].label}` : undefined} />}
       </div>
 
-      {!ready ? <Loading label="Collecting letters and talks…" /> : (
+      {!ready ? <TallLoading label="Collecting letters and talks…" /> : (
         <>
           <Portrait p={portrait} lensOn={lens.active} letters={inLens.T} talks={inLens.L} />
           <ActivityTimeline items={items} lens={lens} month={month} onMonth={(m) => setParams({ m })} />

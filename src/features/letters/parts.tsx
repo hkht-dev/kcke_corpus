@@ -3,7 +3,7 @@ import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { Check, ChevronDown, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { fold } from "@/lib/refs";
-import { nf } from "@/components/ui";
+import { Loading, Page, nf } from "@/components/ui";
 import { AZ, useWidth } from "./lib";
 
 /* ---------- virtualised responsive grid (window scroll; fixed row height; N columns from the width) ---------- */
@@ -197,6 +197,15 @@ export function useBothIn(key: string, item: boolean, index: boolean, grace = 15
   }, [key, item, index, grace]);
   return item && (index || late === key);
 }
+
+/** A page's loading state, as wide as the page and as tall as the screen: the footer stays below it until the page is
+ *  drawn, instead of showing and then being pushed away (a layout shift). `preload`: lazily loaded parts of the page's
+ *  heading (the Embed button), rendered out of sight meanwhile so that the heading is drawn complete. */
+export function Holding({ label, preload }: { label?: string; preload?: ReactNode }) {
+  return <Page wide><div className="min-h-dvh"><Loading label={label} />{preload && <div hidden>{preload}</div>}</div></Page>;
+}
+/** An in-page loading state that keeps the footer out of view in the same way. */
+export const TallLoading = ({ label }: { label?: string }) => <div className="min-h-dvh"><Loading label={label} /></div>;
 
 export const RAIL = "scrollbar-thin space-y-4 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:pb-8 lg:pr-1 lg:[mask-image:linear-gradient(to_bottom,#000_calc(100%-2.5rem),transparent)]";
 

@@ -48,7 +48,7 @@ workflow / multi-agent orchestration for it), then merge their findings yourself
   visible): `BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build --outDir <scratch>/dist --emptyOutDir`, then
   `node scripts/qa/serve.mjs --dist <scratch>/dist --port <port>` (one port per agent). Never use `vite dev`.
 - Existing tests you can reuse: `node scripts/qa/smoke.mjs --base <url> [--mobile] [--themes dark,light,sepia]`
-  (every address), `node scripts/qa/flows.mjs --base <url> [--mobile]` (48 click-through tests over 47 tracker
+  (every address), `node scripts/qa/flows.mjs --base <url> [--mobile]` (49 click-through tests over 48 tracker
   rows), `scripts/qa/phone_overflow.cjs`, `scripts/qa/liveprobe.cjs` (the live site, signed out),
   `scripts/ops/verify_live.sh` (headers and 401s of the live site), and the two lock suites through
   `LOVABLE_DIR=<your v-atlas clone> PUSH=0 bash scripts/release/release.sh` (never `PUSH=1`).

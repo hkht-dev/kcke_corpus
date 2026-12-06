@@ -9,9 +9,9 @@ import { useTimeLens } from "@/lib/store";
 import { s4To, useIdle, useStage4Summary } from "@/lib/stage4";
 import { LensBanner } from "@/features/shell/TimeLens";
 import type { LectureStub } from "@/lib/types";
-import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { Empty, ErrorState, Page, PageHeader, nf } from "@/components/ui";
 import { KgNotice } from "@/features/kg/KgNotice";
-import { CHIP_ON, FacetRow, Tally } from "@/features/letters/parts";
+import { CHIP_ON, FacetRow, Holding, Tally } from "@/features/letters/parts";
 import { VerseRef } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import { YearCategoryChart } from "./YearCategoryChart";
@@ -200,7 +200,7 @@ export default function LecturesPage() {
   });
   const virt = useWindowVirtualizer({ count: rows.length, estimateSize: () => 78, overscan: 10, scrollMargin: margin });
 
-  if (lectures.isLoading) return <Page wide><Loading label="Loading the talks…" /></Page>;
+  if (lectures.isLoading) return <Holding label="Loading the talks…" />;
   if (lectures.isError || !lectures.data) {
     return <Page wide><PageHeader eyebrow={EYEBROW} title="Talks" /><ErrorState error={lectures.error ?? "The talk index is not available yet."} /></Page>;
   }

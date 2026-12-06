@@ -1,6 +1,6 @@
 # Vāṇī Atlas — status report
 
-**As of 5 December 2026, 23:58 UTC** (first written 22:45; updated at each release). What is done, what is not, and what can be done next — measured against the
+**As of 6 December 2026, 00:14 UTC** (first written 22:45; updated at each release). What is done, what is not, and what can be done next — measured against the
 original ten-section feature list and everything added since. Details per feature: `docs/FEATURE_TRACKER.md`.
 How to continue the work: `HANDOFF.md`. This report is rewritten at the end of every working session.
 
@@ -9,11 +9,11 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 
 ## 1. In one minute
 
-- **Live and locked.** <https://vani-atlas.lovable.app>, tenth release, published 23:58 UTC. A visitor who is not
+- **Live and locked.** <https://vani-atlas.lovable.app>, eleventh release, published 00:14 UTC. A visitor who is not
   approved sees only the sign-in page; the server refuses every data file without an access pass. Checked from
   outside after the publish, by plain requests and in a real browser at desktop and phone width.
-- **The original list: 49 ideas.** 45 are built (3 fully verified ✅, 42 built and partly verified 🟡), 1 is being
-  built now (search by meaning), 3 are on hold because the site is locked (embeddable widgets, link previews,
+- **The original list: 49 ideas.** 46 are built (3 fully verified ✅, 43 built and partly verified 🟡) — the last one,
+  search by meaning, since release 11 — and 3 are on hold because the site is locked (embeddable widgets, link previews,
   search-engine pages). Nothing on the list is untouched.
 - **Beyond the list** (58 more tracker rows): songs (1,566), the AI-extracted knowledge layer (hub, concept galaxy,
   concept and subject pages, six catalogues, Question atlas, the knowledge view of any text, the panel on reading
@@ -24,17 +24,16 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
   6,582 letters (44 not yet extracted upstream); songs have no stage 4 upstream.
 - **What "partly verified" means:** every page loads without errors in an automatic test of all 81 addresses
   (three themes, desktop and phone), and since 23:31 a second suite **uses** the features the way a reader would:
-  48 click-through tests over 47 tracker rows (🧪 in the tracker), all passing, and part of every release from now on.
+  49 click-through tests over 48 tracker rows (🧪 in the tracker), all passing, and part of every release since release 9.
   Still not covered by any automatic test: the 3D globe, constellation and concept galaxy (pictures), offline
   reading, Safari/Firefox and real phones, and the site as a signed-in reader sees it on the live service.
 - **Finished since the first version of this report** (live in release 8): the reading pages (design review done:
   steadier fonts, about 1,090 more scripture references open the verse, print, phone targets) and **Themes over time**
   (`/knowledge/time`, new), with the Question atlas checked figure by figure against the data.
-- **Being worked on now (three builders):** search by meaning (its data is generated and validated; the page is
-  reachable by its address and joins the menu in the next release); the speed builder's second step (a lighter home
-  page, two time-lens defects, shared parts, loading placeholders); and the talks builder's fix for two layout shifts
-  while talks and letters load on phones. Finished since the last report: the first search (0.6–0.9 s instead of
-  3–5 s) and a sign-in page without the application behind it.
+- **Being worked on now (two builders):** the speed builder's second step (a lighter home page, two time-lens
+  defects, shared parts, loading placeholders), and the talks builder's fix for two layout shifts while talks and
+  letters load on phones. Finished since the last report: **search by meaning** (`/meaning`, release 11), the first
+  search (0.6–0.9 s instead of 3–5 s) and a sign-in page without the application behind it.
 - **Needs the owner:** a true content lock (the repository is public), the first readers and further
   administrators, and seven smaller decisions (§6).
 
@@ -70,7 +69,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | 6.1 | Instant search with filters | 🟡 | First search fixed (live since release 9): first results in ≈ 0.6–0.9 s on a calm machine, `?kind=` links 0.8–1.4 s (it was 3–6 s); counts no longer show whole-archive numbers while loading. Next: a place filter; measure signed in on the live site. |
 | 6.2 | Serendipity (verse of the day, surprise me) | 🟡 | "Because you read…" later. |
 | 6.3 | Guided journeys (71 journeys) | 🟡 | Walk one end to end on a phone. |
-| 6.4 | **Search by meaning** | 🔨 | Being built: a model trained on the corpus, running in the reader's browser (no outside service). Plain word search still wins on the first test (top-10 hit rate 0.367 vs. ≤ 0.094 for the first meaning model); it ships only if it helps honestly. |
+| 6.4 | **Search by meaning** | 🟡 | **Built (release 11).** Runs in the reader's browser with a model trained on the corpus (no outside service). Measured: the right passage in the top 10 for 38.6 % of 3,464 questions vs 36.8 % for word search; thoughts in other words 21.3 vs 18.5; letters are better served by word search (said on the page). "Close in meaning" on verse pages and prose chapters. Next: the same on talks and letters; a map of the corpus by meaning. |
 | 7.1 | Corpus atlas | ✅ | Add songs and the knowledge layer to the picture. |
 | 7.2 | Verse heat grids | 🟡 | Keyboard access; split by who quoted. |
 | 7.3 | Trends | ✅ | Topic trends, and since release 8 **Themes over time** (`/knowledge/time`): subjects and concepts that rose and fell, divided by what each year holds. |
@@ -111,19 +110,19 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 
 | Builder | Delivers |
 |---|---|
-| Search by meaning | `/meaning`; "Close in meaning" beside each text; data for a map of the corpus by meaning. Data generated and validated 23:56 (286 files, 23.5 MB); the page is reachable by its address since release 10 |
+| Search by meaning | **Finished 00:10, live in release 11.** `/meaning`; "Close in meaning" on verse pages and prose chapters (talks and letters next); data for a map of the corpus by meaning (no map page yet) |
 | Themes over time | **Finished 23:15, live in release 8.** `/knowledge/time`; checks of the Question atlas |
 | Speed | **Step 1 handed back 23:50** (first search 0.6–0.9 s; a sign-in page without the application; ṁ/Ṁ/ṅ faces; 44 px touch areas on phones — live in progress since releases 8–9, confirmed in release 10). **Step 2 since 23:52:** a lighter home page, two time-lens defects, shared parts, full-height loading placeholders |
 | Reading pages | **Finished 23:05, live in release 8.** The design review's reader findings; smooth long chapters; no reflow when fonts arrive |
 | Knowledge and coverage | **Finished 23:41, live in release 9.** The one-line stage 4 marker; the names "Extraction coverage" and "Review status"; the review's knowledge findings |
 | Talks, time and place, My Atlas | **Finished 23:37, live in release 9.** My Atlas, the globe and the constellation; the review's findings for talks, letters, people, time, place, explore. Resumed 23:43 for two layout shifts while talks and letters load on phones (part of it in release 10) |
-| Behaviour tests (started 22:45) | **Finished 23:31; a stage of every release since release 9.** 48 click-through tests over 47 tracker rows, all passing |
+| Behaviour tests (started 22:45) | **Finished 23:31; a stage of every release since release 9.** 48 click-through tests over 47 tracker rows, all passing (49 over 48 since search by meaning, release 11) |
 
 Each result is released and published as soon as it passes the release tests.
 
 ## 5. What can be done next (recommendations, in order)
 
-1. ~~A click-through test of every feature, inside every release.~~ **Done 23:31**: 48 flows over 47 tracker rows,
+1. ~~A click-through test of every feature, inside every release.~~ **Done 23:31**: 48 flows over 47 tracker rows (49 over 48 since release 11),
    all passing, a stage of every release (`scripts/qa/flows.mjs`; tracker 17.9). Next for it: flows for search by
    meaning and the knowledge panel when they land, and a phone run in every release.
 2. **Finish what is in flight** (§4) and publish it.

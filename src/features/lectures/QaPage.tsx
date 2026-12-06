@@ -8,10 +8,10 @@ import { catLabel, fmtDate, fold, to } from "@/lib/refs";
 import { inLens, useTimeLens } from "@/lib/store";
 import { LensBanner } from "@/features/shell/TimeLens";
 import type { QaItem } from "@/lib/types";
-import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { Empty, ErrorState, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
-import { CHIP_ON, FacetRow, Tally } from "@/features/letters/parts";
+import { CHIP_ON, FacetRow, Holding, TallLoading, Tally } from "@/features/letters/parts";
 import { TalkInline } from "./Transcript";
 import { CAT_GROUPS, askerBase, askerLabel, catGroup, isQuestionRow, talkKindColor } from "./lib";
 
@@ -284,7 +284,7 @@ export default function QaPage() {
   };
   const filtered = !!(cat || who || urlQ);
 
-  if (index.isLoading) return <Page wide><Loading label="Gathering the questions…" /></Page>;
+  if (index.isLoading) return <Holding label="Gathering the questions…" />;
   if (index.isError || !index.data) {
     return <Page wide><PageHeader eyebrow="Q&A" title={TITLE} /><ErrorState error={index.error ?? "The Q&A index is not available yet."} /></Page>;
   }
@@ -417,7 +417,7 @@ export default function QaPage() {
       </div>
 
       <div ref={wallRef} className="mt-6">
-        {loading && <Loading label="Loading questions…" />}
+        {loading && <TallLoading label="Loading questions…" />}
         {failed && <ErrorState error={shards.find((s) => s.isError)?.error ?? "The questions could not be loaded."} onRetry={() => shards.forEach((s) => { if (s.isError) void s.refetch(); })} />}
         {!loading && !failed && rows.length === 0 && (
           <Empty>

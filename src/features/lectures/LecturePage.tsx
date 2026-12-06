@@ -6,14 +6,14 @@ import { useDays, useLecture, useLectureMap, useLectures, useLetterMap, usePeopl
 import { catLabel, fmtDate, rawPath, to, verseLabel } from "@/lib/refs";
 import { usePrefs } from "@/lib/store";
 import type { LectureCol, LectureStub, RawLecture } from "@/lib/types";
-import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { ErrorState, Page, PageHeader, nf } from "@/components/ui";
 import { AuthorityBadge } from "@/components/AuthorityBadge";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { VerseRef } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
 import { continuesChord, isWidgetTarget } from "@/features/shell/dom";
-import { CHIP_ON, CITED_VERSE, RAIL, RailCard, useBothIn } from "@/features/letters/parts";
+import { CHIP_ON, CITED_VERSE, Holding, RAIL, RailCard, useBothIn } from "@/features/letters/parts";
 import { NameChip, RefContext, SegmentView, voiceName } from "./Transcript";
 import {
   COL_LABEL, VERSE_CHIP, byDate, talkKindColor, isVerseId, makeResolver, nameKey, pad2, parseTalk, partialNote, readTime, refKey, resolveRefs, segAnchor, speakerKeys,
@@ -407,8 +407,9 @@ export default function LecturePage() {
 
   const railSegs = useMemo(() => segments.map((s, i) => ({ n: s.segment_index, wc: s.word_count, qa: !!s.has_audience_qa, refs: segRefs[i]?.length ?? 0 })), [segments, segRefs]);
 
-  // placeholders as tall as the screen: the footer is never on screen before the transcript, so it is not pushed away
-  if (lec.isError && !stub && !map.data && !lectures.isError) return <Page><div className="min-h-dvh"><Loading label="Finding this talk…" /></div></Page>;
+  // placeholders as wide as the page and as tall as the screen; the Embed button is fetched meanwhile (see Holding)
+  const embed = <EmbedButton kind="talk" id={id} />;
+  if (lec.isError && !stub && !map.data && !lectures.isError) return <Holding label="Finding this talk…" preload={embed} />;
   if (lec.isError) {
     return (
       <Page>
@@ -418,7 +419,7 @@ export default function LecturePage() {
       </Page>
     );
   }
-  if (!raw) return <Page><div className="min-h-dvh"><Loading label="Loading transcript…" /></div></Page>;
+  if (!raw) return <Holding label="Loading transcript…" preload={embed} />;
 
   const occasion = raw.lecture_occasion_name && raw.lecture_occasion_name !== meta.title ? raw.lecture_occasion_name : null;
   const dialogue = others.length > 0;
@@ -438,7 +439,7 @@ export default function LecturePage() {
         eyebrow={<span className="inline-flex items-center gap-2"><span className="size-2 rounded-full" style={{ background: talkKindColor(meta.cat) }} />{catLabel(meta.cat)}</span>}
         title={meta.title}
         lede={occasion}
-        actions={<><EmbedButton kind="talk" id={id} /><BookmarkButton kind="lecture" id={id} title={meta.title} href={to.lecture(id)} /></>}
+        actions={<>{embed}<BookmarkButton kind="lecture" id={id} title={meta.title} href={to.lecture(id)} /></>}
       />
       <div className="-mt-3 mb-8 space-y-3">
         <div className="flex flex-wrap items-center gap-2 font-sans text-sm">

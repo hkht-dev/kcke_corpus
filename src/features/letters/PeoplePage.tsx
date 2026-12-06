@@ -6,10 +6,10 @@ import { useLectures, usePeople } from "@/lib/data";
 import { fold, to } from "@/lib/refs";
 import type { PersonStub } from "@/lib/types";
 import { cn } from "@/lib/cn";
-import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { Empty, ErrorState, Page, PageHeader, nf } from "@/components/ui";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { recordingsBySpeaker } from "@/features/lectures/lib";
-import { AzStrip, ChartTip, SearchBox, Segmented, Tally, VirtualGrid } from "./parts";
+import { AzStrip, ChartTip, Holding, SearchBox, Segmented, Tally, VirtualGrid } from "./parts";
 import { activeYears, azOf, initials, matcher, nameKey, plural, tint, useFilters, useQueryParam, useWidth } from "./lib";
 
 type SortKey = "letters" | "talks" | "name";
@@ -53,7 +53,7 @@ export default function PeoplePage() {
     return { recipients: d.filter((p) => p.letters > 0).length, speakers: d.filter((p) => p.talks > 0).length };
   }, [people.data]);
 
-  if (people.isLoading) return <Page wide><Loading label="Gathering the people…" /></Page>;
+  if (people.isLoading) return <Holding label="Gathering the people…" />;
   if (people.error) return <Page wide><PageHeader title="People" /><ErrorState error={people.error} /></Page>;
   const all = people.data ?? [];
 

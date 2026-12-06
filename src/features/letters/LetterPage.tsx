@@ -13,7 +13,7 @@ import { AuthorityBadge } from "@/components/AuthorityBadge";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
 import { isWidgetTarget } from "@/features/shell/dom";
-import { CITED_VERSE, RAIL, RailCard, useBothIn } from "./parts";
+import { CITED_VERSE, Holding, RAIL, RailCard, useBothIn } from "./parts";
 import { addressParts, byDate, dateParts, isFullDate, niceDate, parseLetter, plural, reflow, snippet, titleCase, withDates, yearOf, MONTHS } from "./lib";
 import { useRecipients, type Recipients } from "./recipients";
 
@@ -89,8 +89,9 @@ export default function LetterPage() {
   const sameDayTalks = today?.L ?? [];
   const title = `Letter to ${recipient}, ${niceDate(date)}`;
 
-  // placeholders as tall as the screen: the footer is never on screen before the letter, so it is not pushed away
-  const holding = <Page wide><div className="min-h-dvh"><Loading label="Unfolding the letter…" /></div></Page>;
+  // placeholders as wide as the page and as tall as the screen; the Embed button is fetched meanwhile (see Holding)
+  const embed = <EmbedButton kind="letter" id={id} />;
+  const holding = <Holding label="Unfolding the letter…" preload={embed} />;
   if (letter.error && !stub && !index.data && !index.isError) return holding;      // is it in the index at all?
   if (!raw && !letter.error) return holding;
   if (letter.error && !stub) {
@@ -109,7 +110,7 @@ export default function LetterPage() {
         crumbs={[{ label: "Letters", to: to.letters() }, ...(year !== "undated" ? [{ label: year, to: `${to.letters()}?year=${year}` }] : []), { label: `To ${recipient}` }]}
         eyebrow={<>Letter{place ? <> · {place}</> : null}</>}
         title={<>To <Addressee text={recipient} slug={stub?.toSlug} recipients={recipients} /></>}
-        actions={<><EmbedButton kind="letter" id={id} /><BookmarkButton kind="letter" id={id} title={title} href={to.letter(id)} /></>}
+        actions={<>{embed}<BookmarkButton kind="letter" id={id} title={title} href={to.letter(id)} /></>}
       />
 
       <div className="-mt-3 mb-8 flex flex-wrap items-center gap-2 text-sm">

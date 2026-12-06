@@ -12,7 +12,7 @@ import CalendarHeatmap from "./CalendarHeatmap";
 import { layerOf, useLettersWithoutLayer } from "./layer";
 import { LetterCard } from "./LetterCard";
 import { KgNotice } from "@/features/kg/KgNotice";
-import { AzStrip, CHIP_ON, FacetPicker, SearchBox, Tally, VirtualGrid, type FacetOption } from "./parts";
+import { AzStrip, CHIP_ON, FacetPicker, Holding, SearchBox, Tally, VirtualGrid, type FacetOption } from "./parts";
 import { FIRST_YEAR, LAST_YEAR, azOf, byDate, inLensLoose, matcher, nameKey, niceDate, useFilters, useQueryParam, withDates, yearOf } from "./lib";
 
 type SortKey = "old" | "new" | "long" | "short" | "name";
@@ -100,7 +100,7 @@ export default function LettersExplorer() {
     return { list, heat, words, years, places, people: peopleOpts, azC, noneC, jointC };
   }, [rows, dq, year, place, person, az, sort, names, lens, chosenIds, onlyNone, layer.none]);
 
-  if (letters.isLoading) return <Page wide><Loading label="Opening the letter archive…" /></Page>;
+  if (letters.isLoading) return <Holding label="Opening the letter archive…" />;
   if (letters.error) return <Page wide><PageHeader title="Letters" /><ErrorState error={letters.error} /></Page>;
   const all = letters.data ?? [];
   const filtered = !!(q || year || place || person || az || onlyNone);

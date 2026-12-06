@@ -137,7 +137,7 @@ The release stops at the first stage that fails.
 | typecheck | `tsc --noEmit` passes on the export | — |
 | build | the production build of the export succeeds (`vite build`, without prerendering) | this is the plain app of this repository, not the bundle Lovable serves |
 | smoke | every address in the list of `scripts/qa/smoke.mjs` (74 with today's data) opens in Chromium: no page error, no console error, no failed request, no error page, no "not found", text on the page, no sideways scroll | the lock and sign-in (the plain build has neither); other browsers, phones, the light and sepia themes; the look of a page |
-| flows | the behaviour tests of `scripts/qa/flows.mjs` (48 flows over 47 tracker rows) pass on the same server: switches, keys, deep links, Back, lists that narrow, a bookmark and a highlight that survive a reload, numbers that match the index files. A flow that fails is run once more; passing on the retry is reported as flaky and does not stop the release. `FLOWS=0` skips the stage (say why in the release notes); `FLOWS_MOBILE=1` adds a phone-sized run (≈ 1 min) | the lock and sign-in; WebGL and canvas pictures (globe, constellation, galaxy); offline reading; other browsers; the look of a page |
+| flows | the behaviour tests of `scripts/qa/flows.mjs` (49 flows over 48 tracker rows) pass on the same server: switches, keys, deep links, Back, lists that narrow, a bookmark and a highlight that survive a reload, numbers that match the index files. A flow that fails is run once more; passing on the retry is reported as flaky and does not stop the release. `FLOWS=0` skips the stage (say why in the release notes); `FLOWS_MOBILE=1` adds a phone-sized run (≈ 1 min) | the lock and sign-in; WebGL and canvas pictures (globe, constellation, galaxy); offline reading; other browsers; the look of a page |
 | sync | Lovable's own new commits are in the clone (`git pull --ff-only`), and the overlay of the exported commit applies: the files it replaces are still the ones it knows, the dependencies merge, the data commit is recorded | — |
 | lovable build | the tree that will be pushed builds with `bunx vite build`, with the clone's own `.env` | Lovable's own build: Lovable builds the pushed commit again when you publish |
 | lovable typecheck | `bunx tsc --noEmit` passes in the clone (Lovable's build does not run it) | — |
@@ -240,7 +240,7 @@ the cookie, as an embedded preview does when the browser refuses third-party coo
 ### Behaviour tests
 
 `scripts/qa/flows.mjs` (`npm run test:flows`) uses the features the way a reader would and reports pass or fail for
-each row of `docs/FEATURE_TRACKER.md` it covers: 48 flows over 47 rows (`--list` names them). Like the smoke
+each row of `docs/FEATURE_TRACKER.md` it covers: 49 flows over 48 rows (`--list` names them). Like the smoke
 test it runs Chromium against a production build served next to the data by `scripts/qa/serve.mjs`; each flow has a
 fresh browser with nothing saved; three run at a time. About one minute on the build machine, two when it is busy.
 **It is not a stage of `release.sh` yet.**
@@ -264,7 +264,7 @@ in a fresh browser (`--retries`); one that passes then is reported as *flaky*, n
 
 Written to `--out` (default `$TMPDIR/vani-flows`): `report.json` (per flow: pass, fail, flaky or skip, the steps, the
 expectation that failed with what was found instead and the file that probably holds the fault, timings, notes),
-`summary.txt`, and `shots/<flow>.png` for each failure. The last line printed is `48/48 flows passed in 1m 02s → …`.
+`summary.txt`, and `shots/<flow>.png` for each failure. The last line printed is `49/49 flows passed in 0m 53s → …`.
 Exit code 0 when every flow passed (skips allowed), 1 when a flow failed, 2 when the suite could not run (no build,
 port taken, a locked site — the suite needs a plain build).
 

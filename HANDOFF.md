@@ -154,20 +154,20 @@ flagged changes only.
 
 ## 5. What is live now
 
-**Release 10**, published 23:58:39 UTC, 5–6 Dec 2026 — Lovable deployment `51c79dc5-f193-5b33-a9aa-19028b3e942b`.
-- v-atlas `56829aa` ← app `hkht-dev/kcke_corpus@31d5f82`, data pinned at `d126d23`.
-- Release run (`scripts/ops/wait_and_release.sh` → `scripts/release/release.sh`): type-check, build, smoke 81/81, behaviour tests 48/48, server lock 56/56, browser lock 35/35 + 7/7, 3 min 32 s (second try: the first, at 23:51, stopped at the smoke test because `/meaning` was tested before its data existed; the smoke test now tests it only once `public/index/sem/manifest.json` exists).
+**Release 11**, published 00:14:22 UTC, 5–6 Dec 2026 — Lovable deployment `c6866b03-a230-5d63-838d-b389f81167b5`.
+- v-atlas `e901cfc` ← app `hkht-dev/kcke_corpus@4274632`, data pinned at `f35218a`.
+- Release run (`scripts/ops/wait_and_release.sh` → `scripts/release/release.sh`): type-check, build, smoke 82/82, behaviour tests 49/49, server lock 56/56, browser lock 35/35 + 7/7, 3 min 22 s (first try).
 - From outside after publishing (`scripts/ops/verify_live.sh`): `x-deployment-id` matches; `x-robots-tag: noindex,
   nofollow`; session endpoint `{"ok":true,"enforced":true,"ready":true,"valid":false}`; 401 on `/index`,
   `/index/stage4`, `/kg`, stage 3 and stage 4 files and the search index; `/pagefind/pagefind.js` served (library
-  code, by design). Real browser signed out (`scripts/qa/liveprobe.cjs`; 1440 and 375 px; home, a verse deep link, `/knowledge/asked`): sign-in page only, 0 data requests, 0 errors, no sideways scroll; 49 requests — 39 scripts ≈ 249 KiB (38 of the gate, 238 KiB, plus Lovable's own 12 KiB script), 7 fonts ≈ 343 KiB, CSS 37 KiB: the same as release 9, because the lighter sign-in page was already live (below).
-- New in release 10: the speed builder's step (a) handed back. Its changes were already live, in progress, because savepoints commit the builders' working tree: the sign-in page without the application since release 8 (`f3d2c00`), the faster first search (0.6–0.9 s), correct search counts while loading, the ṁ/Ṁ/ṅ font faces and 44 px touch areas since release 9 (`cb5f7f6`). Added by this release: the talks builder's layout work for talks and letters (in progress), and search by meaning's page and code — reachable at `/meaning` by its address only (not in the menu), showing its "being prepared" state, because its data was generated after this release.
+  code, by design). Real browser signed out (`scripts/qa/liveprobe.cjs`; 1440 and 375 px; home, a verse deep link, `/knowledge/asked`): sign-in page only, 0 data requests, 0 errors, no sideways scroll; 50 requests — 40 scripts ≈ 250 KiB, 7 fonts ≈ 343 KiB, CSS 37 KiB.
+- New in release 11: **search by meaning** (`/meaning`, tracker 6.4) with its data (`public/index/sem`, 286 files, 23.5 MB; data pin `f35218a`): in the Explore menu and, on phones, the Search tab; "Close in meaning" (6–8 passages from other works) at the end of verse pages and prose chapters; the talks builder's and the speed builder's work in progress at 00:09.
 - Data: stage 3 32,705 files (source `b25a86038f61`); stage 4 50,933 files (source `4dae31fe7d87`); coverage: 31,095 of
   32,705 texts have their stage 4 file (95.1 %) — verses 20,301/20,301, talks 3,854/3,854, prose 402/402, letters
   6,538/6,582 (44 waiting upstream), songs 0/1,566 (no stage 4 exists for songs).
 - Source watched until 23:32 (watch stopped at the owner's request; the next session restarts it — §3 step 7): last
   move `e08b4597e` at 22:16 (reports and registry only — no stage 3/4 change, no sync).
-- Earlier releases: 1 (19:28), 2–4 (19:40, 19:55, 20:10), 5 (21:05, `53d3f562`), 6 (21:19, `ed184634`), 7 (22:21, `170caf69`), 8 (23:17, `28d0a658`), 9 (23:45, `bb8ce239`).
+- Earlier releases: 1 (19:28), 2–4 (19:40, 19:55, 20:10), 5 (21:05, `53d3f562`), 6 (21:19, `ed184634`), 7 (22:21, `170caf69`), 8 (23:17, `28d0a658`), 9 (23:45, `bb8ce239`), 10 (23:58, `51c79dc5`).
 
 ## 6. Work in progress (at 00:05 UTC, 6 Dec)
 
@@ -176,13 +176,13 @@ At 21:43–21:47 every builder of the third wave stopped together on a model usa
 
 | Builder | Folders it owns | Task | QA port |
 |---|---|---|---|
-| meaning | `scripts/sem/**`, `public/index/sem/**`, `src/features/sem/**`, `docs/SEM_NOTES.md` | Search by meaning (`/meaning`), "Close in meaning" rail, map data. Measured so far: plain word search (BM25) r@10 0.367 on 3,464 extracted questions; LSA much worse (r@10 ≤ 0.094); word2vec models trained, not yet evaluated; next: hybrids + a paraphrase test. Ships only what beats word search honestly. | 4815 |
+| meaning | `scripts/sem/**`, `public/index/sem/**`, `src/features/sem/**`, `docs/SEM_NOTES.md` | **Finished 00:10** (release 11): `/meaning` (word score 0.8 + meaning score 0.2; top-10 recall 38.6 vs 36.8 for word search, paraphrases 21.3 vs 18.5; letters better served by word search, said on the page), "Close in meaning" rail (mounted by the coordinator on verse pages and prose chapters; talks and letters after the talks builder's fix), map data generated but no map page yet. Everything is in `docs/SEM_NOTES.md` — tracker 6.4. | 4815 |
 | time | `src/features/kg/asked/**`, `src/features/kg/time/**` | **Finished 23:15**: Themes over time (`/knowledge/time`) built and checked (34 interactions, three themes, two widths); Question atlas checked (~115 checks, every figure matches the data) and fixed (phone targets, cut bar names, Back position) — tracker 14.10, 14.11. Hub tiles for both pages asked of the knowledge builder | — |
 | perf | `src/features/{search,home,shell,songs,embed}/**`, `src/components/**`, `src/App.tsx`, `src/main.tsx`, `src/index.css`; gate files for import weight only | **Step (a) handed back 23:50** (live in progress since releases 8–9; confirmed in release 10): sign-in page without the app (Lovable 98 files 430 KiB → 38 files 238 KiB gzip of scripts), first search faster, search counts correct while loading, ṁ/Ṁ/ṅ faces, 44 px touch areas (`.btn`, `.input`, breadcrumbs, authority chip). **Step (b) since 23:52:** home page deferral, review §E1 leftovers, time lens defects #1 and #3, shared Tabs/Bookmark/Embed targets, full-height loading placeholders. Suggestion for the owner: a sign-in-only Supabase client (−57 KiB on the sign-in page; gate-file change) | 4817 |
 | reader | `src/features/{reader,language,provenance,highlights}/**`, VerseDrawer, RichText, Guarded, BookmarkButton | **Finished 23:05** (review §E2 done; fonts awaited, ~1,090 more references open the drawer, `/source` fixed, print, 44 px targets — tracker rows 1.1–1.6, 2.3, 5.1–5.2, 8.5, 9.1–9.4, 11.3). Its open findings went to the builders who own them: transcripts' citations and RelatedVerses targets → talks-time-me; `.btn` 44 px, breadcrumbs, authority chip, ṁ/Ṁ/ṅ fonts → perf; kg panel growing late on phones → knowledge | — |
 | knowledge | `src/features/kg/{atlas,catalogs,panel}/**`, KgNotice, `src/features/pipeline/**` | **Finished 23:41** (all in release 9): one-line stage 4 marker; coverage pages in plain words ("Extraction coverage"); review §E5; hub tiles "Across the years"; the panel holds its place (CLS 0.053 → 0); 44 px targets — tracker 14.2–14.9, 15.3–15.5. Suggestions left: one "Filters" sheet for the catalogues on phones; the generator could list the units that have notes (panel reserves space only there); `kgTo.asked()/time()` exist in `src/lib/kg.ts` for nav and smoke | — |
 | talks-time-me | `src/features/{lectures,letters,network,timeplace,journeys,explore,me}/**` (not the gate files) | **Finished 23:37**: review §E3, §E4, §E6 done; transcripts link their scripture references; RelatedVerses preview fixed; 44 px phone targets in all seven folders; My Atlas, globe and constellation finished — tracker rows 2.3, 2.4, 2.6, 3.1–3.6, 4.1, 4.2, 6.3, 7.1–7.4, 8.2, 8.3, 11.3, 11.5, 11.6. Suggestions left: a history entry per filter-chip click (Back undoes the last filter, site-wide); shared Tabs/Bookmark/Embed targets (→ perf step b) | — |
-| flows | `scripts/qa/flows.mjs`, `scripts/qa/flows/**`, one `package.json` script, a section of `docs/RELEASING.md` | **Finished 23:31**: 48 flows over 47 tracker rows; desktop 48/48 pass (1 min 16 s), phone 43 pass + 5 skipped (need keyboard or mouse). Since 23:4x a stage of every release (`release.sh`, after smoke). Defects found → perf (time lens jump on phones, search counts lag, lens counts duplicates); arrow keys right after a verse appears (very low) → backlog §7 | — |
+| flows | `scripts/qa/flows.mjs`, `scripts/qa/flows/**`, one `package.json` script, a section of `docs/RELEASING.md` | **Finished 23:31**: 48 flows over 47 tracker rows (49 over 48 since search by meaning, release 11); desktop 48/48 pass (1 min 16 s), phone 43 pass + 5 skipped (need keyboard or mouse). Since 23:4x a stage of every release (`release.sh`, after smoke). Defects found → perf (time lens jump on phones, search counts lag, lens counts duplicates); arrow keys right after a verse appears (very low) → backlog §7 | — |
 
 **Status (builders' own reports at 23:33, updated 00:05) and the plan:**
 - talks-time-me — **handed back 23:37** (earlier than estimated); released as release 9.
@@ -196,7 +196,7 @@ At 21:43–21:47 every builder of the third wave stopped together on a model usa
   review §E1 leftovers, and the three behaviour-test defects in its folders (time lens jump on phones, search counts
   lag, lens counts duplicate recordings). If the session ends between (a) and (b), (b) is the next session's task.
   Step (b) hand-back expected ≈ 02:35 → release.
-- meaning — data side done: `scripts/sem/build_sem.py` builds the set in ≈ 2.5 min (≈ 15 min with a fresh word2vec
+- meaning — **handed back 00:10, released as release 11** (tracker 6.4). Before that: data side done: `scripts/sem/build_sem.py` builds the set in ≈ 2.5 min (≈ 15 min with a fresh word2vec
   train), `validate_sem.py`, `eval_sem.py`, a 60-query paraphrase test. Shipped files vs plain word search (BM25,
   3,464 questions): R@10 38.6 vs 36.8 (+1.8, 95 % CI [+0.7, +2.9]); paraphrases P@10 21.3 vs 18.5 (+2.8 [+1.0, +4.7]).
   First query downloads ≈ 3 MB gzip. Remaining: the `/meaning` page, the "Close in meaning" rail, routes, QA,
@@ -214,9 +214,10 @@ last savepoint on GitHub; continue from the code (`git log -- <folder>`), the re
 
 The full comparison with the feature list is `docs/STATUS_REPORT.md`. In short, in priority order:
 1. Finish the six tasks of §6 and release them.
-2. Search by meaning (`/meaning`) and the corpus map by meaning — the one idea of the original list not built yet.
-3. Behaviour tests: the smoke test only loads pages. A click-through suite (filters, keyboard, deep links, back and
-   forward, reading progress, bookmarks) inside the release would turn many 🟡 rows into ✅.
+2. Search by meaning is built (release 11). Next for it: "Close in meaning" on talks and letters, a link from `/search`,
+   the corpus map by meaning (data generated), meaning inside the main search (`docs/SEM_NOTES.md`).
+3. Behaviour tests: done (48 flows, a release stage since release 9; 49 with search by meaning). Next: a phone run in
+   every release (`FLOWS_MOBILE=1`), and flows for the rows still without one.
 4. With the owner (§8): a second real reader approved on the live site; e-mail sign-in tried; a real phone; Safari
    and Firefox.
 5. Songs have no knowledge layer (no stage 4 exists upstream) and are not in the corpus atlas.
@@ -241,6 +242,14 @@ The tracker's "Open decisions" section has the details; the short list:
 
 ## 9. Known faults and traps
 
+- Search by meaning's data is not rebuilt by the scheduled sync: the workflow installs no Python packages, so the `sem`
+  step skips, exits 0, and `build_state.json` counts it as current. After new source texts arrive, rebuild by hand:
+  `python3 scripts/build_all.py --only sem --force` (≈ 10–18 min; needs numpy and gensim), or add the `pip install` line
+  to the workflow. Editing `scripts/sem/build_sem.py` changes build_all's key: run `python3 scripts/build_all.py --mark sem`
+  after an edit that does not change the output, or the next build spends ≈ 10 min and moves the data pin. The trained
+  model is cached only in a scratch folder: the next build retrains it (≈ 8 min, peak 3.1 GB) — `docs/SEM_NOTES.md` §3.
+  The generator writes `public/index/sem.tmp/` and renames it when complete: it is git-ignored since 00:10 (a save
+  caught it once, `0e83391`; nothing reads it).
 - First search: fixed, live since release 9 (first results ≈ 0.6–0.9 s on a calm machine; `?kind=` links 0.8–1.4 s; it was 3–5 s).
 - The sign-in page: since release 8 it no longer downloads the application (38 scripts, 238 KiB gzip on Lovable;
   measured from outside after release 10: 39 scripts ≈ 249 KiB with Lovable's own 12 KiB script); its
@@ -314,3 +323,4 @@ The tracker's "Open decisions" section has the details; the short list:
   load-time layout shifts on phones (≈ 45 min). Owner's instruction at 23:30: let the builders complete, release each
   result, stop the source watch (done 23:32; next session restarts it).
 - **23:47–23:59** — **Release 10** (v-atlas `56829aa` from `31d5f82`, data `d126d23`; smoke 81/81, flows 48/48, locks 56/56 and 42/42; deployment `51c79dc5`, live 23:58; checked from outside: live and locked, signed-out browser 0 data requests, 0 errors). First try 23:51 stopped at the smoke test (`/meaning` tested before its data existed; fixed in `scripts/qa/smoke.mjs`). **Correction to the records:** the speed builder's sign-in page change went live, in progress, with release 8 and its search, font and touch-area changes with release 9 (savepoints commit work in progress), so the outside page weight is the same in releases 9 and 10. Meaning builder 23:56: `public/index/sem` (286 files, 23.5 MB) written and validated by its generator; savepoint `0e83391` (23:56) caught the generator's temporary folder `public/index/sem.tmp/` (280 files) mid-run — the next save records its removal and the new folder; no release points at `0e83391` (release 10's data pin `d126d23` is older). Audit prompt for an independent review in another account: `docs/AUDIT_PROMPT.md`.
+- **00:05–00:15** — Meaning builder handed back (00:10; tracker 6.4: top-10 recall 38.6 vs 36.8 for word search, thoughts in other words 21.3 vs 18.5; letters better served by word search, and the page says so). Coordinator: menu entry (Explore; the Search tab on phones), "Close in meaning" mounted on verse pages and prose chapters (talks and letters after the talks builder's fix), `public/index/sem.tmp/` git-ignored. **Release 11** (v-atlas `e901cfc` from `4274632`, data `f35218a`; smoke 82/82, flows 49/49, locks 56/56 and 42/42, first try, 3 min 22 s; deployment `c6866b03`, live 00:14; checked from outside: live and locked, signed-out browser 0 data requests, 0 errors). Release build looked at by the coordinator: `/meaning` at 375 px (the Search tab marked), the rail on BG 2.14 and on a prose chapter at 1440 and 375 px, 0 console errors.
