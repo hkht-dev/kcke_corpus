@@ -1,6 +1,6 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 09:27 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 09:37 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
 **730 findings: 574 fixed, 72 partly, 27 need the owner, 14 upstream, 43 deferred, 0 left as they are, 0 not reproduced, 0 open (658 closed, 90 %).**
 
@@ -22,7 +22,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 |---|---|---|---|---|---|---|---|---|---|---|
 | talks-text | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:45 |
 | talks-ui | 19 | 18 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | at work since 06 Dec 08:57 |
-| letters-people | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:57 |
+| letters-people | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:29 |
 | reader-verse | 25 | 23 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:28 |
 | reader-books | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:26 |
 | language | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:26 |
@@ -30,7 +30,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | timeplace-places | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:52 |
 | home-journeys-network | 20 | 17 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 09:25 |
 | search | 28 | 24 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:57 |
-| palette | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 09:17 |
+| palette | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:32 |
 | sem | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:59 |
 | explore | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:11 |
 | kg-panel | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:30 |
@@ -68,7 +68,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 
 - **talks-text** — 5 fixed (A12-01, A12-05, A12-08, A2a-20, A12-17), 1 partly (A9b-19: lang on song lyrics and Devanagari in search excerpts); scripts/qa/fidelity/talks.mjs passes on all 3,854 talks; 45,482 references link
 - **talks-ui** — 18 fixed, 1 deferred (A9c-13: talks-text + talks-ui together); /qa?place=, question switch carries talk; kg-catalogs' AskedPage small edit; A10b-02 menu label: coordinator's decision 'Talks & Letters' (HANDOFF §6 list item 7)
-- **letters-people** — 13 fixed, 1 partly (A5b-32: after the kg real run run flow audit-people-asked, then mark fixed); answered U16 P.S. spacing, A12-12 letter header place, A9d-22, A6a-35, A12-10(b) 78 letters read as one text, A13-24 paragraph ids #p1…; letters fidelity PASS; flows 15/15 desktop, 13/13 phone; smoke 42/42; upstream: 78 split letters, LTR_19770408_H_S_DWIVEDI_001 postscript, 'Bombayh'
+- **letters-people** — Follow-up: A5b-32 fixed (flow audit-people-asked passes desktop+phone on release 15 data); letter passage links #b<n>/#ps marked and gone to (passagePlaces; one-line branches in kg-panel kgview.ts and kg-atlas shared.tsx; flow audit-letters-passage); rail layout shift on letter pages 0.057 -> 0.0001; index-b A2b-14 page side built (waits for kind in the index).
 - **reader-verse** — handed back 08:28 UTC: 21 fixed, 4 partly (A1a-03 /read shift from Library.tsx tiles → reader-books/design-ui; A1b-08 breadcrumb tap rows on phones → owner/design-ui; A1a-25, A9b-34); every request answered; flows 6/6 desktop 4/4 phone; fidelity 20,301 verses
 - **reader-books** — follow-up: A1a-03 whole finding fixed (marked under reader-verse): /read tiles laid out by card width (@container grid), lede total in a fixed slot; title pages and /read/BG wait for books.json; CLS <= 0.0005 at 1440/768/375. A1a-22, A10c-03 closed. Phone heat map links no longer in the DOM (11.7-library passes on phone). New flow audit-library-shift. tsc 0, flows 13/13 desktop, 10/10 phone.
 - **language** — all 10 fixed (A1b-04, A1b-10, A1b-12, A1b-15, A1b-23 + x1–x5); dictionary/slokas pages 18/18, flows 12/12 desktop 9/9 phone; notes: ui.tsx breadcrumb 20 px on phones (A4b-01 owner), provenance OpenData row for dict/w
@@ -76,7 +76,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **timeplace-places** — 12 fixed (A3b-30 closed in the second run: journey pages open at ?at=<day>, the place page's stay links 'Read this stay in the guided journey'); GlobePage read-out small caps -> .label text-accent (design-ui's A9d-06; answered in explore--design-ui--A9d-11.md); foreign: src/features/journeys/JourneyPage.tsx (?at=, noted to home-journeys-network); flows audit-timeplace-places 15/15 desktop, ?at= flows pass on phone
 - **home-journeys-network** — Follow-up: framer-motion out of Home/FrontDoor/journeys (+3-line Edit in OnThisDay) — / loads no framer chunk; ?at= (timeplace-places) reviewed and kept, hand-back corrected; index-b A2b-33 built ('written to together' ties, ?by=letters); A9a-33 adds Today's reading + Also continue (still partly: new-since-last-visit needs me-data key); 2 new flows; all my flows pass desktop+phone
 - **search** — 24 fixed, 5 partly (A9c-05, A10b-39, A10c-07, A4a-36, U4); A11-10 fixed: src/features/search/stem.ts (Pagefind 1.6 stemmer, 93,369 words) + pagefind.ts preloads the stem's chunks — same count after reload; left: queries needing more than 8 chunks; for the coordinator: remove phoneKnown 'search' from scripts/qa/design_routes.cjs; foreign edit docs/SEARCH_NOTES.md
-- **palette** — follow-up: openPalette(words) exported for NotFound (note to shell-features in A10a-22 request); dharmaksetre check passes with release 15 data; A1b-28 fixed; follow-up request to search on song excerpt author spelling
+- **palette** — third run: the three axe-core faults of the open palette (A11-24 request) fixed — live region out of the listbox, faint text on the chosen row and the hit badge, Close named 'Close, Esc'; AXE_KNOWN in shell.mjs emptied; 10.3-axe 4/4 pass desktop+phone with axe-core 4.14.1 from scratch; request to search for the light-theme verse badge
 - **sem** — 14 fixed (A4b-20…A4b-38, A10b-01/-11, A9d-09, A2a-27, A2b-39, A4b-35); also A2a-05, A13-13, A9d-01, A13-25 for others; the map /meaning/map, rail files (one request per page), ?hl= arrival on the passage, 'No close passage'; U4 meaning part deferred (sem--search--U4.md); data: run sem after index, then validate_sem.py --current, flows audit-sem-* and 6.4-meaning
 - **explore** — all 22 fixed (0 partly); flows audit-explore 12/12 desktop, 11/11 phone; page test /explore 32/32; design-ui A9d-11/06 and design-css A9b-16 done in explore's files (A9b-16's status line still lists /explore/trends as left: now 0); GlobePage small caps left to timeplace-places (its second run)
 - **kg-panel** — handed back 08:30 UTC: all 8 findings fixed (A5a-05, A5b-18, A9b-10, A5b-20, A5b-21, A5b-24, A5b-25, A5b-28) and U2-step1-panel; 6 requests answered; asks the coordinator to close A9b-22, A10a-10, A2a-05, A9d-11, A9d-06
