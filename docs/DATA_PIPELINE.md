@@ -6,13 +6,15 @@ zelarhq/kkce-kg-poc (source of truth, never written to from here)
         │                                              │
         │   SOURCE_DIR=<clone> bash scripts/ops/sync_source.sh — the one way in for a session (CLAUDE.md rule 1):
         │   scripts/sync_corpus.sh (one run mirrors both, byte for byte; scripts/mirror_tool.py does the files),
-        │   then build_all.py, validate_kg.py --full and verify_mirror.py, under the repository lock
+        │   then build_all.py, validate_kg.py --full, verify_mirror.py and qa/links.py, under the repository lock
         ▼                                              ▼
-public/corpus/stage3/**   32,705 files, 675 MB    data/stage4/**   50,933 files, 5.96 GB (4 flat folders)
-                          (sync of 5 Dec, 18:06)                   (sync of 5 Dec, 21:09; data/SOURCE_stage4.json)
+public/corpus/stage3/**   32,705 files, 675 MB    data/stage4/**   50,977 files, 5.97 GB (4 flat folders)
+                          (source commit of 5 Dec, 17:15)          (source commit of 6 Dec, 04:43; synced 08:03)
 public/corpus/SOURCE.json                         data/SOURCE_stage4.json            provenance (commit, tree, counts)
 public/index/SHA256SUMS.txt                       data/stage4.SHA256SUMS.txt         sha256 of every mirrored file
 public/index/changelog.json                       public/index/changelog_stage4.json one entry per sync that changed files
+                                                  data/stage4_quarantine.json        what upstream set aside (names only)
+public/index/privacy.json (both stages)           public/index/changes/*.json        where personal data sits; every path
         │                                              │
         │   python3 scripts/build_all.py  — every generator, in order, only where its inputs changed
         ▼                                              ▼
@@ -24,13 +26,15 @@ public/index/sem/**  (sem/build_sem.py: search by meaning, docs/SEM_NOTES.md)
 ```
 
 Upstream working folders whose name starts with `_` (`lectures/_archive`, `_repair_backup`, `_quarantine`, …) are not
-corpus content and are never mirrored, at any depth (`SYNC_EXCLUDE`, default `_*`).
+corpus content and are never mirrored, at any depth (`SYNC_EXCLUDE`, default `_*`); the record names them under
+`excluded`, with their files and bytes under `excludedFolders`. Every other top-level folder of a stage must be a known
+collection (step 4 below).
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `SOURCE_DIR=<clone of zelarhq/kkce-kg-poc> bash scripts/ops/sync_source.sh` | **the way a session brings in new source content** (CLAUDE.md rule 1): fast-forwards the local clone (never pushes), then — holding the repository lock of `scripts/ops/savepoint.sh` (`LOCK_DIR`) — mirrors both stages with `sync_corpus.sh` (`SKIP_BUILD=1`), runs `build_all.py`, validates the knowledge digest (`scripts/kg/validate_kg.py --full`), verifies both mirrors (`verify_mirror.py`) and counts files under `public/corpus/stage3` that git sees as modified (want 0). Afterwards: save (commit + push), then release |
+| `SOURCE_DIR=<clone of zelarhq/kkce-kg-poc> bash scripts/ops/sync_source.sh` | **the way a session brings in new source content** (CLAUDE.md rule 1): fast-forwards the local clone (never pushes), then — holding the repository lock of `scripts/ops/savepoint.sh` (`LOCK_DIR`) — mirrors both stages with `sync_corpus.sh` (`SKIP_BUILD=1`; a refusal ends it with exit 2 and nothing changed, the reason in `$LOCK_DIR/sync.log`), runs `build_all.py`, validates the knowledge digest (`scripts/kg/validate_kg.py --full`), verifies both mirrors (`verify_mirror.py`) and checks that every reference in the rebuilt data leads somewhere (`scripts/qa/links.py`, want "none broken"; a text renamed upstream shows here). Afterwards: save (commit + push), then release |
 | `npm run sync` = `bash scripts/sync_corpus.sh` | the lower-level tool `sync_source.sh` wraps: mirror both stages, then run every stale builder — without the repository lock, the digest validation and the mirror verification. The scheduled workflow (below) calls it directly |
 | `npm run sync:stage3` = `bash scripts/sync_stage3.sh` | stage 3 only (thin wrapper: `STAGES=3`) |
 | `npm run sync:stage4` | stage 4 only (`STAGES=4`) |
@@ -46,33 +50,66 @@ corpus content and are never mirrored, at any depth (`SYNC_EXCLUDE`, default `_*
 1. **Is there anything new?** (per stage, no download) The GitHub API is asked which commit last touched the source
    folder. If it equals `commit` in the stage's SOURCE json the stage is `up to date`. Fallbacks: the branch head
    equals the recorded `head`; or — after step 2 — the git tree ids of the folder equal the recorded `tree`/`trees`.
+   A record in an older format (below) never counts as up to date, so the next run rewrites it.
 2. **One trees-only clone for both stages**: `git clone --depth 1 --filter=blob:none --no-checkout`. It contains one
    commit and the directory listings with the git id of every file — no file contents (a few MB).
 3. **Compare without downloading**: every file of the mirror is read once and hashed twice (git blob id + SHA-256,
    4 processes); the blob ids are compared with upstream's listing. The result is the exact list of files to add,
    update and delete.
 4. **Safety, before anything is touched**
+   * **Known collections only.** Every top-level folder of a stage must be listed in `KNOWN_FOLDERS`
+     (`scripts/mirror_tool.py`) as "mirror" or "skip" (today: stage 3 `verses`, `lectures`, `letters`, `other_texts`,
+     `songs`; stage 4 the four `kg_extracted_*` folders; nothing under "skip"). An unknown one — a new kind of
+     content, such as the pastime corpus being prepared upstream under `data/stage3/pastimes` — stops the run before
+     anything is copied (exit 2), for every stage of the run. Adding it is the owner's decision (whether it belongs in
+     the library, who may read it, how it is labelled); `sync_corpus.sh` deliberately has no switch that bypasses the
+     list. A known folder that is gone upstream is only warned about; the deletion limits below decide.
    * Files in the mirror that upstream does not have are deleted only if this tool mirrored them earlier (they are in
      the published SHA-256 list). Anything else — a stray note, a `_scratch/` folder — stops the run with the list of
      unknown files; `PRUNE_UNKNOWN=1` deletes them.
-   * A run that would delete more than a quarter of a mirror stops (`ALLOW_MASS_DELETE=1` overrides): that is what a
-     wrong `SOURCE_REF` or an outdated local clone looks like.
+   * A run that would delete more than a quarter of a mirror (and more than 50 files), more than 5 % (and more than
+     20 files) of one collection, or every file of a folder stops (`ALLOW_MASS_DELETE=1` overrides, after a look):
+     that is what a wrong `SOURCE_REF`, an outdated local clone, or a collection leaving or being renamed upstream
+     looks like.
    * A source whose commit is older than the recorded one stops (`ALLOW_OLDER=1` overrides).
 5. **Download only what differs**: the blobs of new/changed files are fetched with the same request git uses for the
-   lazy fetch of a partial clone, 4,000 files per request, and written through `git cat-file --batch` straight into the
-   mirror (temporary name, then rename; the executable bit is kept). Each pack is dropped as soon as its files are
-   written, so the temporary clone stays small. Content the mirror already holds under another name (renames, moved
-   folders) is copied locally. Nothing outside the stage's folder — and nothing inside a `_*` folder — is downloaded.
-6. **Prove it**: the whole mirror is read again; every blob id must equal upstream's and there must be no extra file.
-   Otherwise the run fails and nothing is recorded.
+   lazy fetch of a partial clone, 4,000 files per request, and written through `git cat-file --batch` next to their
+   final place as `*.sync-tmp` files (the executable bit is kept); nothing in the mirror is replaced until the checks
+   of step 5a have passed. A refusal or a failure removes them; leftovers of an interrupted run are removed at the
+   next start. Each pack is dropped as soon as its files are written, so the temporary clone stays small. Content the
+   mirror already holds under another name (renames, moved folders) is copied locally. Nothing outside the stage's
+   folder — and nothing inside a `_*` folder — is downloaded.
+5a. **Look before placing**: a privacy check reads the new and changed files (the whole stage when the report has no
+   full scan of it yet, or with `PRIVACY_FULL=1`) for e-mail addresses (the at sign also as `＠`, `﹫` or a JSON
+   `\u` escape), local paths that name a user account (personal), keys, tokens and a user name with password inside an
+   address (secret), and storage addresses and other local paths (infrastructure). It writes
+   `public/index/privacy.json`: per stage and key how many files hold such a case and how many different values —
+   never a value — and `hideKeys`, the keys a screen should hide. A personal or secret case that
+   `scripts/privacy_allow.json` does not accept (by stage, key and kind; where an entry gives `"distinct"`, a value the
+   mirror did not hold before that raises the count is a new case) is reported, and with `PRIVACY_STRICT=1` (set by
+   the workflow) it stops the run with nothing placed (exit 2). The files themselves are never edited. The ids inside
+   every changed or removed JSON file are compared with the old version (gone, new, edited, re-assigned to another
+   meaning, moved to another file), for the changelog.
+6. **Prove it**: the new files are renamed into place and the files upstream removed are deleted; then the whole
+   mirror is read again: every blob id must equal upstream's and there must be no extra file. Otherwise the run fails
+   and nothing is recorded.
 7. **Record**: the SHA-256 list, the SOURCE json and, when files changed, a changelog entry
-   `{syncedAt, commit, commitDate, added, changed, removed, total, samples}` (newest first, 500 kept).
+   `{syncedAt, commit, commitDate, added, changed, removed, total, samples, byFolder, unexpected, before, detail[, ids]}`
+   (newest first, 500 kept), where `detail` names `public/index/changes/<stage>-<time>.json` with every added, changed
+   and removed path and the id changes per file (removed with its entry); then the privacy report and, for stage 4,
+   `data/stage4_quarantine.json` (names, sizes and reasons of the files the source set aside in `_quarantine`, the
+   reasons from that folder's own notes — never the files' content).
 8. **Rebuild**: `python3 scripts/build_all.py` (below). `SKIP_BUILD=1` stops before this step.
 
+Exit status of `sync_corpus.sh` (and of `mirror_tool.py`): 0 done, 1 failed, 2 refused — unknown folder, unknown files,
+mass deletion, older source, or personal data with `PRIVACY_STRICT=1`; after a refusal no mirror and no record was
+changed.
+
 Switches: `STAGES="3 4"`, `SOURCE_REPO`, `SOURCE_REF`, `SOURCE_PATH` (stage 3), `STAGE4_PATH`, `SOURCE_REPO_TOKEN`,
-`SOURCE_DIR=/path/to/local/clone` (no network; the working tree is mirrored), `SOURCE_URL`, `FORCE=1` (skip the
-shortcuts of step 1 and compare every file — also repairs a tampered mirror), `CHECK_ONLY=1`, `SKIP_BUILD=1`,
-`SKIP_SEARCH=1`, `FORCE_BUILD=1`.
+`SOURCE_DIR=/path/to/local/clone` (no network; the working tree is mirrored), `SOURCE_URL`, `SYNC_EXCLUDE`, `FORCE=1`
+(skip the shortcuts of step 1 and compare every file — also repairs a tampered mirror), `CHECK_ONLY=1`,
+`PRUNE_UNKNOWN=1`, `ALLOW_MASS_DELETE=1`, `ALLOW_OLDER=1`, `PRIVACY_STRICT=1`, `PRIVACY_FULL=1`, `PRIVACY_REPORT`
+(`-` = no privacy check), `PRIVACY_ALLOW`, `SKIP_BUILD=1`, `SKIP_SEARCH=1`, `FORCE_BUILD=1`.
 
 **Testing without touching the checkout:** `OUT_ROOT=/some/dir bash scripts/sync_corpus.sh` moves every output — both
 mirrors, their records, the index, `kg/`, `pagefind/` — below another root. Single locations can be set too

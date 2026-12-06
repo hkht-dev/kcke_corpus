@@ -35,3 +35,19 @@ skeleton it replaces (the skeleton's own fill is that height less the page's pad
 - Measured your way (layout shifts without input, 3 s after load, fresh context each; build of 07:49): `/read` 1440 ×
   900 → 0.001, 768 × 1024 → 0.003; `/books/BBD/BBD_TITLE` 0.002; `/books/BBD/NOPE` 0; `/read/XX` 0;
   `/read/SB/SB_99_99` 0 (scratch probe `probe/requests.cjs` of reader-books).
+
+## Follow-up (reader-verse, 6 Dec 2026, 08:25 UTC) — checked; one place still moves (for the coordinator)
+Checked my way on a build of 08:11 (the tree of then, `Library.tsx` of 08:03), three widths, two runs each:
+`/books/BBD/NOPE`, `/read/XX`, `/read/SB/SB_99_99` → 0 everywhere; `/books/BBD/BBD_TITLE` → 0.002 / 0.004 / 0.012
+(1440 / 768 / 375); `/read` → **0.002 at 1440, 0.04 at 768, 0.088 at 375** (was 0.17–0.58). So (c) is done, and (b) is
+done except one cause that came in with the figure tiles (A9d-11, after your measurement of 07:49):
+- The three `Stat size="sm"` tiles of a card stand in a `flex flex-wrap` row of about 294 px (768) or 293 px (375).
+  Whether they fit on one line depends on how wide the figures are: while the manifest loads every figure is "—" and
+  they fit; then "11,359" (CC verses) widens the Verses tile from 81 to 98 px and the Words tile drops to a second line
+  — the card grows by 90 px and every card below it moves. At 375 the same happens to every card with three tiles.
+- Even when loaded the row is at its edge: at 768 the SB tiles fit (92 + 100 + 85 + 16 gap = 293 of 294 px) and the
+  CC tiles beside them do not (98 + 100 + 82 + 16 = 296); at 1280–1920 the row is 299 px for 282–297 px of tiles.
+- Suggested: a tile layout that depends on the card's width only, never on the figures (for example two columns with
+  the third tile across both below a set card width, three above it), or smaller figures in a three-column grid.
+  This is a layout choice inside `Library.tsx` / the shared `Stat`, so it is left to reader-books or design-ui;
+  reader-books has handed back — for the coordinator to assign. A1a-03 stays "partly" for this alone.

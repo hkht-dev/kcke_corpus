@@ -105,8 +105,9 @@ export function useYearRecords(years: number[]): YearRecs {
   const q = useQueries({ queries: ys.map((y) => smallFile<YearDays>(`days/${y}.json`, has === true)), combine: yearsCombine });
   const failed = has === false || q.failed;
   const files = has === true ? q.files : null;
-  const lists = useLists(failed);
+  const lists = useLists(failed && ys.length > 0);      // a period outside the collection's years holds nothing to fetch
   const map = useMemo(() => {
+    if (!ys.length) return new Map<string, Recs>();
     if (!failed) {
       if (!files) return null;
       const m = new Map<string, Recs>();
@@ -126,7 +127,7 @@ export function useYearRecords(years: number[]): YearRecs {
     for (const l of lists.letters) loose(l, "T");
     return m;
   }, [failed, files, lists.ready, lists.days, lists.lm, lists.tm, lists.talks, lists.letters, ys]);
-  return { map, error: failed ? lists.error : null, from: map ? (failed ? "lists" : "files") : null };
+  return { map, error: failed && ys.length ? lists.error : null, from: map ? (failed ? "lists" : "files") : null };
 }
 
 /* ------------------------------------------------------------------ one month-day in every year */

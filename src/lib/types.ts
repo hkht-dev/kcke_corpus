@@ -37,6 +37,13 @@ export interface Manifest {
   years: [number, number];
   /** 1 when the time pages' small files are written (days/, onthisday/, counts.json, timeline.json — A9c-08) */
   timeFiles?: 1;
+  /** 1 when xrefstubs/{shard}.json is written beside every xref shard (XrefStubs — A9c-02) */
+  xrefStubs?: 1;
+  /** 1 when lectures/y/{yyyy}.json and letters/y/{yyyy}.json are written (A9c-02): the rows of one year exactly as in
+   *  lectures.json / letters.json, in their order (LectureStub[] / LetterStub[]); the year is that of `d`, else `dp` —
+   *  the year the id begins with; undated.json holds the rows with neither; a file for every year 1947–1977 (`[]` when
+   *  empty) */
+  yearFiles?: 1;
 }
 
 /** index/figures.json — every headline number of the library with one line saying exactly what it counts
@@ -82,6 +89,13 @@ export type XrefKind = "L" | "T" | "B" | "V"; // Lecture/conversation, leTter, B
 /** [kind, sourceId, segmentIndex|null]  — sourceId is a lecture id, letter id, prose chapter stem or verse id */
 export type XrefEntry = [XrefKind, string, number | null];
 export type XrefShard = Record<string, XrefEntry[]>;
+/** index/xrefstubs/{shard}.json (when manifest.json says xrefStubs: 1) — every talk and letter the xref shard of the same
+ *  name cites, once, with the fields a citation shows, copied from its row of lectures.json / letters.json (a field the
+ *  row lacks is absent) */
+export interface XrefStubs {
+  L: Record<string, Pick<LectureStub, "t" | "d" | "dp" | "loc" | "cat" | "dupOf">>;
+  T: Record<string, Pick<LetterStub, "to" | "d" | "dp" | "loc" | "sn">>;
+}
 
 /** index/citecounts.json — verseId -> total citations (only > 0) */
 export type CiteCounts = Record<string, number>;
@@ -197,7 +211,12 @@ export type TimelineRow = [id: string, date: string, lane: 0 | 1 | 2 | 3 | 4, ti
 export interface Stay { from: string; to: string; place: string; n: number; days?: number } // days = days with records in the stay
 
 /** index/people.json (summary) and index/people/{slug}.json (detail) */
-export interface PersonStub { slug: string; name: string; letters: number; talks: number; first: string | null; last: string | null }
+export interface PersonStub {
+  slug: string; name: string; letters: number; talks: number; first: string | null; last: string | null;
+  /** only on a page that is not one person's (reviewed list scripts/overrides/recipient_kinds.json): an office or a
+   *  firm, people addressed together, a document (a resolution, a certificate) or "Unknown" */
+  kind?: "office" | "group" | "document" | "unknown";
+}
 export interface PersonDetail extends PersonStub { letterIds: string[]; lectureIds: string[]; aliases: string[] }
 
 /** index/qa/index.json and index/qa/{year}.json ("unknown" for undated) */

@@ -34,13 +34,13 @@ exception when others then
   raise notice 'FAIL % (got % %)', _what, sqlstate, sqlerrm;
 end $$;
 -- counts rows the person under test cannot see (runs _sql with full rights): made only on the test server
-do $$ begin
+do $guard$ begin
   if coalesce(current_setting('vani.rules_test', true), '') <> 'throwaway' then
     raise exception 't.count_sql is made only on the throwaway test server of supabase/tests/test_rules.sh';
   end if;
   execute $f$create or replace function t.count_sql(_sql text) returns bigint language plpgsql security definer set search_path = '' as $b$
-    declare n bigint; begin execute _sql into n; return n; end $b$$f$;
-end $$;
+    declare n bigint; begin execute _sql into n; return n; end $b$ $f$;
+end $guard$;
 grant execute on all functions in schema t to anon, authenticated;
 
 -- ── the database owner's view: what 0005 left in place

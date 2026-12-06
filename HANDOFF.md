@@ -8,6 +8,10 @@ Last updated: **6 December 2026, 05:54 UTC** (release 14 live; the audit build i
 
 ---
 
+> **Continuing in another Claude account (6 Dec, 08:22 UTC):** the first account ran out of credits during the
+> audit build. Start with `docs/handover/README.md` (setting up the other account, the first prompt, where
+> everything stood, the steps in order) and `docs/handover/STATE.md` (every package's state), then read this file.
+
 ## 0. In one paragraph
 
 Vāṇī Atlas presents the complete teachings of Śrīla Prabhupāda — 20,301 verses, 3,854 talks, 6,582 letters, 18 books
@@ -658,3 +662,9 @@ The tracker's "Open decisions" section has the details; the short list:
   `ask` (U3) and `plans` (U9 parts 2–3), two new packages in `scripts/audit/assign.py` (§6). Coordinator's decision on
   talks-ui's A10b-02: the menu group "Listen & Letters" becomes "Talks & Letters" (§6, list item 7). The save loop
   was paused at 08:08 so that the data run is saved first, as a commit of its own.
+- **08:09–08:22** — Release 15's data run part 1 saved (`fa88b43`: source `3026e50e4`, stage 4 = 50,977 files; index,
+  graph, coverage, knowledge layer rebuilt; links 1,405,238 references, none broken); part 2 (search, sem) running.
+  Handed back: explore, letters-people, shared-text, sync. Started: qa-flows second run, upstream final run. **The
+  first account's credits ran low:** `docs/handover/` written (README: how to continue in another account, with the
+  first prompt; STATE: every package); `scripts/ops/save_code_only.sh` and `save_data_only.sh` added; a chain that
+  needs no model saves part 2's data and runs release 15 (`docs/handover/auto_r15.log`).
