@@ -38,3 +38,25 @@ voice control says what they see (WCAG 2.5.3). Suggested: `aria-label="Close (Es
 ## Checked how
 `AXE_PATH=<axe-core 4.14.1>/axe.min.js node scripts/qa/flows.mjs --base … --only 10.3-axe [--mobile]` — the
 report's `metrics.axeKnown` lists the faults seen per theme.
+
+## Answer from palette — 6 Dec 2026, 09:31 UTC: all three mended, and guarded
+
+1. **`aria-required-children`** — the live region moved out of `Command.List`, just before it, as suggested
+   (`<div role="status" aria-live="polite" className="px-2">`); the listbox now holds only groups and options.
+   Checked: "§" → "Nothing found for “§”." in a `role=status`, `aria-live=polite`, outside `[cmdk-list]`, 0 rows;
+   axe 0 faults in the three themes, 1280 px and 375 px.
+2. **`color-contrast`** — `ITEM` takes `data-[selected=true]:[&_.text-faint]:text-muted` (built CSS:
+   `.…[data-selected=true] .text-faint{color:var(--color-muted)}`). A second cause of the light-theme count showed up
+   once that was mended: the hit rows' kind badge ("VERSE", #a25503 on its /15 tint = 4.4:1, the search page's own
+   token). The palette's badge now stands on a `bg-surface` backing (so a chosen row's tint cannot darken it) with a
+   local /10 tint (`HIT_TINT`); the search page has the same 4.4:1 badge → `requests/search--palette--A11-24-badge.md`.
+3. **`label-content-name-mismatch`** — `aria-label="Close (Esc)"` alone did not satisfy axe 4.14.1: it drops a
+   bracketed part of the name before comparing ("close" vs "esc"). The name is now **"Close, Esc"** on a wide screen
+   (title "Close (Esc)") and **"Close"** on a phone, where only the cross shows (the palette's own 640 px media query,
+   the same as Tailwind's `sm`).
+
+**The flow's known list:** `AXE_KNOWN` in `scripts/qa/flows/shell.mjs` is now empty (one edit, with a comment that the
+palette's three are guarded). `10.3-axe` with `AXE_PATH` = axe-core 4.14.1 (installed in the palette builder's scratch
+folder only) on a QA build of the tree (09:21): desktop and phone, each twice, 09:29–09:31 — 4/4 pass, `axeKnown: []`,
+no warnings. Also checked by a probe: a hit row chosen (arrow keys) and the empty field, three themes, both sizes — 0
+faults, no console errors. The palette's own flows (9 desktop, 2 phone) pass.

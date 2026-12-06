@@ -59,3 +59,22 @@ chunks were loaded, depends on the speed of the machine, and a slow processor le
 **Left open.** "the" and the two-letter stems ("being"/"beings" → "be", "going" → "go", "doing" → "do", "its" →
 "it") fill more than 8 chunks, so a query with them can still count differently depending on what was searched
 before. Only these few words among the 3,000 commonest are affected.
+
+## Follow-up (search, 6 Dec 2026, 09:30 UTC) — checked again on the tree of 09:03; one more case closed
+The coordinator's list (HANDOFF.md, follow-ups between packages, item 6) still named this as open; it was written before the answer of 08:16.
+**Checked on a scratch build of the tree (09:03, bundle of 08:19, table stamp = bundle stamp):** flow `6.1-search`
+with `--retries 0` passes 2 × desktop, `--cpu 6`, 2 × phone. A program (`same.cjs` in the search scratch) opens each
+address on a fresh tab, then types the same words letter by letter on another tab and reloads it: equal all three
+ways for "devotional service" (6,709), "krishna is god", "what is surrender", "do your duty", "us", "up", "is", and
+with the processor slowed 6× for "devotional service", "us", "going back to godhead". The page has no race between
+the address and the index: it waits for the record table (which holds the chunk list) before the first word search,
+filters and counts come from the table, and a count is shown only for the search it belongs to (`found.q === q`).
+**Found and fixed meanwhile:** the preload skipped every word of fewer than three letters, but Pagefind extends those
+too ("us" → use, usual: 5,585 results on a fresh tab, 8,086 after "use", "useful", "usual" were searched). Now only
+the span decides (`MAX_SPAN` 8 chunks, `src/features/search/pagefind.ts`): "us", "up", "is", "do", "no", "it", "of"…
+are extended in full. New flow `audit-search-same-address` checks it (fails on the old rule — tried on a patched copy
+of the build: "8086 after the longer words vs 5585 fresh"; passes 2 × desktop, 2 × phone).
+**Still open (known, small):** words whose stem fills more than 8 chunks — "the" (10), "be"/"being" (12), "go"/"going"
+(10), "he", "me", "so", "in" (16), "an", "a", "i" — are not preloaded (0.3–1.1 MB more each). Alone they can count
+differently after other searches; inside a longer query the other words decide the count and it did not change in the
+checks above.
