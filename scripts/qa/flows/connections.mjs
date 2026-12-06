@@ -79,7 +79,9 @@ export default [
       const total = (l) => [...l.matchAll(/(\d[\d,]*) (talk|letter)/g)].reduce((a, x) => a + Number(x[1].replace(/,/g, "")), 0);
       const best = labels.reduce((a, l) => (total(l) > total(a) ? l : a), labels[0]);
       const talksInYear = Number((best.match(/(\d[\d,]*) talks?/) ?? [0, "0"])[1].replace(/,/g, ""));
-      await hub.locator(`button[aria-label="${best}"]`).click();
+      // a phone shows the bars as a picture (too narrow for a finger, R12): the year is chosen in the list under them
+      if (t.mobile) await hub.getByRole("combobox", { name: /^Year/ }).selectOption({ label: best });
+      else await hub.locator(`button[aria-label="${best}"]`).click();
       await until(async () => (await hub.locator(`button[aria-label="${best}"]`).getAttribute("aria-pressed")) === "true", "the year bar pressed");
       const shown = await until(async () => { const s = await hub.getByRole("tab", { name: /^Talks/ }).locator("span").last().innerText(); return / of /.test(s) ? s : null; }, "the Talks tab to say “x of y”");
       const [x, y] = shown.split(" of ").map(num);
