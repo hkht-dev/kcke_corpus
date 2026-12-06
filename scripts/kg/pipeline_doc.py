@@ -59,7 +59,7 @@ def raw_census(w):
     w("")
     w("The builder reads the families the contract has a field for (%s;" % ", ".join("`%s`" % f for f in C.get("families", [])))
     w("also %s). The raw files hold more." % ", ".join("`%s`" % f for f in C.get("read_directly", [])))
-    w("`python3 scripts/kg/raw_census.py` measured it on `%s` (%s, %s files): non-empty top-level lists that are **not** in the" % (C.get("src", "data/stage4"), C.get("measuredAt", "")[:10], nf(sum(C["files"].values()))))
+    w("`python3 scripts/kg/raw_census.py` measured it on `%s` (%s, %s files; `…_rejected_empty.json` left out): non-empty top-level lists that are **not** in the" % (C.get("src", "data/stage4"), C.get("measuredAt", "")[:10], nf(sum(C["files"].values()))))
     w("digest, as items (files).")
     w("")
     w("| raw list | " + " | ".join(n for _, n in KIND_NAMES) + " | what it is |")
@@ -401,7 +401,7 @@ def main():
     except (OSError, ValueError, KeyError, TypeError):
         s4 = "about 6 GB"
     w("`data/stage4/` of the POC repo (read-only, %s; mirrored in this repo at `data/stage4/`, which is the default `--src`; if that" % s4)
-    w("folder is missing the script falls back to the scratch copy it was developed against). One task per **unit**:")
+    w("folder is missing the script stops and asks for `--src`). One task per **unit**:")
     w("")
     w("| folder | file pattern | unit | units | ")
     w("|---|---|---|---:|")
@@ -410,7 +410,8 @@ def main():
     w("| `kg_extracted_v10_letters` | `{LETTER_ID}_kg_v10_claude.json` | letter (`t`) | %s |" % nf(u["t"]))
     w("| `kg_extracted_v10_prose` | `{STEM}_IC_{NNN}_kg_v10_claude.json` | prose chapter (`b`), parts = chunks | %s |" % nf(u["b"]))
     w("")
-    w("%s files in %s units were queued; **%s parts** (files) were reduced. `_quarantine/` is ignored." % (nf(R["input"]["files"]), nf(R["input"]["units"]), nf(R["parts"])))
+    w("%s files in %s units were queued; **%s parts** (files) were reduced. `_quarantine/` is ignored, and so are files named" % (nf(R["input"]["files"]), nf(R["input"]["units"]), nf(R["parts"])))
+    w("`…_rejected_empty.json` (the source's own mark for an extraction it set aside; that is why this count can be lower than the mirror's).")
     w("Also read: `public/index/lectures.json` (lecture ids, dates and partial dates, collection; for the asked family also title,")
     w("location, place, category, `dupOf` and the speakers `sp`), `letters.json` (dates), `books.json` (chapter stems → book code),")
     w("`verses/ch/*.json` (range labels) and the verse file names of the mirror `public/corpus/stage3/verses/**` (canonical ids). When")
@@ -419,8 +420,8 @@ def main():
     w("make up unnamed-speaker labels) and, for each talk that has audience questions, the talk's stage-3 transcript")
     w("`public/corpus/stage3/lectures/{COL}_v2/{id}.json` (the `speaker_turns` of its segments).")
     w("**The digest therefore depends on the stage-3 index as well as on stage 4**: after `build_index.py` changes titles, places,")
-    w("people or speakers, the asked items carry the old ones until this builder runs again (`scripts/build_all.py` keys the kg")
-    w("builder on the stage-4 mirror only).")
+    w("people or speakers, the asked items carry the old ones until this builder runs again (`scripts/build_all.py` re-makes the digest when the")
+    w("stage-4 mirror, the stage-3 mirror or the reviewed lists of `build_kg.py` and `build_index.py` change, after the index).")
     cov = []
     for name, kind, label in (("lectures", "l", "lectures"), ("letters", "t", "letters")):
         try:

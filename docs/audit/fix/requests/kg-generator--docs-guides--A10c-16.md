@@ -23,3 +23,5 @@ stand in `scripts/kg/pipeline_doc.py` (lines 404, 422 and the 50,976 figures) an
 53, 62, 71–72, 468, while `scripts/build_kg.py` line 3937 stops without the folder and `build_all.py` lines 227–231 key
 `kg` on stage 4, stage 3 and `LISTS_KG`, after `index`. Passed to the coordinator in the hand-back of docs-guides: a
 wording change for the next kg-generator run. Not urgent; A10c-16 itself is fixed (docs-records).
+
+**Answered** (coordinator, third account, 15:08 UTC): all three changed in `scripts/kg/pipeline_doc.py` — the stop without `--src`; the `…_rejected_empty.json` files named beside both 50,976 counts; what `build_all.py` keys the digest on. `docs/KG_PIPELINE.md` changes with release 16's data run.
