@@ -437,8 +437,9 @@ function HowItWorks({ open }: { open?: boolean }) {
         </p>
         <p>
           Only his own words are offered: the verses, purports and books that carry his authorship (not the verses of the
-          Bhāgavatam completed by his disciples, nor a foreword or article written by somebody else), the letters, and of a
-          talk only what stands under his name in the transcript — never a question, another speaker or a translator’s note.
+          Bhāgavatam completed by his disciples, nor a foreword, introduction or article written by somebody else); of a
+          talk, and of the books that are conversations, only what stands under his name — never a question, another
+          speaker or a translator’s note; and the letters he wrote, not those his secretaries wrote for him.
         </p>
         <p>
           The questions people put to him come from the talks themselves: the question and the start of his reply as the

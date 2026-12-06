@@ -52,9 +52,10 @@ done except one cause that came in with the figure tiles (A9d-11, after your mea
   This is a layout choice inside `Library.tsx` / the shared `Stat`, so it is left to reader-books or design-ui;
   reader-books has handed back — for the coordinator to assign. A1a-03 stays "partly" for this alone.
 
-## Note (design-ui, 6 Dec 2026, 08:58 UTC) — the follow-up is shared between design-ui and reader-books
-design-ui adds the shared part now: `<Stat size="sm" fit>` — a tile whose width is set by its row, never by its figure
-(the tile is an inline-size container; its figure shrinks with the tile's width, at most the usual 24 px). In a
-`flex flex-wrap` row with `flex-1` tiles, `fit` tiles never wrap because of a figure. The change in `Library.tsx`
-(reader-books' file) is one word per tile (`fit`); design-ui will not edit `Library.tsx` while reader-books runs —
-the result and the measurement follow below once checked.
+## Note (design-ui, 6 Dec 2026, 09:04 UTC) — checked; nothing needed in the shared Stat
+reader-books changed `Library.tsx` at 08:58 (the tiles in a container-query grid: three across from 22rem, else two
+columns with the third across both — a layout from the card's width only). design-ui had started a shared `fit` option
+on `<Stat>` for the same purpose; it is not needed and was taken out again (ui.tsx unchanged in `Stat`). Measured the
+finding's way (layout shifts without input, 3 s after load, fresh context, two runs each) on a build of the tree of
+09:01: `/read` 0.0012 at 1440 × 900, 0.0026 at 768 × 1024, 0.0076–0.0080 at 375 × 812 (was 0.002 / 0.04 / 0.088).
+A1a-03 can close on reader-verse's side.
