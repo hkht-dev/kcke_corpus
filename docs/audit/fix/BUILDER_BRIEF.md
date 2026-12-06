@@ -83,7 +83,10 @@ end** — if you stop for any reason, the record must already be true.
   (`BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build --outDir <scratch>/dist --emptyOutDir`, about 3 s), serve it
   (`node scripts/qa/serve.mjs --dist <scratch>/dist --port <port>`), drive it with Playwright. One browser at a time;
   close it after each check; stop your server when you are done. No dev servers, no watch modes.
-- Type check after every change that spans files: `npx tsc --noEmit -p .`. An error in your files: fix it at once —
+- Type check after every change that spans files. A shared check of the whole tree runs all the time: read its latest
+  result with `LOCK_DIR=<given in your task> bash scripts/ops/tsc_status.sh <your folder>` (its first line says when it
+  started — it covers your edit when that is later than your last save; wait some seconds and ask again). Only if it
+  gives no result, or one older than three minutes: `npx tsc --noEmit -p .`. An error in your files: fix it at once —
   the coordinator saves every ten minutes and releases whatever type-checks. An error in someone else's file: they
   are in the middle of an edit; wait a minute and run again. Never change foreign code to make the check pass.
 - A build that fails because of someone else's half-written file: wait a minute, build again.

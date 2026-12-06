@@ -12,6 +12,7 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 FIX = ROOT / "docs/audit/fix"
 CLOSED = ("fixed", "not-reproduced", "wontfix", "needs-owner", "upstream", "deferred")
 COLS = ("fixed", "partly", "not-reproduced", "wontfix", "needs-owner", "upstream", "deferred", "open")
@@ -50,10 +51,18 @@ def main():
     ids = [i for i, f in F.items() if f["kind"] == "idea"]
     c = collections.Counter(st(i) for i in ids)
     out.append(f"| upgrade ideas | {len(ids)} | " + " | ".join(str(c[k]) for k in COLS) + " |")
-    out += ["", "## By package", "", "| Package | All | " + " | ".join(COLS) + " |", "|---|---|" + "---|" * len(COLS)]
+    reg = json.loads((FIX / "builders.json").read_text(encoding="utf-8")) if (FIX / "builders.json").exists() else {}
+    from builders import line as builder_line
+    out += ["", "## By package", "",
+            "The last column is the coordinator's register (`python3 scripts/audit/builders.py`): a package that is waiting or "
+            "stopped, or that handed back with findings still open, needs a builder (`docs/audit/fix/README.md`).", "",
+            "| Package | All | " + " | ".join(COLS) + " | Builder |", "|---|---|" + "---|" * len(COLS) + "---|"]
     for k, v in P.items():
         c = collections.Counter(st(i) for i in v["findings"])
-        out.append(f"| {k} | {len(v['findings'])} | " + " | ".join(str(c[x]) for x in COLS) + " |")
+        out.append(f"| {k} | {len(v['findings'])} | " + " | ".join(str(c[x]) for x in COLS) + f" | {builder_line(reg.get(k))} |")
+    notes = [(k, r["note"]) for k, r in reg.items() if r.get("note")]
+    if notes:
+        out += ["", "## What the builders left for the coordinator", ""] + [f"- **{k}** — {n}" for k, n in notes]
     out += ["", "## Critical and high findings", "", "| Id | Severity | Package | Status | Title / what was done |", "|---|---|---|---|---|"]
     for i, f in F.items():
         if f["severity"] in ("critical", "high"):

@@ -10,9 +10,10 @@ branch on 6 December 2026. This folder is the record of the work on it.
 | `status/<package>.jsonl` | One line per finding handled: status, what was done, files, how it was checked. Appended by `scripts/audit/mark.py`; the last line of an id counts |
 | `PROGRESS.md` | The summary, written by `python3 scripts/audit/progress.py`: by severity, by package, the critical and high findings by name, what needs the owner, what goes upstream |
 | `handback/<package>.md` | Each builder's closing report |
+| `builders.json` | The coordinator's register: which package has a builder at work, which waits for a free place (a session runs at most 20 builders at once), which has handed back. `python3 scripts/audit/builders.py` prints it; `… builders.py next` lists the waiting packages, most urgent first; it is the last column of the package table in `PROGRESS.md` |
 | `requests/<owner>--<from>--<ID>.md` | What one builder needs from another package's files |
 
-**To see where things stand:** `python3 scripts/audit/progress.py --print`, then `python3 scripts/audit/slice.py --list`.
+**To see where things stand:** `python3 scripts/audit/progress.py --print`, `python3 scripts/audit/builders.py`, then `python3 scripts/audit/slice.py --list`.
 
 **To continue in a new session:** read `HANDOFF.md` §6 (which builders ran and how far they came), run the two
 commands above, and start one builder for every package that still has open findings. Give each builder: its package

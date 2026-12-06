@@ -1,0 +1,115 @@
+# Audit build — progress
+
+Written by `scripts/audit/progress.py` at 2026-12-06 04:46 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+
+**730 findings: 0 fixed, 0 partly, 0 need the owner, 0 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 730 open (0 closed, 0 %).**
+
+## By severity
+
+| Severity | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open |
+|---|---|---|---|---|---|---|---|---|---|
+| critical | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
+| high | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 19 |
+| medium | 243 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 243 |
+| low | 318 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 318 |
+| upgrade ideas | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 144 |
+
+## By package
+
+The last column is the coordinator's register (`python3 scripts/audit/builders.py`): a package that is waiting or stopped, or that handed back with findings still open, needs a builder (`docs/audit/fix/README.md`).
+
+| Package | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open | Builder |
+|---|---|---|---|---|---|---|---|---|---|---|
+| talks-text | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 04:42 |
+| talks-ui | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 19 | at work since 06 Dec 04:42 |
+| letters-people | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 04:42 |
+| reader-verse | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 | at work since 06 Dec 04:42 |
+| reader-books | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | at work since 06 Dec 04:42 |
+| language | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | at work since 06 Dec 04:42 |
+| timeplace-days | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 | at work since 06 Dec 04:42 |
+| timeplace-places | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 04:42 |
+| home-journeys-network | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | at work since 06 Dec 04:42 |
+| search | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 28 | at work since 06 Dec 04:42 |
+| palette | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 04:42 |
+| sem | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 04:42 |
+| explore | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | at work since 06 Dec 04:42 |
+| kg-panel | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | at work since 06 Dec 04:42 |
+| kg-atlas | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 | at work since 06 Dec 04:42 |
+| kg-catalogs | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 04:42 |
+| kg-generator | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | at work since 06 Dec 04:42 |
+| index-a | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | at work since 06 Dec 04:42 |
+| index-b | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 30 | at work since 06 Dec 04:42 |
+| songs | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 31 | at work since 06 Dec 04:42 |
+| me-page | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | waiting for a free place |
+| me-data | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | waiting for a free place |
+| gate-client | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 31 | waiting for a free place |
+| lock-server | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | waiting for a free place |
+| highlights | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | waiting for a free place |
+| pipeline | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | waiting for a free place |
+| provenance | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | waiting for a free place |
+| shell-header | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | waiting for a free place |
+| shell-features | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | waiting for a free place |
+| design-css | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | waiting for a free place |
+| design-ui | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | waiting for a free place |
+| shared-text | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | waiting for a free place |
+| shared-build | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | waiting for a free place |
+| qa-smoke | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | waiting for a free place |
+| qa-flows | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | waiting for a free place |
+| release-ops | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 19 | waiting for a free place |
+| sync | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | waiting for a free place |
+| docs-records | 41 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 41 | waiting for a free place |
+| docs-guides | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | waiting for a free place |
+| upstream | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | waiting for a free place |
+| fidelity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | waiting for a free place |
+
+## Critical and high findings
+
+| Id | Severity | Package | Status | Title / what was done |
+|---|---|---|---|---|
+| A8b-01 | critical | lock-server | open | The lock protects the website only: the whole library (130,611 files, about 1 GB) can be read by anyone on GitHub — confirmed without credentials |
+| A12-01 | critical | talks-text | open | Talk pages leave out 1,158,346 words (8.8 %) of the transcripts: 2,515 of 3,854 talks are shown incomplete because the page prints speaker_turns, which in the stage 3 files hold less than the segment text |
+| A12-05 | critical | talks-text | open | Talks: words of other speakers are printed under "Śrīla Prabhupāda" (77 to 94 talks and about 23,000 to 25,600 words, by two independent counts) and his own words under names that are not persons ("Tapasya", "Always", "Frog" …; 72 to 86 talks, about 12,600 to 17,200 words) |
+| A7b-01 | critical | highlights | open | An AI paraphrase can be highlighted and is then listed, copied and exported as a quotation of "Bg. 2.13", with no AI notice |
+| A10e-01 | critical | index-a | open | Ten forewords, introductions and closing pieces written by other people carry Śrīla Prabhupāda's authorship and the code P0A in the source files; the app shows "Authority P0A" on them and the knowledge layer ranks their extracted points as book text |
+| A8b-02 | critical | pipeline | open | 378 mirrored stage 4 files carry the e-mail address of the person who supplied the input file (2 distinct addresses): public on GitHub, and shown, copyable and downloadable in the app's raw viewer |
+| A8a-01 | high | lock-server | open | The server lock switches itself off when one database setting is missing at run time, and no release stage tests that state |
+| A7b-11 | high | highlights | open | Highlights and notes left on a device by one account are shown to, and pushed into, the next account that signs in there (found by reading the code; confirmed by runs of two other reviewers on the locked local copy) |
+| A12-02 | high | shared-text | open | Raw link code is printed inside the purports of 811 verses (about 1,230 places) and inside 75 prose chapters (293 places): "[[bg/4/9/[Bg. 4.9] ]]" |
+| A12-03 | high | reader-verse | open | Śrīmad-Bhāgavatam 2.5.5: the first word-for-word pair ("ātman (ātmani)—by self") is not shown |
+| A6b-08 | high | upstream | open | In the source (stage 3) the `translation` field of ten verses holds more than the translation — the whole purport (Cc. Madhya 23.51), a chapter colophon (7 Śrīmad-Bhāgavatam verses), markup residue, a sentence twice — and about 17 more carry scanning errors; the mirror is faithful, so the verse page |
+| A1a-15 | high | upstream | open | Sanskrit verses in 'Beyond Birth and Death', chapter 1, are shown with garbled words (source file) |
+| A5a-34 | high | index-a | open | 13 chapters of Śrīmad-Bhāgavatam and Śrī Caitanya-caritāmṛta are shown under a chapter title that is not the book's own — 1,008 verses — for example SB 5.18 as 'The Śrī Śuka and Other Cultural Paraphernalia of the Different Islands', SB 9.7 under the title of 9.17, Cc. Madhya 2 under the title of Ma |
+| A7a-01 | high | songs | open | Translations shown from the verse files (the Bhaktivedanta Book Trust edition, Śrīla Prabhupāda's own) stand under the page statement “not by Śrīla Prabhupāda” — 916 stanzas, 15 songs wholly, 40 more in part |
+| A2a-26 | high | index-b | open | Śrīla Prabhupāda's own words are shown as questions asked by devotees ("Jagadīśa", "Brahmānanda", readers of purports) |
+| A3b-01 | high | timeplace-days | open | The day page of 15 November 1977 says “Śrīla Prabhupāda was in Vṛndāvana … He spoke once” — the day after his disappearance; 14 November says the same of the kīrtana recording |
+| A9a-01 | high | design-css | open | A new page does not start at the top when the reader comes from a scrolled page — on a phone the Talks tab opens at the foot of the page — and Back from a talk does not return to the place left in the list |
+| A5a-05 | high | kg-panel | open | 43,089 concept chips on reading pages and knowledge unit pages open 'Concept not found - it may have been merged with another one' (14.6 % of all chips; 19,753 of 30,957 units carry at least one) |
+| A4b-10 | high | index-b | open | The citation pictures undercount the Bhagavad-gītā about five-fold: the talk transcripts carry 21,154 Gītā references in their text, the reference fields the index reads hold 4,016 (outside Gītā classes 389 of 16,297) |
+| A8b-06 | high | gate-client | open | Readers are told 'no advertising or analytics trackers' and 'your reading time … can be read only by you', while a statistics script of the hosting reports every page opened, every click and the time spent |
+| A10e-06 | high | sync | open | The sync copies whatever folder appears upstream: the pastime corpus now being prepared there (books about Śrīla Prabhupāda by other authors, in copyright, 30 of 83 books marked permission "NO") would land in the public data repository and in the source browser at the next sync, with no decision and |
+| A1b-03 | high | index-a | open | Word page: the 'Books' tile and the 'Where it appears' chart are worked out from the first 60 verses in corpus order - 'ca' is shown as '1 book - BG', 'krsna' as CC 32 (389 in the data) |
+| A3b-03 | high | home-journeys-network | open | Guided journeys count the second file of one recording as a separate talk: 412 such stops in 39 of the 71 journeys (“Initiations”: 166 stops for 95 recordings; “Prabhupāda in Los Angeles”: 540 talks, the place page says 497) |
+| A10c-02 | high | provenance | open | About page gives wrong figures for the letters: "6,582 letters to 2,316 people, written from 112 places" — the data has 1,803 recipients and 87 places |
+| A1b-02 | high | reader-verse | open | Verse share card: the text is not fitted to the card - the attribution line is pushed out of the image: clipped for 6 of 18 sampled verses at the default settings (12 of 18 in the square shape), gone on long verses |
+
+## Roadmap items and other work recorded
+
+| Id | Package | Status | What was done |
+|---|---|---|---|
+| U1 | coordinator | needs-owner | Roadmap U1 (the texts out of public reach). Step 1 needs the owner's decision 1 (HANDOFF.md section 8): make hkht-dev/kcke_corpus private and add a read-only GITHUB_DATA_TOKEN in Lovable; the code path exists, and after the change both lock suites and verify_live.sh must be run and a signed-in reade |
+| U11 | coordinator | deferred | Roadmap U11 (the page's own title sent by the server, for members only; a visitor without a pass keeps the plain head, as the owner decided on 6 Dec). Not in this build: it changes the server beside the lock and needs a title table of 31,475 entries there. Order for the next wave: first the lock-sui |
+| U15 | coordinator | needs-owner | Roadmap U15 (usage figures without persons). Part 1, the privacy sentence made true (A8b-06), is in this build (gate-client, me-page). The project's own count needs the owner's decisions 8 and 11 (the hosting's statistics script and plan) and a database change. |
+| U2-steps-2-3 | coordinator | needs-owner | Roadmap U2 steps 2 and 3 (show the reviewers' decisions that exist upstream; a reviewers' queue). Step 1 (item ids and the source sentence in the digest, opened from the panel) is in this build (kg-generator, kg-panel). Step 2 needs the source team to publish its decision ledger (227 decisions, 216  |
+| U3 | coordinator | deferred | Roadmap U3 (an ask box that answers only with passages of the texts, never with generated sentences). For the wave after the findings: it rests on the corrected talk text (A12-01, talks-text), the one search for words and meaning (U4, search) and the source sentences in the digest (U2 step 1, kg-gen |
+| U5 | coordinator | deferred | Roadmap U5 (what the app must be ready for when the source pipeline moves on). The four rows that need nothing from upstream are findings of this build: replaced ids said plainly instead of a silent miss (A10e-04, sync), a list of known folders that stops the sync on an unknown one (A10e-05 kg-gener |
+| U6 | coordinator | deferred | Roadmap U6 (songs in the knowledge layer). What needs no upstream data is with the songs and reader-verse builders as findings of this build: the talks in which Śrīla Prabhupāda explains a song joined to their songs (A7a-26), from a verse to the songs that sing it (A7a-28), search inside the lyrics  |
+| U7 | coordinator | needs-owner | Roadmap U7 (audio). 3,842 of the 3,854 talk files name a recording, but no recording is in the source and nothing may be linked from another site: the owner settles where the recordings come from and under which permission, and where 40 to 100 GB are kept (U1 step 2). Prepared in this build: a recor |
+| U8 | coordinator | deferred | Roadmap U8 (other languages), four parts. 1, finding a word in any spelling: with the one search of U4 (search). 2, the language marked on every passage for screen readers (A9b-34): reader-verse, this build. 3, the interface in other languages: an owner decision (which languages) and a large change  |
+| U9 | coordinator | deferred | Roadmap U9 (reading plans; the same place on every device). Part 1 is in this build as findings: local notes and highlights tied to the account that made them (A7b-11, highlights), a highlight knows whether its text is a passage or an AI note (A7b-01, A1b-22, highlights), the mock keeps rows per mad |
+| U9a | coordinator | needs-owner | Roadmap U9a (roles: reader, reviewer, administrator). Needs the owner's decision 2 (who administers and who reviews) and a database change that only the owner can apply in the Lovable project; the findings on the administrators' page that need no database change (A8a-19, A8a-20, A8a-21) are with gat |
+
+## Needs the owner
+
+
+## To be corrected upstream
+
