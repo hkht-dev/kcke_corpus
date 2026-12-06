@@ -91,6 +91,26 @@ export default [
     },
   },
   {
+    id: "audit-search-same-address", rows: ["6.1"], title: "A word of two letters (“us”) counts the same on a fresh page as after longer words that begin with it were searched (A11-10, A4a-37)",
+    async run(t) {
+      const { page } = t;
+      // Pagefind extends a word over the index chunks it has loaded; "use", "useful", "usual" load the chunks of the
+      // words that begin with "us", so a page that does not load them itself counts fewer on a fresh tab
+      const fresh = await search(t, "us");
+      t.step("a new page: search use, useful, usual, then us");
+      await t.go("/search", { wait: BOX });
+      const box = page.locator(BOX);
+      for (const q of ["use", "useful", "usual", "us"]) {
+        await box.fill(q);
+        await until(async () => (await page.locator(COUNT).count()) > 0 && new URL(page.url()).searchParams.get("q") === q, `the results for ${q}`, { timeout: 30_000 }).catch(() => {});
+        await sleep(400);
+      }
+      await until(async () => (await page.locator(COUNT).count()) > 0, "the count", { timeout: 30_000 });
+      const typed = await counted(t);
+      t.expect(typed === fresh, "the same number for “us” as on the fresh page", `${typed} after the longer words vs ${fresh} fresh`, PF);
+    },
+  },
+  {
     id: "audit-search-meaning-link", rows: ["6.1", "6.4"], title: "Search by meaning is offered beside the count and when nothing is found (A10b-12)",
     async run(t) {
       const { page } = t;

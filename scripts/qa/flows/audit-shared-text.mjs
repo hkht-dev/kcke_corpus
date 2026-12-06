@@ -382,8 +382,11 @@ export default [
       await back(1);
       await until(async () => (await label()) === first, `the chip to read “${first}” after Forward`).catch(async () => t.expect(false, `the chip to read “${first}” after Forward`, await label(), STORE));
       t.step("Back twice: all years, then the page before");
-      await back(); await back();
+      await back();
+      await until(async () => /all years/.test(await label()), "all years after Back").catch(async () => t.expect(false, "all years after Back", await label(), STORE));
+      await page.goBack({ waitUntil: "domcontentloaded" });          // the page before was opened as a document of its own
       await until(() => new URL(page.url()).pathname === "/", "Back to leave /lectures for the page before").catch(() => t.expect(false, "the page before (/) after the last Back", page.url(), STORE));
+      await page.locator("main h1").first().waitFor();
       const s3 = await stored();
       t.expect(!s3?.from && !s3?.to, "all years kept on leaving", JSON.stringify(s3), STORE);
     },

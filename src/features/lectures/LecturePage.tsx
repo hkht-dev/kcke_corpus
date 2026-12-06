@@ -27,6 +27,7 @@ import { arrival, clearPos, keepPlace, loadPos, markShown, savePos, type TalkPos
 import { QUESTIONS_ANCHOR, TalkQuestionsCard } from "./TalkQuestions";
 import { TalkMoreSheet, type TalkBlock } from "./TalkMore";
 import { TalkSongs } from "@/features/songs/TalkSongs";
+import { useSongPurports } from "@/features/songs/lib";
 
 /** The keys the handler in LecturePage adds, for the "?" list of shortcuts ("On this page"). */
 const PAGE_KEYS: PageKey[] = [
@@ -245,8 +246,10 @@ export default function LecturePage() {
   // is there too (or INDEX_WAIT after the transcript when the index is slow), and the transcript's faces are in, so the page
   // is drawn in its final layout at once and nothing above the text moves when the index arrives. Every effect below sees
   // the transcript only from then on.
+  // The small table of song purports (songs: the line "The song: …" above the text, 46 talks) is waited for in the same way.
   const faces = useFacesIn();
-  const ready = useBothIn(id, !!lec.data && faces, !!map.data || lectures.isError, INDEX_WAIT);
+  const purports = useSongPurports();
+  const ready = useBothIn(id, !!lec.data && faces, (!!map.data || lectures.isError) && (!!purports.data || purports.isError), INDEX_WAIT);
   const raw: RawLecture | undefined = ready ? lec.data : undefined;
   const segments = raw?.segments ?? EMPTY;
   const parsed = useMemo(() => parseTalk(segments), [segments]);

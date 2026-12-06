@@ -76,6 +76,11 @@ export const activeYears = (p: { first: string | null; last: string | null }) =>
   const a = dateParts(p.first)?.y, b = dateParts(p.last)?.y;
   return a && b ? (a === b ? String(a) : `${a}–${b}`) : a || b ? String(a ?? b) : null;
 };
+/** A people page that is not one person's (the index's `kind`, a reviewed list — finding A2b-14): what it is, in a
+ *  neutral word, for its card and its page. A page without `kind` is a person's. */
+export const KIND_LABEL: Record<"office" | "group" | "document" | "unknown", string> = {
+  office: "Office or firm", group: "Addressed together", document: "Document", unknown: "Recipient not recorded",
+};
 /** Opening words for a card: markdown stars removed, a single ellipsis when the index cut the text. */
 export const snippet = (sn: string) => { const s = sn.replace(/\*+/g, "").trim(); return s.length >= 150 && !/[….!?]$/.test(s) ? `${s}…` : s; };
 /** Compare index dates, unknown dates last ("1949-00-00" sorts before every full date of 1949). */
