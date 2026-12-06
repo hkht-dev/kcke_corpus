@@ -8,6 +8,7 @@
  */
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { ChevronDown, Lock, Mail, Moon, ScrollText, ShieldCheck, Sun } from "lucide-react";
+import { VaniWatermark } from "@/components/fonts/VaniWatermark";
 import { BrandMark } from "@/components/shell/Brand";
 import { THEME_ORDER } from "@/components/shell/theme";
 import { cn } from "@/lib/cn";
