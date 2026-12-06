@@ -400,6 +400,49 @@ export default [
     },
   },
   {
+    id: "audit-letters-passage", rows: ["11.6", "14.1"],
+    title: "A13-24 / kg-panel — a passage a study note quotes (#b3: the file's 3rd paragraph, #ps: its postscript) opens the letter there and marks it; every passage of every letter is found",
+    async run(t) {
+      const { page } = t;
+      let lib;
+      try { lib = await import(pathToFileURL(path.join(ROOT, TEXT)).href); }
+      catch (e) { throw new SkipFlow(`this Node cannot load ${TEXT} (it needs type stripping, Node 22.18 or later): ${String(e.message).split("\n")[0]}`); }
+      const UNITS = path.join(ROOT, "public/kg/unit/t");
+      if (!fs.existsSync(UNITS)) throw new SkipFlow("no knowledge files of letters (public/kg/unit/t)");
+      // 1. by program, over every letter: the parts of the page found for each passage hold its words
+      t.step("every passage the knowledge layer quotes from a letter, found on the letter's page by passagePlaces");
+      const K = (s) => String(s ?? "").replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase();
+      let n = 0; const lost = []; let pick = null;
+      for (const f of fs.readdirSync(UNITS).filter((x) => x.endsWith(".json")).sort()) {
+        if (!fs.existsSync(path.join(LETTER_DIR, f))) continue;
+        const u = JSON.parse(fs.readFileSync(path.join(UNITS, f), "utf8")), r = JSON.parse(fs.readFileSync(path.join(LETTER_DIR, f), "utf8"));
+        const p = lib.parseLetter(r), body = lib.reflow(p.body), ps = p.postscript ? lib.reflow(p.postscript) : [];
+        const textOf = (x) => ("block" in x ? (x.block === body.length + 1 && p.psLabel ? `${p.psLabel} ` : "") + (x.block <= body.length ? body[x.block - 1] : ps[x.block - body.length - 1]).lines.join(" ")
+          : x.part === "salutation" ? p.salutation : x.part === "address" ? p.address.join(" ") : x.part === "closing" ? [p.closing, ...p.signature, p.typist].join(" ") : p.after);
+        for (const part of u.parts ?? []) for (const at of part.ps ?? []) {
+          if (!Array.isArray(at) || typeof at[0] !== "string" || typeof at[1] !== "string") continue;
+          n++;
+          const places = lib.passagePlaces(r, p, at[0]);
+          if (!K(places.map(textOf).join(" ")).includes(K(at[1].replace(/…/g, " ")).slice(0, 24))) lost.push(`${f.replace(/\.json$/, "")} ${at[0]}`);
+          else if (!pick && /^b[2-9]$/.test(at[0]) && places.length && "block" in places[0]) pick = { id: f.replace(/\.json$/, ""), where: at[0], ids: places.map((x) => ("block" in x ? `p${x.block}` : x.part)) };
+        }
+      }
+      t.metric("passages", n);
+      t.expect(n > 0 && lost.length === 0, `all ${nf(n)} passages of the letters' knowledge files found on their pages`, `${nf(lost.length)} not found: ${lost.slice(0, 5).join(", ")}`, TEXT);
+      if (!pick) throw new SkipFlow("no letter passage in a paragraph after the first");
+      // 2. in the browser: the address with the passage opens the letter at it, marked, with a line that says so
+      await t.go(`/letters/${pick.id}#${pick.where}`, { wait: "main [data-letter-text] p[id]" });
+      const at = await until(async () => { const y = await page.evaluate((id) => document.getElementById(id)?.getBoundingClientRect().top ?? null, pick.ids[0]); return y !== null && y >= 0 && y < 280 ? { y } : null; }, `${pick.ids[0]} at the head of the window`, { timeout: 15_000 });
+      t.expect(!!at, `${pick.id}#${pick.where}: the passage at the head of the window (${Math.round(at?.y ?? -1)} px from the top)`, "not scrolled to", LETTER);
+      const marked = await page.evaluate(() => [...document.querySelectorAll("main [data-letter-text] .ring-accent-soft")].map((e) => e.id || e.dataset.part));
+      t.expect(marked.join(" ") === pick.ids.join(" "), `marked: ${pick.ids.join(" ")}`, marked.join(" ") || "nothing marked", LETTER);
+      t.expect(await page.locator("main p", { hasText: `paragraph ${pick.where.slice(1)} of the letter as its file divides it` }).count() === 1, "a line above the letter says what is marked", "no such line", LETTER);
+      t.step("“Remove the mark”");
+      await page.locator("main a", { hasText: "Remove the mark" }).click();
+      await until(async () => (await page.locator("main [data-letter-text] .ring-accent-soft").count()) === 0 && !page.url().includes("#"), "the mark gone and the address without it", { timeout: 10_000 });
+    },
+  },
+  {
     id: "audit-people-few", rows: ["4.1"],
     title: "A9d-22 — no chart of fewer than five marks (R11): one letter is said in a sentence; a busy person keeps the chart",
     async run(t) {
