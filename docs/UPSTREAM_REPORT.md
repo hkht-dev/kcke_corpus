@@ -14,11 +14,13 @@ named below was found again in its file just before this report was written. Pat
 repository. "As the file has it" is quoted exactly; "meant" is our reading of an obvious fault — the printed book is
 the authority, and the source team should check each correction against it.
 
-- `scripts/overrides/source_errata.json` — every text place of sections 1–4 (92 files, 131 places): file, field,
-  the text as the file has it, what is meant, and one plain sentence a page may show to readers (61 of the files).
+- `scripts/overrides/source_errata.json` — every text place of sections 1–4 and 6.8–6.9 (127 files, 167 places):
+  file, field, the text as the file has it, what is meant, and one plain sentence a page may show to readers (61 of
+  the files; the references and link code of §§ 6.8–6.9 carry none).
 - `python3 scripts/overrides/check_source_errata.py` — checks that every listed place is still in the mirror (exit 1
   as soon as the source has corrected one: take it out of the list and of this report); `--scan` also looks for new
-  faults of the same kinds (exit 1 when it finds one that is not listed). Both are read only.
+  faults of the same kinds, broken link code included (exit 1 when it finds one that is not listed); `--status
+  --missing` names any finding marked `upstream` that this report does not name. All are read only.
 
 **Privacy.** No e-mail address, storage address or local path, and no value of a personal field, is written in this
 report: fields and files are named (a file's name is its id in the corpus), never the values.
@@ -343,7 +345,7 @@ sentence, taken from the reviewed list `scripts/overrides/authorship.json`. Each
 the text at every build. The chapter page says "By … — not Śrīla Prabhupāda's own words". The digest uses stage 3's
 code, corrected by the same list.
 
-### 6.4 The heading of the next chapter at the end of a text — A12-06 (medium; app side: shared-build, reader-verse, reader-books — status `partly`)
+### 6.4 The heading of the next chapter at the end of a text — A12-06 (medium; app side: shared-build, reader-verse, reader-books — status `upstream`)
 
 - The purport of the last verse of 17 chapters of the Bhagavad-gītā ends with the raw heading of the next chapter
   (`\n## Chapter 2` … `## Chapter 18`), in `purport_full` and in the last of `purport_paragraphs`:
@@ -631,14 +633,15 @@ note.
   (stanza classes, two authority profiles per song — the lyric's and the translation's), but the prompt and the corpus
   entry are missing (A10e-18). Waiting for this as well: the owner's decision 6 (the translations are "translator
   unnamed, reference only").
-- **U16 (2) — an errata list for the source:** sections 1–4 and 6.8–6.9 of this report. The text places of
-  sections 1–4 are in `scripts/overrides/source_errata.json`; those of 6.8–6.9 (35 units, 36 places) are prepared for
-  that list.
+- **U16 (2) — an errata list for the source:** sections 1–4 and 6.8–6.9 of this report. Their text places are all
+  in `scripts/overrides/source_errata.json` (127 units, 167 places; those of 6.8–6.9 — 35 units, 36 places — with
+  the kinds `reference` and `link-code`), and `check_source_errata.py` checks every one against the mirror; its
+  `--scan` finds new broken link code by itself.
 
 ## 8. Findings of this build whose correction is at the source
 
-Taken from `docs/audit/fix/status/*.jsonl` at the final run of this package (6 Dec 2026, 09:00 UTC; the last line of
-an id counts). The 13 findings marked `upstream` are:
+Taken from `docs/audit/fix/status/*.jsonl` at the final run of this package (6 Dec 2026, 09:00 UTC, checked again at
+15:13 UTC; the last line of an id counts). The 14 findings marked `upstream` are:
 
 | Finding | Severity | Package (app side) | What the source must correct | § |
 |---|---|---|---|---|
@@ -648,6 +651,7 @@ an id counts). The 13 findings marked `upstream` are:
 | A8b-02 | critical | pipeline | e-mail addresses in 378 stage 4 files | 6.1 |
 | A5a-34 | high | index-a | 13 chapters (1,008 verse files) with another chapter's title | 6.2 |
 | A10e-01 | critical | index-a | 18 pieces by other writers under tier P0A; stage 3 and 4 codes disagree | 6.3 |
+| A12-06 | medium | shared-build (reader-verse, reader-books) | the next chapter's heading at the end of 17 BG purports and 9 prose chapters | 6.4 |
 | A2b-25 | low | index-b | 9 addressee lists cut at 242 characters | 6.5 |
 | A12-10 | medium | shared-text (letters-people) | 78 letters filed as their own postscript; one letter of another writer | 6.6 |
 | A1a-10 | low | shared-text | references with a wrong label or naming no verse | 6.8 |
@@ -657,7 +661,7 @@ an id counts). The 13 findings marked `upstream` are:
 | A10e-15 | low | kg-generator | the concept registry is not in the mirrored folders | 6.13 |
 
 Marked otherwise, because the app side is done or waits for the owner, but with a source part in this report:
-A12-07 and A12-03 (§ 4), A12-06 (§ 6.4, `partly`), A2b-24 (§ 6.6), A4a-31 (§§ 6.7, 6.9), A1a-11 and A2a-20 (§ 6.8),
+A12-07 and A12-03 (§ 4), A2b-24 (§ 6.6), A4a-31 (§§ 6.7, 6.9), A1a-11 and A2a-20 (§ 6.8),
 A1a-28 (§ 6.8, `unresolved.json`), U16 (§ 6.9), A12-01, A12-05, A12-17 and A2a-26 (§ 6.10), A3b-03 (§ 6.11), A7a-36,
 A7a-17 and A7a-19 (§ 6.12), A10e-04 and A6b-09 (§ 6.13), A6b-16 (sections 1–4: the errata list), and A10e-02,
 A10e-13, A10e-14, A10e-16, A10e-17, A10e-18 and U2, U5, U6 (§ 7). `python3 scripts/overrides/check_source_errata.py --status`
@@ -674,5 +678,6 @@ prints the `upstream` table again.
    `rg -l '"input_file_supplied_by":\s*"[^"]*@' data/stage4 | wc -l`. Today these give 20,301, 7,727 and 378 (at the
    review, 20,301, 7,683 and 378: `docs/audit/evidence/A8b/scan_stage4_rg.txt`; the 44 letter files of the source's
    commit `3026e50e4` added 44 local paths).
-4. For §§ 6.6–6.13 the lists stand in this report only. The builders' status lines and the index's
+4. The places of §§ 6.8–6.9 are in the reviewed list as well (step 2 applies to them). For §§ 6.6–6.7 and
+   6.10–6.13 the lists stand in this report only. The builders' status lines and the index's
    `build_report.json` say how each was found, and the next run of this package recounts them.

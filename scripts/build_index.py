@@ -324,6 +324,23 @@ KIND_BY_CODE = {"RC": "room_conversation", "MW": "morning_walk", "IV": "intervie
 _CONVERSATION = re.compile(r"\bconversations?\b|\btalk with\b|\bmeeting\b|\bquestions? and answers?\b")
 
 
+# … and after the file code (A2a-08): an engagement is a public lecture; the rest only where the title names no lecture —
+# walks, car rides, tours, visits, inspections, parikramās, vigils, "Talk", "… Speak", "GBC Meets", letter dictation
+# (conversations), a questionnaire answered (interview), a temple opening (ceremony), Nṛsiṁha-caturdaśī (festival), a
+# song "and Purport" (song purport; a title with a number is a verse of scripture, a class)
+KIND_BY_TITLE_ANY = [(re.compile(r"\bengagement\b"), "public_lecture")]
+KIND_BY_TITLE_LATE = [(re.compile(rx), kind) for rx, kind in (
+    (r"\bwalk\b", "morning_walk"),
+    (r"\bcar ride\b|^tour$|\bvisits?\b|\binspect|\bparikrama\b|\bvigil\b|^talk\b|\bspeak$|\bgbc meets\b|\bletter dictation\b",
+     "general_conversation"),
+    (r"\bquestionnaire\b", "interview"), (r"\btemple opening\b", "ceremony"), (r"caturdasi\b", "festival"),
+    (r"^[^0-9]*(?:\band\b|&|\bwith\b) purport$", "song_purport"))]
+# the kinds a talk may be given: those the pages name (CAT_LABEL in src/lib/refs.ts)
+TALK_KINDS = {"regular_class", "room_conversation", "morning_walk", "initiation", "interview", "arrival_address", "festival",
+              "university_talk", "song_purport", "press_conference", "general_conversation", "discussion", "ceremony",
+              "departure_address", "public_lecture", "darsana", "song", "kirtana"}
+
+
 def default_kind_repair(stem, title):
     """The kind a conversation-collection file whose source kind is the default should have, or None (it is a class)."""
     t = fold(title or "")
@@ -335,6 +352,13 @@ def default_kind_repair(stem, title):
         return KIND_BY_CODE[m.group(1)]
     if _CONVERSATION.search(t) and "lecture" not in t:
         return "general_conversation"
+    for rx, kind in KIND_BY_TITLE_ANY:
+        if rx.search(t):
+            return kind
+    if "lecture" not in t and "class" not in t:
+        for rx, kind in KIND_BY_TITLE_LATE:
+            if rx.search(t):
+                return kind
     return None
 
 
@@ -536,10 +560,41 @@ EQ_NAMES = {"harisauri", "sastriji"}
 _BOLD_DOT = re.compile(r"^\*\*([^*\n:]{1,40})\*\*\.\s+(?=\S)")
 # · single words that stand in a transcript like a speaker mark but are words of the text ("**Yogarddhim:** here is …")
 _NOT_A_NAME = {"god", "knowledge", "renunciation", "nonviolence", "negation", "eating", "sleeping", "mating", "defending", "yogarddhim"}
-# · damaged bold marks of the source ("**Prabhupāda*****: ***", "***Prabhupāda:****"), "****" (an empty bold run) and
-#   line-break tags: markup that carries no word
-_MARK_REPAIR = ((re.compile(r"(\*\*[^*\n:]{1,60})\*{5}:\s?\*{3}"), r"\1:** "), (re.compile(r"(^|\n)\*{3}([^*\n:]{1,60}:)\*{4}\s?"), r"\1**\2** *"),
-                (re.compile(r"\*{4}"), ""), (re.compile(r"<br\s*/?>", re.I), "\n"), (re.compile(r"\r"), ""))
+# · markup of the source that carries no word — the talk page's clean() in src/features/lectures/lib.ts, every rule in
+#   its order, so that paragraphs and speaker marks are the page's: "\r"; a line-break tag with the line break after it
+#   (one line break); the colour tags of a web page (their words stay); the wiki's switches ("__NOTOC__"); the damaged
+#   bold marks ("**Prabhupāda*****: ***", "***Prabhupāda:****", "De**votees: **"); "****" (an empty bold run); the
+#   heading over a Hindi rendering set apart when the text runs on after it on the same line. JavaScript's \s, \S, \b,
+#   \p{Lu} and \p{Ll} are spelt out below (_JS_WS, a lookahead, the Unicode categories).
+
+
+def _category_class(cat):
+    """The characters of one Unicode category as the body of a character class (\\p{Lu} of JavaScript)."""
+    out, start, prev = [], None, None
+    for c in range(0x1F000):        # no letter of a cased category lies beyond
+        if unicodedata.category(chr(c)) == cat:
+            if start is None:
+                start = c
+            prev = c
+        elif start is not None:
+            out.append(re.escape(chr(start)) + ("-" + re.escape(chr(prev)) if prev > start else ""))
+            start = None
+    return "".join(out)
+
+
+_LU, _LL = _category_class("Lu"), _category_class("Ll")
+_MARK_REPAIR = (
+    (re.compile(r"\r"), ""),
+    (re.compile(r"<br[%s]*/?>[ \t]*\n?" % _JS_WS, re.I), "\n"),
+    (re.compile(r"</?(?:span|font|p|div|i|b|u|em|strong|sup|sub|small)(?![A-Za-z0-9_])[^<>\n]{0,200}>", re.I), ""),
+    (re.compile(r"__[A-Z]{3,}__"), ""),
+    (re.compile(r"(\*\*[^*\n:]{1,60})\*{5}:[%s]?\*{3}" % _JS_WS), r"\1:** "),
+    (re.compile(r"(^|\n)\*{3}([^*\n:]{1,60}:)\*{4}[%s]?" % _JS_WS), r"\1**\2** *"),
+    (re.compile(r"(^|\n)([%s][%s]{0,3})\*\*([%s]+:)[%s]*\*\*" % (_LU, _LL, _LL, _JS_WS)), r"\1**\2\3** "),
+    (re.compile(r"\*{4}"), ""),
+    (re.compile(r"(^|\n)([ \t]*[*=]{2,}[ \t]*hindi[%s]+trans(?:a?lation|cript(?:ion)?)[ \t]*[*=]{2,})[ \t]+(?=[^%s])"
+                % (_JS_WS, _JS_WS), re.I), "\\1\\2\n\n"),
+)
 # · a crowd answers in one breath ("Devotees: Jaya!"): its mark holds for its own paragraph only
 _CROWD = re.compile(r"(?:^|\s)(?:devotees|audience|all|everyone|everybody|guests|children|students|reporters|indians|boys|girls|men|"
                     r"women|ladies|crowd|people|others|congregation|golfers|pastors|professors|interviewers|members|passers-by|several|"
@@ -1133,6 +1188,44 @@ def parse_verse(d, parts):
     }
 
 
+# A2a-09: titles that the source left in the form of a file name ("Lecture BG 02.07-11 - New York", "Lecture SB 05.05.01
+# (Hindi)") or with a transcriber's placeholder ("Lecture -- [Hindi--final proofreading pending]") are given the form of
+# the other 5,272 titles; the source's title is kept beside it (`ts` in lectures.json). Never the mirror.
+_RAW_TITLE = re.compile(r"^(Arrival )?Lecture (BG|SB|CC (?:Adi|Madhya|Antya)) (\d{1,3}(?:\.\d{1,3}){0,2})(?:-(\d{1,3}))?"
+                        r"( Hindi| \(Hindi\))?(?: - [^\d()\[\]]+)?$")
+_PLACEHOLDER = re.compile(r"^(.*?)\s*(?:--\s*|\bin\s+)?\[(Hindi|Bengali|Hindi and English)--final proofreading pending\]$")
+
+
+_NOTE_LINE_HEAD = re.compile(r"^[ \t]*[^\n:\[\]()]{1,40}:[ \t]*", re.M)
+_BRACKETED = re.compile(r"\[[^\[\]]*\]|\([^()]*\)")
+
+
+def transcript_note(segs):
+    """transcriptNote() of src/features/timeplace/shared.tsx: the source's note when a talk file holds no transcript
+    ("" when it holds a speaker's name and nothing else); None when the file holds words outside brackets."""
+    text = "\n\n".join(s.get("text") if isinstance(s, dict) and isinstance(s.get("text"), str) else "" for s in segs).replace("*", "")
+    body = _NOTE_LINE_HEAD.sub("", text)
+    if any(ch.isalpha() for ch in _BRACKETED.sub("", body)):
+        return None
+    return " ".join(js_trim(n) for n in _BRACKETED.findall(body))
+
+
+def talk_title(title):
+    """The title in the form of the other titles, or None when it has that form already."""
+    m = _RAW_TITLE.match(title or "")
+    if m:
+        book = m.group(2).split()
+        name = BOOK_PLAIN[book[0]] + (", %s-līlā" % LILA_LABEL[book[1].upper()] if len(book) > 1 else "")
+        nums = ".".join(str(int(x)) for x in m.group(3).split("."))
+        if m.group(4):
+            nums += "–" + str(int(m.group(4)))
+        return "%s %s%s%s" % (name, nums, " in Hindi" if m.group(5) else "", ", Arrival Address" if m.group(1) else "")
+    m = _PLACEHOLDER.match(title or "")
+    if m and m.group(1):
+        return "%s in %s (final proofreading pending)" % (m.group(1), m.group(2))
+    return None
+
+
 def parse_lecture(d, parts):
     stem = parts[-1][:-5]
     m = re.match(r"^(BG|SB|CC|CONV)_v2$", parts[1])
@@ -1225,13 +1318,14 @@ def parse_lecture(d, parts):
     tl = [r for r in (llr.get("lecture_topic_refs") or []) if isinstance(r, str)]
     title = squash(d.get("lecture_title") or d.get("raw_title") or stem)
     title = re.sub(r"\.txt$", "", re.sub(r"^\d{6}[a-z]?\s*-\s*", "", title)) or title  # raw file names used as titles
+    shown = talk_title(title)
     au, ve = authority(d)
     return {
-        "k": "L", "id": stem, "col": m.group(1), "t": title,
+        "k": "L", "id": stem, "col": m.group(1), "t": shown or title, "ts": title if shown else None,
         "d": d.get("date_iso"), "loc": d.get("location"), "cat": d.get("lecture_category_type") or "unknown",
         "wc": words, "ns": len(segs), "seg_refs": seg_refs, "seg_cites": seg_cites, "ll": ll, "tl": tl, "qa": qa_flag,
         "speakers": dict(speakers), "bold": bold_mode, "qa_items": qa, "qa_stat": dict(stat), "no_ts": no_ts, "au": au, "ve": ve,
-        "sk": sketch([s.get("text") or "" for s in segs if isinstance(s, dict)]),
+        "sk": sketch([s.get("text") or "" for s in segs if isinstance(s, dict)]), "nt": transcript_note(segs),
         "iid": (segs[0].get("lecture_id") if segs and isinstance(segs[0], dict) else None) or d.get("lecture_id") or stem,
     }
 
@@ -2011,6 +2105,22 @@ def main():
             cat_repaired[r["id"]] = cat
     for i, cat in cat_repaired.items():
         lec_by_id[i]["cat"] = cat
+    # … and the files no rule can tell (two plays told, a spelling dictation, songs sung without a purport, kīrtanas
+    # without a spoken transcript …): the reviewed list scripts/overrides/talk_kinds.json, applied only while the file
+    # still has the default kind and the title it was reviewed under, and only with a kind the pages name
+    kinds_list = read_override("talk_kinds.json").get("files") or {}
+    kinds_report = {"entries": len(kinds_list), "applied": 0, "problems": []}
+    for i, e in sorted(kinds_list.items()):
+        r = lec_by_id.get(i)
+        problem = ("no such talk file" if r is None else "not a dict with kind and title" if not isinstance(e, dict)
+                   else "kind not named by the pages (CAT_LABEL): %s" % e.get("kind") if e.get("kind") not in TALK_KINDS
+                   else "title is now “%s”" % r["t"] if e.get("title") != r["t"]
+                   else "kind is now %s" % r["cat"] if r["cat"] != "regular_class" or r["col"] != "CONV" else None)
+        if problem:
+            kinds_report["problems"].append({"file": i, "problem": problem})
+            continue
+        r["cat"] = cat_repaired[i] = e["kind"]
+        kinds_report["applied"] += 1
 
     qa_all = []
     qa_weak = 0
@@ -2182,6 +2292,10 @@ def main():
             row["tv"] = tv
         if r["id"] in dup_of:
             row["dupOf"] = dup_of[r["id"]]
+        if r.get("ts"):
+            row["ts"] = r["ts"]          # the source's title, where `t` gives it the form of the other titles (A2a-09)
+        if r.get("nt") is not None:
+            row["nt"] = r["nt"]          # a file without a transcript (a recording): the source's note (A9c-08)
         lecture_rows.append(row)
 
     # letters --------------------------------------------------------------
@@ -3076,6 +3190,9 @@ def main():
                      "categoryRepaired": {"note": "conversation-collection files whose source kind is the default regular_class: "
                                                   "kind of the other file of the recording, else from the title or the file code",
                                           "count": len(cat_repaired), "byKind": dict(Counter(cat_repaired.values())), "files": cat_repaired},
+                     "kindsReviewedList": kinds_report,
+                     "titlesRestored": {r["id"]: [r["ts"], r["t"]] for r in lecture_rows if r.get("ts")},
+                     "withoutATranscript": {r["id"]: r["nt"] for r in lecture_rows if r.get("nt") is not None},
                      "withTopicVerses": sum(1 for r in lecture_rows if r.get("tv"))},
         "speakers": {"distinctLabels": len(sp_class), "generic": sum(1 for c in sp_class.values() if c == "generic"),
                      "namedOnceWithoutAPage": {"distinct": len(junk_speakers), "turns": sum(junk_speakers.values()),
@@ -3188,6 +3305,8 @@ def main():
     for pr in authorship_report["noLongerNeeded"]:
         print("NOTE: authorship list, %s: the file now carries %s (the entry corrected %s) — entry not applied, remove it" % (
             pr["unit"], pr["fileSaysNow"], pr["corrects"]), file=sys.stderr)
+    for pr in kinds_report["problems"]:
+        print("WARNING: talk kinds list, %s: %s — entry not applied" % (pr["file"], pr["problem"]), file=sys.stderr)
     if errors:
         print("WARNING: %d files could not be parsed, e.g. %s" % (len(errors), errors[0]), file=sys.stderr)
     print("%d files, %.1f MB in %s — %s · %.1fs (largest: %s %.2f MB)" % (

@@ -12,6 +12,16 @@ check of A2b-04), `cmp_shares.py` + `page_shares.mjs` (words under each speaker,
 (published people addresses kept or moved), `moved.py` (gone addresses and the same person's page now),
 `marks_after.py` (the status lines of the checked findings).
 
+## Second run — builder 4 (third account), from 15:07 UTC
+
+Builder 3's private copy (`/tmp/claude-0/s/494554464780/…`) was lost with its account like builder 2's; nothing of
+the port was in the tree (no `talk_kinds.json` / `recipient_kinds.json`, `scripts/build_index.py` as of 14:58).
+Builder 4 rebuilds the port **directly in the real `scripts/build_index.py`** (complete Edits, `py_compile` after each)
+and in `scripts/overrides/`, so that the coordinator's saves keep it. Scratch (checks and outputs only):
+`/tmp/claude-0/s/341990495187/scratchpad/index-b/`.
+
+### State — 15:10 UTC: started; phase 1 (edits and light checks only, release 15 testing)
+
 ## Second run — builder 3 (this account), from 08:47 UTC
 
 The second run's first builder (another account, stopped about 08:25) had prepared the generator port in a private copy

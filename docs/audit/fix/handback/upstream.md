@@ -5,6 +5,45 @@
 **Owns:** `docs/UPSTREAM_REPORT.md`, `scripts/overrides/**` — except `authorship.json` and `chapter_titles.json`
 (index-a's) and `asked.json`, `concept_merges.json` (kg-generator's), which their packages wrote and keep.
 
+## Final run, third account (from 15:08 UTC, 6 Dec 2026; done 15:13 UTC)
+
+The scratch folder of the second run was lost, so the prepared change was rebuilt from the report, directly in the tree.
+The figures of the second run were reproduced exactly.
+
+**Applied:**
+- `scripts/overrides/source_errata.json`: the 35 units / 36 places of report §§ 6.8–6.9 added (30 `reference` units:
+  9 × `[Bg. 9.59]` → 2.59, 9 × `[Cc. Antya 20.29, Śikṣāṣṭaka 5]` → 20.32, OWTK_CH01, SB_3_29_038, SB_4_24_044,
+  SB_4_30_024, SB_1_13_019, SB_1_17_025, CC_MADHYA_24_330 and 5 talks, 720304_CONV_CALCUTTA with two places; 5
+  `link-code` units: CC_MADHYA_17_096, CC_MADHYA_22_100, NOD_CH13, NOD_CH35, LCFL_CH02). Every `found` string was taken
+  from the file by program; `note` is "" for all, so `public/index/source_notes.json` stays the same (still 61 notes).
+  Findings named: A1a-10 (verses, prose), A2a-20 (talks), A4a-31 + U16 (link code). Rebuild script (scratch, rebuilds
+  from any list): `/tmp/claude-0/s/341990495187/scratchpad/up/build_add.py <list>`.
+- `scripts/overrides/check_source_errata.py`: (a) `--scan` has a `link-code` scan of `translation` and `purport_full`
+  of every verse and of every text field (not `chunks`) of the prose, letters and songs: well-formed
+  `[[target|label]]` links are blanked (a label may hold one `[..]` and a lone `]`), and then any `[[target|` left open
+  or any `]]` with fewer than two editor's brackets open is a hit (one per text). The nested editor's brackets
+  `[sac-cid-ānanda-vigraha [Bs. 5.1]]` (SB 5.5.19, 5.19.4, 5.26.39) are left alone. Talks are not scanned for link code.
+  (b) `--status --missing`: only the `upstream` findings whose id the report does not name; exit 1 if there is one.
+- `docs/UPSTREAM_REPORT.md`: intro "127 files, 167 places" (and the new checker options); § 7 U16 (applied, not
+  "prepared"); § 9 step 4 (§§ 6.8–6.9 are now in the list). New mark folded in: **A12-06** is now `upstream`
+  (shared-build, was `partly`): § 6.4 heading, § 8 table (14 findings, was 13) and the "marked otherwise" list. Its 17
+  BG purports and 9 prose chapters were recounted by program (17 + 9, as listed).
+
+**Checked (exactly):**
+- `python3 scripts/overrides/check_source_errata.py --scan` → 127 units, 167 places, all in the mirror; scan 78 hits,
+  0 not listed; exit 0 (18 s).
+- The new checker on the old list (by import, LIST pointed at a copy) → 92 / 131, 78 hits, NEW = exactly the 5
+  link-code units; exit 1. The old checker on the new list → 73 hits, 0 not listed.
+- `--status --missing` → 0, exit 0. `--status` → 14 `upstream` findings, all in the report.
+- `slice.py upstream --open` → 0. Requests `upstream--*` (6): all already answered; none new.
+- The status words in every § 6 heading agree with the last status lines.
+
+**Found, not listed:** `SSR_THE_EXCHANGE_BETWEEN_SRILA_PRABHUPADA_AND_DR_STAAL` `full_chapter_text` has
+`[[cc/adi/17/31|[Cc. Ādi 17.31] ] ]]`. The link code is balanced, but the label has a stray `]`. The scan accepts a lone `]`
+inside a label so that the figures match the second run's. This is a candidate for § 6.9 at the next run.
+
+**Not done:** `--scan --all` (talks, about 2.5 min) was not run, to keep the machine free for the release.
+
 ## Final run (6 Dec 2026, 08:47–09:00 UTC) — done
 
 `docs/UPSTREAM_REPORT.md` now carries every finding marked `upstream` (13; table in § 8) and the source part of every
@@ -47,7 +86,7 @@ mirrored commits.
 segments) are the builders' own and were not recounted. The empty bold runs recount at 221 in 116 parts of 74 talks
 (talks-text: 224 / 118 / 72); the report says "about". Nothing against the printed books.
 
-**Prepared, not applied (`RELEASE15_CUT` did not appear by 09:00 UTC)** — in `/tmp/claude-0/s/494554464780/scratchpad/b/upstream/overrides/`:
+**Prepared, not applied (`RELEASE15_CUT` did not appear by 09:00 UTC; the scratch was lost — rebuilt and applied in the third run, above)** — in `/tmp/claude-0/s/494554464780/scratchpad/b/upstream/overrides/`:
 - `source_errata.json`: the real list plus the 35 units / 36 places of §§ 6.8–6.9, with kinds `reference` and
   `link-code`, no reader note (so `public/index/source_notes.json` does not change). It is built by
   `../build_errata_add.py` from the real list, so it is safe to rebuild it after any change.

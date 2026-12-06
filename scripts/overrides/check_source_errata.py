@@ -5,13 +5,19 @@
     python3 scripts/overrides/check_source_errata.py --scan     also look for new faults of the listed kinds
     python3 scripts/overrides/check_source_errata.py --scan --all   … including the 3,854 talk files (slower)
     python3 scripts/overrides/check_source_errata.py --status   the audit findings marked `upstream`, as a table
+    python3 scripts/overrides/check_source_errata.py --status --missing   … only those docs/UPSTREAM_REPORT.md does not name
 
-The list is `scripts/overrides/source_errata.json`, one entry per unit (verse id or prose chapter id):
+The list is `scripts/overrides/source_errata.json`, one entry per unit (verse id, prose chapter id or talk id):
 `file` (relative to data/stage3 of zelarhq/kkce-kg-poc = public/corpus/stage3 here), `findings` (audit ids),
 `kinds`, `note` (one plain sentence a page may show beside the text; "" = no note) and `places`: `field` (a path
 such as `translation` or `chunks[0].text`), `found` (the text exactly as the file has it), `meant` (what is meant —
 to be confirmed against the printed book by the source team), optional `line`, `ref`, `what`.
 The report for the source team is `docs/UPSTREAM_REPORT.md`. The mirror is never written to.
+Kinds: `scan`, `structure`, `markup`, `word-for-word` (sections 1-4 of the report), `reference` (a reference that names
+the wrong verse or none, § 6.8; not scanned for: telling a wrong number from a right one needs a reader) and
+`link-code` (broken `[[target|label]]` link code of the conversion, § 6.9; scanned for in the verse, prose, letter and
+song texts — an editor's bracket inside a bracket, such as `[sac-cid-ānanda-vigraha [Bs. 5.1]]`, is the book's and is
+left alone).
 
 Exit status 1 when a listed place is no longer in the mirror (the source corrected it: take the entry out of the
 list and the report) or when --scan finds a fault of a listed kind that the list does not hold (add it).
@@ -26,6 +32,8 @@ S3 = ROOT / "public/corpus/stage3"
 LIST = pathlib.Path(__file__).resolve().parent / "source_errata.json"
 LET = "A-Za-zĀāĪīŪūṚṛṜṝḶḷṀṁṂṃṄṅÑñṆṇṬṭḌḍŚśṢṣḤḥ"
 LOW = "a-zāīūṛṝḷṁṃṅñṇṭḍśṣḥ"
+LINK = re.compile(r"\[\[[^\[\]|\s]+\|(?:[^\[\]]|\[[^\[\]]*\]|\](?!\]))*?\]\]")   # [[target|label]]; the label may hold [..] and a lone ]
+LINK_OPEN = re.compile(r"\[\[[^\[\]|\s]+\|")
 
 
 def get(d, field):
@@ -148,6 +156,40 @@ def scan(errata, with_talks):
                     as_of(unit, rel, text)
                 if sub == "other_texts" and not path.startswith("chunks"):
                     capital_i(unit, rel, text)
+    def link_code(unit, rel, text):        # broken [[target|label]] link code (A4a-31, U16)
+        if "[[" not in text and "]]" not in text:
+            return
+        masked = LINK.sub(lambda m: "\0" * len(m.group(0)), text)   # well-formed links blanked, same length
+        depth, i = 0, 0
+        while i < len(masked):
+            c = masked[i]
+            stray = None
+            if masked.startswith("[[", i) and LINK_OPEN.match(masked, i):
+                stray = i                                  # a link opened and never closed (or a link in a link)
+            elif masked.startswith("]]", i) and depth < 2:
+                stray = i                                  # a link closed that was never opened
+            if stray is not None:
+                e = errata.get(unit) or {}
+                token = next((pl["found"] for pl in e.get("places", [])
+                              if any(s <= stray < s + len(pl["found"]) for s in
+                                     (m.start() for m in re.finditer(re.escape(pl["found"]), text)))),
+                             text[max(0, stray - 20):stray + 20].replace("\n", " "))
+                hits.append((unit, "link-code", token, rel))
+                return                                     # one hit per text
+            depth += 1 if c == "[" else -1 if c == "]" else 0
+            depth = max(depth, 0)
+            i += 1
+
+    for p, d in docs:
+        for f in ("translation", "purport_full"):
+            link_code(d.get("verse_id") or p.stem, str(p.relative_to(S3)), d.get(f) or "")
+    for sub in ("other_texts", "songs", "letters"):
+        for p in sorted((S3 / sub).rglob("*.json")):
+            d = json.loads(p.read_text("utf-8"))
+            for path, text in walk(d):
+                if path.startswith(("source_paths", "processing_metadata", "chunks")) or path.endswith(("_hash", "_id")):
+                    continue
+                link_code(p.stem, str(p.relative_to(S3)), text)
     for p, d in docs:              # purports quote other verses too (the verse lines are the vocabulary itself)
         as_of(d.get("verse_id") or p.stem, str(p.relative_to(S3)), d.get("purport_full") or "")
     new = []
@@ -159,8 +201,9 @@ def scan(errata, with_talks):
     return hits, new
 
 
-def status_upstream():
-    """The audit findings whose last status line says `upstream` (docs/audit/fix/status/*.jsonl), as a Markdown table."""
+def status_upstream(only_missing=False):
+    """The audit findings whose last status line says `upstream` (docs/audit/fix/status/*.jsonl), as a Markdown table;
+    with only_missing, only those whose id docs/UPSTREAM_REPORT.md does not name (exit 1 when there is one)."""
     last = {}
     for f in sorted((ROOT / "docs/audit/fix/status").glob("*.jsonl")):
         for line in f.read_text("utf-8").splitlines():
@@ -168,19 +211,24 @@ def status_upstream():
                 r = json.loads(line)
                 last[r["id"]] = r
     rows = [r for r in last.values() if r["status"] == "upstream"]
+    if only_missing:
+        report = (ROOT / "docs/UPSTREAM_REPORT.md").read_text("utf-8")
+        rows = [r for r in rows if not re.search(rf"(?<![\w-]){re.escape(r['id'])}(?![\w-])", report)]
     print("| Finding | Package | What the builder wrote | Files |")
     print("|---|---|---|---|")
     for r in sorted(rows, key=lambda r: (r["package"], r["id"])):
         files = ", ".join(f"`{x}`" for x in r.get("files", []))
         print(f'| {r["id"]} | {r["package"]} | {r["summary"].replace("|", "/")} | {files} |')
-    print(f"\n{len(rows)} findings marked upstream", file=sys.stderr)
+    print(f"\n{len(rows)} findings marked upstream" + (" that the report does not name" if only_missing else ""),
+          file=sys.stderr)
+    return len(rows)
 
 
 def main():
     args = sys.argv[1:]
     if "--status" in args:
-        status_upstream()
-        return
+        n = status_upstream("--missing" in args)
+        sys.exit(1 if "--missing" in args and n else 0)
     errata = json.loads(LIST.read_text("utf-8"))
     places, missing = check_list(errata)
     print(f"reviewed list: {len(errata)} units, {places} places")
