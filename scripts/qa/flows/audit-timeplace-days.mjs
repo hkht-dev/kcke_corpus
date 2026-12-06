@@ -5,7 +5,7 @@
 import { SkipFlow, heading, here, inView, mainText, nf, until } from "./lib.mjs";
 
 const DAY = "src/features/timeplace/DayPage.tsx", TODAY = "src/features/timeplace/TodayPage.tsx", TIMELINE = "src/features/timeplace/TimelinePage.tsx",
-  SHARED = "src/features/timeplace/shared.tsx";
+  SHARED = "src/features/timeplace/shared.tsx", PERIOD = "src/features/timeplace/PeriodPage.tsx";
 /** The day the stays and the pages' sentences end on (src/features/timeplace/shared.tsx, LAST_DAY: a key date of the
  *  standard biography, not a value of the data). */
 const LAST_DAY = "1977-11-14";
@@ -204,6 +204,70 @@ export default [
       await until(async () => { const p = await pressed(); return p.length >= 5 && p.every((v) => v === "false"); }, "every kind off for ?types=none", { timeout: 15_000 });
       await page.waitForTimeout(800);
       t.expect(/[?&]types=none/.test(here(page)), "?types=none kept in the address (a state the page shows)", here(page), TIMELINE);
+    },
+  },
+  {
+    id: "audit-period", rows: ["3.1"], timeout: 90,
+    title: "A3a-24 — a period has a page of its own: its figures are the index's, the timeline leads to it, and an address that names no period says so",
+    async run(t) {
+      const { page } = t;
+      const { L, T, D } = data(t);
+      const notes = noteFiles(t, L);
+      const lm = new Map(L.map((l) => [l.id, l])), letterIds = new Set(T.map((l) => l.id));
+      const loose = (l) => !l.d && /^\d{4}(-\d{2})?$/.test(l.dp ?? "");
+      // a year that holds a recording without a transcript and a record dated to a month only, else the fullest year
+      const years = new Map();
+      for (const [d, e] of Object.entries(D)) if (/^\d{4}-\d{2}-\d{2}$/.test(d)) years.set(d.slice(0, 4), (years.get(d.slice(0, 4)) ?? 0) + (e.L?.length ?? 0) + (e.T?.length ?? 0));
+      const telling = [...years.keys()].sort().find((y) => [...notes].some((id) => lm.get(id)?.d?.startsWith(y)) && [...L, ...T].some((l) => loose(l) && l.dp.length === 7 && l.dp.startsWith(y)));
+      const year = telling ?? [...years].sort((a, b) => b[1] - a[1])[0][0];
+      // what the page must count: talks as recordings (a second file listed the same day is not counted again), the
+      // recordings without a transcript apart, letters, days with records, and the records dated to a month or a year only
+      const talks = []; let letters = 0, days = 0;
+      for (const [d, e] of Object.entries(D)) {
+        if (!d.startsWith(`${year}-`) || !/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
+        const ids = (e.L ?? []).filter((id) => lm.has(id)), set = new Set(ids);
+        const ts = ids.filter((id) => !(lm.get(id).dupOf && set.has(lm.get(id).dupOf)));
+        const ls = (e.T ?? []).filter((id) => letterIds.has(id)).length;
+        if (ts.length + ls) days++;
+        talks.push(...ts); letters += ls;
+      }
+      const silent = talks.filter((id) => notes.has(id)).length, spoken = talks.length - silent;
+      const looseN = [...L.filter((l) => !l.dupOf), ...T].filter((l) => loose(l) && l.dp.startsWith(year)).length;
+      t.metric("year", +year); t.metric("records", talks.length + letters);
+
+      t.step(`/period/${year}: the figures`);
+      await t.go(`/period/${year}`, { wait: 'main section[aria-label="This period in figures"]', timeout: 40_000 });
+      await heading(page, year, `the heading “${year}”`);
+      const figs = (await page.locator('main section[aria-label="This period in figures"]').innerText()).replace(/\s+/g, " ");
+      const fig = (label) => +(figs.match(new RegExp(`${label}\\s*([\\d,]+)`, "i"))?.[1] ?? "-1").replace(/,/g, "");
+      t.expect(fig("Talks") === spoken, `Talks ${nf(spoken)} (recordings with a transcript, each once)`, figs, PERIOD);
+      t.expect(fig("Letters") === letters, `Letters ${nf(letters)}`, figs, PERIOD);
+      t.expect(fig("Days with records") === days, `Days with records ${nf(days)}`, figs, PERIOD);
+      if (silent) t.expect(figs.includes(`${nf(silent)} recording${silent === 1 ? "" : "s"} without a transcript`), `“${nf(silent)} recordings without a transcript” beside the talks`, figs, PERIOD);
+      const text = await mainText(page);
+      t.expect(text.includes(`on ${nf(days)} of its`), `the lede counts ${nf(days)} days with records`, text.slice(0, 400), PERIOD);
+      const all = (await page.locator("#period-all").innerText()).replace(/\s+/g, " ");
+      t.expect(all.endsWith(nf(talks.length + letters)), `“Every record in date order ${nf(talks.length + letters)}”`, all, PERIOD);
+      if (looseN) {
+        const lo = (await page.locator("#period-loose").innerText()).replace(/\s+/g, " ");
+        t.expect(lo.endsWith(nf(looseN)), `“Dated to a month or a year only ${nf(looseN)}”`, lo, PERIOD);
+      }
+
+      t.step("The timeline leads to the period it shows");
+      await t.go(`/timeline?from=${year}-01-01&to=${year}-12-31`, { wait: 'main canvas[aria-label^="Timeline of"]' });
+      const about = page.locator(`main a[href="/period/${year}"]`, { hasText: "About this period" });
+      await about.first().waitFor({ timeout: 15_000 });
+      await about.first().click();
+      await heading(page, year, `the period page of ${year}`);
+      t.expect(here(page).split(/[?#]/)[0] === `/period/${year}`, `/period/${year}`, here(page), TIMELINE);
+
+      t.step("An address that names no period");
+      for (const bad of [`${+year + 1}..${year}`, `${year}-13`]) {
+        await t.go(`/period/${bad}`, { wait: "main h1" });
+        await heading(page, "Period not found", `“Period not found” for /period/${bad}`);
+        const s = await mainText(page);
+        t.expect(s.includes(`“${bad}” is not a period`), `“${bad}” is not a period.`, s.slice(0, 300), PERIOD);
+      }
     },
   },
   {

@@ -37,8 +37,8 @@ export function KnowledgePanel(props: KnowledgePanelProps) {
 /** What the stage 4 coverage foretells about a text's knowledge notes before they are asked for. "none": no stage 4 file
     (the notes are made from it). "empty": a file in which every count the notes are made of is 0 — the relationship
     records aside, which the notes do not show. "some": anything else, or a text the coverage index does not know.
-    Checked by program on 6 Dec 2026 against all 31,140 texts, with today's digest and with kg-generator's new build:
-    "none" and "empty" are exactly the 59 texts whose unit is absent or empty, and no text with notes. It decides only
+    Checked by program on 6 Dec 2026 against all 31,140 texts, with the digest of 5 Dec and with that of 6 Dec 08:11 UTC:
+    "none" and "empty" are exactly the texts whose unit is absent or empty (59, then 15), and no text with notes. It decides only
     whether the bar's place is held while the notes load — they are asked for either way, so a wrong guess could cost a
     small shift of the page, never a note. */
 type Foresight = "none" | "empty" | "some";
