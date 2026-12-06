@@ -351,10 +351,18 @@ export function buildJourneys(c: Corpus): Journey[] {
     }, here, sections));
   }
 
-  /* ---------- 6. Through the books: classes in verse order ---------- */
+  /* ---------- 6. Through the books: classes in verse order ----------
+     A recording that the archive files under two series belongs to the series whose file names its verse: six
+     Śrīmad-Bhāgavatam classes (Glasgow 1972, Geneva 1974) also stand in the Bhagavad-gītā series, with no verse
+     named there, and would otherwise close the Bhagavad-gītā path under "No verse named". */
   const divisions = (book: "BG" | "SB" | "CC") => c.toc[book]?.groups.flatMap((g) => g.divisions) ?? [];
+  const fileOf = new Map(lectures.map((l) => [l.id, l]));
+  const otherFile = new Map<string, LectureStub>();                  // the two files of one recording, each way
+  for (const l of lectures) { const first = l.dupOf ? fileOf.get(l.dupOf) : undefined; if (first) { otherFile.set(l.id, first); otherFile.set(first.id, l); } }
   const classJourney = (col: ClassCol, slug: string, title: string, series: string, unit: string, labelOf: (group: string) => { label: string; sub?: string }) => {
-    const filed = lectures.flatMap((l, i) => (l.col === col ? [{ l, stop: talks[i], v: classVerse(l) }] : []));
+    const inSeries = lectures.flatMap((l, i) => (l.col === col ? [{ l, stop: talks[i], v: classVerse(l) }] : []));
+    const filed = inSeries.filter((r) => { if (r.v) return true; const o = otherFile.get(r.l.id); return !(o && o.col !== col && classVerse(o)); });
+    const elsewhere = inSeries.length - filed.length;
     const once = new Set(oncePerRecording(filed.map((r) => r.stop)));
     const rows = filed.filter((r) => once.has(r.stop));
     if (!rows.length) return;
@@ -364,7 +372,9 @@ export function buildJourneys(c: Corpus): Journey[] {
     out.push(journey({
       slug, group: "books", family: "In class", title, unit, chrono: false,
       blurb: `${pl(stops.length, "class", "classes")} from the ${series} series, in the order of the verses discussed, ${unit} by ${unit}.`,
-      note: notes("Order follows the verse named in each recording; several classes on one verse follow in date order. Classes that name no verse come last.", onceNote(filed.length - rows.length)),
+      note: notes("Order follows the verse named in each recording; several classes on one verse follow in date order. Classes that name no verse come last.",
+        elsewhere > 0 && `${pl(elsewhere, "recording")} that the archive also files under another series, with the verse named there, ${elsewhere === 1 ? "is" : "are"} left to that series.`,
+        onceNote(filed.length - rows.length)),
     }, stops, sections));
   };
   const bgDiv = new Map(divisions("BG").map((d) => [`BG_${d.chapter}`, d]));

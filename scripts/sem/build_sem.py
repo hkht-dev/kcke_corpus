@@ -3,10 +3,17 @@
 
     python3 scripts/sem/build_sem.py                       full build → public/index/sem
     python3 scripts/sem/build_sem.py --out /scratch/sem    write somewhere else (iterate there, copy the validated set once)
-    python3 scripts/sem/build_sem.py --work /scratch/work  keep the intermediate files (units, tokens, model) between runs
+    python3 scripts/sem/build_sem.py --work /scratch/work  keep the intermediate files (units, tokens) between runs
                                                            (SEM_WORK=/scratch/work does the same, e.g. under build_all.py)
     python3 scripts/sem/build_sem.py --threads 3           threads for training and the matrix products (default 3)
     python3 scripts/sem/build_sem.py --no-eval             skip the evaluation (the manifest then carries no numbers)
+    python3 scripts/sem/build_sem.py --retrain             train the word vectors anew (≈ 8 min) and replace the kept model
+    python3 scripts/sem/build_sem.py --model-dir /scratch/m    read and write the model somewhere else (experiments)
+
+The trained word vectors are kept with the generator, in scripts/sem/model/ (plain files: the words, the float32 rows,
+a small description). A build reuses them, so it takes about three minutes and gives the same files on every machine;
+it trains anew only when asked (--retrain), when no model is there, or when the texts have changed so much that the
+model no longer covers their words (see MODEL_MIN_COVER).
 
 Reads ONLY the untouched mirror public/corpus/stage3, the generated lists in public/index (lectures.json, letters.json,
 books.json, verses/toc, verses/ch, xref) and the question lists of public/kg (for the evaluation); never writes there.
@@ -21,6 +28,8 @@ Everything is learnt from the corpus itself; no pretrained weights, no outside s
     with the common direction removed;
   * the browser adds 0.8 × (word score / best word score of the query) + 0.2 × (cosine of the meaning vectors);
   * neighbours ("Close in meaning") = tf-idf cosine over stems (it beat the word vectors on the citation test);
+  * the rail of every text (rail/**: its eight passages from other works, with their names) so that a reading page
+    needs one small file;
   * a 2-D map (UMAP on the neighbour graph, fixed seed) and k-means regions on it, labelled by their distinctive words.
 The browser twin of the rule set and of the scoring is src/features/sem/{tokenize,core}.ts; scripts/sem/eval_sem.py
 scores the shipped files the way the browser does, and scripts/sem/twin_test.mjs checks the tokenizers against each other.
@@ -227,12 +236,12 @@ def read_units(mirror=MIRROR, index=INDEX, limit=None):
                 continue                                   # exactly the segments scripts/build_search.mjs indexes
             U["ref"].append((row, int(s["segment_index"])))
             U["kind"].append(1); U["text"].append(text); U["wc"].append(len(text.split()))
-    # ---- letters: rows = (id, recipient, date, partial date, location)
+    # ---- letters: rows = (id, recipient, date, partial date, location, source_subtype of the file)
     for l in read_json(os.path.join(index, "letters.json"))[:limit]:
         raw = read_json(os.path.join(mirror, "letters", l["id"] + ".json"))
         text = "\n\n".join(x for x in ((raw.get("body_text") or "").strip(), (raw.get("postscript") or "").strip()) if x)
         U["ref"].append((len(U["letter"]), 0))
-        U["letter"].append((l["id"], l.get("to") or "", l.get("d"), l.get("dp"), l.get("loc")))
+        U["letter"].append((l["id"], l.get("to") or "", l.get("d"), l.get("dp"), l.get("loc"), raw.get("source_subtype") or ""))
         U["kind"].append(2); U["text"].append(text); U["wc"].append(len(text.split()))
     # ---- books: rows = (stem, book code, book title, chapter title, chapter number); part = (start, end) UTF-16 offsets
     for b in read_json(os.path.join(index, "books.json")):
@@ -271,18 +280,65 @@ def verse_chapter(vid):
     return p[0] if p[0] in ("ISO", "NOI") else "_".join(p[:-1])
 
 
+def talk_canon(U):
+    """Per talk row: the row of the recording it belongs to — itself, or the talk it is a second file of (dupOf)."""
+    row_of = {t[0]: r for r, t in enumerate(U["talk"])}
+    out = []
+    for r, t in enumerate(U["talk"]):
+        seen = {r}
+        while U["talk"][r][7] and row_of.get(U["talk"][r][7]) is not None and row_of[U["talk"][r][7]] not in seen:
+            r = row_of[U["talk"][r][7]]
+            seen.add(r)
+        out.append(r)
+    return out
+
+
 def unit_groups(U):
-    """Per unit: the work it belongs to as one integer — a talk, a letter, a prose chapter, or for a verse its chapter
-       (the verses around it are on the page the reader has open; they are not "other parts of the corpus")."""
+    """Per unit: the work it belongs to as one integer — a talk (the two files of one recording are one work), a
+       letter, a prose chapter, or for a verse its chapter (the verses around it are on the page the reader has open;
+       they are not "other parts of the corpus")."""
     chapters = {}
     base = [0, len(U["verse"]), len(U["verse"]) + len(U["talk"]), len(U["verse"]) + len(U["talk"]) + len(U["letter"])]
+    canon = talk_canon(U)
     out = []
     for k, (row, _) in zip(U["kind"], U["ref"]):
         if k == 0:
             out.append(chapters.setdefault(verse_chapter(U["verse"][row][0]), len(chapters)))
+        elif k == 1:
+            out.append(base[1] + canon[row])
         else:
             out.append(base[k] + row)
     return out
+
+
+# A talk segment that holds no transcript — "[Audio only. This recording has no written transcript …]", "[Transcript
+# pending.]", an announcement of the recording, a transcript in Devanagari (the rule set T1–T3 reads Latin letters) —
+# has nothing to compare: it gets no neighbours and is nobody's neighbour. What counts is what stands outside the
+# editorial notes ([…] and (…)), the tags (<br>) and the speaker marks.
+_NOTE = re.compile(r"\[[^\]\n]{0,300}\]|\([^)\n]{0,300}\)|<[^>\n]{1,20}>")
+_MARK = re.compile(r"(?m)^[^\n:]{1,40}:(?=\s|$)")
+
+
+def spoken_tokens(text, cap=None):
+    """How many tokens (T1–T3) of a talk segment were actually transcribed: outside notes and speaker marks. With
+       `cap` the count may stop once it has reached it (exact below the cap, at least the cap otherwise)."""
+    t = _MARK.sub(" ", _NOTE.sub(" ", text))
+    if cap is not None and len(t) > 40 * cap:
+        n = len(words(t[:40 * cap]))
+        if n >= cap:
+            return n
+    return len(words(t))
+
+
+def thin_units(U):
+    """Per unit: True for a talk segment with fewer than NB_MIN_SPOKEN transcribed tokens, and for every segment of a
+       talk with fewer than NB_MIN_TALK in all."""
+    n = [spoken_tokens(t, NB_MIN_TALK) if k == 1 else -1 for k, t in zip(U["kind"], U["text"])]
+    per_talk = {}
+    for k, (row, _), c in zip(U["kind"], U["ref"], n):
+        if k == 1:
+            per_talk[row] = per_talk.get(row, 0) + c
+    return [k == 1 and (c < NB_MIN_SPOKEN or per_talk[row] < NB_MIN_TALK) for k, (row, _), c in zip(U["kind"], U["ref"], n)]
 
 
 def cached(path, make):
@@ -308,6 +364,25 @@ def stage3_id():
         return None
 
 
+def lists_id(index=INDEX):
+    """The identity of the generated lists read_units reads (ids, titles, dates, places, the order of the units): the
+       cached units of a work folder belong to one mirror AND one state of these lists."""
+    h = hashlib.sha256()
+    names = ["lectures.json", "letters.json", "books.json"]
+    for sub in ("toc", "ch"):
+        try:
+            names += sorted(os.path.join("verses", sub, f) for f in os.listdir(os.path.join(index, "verses", sub)))
+        except OSError:
+            pass
+    for rel in names:
+        try:
+            with open(os.path.join(index, rel), "rb") as f:
+                h.update(rel.encode() + b"\0" + hashlib.sha256(f.read()).digest())
+        except OSError:
+            h.update(rel.encode() + b"\0missing")
+    return h.hexdigest()[:20]
+
+
 # =====================================================================================================================
 # 3. THE MODEL — every number that shapes the files (written to the manifest as well)
 # =====================================================================================================================
@@ -327,6 +402,17 @@ NB_SAME_WORK = 1           # at most this many neighbours from the unit's own wo
 NB_EXTRA = 2               # besides: the best NB_EXTRA of each other collection (verse / talk / letter / book) …
 NB_EXTRA_MIN = 0.10        # … when at least this close — so that a rail can show other collections
 NB_SHARD_UNITS = 2500      # units per neighbour file (≈ 2500 × 18 × 3 bytes = 135 kB); a work never straddles two files
+NB_MIN_SPOKEN = 16         # a talk segment with fewer transcribed tokens (outside notes, tags and speaker marks) and …
+NB_MIN_TALK = 20           # … every segment of a talk with fewer in all: no neighbours, nobody's neighbour
+                           # (counted 6 Dec 2026: 74 segments have none at all, 9 have 3–15, the next has 30; 36 talks
+                           # have fewer than 20 in all — announcements of a recording, "[Hindi]", transcripts in Devanagari)
+NB_NOT_TARGET = ("letter_digest",)   # letter files of these subtypes are compilations, not one letter: never a neighbour
+RAIL_LIMIT = 8             # passages in the rail of a text (rail/**), chosen as the browser chooses them (engine.ts)
+RAIL_SHARE = 0.6           # another collection is brought in when its best passage reaches this share of the nearest
+RAIL_VERSE_BLOCK = 50      # rail files of verses: one per chapter and block of this many verse numbers
+RAIL_BOOK_SHARDS = 8       # rail files of prose chapters: FNV-1a of the chapter stem modulo this
+LEAD_CHARS = 90            # a book passage carries its first words (to at most this length): where its links land
+MODEL_MIN_COVER = 0.004    # the kept model is reused while the share of tokens it covers stays within this of its own
 NB_DENSE_DF = 1000         # tf-idf products: stems in more units than this go through dense BLAS, the rest sparse
 MAP = dict(n_neighbors=15, min_dist=0.1, seed=42)
 CLUSTERS, CLUSTER_SEED, CLUSTER_TERMS = 100, 0, 6
@@ -370,7 +456,102 @@ def train_w2v(T, threads):
     sents = [[vocab[i] for i in ids[offs[j]:offs[j + 1]].tolist()] for j in range(len(offs) - 1)]
     log("training word vectors on %d tokens (%s, %d threads) …" % (len(ids), W2V, threads))
     m = Word2Vec(sentences=sents, workers=threads, **W2V)
-    return m.wv
+    return Vectors(list(m.wv.index_to_key), m.wv.vectors)
+
+
+class Vectors:
+    """The trained word vectors: what the build needs of them (words in the model's order, one float32 row each)."""
+
+    def __init__(self, words_, vectors):
+        import numpy as np
+        self.index_to_key = list(words_)
+        self.key_to_index = {w: i for i, w in enumerate(self.index_to_key)}
+        self.vectors = np.ascontiguousarray(vectors, dtype="<f4")
+        self.vector_size = int(self.vectors.shape[1])
+
+    def __len__(self):
+        return len(self.index_to_key)
+
+
+# The kept model — scripts/sem/model/ (SEM_MODEL_DIR or --model-dir to use another folder):
+#   w2v.words.txt   one word per line, in the model's order (a–z only)
+#   w2v.f32         little-endian float32, words × dims
+#   w2v.json        dims, words, the parameters, the mirror it was trained on, the share of tokens it covered, SHA-256s
+MODEL_DIR = _loc("SEM_MODEL_DIR", HERE, "model")
+
+
+def save_model(d, kv, meta):
+    os.makedirs(d, exist_ok=True)
+    for name, data in (("w2v.words.txt", ("\n".join(kv.index_to_key) + "\n").encode("ascii")), ("w2v.f32", kv.vectors.tobytes())):
+        tmp = os.path.join(d, name + ".tmp")
+        with open(tmp, "wb") as f:
+            f.write(data)
+        os.replace(tmp, os.path.join(d, name))
+        meta.setdefault("sha256", {})[name] = hashlib.sha256(data).hexdigest()
+    meta.update(words=len(kv), dims=kv.vector_size)
+    tmp = os.path.join(d, "w2v.json.tmp")
+    write_json(tmp, meta, pretty=True)
+    os.replace(tmp, os.path.join(d, "w2v.json"))
+
+
+def load_model(d):
+    """(Vectors, description) of the kept model, or None when there is none or its files do not belong together."""
+    import numpy as np
+    try:
+        meta = read_json(os.path.join(d, "w2v.json"))
+        with open(os.path.join(d, "w2v.words.txt"), "rb") as f:
+            wb = f.read()
+        with open(os.path.join(d, "w2v.f32"), "rb") as f:
+            vb = f.read()
+    except (OSError, ValueError):
+        return None
+    sums = meta.get("sha256") or {}
+    if hashlib.sha256(wb).hexdigest() != sums.get("w2v.words.txt") or hashlib.sha256(vb).hexdigest() != sums.get("w2v.f32"):
+        log("the kept model in %s does not match its description — not used" % d)
+        return None
+    ws = wb.decode("ascii").split("\n")[:-1]
+    dims = int(meta.get("dims") or 0)
+    if not ws or not dims or len(vb) != 4 * dims * len(ws) or len(set(ws)) != len(ws):
+        log("the kept model in %s is damaged — not used" % d)
+        return None
+    return Vectors(ws, np.frombuffer(vb, "<f4").reshape(len(ws), dims)), meta
+
+
+def token_cover(kv, T):
+    """Share of the corpus tokens whose word has a vector."""
+    import numpy as np
+    has = np.fromiter((w in kv.key_to_index for w in T["vocab"]), bool, len(T["vocab"]))
+    return float(T["cnt"][has].sum()) / float(T["cnt"].sum())
+
+
+def get_model(a, T, sid):
+    """The word vectors of this build and their description: the kept ones when they still fit, else trained now."""
+    kept = None if a.retrain else load_model(a.model_dir)
+    if kept:
+        kv, meta = kept
+        cover = token_cover(kv, T)
+        same = {k: meta.get("params", {}).get(k) for k in W2V} == W2V
+        if not same:
+            log("the kept model was trained with other parameters — training anew")
+        elif meta.get("stage3") == sid or cover >= float(meta.get("cover") or 1) - MODEL_MIN_COVER:
+            log("word vectors: kept model (%d words, %d dims, trained %s on mirror %s; covers %.2f%% of the tokens%s)" % (
+                len(kv), kv.vector_size, meta.get("trained"), meta.get("stage3"), 100 * cover,
+                "" if meta.get("stage3") == sid else " of the present mirror %s — reused" % sid))
+            return kv, dict(meta, cover_now=round(cover, 6))
+        else:
+            log("the kept model covers %.2f%% of the tokens (%.2f%% when it was trained) — training anew" % (
+                100 * cover, 100 * float(meta.get("cover") or 1)))
+    t = time.time()
+    kv = train_w2v(T, a.threads)
+    cover = token_cover(kv, T)
+    meta = dict(params=dict(W2V), library="gensim %s" % _version("gensim"), threads=a.threads, stage3=sid,
+                trained=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                tokens=int(len(T["ids"])), cover=round(cover, 6))
+    log("word vectors: trained in %.0fs (%d words; covers %.2f%% of the tokens)" % (time.time() - t, len(kv), 100 * cover))
+    if a.limit is None:
+        save_model(a.model_dir, kv, meta)
+        log("the model is kept in %s" % a.model_dir)
+    return kv, dict(meta, cover_now=round(cover, 6))
 
 
 def stem_table(vocab, cnt):
@@ -766,7 +947,7 @@ def labels(U):
     for row, (tid, col, title, d, dp, loc, cat, dup) in enumerate(U["talk"]):
         s = segs.get(row, [])
         talk.append([tid, col, title, d or dp, loc, cat, len(s) if s == list(range(1, len(s) + 1)) else s, dup])
-    letter = [[lid, to, d or dp, loc] for lid, to, d, dp, loc in U["letter"]]
+    letter = [[l[0], l[1], l[2] or l[3], l[4]] for l in U["letter"]]
     chunks = {}
     for k, (row, part) in zip(U["kind"], U["ref"]):
         if k == 3:
@@ -777,6 +958,193 @@ def labels(U):
         book.append([stem, code, ctitle, n, chunks.get(row, [])])
     return dict(format=FORMAT, verse=dict(ids=verse_ids, end=verse_end), talk=talk, letter=letter,
                 book=dict(titles=titles, rows=book))
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# rail/** — for every work its passages from other works, with their names: what "Close in meaning" shows on a reading
+# page, in one small file. Pure Python on the content of labels.json, the neighbour rows and leads.json, so that
+# validate_sem.py builds every rail again from the files on disk and compares.
+#
+#   rail/v/<chapter>-<block>.json   verses: chapter as in verse_chapter(), block = (verse number − 1) div RAIL_VERSE_BLOCK
+#   rail/t/<yymm>.json              talks: the first four characters of the talk id
+#   rail/l/<yyyymm>.json            letters: the first six characters of the second part of the id (LTR_19680612_… → 196806)
+#   rail/b/<n>.json                 prose chapters: FNV-1a (32 bit) of the file stem modulo RAIL_BOOK_SHARDS
+#
+#   { "format": 1,
+#     "u":  [ passage, … ]          each passage once per file:
+#             [0, unit, verse id (, last verse number of a range)]
+#             [1, unit, talk id, collection, segment, segments of the talk, title, date | null, place | null, category]
+#             [2, unit, letter id, recipient, date | null, place | null]
+#             [3, unit, chapter stem, book code, chapter title, passage number (from 0), passages of the chapter, first words]
+#     "bt": { book code: book title }                  (only when a passage of a book is in the file)
+#     "r":  { work id: [n, score, n, score, …] } }     n = index into "u"; score = cosine × 255; nearest first
+#
+# A work without neighbours (a talk that holds no transcript) has no entry; a file without entries is not written.
+# ---------------------------------------------------------------------------------------------------------------------
+def label_units(L):
+    """[(kind, row, part)] in unit order, decoded from labels.json (twin: buildUnits in src/features/sem/core.ts);
+       part = the segment number of a talk, the passage number (from 0) of a prose chapter."""
+    out = [(0, i, 0) for i in range(len(L["verse"]["ids"]))]
+    for row, t in enumerate(L["talk"]):
+        segs = t[6] if isinstance(t[6], list) else list(range(1, t[6] + 1))
+        out.extend((1, row, s) for s in segs)
+    out.extend((2, i, 0) for i in range(len(L["letter"])))
+    for row, b in enumerate(L["book"]["rows"]):
+        out.extend((3, row, j) for j in range(len(b[4]) // 2))
+    return out
+
+
+def label_canon(L):
+    """Per talk row of labels.json: the row of the recording's first file (itself unless it is a second file)."""
+    row_of = {t[0]: r for r, t in enumerate(L["talk"])}
+    out = []
+    for r in range(len(L["talk"])):
+        seen = {r}
+        while True:
+            n = row_of.get(L["talk"][r][7]) if L["talk"][r][7] else None
+            if n is None or n in seen:
+                break
+            seen.add(n)
+            r = n
+        out.append(r)
+    return out
+
+
+def label_works(L, units):
+    """Per unit the name of its work (twin: workKey in src/features/sem/core.ts): "v:" + the verse's chapter,
+       "t:" + the talk id (of the recording's first file), "l:" + the letter id, "b:" + the chapter stem."""
+    talk = ["t:" + L["talk"][c][0] for c in label_canon(L)]
+    out = []
+    for k, row, _ in units:
+        if k == 0:
+            out.append("v:" + verse_chapter(L["verse"]["ids"][row]))
+        elif k == 1:
+            out.append(talk[row])
+        elif k == 2:
+            out.append("l:" + L["letter"][row][0])
+        else:
+            out.append("b:" + L["book"]["rows"][row][0])
+    return out
+
+
+def rail_pick(us, nb_of, wkey, kind_of, limit=None):
+    """What a reading page shows for the units `us` of one work: [(unit, score 0–255)], nearest first. Twin of
+       neighboursOfUnits in src/features/sem/engine.ts: the best passage of every other work; the nearest limit − 3 of
+       them; then one of each collection that is not among them and whose best reaches RAIL_SHARE of the nearest; then
+       filled up to the limit. nb_of(unit) = its neighbours [(unit, score)] in the order of the neighbour file."""
+    limit = limit or RAIL_LIMIT
+    own = {wkey[i] for i in us}
+    best = {}
+    for u in us:
+        for j, s in nb_of(u):
+            w = wkey[j]
+            if w in own:
+                continue
+            b = best.get(w)
+            if b is None or s > b[1]:
+                best[w] = (j, s)
+    allv = sorted(best.values(), key=lambda x: (-x[1], x[0]))
+    if not allv:
+        return []
+    top = allv[0][1]
+    pick = allv[:max(1, limit - 3)]
+    for k in range(len(KINDS)):
+        if len(pick) >= limit or any(kind_of[x[0]] == k for x in pick):
+            continue
+        c = next((x for x in allv if kind_of[x[0]] == k and x[1] / 255 >= RAIL_SHARE * (top / 255)), None)
+        if c:
+            pick.append(c)
+    for x in allv:
+        if len(pick) >= limit:
+            break
+        if x not in pick:
+            pick.append(x)
+    return sorted(pick, key=lambda x: (-x[1], x[0]))
+
+
+def fnv1a(s):
+    """FNV-1a, 32 bit, over the UTF-8 bytes."""
+    h = 0x811C9DC5
+    for b in s.encode("utf-8"):
+        h = ((h ^ b) * 0x01000193) & 0xFFFFFFFF
+    return h
+
+
+_NAME_UNSAFE = re.compile(r"[^A-Za-z0-9_]")
+_DIGITS = re.compile(r"[0-9]+")
+
+
+def rail_file(kind, wid):
+    """The rail file of a work (without "rail/" and ".json"), from its kind and id alone — twin: railFile in engine.ts."""
+    def safe(x):
+        return _NAME_UNSAFE.sub("_", x)
+    if kind == 0:
+        last = wid.split("_")[-1]
+        n = int(last) if _DIGITS.fullmatch(last) else 0
+        return "v/%s-%d" % (safe(verse_chapter(wid)), max(n - 1, 0) // RAIL_VERSE_BLOCK)
+    if kind == 1:
+        return "t/" + safe(wid[:4])
+    if kind == 2:
+        p = wid.split("_")
+        return "l/" + safe((p[1] if len(p) > 1 else wid)[:6])
+    return "b/%d" % (fnv1a(wid) % RAIL_BOOK_SHARDS)
+
+
+def rail_label(L, units, j, leads, book0):
+    k, row, part = units[j]
+    if k == 0:
+        end = L["verse"]["end"].get(str(row))
+        return [0, j, L["verse"]["ids"][row]] + ([end] if end else [])
+    if k == 1:
+        t = L["talk"][row]
+        return [1, j, t[0], t[1], part, len(t[6]) if isinstance(t[6], list) else t[6], t[2], t[3], t[4], t[5]]
+    if k == 2:
+        l = L["letter"][row]
+        return [2, j, l[0], l[1], l[2], l[3]]
+    b = L["book"]["rows"][row]
+    return [3, j, b[0], b[1], b[2], part, len(b[4]) // 2, leads[j - book0]]
+
+
+def rails(L, units, nb_of, leads):
+    """{file name: content} of every rail file (see the head of this section)."""
+    wkey = label_works(L, units)
+    kind_of = [k for k, _, _ in units]
+    book0 = next((i for i, k in enumerate(kind_of) if k == 3), len(units))
+    ids = (L["verse"]["ids"], [t[0] for t in L["talk"]], [l[0] for l in L["letter"]], [b[0] for b in L["book"]["rows"]])
+    files, slot = {}, {}
+    i, n_units = 0, len(units)
+    while i < n_units:
+        k, row = units[i][0], units[i][1]
+        e = i + 1
+        while e < n_units and units[e][0] == k and units[e][1] == row:
+            e += 1
+        pick = rail_pick(range(i, e), nb_of, wkey, kind_of)
+        if pick:
+            name = rail_file(k, ids[k][row])
+            f = files.setdefault(name, dict(format=FORMAT, u=[], r={}))
+            sl = slot.setdefault(name, {})
+            flat = []
+            for j, sc_ in pick:
+                if j not in sl:
+                    sl[j] = len(f["u"])
+                    lab = rail_label(L, units, j, leads, book0)
+                    f["u"].append(lab)
+                    if lab[0] == 3:
+                        f.setdefault("bt", {})[lab[3]] = L["book"]["titles"][lab[3]]
+                flat += [sl[j], sc_]
+            f["r"][ids[k][row]] = flat
+        i = e
+    return files
+
+
+def lead_of(text):
+    """The first words of a passage on one line, at most LEAD_CHARS characters: what a link to it carries, so that the
+       reading page can find the place (the prose reader has no anchors inside a chapter)."""
+    t = " ".join(text.split())
+    if len(t) <= LEAD_CHARS:
+        return t
+    cut = t.rfind(" ", 0, LEAD_CHARS + 1)
+    return t[:cut if cut >= LEAD_CHARS // 2 else LEAD_CHARS]
 
 
 def year_of(d):
@@ -818,9 +1186,9 @@ def build(a):
     os.makedirs(work, exist_ok=True)
     sid = stage3_id()
     stamp = os.path.join(work, "stage3.txt")
-    tag = "%s limit=%s" % (sid, a.limit)
+    tag = "%s limit=%s lists=%s units=2" % (sid, a.limit, lists_id())
     if os.path.isfile(stamp) and open(stamp).read().strip() != tag:
-        log("the mirror changed since the work folder was filled — starting it afresh")
+        log("the mirror or the lists changed since the work folder was filled — starting it afresh")
         for f in os.listdir(work):
             p = os.path.join(work, f)
             if os.path.isfile(p):
@@ -836,16 +1204,7 @@ def build(a):
     vocab, cnt = T["vocab"], T["cnt"]
     log("tokens: %d, distinct words %d" % (len(T["ids"]), len(vocab)))
 
-    kv_path = os.path.join(work, "w2v.kv")
-    from gensim.models import KeyedVectors
-    if os.path.isfile(kv_path):
-        kv = KeyedVectors.load(kv_path)
-        log("word vectors: cached (%d words, %d dims)" % (len(kv), kv.vector_size))
-    else:
-        t = time.time()
-        kv = train_w2v(T, a.threads)
-        kv.save(kv_path)
-        log("word vectors: trained in %.0fs (%d words)" % (time.time() - t, len(kv)))
+    kv, kept = get_model(a, T, sid)
 
     stems, w2s = stem_table(vocab, cnt)
     C, CS = count_matrices(T, w2s, len(stems))
@@ -904,10 +1263,17 @@ def build(a):
 
     # ---- neighbours
     Xt, nonempty = tfidf(CS, df, dropped)
-    ok = valid & ~dup & nonempty
+    thin = np.array(thin_units(U), bool)
+    apart = {row for row, l in enumerate(U["letter"]) if l[5] in NB_NOT_TARGET}
+    digest = np.array([k == 2 and row in apart for k, (row, _) in zip(U["kind"], U["ref"])], bool)
+    ok = valid & ~dup & nonempty & ~thin & ~digest
+    log("talk segments that hold no transcript (no neighbours, nobody's neighbour): %d in %d talks; letter files that "
+        "are compilations (never a neighbour): %d" % (thin.sum(), len({U["ref"][i][0] for i in np.flatnonzero(thin)}), digest.sum()))
     group = unit_groups(U)
     t = time.time()
     nb, sc, knn_i, knn_d, twins = neighbours(Xt, ok, group, U["kind"])
+    nb[thin] = 65535
+    sc[thin] = 0
     log("neighbours: %.0fs; %d candidates skipped as the same text elsewhere; units with fewer than %d: %d" % (
         time.time() - t, twins, NB_K, int((nb[ok][:, :NB_K] == 65535).any(1).sum())))
     shards = nb_shards(group, N)
@@ -944,11 +1310,29 @@ def build(a):
     with open(os.path.join(tmp, "umeta.bin"), "wb") as f:
         f.write(year.tobytes())
         f.write(flags.tobytes())
-    write_json(os.path.join(tmp, "labels.json"), labels(U))
+    L = labels(U)
+    write_json(os.path.join(tmp, "labels.json"), L)
+
+    # ---- leads.json and rail/**
+    leads = [lead_of(t) for k, t in zip(U["kind"], U["text"]) if k == 3]
+    write_json(os.path.join(tmp, "leads.json"), dict(format=FORMAT, first=int(np.flatnonzero(kinds == 3)[0]) if leads else N, lead=leads))
+    units = label_units(L)
+    if len(units) != N or any(u[0] != k for u, k in zip(units, U["kind"])):
+        raise SystemExit("[sem] labels.json does not describe the units in their order")
+    nbl, scl = nb.tolist(), sc.tolist()
+    R = rails(L, units, lambda i: [(j, s) for j, s in zip(nbl[i], scl[i]) if j != 65535], leads)
+    for name, obj in R.items():
+        p = os.path.join(tmp, "rail", name + ".json")
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        write_json(p, obj)
+    rail_works = sum(len(f["r"]) for f in R.values())
+    log("rail: %d works in %d files (%d passages named, %d shown)" % (
+        rail_works, len(R), sum(len(f["u"]) for f in R.values()), sum(len(r) // 2 for f in R.values() for r in f["r"].values())))
 
     # ---- manifest (without eval and files), evaluation, then the final manifest
     counts = dict(units=N, **{k: int((kinds == i).sum()) for i, k in enumerate(KINDS)},
                   with_vector=int(valid.sum()), duplicate_talk_units=int(dup.sum()), neighbour_sources=int(ok.sum()),
+                  thin_units=int(thin.sum()), not_target_units=int(digest.sum()), rail_works=rail_works, rail_files=len(R),
                   on_map=int(len(idx)), words=len(vocab), stems=len(stems), dropped_stems=int(dropped.sum()),
                   dense_words=len(dense_rows), postings=int(sum(Q.indptr[j + 1] - Q.indptr[j] for j in range(Q.shape[1]) if not dropped[j])),
                   tokens=int(len(T["ids"])))
@@ -967,7 +1351,9 @@ def build(a):
                          impacts="uint8 per stem (impact × scale)",
                          shards=POST_SHARDS),
             dense=dict(kind="SIF-weighted mean of skip-gram word vectors, common direction removed",
-                       word2vec=dict(W2V, library="gensim %s" % _version("gensim"), trained_words=len(kv)),
+                       word2vec=dict(W2V, library=kept.get("library"), trained_words=len(kv), trained=kept.get("trained"),
+                                     trained_on=kept.get("stage3"), token_cover=kept.get("cover_now"),
+                                     sha256=(kept.get("sha256") or {}).get("w2v.f32")),
                        sif_a=SIF_A, pcs_removed=NPC, min_tokens=MIN_TOKENS, word_bits=8, unit_bits=UNIT_BITS,
                        dense_words=len(dense_rows)),
             fusion=dict(lexical=FUSE_LEX, dense=round(1 - FUSE_LEX, 3),
@@ -977,8 +1363,14 @@ def build(a):
                             extra=NB_EXTRA, extra_min=NB_EXTRA_MIN, width=NB_K + NB_EXTRA * (len(KINDS) - 1),
                             layout="per unit: k nearest, then extra per other collection in the order verse, talk, "
                                    "letter, book (own collection skipped); u16 indices (65535 = none), then u8 scores",
-                            work="a talk, a letter, a prose chapter; for a verse its chapter",
+                            work="a talk (the two files of one recording are one work), a letter, a prose chapter; "
+                                 "for a verse its chapter",
                             candidates=NB_CAND, twin=NB_TWIN, same_work=NB_SAME_WORK, score="uint8 = cosine × 255",
+                            min_spoken=NB_MIN_SPOKEN, min_talk=NB_MIN_TALK, not_target=list(NB_NOT_TARGET),
+                            apart="a talk segment with fewer than min_spoken transcribed tokens (outside [notes], "
+                                  "(notes) and speaker marks), and every segment of a talk with fewer than min_talk in "
+                                  "all, has no neighbours and is nobody's neighbour; letter files whose source_subtype "
+                                  "is in not_target are nobody's neighbour",
                             shards=[[lo, hi] for lo, hi in shards]),
             map=dict(kind="UMAP (umap-learn %s) on the 15-nearest tf-idf graph" % _version("umap"), **MAP,
                      scale="both axes × the same factor, 0…65534; 65535 = not on the map"),
@@ -1003,6 +1395,20 @@ def build(a):
             rel = os.path.relpath(p, tmp).replace(os.sep, "/")
             if rel != "manifest.json":
                 files[rel] = dict(bytes=os.path.getsize(p), sha256=sha256_file(p))
+    # the rail files are many and small: the manifest carries their number, their weight and one checksum over all
+    rf = sorted(r for r in files if r.startswith("rail/"))
+    man["rail"] = dict(
+        limit=RAIL_LIMIT, share=RAIL_SHARE, verse_block=RAIL_VERSE_BLOCK, book_shards=RAIL_BOOK_SHARDS,
+        works=rail_works, files=len(rf), bytes=sum(files[r]["bytes"] for r in rf),
+        largest=max([files[r]["bytes"] for r in rf] or [0]),
+        sha256=hashlib.sha256("".join("%s %s\n" % (r, files[r]["sha256"]) for r in rf).encode()).hexdigest(),
+        layout="rail/v/<chapter>-<(verse number − 1) div verse_block>.json · rail/t/<first 4 characters of the talk id>.json · "
+               "rail/l/<first 6 characters of the second part of the letter id>.json · rail/b/<FNV-1a of the chapter stem "
+               "mod book_shards>.json; characters other than A–Z a–z 0–9 _ become _; sha256 = SHA-256 of the lines "
+               "'<path> <SHA-256 of the file>\\n' in path order")
+    rail_total = sum(files[r]["bytes"] for r in rf)
+    for r in rf:
+        del files[r]
     man["files"] = dict(sorted(files.items()))
     fq = [f for f in FIRST_QUERY if f != "manifest.json"]
     post = sorted(psizes)
@@ -1030,7 +1436,8 @@ def build(a):
         shutil.rmtree(old)
     else:
         os.replace(tmp, out)
-    log("written: %s (%d files, %.1f MB)" % (out, len(files) + 1, sum(f["bytes"] for f in files.values()) / 1e6))
+    log("written: %s (%d files and %d rail files, %.1f MB)" % (
+        out, len(files) + 1, len(rf), (sum(f["bytes"] for f in files.values()) + rail_total) / 1e6))
 
 
 def _version(mod):
@@ -1049,6 +1456,8 @@ def main():
     ap.add_argument("--threads", type=int, default=3)
     ap.add_argument("--limit", type=int, default=None, help="sample build: at most this many items per list/chapter")
     ap.add_argument("--no-eval", action="store_true")
+    ap.add_argument("--retrain", action="store_true", help="train the word vectors anew and replace the kept model")
+    ap.add_argument("--model-dir", default=MODEL_DIR, help="where the kept model lives (default: scripts/sem/model, or $SEM_MODEL_DIR)")
     a = ap.parse_args()
     miss = missing_deps()
     if miss:

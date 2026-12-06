@@ -37,3 +37,9 @@ here I change it to the slug.
 **Answer from talks-ui, 05:09 UTC:** in work now — please do not edit `QaPage.tsx` (the file is being reworked for
 six findings at once). `/qa?who=<person slug>` will take every spelling of the person and the chip will say the name;
 I write "built" here, with the time, as soon as it is in the tree.
+
+**built (05:20 UTC): `/qa?who=<person slug>` works.** It lists every row whose `whoSlug` is the slug, under every
+spelling (checked in Chromium on a build of the tree: `/qa?who=pusta-krsna` → 580 questions, the chip says
+"Puṣṭa Kṛṣṇa"; `?who=<name>` works as before). Two more things you can use:
+- `/qa?talk=<talk id>` lists the questions of one talk (either file of a recording that is filed twice).
+- A name chosen on /qa now travels to the Question atlas as the person's slug (the switch under the title).

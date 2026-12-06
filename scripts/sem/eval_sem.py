@@ -441,11 +441,13 @@ def evaluate(d, U, work, C=None, log=log):
 # the comparison that chose the ranking (float vectors; the work folder of a build)
 # --------------------------------------------------------------------------------------------------------------------
 def candidates(work):
-    from gensim.models import KeyedVectors
     from scipy import sparse
     U, tests, pairs, para = load(work)
     T = B.cached(os.path.join(work, "tokens.pkl"), lambda: B.tokenize_all(U))
-    kv = KeyedVectors.load(os.path.join(work, "w2v.kv"))
+    kept = B.load_model(B.MODEL_DIR)                       # the word vectors the build uses (scripts/sem/model)
+    if not kept:
+        raise SystemExit("no kept model in %s — run build_sem.py first" % B.MODEL_DIR)
+    kv = kept[0]
     stems, w2s = B.stem_table(T["vocab"], T["cnt"])
     C, CS = B.count_matrices(T, w2s, len(stems))
     windex = {w: i for i, w in enumerate(T["vocab"])}

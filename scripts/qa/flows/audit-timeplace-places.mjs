@@ -1,0 +1,310 @@
+/* The audit build, package timeplace-places — globe, places, place pages and the small map (tracker rows 3.3, 3.4).
+ * Each flow keeps one finding of the review of 6 December 2026 from coming back; the finding is named in its title.
+ * Every place, number and date is taken from public/index, never written here. */
+import { FlowError, SkipFlow, fold, heading, here, mainText, nf, num, sleep, until } from "./lib.mjs";
+
+const PLACES = "src/features/timeplace/PlacesPage.tsx", PLACE = "src/features/timeplace/PlacePage.tsx", GLOBE = "src/features/timeplace/GlobePage.tsx",
+  GLOBE3D = "src/features/timeplace/Globe3D.tsx", MAP = "src/features/timeplace/MiniMap.tsx";
+/** The day the stays end on (src/features/timeplace/shared.tsx, LAST_DAY). */
+const LAST_DAY = "1977-11-14";
+
+/** The places of the index with what the pages count for them: recordings (a second file of a recording is not counted), letters, stays. */
+function world(t) {
+  const P = t.index("public/index/places.json"), L = t.index("public/index/lectures.json"), T = t.index("public/index/letters.json"), J = t.index("public/index/journey.json");
+  if (!P || !L || !T || !J) throw new SkipFlow("the place, talk, letter or journey index is missing");
+  const talks = new Map(), files = new Map(), letters = new Map(), stays = new Map();
+  for (const l of L) { if (!l.place) continue; files.set(l.place, (files.get(l.place) ?? 0) + 1); if (!l.dupOf) talks.set(l.place, (talks.get(l.place) ?? 0) + 1); }
+  for (const l of T) if (l.place) letters.set(l.place, (letters.get(l.place) ?? 0) + 1);
+  for (const s of J) if (s.from <= LAST_DAY) stays.set(s.place, (stays.get(s.place) ?? 0) + 1);
+  const rows = P.map((p) => ({ ...p, talks: talks.get(p.slug) ?? 0, files: files.get(p.slug) ?? 0, mail: letters.get(p.slug) ?? 0, stays: stays.get(p.slug) ?? 0 }))
+    .map((p) => ({ ...p, both: p.talks + p.mail })).sort((a, b) => b.both - a.both || a.slug.localeCompare(b.slug));
+  return { rows, journey: J.filter((s) => s.from <= LAST_DAY) };
+}
+/** Angle in degrees between two points of the globe. */
+const apart = (a, b) => { const r = Math.PI / 180; return Math.acos(Math.max(-1, Math.min(1, Math.sin(a.lat * r) * Math.sin(b.lat * r) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.cos((a.lng - b.lng) * r)))) / r; };
+/** The Talks or Letters tile of a place page: [number, the line under it]. */
+async function tile(page, label) {
+  const el = page.locator("main .card").filter({ has: page.locator(".label", { hasText: new RegExp(`^${label}$`, "i") }) }).first();
+  await el.waitFor({ timeout: 20_000 });
+  const lines = (await el.innerText()).split("\n").map((s) => s.trim()).filter(Boolean);
+  return [num(lines[1]), lines.slice(2).join(" ")];
+}
+const stage3d = 'main [role="img"][aria-label^="Interactive globe"]';
+/** Is the 3D globe drawn in this browser? (Without WebGL the page shows its flat map and no switch.) */
+async function has3d(page) {
+  if (!(await page.getByRole("group", { name: "Map style" }).count())) return false;
+  try { await page.locator(`${stage3d} canvas`).first().waitFor({ timeout: 12_000 }); return true; } catch { return false; }
+}
+/** Tab from the page heading until the focus is on a circle of a map; returns the number of presses, or -1. */
+async function tabIntoMap(page, max = 30) {
+  await page.evaluate(() => { const h = document.querySelector("main h1"); h.setAttribute("tabindex", "-1"); h.focus(); });
+  for (let i = 1; i <= max; i++) { await page.keyboard.press("Tab"); if (await page.evaluate(() => !!document.activeElement?.closest("main svg") && document.activeElement.hasAttribute("data-k"))) return i; }
+  return -1;
+}
+const focused = (page) => page.evaluate(() => { const a = document.activeElement; return a && a !== document.body ? { name: a.getAttribute("aria-label") ?? (a.textContent ?? "").trim().slice(0, 60), inMap: !!a.closest("main svg") && a.hasAttribute("data-k"), role: a.getAttribute("role"), pressed: a.getAttribute("aria-pressed") } : null; });
+
+export default [
+  {
+    id: "audit-globe-place", rows: ["3.3"], title: "A10b-32 — “On the globe” on a place page: the globe opens on that place, not on the far side",
+    async run(t) {
+      const { page } = t; const { rows } = world(t);
+      // the largest place that the globe's first view (India) does not show
+      const p = rows.find((x) => x.lat != null && x.lng != null && apart(x, { lat: 22, lng: 58 }) > 100);
+      if (!p) throw new SkipFlow("no place on the far side of the globe's first view");
+      await t.go(`/places/${p.slug}`, { wait: 'main a[href^="/globe?place="]' });
+      t.step("On the globe");
+      await page.locator(`main a[href="/globe?place=${p.slug}"]`).click();
+      await page.waitForURL(new RegExp(`/globe\\?(.*&)?place=${p.slug}`));
+      await heading(page, "Globe", "the globe page");
+      const panel = page.locator("main aside h2").first();
+      await until(async () => (await panel.innerText().catch(() => "")).trim() === p.name, `the panel of ${p.name} beside the globe`, { timeout: 20_000 });
+      if (!(await has3d(page))) {
+        // the flat map shows the whole world: the place is selected, there is nothing to turn
+        const circle = page.locator(`main svg [role="button"][aria-pressed="true"]`);
+        await circle.first().waitFor({ timeout: 15_000 });
+        t.expect(((await circle.first().getAttribute("aria-label")) ?? "").startsWith(`${p.name}:`), `the circle of ${p.name} selected on the flat map`, await circle.first().getAttribute("aria-label"), GLOBE);
+        t.warn("this browser has no WebGL: the flat map was checked, the turn of the 3D globe was not");
+        return;
+      }
+      // the name of the selected place stands on the visible side, near the middle of the stage
+      const where = () => page.evaluate(({ sel, name }) => {
+        const stage = document.querySelector(sel); if (!stage) return null;
+        const r = stage.getBoundingClientRect();
+        for (const el of stage.querySelectorAll("span")) {
+          if (el.textContent !== name) continue;
+          const b = el.getBoundingClientRect(); if (!b.width) continue;
+          return { dx: Math.round(b.left - (r.left + r.width / 2)), dy: Math.round(b.top + b.height / 2 - (r.top + r.height / 2)) };
+        }
+        return null;
+      }, { sel: stage3d, name: p.name });
+      const at = await until(async () => { const w = await where(); return w && Math.abs(w.dx) < 90 && Math.abs(w.dy) < 70 ? w : null; }, `the name “${p.name}” in the middle of the globe`, { timeout: 20_000, every: 250 })
+        .catch(async (e) => { throw new FlowError(e.message, { expected: `the globe turned to ${p.name}: its name within 90 px of the middle of the stage`, actual: JSON.stringify(await where()) ?? "the name is not on the visible side", file: `${GLOBE} / ${GLOBE3D}` }); });
+      t.metric("label off centre (px)", `${at.dx}, ${at.dy}`);
+    },
+  },
+  {
+    id: "audit-globe-counts", rows: ["3.3"], title: "A3b-10 — the globe: “places on the journey” and “more with records, no stay” add up to “All N places”",
+    async run(t) {
+      const { page } = t; const { rows } = world(t);
+      const withStay = rows.filter((p) => p.stays > 0 && p.lat != null).length, without = rows.filter((p) => !p.stays && p.both > 0 && p.lat != null).length;
+      await t.go("/globe", { wait: "main aside ol li" });
+      const dl = page.locator("main dl").first();
+      const read = async () => (await dl.innerText()).replace(/\s+/g, " ");
+      const text = await until(async () => { const s = await read(); return /places? on the journey/.test(s) ? s : null; }, "the counter “N places on the journey”");
+      const on = num(text.match(/([\d,]+) places? on the journey/)?.[1]), off = num(text.match(/([\d,]+) more with records, no stay/)?.[1] ?? "0");
+      t.expect(on === withStay, `${nf(withStay)} places on the journey (places with a stay, journey.json)`, text, GLOBE);
+      t.expect(off === without, `“${nf(without)} more with records, no stay” beside it`, text, GLOBE);
+      const all = num(await page.locator('main aside a[href="/places"]').innerText());
+      t.expect(on + off === all, `the two numbers to add up to “All ${nf(all)} places”`, `${on} + ${off}`, GLOBE);
+      if (without) t.expect(/faint/.test(await mainText(page)), "a note that says why some places are faint", "no such note", GLOBE);
+    },
+  },
+  {
+    id: "audit-place-map-count", rows: ["3.4"], title: "A3b-13 — a place page: the number on the map is the sum of the Talks and Letters tiles",
+    async run(t) {
+      const { page } = t; const { rows } = world(t);
+      // the place where files and recordings differ most: there the old label was furthest off
+      const p = [...rows].filter((x) => x.lat != null).sort((a, b) => (b.files - b.talks) - (a.files - a.talks) || b.both - a.both)[0];
+      if (!p) throw new SkipFlow("no place on the map");
+      await t.go(`/places/${p.slug}`, { wait: 'main [role="tablist"]' });
+      const [nT] = await tile(page, "Talks"), [nL] = await tile(page, "Letters");
+      t.expect(nT === p.talks && nL === p.mail, `${nf(p.talks)} talks (recordings) and ${nf(p.mail)} letters in the tiles of ${p.name}`, `${nT} and ${nL}`, PLACE);
+      const own = page.locator(`main svg[aria-label^="Globe view centred on"] [aria-label^="${p.name}:"]`).first();
+      await own.waitFor({ state: "attached", timeout: 20_000 });
+      const label = await own.getAttribute("aria-label");
+      t.expect(num(label.slice(p.name.length + 1)) === nT + nL, `the circle of ${p.name} to say ${nf(nT + nL)} (${nf(nT)} + ${nf(nL)})`, label, PLACE);
+    },
+  },
+  {
+    id: "audit-places-address", rows: ["3.4"], title: "A3b-14 — /places: filter, sort and grouping are in the address and survive Back and a reload",
+    async run(t) {
+      const { page } = t; const { rows } = world(t);
+      const byCountry = new Map(); for (const p of rows) if (p.country) byCountry.set(p.country, (byCountry.get(p.country) ?? 0) + 1);
+      const [country] = [...byCountry].filter(([, n]) => n >= 3).sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]))[0] ?? [];
+      if (!country) throw new SkipFlow("no country with three places");
+      const table = page.locator('main [role="table"][aria-label="Places"]');
+      const names = () => table.locator('[role="row"] a[href^="/places/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+      await t.go("/places", { wait: 'main [role="table"][aria-label="Places"]' });
+      const all = (await names()).length;
+      t.step(`filter by “${country}”`);
+      await page.getByLabel("Filter places").fill(country);
+      await until(async () => (await names()).length < all, "the list to narrow");
+      t.step("sort by Letters");
+      await table.locator('[role="columnheader"] button', { hasText: "Letters" }).click();
+      await until(() => /[?&]sort=letters/.test(page.url()) && new URL(page.url()).searchParams.get("q") === country, "the filter and the sort in the address", { timeout: 5000 });
+      const before = await names(); const url = here(page);
+      t.expect(before.length >= 3, `the places of ${country} listed`, before.length, PLACES);
+      const first = rows.find((p) => `/places/${p.slug}` === before[0]);
+      t.step("open the first place, then Back");
+      await table.locator(`a[href="${before[0]}"]`).click();
+      await heading(page, (s) => s === first.name, `the page of ${first.name}`);
+      await page.goBack();
+      await heading(page, (s) => s === "Places", "the places page again");
+      await table.waitFor({ timeout: 15_000 });
+      await until(async () => JSON.stringify(await names()) === JSON.stringify(before), "the same places in the same order after Back", { timeout: 8000 })
+        .catch(async (e) => { throw new FlowError(e.message, { expected: `after Back: ${url} with the field “${country}” and the same ${before.length} rows`, actual: `${here(page)}, field “${await page.getByLabel("Filter places").inputValue()}”, ${(await names()).length} rows`, file: PLACES }); });
+      t.expect((await page.getByLabel("Filter places").inputValue()) === country, `the field still holding “${country}”`, await page.getByLabel("Filter places").inputValue(), PLACES);
+      t.step("By country, then reload");
+      await page.getByRole("button", { name: /By country/ }).click();
+      await until(() => /[?&]by=country/.test(page.url()), "?by=country in the address", { timeout: 5000 });
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await table.waitFor({ timeout: 20_000 });
+      await until(async () => (await table.locator("[data-country]").count()) >= 1 && (await names()).length === before.length, "the grouped, filtered list after the reload", { timeout: 10_000 });
+      t.expect((await page.getByRole("button", { name: /By country/ }).getAttribute("aria-pressed")) === "true", "“By country” still on after the reload", "off", PLACES);
+    },
+  },
+  {
+    id: "audit-place-address", rows: ["3.4"], title: "A3b-14 / A3b-30 — a place page: the Letters tab and the stay that is told are in the address; a stay tells its records",
+    async run(t) {
+      const { page } = t; const { rows, journey } = world(t);
+      const p = rows.find((x) => x.talks > 0 && x.mail > 0 && x.stays >= 3);
+      if (!p) throw new SkipFlow("no place with talks, letters and three stays");
+      await t.go(`/places/${p.slug}`, { wait: 'main [role="tablist"]' });
+      const tabs = page.getByRole("tablist", { name: "Talks or letters" });
+      t.step("the Letters tab");
+      await tabs.getByRole("tab", { name: /^Letters/ }).click();
+      await until(() => new URL(page.url()).searchParams.get("tab") === "letters", "?tab=letters in the address", { timeout: 5000 });
+      t.step("the second stay");
+      const cards = page.locator('section[aria-labelledby="place-stays"] ul > li > button[aria-expanded]');
+      const card = cards.nth(1); const cardText = (await card.innerText()).replace(/\s+/g, " ");
+      await card.click();
+      const mine = journey.filter((s) => s.place === p.slug);
+      await until(() => new URL(page.url()).searchParams.get("stay") === mine[1].from, `?stay=${mine[1].from} in the address`, { timeout: 5000 });
+      const panel = page.locator("#place-stay");
+      await panel.waitFor({ timeout: 10_000 });
+      t.expect((await card.getAttribute("aria-expanded")) === "true", "the stay's button marked as open", await card.getAttribute("aria-expanded"), PLACE);
+      const title = (await page.locator("#place-stay-title").innerText()).trim();
+      t.expect(cardText.startsWith(title), `the panel to tell the stay of its button (“${cardText}”)`, title, PLACE);
+      const said = (await panel.innerText()).replace(/\s+/g, " ");
+      for (const part of cardText.match(/[\d,]+ (?:talks?|letters?)/g) ?? []) t.expect(said.includes(part), `“${part}” in the panel, as on the button`, said.slice(0, 200), PLACE);
+      t.expect(/came from/i.test(said) && /went on to/i.test(said), "“Came from” and “Went on to” in the panel", said.slice(0, 200), PLACE);
+      const records = await panel.locator('a[href^="/lectures/"], a[href^="/letters/"]').count();
+      t.expect(records > 0, "the talks and letters of the stay listed in the panel", records, PLACE);
+      t.step("reload");
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await tabs.waitFor({ timeout: 20_000 });
+      await until(async () => /^Letters/.test((await tabs.locator('[role="tab"][aria-selected="true"]').innerText()).trim()), "the Letters tab still selected after the reload");
+      await panel.waitFor({ timeout: 10_000 });
+      t.expect((await page.locator("#place-stay-title").innerText()).trim() === title, `the stay “${title}” still open after the reload`, await page.locator("#place-stay-title").innerText(), PLACE);
+      t.step("went on to: the next stay, on the page of its place");
+      const next = panel.locator('dl a[href^="/places/"]').nth(1);
+      if (await next.count()) {
+        const href = await next.getAttribute("href");
+        await next.click();
+        await until(() => here(page) === href, `the address ${href}`, { timeout: 8000 });
+        await page.locator("#place-stay").waitFor({ timeout: 15_000 });
+        await until(async () => page.evaluate(() => { const r = document.querySelector("#place-stay").getBoundingClientRect(); return r.top >= 0 && r.top < window.innerHeight - 100; }), "the stay in view on the page it opens", { timeout: 8000 });
+      }
+    },
+  },
+  {
+    id: "audit-map-keyboard", rows: ["3.4"], desktop: true, title: "A3b-15 — the map is one tab stop: arrow keys walk the circles, Enter opens the place",
+    async run(t) {
+      const { page } = t;
+      for (const route of ["/places", "/globe"]) {
+        await t.go(route, { wait: route === "/places" ? 'main [role="table"][aria-label="Places"]' : "main aside ol li" });
+        if (route === "/globe") {
+          const flat = page.getByRole("button", { name: "Flat map" });
+          if (await flat.count()) { t.step("Flat map"); await flat.click(); }
+          await page.locator('main svg[aria-label^="Map of the places"]').waitFor({ timeout: 15_000 });
+        }
+        await page.locator("main svg [data-k]").first().waitFor({ state: "attached", timeout: 15_000 });
+        const stops = await page.locator('main svg [tabindex="0"]').count();
+        t.expect(stops === 1, `one tab stop in the map of ${route}`, `${stops} elements with tabindex 0`, MAP);
+        t.step("Tab into the map");
+        const presses = await tabIntoMap(page);
+        t.expect(presses > 0 && presses <= 12, `the map of ${route} reached from the heading within a dozen Tab presses`, presses, MAP);
+        const a = await focused(page);
+        t.step("→, →, ←");
+        await page.keyboard.press("ArrowRight"); const b = await focused(page);
+        await page.keyboard.press("ArrowRight"); const c = await focused(page);
+        await page.keyboard.press("ArrowLeft"); const d = await focused(page);
+        t.expect(b?.inMap && c?.inMap && b.name !== a.name && c.name !== b.name && d.name === b.name, "the arrow keys to move from circle to circle and back", JSON.stringify([a?.name, b?.name, c?.name, d?.name]), MAP);
+        t.step("Tab: out of the map");
+        await page.keyboard.press("Tab");
+        t.expect(!(await focused(page))?.inMap, "the next Tab to leave the map", JSON.stringify(await focused(page)), MAP);
+        t.step("Shift+Tab, Enter");
+        await page.keyboard.press("Shift+Tab");
+        const back = await focused(page);
+        t.expect(back?.inMap && back.name === d.name, "Shift+Tab to return to the circle that had the focus", JSON.stringify(back), MAP);
+        await page.keyboard.press("Enter");
+        const name = back.name.split(":")[0];
+        if (route === "/places") await heading(page, (s) => s === name, `the page of ${name} after Enter`);
+        else {
+          await until(async () => ((await page.locator("main aside h2").first().innerText().catch(() => "")).trim() === name), `${name} selected beside the globe after Enter`);
+          const now = await focused(page);
+          t.expect(now?.inMap && now.pressed === "true", "the focus still on the circle, now marked as selected", JSON.stringify(now), MAP);
+        }
+      }
+    },
+  },
+  {
+    id: "audit-place-small", rows: ["3.4"], title: "A3b-16 / A3b-10 — a place with one talk or no stay: no “0 talks”, “recording” in the singular, and the reason for no stay",
+    async run(t) {
+      const { page } = t; const { rows } = world(t);
+      const one = rows.find((p) => p.talks === 1), noStay = rows.find((p) => p.stays === 0 && p.both > 0), noTalk = rows.find((p) => p.talks === 0 && p.mail > 0 && p.mail <= 30);
+      if (!one && !noStay) throw new SkipFlow("no place with one talk or without a stay");
+      const noNought = async (p) => { const m = (await mainText(page)).match(/\b0 (talks?|letters?|days?|stays?)\b/i); t.expect(!m, `no “0 …” on the page of ${p.name}`, m?.[0], PLACE); };
+      if (one) {
+        await t.go(`/places/${one.slug}`, { wait: "#place-items" });
+        const [n, sub] = await tile(page, "Talks");
+        t.expect(n === 1 && /^recording from here$/.test(sub), `the Talks tile of ${one.name}: “1 · recording from here”`, `${n} · ${sub}`, PLACE);
+        await noNought(one);
+      }
+      if (noTalk) {
+        await t.go(`/places/${noTalk.slug}`, { wait: "#place-items" });
+        const [n, sub] = await tile(page, "Talks");
+        t.expect(n === 0 && !/recordings? from here/.test(sub), `the Talks tile of ${noTalk.name} not to speak of recordings from here`, `${n} · ${sub}`, PLACE);
+        await noNought(noTalk);
+      }
+      if (noStay) {
+        await t.go(`/places/${noStay.slug}`, { wait: "#place-items" });
+        const sec = page.locator('section[aria-labelledby="place-stays"]');
+        await sec.waitFor({ timeout: 10_000 });
+        const said = (await sec.innerText()).replace(/\s+/g, " ");
+        t.expect(/No stay is counted/.test(said) && /(lies inside a stay at|full date)/.test(said), `the page of ${noStay.name} to say why it has no stay`, said.slice(0, 200), PLACE);
+      }
+    },
+  },
+  {
+    id: "audit-place-journey", rows: ["3.4", "6.3"], title: "A3b-17 — a place page offers the guided journey of its place, and only where there is one",
+    async run(t) {
+      const { page } = t; const { rows } = world(t);
+      const top = rows[0], small = [...rows].reverse().find((p) => p.both > 0);
+      await t.go(`/places/${top.slug}`, { wait: "#place-items" });
+      const link = page.locator('main header a[href^="/journeys/"]');
+      await link.waitFor({ timeout: 15_000 }).catch(() => { throw new FlowError(`no link to a guided journey in the header of ${top.name}`, { expected: `“Guided journey” on the page of ${top.name}, the place with the most talks and letters`, actual: "no link to /journeys/…", file: PLACE }); });
+      t.step("Guided journey");
+      await link.click();
+      await page.waitForURL(/\/journeys\/[^/?#]+$/);
+      const h = await heading(page, (s) => fold(s).includes(fold(top.name)), `a journey page that names ${top.name}`);
+      t.expect(!/not found/i.test(h), "a journey that exists", h, "src/features/journeys/definitions.ts");
+      if (small && small.slug !== top.slug) {
+        await t.go(`/places/${small.slug}`, { wait: "#place-items" });
+        await sleep(300);
+        t.expect((await page.locator('main a[href^="/journeys/"]').count()) === 0, `no journey offered on the page of ${small.name} (it has none)`, await page.locator('main a[href^="/journeys/"]').first().getAttribute("href").catch(() => null), PLACE);
+      }
+    },
+  },
+  {
+    id: "audit-places-phone", rows: ["3.4"], title: "A3b-33 — /places on a phone: the filter field is wide enough to read what is typed",
+    async run(t) {
+      const { page } = t;
+      if (!t.mobile) throw new SkipFlow("a phone layout: run with --mobile");
+      const { rows } = world(t);
+      const longest = [...rows].sort((a, b) => b.name.length - a.name.length)[0].name.slice(0, 14);
+      await t.go("/places", { wait: 'main [role="table"][aria-label="Places"]' });
+      const f = page.getByLabel("Filter places");
+      await f.scrollIntoViewIfNeeded();
+      const box = await f.boundingBox();
+      t.expect(box && box.width >= 200 && box.height >= 44, "a filter field at least 200 px wide and 44 px high", box && `${Math.round(box.width)} × ${Math.round(box.height)} px`, PLACES);
+      const room = await f.evaluate((el) => { const c = document.createElement("canvas").getContext("2d"); const s = getComputedStyle(el); c.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; return { ph: c.measureText(el.placeholder).width, free: el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) }; });
+      t.expect(room.ph <= room.free, "the placeholder to fit in the field", `${Math.round(room.ph)} px of text in ${Math.round(room.free)} px`, PLACES);
+      t.step(`type “${longest}”`);
+      await f.fill(longest);
+      const typed = await f.evaluate((el) => ({ w: el.clientWidth, sw: el.scrollWidth }));
+      t.expect(typed.sw <= typed.w + 1, "the typed text to fit in the field", `${typed.sw} px of text in ${typed.w} px`, PLACES);
+      t.expect((await page.evaluate(() => document.documentElement.scrollWidth)) <= 376, "no sideways scroll", await page.evaluate(() => document.documentElement.scrollWidth), PLACES);
+    },
+  },
+];

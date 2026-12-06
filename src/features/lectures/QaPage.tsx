@@ -365,7 +365,7 @@ export default function QaPage() {
             <input type="search" value={text} onChange={(e) => { setText(e.target.value); set({ q: e.target.value }, true); }}
               placeholder={talk ? "Search the questions of this talk…" : y === "all" ? "Search every question: “soul”, “why Krsna”, “death”…" : `Search the questions of ${yearName(y)}…`}
               className={cn(field, "w-full pl-10 pr-9 placeholder:text-faint focus:border-accent focus:outline-none [&::-webkit-search-cancel-button]:hidden")} />
-            {text && <button type="button" aria-label="Clear search" onClick={() => { setText(""); set({ q: null }, true); }} className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink"><X className="size-3.5" /></button>}
+            {text && <button type="button" aria-label="Clear search" onClick={() => { setText(""); set({ q: null }); }} className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink"><X className="size-3.5" /></button>}
           </label>
           <label className={cn(field, "flex shrink-0 items-center px-3", PILL_FOCUS)}>
             <span className="sr-only">Order</span>
@@ -373,9 +373,9 @@ export default function QaPage() {
               <option value="date" className="bg-surface text-ink">Oldest first</option><option value="-date" className="bg-surface text-ink">Newest first</option>
             </select>
           </label>
-          <Tally n={rows.length} noun="question" className="max-sm:basis-full sm:ml-auto sm:whitespace-nowrap">
+          {/* the tally keeps its width while the number grows, so that the search box and the menu beside it stay where they are */}
+          <Tally n={rows.length} noun="question" className="max-sm:basis-full sm:ml-auto sm:min-w-[12.5rem] sm:whitespace-nowrap sm:text-right">
             {talk ? <> in this talk</> : y !== "all" && <> of {yearName(y)}</>}
-            {loadingMore && !loading && <span className="text-faint"> · reading year {Math.min(wanted.length, settled + 1)} of {wanted.length}</span>}
           </Tally>
         </div>
       </div>
@@ -411,11 +411,11 @@ export default function QaPage() {
           {who && !whoInTop && (
             <button type="button" aria-pressed onClick={() => set({ who: null })} className={cn(chip, CHIP_ON)}>{whoName}<X className="size-3" aria-hidden /><span className="sr-only">(remove)</span></button>
           )}
-          {loadingMore && <span className="shrink-0 whitespace-nowrap text-xs text-faint">{loading ? "" : "The names follow when every year is read."}</span>}
+          {loadingMore && <span className="shrink-0 whitespace-nowrap text-xs text-faint">Reading year {Math.min(wanted.length, settled + 1)} of {wanted.length}: the names follow when every year is read.</span>}
           {!loadingMore && view.askers.length > askerTop.length && (
             <label className={cn(chip, "!py-0 !pr-1", PILL_FOCUS)}>
               <span className="sr-only">Everyone who asked</span>
-              <select value={!bySlug && who ? who : ""} onChange={(e) => set({ who: e.target.value || null })} className="max-w-40 bg-transparent py-1 text-xs text-ink focus:outline-none max-sm:h-11">
+              <select value={!bySlug && who ? who : ""} onChange={(e) => set({ who: e.target.value || null })} className="h-6 max-w-40 bg-transparent text-xs text-ink focus:outline-none max-sm:h-11">
                 <option value="" className="bg-surface text-ink">All {nf(view.askers.length)} names…</option>
                 {view.askers.slice(0, 600).map(([w, n]) => <option key={w} value={w} className="bg-surface text-ink">{askerLabel(w).label ? `${askerLabel(w).name} — “${w}”` : w || "Unnamed"} ({n})</option>)}
               </select>

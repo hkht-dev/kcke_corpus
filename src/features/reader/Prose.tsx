@@ -1,32 +1,34 @@
-/* /books, /books/:code, /books/:code/:stem — the prose books. */
-import { Fragment, useEffect, useMemo, type ReactNode } from "react";
-import { Link, useParams } from "react-router-dom";
+/* /books, /books/:code, /books/:code/:stem — the prose books.
+   The text of a chapter is prepared by ./proseText — a module without React, so that a program can run it over every
+   file of the collection and compare the result with the file. This file draws what that module returns and keeps the
+   reader's place: every block has the address of its paragraph (#p12), the address follows the reading, this browser
+   remembers where the reader stopped, and ← → turn to the previous and the next chapter. */
+import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { Link, Navigate, useLocation, useNavigate, useNavigationType, useParams } from "react-router-dom";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { ArrowRight, BookOpen, Clock, List } from "lucide-react";
+import { ArrowRight, BookOpen, Clock, History, List, X } from "lucide-react";
 import { useBooks, useProse } from "@/lib/data";
 import type { ProseBook } from "@/lib/types";
-import { fold, rawPath, to } from "@/lib/refs";
+import { BOOK_TITLES, divisionLabel, rawPath, to } from "@/lib/refs";
+import { useUi } from "@/lib/store";
 import { cn } from "@/lib/cn";
 import { ErrorState, Page, PageHeader, Stat, compact, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
-import { Inline, RichText } from "@/components/RichText";
+import { Inline } from "@/components/RichText";
+import { isWidgetTarget } from "@/features/shell/dom";
+import { arrival, keepPlace, markShown } from "@/features/lectures/position";
+import { CloseInMeaning } from "@/features/sem";
 import { AuthorityBadge, btn, HeatBar, NavArrow, Ornament, PrevNext, SourceLink } from "./bits";
 import { BodySkeleton, PageSkeleton, useReadingFonts } from "./skeleton";
-import { readMinutes, useDocTitle } from "./lib";
+import { clearPosition, isTyping, loadPositions, readMinutes, savePosition, useDocTitle, type SavedPos } from "./lib";
 import { KnowledgePanel, Stage4Card } from "./Guarded";
-import { CloseInMeaning } from "@/features/sem";
-
-const cleanTitle = (t: string) => t.replace(/[\u0000-\u001f]/g, "").trim();
-/** the title without the chapter number some files carry in front of it: "2. Choosing a Spiritual Master", "V. Practicing Yoga…" */
-const bareTitle = (t: string) => cleanTitle(t).replace(/^(?:\d+|[IVXL]+)\s*[.:)]\s*/, "");
-const norm = (s: string) => fold(s).replace(/[^a-z0-9]+/g, " ").trim();
-const words = (t: string) => t.split(/\s+/).filter(Boolean).length;
+import {
+  bareTitle, blockAt, census, censusOf, followedBy, headingOnly, norm, parseProsePosKey, placeOf, prepareProse, prosePosKey, wordCount,
+  type Block,
+} from "./proseText";
 
 type Entry = ProseBook["chapters"][number];
-/** A file that holds nothing but its own heading — the title page of a book (BBD_TITLE: four words, the title) or a bare
- *  "Introduction" whose text is in the next file. There is nothing to read in it: it is not listed, counted or stepped
- *  through as a chapter, and its own address shows it for what it is. */
-const headingOnly = (title: string, wc: number) => wc <= Math.max(1, words(bareTitle(title)));
+/** What there is to read in a book: its files without those that hold only a heading (./proseText: headingOnly). */
 const readable = (book: ProseBook): Entry[] => book.chapters.filter((c) => !headingOnly(c.title, c.wc));
 /** Long chapters are stored in parts (KRSNA_CH86_P1 … P5): which part this is, of how many. */
 function partOf(id: string, all: Entry[]): { k: number; of: number } | null {
@@ -35,44 +37,108 @@ function partOf(id: string, all: Entry[]): { k: number; of: number } | null {
   const of = all.filter((c) => c.id.startsWith(`${m[1]}_P`)).length;
   return of > 1 ? { k: Number(m[2]), of } : null;
 }
-/** How a book counts: its numbered chapters (a chapter in parts counts once) and its other sections (preface, introduction …). */
-function census(book: ProseBook): { chapters: number; other: number } {
-  const r = readable(book);
-  return { chapters: new Set(r.filter((c) => c.n != null).map((c) => c.n)).size, other: r.filter((c) => c.n == null).length };
+/** The chapters of a book that are stored in more than one file. */
+function inParts(book: ProseBook): number[] {
+  const files = new Map<number, number>();
+  for (const c of readable(book)) if (c.n != null) files.set(c.n, (files.get(c.n) ?? 0) + 1);
+  return [...files].filter(([, k]) => k > 1).map(([n]) => n);
 }
+/** What a row is called. One file gives its chapter no title of its own (TLC_CH23: "23."): its number stands for it. */
+const entryTitle = (c: Pick<Entry, "title" | "n">) => bareTitle(c.title) || (c.n != null ? `Chapter ${c.n}` : "Untitled section");
 const plural = (n: number, one: string, many = `${one}s`) => `${nf(n)} ${n === 1 ? one : many}`;
+const num = "tabular-nums text-ink";
+
+/* ---------- the place a reader stopped at (the position store of ./lib, keys "b:<code>/<stem>", place "p12") ---------- */
+const paraOf = (pos: SavedPos | undefined | null): number | null => {
+  const m = pos && typeof pos.id === "string" ? /^p(\d{1,6})$/.exec(pos.id) : null;
+  return m ? Number(m[1]) : null;
+};
+/** The chapters this browser remembers a place in, most recent first — only those the index lists. */
+function recentPlaces(books: ProseBook[], most = 3): { key: string; href: string; pos: SavedPos }[] {
+  const out: { key: string; href: string; pos: SavedPos }[] = [];
+  const all = Object.entries(loadPositions()).filter(([, p]) => p && typeof p === "object").sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
+  for (const [key, pos] of all) {
+    const at = parseProsePosKey(key);
+    if (!at || paraOf(pos) == null || !books.some((b) => b.code === at.code && b.chapters.some((c) => c.id === at.stem))) continue;
+    out.push({ key, href: `${to.proseChapter(at.code, at.stem)}#${pos.id}`, pos });
+    if (out.length === most) break;
+  }
+  return out;
+}
 
 /* ------------------------------------------------------------------ /books */
 export function ProseLibrary() {
   const q = useBooks();
   useDocTitle("Books");
-  const books = q.data ?? [];
+  const books = useMemo(() => q.data ?? [], [q.data]);
   const max = Math.max(1, ...books.map((b) => b.words));
-  const total = books.reduce((s, b) => s + b.words, 0), chapters = books.reduce((s, b) => s + census(b).chapters, 0);
+  const total = books.reduce((s, b) => s + b.words, 0);
+  /* one count for every page that names a figure (./proseText: census) — "chapters" are the numbered chapters, a chapter
+     stored in parts counted once; the files of the source are called files */
+  const all = useMemo(() => censusOf(books), [books]);
+  const split = useMemo(() => books.reduce((s, b) => s + inParts(b).length, 0), [books]);
+  const recent = useMemo(() => recentPlaces(books), [books]);
   return (
     <Page>
       <PageHeader crumbs={[{ label: "Home", to: to.home() }, { label: "Books" }]} eyebrow="The prose books" title="Books"
-        lede={books.length ? <><span className="tabular-nums text-ink">{books.length}</span> books, <span className="tabular-nums text-ink">{nf(chapters)}</span> chapters and <span className="tabular-nums text-ink">{compact(total)}</span> words of prose — alongside the <Link to={to.library()} className="text-accent underline decoration-accent/40 underline-offset-4">verse-by-verse scriptures</Link>.</> : undefined} />
-      {q.isLoading ? <BodySkeleton label="Opening the books…" /> : q.error ? <ErrorState error={q.error} /> : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[...books].sort((a, b) => b.words - a.words).map((b, i) => { const n = census(b); return (
-            <motion.div key={b.code} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: Math.min(i, 12) * 0.03 }} whileHover={{ y: -3 }}>
-              <Link to={to.proseBook(b.code)} className="card group relative flex h-full min-h-44 flex-col overflow-hidden p-5 transition-colors hover:border-books/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-6">
-                <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-books/70" />
-                <span className="font-display text-xl font-semibold leading-snug tracking-tight text-ink">{b.title}</span>
-                <span className="mt-auto pt-5">
-                  <HeatBar value={b.words / max} color="var(--c-books)" />
-                  <span className="mt-2 flex items-center gap-3 text-xs text-muted">
-                    <span className="tabular-nums">{n.chapters > 0 ? plural(n.chapters, "chapter") : plural(n.other, "section")}</span>
-                    <span className="tabular-nums">{compact(b.words)} words</span>
-                    <ArrowRight className="ml-auto size-4 text-books transition-transform group-hover:translate-x-1" />
-                  </span>
-                </span>
-              </Link>
-            </motion.div>
-          ); })}
+        lede={books.length ? <><span className={num}>{books.length}</span> books, <span className={num}>{nf(all.chapters)}</span> chapters and <span className={num}>{compact(total)}</span> words of prose — alongside the <Link to={to.library()} className="text-accent underline decoration-accent/40 underline-offset-4">verse-by-verse scriptures</Link>.</> : undefined} />
+      {recent.length > 0 && (
+        <div className="mb-8 flex flex-wrap items-center gap-2">
+          <span className="label flex items-center gap-1.5"><History aria-hidden className="size-3.5" />Continue reading</span>
+          {recent.map(({ key, href, pos }) => (
+            <Link key={key} to={href} className="chip max-w-full py-1 hover:border-books/60 hover:text-ink max-sm:min-h-11 max-sm:px-3.5">
+              <span className="shrink-0 font-medium text-books">{String(pos.label ?? "")}</span>
+              <span className="truncate">{String(pos.title ?? "")}</span>
+            </Link>
+          ))}
         </div>
       )}
+      {q.isLoading ? <BodySkeleton label="Opening the books…" /> : q.error ? <ErrorState error={q.error} /> : (
+        <>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[...books].sort((a, b) => b.words - a.words).map((b, i) => { const n = census(b.chapters); return (
+              <motion.div key={b.code} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: Math.min(i, 12) * 0.03 }} whileHover={{ y: -3 }}>
+                <Link to={to.proseBook(b.code)} className="card group relative flex h-full min-h-44 flex-col overflow-hidden p-5 transition-colors hover:border-books/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-6">
+                  <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-books/70" />
+                  <span className="font-display text-xl font-semibold leading-snug tracking-tight text-ink">{b.title}</span>
+                  <span className="mt-auto pt-5">
+                    <HeatBar value={b.words / max} color="var(--c-books)" />
+                    <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+                      <span className="tabular-nums">{n.chapters > 0 ? plural(n.chapters, "chapter") : plural(n.sections, "section")}</span>
+                      {n.chapters > 0 && n.sections > 0 && <span className="tabular-nums">{plural(n.sections, "other section")}</span>}
+                      <span className="tabular-nums">{compact(b.words)} words</span>
+                      <ArrowRight className="ml-auto size-4 text-books transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </span>
+                </Link>
+              </motion.div>
+            ); })}
+          </div>
+          {/* what the figures stand for: nothing of the source is left out of the count without being named */}
+          <p className="mt-6 max-w-3xl text-pretty text-sm text-muted">
+            In the source these books are <span className={num}>{nf(all.files)}</span> files: <span className={num}>{nf(all.chapterFiles)}</span> hold
+            the <span className={num}>{nf(all.chapters)}</span> chapters{split > 0 && <> ({plural(split, "long chapter is", "long chapters are")} stored in parts)</>},{" "}
+            <span className={num}>{nf(all.sections)}</span> hold other sections — forewords, prefaces, introductions and the shorter pieces of a book — and{" "}
+            <span className={num}>{nf(all.headings)}</span> hold only a heading (the title pages); those are not listed.
+          </p>
+        </>
+      )}
+    </Page>
+  );
+}
+
+/** An address that names no book or no chapter of the prose books: said plainly, with the ways on. */
+function NotInBooks({ what, crumb, book }: { what: "book" | "chapter"; crumb: string; book?: ProseBook }) {
+  useDocTitle(what === "book" ? "Book not found" : "Chapter not found");
+  return (
+    <Page>
+      <PageHeader crumbs={[{ label: "Books", to: to.proseBooks() }, ...(book ? [{ label: book.title, to: to.proseBook(book.code) }] : []), { label: crumb }]} eyebrow="Not in the corpus"
+        title={what === "book" ? "Book not found" : "Chapter not found"}
+        lede={what === "book" ? <>No prose book has the code “{crumb}”.</> : <>No chapter of the prose books has the address “{crumb}”.</>} />
+      <div className="flex flex-wrap gap-2">
+        {book && <Link to={to.proseBook(book.code)} className={btn}><List className="size-4" />Contents of {book.title}</Link>}
+        <Link to={to.proseBooks()} className={btn}><BookOpen className="size-4" />All prose books</Link>
+      </div>
     </Page>
   );
 }
@@ -80,37 +146,48 @@ export function ProseLibrary() {
 /* ------------------------------------------------------------------ /books/:code */
 export function ProseBookToc() {
   const { code = "" } = useParams();
+  const loc = useLocation();
   const q = useBooks();
   const book = q.data?.find((b) => b.code === code);
   useDocTitle(book?.title);
+  const saved = useMemo(() => loadPositions(), []);
   if (q.isLoading) return <PageSkeleton label="Opening the contents…" />;
-  if (q.error || !book) return <Page><PageHeader crumbs={[{ label: "Books", to: to.proseBooks() }, { label: code }]} title="Book not found" /><ErrorState error={q.error ?? `No book with code ${code}`} /></Page>;
+  if (q.error) return <Page><PageHeader crumbs={[{ label: "Books", to: to.proseBooks() }, { label: code }]} title="Books" /><ErrorState error={q.error} /></Page>;
+  if (!book) {
+    /* the codes are written in capitals: an address in another letter case is sent on to the book's own */
+    const own = q.data?.find((b) => b.code === code.toUpperCase());
+    return own ? <Navigate replace to={to.proseBook(own.code) + loc.search + loc.hash} /> : <NotInBooks what="book" crumb={code} />;
+  }
   const list = readable(book);
-  const n = census(book);
+  const n = census(book.chapters);
+  const parts = inParts(book);
   const max = Math.max(1, ...list.map((c) => c.wc));
+  const after = followedBy(book.code);      // the verse book these texts stand before (the front matter of the Gītā)
   return (
     <Page>
       <PageHeader crumbs={[{ label: "Books", to: to.proseBooks() }, { label: book.title }]} eyebrow="Prose book" title={book.title} />
       <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {n.chapters > 0
-          ? <Stat label="Chapters" value={nf(n.chapters)} sub={n.other > 0 ? `and ${plural(n.other, "other section")} (preface, introduction …)` : undefined} />
-          : <Stat label="Sections" value={nf(n.other)} />}
+          ? <Stat label="Chapters" value={nf(n.chapters)} sub={n.sections > 0 ? `and ${plural(n.sections, "other section")} (preface, introduction …)` : undefined} />
+          : <Stat label="Sections" value={nf(n.sections)} />}
         <Stat label="Words" value={compact(book.words)} />
         <Stat label="Reading time" value={<>{nf(Math.max(1, Math.round(readMinutes(book.words) / 60)))}<span className="ml-1 text-base font-normal text-muted">h</span></>} sub="at an unhurried pace" className="col-span-2 sm:col-span-1" />
       </div>
       <ol className="card divide-y divide-line/70 overflow-hidden">
-        {list.map((c, i) => {
+        {list.map((c) => {
           const part = partOf(c.id, book.chapters);
+          const at = paraOf(saved[prosePosKey(book.code, c.id)]);
           return (
             <li key={c.id}>
-              <Link to={to.proseChapter(book.code, c.id)} className="group flex items-center gap-4 px-4 py-3.5 transition-colors hover:bg-raised/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:px-6">
+              <Link to={at != null ? `${to.proseChapter(book.code, c.id)}#p${at}` : to.proseChapter(book.code, c.id)} className="group flex items-center gap-4 px-4 py-3.5 transition-colors hover:bg-raised/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:px-6">
                 <span className="w-8 shrink-0 text-right font-display text-lg tabular-nums text-books">{c.n ?? "·"}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-display text-lg leading-snug text-ink group-hover:text-accent">
-                    {bareTitle(c.title) || `Section ${i + 1}`}
+                    {entryTitle(c)}
                     {part && <span className="ml-2 whitespace-nowrap font-sans text-xs tabular-nums text-faint">part {part.k} of {part.of}</span>}
                     {/* a piece somebody else wrote (index/books.json `by`, from the reviewed list scripts/overrides/authorship.json) */}
                     {c.by && <span className="ml-2 font-sans text-xs text-muted">by {c.by}</span>}
+                    {at != null && <span className="ml-2 whitespace-nowrap rounded-full bg-accent-soft px-1.5 font-sans text-xs text-accent">Resume</span>}
                   </span>
                   {/* linear: the longest section of the book fills the bar */}
                   <HeatBar value={c.wc / max} color="var(--c-books)" className="mt-2 max-w-56" />
@@ -121,102 +198,213 @@ export function ProseBookToc() {
           );
         })}
       </ol>
+      {/* how the rows above relate to the files of the source — shown where the two differ */}
+      {(n.headings > 0 || n.chapterFiles !== n.chapters) && (
+        <p className="mt-4 max-w-3xl text-pretty text-sm text-muted">
+          In the source this book is <span className={num}>{plural(n.files, "file")}</span>
+          {n.chapters > 0 && <>: {n.chapterFiles !== n.chapters
+            ? <><span className={num}>{nf(n.chapterFiles)}</span> hold the <span className={num}>{nf(n.chapters)}</span> chapters ({parts.length === 1 ? `chapter ${parts[0]} is` : `chapters ${parts.join(" and ")} are`} stored in parts)</>
+            : <><span className={num}>{nf(n.chapters)}</span> for the chapters</>}</>}
+          {n.sections > 0 && <>{n.chapters > 0 ? ", " : ": "}<span className={num}>{nf(n.sections)}</span> for {n.chapters > 0 ? "the other sections" : "the sections"}</>}
+          {n.headings > 0 && <> and <span className={num}>{nf(n.headings)}</span> that {n.headings === 1 ? "holds" : "hold"} only a heading ({n.headings === 1 ? "the title page" : "the title page and a bare heading"}; not listed)</>}.
+        </p>
+      )}
+      {after && (
+        <div className="mt-6">
+          <Link to={to.book(after.book)} className={cn(btn, "border-accent/40 text-ink max-sm:min-h-11")}><BookOpen className="size-4 text-accent" />The chapters of {BOOK_TITLES[after.book] ?? after.book}<ArrowRight className="size-4" /></Link>
+        </div>
+      )}
     </Page>
   );
 }
 
-/* ------------------------------------------------------------------ text preparation */
-const CC_LILA: Record<string, string> = { adi: "Ādi", madhya: "Madhya", antya: "Antya" };
-/** [[bg/6/35|(Bg. 6.35)]] → "(Bg. 6.35)" in a form the citation auto-linker recognises. */
-function unwiki(s: string): string {
-  return s.replace(/\[\[([^\]|]+)\|([^\]]*)\]\]/g, (_, path: string, label: string) => {
-    const p = path.split("/");
-    if (p[0] === "cc" && p.length >= 4 && !/cc/i.test(label)) return `(Cc. ${CC_LILA[p[1]] ?? p[1]} ${p[2]}.${p[3]})`;
-    return label || path;
-  }).replace(/\[\[([^\]]+)\]\]/g, "$1");
-}
-type Block = { kind: "text"; text: string } | { kind: "quote"; lines: string[] } | { kind: "verse"; lines: string[] } | { kind: "rule" } | { kind: "head"; text: string };
-/** One line of a quoted verse as the prose files carry it: a short line of transliteration, a paragraph of its own
- *  ("dehī nityam avadhyo 'yaṁ"). It begins with a lowercase letter and does not end like a sentence. */
-const isVerseLine = (l: string) => l.length > 0 && l.length <= 64 && /^\p{Ll}/u.test(l) && !/[.?!"”)]$/.test(l);
+/* ------------------------------------------------------------------ the text column */
+const BLOCK = "scroll-mt-24";      // a block gone to by its address stands clear of the site's header
+/** A block that an address has just led to: marked for a moment, without moving a letter of the text. */
+const MARK = "rounded-[2px] bg-accent-soft shadow-[0_0_0_0.5rem_var(--accent-soft)]";
+/** A drop cap belongs to a chapter that opens with prose: its first block is a paragraph that begins with a capital
+ *  letter and runs to more than 200 characters. A chapter that opens with a quoted verse, a line of dialogue or a short
+ *  note gets none. */
+const DROP_CAP = "first-letter:float-left first-letter:mr-2.5 first-letter:mt-1 first-letter:font-display first-letter:text-[3.6em] first-letter:font-semibold first-letter:leading-[0.82] first-letter:text-accent";
+type ParaBlock = Extract<Block, { kind: "para" }>;
+/** A paragraph of several short lines (a quoted verse in translation, lines of a song) is set as a quotation — the rule
+ *  of RichText for every text of the site. Lines the file itself ends with a line-break mark are an address, a signature
+ *  or a list: they stay plain lines. */
+const quoteLike = (b: ParaBlock) => !b.breaks && b.lines.length >= 2 && b.lines.every((l) => l.length < 70);
 
-/** Drop the duplicated chapter number / title lines at the top, then split into prose runs, quoted verses, rules and
- *  sub-headings. Two or more verse lines in a row (each its own paragraph in the file) become one verse block. */
-export function prepareProse(raw: string, title: string, n: number | null): Block[] {
-  const lines = unwiki(raw.replace(/\r/g, "")).split("\n");
-  const t = norm(bareTitle(title)), tFull = norm(cleanTitle(title));
-  let dropped = 0;
-  while (lines.length && dropped < 6) {
-    const l = lines[0].trim();
-    const ln = norm(l);
-    if (l === "") { lines.shift(); continue; }
-    if ((n != null && (l === String(n) || ln === `chapter ${n}`)) || (t && (ln === t || ln === tFull || ln === `${n} ${t}` || ln === `chapter ${n} ${t}`)) || /^[-*_]{3,}$/.test(l)) { lines.shift(); dropped++; continue; }
-    const m = t && n != null ? l.match(/^Chapter\s+\d+\s+/i) : null; // "Chapter 1 <Title> <first sentence…>" run together on one line
-    if (m && norm(l).startsWith(`chapter ${n} ${t} `)) {
-      const words = bareTitle(title).split(/\s+/).length;
-      lines[0] = l.slice(m[0].length).split(/\s+/).slice(words).join(" ");
+const ProseBody = memo(function ProseBody({ blocks, flash }: { blocks: Block[]; flash: number | null }) {
+  /* paragraphs in a row stand in one column of running text, as they do in the file */
+  const groups = useMemo(() => {
+    const out: (ParaBlock[] | Exclude<Block, ParaBlock>)[] = [];
+    for (const b of blocks) {
+      const last = out[out.length - 1];
+      if (b.kind !== "para") out.push(b);
+      else if (Array.isArray(last)) last.push(b);
+      else out.push([b]);
     }
-    break;
-  }
-  const out: Block[] = [];
-  let buf: string[] = [];
-  let verse: string[] = [];
-  const flushVerse = () => {
-    if (verse.length >= 2) { if (buf.length) { out.push({ kind: "text", text: buf.join("\n\n") }); buf = []; } out.push({ kind: "verse", lines: verse }); }
-    else buf.push(...verse);      // a single such line is ordinary text
-    verse = [];
-  };
-  const flush = () => { flushVerse(); if (buf.length) { out.push({ kind: "text", text: buf.join("\n\n") }); buf = []; } };
-  for (const b of lines.join("\n").split(/\n{2,}/)) {
-    const ls = b.split("\n").map((l) => l.trimEnd()).filter((l) => l.trim() !== "");
-    if (!ls.length) continue;
-    if (ls.length === 1 && isVerseLine(ls[0].trim())) { verse.push(ls[0].trim()); continue; }
-    flushVerse();
-    if (ls.every((l) => /^\s*>/.test(l))) { flush(); out.push({ kind: "quote", lines: ls.map((l) => l.replace(/^\s*>\s?/, "").trim()).filter(Boolean) }); continue; }
-    if (ls.length === 1 && /^[-*_]{3,}$/.test(ls[0].trim())) { flush(); out.push({ kind: "rule" }); continue; }
-    const one = ls.length === 1 ? ls[0].trim() : "";
-    const words = one.split(/\s+/);
-    if (one && one.length <= 70 && words.length >= 2 && words.length <= 10 && !/[.,;:"”’)]$/.test(one) && !/^[*>[(“"]/.test(one) && /^[A-ZĀĪŪŚṚ]/.test(one)
-      && words.filter((w) => w.length > 3).every((w) => /^[A-ZĀĪŪŚṚ0-9]/.test(w))) { flush(); out.push({ kind: "head", text: one }); continue; }
-    buf.push(ls.join("\n"));
-  }
-  flush();
-  return out;
-}
-
-/** A drop cap belongs to a chapter that opens with prose: its first block is text whose first paragraph begins with a
- *  capital letter and runs to more than 200 characters. A chapter that opens with a quoted verse, a line of dialogue or
- *  a short note gets none. */
-const DROP_CAP = "[&>p:first-child]:first-letter:float-left [&>p:first-child]:first-letter:mr-2.5 [&>p:first-child]:first-letter:mt-1 [&>p:first-child]:first-letter:font-display [&>p:first-child]:first-letter:text-[3.6em] [&>p:first-child]:first-letter:font-semibold [&>p:first-child]:first-letter:leading-[0.82] [&>p:first-child]:first-letter:text-accent";
-function ProseBody({ blocks }: { blocks: Block[] }): ReactNode {
+    return out;
+  }, [blocks]);
   const first = blocks[0];
-  const para = first?.kind === "text" ? first.text.split(/\n{2,}/)[0] : "";
-  const dropCap = /^\p{Lu}/u.test(para) && para.length > 200;
+  const dropCap = first?.kind === "para" && !first.breaks && !quoteLike(first) && /^\p{Lu}/u.test(first.lines[0]) && first.lines.join("\n").length > 200;
+  /* every block carries the number of its paragraph in the file: id="p12" is its address, [data-p] is what the page follows */
+  const at = (b: Block) => ({ id: `p${b.p}`, "data-p": b.p });
+  const cls = (b: Block, own?: string | false) => cn(BLOCK, "transition-[background-color,box-shadow] duration-700", own, flash === b.p && MARK);
+  const lines = (ls: string[]) => ls.map((l, j) => <div key={j}><Inline text={l} /></div>);
   return (
     <div>
-      {blocks.map((b, i) => b.kind === "text" ? (
-        <RichText key={i} text={b.text} className={cn("text-ink/95", i === 0 && dropCap && DROP_CAP)} />
-      ) : b.kind === "quote" ? (
-        <blockquote key={i} className="prose-reading my-7 border-l-2 border-accent/60 py-0.5 pl-5 italic text-ink/90">
-          {b.lines.map((l, j) => <div key={j}><Inline text={l} /></div>)}
-        </blockquote>
-      ) : b.kind === "verse" ? (
-        <div key={i} lang="sa-Latn" className="prose-reading my-7 text-center italic leading-[1.7] text-ink/90">
-          {b.lines.map((l, j) => <div key={j}><Inline text={l} /></div>)}
+      {groups.map((g) => Array.isArray(g) ? (
+        <div key={g[0].p} className="prose-reading text-ink/95">
+          {g.map((b) => quoteLike(b)
+            ? <blockquote key={b.p} {...at(b)} className={cls(b, "my-4 border-l-2 border-accent/60 pl-4 italic text-ink/90")}>{lines(b.lines)}</blockquote>
+            : <p key={b.p} {...at(b)} className={cls(b, b === first && dropCap && DROP_CAP)}>{b.lines.map((l, j) => <Fragment key={j}>{j > 0 && <br />}<Inline text={l} /></Fragment>)}</p>)}
         </div>
-      ) : b.kind === "rule" ? <Ornament key={i} className="my-9" />
-        : <h2 key={i} className="h-section mb-4 mt-12">{b.text}</h2>)}
+      ) : g.kind === "quote" ? (
+        <blockquote key={g.p} {...at(g)} className={cls(g, "prose-reading my-7 border-l-2 border-accent/60 py-0.5 pl-5 italic text-ink/90")}>{lines(g.lines)}</blockquote>
+      ) : g.kind === "verse" ? (
+        <div key={g.p} {...at(g)} lang="sa-Latn" className={cls(g, "prose-reading my-7 text-center italic leading-[1.7] text-ink/90")}>{lines(g.lines)}</div>
+      ) : g.kind === "rule" ? (
+        <div key={g.p} {...at(g)} className={BLOCK}><Ornament className="my-9" /></div>
+      ) : g.kind === "head" ? (
+        <h2 key={g.p} {...at(g)} className={cls(g, "h-section mb-4 mt-12")}><Inline text={g.text} /></h2>
+      ) : (
+        /* a table of the file (one, in Reservoir of Pleasure): its cells in rows, nothing more */
+        <div key={g.p} {...at(g)} className={cls(g, "my-7 overflow-x-auto")}>
+          <table className="w-full border-collapse text-left font-sans text-sm text-muted">
+            <tbody>{g.rows.map((r, i) => <tr key={i} className="border-b border-line/70 last:border-b-0">{r.map((c, j) => <td key={j} className={cn("py-2 pr-4 align-top", j === 0 && "text-ink")}><Inline text={c} /></td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      ))}
     </div>
   );
+});
+
+/* ------------------------------------------------------------------ the reader's place in a chapter */
+/** px from the top of the window: the block whose top has crossed this line is the one being read */
+const READ_LINE = 132;
+
+/** The place of the reader in a chapter, kept three ways.
+ *    · An address that names a place is gone to: #p12 (paragraph 12 of the file) or #c3456 (the paragraph that holds
+ *      character 3456 of the file's text) — from a link, or typed by hand while the chapter is open.
+ *    · The address follows the reading (#p12 replaces itself as the paragraphs pass), so the place can be copied and
+ *      shared, and a reload returns to it. The router is not told (it would scroll the page to the paragraph's top at
+ *      every change); Back and Forward put the page back themselves.
+ *    · This browser remembers the paragraph (the position store of ./lib): "Continue reading" on /books, "Resume" in a
+ *      book's contents, and — on a later visit by a plain link — the offer to continue there. It is forgotten at the
+ *      end of the chapter, and at its top once the reader has gone back there. */
+function usePlace({ shown, blocks, text, storeKey, label, title }: {
+  /** the text is on the screen */
+  shown: boolean; blocks: Block[]; text: RefObject<HTMLDivElement | null>; storeKey: string;
+  /** how the place is named in "Continue reading": "Chapter 3" and the title beside it */
+  label: string; title: string;
+}) {
+  const loc = useLocation();
+  const navType = useNavigationType();
+  const [flash, setFlash] = useState<number | null>(null);
+  const [offer, setOffer] = useState<Block | null>(null);
+  const flashT = useRef(0);
+  const settle = useRef<() => void>(() => {});
+  const tracking = useRef(false);
+
+  const goTo = useCallback((b: Block, mark = false) => {
+    settle.current();
+    const top = b === blocks[0];      // the first block is the top of the chapter: its heading stays in view
+    // the page is still settling for a moment (a late font, panels below): the jump is repeated until the reader moves
+    settle.current = keepPlace(() => {
+      if (top) window.scrollTo({ top: 0, behavior: "instant" });
+      else document.getElementById(`p${b.p}`)?.scrollIntoView({ behavior: "instant", block: "start" });
+    }, text.current);
+    if (mark && !top) { setFlash(b.p); window.clearTimeout(flashT.current); flashT.current = window.setTimeout(() => setFlash(null), 2400); }
+  }, [blocks, text]);
+  useEffect(() => () => { window.clearTimeout(flashT.current); settle.current(); }, []);
+
+  /* ---- arriving, and every later change of the address while the chapter stays open ----
+       by a link, or an address typed by hand → its #p12 is gone to; without one, a remembered place is offered
+       by reload, Back or Forward             → the router puts the page back itself where the text was still in memory;
+                                                otherwise the place in the address, else the remembered one, is gone to */
+  const arrived = useRef<{ loc: unknown; mode: "fresh" | "return"; hadText: boolean } | null>(null);
+  if (arrived.current?.loc !== loc) {
+    // a history entry the router did not make (it carries no state) is an address typed by hand
+    const typed = navType === "POP" && typeof window !== "undefined" && window.history.state === null;
+    arrived.current = { loc, mode: typed ? "fresh" : arrival(navType, loc.key), hadText: shown };
+  }
+  useEffect(() => { markShown(loc.key); }, [loc.key]);
+  const handled = useRef<unknown>(null);
+  useEffect(() => {
+    if (!shown || handled.current === loc || !arrived.current) return;
+    const { mode, hadText } = arrived.current;
+    const target = placeOf(window.location.hash, blocks);      // the address as it stands (the router's copy may be older)
+    const p = paraOf(loadPositions()[storeKey]);
+    const kept = p == null ? null : blockAt(blocks, { p });
+    const saved = kept && kept !== blocks[0] ? kept : null;
+    const b = mode === "fresh" ? target : hadText ? null : target ?? saved;
+    const done = () => { handled.current = loc; tracking.current = true; };
+    if (!b) { if (mode === "fresh" && saved) setOffer(saved); done(); return; }
+    tracking.current = false;
+    const t = window.setTimeout(() => { goTo(b, mode === "fresh"); done(); }, 60);
+    return () => window.clearTimeout(t);
+  }, [shown, loc, blocks, storeKey, goTo]);
+
+  /* ---- the address and the memory follow the reading ---- */
+  useEffect(() => {
+    const root = text.current;
+    if (!shown || !root) return;
+    const els = Array.from(root.querySelectorAll<HTMLElement>("[data-p]"));
+    if (!els.length) return;
+    const path = window.location.pathname;
+    let timer = 0, moved = false;
+    /** the last block whose top is at or above the reading line (their tops grow down the page) */
+    const current = (): HTMLElement | null => {
+      let lo = 0, hi = els.length - 1, hit = -1;
+      while (lo <= hi) { const mid = (lo + hi) >> 1; if (els[mid].getBoundingClientRect().top <= READ_LINE) { hit = mid; lo = mid + 1; } else hi = mid - 1; }
+      return hit < 0 ? null : els[hit];
+    };
+    const write = () => {
+      timer = 0;
+      if (!tracking.current || window.location.pathname !== path) return;      // still arriving, or the reader has left
+      const el = current();
+      const atTop = !el || el === els[0];
+      const atEnd = els[els.length - 1].getBoundingClientRect().bottom <= window.innerHeight;
+      const hash = atTop ? "" : `#${el.id}`;
+      if (window.location.hash !== hash) {
+        try { window.history.replaceState(window.history.state, "", path + window.location.search + hash); } catch { /* too many changes in a short time (Safari): the next one will do */ }
+      }
+      if (atEnd || (atTop && moved)) clearPosition(storeKey);
+      else if (!atTop) { savePosition(storeKey, { id: el.id, label, title, t: Date.now() }); moved = true; }
+    };
+    const on = () => { window.clearTimeout(timer); timer = window.setTimeout(write, 500); };
+    window.addEventListener("scroll", on, { passive: true });
+    return () => { window.removeEventListener("scroll", on); window.clearTimeout(timer); };
+  }, [shown, blocks, text, storeKey, label, title]);
+
+  return {
+    flash, offer,
+    accept: () => { if (offer) goTo(offer, true); setOffer(null); },
+    dismiss: () => { clearPosition(storeKey); setOffer(null); },
+  };
 }
 
 /* ------------------------------------------------------------------ /books/:code/:stem */
 export function ProseChapter() {
   const { code = "", stem = "" } = useParams();
-  const q = useProse(code, stem);
+  const loc = useLocation();
   const books = useBooks();
-  const book: ProseBook | undefined = books.data?.find((b) => b.code === code);
+  const book = books.data?.find((b) => b.code === code);
   const entry = book?.chapters.find((c) => c.id === stem);
+  /* The index lists every file of the prose books, in capitals. An address in another letter case, or under another
+     book's code, is sent on to the chapter's own address; one that names no file is not asked for at all. */
+  if (books.data && !entry) {
+    const s = stem.toUpperCase();
+    const own = books.data.find((b) => b.chapters.some((c) => c.id === s));
+    if (own) return <Navigate replace to={to.proseChapter(own.code, s) + loc.search + loc.hash} />;
+    return <NotInBooks what="chapter" crumb={stem} book={book ?? books.data.find((b) => b.code === code.toUpperCase())} />;
+  }
+  if (books.isPending && !/^[A-Z0-9_]+\/[A-Z0-9_]+$/.test(`${code}/${stem}`)) return <PageSkeleton label="Opening the chapter…" reading />;      // not an address of a file as it stands: wait for the index
+  return <ChapterView key={`${code}/${stem}`} code={code} stem={stem} book={book} entry={entry} pending={books.isPending} />;
+}
+
+function ChapterView({ code, stem, book, entry, pending }: { code: string; stem: string; book?: ProseBook; entry?: Entry; pending: boolean }) {
+  const navigate = useNavigate();
+  const q = useProse(code, stem);
   /* a piece somebody else wrote, although its file carries Śrīla Prabhupāda's authorship like the rest of the book:
      the page says who, and the badge shows the corrected code (index/books.json: by, tier, byNote) */
   const others = entry?.by && entry.tier ? { code: entry.tier, author: entry.by, note: entry.byNote } : null;
@@ -226,11 +414,11 @@ export function ProseChapter() {
   /* the chapter's number: the index gives none to front matter, where the raw file says 0 — and 0 is not a chapter number */
   const n = (entry ? entry.n : d?.chapter_number) || null;
   const section = d && typeof d.section === "string" ? d.section : "";
-  const title = bareTitle(rawTitle) || (section ? section.replace(/^\w/, (m) => m.toUpperCase()) : stem.replace(/_/g, " "));
-  const blocks = useMemo(() => (rawText ? prepareProse(rawText, rawTitle || title, n) : []), [rawText, rawTitle, title, n]);
+  const title = bareTitle(rawTitle) || (section ? section.replace(/^\w/, (m) => m.toUpperCase()) : n != null ? `Chapter ${n}` : stem.replace(/_/g, " "));
+  const blocks = useMemo(() => (rawText ? prepareProse(rawText, rawTitle || title, n).blocks : []), [rawText, rawTitle, title, n]);
   const bookTitle = d?.book_title ?? book?.title ?? code;
   const part = book ? partOf(stem, book.chapters) : null;
-  const wc = d ? (d.word_count ?? words(rawText)) : 0;
+  const wc = d ? (d.word_count ?? wordCount(rawText)) : 0;
   const bare = d ? headingOnly(rawTitle || title, wc) : false;
   useDocTitle(d ? (bare && norm(title) === norm(bookTitle) ? bookTitle : `${title} · ${bookTitle}`) : null);
   const { scrollYProgress } = useScroll();
@@ -244,16 +432,43 @@ export function ProseChapter() {
   const step = (c: Entry | undefined) => {
     if (!c || !book) return null;
     const p = partOf(c.id, book.chapters);
-    return { href: to.proseChapter(code, c.id), label: c.n != null ? `Chapter ${c.n}${p ? ` · part ${p.k} of ${p.of}` : ""}` : bareTitle(c.title) || "Section", sub: c.n != null ? bareTitle(c.title) : undefined };
+    return { href: to.proseChapter(code, c.id), label: c.n != null ? `Chapter ${c.n}${p ? ` · part ${p.k} of ${p.of}` : ""}` : entryTitle(c), sub: c.n != null ? bareTitle(c.title) || undefined : undefined };
   };
   const before = at >= 0 ? list[at - 1] : book && order >= 0 ? [...book.chapters.slice(0, order)].reverse().find((c) => !headingOnly(c.title, c.wc)) : undefined;
   const after = at >= 0 ? list[at + 1] : book && order >= 0 ? book.chapters.slice(order + 1).find((c) => !headingOnly(c.title, c.wc)) : undefined;
-  const prev = step(before), next = step(after);
+  /* the texts before the chapters of a verse book (the Gītā's Foreword, Preface, Introduction): after the last of them
+     comes the book's first chapter */
+  const verses = followedBy(code);
+  const onward = verses && book && !after ? { href: to.chapter(verses.first), label: divisionLabel(verses.first), sub: BOOK_TITLES[verses.book] ?? verses.book } : null;
+  const prev = step(before), next = step(after) ?? onward;
   const where = n != null ? `Chapter ${n}${part ? `, part ${part.k}` : ""}` : bare && norm(title) === norm(bookTitle) ? "Title page" : title;
   const crumbs = [{ label: "Books", to: to.proseBooks() }, { label: bookTitle, to: to.proseBook(code) }, { label: where }];
 
+  /* ---- keyboard: ← → turn to the previous and the next chapter, as on a verse page. The listener reads the neighbours
+     from a ref that is brought up to date before the browser paints. ---- */
+  const turn = useRef({ prev: prev?.href, next: next?.href });
+  useLayoutEffect(() => { turn.current = { prev: prev?.href, next: next?.href }; });
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || isTyping(e)) return;      // with Shift the arrows mark text
+      if (e.defaultPrevented || isWidgetTarget(e.target)) return;      // the arrows belong to tabs, a menu or an open dialog
+      const ui = useUi.getState();
+      if (ui.drawerVerse || ui.paletteOpen) return;
+      const href = e.key === "ArrowLeft" ? turn.current.prev : e.key === "ArrowRight" ? turn.current.next : undefined;
+      if (!href) return;
+      e.preventDefault();
+      navigate(href);
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [navigate]);
+
+  const text = useRef<HTMLDivElement>(null);
+  const shown = !!d && fontsReady && !bare && blocks.length > 0;
+  const place = usePlace({ shown, blocks, text, storeKey: prosePosKey(code, stem), label: where, title: n != null ? `${title} — ${bookTitle}` : bookTitle });
+
   if (q.isLoading || !fontsReady) return <PageSkeleton label="Opening the chapter…" reading />;
-  if (q.error || !d) return <Page><PageHeader crumbs={crumbs} title="Chapter not found" /><ErrorState error={q.error ?? "Missing chapter"} /></Page>;
+  if (q.error || !d) return <Page><PageHeader crumbs={crumbs} title={entry ? entryTitle(entry) : "Chapter"} /><ErrorState error={q.error ?? "Missing chapter"} /></Page>;
   const actions = (
     <span className="no-print contents">{/* on paper: the text, not the controls (index.css, print) */}
       <NavArrow dir="prev" href={prev?.href} label={prev ? `Previous: ${prev.label}` : "Previous chapter"} />
@@ -289,6 +504,7 @@ export function ProseChapter() {
     );
   }
 
+  const last = blocks.length ? blocks[blocks.length - 1].pEnd : 0;
   return (
     <Page>
       <motion.div aria-hidden className="fixed inset-x-0 top-14 z-30 h-0.5 origin-left bg-accent" style={{ scaleX: progress }} />
@@ -299,14 +515,25 @@ export function ProseChapter() {
         <AuthorityBadge profile={d.authority_profile} corrected={others} />
         <SourceLink path={rawPath.prose(code, stem)} className="no-print ml-auto" />
       </div>
+      {/* a place remembered from an earlier visit: offered, not imposed */}
+      {place.offer && (
+        <div role="status" className="no-print measure mx-auto mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-accent/40 bg-accent-soft px-4 py-2.5 text-sm text-ink">
+          <History aria-hidden className="size-4 shrink-0 text-accent" />
+          <span className="min-w-0 flex-1">You stopped reading at paragraph <span className="tabular-nums">{place.offer.p}</span> of <span className="tabular-nums">{last}</span>.</span>
+          <button type="button" onClick={place.accept} className="btn btn-sm btn-primary">Continue from there</button>
+          <button type="button" aria-label="Dismiss: read from the beginning" onClick={place.dismiss} className="grid size-7 place-items-center rounded-full text-muted hover:text-ink max-sm:size-11"><X className="size-4" /></button>
+        </div>
+      )}
       <motion.article initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="measure mx-auto">
-        {blocks.length ? <ProseBody blocks={blocks} /> : <p className="py-10 text-center text-muted">This chapter has no text in the source file.</p>}
+        <div ref={text}>
+          {blocks.length ? <ProseBody blocks={blocks} flash={place.flash} /> : <p className="py-10 text-center text-muted">This chapter has no text in the source file.</p>}
+        </div>
         <KnowledgePanel kind="b" id={stem} className="no-print mt-12" />
         {/* stage 3 → stage 4 status of this chapter's file (pipeline feature); renders nothing until that feature exists */}
         <Stage4Card kind="b" id={stem} className="mt-6" />
         <Ornament className="mt-12" />
-        <PrevNext prev={prev} next={next} pending={books.isPending} className="no-print" />
-        {book && at >= 0 && <p className="no-print mt-4 text-center text-xs tabular-nums text-faint"><Fragment>{at + 1} of {list.length} in </Fragment><Link to={to.proseBook(code)} className="hover:text-accent">{book.title}</Link></p>}
+        <PrevNext prev={prev} next={next} pending={pending} className="no-print" />
+        {book && at >= 0 && <p className="no-print mt-4 text-center text-xs tabular-nums text-faint">{at + 1} of {list.length} in <Link to={to.proseBook(code)} className="hover:text-accent">{book.title}</Link></p>}
         {/* passages from other works closest in wording (search by meaning); loads only near the window, hides itself when it has nothing */}
         <CloseInMeaning key={`m-${stem}`} kind="book" id={stem} className="no-print mt-12" />
       </motion.article>

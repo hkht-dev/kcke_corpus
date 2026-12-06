@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { useDays, useLecture, useLectureMap, useLectures, useLetter, usePlaces, useStats, useVerse, useVerseChapter } from "@/lib/data";
+import { useChapterTitle, useDays, useLecture, useLectureMap, useLectures, useLetter, usePlaces, useStats, useVerse, useVerseChapter } from "@/lib/data";
 import { BOOK_TITLES, catLabel, divisionKey, divisionLabel, fmtDate, to, verseBook } from "@/lib/refs";
 import type { RawTurn } from "@/lib/types";
 import { CardFoot, CardHead, CardMessage, CardSkeleton, EmbedShell, Md, Ornament, TONE, useEmbedOpts, type FrameOpts } from "./frame";
@@ -40,6 +40,7 @@ function VerseCard({ rawId, pending, opts, kicker, msgId }: { rawId: string | un
   const upTo = typeof range?.start_verse_num === "number" && typeof range.end_verse_num === "number" && range.end_verse_num > range.start_verse_num ? `–${range.end_verse_num}` : "";
   const ref = v.id ? refLabel(v.id) + upTo : "";
   const division = v.id && book !== "ISO" && book !== "NOI" ? divisionLabel(divisionKey(v.id)) : "";
+  const chapterTitle = useChapterTitle(v.id || undefined, d?.chapter_title);   // the index's, where the file carries another chapter's title
   const deva = show("deva") ? d?.verse_text_devanagari?.trim() : "";
   const iast = show("iast") ? (d?.verse_text_iast || d?.verse_text || "").trim() : "";
   const purport = show("purport") && d?.purport_paragraphs?.length ? excerpt(d.purport_paragraphs[0].text, c ? 420 : 900) : null;
@@ -54,7 +55,7 @@ function VerseCard({ rawId, pending, opts, kicker, msgId }: { rawId: string | un
       ) : (
         <>
           <CardHead compact={c} eyebrow={kicker ?? bookTitle} title={ref}
-            meta={<>{[kicker ? bookTitle : "", division, d.chapter_title ?? ""].filter(Boolean).map((s, i) => <span key={i}>{i > 0 && dot}{s}</span>)}</>} />
+            meta={<>{[kicker ? bookTitle : "", division, chapterTitle].filter(Boolean).map((s, i) => <span key={i}>{i > 0 && dot}{s}</span>)}</>} />
           <div className={cn(c ? "px-4 pb-4 pt-3" : "px-5 pb-6 pt-5 sm:px-7")}>
             {(deva || iast) && (
               <div className="text-center">

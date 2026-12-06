@@ -82,6 +82,10 @@ const useShell = create<{ help: boolean; zen: boolean; setHelp: (help: boolean) 
 }));
 /** Open the shortcuts overlay from anywhere — a footer link, a menu item, a palette command. */
 export const openShortcutsHelp = () => useShell.getState().setHelp(true);
+/** Run a shortcut's action by its id from elsewhere — the palette's commands ("random", "zen", "bigger", "smaller").
+ *  False for an unknown id, and while the dispatcher is not mounted. */
+let runner: ((id: string) => boolean) | null = null;
+export const runShortcut = (id: string): boolean => runner?.(id) ?? false;
 
 type Say = (body: ReactNode, ms?: number) => void;
 const visible = (el: Element) => el.getClientRects().length > 0;
@@ -246,6 +250,10 @@ export function Shortcuts() {
     };
   }, [navigate, qc, say]);
   const run = useCallback((s: Shortcut) => { if (s.href) navigate(s.href); else actions[s.id as ActionId](); }, [actions, navigate]);
+  useEffect(() => {
+    runner = (id) => { const s = SHORTCUTS.find((x) => x.id === id); if (s) run(s); return !!s; };
+    return () => { runner = null; };
+  }, [run]);
 
   /* ---- the dispatcher ---- */
   useEffect(() => {

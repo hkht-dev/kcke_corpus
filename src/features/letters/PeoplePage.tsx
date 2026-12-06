@@ -1,7 +1,7 @@
 import { memo, useDeferredValue, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import * as d3 from "d3";
-import { Mic, ScrollText } from "lucide-react";
+import { Mic, ScrollText, Waypoints } from "lucide-react";
 import { useLectures, usePeople } from "@/lib/data";
 import { fold, to } from "@/lib/refs";
 import type { PersonStub } from "@/lib/types";
@@ -64,6 +64,7 @@ export default function PeoplePage() {
         eyebrow="Correspondents & voices"
         title="People"
         lede={<>{nf(all.length)} people appear in the archive: {nf(totals.recipients)} received letters and {nf(totals.speakers)} are heard speaking in the recorded talks and conversations.</>}
+        actions={<Link to={to.network()} className="btn max-sm:h-11" title="Who spoke in the same talks: the people as a network"><Waypoints className="size-4" aria-hidden />Network</Link>}
       />
       <LensBanner className="mb-4" />
       <PeopleBubbles people={shown} period={lens.active ? lens.label : null} />

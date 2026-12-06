@@ -1,17 +1,17 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 05:16 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 05:26 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 4 fixed, 2 partly, 0 need the owner, 0 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 724 open (4 closed, 0 %).**
+**730 findings: 20 fixed, 2 partly, 0 need the owner, 0 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 708 open (20 closed, 2 %).**
 
 ## By severity
 
 | Severity | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open |
 |---|---|---|---|---|---|---|---|---|---|
 | critical | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
-| high | 19 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 18 |
-| medium | 243 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 239 |
-| low | 318 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 317 |
+| high | 19 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 16 |
+| medium | 243 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 232 |
+| low | 318 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 310 |
 | upgrade ideas | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 144 |
 
 ## By package
@@ -21,14 +21,14 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | Package | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open | Builder |
 |---|---|---|---|---|---|---|---|---|---|---|
 | talks-text | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 04:42 |
-| talks-ui | 19 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | at work since 06 Dec 04:42 |
+| talks-ui | 19 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 04:42 |
 | letters-people | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 04:42 |
-| reader-verse | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 | at work since 06 Dec 04:42 |
+| reader-verse | 25 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | at work since 06 Dec 04:42 |
 | reader-books | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | at work since 06 Dec 04:42 |
-| language | 5 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 2 | at work since 06 Dec 04:42 |
+| language | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 04:42 |
 | timeplace-days | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 | at work since 06 Dec 04:42 |
-| timeplace-places | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 04:42 |
-| home-journeys-network | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | at work since 06 Dec 04:42 |
+| timeplace-places | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | at work since 06 Dec 04:42 |
+| home-journeys-network | 20 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 04:42 |
 | search | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 28 | at work since 06 Dec 04:42 |
 | palette | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 04:42 |
 | sem | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 04:42 |
@@ -75,7 +75,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | A8a-01 | high | lock-server | open | The server lock switches itself off when one database setting is missing at run time, and no release stage tests that state |
 | A7b-11 | high | highlights | open | Highlights and notes left on a device by one account are shown to, and pushed into, the next account that signs in there (found by reading the code; confirmed by runs of two other reviewers on the locked local copy) |
 | A12-02 | high | shared-text | open | Raw link code is printed inside the purports of 811 verses (about 1,230 places) and inside 75 prose chapters (293 places): "[[bg/4/9/[Bg. 4.9] ]]" |
-| A12-03 | high | reader-verse | open | Śrīmad-Bhāgavatam 2.5.5: the first word-for-word pair ("ātman (ātmani)—by self") is not shown |
+| A12-03 | high | reader-verse | fixed | The first pair of SB 2.5.5 is shown: the list reads 'ātman (ātmani) — by self; bhāvayase — manifest; …; aklamaḥ — without help.' (11 pairs). Cause repaired, not the symptom: the parser (moved to src/features/reader/wordforword.ts, a file without imports so that checks can run it over every verse) cu |
 | A6b-08 | high | upstream | open | In the source (stage 3) the `translation` field of ten verses holds more than the translation — the whole purport (Cc. Madhya 23.51), a chapter colophon (7 Śrīmad-Bhāgavatam verses), markup residue, a sentence twice — and about 17 more carry scanning errors; the mirror is faithful, so the verse page |
 | A1a-15 | high | upstream | open | Sanskrit verses in 'Beyond Birth and Death', chapter 1, are shown with garbled words (source file) |
 | A5a-34 | high | index-a | open | 13 chapters of Śrīmad-Bhāgavatam and Śrī Caitanya-caritāmṛta are shown under a chapter title that is not the book's own — 1,008 verses — for example SB 5.18 as 'The Śrī Śuka and Other Cultural Paraphernalia of the Different Islands', SB 9.7 under the title of 9.17, Cc. Madhya 2 under the title of Ma |
@@ -88,7 +88,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | A8b-06 | high | gate-client | open | Readers are told 'no advertising or analytics trackers' and 'your reading time … can be read only by you', while a statistics script of the hosting reports every page opened, every click and the time spent |
 | A10e-06 | high | sync | open | The sync copies whatever folder appears upstream: the pastime corpus now being prepared there (books about Śrīla Prabhupāda by other authors, in copyright, 30 of 83 books marked permission "NO") would land in the public data repository and in the source browser at the next sync, with no decision and |
 | A1b-03 | high | index-a | open | Word page: the 'Books' tile and the 'Where it appears' chart are worked out from the first 60 verses in corpus order - 'ca' is shown as '1 book - BG', 'krsna' as CC 32 (389 in the data) |
-| A3b-03 | high | home-journeys-network | open | Guided journeys count the second file of one recording as a separate talk: 412 such stops in 39 of the 71 journeys (“Initiations”: 166 stops for 95 recordings; “Prabhupāda in Los Angeles”: 540 talks, the place page says 497) |
+| A3b-03 | high | home-journeys-network | fixed | Every path now holds a recording once. definitions.ts: a talk stop that is the second file of a recording (dupOf) is left out wherever the first file is on the same path (oncePerRecording: the rule of the day and person pages); it stays only where the first file is filed under another kind or series |
 | A10c-02 | high | provenance | open | About page gives wrong figures for the letters: "6,582 letters to 2,316 people, written from 112 places" — the data has 1,803 recipients and 87 places |
 | A1b-02 | high | reader-verse | open | Verse share card: the text is not fitted to the card - the attribution line is pushed out of the image: clipped for 6 of 18 sampled verses at the default settings (12 of 18 in the square shape), gone on long verses |
 

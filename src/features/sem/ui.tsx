@@ -63,9 +63,11 @@ export function useInView(ref: RefObject<Element | null>, margin = "400px"): boo
   return seen;
 }
 
-/** Second line of a passage: its book or category, its part, its date and place. */
+/** Second line of a passage: its book or category, its part, its date and place. A talk or a letter that carries no
+ *  date says "Undated" (an empty line would read as a fault); verses and books have no date. */
 export function subLine(n: { kind: SemKind; sub?: string; date?: string | null; place?: string | null }): string {
-  return [n.sub, when(n.date), n.place].filter(Boolean).join(" · ");
+  const date = when(n.date) || (n.kind === "talk" || n.kind === "letter" ? "Undated" : "");
+  return [n.sub, date, n.place].filter(Boolean).join(" · ");
 }
 
 export type NeighbourSource = { units: number[] } | { kind: SemKind; id: string; seg?: number | null };

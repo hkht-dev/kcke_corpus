@@ -353,29 +353,42 @@ export const pickRandom = <T,>(a: T[]): T | undefined => (a.length ? a[Math.floo
 
 /* One person, several spellings. The extraction wrote "Śrīla Prabhupāda" (702 stories), "A.C. Bhaktivedanta Swami
    Prabhupada" (489) and "Prabhupāda" (206) as three characters, and "Śrī Caitanya Mahāprabhu" (1,030), "Caitanya
-   Mahāprabhu" (185), "Lord Caitanya Mahāprabhu" (101) and "Lord Śrī Caitanya Mahāprabhu" (41) as four. Each is one
-   filter and one name here (review finding A5b-15):
+   Mahāprabhu" (185), "Lord Caitanya Mahāprabhu" (101), "Lord Caitanya" (52) and "Lord Śrī Caitanya Mahāprabhu" (41) as
+   five. Each is one filter and one name here (review finding A5b-15):
    - the spellings of Śrīla Prabhupāda's bare name are one key, and the site always says "Śrīla Prabhupāda";
-   - a leading honorific (Śrī, Śrīla, Śrīmatī, Śrīman, Lord) does not make another person;
-   - "Mahārāja Parīkṣit" and "Parīkṣit Mahārāja" are one name; "Krishna" is "Kṛṣṇa";
+   - a leading title of respect (Śrī, Śrīla, Śrīmatī, Śrīmān, Lord) does not make another name;
+   - "Mahārāja Parīkṣit" and "Parīkṣit Mahārāja" are one name; the older spellings "Krishna", "Chaitanya" and
+     "Goswami" are "Kṛṣṇa", "Caitanya" and "Gosvāmī"; "Lord Caitanya" is Caitanya Mahāprabhu;
    - a node id where a name was expected ("Concept_Vyasadeva") is read as the name it spells.
-   Nothing else is folded: "King Uttara" and "Uttarā", or the several persons called Bharata or Vāsudeva, cannot be told
-   apart or joined by their spelling — that needs the identity of the person in the data (asked of the generator). */
+   The key is a NAME, not a person: one name can belong to more than one person (Hayagrīva the disciple and Lord
+   Hayagrīva; Mukunda Datta and Mukunda the disciple; the several called Bharata), and one person can still stand
+   under two names ("Nṛsiṁhadeva", "Nṛsiṁha-deva"). Telling persons apart needs their identity in the data — asked of
+   the generator. */
 const SP = "srila prabhupada";
 const NAME_ALIAS = new Set(["prabhupada", "a.c. bhaktivedanta swami prabhupada", "a. c. bhaktivedanta swami prabhupada", "a.c. bhaktivedanta swami prabhupada…",
   "ac bhaktivedanta swami prabhupada", "his divine grace a.c. bhaktivedanta swami prabhupada", "bhaktivedanta swami prabhupada"]);
+const TITLES = new Set(["sri", "srila", "srimati", "sriman", "lord"]);
 const HONORIFIC = /^(?:(?:sri|srila|srimati|sriman|lord)\s+)+(?=\S)/;
+const respell = (k: string) => k.replace(/\bkrishna\b/g, "krsna").replace(/\bchaitanya\b/g, "caitanya").replace(/\bgoswami\b/g, "gosvami");
 /** A node id of the extraction standing where words were expected ("Concept_NaradaMuni", "Person_Arjuna"). */
 export const isNodeId = (s: string) => /^(?:Concept|Person)_[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*$/.test(s);
-/** Folded key of one `extra` value (an application area, a character). */
+/** Folded key of one `extra` value (an application area, a character). Applying it to a key gives the same key. */
 export const xkey = (label: string) => {
   const raw = label.trim();
   let k = ffold(isNodeId(raw) ? conceptFallback(raw) : raw);
   if (NAME_ALIAS.has(k)) return SP;
-  k = k.replace(HONORIFIC, "").replace(/\bkrishna\b/g, "krsna");
+  k = respell(k.replace(HONORIFIC, ""));
   const m = /^maharaja (\S+)$/.exec(k);
   if (m) k = `${m[1]} maharaja`;
+  if (k === "caitanya") k = "caitanya mahaprabhu";
   return NAME_ALIAS.has(k) ? SP : k;
+};
+/** The words of a typed part of a name, folded as `xkey` folds names (titles of respect left out): a name matches
+    when its key holds every one of them. */
+export const xwords = (text: string) => {
+  const all = respell(ffold(text.trim())).split(/\s+/).filter(Boolean);
+  const w = all.filter((x) => !TITLES.has(x));
+  return w.length ? w : all;
 };
 /** The label to show for an `extra` value: as extracted, except that Śrīla Prabhupāda is always named in full
     ("Prabhupāda's father" reads "Śrīla Prabhupāda's father") and a node id is shown as the name it spells. */

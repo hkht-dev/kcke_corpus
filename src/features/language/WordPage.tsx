@@ -201,10 +201,11 @@ export default function WordPage() {
                     ? <>Verses of each book whose word-for-word gives this word; the bar is the share of all {nf(e.n)}.</>
                     : <>Counted in the {nf(e.v.length)} verses listed below only — the first of {nf(e.n)} in the order of the books, so the later books are missing or too small here.</>}
                 </p>
-                <ul className="mt-5 space-y-4">
+                <ul className="mt-5 space-y-4 max-sm:space-y-2">
                   {(books.complete ? books.rows : inBooks).map((b) => (
                     <li key={b.book}>
-                      <Link to={to.book(b.book)} className="group block" title={`Open ${BOOK_TITLES[b.book] ?? b.book}`}>
+                      {/* on a phone the row is a 44 px target (its padding is taken from the space between the rows) */}
+                      <Link to={to.book(b.book)} className="group block max-sm:py-1" title={`Open ${BOOK_TITLES[b.book] ?? b.book}`}>
                         <div className="flex items-baseline justify-between gap-3 text-sm">
                           <span className={cn("group-hover:text-accent", b.n ? "text-ink" : "text-faint")}>{BOOK_TITLES[b.book] ?? b.book}</span>
                           <span className="tabular-nums text-muted">{b.n ? <>{nf(b.n)} <span className="text-xs text-faint">{versesWord(b.n)}</span></> : <span className="text-faint">none</span>}</span>
@@ -261,9 +262,9 @@ export default function WordPage() {
       )}
 
       <p className="mt-10 text-sm text-muted">
-        <a href={indexUrl(`dict/${letter}.json`)} className="inline-flex items-center gap-1.5 hover:text-accent" target="_blank" rel="noreferrer"><Braces aria-hidden className="size-4" />View index JSON for this letter</a>
-        <span className="mx-2 text-faint">·</span>
-        <Link to={to.openData()} className="hover:text-accent">How this dictionary is generated</Link>
+        <a href={indexUrl(`dict/${letter}.json`)} className="inline-flex items-center gap-1.5 hover:text-accent max-sm:min-h-11" target="_blank" rel="noreferrer"><Braces aria-hidden className="size-4" />View index JSON for this letter</a>
+        <span aria-hidden className="mx-2 text-faint">·</span>
+        <Link to={to.openData()} className="hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">How this dictionary is generated</Link>
       </p>
     </Page>
   );

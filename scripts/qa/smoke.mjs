@@ -56,6 +56,7 @@ const ROUTES = [
   ["/dictionary", "dictionary"], ["/dictionary/dharma", "word"], ["/slokas", "slokas"], ["/search?q=surrender", "search"],
   // search by meaning: tested once its data is generated (public/index/sem/manifest.json), not before
   fs.existsSync(path.join(ROOT, "public/index/sem/manifest.json")) && ["/meaning?q=pleasure%20and%20pain%20come%20and%20go", "meaning"],
+  fs.existsSync(path.join(ROOT, "public/index/sem/map.bin")) && ["/meaning/map", "meaning-map"],
   ["/explore", "explore"], ["/explore/atlas", "explore-atlas"], ["/explore/flows", "explore-flows"], ["/explore/heat", "explore-heat"],
   ["/explore/trends", "explore-trends"], ["/explore/words", "explore-words"], ["/explore/constellation", "explore-constellation"],
   ["/constellation", "constellation"], ["/constellation/verse/BG_2_13", "constellation-verse"],

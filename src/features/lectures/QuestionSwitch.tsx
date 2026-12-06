@@ -66,7 +66,7 @@ export function QuestionSwitch({ here, carry, className }: { here: QuestionList;
   }, [here]);
   return (
     <nav ref={row} aria-label="The three lists of questions"
-      className={cn("no-print scrollbar-thin -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 font-sans md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0", className)}>
+      className={cn("no-print scrollbar-thin -mx-4 flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 pb-1 font-sans md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0", className)}>
       {lists.map((l) => {
         const on = l.key === here;
         const body = (

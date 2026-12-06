@@ -16,11 +16,30 @@ export type LectureCol = "BG" | "SB" | "CC" | "CONV";
 export interface Manifest {
   generatedAt: string;
   source: { repo: string; commit: string; commitDate: string; path: string };
-  counts: { verses: number; lectures: number; letters: number; bookChapters: number; files: number; words: number; qa: number; dictWords: number; places: number; people: number };
+  /** Each a count of source files unless it says otherwise: files = verses + lectures + letters + bookChapters + songs.
+   *  `words` are those of the first four; the songs' words are `songWords`. (What every headline number counts,
+   *  word for word: index/figures.json.) */
+  counts: { verses: number; lectures: number; letters: number; bookChapters: number; files: number; words: number; qa: number; dictWords: number; places: number; people: number; songs?: number; songWords?: number };
   verseBooks: { book: VerseBook; title: string; verses: number; divisions: number; words: number }[];
-  proseBooks: { code: string; title: string; chapters: number; words: number }[];
+  /** chapters = files of the book; numbered = its chapters (one stored in parts counted once); sections = prefaces,
+   *  introductions, appendix pieces */
+  proseBooks: { code: string; title: string; chapters: number; numbered?: number; sections?: number; words: number }[];
+  /** the prose books counted once, for every page: files = chapterFiles + sections + headings; `chapters` counts a
+   *  chapter stored in parts once (src/features/reader/proseText.ts `census` is the same rule on books.json) */
+  prose?: { books: number; files: number; chapters: number; chapterFiles: number; sections: number; headings: number };
+  /** first lines per letter of the śloka index (index/slokas/{letter}.json); a letter that is absent has no file */
+  slokaLetters?: Record<string, number>;
+  /** division key → title, only for the chapters whose title is NOT the one their verse files carry (the files of 13
+   *  chapters carry another chapter's title; reviewed list scripts/overrides/chapter_titles.json). "" = no title can
+   *  be given. A place that shows one verse reads the file's `chapter_title` unless the chapter stands here
+   *  (useChapterTitle in src/lib/data.ts); the contents and chapter files of the index already carry these titles. */
+  chapterTitles?: Record<string, string>;
   years: [number, number];
 }
+
+/** index/figures.json — every headline number of the library with one line saying exactly what it counts
+ *  (recordings or files, with or without songs …). A page that states a number takes it from here. */
+export interface Figures { about: string; figures: Record<string, { value: number; counts: string }> }
 
 /** index/verses/toc/{BOOK}.json */
 export interface VerseToc {
@@ -33,6 +52,9 @@ export interface VerseDivision {
   key: string;          // "BG_2" | "SB_1_02" | "CC_ADI_01" | "ISO" | "NOI"
   chapter: number;
   title: string;        // chapter title ("" if unknown)
+  /** only where no title can be given (the source files carry one that is not the chapter's own and state the right
+   *  one nowhere): what the chapter describes, in the words of its own closing line */
+  describes?: string;
   count: number;        // verse files
   words: number;
   cites: number;        // total citations of its verses elsewhere in the corpus
@@ -42,6 +64,7 @@ export interface VerseDivision {
 export interface VerseChapter {
   key: string; book: VerseBook; title: string; label: string; // label e.g. "Bhagavad-gītā · Chapter 2"
   prev: string | null; next: string | null;                   // neighbouring division keys
+  describes?: string;                                         // see VerseDivision.describes
   verses: VerseStub[];
 }
 export interface VerseStub {
@@ -114,7 +137,11 @@ export interface ProseChapterStub {
 /** index/places.json */
 export interface Place {
   slug: string; name: string; country: string;
-  lat: number | null; lng: number | null;   // null when not geocoded
+  lat: number | null; lng: number | null;   // null: no point on the map (not located, or `region`)
+  /** the name gives only a country, a state or a district ("India", "West Bengal"): listed, never drawn */
+  region?: boolean;
+  /** every way the source files write this place (`location` of a talk, `place_written` of a letter), as found */
+  as?: string[];
   lectures: number; letters: number;
   first: string | null; last: string | null;
   byYear: Record<string, [number, number]>; // year -> [lectures, letters]
@@ -144,9 +171,32 @@ export interface QaItem {
 }
 
 /** index/dict/index.json and index/dict/{letter}.json (letter = a-z of the diacritic-folded word, "_" otherwise) */
-export interface DictIndex { total: number; letters: Record<string, number>; top: [string, number][] }
+export interface DictIndex {
+  total: number; letters: Record<string, number>; top: [string, number][];
+  /** times a word is given in the word-for-word lists · word-to-verse links · verses a letter file lists for one word
+   *  at most · words with more (each has a file of its own, index/dict/w/{f}.json) */
+  uses?: number; links?: number; listed?: number; files?: number;
+}
+/** One headword. The headword is the term as the verse page asks for it (emphasis marks off): every "Dictionary" link
+ *  of a verse page finds its entry. Renderings carry no emphasis marks either. */
+export interface DictEntry {
+  n: number;                 // verse files in which the word is given
+  m: [string, number][];     // its renderings with the number of uses, the 12 most frequent
+  v: string[];               // verse ids: all of them up to 60; of a word with more, 60 chosen across the books
+  b?: Record<string, number>; // verse files per book (BG, SB, CC, ISO, NOI) — the whole count, whatever `v` lists
+  u?: number;                // times the word is given, when more than n (twice in one verse)
+  mn?: number;               // how many renderings there are, when more than the 12 listed
+  f?: string;                // only for a word with more than 60 verses: index/dict/w/{f}.json holds them all
+}
 /** word (IAST) -> entry */
-export type DictShard = Record<string, { n: number; m: [string, number][]; v: string[] }>; // m: meanings w/ counts (top 12); v: verse ids (≤60)
+export type DictShard = Record<string, DictEntry>;
+/** index/dict/w/{f}.json — a word with more verses than a letter file lists: every verse, and the rendering used in each */
+export interface DictWordFile {
+  w: string; n: number; u: number; b: Record<string, number>;
+  m: [string, number][];     // every rendering with its number of uses, most frequent first
+  v: string[];               // every verse id, in the order of the books
+  g: number[];               // for each verse of `v`: index into `m` of the rendering given there (-1: none)
+}
 
 /** index/slokas/{letter}.json — sorted [firstLineIAST, verseId] */
 export type SlokaShard = [string, string][];
@@ -157,13 +207,32 @@ export interface Stats {
   wordsByCollection: Record<string, number>;       // verses, lectures, letters, books
   topCited: [string, number][];                    // top 200 verses
   flows: { from: string; to: string; n: number }[]; // lecture category | "letter" | "book" -> cited scripture (BG/SB/CC/ISO/NOI + per-canto e.g. SB_01)
-  authority: Record<string, number>;               // authority_code -> files
+  authority: Record<string, number>;               // authority_code -> files, as the files themselves say
+  /** files whose own code says "Śrīla Prabhupāda" although somebody else wrote the piece (counted in `authority`
+   *  under the code they carry, `filed`): who wrote each and the code to show instead — reviewed list
+   *  scripts/overrides/authorship.json, checked against the text at every build */
+  authorship?: { files: number; words: number; byTier: Record<string, number>;
+    units: { id: string; code: string; book: string; title: string; wc: number; by: string; tier: string; filed: string }[] };
+  /** the songs, which have their own index (index/songs/): counted here so that the totals name them. `authority` is
+   *  the code every song file carries (its English rendering), `lyricAuthority` the code of the lyric itself */
+  songs?: { files: number; stanzas: number; words: number; authors: number; noAuthorNamed: number; songbooks: number;
+    authority: Record<string, number>; lyricAuthority: Record<string, number>; verification: Record<string, number>; extraction: Record<string, number> };
   verification: Record<string, number>;
   categories: Record<string, number>;              // lecture category -> count
   quality: { undatedLetters: number; unresolvedReplies: number; segmentsWithoutTimestamps: number; unknownLocations: number; ungeocodedPlaces: number; partialDates?: number; duplicateRecordings?: number };
   atlas: AtlasNode;                                // hierarchy for treemap/sunburst
 }
 export interface AtlasNode { name: string; key?: string; href?: string; words?: number; items?: number; children?: AtlasNode[] }
+
+/** index/unresolved.json — references to a verse that find no text in the library: a work list, and the reason a page
+ *  can give the reader ("that canto is not in the library yet") */
+export interface Unresolved {
+  about: string; occurrences: number; refs: number;
+  reasons: Record<string, string>;                             // reason key -> one sentence
+  byReason: Record<string, { refs: number; occurrences: number }>;
+  list: { ref: string; label: string; reason: string; n: number; in: Partial<Record<XrefKind, number>>;
+    at: ([XrefKind, string] | [XrefKind, string, number])[] }[]; // every place: [kind, source id] or [kind, talk id, segment]
+}
 
 /** index/changelog.json — newest first */
 export interface SyncEntry { syncedAt: string; commit: string; commitDate: string; added: number; changed: number; removed: number; total: number; samples: { added: string[]; changed: string[]; removed: string[] } }

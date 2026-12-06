@@ -6,7 +6,7 @@ import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { ExplorerShell, ROW, useExplorer, type Explorer } from "./Explorer";
 import { CardFoot, CardShell, ConceptChips, Eyebrow, Facet, Save, SourceLine, VirtualGrid, soft } from "./parts";
-import { pretty, tallyExtra, xkeys, type Row } from "./lib";
+import { pretty, tallyExtra, xkey, xkeys, type Row } from "./lib";
 
 const PER_GROUP = 6, MAX_GROUPS = 40;
 type Line =
@@ -67,17 +67,19 @@ export function InstructionCard({ row }: { row: Row }) {
   );
 }
 
+/** The figures count the instructions of the whole catalogue: they are shown once every domain is read. */
 function AppFilter({ ex, app, apps }: { ex: Explorer; app: string; apps: [string, string, number][] }) {
   const pick = (k: string | null) => ex.set({ dom: k });
+  const exact = ex.exact;
   return (
     <div className={ROW}>
       <span className="mr-1 inline-flex shrink-0 items-center gap-1.5 label"><ListChecks className="size-3.5" />Applies to</span>
-      {apps.slice(0, 9).map((a) => <Facet key={a[0]} active={app === a[0]} onClick={() => pick(app === a[0] ? null : a[0])} count={a[2]}>{pretty(a[1])}</Facet>)}
+      {apps.slice(0, 9).map((a) => <Facet key={a[0]} active={app === a[0]} onClick={() => pick(app === a[0] ? null : a[0])} count={exact ? a[2] : undefined}>{pretty(a[1])}</Facet>)}
       {apps.length > 9 && (
         <select aria-label="More areas of application" value={apps.slice(9).some((a) => a[0] === app) ? app : ""} onChange={(e) => pick(e.target.value || null)}
           className="h-11 max-w-[11rem] shrink-0 rounded-full border border-line bg-surface px-2 text-xs text-ink outline-none focus-visible:border-accent sm:h-7">
           <option value="">More areas…</option>
-          {apps.slice(9, 300).map((a) => <option key={a[0]} value={a[0]}>{pretty(a[1])} ({nf(a[2])})</option>)}
+          {apps.slice(9, 300).map((a) => <option key={a[0]} value={a[0]}>{pretty(a[1])}{exact ? ` (${nf(a[2])})` : ""}</option>)}
         </select>
       )}
       {app && <button type="button" onClick={() => pick(null)} className="inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap text-xs text-accent hover:underline sm:min-h-0"><X className="size-3" />All areas</button>}
@@ -87,7 +89,7 @@ function AppFilter({ ex, app, apps }: { ex: Explorer; app: string; apps: [string
 
 export default function InstructionsPage() {
   const [params] = useSearchParams();
-  const app = params.get("dom") ?? "";
+  const app = xkey(params.get("dom") ?? "");
   const extra = useMemo(() => ({ sig: app, keys: ["dom"], test: app ? (r: Row) => xkeys(r).includes(app) : () => true }), [app]);
   // this page groups the whole catalogue by area of application and gives each area its figure: every domain is read
   const ex = useExplorer("instructions", { extra, all: true });
@@ -134,13 +136,14 @@ export default function InstructionsPage() {
             <div className="pt-6">
               <div className="flex items-baseline justify-between gap-3 rounded-t-2xl border border-line bg-raised/60 px-4 py-3 sm:px-5">
                 <h2 className="h-card">{l.label}</h2>
-                <span className="shrink-0 text-xs tabular-nums text-muted">{nf(l.n)} {l.n === 1 ? "instruction" : "instructions"}</span>
+                {/* a figure of the whole catalogue: not shown while domains are still being read */}
+                {ex.exact && <span className="shrink-0 text-xs tabular-nums text-muted">{nf(l.n)} {l.n === 1 ? "instruction" : "instructions"}</span>}
               </div>
             </div>
           ) : l.t === "more" ? (
             <button type="button" onClick={() => ex.set({ dom: l.app })}
               className="flex w-full items-center justify-center gap-2 rounded-b-2xl border-x border-b border-line bg-surface px-4 py-3 text-sm text-accent hover:bg-accent-soft/30">
-              Show all {nf(l.n)} for {l.label}<ArrowRight className="size-4" />
+              Show all {ex.exact ? `${nf(l.n)} ` : ""}for {l.label}<ArrowRight className="size-4" />
             </button>
           ) : <Item row={l.row} last={l.last} app={app} onApp={onApp} />} />
       </div>

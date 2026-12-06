@@ -1,8 +1,10 @@
 import { memo, useMemo, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import * as d3 from "d3";
-import { ArrowLeft, FileJson, MapPin, Mic } from "lucide-react";
-import { indexUrl, useLectureMap, useLectures, useLetterMap, useLetters, usePerson } from "@/lib/data";
+import { useQuery } from "@tanstack/react-query";
+import { ArrowLeft, ArrowRight, FileJson, MapPin, Mic, Waypoints } from "lucide-react";
+import { getJSON, indexUrl, useLectureMap, useLectures, useLetterMap, useLetters, usePerson } from "@/lib/data";
+import { kgTo, kgUrl } from "@/lib/kg";
 import { catLabel, to, verseLabel } from "@/lib/refs";
 import type { LectureStub, LetterStub } from "@/lib/types";
 import { cn } from "@/lib/cn";
@@ -12,11 +14,13 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { s4To } from "@/lib/stage4";
 import { talkKindColor } from "@/features/lectures/lib";
-import { CITED_VERSE, ChartTip, Holding, SectionTitle, Segmented, TallLoading, VirtualGrid } from "./parts";
+import { NODE_MIN_ITEMS } from "@/features/network/lib";
+import { KgNotice } from "@/features/kg/KgNotice";
+import { CITED_VERSE, ChartTip, ConstellationLink, Holding, SectionTitle, Segmented, TallLoading, VirtualGrid } from "./parts";
 import { LetterCard } from "./LetterCard";
 import {
   MONTHS, activeYears, addressParts, byDate, dateParts, inLensLoose, isFullDate, isJointAddress, letterDate, monthKey, nameKeyStrict, niceDate, plural,
-  talkLooseDate, tint, useFilters, useWidth,
+  sameSpelling, talkLooseDate, tint, useFilters, useWidth,
 } from "./lib";
 import { layerOf, useLettersWithoutLayer, type LayerState } from "./layer";
 
@@ -41,6 +45,22 @@ function tally<X>(list: X[], of: (x: X) => { key: string; label: string; href?: 
   return [...m.values()].sort((a, b) => b.n - a.n || a.label.localeCompare(b.label));
 }
 const split = (list: Item[]) => { let T = 0; for (const it of list) if (it.kind === "T") T++; return { T, L: list.length - T }; };
+
+/* The questions a person asked, in the two lists that keep them: the Q&A list (the questions as the transcripts record
+   them) and the Question atlas (AI-extracted). Each list's small index file says how many each person asked once its
+   generator writes that — `people: { slug: n }` in index/qa/index.json and in kg/asked/index.json (asked of the builders
+   of the two generators: findings A10b-07 and A5b-32). Until a file carries the numbers its line is not shown: the
+   numbers are otherwise only inside the year files (20 MB), and a link without a number would lead to an empty list for
+   almost half of the people who speak in the talks. Only speakers ask, so only their pages read the two files; these
+   are the same cache entries as useQaIndex() and useKgAskedIndex(). */
+type PerPerson = { people?: Record<string, number> };
+interface Asked { talks: number; atlas: number; settled: boolean }
+function useAsked(slug: string, speaks: boolean): Asked {
+  const qa = useQuery({ queryKey: ["index", "qa/index.json"], queryFn: () => getJSON<PerPerson>(indexUrl("qa/index.json")), enabled: speaks, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1 });
+  const atlas = useQuery({ queryKey: ["kg", "asked/index.json"], queryFn: () => getJSON<PerPerson>(kgUrl("asked/index.json")), enabled: speaks, staleTime: Infinity, retry: 0 });
+  const n = (d: PerPerson | undefined) => { const v = d?.people?.[slug]; return typeof v === "number" && v > 0 ? v : 0; };
+  return { talks: n(qa.data), atlas: n(atlas.data), settled: !speaks || (!qa.isLoading && !atlas.isLoading) };
+}
 
 export default function PersonPage() {
   const { slug = "" } = useParams<{ slug: string }>();
@@ -115,6 +135,7 @@ export default function PersonPage() {
     return { shared, underOther, inGroups };
   }, [p, letters.data]);
   const bare = useMemo(() => (p && layer.none ? (p.letterIds ?? []).filter((id) => layer.none!.has(id)).length : 0), [p, layer.none]);
+  const asked = useAsked(slug, (p?.lectureIds?.length ?? p?.talks ?? 0) > 0);
 
   if (person.isLoading) return <Holding label="Finding this person…" />;
   if (person.error || !p) {
@@ -128,8 +149,9 @@ export default function PersonPage() {
   }
   const nLetters = p.letterIds?.length ?? p.letters; const nFiles = p.lectureIds?.length ?? p.talks;
   const years = activeYears(p);
-  // both lists are needed before anything can be counted honestly (dates, duplicate recordings)
-  const ready = !((nLetters > 0 && !letters.data && !letterList.isError) || (nFiles > 0 && !talks.data && !talkList.isError));
+  // both lists are needed before anything can be counted honestly (dates, duplicate recordings); the portrait is drawn
+  // once, with the questions the person asked, so nothing in it moves afterwards
+  const ready = !((nLetters > 0 && !letters.data && !letterList.isError) || (nFiles > 0 && !talks.data && !talkList.isError)) && asked.settled;
   const nTalks = ready ? total.L : nFiles;
   const twice = nFiles - nTalks;                          // transcript files that repeat a recording already counted
   const monthLabel = month ? `${MONTHS[+month.slice(5) - 1] ?? ""} ${month.slice(0, 4)}` : "";
@@ -159,9 +181,18 @@ export default function PersonPage() {
           : <Stat label="Heard at" value={ready ? plural(portrait.heardAt.length, "place") : "—"} sub={ready && portrait.heardAt[0] ? `most often ${portrait.heardAt[0].label}` : undefined} />}
       </div>
 
+      {/* from the person to the maps that show them among the others (the network holds whoever has at least three items) */}
+      <nav aria-label="This person on the maps" className="mt-3 flex min-h-6 flex-wrap items-center gap-x-5 gap-y-1 px-1">
+        <ConstellationLink kind="person" id={p.slug}>Explore their constellation</ConstellationLink>
+        {ready && nLetters + nTalks >= NODE_MIN_ITEMS && (
+          <Link to={to.network()} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent max-sm:min-h-11"><Waypoints className="size-4 shrink-0" aria-hidden />See in the network</Link>
+        )}
+      </nav>
+
       {!ready ? <TallLoading label="Collecting letters and talks…" /> : (
         <>
-          <Portrait p={portrait} lensOn={lens.active} letters={inLens.T} talks={inLens.L} />
+          <Portrait p={portrait} lensOn={lens.active} letters={inLens.T} talks={inLens.L}
+            asked={asked.talks > 0 || asked.atlas > 0 ? { talks: asked.talks, atlas: asked.atlas, qa: `${to.qa()}?who=${encodeURIComponent(p.name)}`, inAtlas: `${kgTo.asked()}?who=${encodeURIComponent(p.slug)}` } : undefined} />
           <ActivityTimeline items={items} lens={lens} month={month} onMonth={(m) => setParams({ m })} />
 
           {(showFiling || bare > 0) && (
@@ -195,12 +226,15 @@ export default function PersonPage() {
             </section>
           )}
 
-          <div className="mb-4 mt-8 flex flex-wrap items-center gap-2">
+          <div className="mb-4 mt-8 flex flex-wrap items-center gap-x-2 gap-y-3">
             <h2 className="h-section mr-auto">In date order</h2>
-            <MonthPicker items={seen} month={month} onMonth={(m) => setParams({ m })} />
-            <Segmented label="Show" value={type} onChange={(v) => setParams({ type: v === "all" ? null : v })}
-              options={[{ value: "all", label: <>All <span className="tabular-nums text-faint">{nf(tab.T + tab.L)}</span></> }, { value: "letters", label: <>Letters <span className="tabular-nums text-faint">{nf(tab.T)}</span></> }, { value: "talks", label: <>Talks <span className="tabular-nums text-faint">{nf(tab.L)}</span></> }]} />
-            <Segmented label="Order" value={order} onChange={(v) => setParams({ order: v === "old" ? null : v })} options={[{ value: "old", label: "Oldest" }, { value: "new", label: "Newest" }]} />
+            {/* R12: one row. On a phone the three controls stand side by side and the row scrolls sideways, edge to edge. */}
+            <div className="scrollbar-thin flex min-w-0 items-center gap-2 max-sm:-mx-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:py-1 sm:flex-wrap [&>*]:shrink-0">
+              <Segmented label="Show" value={type} onChange={(v) => setParams({ type: v === "all" ? null : v })}
+                options={[{ value: "all", label: <>All <span className="tabular-nums text-faint">{nf(tab.T + tab.L)}</span></> }, { value: "letters", label: <>Letters <span className="tabular-nums text-faint">{nf(tab.T)}</span></> }, { value: "talks", label: <>Talks <span className="tabular-nums text-faint">{nf(tab.L)}</span></> }]} />
+              <MonthPicker items={seen} month={month} onMonth={(m) => setParams({ m })} />
+              <Segmented label="Order" value={order} onChange={(v) => setParams({ order: v === "old" ? null : v })} options={[{ value: "old", label: "Oldest" }, { value: "new", label: "Newest" }]} />
+            </div>
           </div>
           {(lens.active || month) && (
             <p className="-mt-2 mb-4 text-xs text-muted" aria-live="polite">
@@ -211,7 +245,7 @@ export default function PersonPage() {
           )}
           {feed.length === 0
             ? <Empty>Nothing of this kind{month ? ` in ${monthLabel}` : ""}{lens.active ? " within the time lens" : ""}.</Empty>
-            : <VirtualGrid label={`Letters and talks: ${p.name}`} items={feed} rowHeight={150} minCol={330} maxCols={3} render={(it) => <FeedCard key={it.kind + it.id} it={it} layer={it.kind === "T" ? layerOf(it.id, layer) : undefined} />} />}
+            : <VirtualGrid label={`Letters and talks: ${p.name}`} items={feed} rowHeight={150} minCol={330} maxCols={3} render={(it) => <FeedCard key={it.kind + it.id} it={it} name={p.name} layer={it.kind === "T" ? layerOf(it.id, layer) : undefined} />} />}
         </>
       )}
       <p className="mt-8 text-xs text-faint">
@@ -221,11 +255,13 @@ export default function PersonPage() {
   );
 }
 
-/** One entry of the feed. A letter is the same envelope as in the letters explorer (addressed as the letter itself is, so a
- *  shared letter or another spelling of the name shows); a talk is a card of the same size. */
-const FeedCard = memo(function FeedCard({ it, layer }: { it: Item; layer?: LayerState }) {
+/** One entry of the feed. A letter is the same envelope as in the letters explorer, addressed as the letter itself is —
+ *  so a shared letter or a different form of the name shows ("Mr. Gupta") — except that a spelling which differs from
+ *  this page's heading only in diacritics or capitals is written as the heading has it (one spelling for one person on a
+ *  screen; the page says under its title how else the name appears). A talk is a card of the same size. */
+const FeedCard = memo(function FeedCard({ it, layer, name }: { it: Item; layer?: LayerState; name: string }) {
   if (it.kind === "T") {
-    if (it.letter) return <LetterCard l={it.letter} layer={layer} />;
+    if (it.letter) return <LetterCard l={it.letter} layer={layer} toName={it.letter.to !== name && !isJointAddress(it.letter.to) && sameSpelling(it.letter.to, name) ? name : undefined} />;
     return (
       <article role="listitem" className="card flex h-full min-w-0 flex-col justify-center p-4">
         <Link to={to.letter(it.id)} className="truncate font-sans text-base font-semibold text-ink hover:text-accent">Letter {it.id}</Link>
@@ -264,7 +300,11 @@ interface PortraitData {
 }
 
 /** The correspondence and the voice at a glance: first and last letter, where the letters were written, the verses they cite, the occasions of the talks. */
-function Portrait({ p, lensOn, letters, talks }: { p: PortraitData; lensOn: boolean; letters: number; talks: number }) {
+function Portrait({ p, lensOn, letters, talks, asked }: {
+  p: PortraitData; lensOn: boolean; letters: number; talks: number;
+  /** the questions this person asked, in all years: how many the Q&A list and the Question atlas hold, and where each opens */
+  asked?: { talks: number; atlas: number; qa: string; inAtlas: string };
+}) {
   const cards: ReactNode[] = [];
   if (letters > 0 && p.first) {
     const row = (label: string, x: Dated, note?: string) => (
@@ -315,6 +355,29 @@ function Portrait({ p, lensOn, letters, talks }: { p: PortraitData; lensOn: bool
   }
   if (talks > 0 && p.occasions.length > 0) cards.push(<TallyCard key="occ" title="Heard in" aside={plural(talks, "talk")} rows={p.occasions} color={C.talks} unit="talk" more="more kind" />);
   if (talks > 0 && p.heardAt.length > 1) cards.push(<TallyCard key="at" title="Heard at" aside={plural(p.heardAt.length, "place")} rows={p.heardAt} color={C.talks} unit="talk" />);
+  if (asked) {
+    const row = (n: number, href: string, what: string) => (
+      <Link to={href} className="group flex items-baseline gap-2 max-sm:min-h-11 max-sm:items-center">
+        <span className="shrink-0 font-semibold tabular-nums text-ink group-hover:text-accent">{nf(n)}</span>
+        <span className="min-w-0 text-muted underline decoration-line underline-offset-4 group-hover:text-accent group-hover:decoration-accent">{what}</span>
+        <ArrowRight className="size-3.5 shrink-0 self-center text-faint group-hover:text-accent" aria-hidden />
+      </Link>
+    );
+    cards.push(
+      <section key="asked" className="card p-4" aria-label="Questions asked">
+        <SectionTitle aside={lensOn ? "in all years" : undefined}>Questions asked</SectionTitle>
+        <ul className="space-y-2 text-sm">
+          {asked.talks > 0 && <li>{row(asked.talks, asked.qa, `${asked.talks === 1 ? "question" : "questions"} in the talks, as the transcripts record them`)}</li>}
+          {asked.atlas > 0 && (
+            <li>
+              {row(asked.atlas, asked.inAtlas, `${asked.atlas === 1 ? "question" : "questions"} in the Question atlas, by theme and kind`)}
+              <KgNotice compact className="mt-1.5" />
+            </li>
+          )}
+        </ul>
+      </section>,
+    );
+  }
   if (!cards.length) return null;
   // rows of three, or of two when that fills the last row: 1 · 2 · 3 · 2+2 · 3+2
   const n = cards.length;

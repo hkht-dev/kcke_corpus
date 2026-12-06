@@ -339,7 +339,8 @@ export async function neighboursOfUnits(units: number[], limit = 8): Promise<Nei
   return out;
 }
 
-const loadLeads = once(async (): Promise<{ first: number; lead: string[] } | null> => {
+/** The first words of every book passage (leads.json): what a link to the passage carries. null in an index without them. */
+export const loadLeads = once(async (): Promise<{ first: number; lead: string[] } | null> => {
   const man = await loadManifest();
   if (!man.files["leads.json"]) return null;                 // an index built before the leads existed
   return JSON.parse(text(await fetchFile(man, "leads.json"))) as { first: number; lead: string[] };

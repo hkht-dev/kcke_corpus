@@ -40,6 +40,9 @@ const F_MON = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC"
 const F_FULL = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const F_MY = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
 const shortDate = (iso: string) => fmtDate(iso, { day: "numeric", month: "short", year: "numeric" });
+/** 44 px for a finger on any touch screen — a tablet held upright is wider than the phone breakpoint, and touched all the same */
+const COARSE = "[@media(pointer:coarse)]:min-h-11";
+const COARSE_PAD = "[@media(pointer:coarse)]:py-3.5";
 
 interface Item { ms: number; day: number; lane: number; stack: number; lec?: LectureStub; let?: LetterStub }
 interface StayX { a: number; b: number; s: Stay; name: string; region: 0 | 1 | 2; geo: { lat: number; lng: number } | null }
@@ -539,9 +542,18 @@ export default function TimelinePage() {
   useEffect(() => {
     const cv = canvasRef.current; if (!cv || W < 10) return;
     const sel = select(cv);
+    /** a drag, a wheel or a finger that ends at the closest zoom settles on one calendar day */
+    const settle = () => {
+      const [a, b] = domainRef.current; if (b - a > 1.5 * DAY) return;
+      const d = Math.floor((a + b) / 2 / DAY) * DAY; if (Math.abs(a - d) > EDGE || Math.abs(b - d - DAY) > EDGE) flyTo(d, d + DAY);
+    };
     const z = d3zoom<HTMLCanvasElement, unknown>()
       .scaleExtent([1, (FULL[1] - FULL[0]) / MIN_SPAN]).translateExtent([[0, 0], [W, H]]).extent([[0, 0], [W, H]])
       .wheelDelta((e: WheelEvent) => -e.deltaY * (e.deltaMode === 1 ? 0.05 : e.deltaMode ? 1 : 0.002) * (e.ctrlKey ? 10 : 2))
+      // Fingers are not d3's here. Its touch handlers cancel every move of a finger, so a reader whose thumb landed on
+      // the chart could not scroll the page any more. They are followed through pointer events instead (below): there
+      // the browser keeps a vertical swipe for the page (touch-action: pan-y) and hands over sideways moves and pinches.
+      .touchable(false)
       .filter((e: Event) => {
         if (e.type !== "wheel") return !(e as MouseEvent).button;
         const w = e as WheelEvent;
@@ -559,11 +571,7 @@ export default function TimelinePage() {
         // the React side (header, feed, URL) follows a moment later, as a transition, so it never blocks a frame
         window.clearTimeout(rangeTimer.current); rangeTimer.current = window.setTimeout(() => startTransition(() => setRange(d)), 110);
       })
-      .on("end", (e) => {      // a wheel or drag that ends at the closest zoom settles on one calendar day
-        if (!e.sourceEvent) return;
-        const [a, b] = domainRef.current; if (b - a > 1.5 * DAY) return;
-        const d = Math.floor((a + b) / 2 / DAY) * DAY; if (Math.abs(a - d) > EDGE || Math.abs(b - d - DAY) > EDGE) flyTo(d, d + DAY);
-      });
+      .on("end", (e) => { if (e.sourceEvent) settle(); });
     zoomRef.current = z; sel.call(z).on("dblclick.zoom", null);
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); z.translateBy(sel, -e.deltaX / tRef.current.k, 0); return; }
@@ -571,24 +579,88 @@ export default function TimelinePage() {
     };
     cv.addEventListener("wheel", onWheel, { passive: false });
 
-    const brush = brushX().extent([[0, 0], [W, OV_H - 12]]).on("start brush end", (e) => {
-      if (!e.sourceEvent) return;
-      brushing.current = e.type !== "end";
-      const selc = e.selection as [number, number] | null;
-      if (!selc) { if (e.type === "end" && brushGRef.current) { const d = domainRef.current; select(brushGRef.current).call(brush.move as never, [x0(d[0]), x0(d[1])]); } return; }
+    /* fingers on the chart: one moves the period sideways, two pinch it; a vertical swipe is the page's */
+    const pts = new Map<number, { x: number; y: number }>();
+    let pinch: { span: number; d: number; t: number } | null = null;
+    const at = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    const apart = () => { const [a, b] = [...pts.values()]; return { d: Math.max(12, Math.hypot(a.x - b.x, a.y - b.y)), mid: (a.x + b.x) / 2 }; };
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== "touch") return;
       cancelAnimationFrame(tweenRef.current); targetRef.current = null;
-      applyDomain(x0.invert(selc[0]).getTime(), x0.invert(selc[1]).getTime());
-      if (e.type === "end" && brushGRef.current) { const d = domainRef.current; select(brushGRef.current).call(brush.move as never, [x0(d[0]), x0(d[1])]); }
-    });
+      pts.set(e.pointerId, at(e)); pinch = null;
+      if (pts.size === 2) { const { d, mid } = apart(); const [a, b] = domainRef.current; pinch = { span: b - a, d, t: a + (mid / W) * (b - a) }; }
+    };
+    const onPointer = (e: PointerEvent) => {
+      const was = pts.get(e.pointerId); if (!was) return;
+      const now = at(e); pts.set(e.pointerId, now);
+      if (pts.size === 1) { if (now.x !== was.x) z.translateBy(sel, (now.x - was.x) / tRef.current.k, 0); return; }
+      if (pts.size !== 2 || !pinch) return;
+      const { d, mid } = apart(); const span = Math.min(FULL[1] - FULL[0], Math.max(MIN_SPAN, pinch.span * (pinch.d / d)));
+      applyDomain(pinch.t - (mid / W) * span, pinch.t + (1 - mid / W) * span);      // the date between the fingers stays between them
+    };
+    const onUp = (e: PointerEvent) => { if (!pts.delete(e.pointerId)) return; pinch = null; if (!pts.size && e.type === "pointerup") settle(); };
+    cv.addEventListener("pointerdown", onDown); cv.addEventListener("pointermove", onPointer); cv.addEventListener("pointerup", onUp); cv.addEventListener("pointercancel", onUp);
+
+    /* the overview: with a mouse, d3's brush (drag the period, its edges, or a new one). A click or a tap that selects
+       nothing moves the period to that spot and keeps its length — a selection of no width is not a period to show. */
+    let shown: [number, number] = domainRef.current;        // the period on screen when a gesture on the overview began
+    const putBrush = () => { if (brushGRef.current) { const d = domainRef.current; select(brushGRef.current).call(brush.move as never, [x0(d[0]), x0(d[1])]); } };
+    const centreOn = (px: number) => { const span = shown[1] - shown[0]; const t = x0.invert(Math.max(0, Math.min(W, px))).getTime(); const a = Math.round((t - span / 2) / DAY) * DAY; flyTo(a, a + span); };      // whole days, as before
+    const brush = brushX().extent([[0, 0], [W, OV_H - 12]])
+      .touchable(false)      // fingers on the overview are followed below; d3's own touch handling would hold every swipe that begins on the strip
+      .on("start brush end", (e) => {
+        if (!e.sourceEvent) return;
+        if (e.type === "start") shown = domainRef.current;
+        brushing.current = e.type !== "end";
+        const selc = e.selection as [number, number] | null;
+        if (!selc || selc[1] - selc[0] < 3) {
+          if (e.type === "end") {
+            putBrush();
+            const r = ovSvgRef.current?.getBoundingClientRect(); const cx = (e.sourceEvent as MouseEvent).clientX;
+            if (r && Number.isFinite(cx)) centreOn(cx - r.left);
+          }
+          return;
+        }
+        cancelAnimationFrame(tweenRef.current); targetRef.current = null;
+        applyDomain(x0.invert(selc[0]).getTime(), x0.invert(selc[1]).getTime());
+        if (e.type === "end") putBrush();
+      });
     brushRef.current = brush;
     if (brushGRef.current) {
       const g = select(brushGRef.current); g.call(brush as never);
       g.select(".selection").attr("fill", "var(--accent)").attr("fill-opacity", 0.16).attr("stroke", "var(--accent)").attr("stroke-opacity", 0.9).attr("rx", 4);
       g.selectAll(".handle").attr("fill", "var(--accent)").attr("fill-opacity", 0.9).attr("rx", 2);
     }
+    /* a finger on the overview: dragging sideways carries the period along, a tap moves it there */
+    const ov = ovSvgRef.current;
+    let finger: { id: number; x: number; dom: [number, number]; moved: boolean } | null = null;
+    const ovX = (e: PointerEvent) => e.clientX - (ov?.getBoundingClientRect().left ?? 0);
+    const ovDown = (e: PointerEvent) => {
+      if (e.pointerType !== "touch" || finger) return;
+      cancelAnimationFrame(tweenRef.current); targetRef.current = null;
+      shown = domainRef.current; finger = { id: e.pointerId, x: ovX(e), dom: shown, moved: false };
+    };
+    const ovMove = (e: PointerEvent) => {
+      if (!finger || e.pointerId !== finger.id) return;
+      const dx = ovX(e) - finger.x; if (!finger.moved && Math.abs(dx) < 6) return;
+      finger.moved = true; const dt = (dx / W) * (FULL[1] - FULL[0]);
+      applyDomain(finger.dom[0] + dt, finger.dom[1] + dt);
+    };
+    const ovUp = (e: PointerEvent) => {
+      if (!finger || e.pointerId !== finger.id) return;
+      const f = finger; finger = null;
+      if (e.type === "pointerup" && !f.moved) centreOn(f.x);
+    };
+    ov?.addEventListener("pointerdown", ovDown); ov?.addEventListener("pointermove", ovMove); ov?.addEventListener("pointerup", ovUp); ov?.addEventListener("pointercancel", ovUp);
+
     applyDomain(domainRef.current[0], domainRef.current[1]);
     drawOverview();
-    return () => { sel.on(".zoom", null); cv.removeEventListener("wheel", onWheel); cancelAnimationFrame(tweenRef.current); targetRef.current = null; window.clearTimeout(rangeTimer.current); window.clearTimeout(hintTimer.current); };
+    return () => {
+      sel.on(".zoom", null); cv.removeEventListener("wheel", onWheel);
+      cv.removeEventListener("pointerdown", onDown); cv.removeEventListener("pointermove", onPointer); cv.removeEventListener("pointerup", onUp); cv.removeEventListener("pointercancel", onUp);
+      ov?.removeEventListener("pointerdown", ovDown); ov?.removeEventListener("pointermove", ovMove); ov?.removeEventListener("pointerup", ovUp); ov?.removeEventListener("pointercancel", ovUp);
+      cancelAnimationFrame(tweenRef.current); targetRef.current = null; window.clearTimeout(rangeTimer.current); window.clearTimeout(hintTimer.current);
+    };
   }, [W, H, x0, schedule, applyDomain, drawOverview, flyTo]);
   useEffect(() => { schedule(); drawOverview(); }, [items, stays, legs, events, colors, enabled, laneH, schedule, drawOverview]);
   useEffect(() => { let live = true; void document.fonts?.ready.then(() => { if (live) { schedule(); drawOverview(); } }); return () => { live = false; }; }, [schedule, drawOverview]);
@@ -620,13 +692,35 @@ export default function TimelinePage() {
     const it = items[i]; flyTo(it.ms - 45 * DAY, it.ms + 45 * DAY);
   };
 
+  /* ---- the keyboard's own way to the items: [ and ] move a ring from item to item in date order ---- */
+  const [said, setSaid] = useState("");      // what the polite live region says while the chart has focus
+  const placeCursor = useCallback(() => {
+    const it = cursorRef.current; if (!it) return;
+    const s = S.current; const x = tRef.current.rescaleX(x0); const px = x(it.ms) + (x(DAY) - x(0)) / 2;
+    if (px < 0 || px > s.W) showTip(0, 0, null); else showTip(px, LANES_TOP + it.lane * (s.laneH + GAP) + 8, { kind: "item", it }, true);
+  }, [x0, showTip]);
+  const dropCursor = () => { if (!cursorRef.current) return; cursorRef.current = null; showTip(0, 0, null); schedule(); };
+  const stepItem = (dir: 1 | -1) => {
+    const cur = cursorRef.current; const at = cur ? items.indexOf(cur) : -1;
+    let i = at >= 0 ? at + dir : dir > 0 ? lowerBound(items, day0 * DAY) : lowerBound(items, (day1 + 1) * DAY) - 1;
+    while (i >= 0 && i < items.length && !enabled[items[i].lane]) i += dir;
+    if (i < 0 || i >= items.length) { setSaid(dir > 0 ? "No later item." : "No earlier item."); return; }
+    const it = items[i]; cursorRef.current = it; hoverRef.current = null;
+    const [a, b] = targetRef.current ?? domainRef.current;
+    if (it.ms < a || it.ms + DAY > b) flyTo(it.ms + DAY / 2 - (b - a) / 2, it.ms + DAY / 2 + (b - a) / 2);      // bring it into view at the same zoom
+    setSaid(`${itemTitle(it)}. ${itemLine(it)}.`);
+    placeCursor(); schedule();
+  };
+  useEffect(() => { placeCursor(); }, [range, placeCursor]);      // its tooltip follows the view
+
   const onMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const r = e.currentTarget.getBoundingClientRect(); const mx = e.clientX - r.left, my = e.clientY - r.top;
     const hit = e.buttons ? null : hitTest(mx, my);
+    cursorRef.current = null;
     hoverRef.current = { x: mx, y: my, hit }; e.currentTarget.style.cursor = hit ? "pointer" : "grab";
     showTip(mx, my, hit); schedule();
   };
-  const onLeave = () => { hoverRef.current = null; showTip(0, 0, null); schedule(); };
+  const onLeave = () => { hoverRef.current = null; if (!cursorRef.current) showTip(0, 0, null); schedule(); };
   const onClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const r = e.currentTarget.getBoundingClientRect(); const hit = hitTest(e.clientX - r.left, e.clientY - r.top);
     if (!hit) return;
@@ -646,7 +740,9 @@ export default function TimelinePage() {
     else if (k === "+" || k === "=" || k === "ArrowUp") { e.preventDefault(); zoomBy(held ? 1.12 : 2); }
     else if (k === "-" || k === "_" || k === "ArrowDown") { e.preventDefault(); zoomBy(held ? 1 / 1.12 : 0.5); }
     else if (k === "Home" || k === "0") { e.preventDefault(); flyTo(FULL[0], FULL[1]); }
-    else if (k === "Escape") e.currentTarget.blur();
+    else if (k === "]" || k === "[") { e.preventDefault(); stepItem(k === "]" ? 1 : -1); }
+    else if ((k === "Enter" || k === "d" || k === "D") && cursorRef.current) { e.preventDefault(); const it = cursorRef.current; nav(k === "Enter" ? itemHref(it) : to.day(msToIso(it.ms))); }
+    else if (k === "Escape") { if (cursorRef.current) dropCursor(); else e.currentTarget.blur(); }
   };
 
   const loading = rec.isLoading || letters.isLoading; const error = rec.error ?? letters.error;
@@ -655,13 +751,39 @@ export default function TimelinePage() {
   const pxDayNow = W > 0 ? W / ((range[1] - range[0]) / DAY) : 0; const mode = modeOf(pxDayNow);
   const isFullRange = range[0] <= FULL[0] + DAY / 2 && range[1] >= FULL[1] - DAY / 2;
   const lensOn = !!(lens.from || lens.to); const lensHere = lens.from === fromIso && lens.to === toIso;
-  const total = feed.counts.reduce((a, b) => a + b, 0);
+  /* one number for what is shown: with a kind switched off, the header and the chart's name count what is left and say of how many */
+  const total = feed.list.length; const everyKind = feed.counts.reduce((a, b) => a + b, 0);
+  const countWords = total === everyKind ? `${nf(total)} ${total === 1 ? "talk or letter" : "talks and letters"}` : `${nf(total)} of ${nf(everyKind)} talks and letters shown`;
+  const touch = useMedia(TOUCH);
+  const keysId = useId();
+  /* while the chart is in use, a change of period is said aloud (a step to an item says the item instead) */
+  const saidFor = useRef("");
+  useEffect(() => {
+    const now = `${fmtRange(fromIso, toIso)}: ${countWords}.`;
+    if (armed && now !== saidFor.current && !cursorRef.current) setSaid(now);
+    saidFor.current = now;
+  }, [armed, fromIso, toIso, countWords]);
   useEffect(() => { // keep the active (or, initially, the busiest late) years in view on narrow screens
     const el = yearsRef.current; if (!el) return;
     const b = el.querySelector<HTMLElement>(`[data-year="${activeYear ?? 1973}"]`);
     if (b) el.scrollLeft = b.offsetLeft - el.clientWidth / 2 + b.clientWidth / 2;
   }, [activeYear, W]);
   const goDate = (iso: string) => { if (isIso(iso)) { const ms = isoToMs(iso); if (ms >= FULL[0] && ms < FULL[1]) flyTo(ms - 3 * DAY, ms + 4 * DAY); } };
+  /** The items in view as a file: a reading list in Markdown, or a table (CSV). Titles, dates, places and addresses — nothing else. */
+  const saveList = (kind: "md" | "csv") => {
+    const origin = window.location.origin; const rows = feed.list;
+    const what = (it: Item) => (it.lec ? catLabel(it.lec.cat || "talk") : "Letter");
+    const where = (it: Item) => it.lec?.loc ?? it.let?.loc ?? "";
+    const cell = (s: string) => { const t = /^[=+\-@]/.test(s) ? `'${s}` : s; return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };      // a cell is never read as a formula
+    const text = kind === "csv"
+      ? ["date,kind,title,place,address", ...rows.map((it) => [msToIso(it.ms), what(it), itemTitle(it), where(it), origin + encodeURI(itemHref(it))].map(cell).join(","))].join("\r\n")
+      : [`# Talks and letters, ${fmtRange(fromIso, toIso)}`, "", `${nf(rows.length)} ${rows.length === 1 ? "item" : "items"} in date order. The period on the timeline: ${origin}${to.timeline()}?from=${fromIso}&to=${toIso}${lanesKey ? `&types=${lanesKey}` : ""}`, "",
+        ...rows.map((it) => `- ${fmtDate(msToIso(it.ms))} · ${what(it)} · [${itemTitle(it).replace(/[[\]\\]/g, "\\$&")}](${origin}${encodeURI(itemHref(it))})${where(it) ? ` · ${where(it)}` : ""}`), ""].join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([kind === "csv" ? `﻿${text}` : text], { type: kind === "csv" ? "text/csv;charset=utf-8" : "text/markdown;charset=utf-8" }));
+    a.download = `timeline-${fromIso}_${toIso}.${kind}`; a.click();
+    window.setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
 
   return (
     <Page wide>
@@ -674,8 +796,10 @@ export default function TimelinePage() {
               <div className="min-w-0 flex-1 basis-full sm:basis-0">
                 <h2 className="font-display text-xl font-semibold tabular-nums text-ink sm:text-2xl">{fmtRange(fromIso, toIso)}</h2>
                 <div className="text-xs text-muted tabular-nums">
-                  {nf(total)} {total === 1 ? "talk or letter" : "talks and letters"} · {nf(spanDays)} {spanDays === 1 ? "day" : "days"} · {mode === "bars" ? `each bar counts ${binLabel(binDaysFor(pxDayNow || 0.1))}` : mode === "dots" ? "each dot is one talk or letter" : "each label is one talk or letter"}
-                  {spanDays === 1 && <> · <Link to={to.day(fromIso)} className="font-medium text-accent hover:underline">Open the day <ArrowRight className="inline size-3" aria-hidden /></Link></>}
+                  {countWords} · {nf(spanDays)} {spanDays === 1 ? "day" : "days"} · {mode === "bars" ? `each bar counts ${binLabel(binDaysFor(pxDayNow || 0.1))}` : mode === "dots" ? "each dot is one talk or letter" : "each label is one talk or letter"}
+                  {/* a record dated to a month or a year only has no day on the axis: the count above cannot hold it, so it is named here */}
+                  {looseHere.length > 0 && <> · <a href="#not-on-the-axis" className="font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{nf(looseHere.length)} more dated to a month or a year only</a></>}
+                  {spanDays === 1 && <> · <Link to={to.day(fromIso)} className="font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Open the day <ArrowRight className="inline size-3" aria-hidden /></Link></>}
                 </div>
               </div>
               <DateJump value={fromIso} onPick={goDate} label="Go to a date: opens a week around it" />
@@ -685,29 +809,35 @@ export default function TimelinePage() {
               <button type="button" className={iconBtn} aria-label="Zoom in" title="Zoom in" onClick={() => zoomBy(2.5)} disabled={spanDays <= 1}><Plus className="size-4" /></button>
               <button type="button" className={iconBtn} aria-label="Show all years" title="All years" onClick={() => flyTo(FULL[0], FULL[1])} disabled={isFullRange}><Maximize2 className="size-4" /></button>
               {(lensOn || !isFullRange) && (
-                <button type="button" aria-pressed={lensHere} onClick={() => (lensHere ? lens.clearLens() : lens.setLens(fromIso, toIso))}
-                  title={lensHere ? "Clear the time lens: every page shows all years again" : "Limit the whole site — talks, letters, places and people — to this period"}
-                  className={cn("inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent", lensHere ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface text-muted hover:border-accent/50 hover:text-ink")}>
-                  <Focus className="size-3.5" />{lensHere ? "Time lens on" : lensOn ? "Move time lens here" : "Use as time lens"}
+                /* all years in view is no period to keep: there the button clears the lens (a lens of 1947–1977 would hide every undated record) */
+                <button type="button" aria-pressed={isFullRange && !lensHere ? undefined : lensHere} onClick={() => (lensHere || isFullRange ? lens.clearLens() : lens.setLens(fromIso, toIso))}
+                  title={lensHere || isFullRange ? "Clear the time lens: every page shows all years again" : "Limit the whole site — talks, letters, places and people — to this period"}
+                  className={cn("inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent max-sm:h-11 [@media(pointer:coarse)]:h-11", lensHere ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface text-muted hover:border-accent/50 hover:text-ink")}>
+                  <Focus className="size-3.5" />{lensHere ? "Time lens on" : isFullRange ? "Clear time lens" : lensOn ? "Move time lens here" : "Use as time lens"}
                 </button>
               )}
             </div>
 
             <div ref={yearsRef} className="scrollbar-thin -mx-1 mb-3 flex gap-0.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Jump to a year">
               {YEARS.map((y) => (
-                <button key={y} type="button" onClick={() => flyTo(Date.UTC(y, 0, 1), Date.UTC(y + 1, 0, 1))} aria-pressed={activeYear === y} title={`${nf(yearCounts[y] ?? 0)} talks and letters in ${y}`}
+                <button key={y} type="button" onClick={() => flyTo(Date.UTC(y, 0, 1), Date.UTC(y + 1, 0, 1))} aria-pressed={activeYear === y} title={`${nf(yearCounts[y] ?? 0)} ${yearCounts[y] === 1 ? "talk or letter" : "talks and letters"} in ${y}`}
                   data-year={y}
-                  className={cn("relative min-w-[36px] flex-1 rounded-lg px-0.5 pb-2 pt-1 text-[11px] tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-accent max-sm:min-h-11 max-sm:min-w-11 max-sm:text-xs", activeYear === y ? "bg-accent-soft font-semibold text-accent" : "text-muted hover:bg-raised hover:text-ink")}>
+                  className={cn("relative min-w-[36px] flex-1 rounded-lg px-0.5 pb-2 pt-1 text-[11px] tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-accent max-sm:min-h-11 max-sm:min-w-11 max-sm:text-xs", COARSE, "[@media(pointer:coarse)]:min-w-11", activeYear === y ? "bg-accent-soft font-semibold text-accent" : "text-muted hover:bg-raised hover:text-ink")}>
                   {y}
-                  <span className="absolute inset-x-1.5 bottom-0.5 h-0.5 rounded-full bg-line"><span className="block h-full rounded-full bg-accent" style={{ width: `${Math.sqrt((yearCounts[y] ?? 0) / maxYear) * 100}%` }} /></span>
+                  {/* the bar under a year: its length is the year's share of the fullest year, on a plain linear scale (2 px at least where there is anything) */}
+                  <span className="absolute inset-x-1.5 bottom-0.5 h-0.5 rounded-full bg-line"><span className={cn("block h-full rounded-full bg-accent", yearCounts[y] > 0 && "min-w-0.5")} style={{ width: `${((yearCounts[y] ?? 0) / maxYear) * 100}%` }} /></span>
                 </button>
               ))}
             </div>
 
             <div ref={setWrap} className="relative" style={{ height: H }}>
-              <canvas ref={canvasRef} tabIndex={0} role="img" onKeyDown={onKey} onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick} onFocus={() => setArmed(true)} onBlur={() => setArmed(false)}
-                aria-label={`Timeline of ${fmtRange(fromIso, toIso)}: ${nf(total)} talks and letters. Arrow keys pan, plus and minus zoom, Home shows all years. Every item is listed under the chart.`}
+              {/* a chart that is worked with keys is an application, not an image: a screen reader then hands the keys to it */}
+              <canvas ref={canvasRef} tabIndex={0} role="application" aria-roledescription="timeline chart" aria-describedby={keysId} onKeyDown={onKey} onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick}
+                onFocus={() => setArmed(true)} onBlur={() => { setArmed(false); dropCursor(); setSaid(""); }}
+                aria-label={`Timeline of ${fmtRange(fromIso, toIso)}: ${countWords}.`}
                 className={cn("absolute inset-0 block size-full cursor-grab rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent active:cursor-grabbing", armed && "ring-1 ring-accent/40")} style={{ touchAction: "pan-y" }} />
+              <p id={keysId} className="sr-only">The arrow keys move the period, plus and minus zoom, Home shows all years. The bracket keys step through the talks and letters one by one: the right bracket goes to the next, the left bracket to the one before; Enter opens the one chosen, D opens its day, Escape lets it go. Every item is also listed under the chart.</p>
+              <div className="sr-only" aria-live="polite" aria-atomic="true">{said}</div>
               {LANES.map((l, i) => (
                 <div key={l.key} ref={(el) => { labelEls.current[i] = el; }} className="pointer-events-none absolute left-1.5 flex items-center gap-1.5 rounded-md bg-surface/80 px-1.5 py-0.5 text-[11px] font-medium backdrop-blur-sm max-sm:text-xs" style={{ top: LANES_TOP + i * (laneH + GAP) + 3, opacity: enabled[i] ? 1 : 0.45 }}>
                   <span className="size-1.5 rounded-full" style={{ background: `var(${l.cssVar})` }} /><span className="text-ink">{l.label}</span><span className="tabular-nums text-faint">{nf(feed.counts[i])}</span>
@@ -723,25 +853,28 @@ export default function TimelinePage() {
 
             <div className="relative mt-2" style={{ height: OV_H }}>
               <canvas ref={ovRef} className="absolute inset-0 block size-full" aria-hidden />
-              <svg className="absolute inset-0 size-full overflow-visible" role="img" aria-label={`Overview of all years; the highlighted period is ${fmtRange(fromIso, toIso)}. Drag it, or use the year buttons above.`}><g ref={brushGRef} /></svg>
+              <svg ref={ovSvgRef} className="absolute inset-0 size-full overflow-visible" role="img" style={{ touchAction: "pan-y" }}
+                aria-label={`Overview of all years; the highlighted period is ${fmtRange(fromIso, toIso)}. Drag it, or choose a spot to move it there. With the keyboard, the chart above moves and resizes the same period, and the year buttons jump to a year.`}><g ref={brushGRef} /></svg>
             </div>
 
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-muted max-sm:text-xs">
               <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="text-faint">Where he was</span>
-                {REGIONS.map((r) => <span key={r.key} className="inline-flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-4 rounded-[3px]" style={{ background: `var(${r.cssVar})` }} />{r.label}</span>)}
+                {REGIONS.map((r) => <span key={r.key} className="inline-flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-4 rounded-[3px]" style={{ background: r.css, boxShadow: `inset 0 0 0 1px ${REGION_EDGE}` }} />{r.label}</span>)}
                 <span className="inline-flex items-center gap-1.5"><svg aria-hidden width="22" height="8" viewBox="0 0 22 8"><path d="M1 4h14" stroke="var(--muted)" strokeWidth="1.25" strokeDasharray="5 3" fill="none" /><path d="M21 4l-6-3.5v7z" fill="var(--muted)" /></svg>a journey</span>
                 <span className="inline-flex items-center gap-1.5"><svg aria-hidden width="18" height="8" viewBox="0 0 18 8"><path d="M1 4h16" stroke="var(--faint)" strokeWidth="1" strokeDasharray="1.5 3.5" fill="none" /></svg>no dated records</span>
               </span>
               <span className="inline-flex items-center gap-1.5"><svg aria-hidden width="10" height="10" viewBox="0 0 10 10"><path d="M5 .5 9.5 5 5 9.5.5 5z" fill="var(--ink)" /></svg>key date</span>
-              <span className="text-faint sm:ml-auto">Drag to pan · click the chart, then scroll to zoom · <span className="max-sm:hidden">← → pan, + − zoom, Home for all years · </span>click a bar to zoom in, a dot or label to read</span>
+              {touch
+                ? <span className="text-faint sm:ml-auto">Drag sideways to move through time · pinch, or use + and −, to zoom · tap a bar to zoom in, a dot or a label to read</span>
+                : <span className="text-faint sm:ml-auto">Drag to pan · click the chart, then scroll to zoom · <span className="max-sm:hidden">← → pan, + − zoom, [ ] step through the items, Home for all years · </span>click a bar to zoom in, a dot or label to read</span>}
             </div>
 
             <details className="group mt-3 border-t border-line pt-2 text-xs">
-              <summary className="cursor-pointer select-none text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-accent max-sm:py-3">Key dates and year-by-year counts as text</summary>
+              <summary className={cn("cursor-pointer select-none text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-accent max-sm:py-3.5", COARSE_PAD)}>Key dates and year-by-year counts as text</summary>
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {events.map((e) => (
-                  <li key={e.date + e.short}><button type="button" onClick={() => flyTo(e.ms - 10 * DAY, e.ms + 11 * DAY)} className="chip text-left max-sm:min-h-11 transition-colors hover:border-accent hover:text-ink"><span className="tabular-nums text-faint">{shortDate(e.date)}</span>{e.label}</button></li>
+                  <li key={e.date + e.short}><button type="button" onClick={() => flyTo(e.ms - 10 * DAY, e.ms + 11 * DAY)} className={cn("chip text-left max-sm:min-h-11 transition-colors hover:border-accent hover:text-ink", COARSE)}><span className="tabular-nums text-faint">{shortDate(e.date)}</span>{e.label}</button></li>
                 ))}
               </ul>
               <p className="mt-1.5 text-faint">The dated events come from the standard biography; the two “first” dates and everything else on this page are read from the records. {nf(stays.length)} stays and {nf(journeyCount)} journeys between places are inferred from where the dated talks and letters were given and written.</p>
@@ -752,7 +885,7 @@ export default function TimelinePage() {
                   <tbody>
                     {YEARS.filter((y) => yearCounts[y]).map((y) => (
                       <tr key={y} className="border-t border-line/60">
-                        <th scope="row" className="py-1 pr-3 font-medium"><button type="button" className="text-accent hover:underline" onClick={() => flyTo(Date.UTC(y, 0, 1), Date.UTC(y + 1, 0, 1))}>{y}</button></th>
+                        <th scope="row" className="py-1 pr-3 font-medium max-sm:py-0"><button type="button" className={cn("text-left text-accent hover:underline max-sm:min-h-11 max-sm:min-w-11", COARSE, "[@media(pointer:coarse)]:min-w-11")} onClick={() => flyTo(Date.UTC(y, 0, 1), Date.UTC(y + 1, 0, 1))}>{y}</button></th>
                         {yearLanes[y].map((n, i) => <td key={i} className="px-2 py-1 text-right text-muted">{n ? nf(n) : "–"}</td>)}
                         <td className="py-1 pl-2 text-right text-ink">{nf(yearCounts[y])}</td>
                       </tr>
@@ -764,7 +897,7 @@ export default function TimelinePage() {
           </div>
 
           {(looseHere.length > 0 || (isFullRange && loose.undatedLetters + loose.undatedTalks > 0)) && (
-            <section className="card mt-4 p-4" aria-label="Records without a full date">
+            <section id="not-on-the-axis" className="card mt-4 scroll-mt-24 p-4" aria-label="Records without a full date">
               <h2 className="font-display text-lg font-semibold text-ink">Not on the axis{looseHere.length > 0 && <span className="ml-2 text-sm font-normal tabular-nums text-muted">{nf(looseHere.length)} dated to a month or a year only</span>}</h2>
               <p className="mt-1 text-xs text-muted">The axis holds records with a full date. {looseHere.length > 0 ? `Where the source gives only a month or a year, the record is listed here whenever that period is in view.` : "No record dated to a month or a year only falls in this view."}</p>
               {looseHere.length > 0 && (
@@ -790,7 +923,15 @@ export default function TimelinePage() {
                   {l.label} <span className="tabular-nums text-faint">{nf(feed.counts[i])}</span>
                 </Toggle>
               ))}
-              {!enabled.every(Boolean) && <button type="button" className="text-xs text-accent hover:underline" onClick={() => setEnabled(LANES.map(() => true))}>Show all</button>}
+              {!enabled.every(Boolean) && <button type="button" className={cn("text-xs text-accent hover:underline max-sm:min-h-11", COARSE)} onClick={() => setEnabled(LANES.map(() => true))}>Show all</button>}
+              {/* the period as a reading list: kept in My Atlas as one saved address, or taken away as a file of titles, dates and addresses */}
+              {feed.list.length > 0 && (
+                <span className="flex flex-wrap items-center gap-2 sm:ml-auto">
+                  <BookmarkButton kind="period" id={`${fromIso}..${toIso}${lanesKey ? `:${lanesKey}` : ""}`} title={`${fmtRange(fromIso, toIso)} on the timeline`} href={`${to.timeline()}?from=${fromIso}&to=${toIso}${lanesKey ? `&types=${lanesKey}` : ""}`} />
+                  <button type="button" className={cn("btn btn-sm max-sm:min-h-11", COARSE)} onClick={() => saveList("md")} title="The items in view, in date order, as a text file with their titles, dates and addresses"><Download className="size-3.5" aria-hidden />Reading list</button>
+                  <button type="button" className={cn("btn btn-sm max-sm:min-h-11", COARSE)} onClick={() => saveList("csv")} title="The same list as a table for a spreadsheet"><Download className="size-3.5" aria-hidden />CSV</button>
+                </span>
+              )}
             </div>
             {loading ? <Loading /> : feed.list.length === 0 ? (
               <Empty>Nothing with a full date in this period{lensFilter.active ? " inside the time lens" : ""}{enabled.every(Boolean) ? "" : " for the selected types"}. <button type="button" className="text-accent underline" onClick={jumpNearest}>Jump to the nearest items</button></Empty>

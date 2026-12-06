@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { motion } from "framer-motion";
@@ -7,7 +7,7 @@ import { useLectures } from "@/lib/data";
 import { catLabel, fmtDate, fold, to, verseLabel } from "@/lib/refs";
 import { useTimeLens } from "@/lib/store";
 import { s4To, useIdle, useStage4Summary } from "@/lib/stage4";
-import { LensBanner } from "@/features/shell/TimeLens";
+import { LensNotice } from "@/features/explore/LensNotice";
 import type { LectureStub } from "@/lib/types";
 import { Empty, ErrorState, Page, PageHeader, nf } from "@/components/ui";
 import { KgNotice } from "@/features/kg/KgNotice";
@@ -15,6 +15,7 @@ import { CHIP_ON, FacetRow, Holding, Tally } from "@/features/letters/parts";
 import { VerseRef } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import { YearCategoryChart } from "./YearCategoryChart";
+import { PILL_FOCUS, roveKeys } from "./controls";
 import {
   COLS, COL_SHORT, VERSE_CHIP, byDate, talkKindColor, matchesCat, matchesTopic, partialNote, readMins, readTime, refKey, stemRef,
   talkDate, talkDateLabel, talkInLens, talkYear, topicDepth, topicKey, topicLabel, topicParent, topicSortKey, topicStep,
@@ -22,6 +23,13 @@ import {
 
 const EYEBROW = "Lectures, walks and conversations · 1966–1977";
 interface Prep { l: LectureStub; hay: string; y: string }
+/** In verse order the list carries a heading where a new chapter begins: the chapter, and how many classes are on it. */
+interface Head { head: string; label: string; n: number }
+type Item = LectureStub | Head;
+const isHead = (it: Item): it is Head => "head" in it;
+const NO_VERSE = "none";
+/** The chapter a class stands under in verse order: that of its first topic verse (BG_2, SB_1_2, CC_ADI_7; the book for the short books). */
+const chapterOf = (l: LectureStub): string => { if (!l.tv?.length) return NO_VERSE; const k = refKey(l.tv[0]); return topicParent(k) ?? k; };
 type Skip = "col" | "cat" | "y" | "place" | "qa" | "tv";
 /* Verse order: the classes run through the books in reading order (Bg. 1.1 … SB … Cc. …), a class on several verses under
    its first one; the talks that are on no particular verse come after them all, oldest first. The keys are compared
@@ -124,13 +132,14 @@ export default function LecturesPage() {
   const urlQ = sp.get("q") ?? "";
   const [text, setText] = useState(urlQ);
   useEffect(() => { setText(urlQ); }, [urlQ]);
-  const set = (patch: Record<string, string | null>) =>
+  /** A choice (a chip, a menu, a bar of the chart) is one step of Back; typing replaces the entry it started from. */
+  const set = (patch: Record<string, string | null>, replace = false) =>
     setSp((prev) => {
       const n = new URLSearchParams(prev);
       for (const [k, v] of Object.entries(patch)) { if (v == null || v === "") n.delete(k); else n.set(k, v); }
       if ("y" in patch) n.delete("year");      // the alias never outlives a change of year
       return n;
-    }, { replace: true, preventScrollReset: true });
+    }, { replace, preventScrollReset: true });
   const q = useDeferredValue(text);
 
   const prepared = useMemo<Prep[]>(() => (lectures.data ?? []).map((l) => ({
@@ -203,6 +212,20 @@ export default function LecturesPage() {
   // the chosen topic and the levels above it, outermost first: SB › Canto 1 › Ch. 2 › SB 1.2.6
   const trail = useMemo(() => { const out: string[] = []; for (let k: string | null = tv; k; k = topicParent(k)) out.unshift(k); return out; }, [tv]);
 
+  /* ----- in verse order: a heading where each chapter begins, so that the list reads as an index of the classes ----- */
+  const items = useMemo<Item[]>(() => {
+    if (sort !== "verse") return rows;
+    const out: Item[] = [];
+    let head: Head | null = null;
+    for (const l of rows) {
+      const k = chapterOf(l);
+      if (!head || head.head !== k) { head = { head: k, label: k === NO_VERSE ? "On no particular verse" : topicLabel(k), n: 0 }; out.push(head); }
+      if (!l.dupOf) head.n++;
+      out.push(l);
+    }
+    return out;
+  }, [rows, sort]);
+
   /* ----- virtualised list, scrolling with the window ----- */
   const listRef = useRef<HTMLDivElement>(null);
   const [margin, setMargin] = useState(0);
@@ -212,16 +235,33 @@ export default function LecturesPage() {
     const m = Math.round(el.getBoundingClientRect().top + window.scrollY);
     if (Math.abs(m - margin) > 1) setMargin(m);
   });
-  const virt = useWindowVirtualizer({ count: rows.length, estimateSize: () => 78, overscan: 10, scrollMargin: margin });
+  const itemKey = useCallback((i: number) => { const it = items[i]; return !it ? i : isHead(it) ? `head:${it.head}` : it.id; }, [items]);
+  const virt = useWindowVirtualizer({ count: items.length, estimateSize: (i) => (items[i] && isHead(items[i]) ? 57 : 78), getItemKey: itemKey, overscan: 10, scrollMargin: margin });
+  /** "Skip to the list of talks": the list comes to the top of the screen and its first talk takes the focus. */
+  const skipToList = (e: MouseEvent) => {
+    e.preventDefault();
+    const el = listRef.current;
+    if (!el) return;
+    window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 150), behavior: "instant" });
+    requestAnimationFrame(() => requestAnimationFrame(() => (el.querySelector<HTMLElement>('a[href^="/lectures/"]') ?? el).focus({ preventScroll: true })));
+  };
+  const [atPlace, setAtPlace] = useState<string | null>(null);      // the place the keyboard was on last (the list is one Tab stop)
 
   if (lectures.isLoading) return <Holding label="Loading the talks…" />;
   if (lectures.isError || !lectures.data) {
     return <Page wide><PageHeader eyebrow={EYEBROW} title="Talks" /><ErrorState error={lectures.error ?? "The talk index is not available yet."} /></Page>;
   }
   const s4c = s4.data?.collections.lectures;
+  const inTop = (slug: string | null) => !!slug && topPlaces.some(([p]) => p === slug);
+  const tabPlace = inTop(atPlace) ? atPlace : inTop(place) ? place : topPlaces[0]?.[0];
 
   return (
     <Page wide>
+      {/* the charts and filters above the list are some forty Tab stops: this is the short way past them, the first stop of the page */}
+      <a href="#talk-list" onClick={skipToList}
+        className="btn no-print sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-3 focus-visible:top-[4.25rem] focus-visible:z-[45] focus-visible:inline-flex focus-visible:h-10 focus-visible:bg-surface focus-visible:px-4 focus-visible:shadow-e2">
+        Skip to the list of talks
+      </a>
       <PageHeader
         eyebrow={EYEBROW}
         title="Talks"
@@ -229,8 +269,9 @@ export default function LecturesPage() {
         actions={<Link to={to.qa()} className="btn max-sm:h-11"><MessageCircleQuestion className="size-4" aria-hidden />Questions people asked</Link>}
       />
 
-      {/* the site-wide time lens (already applied in `view`: charts, facets and list) is announced once, above them all */}
-      <LensBanner className="mb-4" />
+      {/* the site-wide time lens (already applied in `view`: charts, facets and list) is announced once, above them all;
+          when the address names a year outside it, the same notice says so and offers to move or clear the lens */}
+      <LensNotice className="mb-4" year={year} />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="card min-w-0 p-4 sm:p-5 lg:col-span-2" aria-label="Talks per year">
           <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
@@ -246,10 +287,11 @@ export default function LecturesPage() {
             <Link to={to.globe()} className="text-xs text-muted hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Globe →</Link>
           </div>
           {topPlaces.length === 0 && <p className="text-sm text-muted">No located talks match these filters.</p>}
-          <ol className="space-y-1">
+          {/* one Tab stop: the arrow keys move from place to place */}
+          <ol className="space-y-1" onKeyDown={(e) => roveKeys(e, "y")}>
             {topPlaces.map(([slug, n], i) => (
               <li key={slug}>
-                <button type="button" aria-pressed={place === slug} onClick={() => set({ place: place === slug ? null : slug })}
+                <button type="button" data-rove tabIndex={slug === tabPlace ? 0 : -1} onFocus={() => setAtPlace(slug)} aria-pressed={place === slug} onClick={() => set({ place: place === slug ? null : slug })}
                   title={`Show talks given in ${view.placeNames.get(slug) ?? slug}`}
                   className={cn("group grid w-full grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-x-2 rounded-lg px-1.5 py-1 text-left max-sm:min-h-11 transition-colors hover:bg-raised", place === slug && "bg-accent-soft")}>
                   <span className="text-xs tabular-nums text-faint">{i + 1}</span>
@@ -270,11 +312,11 @@ export default function LecturesPage() {
           <label className="relative min-w-0 flex-1 basis-44">
             <span className="sr-only">Filter talks by title, place or verse</span>
             <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-faint" aria-hidden />
-            <input type="search" value={text} onChange={(e) => { setText(e.target.value); set({ q: e.target.value }); }} placeholder="Filter by title, place or verse: try “vrndavana” or “bg 2.13”"
+            <input type="search" value={text} onChange={(e) => { setText(e.target.value); set({ q: e.target.value }, true); }} placeholder="Filter by title, place or verse: try “vrndavana” or “bg 2.13”"
               className="h-10 w-full rounded-full border border-line bg-surface pl-10 pr-9 text-sm text-ink placeholder:text-faint focus:border-accent focus:outline-none max-sm:h-11 [&::-webkit-search-cancel-button]:hidden" />
             {text && <button type="button" aria-label="Clear text filter" onClick={() => { setText(""); set({ q: null }); }} className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink"><X className="size-3.5" /></button>}
           </label>
-          <label className="flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface pl-3 pr-1 text-sm text-muted max-sm:h-11">
+          <label className={cn("flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface pl-3 pr-1 text-sm text-muted max-sm:h-11", PILL_FOCUS)}>
             <ArrowDownWideNarrow className="size-4" aria-hidden /><span className="sr-only">Sort</span>
             <select value={sort} onChange={(e) => set({ sort: e.target.value === "date" ? null : e.target.value })} className="h-full rounded-full bg-transparent pr-1 text-sm text-ink focus:outline-none">
               {Object.entries(SORTS).map(([k, s]) => <option key={k} value={k} className="bg-surface text-ink">{s.label}</option>)}
@@ -301,7 +343,7 @@ export default function LecturesPage() {
           {view.cats.map(([c, n]) => <Facet key={c} active={cat === c} onClick={() => set({ cat: cat === c ? null : c })} count={n} dot={talkKindColor(c)}>{catLabel(c)}</Facet>)}
         </FacetRow>
         <FacetRow label="Place">
-          <label className={cn("chip shrink-0 !py-0 !pr-1 max-sm:min-h-11", place && CHIP_ON)}>
+          <label className={cn("chip shrink-0 !py-0 !pr-1 max-sm:min-h-11", place && CHIP_ON, PILL_FOCUS)}>
             <MapPin className="size-3.5" aria-hidden /><span className="sr-only">Place</span>
             <select value={place ?? ""} onChange={(e) => set({ place: e.target.value || null })} className={cn("max-w-56 bg-transparent py-1 text-xs focus:outline-none max-sm:h-11", place ? "text-accent" : "text-ink")}>
               <option value="" className="bg-surface text-ink">Any of {nf(view.places.length)} places</option>
@@ -365,11 +407,24 @@ export default function LecturesPage() {
         </div>
       </div>
 
-      <div ref={listRef} className="relative mt-4" style={{ height: rows.length ? virt.getTotalSize() : undefined }} role="list" aria-label="Talks">
+      <div ref={listRef} id="talk-list" tabIndex={-1} className="relative mt-4 outline-none" style={{ height: rows.length ? virt.getTotalSize() : undefined }} role="list" aria-label="Talks">
         {rows.length === 0 && <Empty>No talks match{lens.from || lens.to ? " within the time lens" : ""}. {activeCount > 0 && <button type="button" onClick={clear} className="text-accent underline">Clear filters</button>}</Empty>}
         {virt.getVirtualItems().map((v) => {
-          const l = rows[v.index];
+          const l = items[v.index];
           if (!l) return null;
+          if (isHead(l)) {
+            return (
+              <div key={`head:${l.head}`} role="listitem" data-index={v.index} ref={virt.measureElement} className="absolute left-0 top-0 w-full" style={{ transform: `translateY(${v.start - virt.options.scrollMargin}px)` }}>
+                <div className="flex items-baseline gap-x-3 border-b border-line px-2 pb-2 pt-7 font-sans sm:px-4">
+                  <h2 className="h-card min-w-0">{l.label}</h2>
+                  <span className="shrink-0 text-xs tabular-nums text-muted">{nf(l.n)} {l.head === NO_VERSE ? (l.n === 1 ? "talk" : "talks") : l.n === 1 ? "class" : "classes"}</span>
+                  {l.head !== NO_VERSE && tv !== l.head && (
+                    <button type="button" onClick={() => set({ tv: l.head })} title={`Show only the classes on ${l.label}`} className="touch-target ml-auto shrink-0 text-xs text-accent hover:underline">Only these</button>
+                  )}
+                </div>
+              </div>
+            );
+          }
           return (
             <div key={l.id} role="listitem" data-index={v.index} ref={virt.measureElement} className="absolute left-0 top-0 w-full border-b border-line/60" style={{ transform: `translateY(${v.start - virt.options.scrollMargin}px)` }}>
               <Row l={l} maxWc={maxWc} canon={l.dupOf ? byId.get(l.dupOf) : undefined} />

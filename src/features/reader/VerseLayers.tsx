@@ -184,10 +184,10 @@ export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, 
                 if (t.key == null || !live || !match.byTok[t.i]?.length) return <span key={ti}>{t.text}</span>;
                 const s: Spot = { on: "verse", i: t.i };
                 return (
+                  // on a phone the word answers a finger on the whole height of its line (44 px); the colour stays on the letters
                   <span key={ti} role="button" {...word(s)} aria-description={said(t.i)} onClick={() => tap(s, false)}
-                    className={cn("-mx-[0.1em] cursor-help rounded-[0.3em] px-[0.1em] transition-colors duration-150 max-sm:py-[max(0px,calc((2.75rem-1.3em)/2))]",
-                      hotToks.has(t.i) ? "bg-accent-soft text-accent" : "hover:bg-accent-soft/60")}>
-                    {t.text}
+                    className="group/w cursor-help rounded-[0.3em] max-sm:py-[max(0px,calc((2.75rem-1.4em)/2))]">
+                    <span className={cn("-mx-[0.1em] rounded-[0.3em] px-[0.1em] transition-colors duration-150", hotToks.has(t.i) ? "bg-accent-soft text-accent" : "group-hover/w:bg-accent-soft/60")}>{t.text}</span>
                   </span>
                 );
               })}

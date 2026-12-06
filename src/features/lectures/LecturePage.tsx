@@ -14,7 +14,7 @@ import { cn } from "@/lib/cn";
 import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
 import { CloseInMeaning } from "@/features/sem";
 import { continuesChord, isWidgetTarget } from "@/features/shell/dom";
-import { CHIP_ON, CITED_VERSE, Holding, RAIL, RailCard, useBothIn } from "@/features/letters/parts";
+import { CHIP_ON, CITED_VERSE, ConstellationLink, Holding, RAIL, RailCard, useBothIn } from "@/features/letters/parts";
 import { NameChip, RefContext, SegmentView, voiceName } from "./Transcript";
 import {
   COL_LABEL, VERSE_CHIP, byDate, talkKindColor, isVerseId, makeResolver, nameKey, pad2, parseTalk, partialNote, readTime, refKey, resolveRefs, segAnchor, speakerKeys,
@@ -578,6 +578,8 @@ export default function LecturePage() {
         </div>
 
         <aside className={RAIL} aria-label="About this talk">
+          {/* the talk among everything tied to it: its speakers, its place, its day, the verses it cites (finding A10b-06) */}
+          <ConstellationLink kind="talk" id={id} className="px-1" />
           {dialogue && (
             <RailCard title="Voices in this talk" aside={count(voices.length)}>
               <div className="mb-3">

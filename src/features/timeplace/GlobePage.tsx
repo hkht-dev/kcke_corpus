@@ -381,7 +381,7 @@ export default function GlobePage() {
                 <h2 className="h-card">{monthName} {year}</h2>
                 <Link to={`${to.timeline()}?from=${monthStart}&to=${monthEnd}`} className="inline-flex min-h-8 shrink-0 items-center text-xs text-accent hover:underline max-sm:min-h-11">On the timeline</Link>
               </div>
-              <div className="mt-1 text-xs tabular-nums text-muted">{recordsLoading ? "Counting…" : `${nf(nTalks)} ${nTalks === 1 ? "talk" : "talks"} · ${nf(nLetters)} ${nLetters === 1 ? "letter" : "letters"}`}</div>
+              <div className="mt-1 text-xs tabular-nums text-muted">{recordsLoading ? "Counting…" : [nTalks ? `${nf(nTalks)} ${nTalks === 1 ? "talk" : "talks"}` : "", nLetters ? `${nf(nLetters)} ${nLetters === 1 ? "letter" : "letters"}` : ""].filter(Boolean).join(" · ") || "no talks or letters"}</div>
               {whereabouts.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {whereabouts.map(([slug, n]) => { const p = bySlug.get(slug); return (

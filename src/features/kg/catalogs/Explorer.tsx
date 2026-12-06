@@ -23,7 +23,8 @@ export interface ExplorerOpts {
   /** page-specific filter; `sig` must change whenever `test` does; `keys` are its URL parameters (cleared by "Clear filters") */
   extra?: { sig: string; test: (r: Row) => boolean; keys: string[] } | null;
 }
-const is404 = (e: unknown) => /^404\b/.test(String((e as Error | null)?.message ?? ""));
+/** The file is not there (as against: could not be fetched). */
+export const is404 = (e: unknown) => /^404\b/.test(String((e as Error | null)?.message ?? ""));
 
 export function useExplorer(name: CatalogName, opts: ExplorerOpts = {}) {
   const params = useParams();

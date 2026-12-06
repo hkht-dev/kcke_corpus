@@ -189,20 +189,23 @@ export default function LetterPage() {
             {!raw && letter.error ? <div className="relative py-10 text-sm text-muted">The text of this letter could not be loaded.</div> : null}
 
             {raw && parsed && (
-              <div className="relative text-ink">
+              // data-letter-text holds the file's own text (body_text, postscript); whatever the page adds to it (the
+              // addressee line and the address of the file's fields, the word "Postscript") is marked data-added, so
+              // that a test can compare the letter on the page with its file, character for character
+              <div className="relative text-ink" data-letter-text>
                 {(parsed.address.length > 0 || meta.recipient_address || showWritten) && (
                   <address className={cn("mb-8 font-sans text-sm not-italic leading-relaxed text-muted", written.length > 120 ? "max-w-none" : "max-w-[75%]")}>
                     {/* the addressee as the file writes it: always with a postal address from the file's own fields, and
                         whenever the heading above spells or shortens it (each name the people index confirms is a link) */}
                     {(parsed.address.length > 0 ? showWritten && !parsed.address.some((l) => sameSpelling(l, written) || l.includes(written)) : true) && (
-                      <div className="font-medium text-ink/80" title="The addressee as the letter's file gives it">
+                      <div className="font-medium text-ink/80" title="The addressee as the letter's file gives it" data-added>
                         <span className="sr-only">Addressed to: </span>
                         {list || recipients.joint ? <Addressee text={written} slug={stub?.toSlug} recipients={recipients} quiet /> : written}
                       </div>
                     )}
                     {parsed.address.length > 0
                       ? parsed.address.map((l, i) => <div key={i}>{l}</div>)
-                      : meta.recipient_address ? <div>{meta.recipient_address.replace(/,(?=\S)/g, ", ")}</div> : null}
+                      : meta.recipient_address ? <div data-added>{meta.recipient_address.replace(/,(?=\S)/g, ", ")}</div> : null}
                   </address>
                 )}
                 {parsed.salutation && <p className="mb-5 font-serif text-[1.3rem] leading-snug text-ink">{parsed.salutation}</p>}
@@ -223,7 +226,7 @@ export default function LetterPage() {
 
                 {parsed.postscript && (
                   <section aria-label="Postscript" className="mt-10 border-t border-dashed border-line pt-6">
-                    <div className="label mb-2">Postscript</div>
+                    <div className="label mb-2" data-added>Postscript</div>
                     <LetterBody text={parsed.postscript} lead={parsed.psLabel} />
                   </section>
                 )}

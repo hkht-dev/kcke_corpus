@@ -50,6 +50,8 @@ STAY_GAP_DAYS = 45  # journey: a stay ends when no record places Prabhupāda the
 SKETCH_K = 64       # duplicate recordings: size of the text sketch (bottom-k of hashed 5-word shingles)
 DUP_SIM = 0.30      # … two talks of the same day whose sketches overlap at least this much are one recording
 Q_TAIL_MAX = 120    # Q&A: a turn that goes on for longer than this after its last "?" is a statement, not a question
+Q_LONG = 700        # Q&A: of a turn longer than this only the end can be the question, and only when the turn ends with it
+QUOTE_READ = 200    # Q&A: a "?" this far inside a quotation belongs to a text that is being read aloud, not to a question
 
 # --------------------------------------------------------------------------- text helpers
 _COMB = re.compile("[̀-ͯ]")
@@ -369,9 +371,28 @@ def parse_ref(r):
 
 
 # --------------------------------------------------------------------------- per-file parsers (run in workers)
+# Who speaks in a talk. A talk file carries its transcript twice: `segments[].text`, as it was typed — with the
+# transcriber's own speaker marks, "**Prabhupāda:** …" or "Prabhupāda: …" at the head of a paragraph — and
+# `speaker_turns`, a list the source pipeline derived from it. That list ends a turn with its paragraph (the second
+# paragraph of a guest's long question is then given to Śrīla Prabhupāda: the turns marked INFERRED_NO_EXPLICIT_MARKER),
+# keeps the lines of several speakers in one turn where the marks are bold, and takes words before a colon for a
+# speaker ("*Tapasya*: you have to …", "Always: …", a paragraph of the lecture that begins "Jagadīśa: …" in a talk
+# whose speakers are marked in bold). The index therefore reads the transcript itself, by the transcript's own rule:
+# a turn runs from one speaker mark to the next — across paragraphs and across segments — and where the transcript
+# names nobody, nobody is named. `speaker_turns` is used for one thing only: to keep the ids of the Q&A entries.
 _PREFIX1 = re.compile(r"^\s*\*\*[^*\n]{1,60}:\*\*\s*")
 _PREFIX2 = re.compile(r"^\s*\*\*[^*\n]{1,60}\*\*\s*:\s*")
 _PAREN_N = re.compile(r"\s*\(\d+\)\s*$")
+_CAP = "A-ZĀĪŪṚṜḶṄÑṬḌṆŚṢḤṀ"
+_INNER = re.compile(r"(?<=[.?!…\]\"”’'—)-])\s+((?:[%s][\w'’.-]*)(?:\s+[%s(][\w'’.()-]*){0,3}):\s" % (_CAP, _CAP))
+_DEVA = re.compile("[ऀ-ॿ]")
+_MARK_BOLD = re.compile(r"\*\*[ \t]*['\"“‘]?([^*\n:]{1,60}?)[ \t]*(?::[ \t]*\*\*|\*\*[ \t]*:)[ \t]*")
+_LABEL_NOTE = re.compile(r"\s*\[[^\]]*\]\??|\s*\((?!\d+\))[^)]*\)")
+_PARA = re.compile(r"\n[ \t]*\n\s*")
+_JOINT = re.compile(r"\s+(?:and|&)\s+")
+_INLINE_P = re.compile(r"[.?!…\])\"”’'—-] +(?:Śrīla )?Prabhupāda: ")
+_TITLE_ABBR = set("dr mr mrs ms prof m mme mlle lt st rev fr sri shri smt col gen capt hon sr jr".split())
+_SENT_END = re.compile(r"([^\s.]+)\.\s+")
 
 
 def clean_turn(text):
@@ -381,8 +402,270 @@ def clean_turn(text):
     return squash(t.replace("*", ""))
 
 
-_CAP = "A-ZĀĪŪṚṜḶṄÑṬḌṆŚṢḤṀ"
-_INNER = re.compile(r"(?<=[.?!…\]\"”’'—-])\s+((?:[%s][\w'’.-]*)(?:\s+[%s(][\w'’.()-]*){0,3}):\s" % (_CAP, _CAP))
+def plain(text):
+    """The words of a passage without the transcript's emphasis marks."""
+    return squash((text or "").replace("*", ""))
+
+
+def _near(a, b):
+    """True when a and b differ by at most one letter typed wrongly, left out, doubled or swapped with its neighbour."""
+    if a == b:
+        return True
+    la, lb = len(a), len(b)
+    if abs(la - lb) > 1:
+        return False
+    i = 0
+    while i < min(la, lb) and a[i] == b[i]:
+        i += 1
+    if la == lb:
+        return a[i + 1:] == b[i + 1:] or (a[i + 2:] == b[i + 2:] and a[i:i + 2] == b[i:i + 2][::-1])
+    if la > lb:
+        a, b = b, a
+    return a[i:] == b[i + 1:]
+
+
+def is_p_label(label):
+    """A speaker mark that names Śrīla Prabhupāda — also where it is typed wrongly ("Prabhuapda", "PPrabhupāda")."""
+    if "प्रभुपाद" in label:
+        return True
+    c = compact(_PAREN_N.sub("", label))
+    if c.startswith("srila"):
+        c = c[5:]
+    return c in ("prabhupada", "prabhupad") or (9 <= len(c) <= 11 and _near(c, "prabhupada"))
+
+
+def shown_label(raw):
+    """A speaker mark as the transcript has it, with the transcriber's notes ("Guest (1) [Indian man]", "Viśvambhara[?]")."""
+    return squash(raw.replace("*", "")).strip(" '\"“”‘’")
+
+
+def clean_label(raw):
+    """… and the name in it, without the notes."""
+    return squash(_LABEL_NOTE.sub("", shown_label(raw)))
+
+
+def _inner_label(raw):
+    """Where the speaker label begins in the capitalised words that stand before a colon inside a paragraph: a sentence
+    that ends there ("Hare Kṛṣṇa. Madhudviṣa: …") belongs to the turn before; "Dr. Patel: …" is one label."""
+    cut = 0
+    for m in _SENT_END.finditer(raw):
+        w = fold(m.group(1))
+        if len(w) > 1 and w not in _TITLE_ABBR:
+            cut = m.end()
+    return cut
+
+
+def label_kind(label):
+    """What a speaker mark names: 'P' Śrīla Prabhupāda · 'generic' (Devotee, Indian man (2), Reporter) · 'cand' (looks like
+    a person's name) · 'joint' (two speakers together) · 'mixed' (Prabhupāda together with others) · 'hindi' (a label
+    in Devanagari) · None: the words before the colon are not a speaker mark."""
+    if not label or len(label) > 48:
+        return None
+    if is_p_label(label):
+        return "P"
+    if _DEVA.search(label):
+        return "hindi" if len(label.split()) <= 3 else None
+    parts = _JOINT.split(label)
+    if len(parts) > 1:
+        kinds = ["P" if is_p_label(p) else speaker_class(p) for p in parts]
+        if "junk" in kinds:
+            return None
+        return "mixed" if "P" in kinds else "joint"
+    c = speaker_class(label)
+    return c if c in ("generic", "cand") else None
+
+
+def _para_mark(p, bold_mode):
+    """(label, kind, where the words begin, the mark as typed) when the paragraph opens with a speaker mark."""
+    colon = p.find(":", 1, 100)
+    if colon < 0:
+        return None
+    raw = p[:colon]
+    if "\n" in raw:
+        return None
+    rest = p[colon + 1:]
+    lead = len(rest) - len(rest.lstrip(" \t"))
+    bold_after = rest[lead:lead + 2] == "**"
+    bold = "**" in raw or bold_after
+    if bold_mode and not bold:
+        return None                     # where the speakers are marked in bold, a plain "Word: …" is a line of the talk
+    if "*" in raw.replace("**", ""):
+        return None                     # an italic word and a colon ("*Tapasya*: you have to …") is a line of the talk
+    if raw.lstrip("* \t")[:1] in "\"“'‘([":
+        return None
+    if not bold and lead == 0 and rest:
+        return None                     # "10:30", "http://…": a mark is followed by a space
+    label = clean_label(raw)
+    kind = label_kind(label)
+    if not kind:
+        return None
+    return label, kind, colon + 1 + lead + (2 if bold_after else 0), shown_label(raw)
+
+
+def de_overlap(texts):
+    """Six talk files repeat the end of a segment at the head of the next one; the repeated head is left out, so that
+    no word is read twice."""
+    out, prev = [], ""
+    for t in texts:
+        t = t or ""
+        head = t[:40]
+        if len(head) == 40 and prev:
+            pos = prev.rfind(head, max(0, len(prev) - 1200))
+            if pos >= 0 and t.startswith(prev[pos:]):
+                t = t[len(prev) - pos:]
+        out.append(t)
+        prev = (prev + "\n\n" + t)[-2400:] if t else prev
+    return out
+
+
+def talk_turns(texts, idxs):
+    """The turns of a talk, read from the transcript's own speaker marks: a list of
+    {seg: segment the turn begins in, label (the name), who (the mark as typed), kind (see label_kind; None before the
+    first mark), text}."""
+    bold_mode = any(label_kind(clean_label(m.group(1))) for t in texts for m in _MARK_BOLD.finditer(t))
+    known = {"Prabhupāda"}
+    paras_by_seg = []
+    for t in texts:
+        ps = [p for p in _PARA.split(t.replace("\r", "").strip()) if p.strip()]
+        paras_by_seg.append(ps)
+        if not bold_mode:
+            for p in ps:
+                mk = _para_mark(p, False)
+                if mk:
+                    known.add(_PAREN_N.sub("", mk[0]).strip())
+    if not bold_mode and sum(len(_INLINE_P.findall(t)) for t in texts) >= 3:
+        # four files are typed without paragraphs: there a name that marks three passages or more is a speaker
+        inline = Counter()
+        for ps in paras_by_seg:
+            for p in ps:
+                for m in _INNER.finditer(p):
+                    label = clean_label(m.group(1)[_inner_label(m.group(1)):])
+                    if label_kind(label) == "cand":
+                        inline[_PAREN_N.sub("", label).strip()] += 1
+        known.update(k for k, n in inline.items() if n >= 3)
+    turns = []
+    cur = [None]
+
+    def start(seg, label, kind, who):
+        cur[0] = {"seg": seg, "label": label, "who": who, "kind": kind, "parts": []}
+        turns.append(cur[0])
+
+    def add(seg, text):
+        text = text.strip()
+        if not text:
+            return
+        if cur[0] is None:
+            start(seg, None, None, None)
+        cur[0]["parts"].append(text)
+
+    for idx, ps in zip(idxs, paras_by_seg):
+        for p in ps:
+            mk = _para_mark(p, bold_mode)
+            if mk:
+                start(idx, mk[0], mk[1], mk[3])
+                p = p[mk[2]:]
+            pos = 0
+            if bold_mode:                                   # a mark inside a paragraph
+                for m in _MARK_BOLD.finditer(p):
+                    label = clean_label(m.group(1))
+                    kind = label_kind(label)
+                    if not kind:
+                        continue
+                    add(idx, p[pos:m.start()])
+                    start(idx, label, kind, shown_label(m.group(1)))
+                    pos = m.end()
+            else:
+                for m in _INNER.finditer(p):
+                    cut = _inner_label(m.group(1))
+                    label = clean_label(m.group(1)[cut:])
+                    kind = label_kind(label)
+                    if not kind:
+                        continue
+                    base = _PAREN_N.sub("", label).strip()
+                    if not (kind in ("P", "generic") or base in known or _PAREN_N.search(label)):
+                        continue                            # … only a speaker the transcript also marks at the head of a paragraph
+                    add(idx, p[pos:m.start(1) + cut])
+                    start(idx, label, kind, shown_label(m.group(1)[cut:]))
+                    pos = m.end()
+            add(idx, p[pos:])
+    for t in turns:
+        t["text"] = "\n\n".join(t.pop("parts"))
+    return [t for t in turns if t["text"] or t["label"]], bold_mode
+
+
+# Questions and answers: a turn of somebody the transcript names, which asks something, directly followed by a turn
+# the transcript marks as Śrīla Prabhupāda's.
+_BREAK = re.compile(r"[\[(]\s*(?:break|end|cut|tape ends?|end of (?:tape|recording))\s*[\])]", re.I)
+_READ_MARK = re.compile(r"(?:^|[.?!\])”\"]\s+|\n\s*)[\[(]?(?:translation|purport|synonyms)\b[\])]?\s*(?:[=:—–-]|\.?\s*[\"“])", re.I)
+_WORDS_READ = re.compile(r"(?:[^\s;]+\s?(?:---|—)\s?[^;]{1,80};\s*){3}")       # "yat---which; anudhyā---remembrance; …"
+_TO_ROOM = re.compile(r"^(?:(?:are|is|was) there |(?:do|does) (?:any(?:body|one)|you) have )?(?:any|some)?\s*(?:other |more |further )?questions?"
+                      r"(?: (?:from|for|about|on|of|to) [^?]{0,40})?$")
+_NOTE = re.compile(r"\[[^\]]*\]|\([^)]*\)")
+_ADDRESS = re.compile(r"\b(?:srila|sri|prabhupada|swamiji|swami|maharaja|maharaj|guru|gurudeva|sir|your divine grace)\b")
+_NO_QUESTION = re.compile(r"^(?:(?:i )?beg your pardon|pardon(?: me)?|sorry|excuse me|what|yes|h+m+|eh|huh)?$")
+_ASKED_BACK = re.compile(r"^(?:(?:h+m+|eh|huh|hah|ah)\?+\s*)+$", re.I)
+
+
+def _open_quote(t, end):
+    """Length of the quotation that is open at position `end` of t (0 when none is): “ opens and ” closes; a straight
+    quotation mark does both in turn."""
+    start = -1
+    for i, ch in enumerate(t[:end]):
+        if ch == "“":
+            start = i
+        elif ch == "”":
+            start = -1
+        elif ch == '"':
+            start = i if start < 0 else -1
+    return end - start if start >= 0 else 0
+
+
+def question_of(raw):
+    """(the question a turn asks, None) or (None, why the turn is not taken as a question)."""
+    t = raw
+    last = None
+    for m in _BREAK.finditer(t):
+        last = m
+    if last is not None:
+        t = t[last.end():]                  # the recording stopped: only what was said after it is answered by the next turn
+    q = plain(t)
+    if "?" not in q or len(q) < Q_MIN:
+        return None, ("break" if last is not None and "?" in raw else "none")
+    qm = q.rfind("?")
+    bare = t.replace("*", "")
+    if (_READ_MARK.search(bare) or _WORDS_READ.search(bare) or _open_quote(q, qm) > QUOTE_READ
+            or (q[:1] in "\"“" and (len(q) > Q_MAX or _open_quote(q, len(q))))):
+        # a translation, purport or letter is being read aloud: only what the reader adds after it can be a question
+        cut = max(q.rfind("”"), q.rfind('"'))
+        rest = q[cut + 1:].strip(" .)]") if cut >= 0 and not _open_quote(q, len(q)) else ""
+        if "?" not in rest or len(rest) < Q_MIN:
+            return None, "reading"
+        q = rest
+    q2 = question_text(q)
+    if not q2:
+        return None, "statement"
+    if len(q) > Q_LONG and _TAIL_NOISE.sub("", q).rstrip().rstrip("\"'”’) ")[-1:] != "?":
+        return None, "long"
+    last_q = q2[:q2.rfind("?")]
+    sent = last_q[max(last_q.rfind(". "), last_q.rfind("? "), last_q.rfind("! ")) + 1:]
+    if _TO_ROOM.match(squash(re.sub(r"[^a-z ]+", " ", fold(sent)))):
+        return None, "room"                 # "Are there any questions?" is said to the audience
+    if _NO_QUESTION.match(squash(re.sub(r"[^a-z ]+", " ", _ADDRESS.sub(" ", fold(_NOTE.sub(" ", q2)))))):
+        return None, "none"                 # "Śrīla Prabhupāda?", "I beg your pardon?", "[indistinct]?"
+    return q2, None
+
+
+def answer_of(raw):
+    """(Śrīla Prabhupāda's words up to the first break of the recording, None) or (None, why they are not an answer)."""
+    m = _BREAK.search(raw)
+    a = plain(raw[:m.start()] if m else raw)
+    if not a:
+        return None, "break"
+    if _ASKED_BACK.match(a):
+        return None, "askedBack"            # "Hmm?" — he did not hear; the question is asked again in the next turn
+    if not re.search(r"\w", _NOTE.sub(" ", a)):
+        return None, "noWords"              # "[Hindi]", "[indistinct]": the answer is not in the transcript
+    return a, None
 
 
 def split_turns(text, known):
@@ -821,6 +1104,9 @@ def haversine(a, b):
 _HONORIFIC = re.compile(r"^(?:mr|mrs|ms|miss|sriman|srimati|shriman|shrimati|sm)\b\.?\s+")
 _SUFFIX = re.compile(r"\s+(?:dasa|das|dasadhikari|dasa adhikari|das adhikari|adhikari|adhikary|das adhikary|brahmacari|brahmachari|brahmachary|das brahmachary|dasa brahmacari|prabhu)$")
 PERSON_ALIAS = {"hansadutta": "hamsaduta", "hansadutt": "hamsaduta", "hamsadutta": "hamsaduta"}
+# Addresses of people's pages that were published before the talks were read from the transcript text: the name now
+# shown has another spelling ("Nanda-kiśora" for "Nandakisora"), the address of the page stays.
+PERSON_SLUG = {"nandakisora": "nandakisora", "kirtima": "kirti-ma", "harivallabha": "hari-vallabha", "srutikirti": "sruti-kirti"}
 _ORG_WORDS = set("manager bank agent company corporation president presidents secretary ministry sons daughters boys girls others "
                  "devotees party trustees associates of unknown date place mr mrs dr sir messrs the all whom concern editor "
                  "director office officer department temple iskcon society members students friends prabhus library".split())
@@ -839,7 +1125,11 @@ and mr mrs sir madam christian muslim hindu catholic cardinal bishop reverend re
 captain colonel major inspector commissioner official clerk manager director advocate landlord devotees' lady's man's with
 translating translation hindi kid passers by onlooker onlookers shopkeeper customer airport immigration customs tourist-guide guide
 several many some two three group everybody together chorus congregation lecturer karmi mayavadi indians americans
-question questions translated translator translating""".split())
+question questions translated translator translating
+caller callers passer frenchman banker bicyclist golfers impersonalist organizer spokesman leader assistant baby local locals
+representative rep councillor city chief cid church theology yoga mensa guild new older irish malaysian mauritius scottish swiss
+indonesian south sankirtana initiate various or mataji bhakta bhaktin buddhist jain muni pastor pastors introduction""".split())
+_FEMALE_TITLE = re.compile(r"^(?:mrs|ms|miss|srimati|shrimati|smt|madame|mme|mlle|lady)\b\.?\s+")
 
 
 _PARENS = re.compile(r"\s*\([^)]*\)?")

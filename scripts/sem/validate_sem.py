@@ -7,15 +7,21 @@ Checks: every file of the manifest is there with its size and SHA-256 (and nothi
 files; shapes of every binary; words.txt (one line per stem, each word once, a–z only); vectors (units without a meaning
 vector have a zero row, the others not); postings (stems in their file, unit indices rising and in range, impacts ≥ 1,
 finite scales, the dropped stems absent, the total); neighbours (in range, never the unit itself, only units that may be
-shown, scores falling, never a near-identical text, at most one from the unit's own talk or chapter, files ≤ 160 kB);
-the map and its regions (60–150 regions, sizes add up); and every unit resolves to its stage 3 file (the file exists;
-a talk segment is in its file; a book chunk lies inside its chapter). --current also requires the manifest's stage 3
-identity to be that of the mirror on disk (public/index/SHA256SUMS.txt), i.e. that the files belong to this mirror.
+shown, scores falling, never a near-identical text, at most one from the unit's own work — the two files of one
+recording are one work —, files ≤ 160 kB); the rail files (rail/**: exactly the files, and in each exactly the passages,
+that the neighbour files, labels.json and leads.json give when the rule of the reading page is applied — every work
+is built again and compared; their number, weight and checksum as the manifest says); the map and its regions (60–150
+regions, sizes add up); and every unit resolves to its stage 3 file (the file exists; a talk segment is in its file; a
+book chunk lies inside its chapter and its first words in leads.json are the chunk's), a talk segment that holds no
+transcript has no neighbours and is nobody's neighbour, and a letter file that is a compilation is nobody's neighbour
+(both read from the mirror again). --current also requires the manifest's stage 3 identity to be that of the mirror on
+disk (public/index/SHA256SUMS.txt), i.e. that the files belong to this mirror.
 Standard library only (no numpy), so it runs anywhere.
 """
 import argparse
 import hashlib
 import json
+from itertools import accumulate
 import os
 import re
 import struct
@@ -71,8 +77,11 @@ def validate(d, mirror=B.MIRROR, current=False, deep=True):
     for dp, _, fs in os.walk(d):
         for fn in fs:
             on_disk.add(os.path.relpath(os.path.join(dp, fn), d).replace(os.sep, "/"))
-    for rel in sorted(on_disk - set(files) - {"manifest.json"}):
+    rail_disk = sorted(r for r in on_disk if r.startswith("rail/"))       # checked further down, against man["rail"]
+    for rel in sorted(on_disk - set(files) - {"manifest.json"} - set(rail_disk)):
         err("not in the manifest: %s" % rel)
+    if rail_disk and not man.get("rail"):
+        err("rail files on disk (%d) but the manifest knows none" % len(rail_disk))
     for rel, f in files.items():
         p = os.path.join(d, rel)
         if not os.path.isfile(p):
@@ -173,14 +182,14 @@ def validate(d, mirror=B.MIRROR, current=False, deep=True):
             err("labels.json: units of %s are out of order" % name)
     base = [0, len(L["verse"]["ids"]), len(L["verse"]["ids"]) + len(L["talk"]),
             len(L["verse"]["ids"]) + len(L["talk"]) + len(L["letter"])]
-    chap = {}
-    work = [("v", chap.setdefault(B.verse_chapter(L["verse"]["ids"][row]), len(chap))) if k == 0 else (k, row)
-            for k, row, _ in U]                                 # the talk / letter / prose chapter / verse chapter
+    work = B.label_works(L, B.label_units(L))                  # the talk (recording) / letter / prose chapter / verse chapter
     kind_of = [k for k, _, _ in U]
+    rows = [None] * N                                           # per unit: its neighbours [(unit, score)] in file order
     # ---- postings
     S = man["model"]["lexical"]["shards"]
     dropped = set(man["model"]["lexical"]["dropped_ids"])
     n_post, stems_seen = 0, set()
+    has_post = bytearray(N)                                     # units with at least one stem that counts
     for k in range(S):
         buf = blob("post/%03d.bin" % k)
         n = struct.unpack_from("<I", buf, 0)[0]
@@ -200,6 +209,9 @@ def validate(d, mirror=B.MIRROR, current=False, deep=True):
                     continue
                 if any(g <= 0 for g in gaps[1:]) or sum(gaps) >= N:
                     err("post/%03d.bin: stem %d unit indices not rising or out of range" % (k, sid))
+                    continue
+                for x in accumulate(gaps):
+                    has_post[x] = 1
                 imp = buf[p:p + cnt]
                 if len(imp) != cnt or min(imp) < 1:
                     err("post/%03d.bin: stem %d impacts" % (k, sid))
@@ -233,6 +245,7 @@ def validate(d, mirror=B.MIRROR, current=False, deep=True):
         for u in range(lo, hi):
             r = idx[(u - lo) * Wd:(u - lo + 1) * Wd]
             q = sc[(u - lo) * Wd:(u - lo + 1) * Wd]
+            rows[u] = [(j, s_) for j, s_ in zip(r, q) if j != 65535]
             others = [k for k in range(len(B.KINDS)) if k != kind_of[u]]
             for x, k in enumerate(others):                     # the best of each other collection
                 last = 256
@@ -269,6 +282,50 @@ def validate(d, mirror=B.MIRROR, current=False, deep=True):
                 err("unit %d: %d neighbours from its own work" % (u, same))
             if len(E) > 40:
                 return E
+    # ---- rail/**: every rail built again from the neighbour files, labels.json and leads.json
+    rail = man.get("rail")
+    leads = None
+    if rail:
+        try:
+            ld = B.read_json(os.path.join(d, "leads.json"))
+            leads = ld["lead"]
+            if ld.get("first") != man["ranges"]["book"][0] or len(leads) != c["book"] or not all(isinstance(x, str) and x for x in leads):
+                err("leads.json: not one line of first words per book passage")
+                leads = None
+        except (OSError, ValueError, KeyError) as e:
+            err("leads.json: %s" % e)
+    if rail and leads is not None and all(r is not None for r in rows):
+        want = B.rails(L, B.label_units(L), lambda i: rows[i], leads)
+        names = sorted("rail/%s.json" % n for n in want)
+        if names != rail_disk:
+            miss, extra = sorted(set(names) - set(rail_disk)), sorted(set(rail_disk) - set(names))
+            err("rail files: %d missing (%s), %d that should not be there (%s)" % (len(miss), ", ".join(miss[:3]), len(extra), ", ".join(extra[:3])))
+        else:
+            h, total, largest = hashlib.sha256(), 0, 0
+            for rel in names:
+                raw = blob(rel)
+                total += len(raw)
+                largest = max(largest, len(raw))
+                h.update(("%s %s\n" % (rel, hashlib.sha256(raw).hexdigest())).encode())
+                if not re.match(r"^rail/[vtlb]/[A-Za-z0-9_-]+\.json$", rel):
+                    err("%s: a name the browser cannot build" % rel)
+                try:
+                    got = json.loads(raw.decode("utf-8"))
+                except ValueError:
+                    got = None
+                if got != want[rel[5:-5]]:
+                    err("%s: not what the neighbour files and labels give" % rel)
+                if len(raw) > 200000:
+                    err("%s: %d bytes (over 200 kB)" % (rel, len(raw)))
+                if len(E) > 40:
+                    return E
+            if (h.hexdigest(), total, len(names), largest) != (rail.get("sha256"), rail.get("bytes"), rail.get("files"), rail.get("largest")):
+                err("rail files: checksum, weight or number differ from the manifest")
+            n_works = sum(len(f["r"]) for f in want.values())
+            if n_works != rail.get("works") or n_works != c.get("rail_works") or len(names) != c.get("rail_files"):
+                err("rail: %d works in %d files; manifest %s / %s" % (n_works, len(names), rail.get("works"), c.get("rail_files")))
+            if any(len(r) > 2 * rail["limit"] or len(r) % 2 for f in want.values() for r in f["r"].values()):
+                err("rail: a work with more passages than the limit")
     # ---- map, regions
     mp = blob("map.bin")
     cl = blob("cluster.bin")
@@ -298,6 +355,9 @@ def validate(d, mirror=B.MIRROR, current=False, deep=True):
             err("clusters.json: region %d has no label / terms / collection" % r["id"])
     # ---- every unit resolves to its stage 3 file
     if deep:
+        apart, thin = set(), set()
+        unit_at = {(row, part): i for i, (k, row, part) in enumerate(U) if k == 1}
+        min_spoken, min_talk = NBm.get("min_spoken"), NBm.get("min_talk")
         for i, (k, row, part) in enumerate(U):
             if k == 0:
                 vid = L["verse"]["ids"][row]
@@ -306,18 +366,46 @@ def validate(d, mirror=B.MIRROR, current=False, deep=True):
                     err("verse %s: no stage 3 file" % vid)
             elif k == 2:
                 lid = L["letter"][row][0]
-                if not os.path.isfile(os.path.join(mirror, "letters", lid + ".json")):
+                try:
+                    sub = B.read_json(os.path.join(mirror, "letters", lid + ".json")).get("source_subtype") or ""
+                except (OSError, ValueError):
                     err("letter %s: no stage 3 file" % lid)
+                    continue
+                if sub in (NBm.get("not_target") or []):
+                    apart.add(i)
         for row, t in enumerate(L["talk"]):
             p = os.path.join(mirror, "lectures", t[1] + "_v2", t[0] + ".json")
             try:
-                segs = {int(s["segment_index"]) for s in B.read_json(p).get("segments") or []}
+                segs = {int(s["segment_index"]): s for s in B.read_json(p).get("segments") or []}
             except (OSError, ValueError):
                 err("talk %s: no stage 3 file" % t[0])
                 continue
             want = t[6] if isinstance(t[6], list) else list(range(1, t[6] + 1))
-            if not set(want) <= segs:
-                err("talk %s: segments %s not in its file" % (t[0], sorted(set(want) - segs)[:5]))
+            if not set(want) <= set(segs):
+                err("talk %s: segments %s not in its file" % (t[0], sorted(set(want) - set(segs))[:5]))
+                continue
+            if min_spoken is None or min_talk is None:
+                continue
+            spoken = []                                        # what was transcribed, counted again from the mirror
+            for s in want:
+                text = segs[s].get("normalized_text")
+                spoken.append(B.spoken_tokens(text if text is not None else segs[s].get("text") or "", min_talk))
+            for s, n in zip(want, spoken):
+                if n < min_spoken or sum(spoken) < min_talk:
+                    thin.add(unit_at[(row, s)])
+                    if rows[unit_at[(row, s)]]:
+                        err("talk %s part %d holds no transcript but has neighbours" % (t[0], s))
+        if min_spoken is not None:
+            if (len(thin), len(apart)) != (c.get("thin_units"), c.get("not_target_units")):
+                err("segments without transcript %d / compilation letters %d; manifest %s / %s" % (
+                    len(thin), len(apart), c.get("thin_units"), c.get("not_target_units")))
+            for i in range(N):                                 # who may be shown as a neighbour: the whole rule, again
+                may = bool(flags[i] & 1 and not flags[i] & 2 and has_post[i] and i not in thin and i not in apart)
+                if may != bool(flags[i] & 4):
+                    err("unit %d (%s): %s be shown as a neighbour, the flag says otherwise" % (
+                        i, B.KINDS[kind_of[i]], "may" if may else "may not"))
+                    if len(E) > 40:
+                        return E
         for b in L["book"]["rows"]:
             p = os.path.join(mirror, "other_texts", b[1], b[0] + ".json")
             try:
@@ -342,8 +430,10 @@ def main():
     if errors:
         return 1
     man = B.read_json(os.path.join(a.dir, "manifest.json"))
-    print("ok: %s — %d units, %d files, stage 3 %s%s" % (a.dir, man["counts"]["units"], len(man["files"]) + 1,
-                                                         man["stage3"], " (the mirror on disk)" if a.current else ""))
+    print("ok: %s — %d units, %d files%s, stage 3 %s%s" % (
+        a.dir, man["counts"]["units"], len(man["files"]) + 1,
+        " and %d rail files for %d works" % (man["rail"]["files"], man["rail"]["works"]) if man.get("rail") else "",
+        man["stage3"], " (the mirror on disk)" if a.current else ""))
     return 0
 
 

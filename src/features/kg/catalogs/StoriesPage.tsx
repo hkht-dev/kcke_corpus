@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { BookOpenText, Users, X } from "lucide-react";
 import { Inline } from "@/components/RichText";
@@ -6,13 +6,23 @@ import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { ExplorerShell, ROW, useExplorer, type Explorer } from "./Explorer";
 import { CardFoot, CardShell, CardTitle, Eyebrow, Facet, VirtualGrid, soft, useCatalogCtx, useLanes } from "./parts";
-import { tallyExtra, xkey, xkeys, xlabel, type Row } from "./lib";
+import { isNodeId, tallyExtra, xkey, xkeys, xlabel, xwords, type Row } from "./lib";
 
-export function StoryCard({ row, who, onWho }: { row: Row; who?: string; onWho?: (name: string) => void }) {
+export function StoryCard({ row, who, onWho }: { row: Row; who?: string; onWho?: (key: string) => void }) {
   const { it } = row;
-  const { domain } = useCatalogCtx();
-  // the characters as extracted; spellings of one name are shown once, under the name the site uses (see xkey)
-  const cast = [...new Map((it.extra ?? []).map((e) => String(e ?? "").trim()).filter(Boolean).map((c) => [xkey(c), xlabel(c)])).values()];
+  const { domain, concept } = useCatalogCtx();
+  // the characters as extracted; spellings of one name are shown once, under the first of them (see xkey); a node id
+  // that stands where a name was expected is shown as the name it stands for
+  const cast = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const e of it.extra ?? []) {
+      const c = String(e ?? "").trim(); const k = c && xkey(c);
+      if (!k || m.has(k)) continue;
+      const l = xlabel(c);
+      m.set(k, isNodeId(c) && l !== "Śrīla Prabhupāda" ? concept(c) : l);
+    }
+    return [...m];
+  }, [it.extra, concept]);
   return (
     <CardShell>
       <Eyebrow><BookOpenText className="size-3.5 text-accent" />Story<span className="font-normal normal-case tracking-normal text-faint">· {domain(row.shard)}</span></Eyebrow>
@@ -20,13 +30,13 @@ export function StoryCard({ row, who, onWho }: { row: Row; who?: string; onWho?:
       {cast.length > 0 && (
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <Users className="size-3.5 text-faint" aria-label="Who appears" />
-          {cast.slice(0, 8).map((c) => {
-            const on = !!who && xkey(c) === who;
+          {cast.slice(0, 8).map(([k, c]) => {
+            const on = !!who && k === who;
             // people are not collections: neutral chips; the chosen one takes the one selected look (accent on accent-soft)
             const cls = cn("chip !py-0.5", on ? "!border-accent/50 !bg-accent-soft !text-accent" : "!bg-raised !text-muted");
             return onWho
-              ? <button key={c} type="button" onClick={() => onWho(c)} aria-pressed={on} title={`Stories with ${c}`} className={cn(cls, "transition-colors hover:!border-accent/60 hover:!text-ink max-sm:min-h-11 max-sm:!px-3")}>{c}</button>
-              : <span key={c} className={cls}>{c}</span>;
+              ? <button key={k} type="button" onClick={() => onWho(k)} aria-pressed={on} title={`Stories with ${c}`} className={cn(cls, "transition-colors hover:!border-accent/60 hover:!text-ink max-sm:min-h-11 max-sm:!px-3")}>{c}</button>
+              : <span key={k} className={cls}>{c}</span>;
           })}
           {cast.length > 8 && <span className="text-xs text-faint">+{cast.length - 8}</span>}
         </div>
@@ -37,36 +47,55 @@ export function StoryCard({ row, who, onWho }: { row: Row; who?: string; onWho?:
   );
 }
 
-function CastFilter({ ex, who, cast }: { ex: Explorer; who: string; cast: [string, string, number][] }) {
+/** "Who appears": a name picked from the list filters to that name exactly (`?who=` its key); a part of a name typed
+    into the box filters to every name that holds it (`?whoq=` the text as typed). The figures count the stories of the
+    whole catalogue, so they are shown once every domain is read — never a figure counted from a part. */
+function CastFilter({ ex, who, typed, cast }: { ex: Explorer; who: string; typed: string; cast: [string, string, number][] }) {
   const current = cast.find((c) => c[0] === who);
+  const exact = ex.exact;
   return (
     <div className={ROW}>
       <span className="mr-1 inline-flex shrink-0 items-center gap-1.5 label"><Users className="size-3.5" />Who appears</span>
       <label className="relative shrink-0">
         <span className="sr-only">Filter by character name</span>
-        <input list="kg-cast" value={current ? current[1] : ex.sp.get("who") ?? ""} placeholder="Type a name…"
-          onChange={(e) => ex.set({ who: e.target.value ? xkey(e.target.value) : null })}
+        <input list="kg-cast" value={who ? (current ? current[1] : who) : typed} placeholder="Type a name…"
+          onChange={(e) => {
+            const v = e.target.value;
+            const hit = v.trim() ? cast.find((c) => c[1] === v) : undefined;   // chosen from the list, or typed out in full
+            ex.set(hit ? { who: hit[0], whoq: null } : { who: null, whoq: v || null });
+          }}
           className="h-11 w-44 rounded-full border border-line bg-surface px-3 text-xs text-ink outline-none placeholder:text-faint focus:border-accent sm:h-8" />
-        <datalist id="kg-cast">{cast.slice(0, 400).map((c) => <option key={c[0]} value={c[1]}>{nf(c[2])}</option>)}</datalist>
+        <datalist id="kg-cast">{cast.slice(0, 400).map((c) => <option key={c[0]} value={c[1]}>{exact ? nf(c[2]) : undefined}</option>)}</datalist>
       </label>
-      {who && <button type="button" onClick={() => ex.set({ who: null })} aria-label="Clear the character filter" className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-muted hover:text-ink sm:size-7"><X className="size-3.5" aria-hidden /></button>}
-      {cast.slice(0, 10).map((c) => <Facet key={c[0]} active={who === c[0]} onClick={() => ex.set({ who: who === c[0] ? null : c[0] })} count={c[2]}>{c[1]}</Facet>)}
+      {(who || typed) && <button type="button" onClick={() => ex.set({ who: null, whoq: null })} aria-label="Clear the character filter" className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-muted hover:text-ink sm:size-7"><X className="size-3.5" aria-hidden /></button>}
+      {cast.slice(0, 10).map((c) => <Facet key={c[0]} active={who === c[0]} onClick={() => ex.set({ who: who === c[0] ? null : c[0], whoq: null })} count={exact ? c[2] : undefined}>{c[1]}</Facet>)}
     </div>
   );
 }
 
+const KEYS = ["who", "whoq"];
 export default function StoriesPage() {
   const [params] = useSearchParams();
   const who = xkey(params.get("who") ?? "");
-  // a typed fragment matches any character whose name contains it; a picked name matches exactly
-  const extra = useMemo(() => (who ? { sig: who, keys: ["who"], test: (r: Row) => xkeys(r).some((k) => k === who || k.includes(who)) } : { sig: "", keys: ["who"], test: () => true }), [who]);
+  const typed = who ? "" : params.get("whoq") ?? "";
+  const extra = useMemo(() => {
+    if (who) return { sig: `=${who}`, keys: KEYS, test: (r: Row) => xkeys(r).includes(who) };
+    const words = xwords(typed);
+    return words.length
+      ? { sig: `~${words.join(" ")}`, keys: KEYS, test: (r: Row) => xkeys(r).some((k) => words.every((w) => k.includes(w))) }
+      : { sig: "", keys: KEYS, test: () => true };
+  }, [who, typed]);
   const ex = useExplorer("stories", { extra });
   const cast = useMemo(() => tallyExtra(ex.loaded.rows), [ex.loaded.rows]);
+  // `?who=` of an older link may hold a part of a name: once everything is read and no name is exactly that, read it as typed text
+  const { exact, set } = ex;
+  const stale = !!who && exact && !cast.some((c) => c[0] === who);
+  useEffect(() => { if (stale) set({ who: null, whoq: params.get("who") }); }, [stale, set, params]);
   const lanes = useLanes([[1000, 2]]);
-  const onWho = (name: string) => ex.set({ who: xkey(name) === who ? null : xkey(name) });
+  const onWho = (key: string) => set({ who: key === who ? null : key, whoq: null });
   return (
     <ExplorerShell ex={ex} card={(r) => <StoryCard row={r} who={who} />} placeholder="Filter stories… try “Prahlāda”, “Ajāmila”, “elephant”"
-      filters={cast.length > 0 ? <CastFilter ex={ex} who={who} cast={cast} /> : undefined}>
+      filters={cast.length > 0 ? <CastFilter ex={ex} who={who} typed={typed} cast={cast} /> : undefined}>
       <VirtualGrid key={`${ex.viewKey}|${lanes}`} items={ex.view.list} lanes={lanes} gap={16} getKey={(r) => r.id}
         estimate={(r) => 290 + Math.ceil((r.it.text?.length ?? 0) / (lanes > 1 ? 62 : 48)) * 27} render={(r) => <StoryCard row={r} who={who} onWho={onWho} />} />
     </ExplorerShell>

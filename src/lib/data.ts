@@ -24,6 +24,17 @@ const raw = <R,>(p: string | null) => useJSON<R>(["raw", p], p ? corpusUrl(p) : 
 export const useManifest = () => idx<T.Manifest>("manifest.json");
 export const useVerseToc = (book?: string) => idx<T.VerseToc>(book ? `verses/toc/${book}.json` : null);
 export const useVerseChapter = (key?: string) => idx<T.VerseChapter>(key ? `verses/ch/${key}.json` : null);
+/** The title of a verse's chapter, for a place that shows one verse (side panel, verse page, card). It is the
+ *  `chapter_title` of the verse file — except for the chapters whose files carry a title that is not theirs: the index
+ *  puts those right (manifest.chapterTitles, from the reviewed list scripts/overrides/chapter_titles.json; "" = no
+ *  title can be given). Nothing is returned while the manifest loads, so a wrong title never shows for a moment. */
+export function useChapterTitle(verseOrDivisionId: string | undefined, fileTitle: unknown): string {
+  const m = useManifest();
+  if (!verseOrDivisionId || m.isLoading) return "";
+  const fixed = m.data?.chapterTitles;
+  const key = fixed && verseOrDivisionId in fixed ? verseOrDivisionId : divisionKey(verseOrDivisionId);
+  return fixed && key in fixed ? fixed[key] : typeof fileTitle === "string" ? fileTitle : "";
+}
 export const useXrefShard = (verseId?: string) => idx<T.XrefShard>(verseId ? `xref/${xrefShard(verseId)}.json` : null);
 export function useXref(verseId?: string) {
   const q = useXrefShard(verseId);

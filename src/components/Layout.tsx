@@ -7,6 +7,7 @@ import { Loading } from "./ui";
 import { CommandPalette } from "./CommandPalette";
 import { Tracker, HeaderMe } from "@/features/me/Tracker";
 import { SelectionToolbar } from "@/features/highlights/SelectionToolbar";
+import { ArriveMark } from "@/features/sem/ArriveMark";
 import { Shortcuts } from "@/features/shell/Shortcuts";
 import { TimeLensChip } from "@/features/shell/TimeLens";
 import { useTabTitle } from "@/features/shell/title";
@@ -84,7 +85,7 @@ export function Layout() {
       <Footer onSearch={search} />
       <TabBar pathname={loc.pathname} />
       <MenuSheet open={open} onClose={() => setOpen(false)} pathname={loc.pathname} onSearch={search} />
-      <VerseDrawer /><CommandPalette /><Tracker /><SelectionToolbar /><Shortcuts />
+      <VerseDrawer /><CommandPalette /><Tracker /><SelectionToolbar /><Shortcuts /><ArriveMark />
       {/* display:contents wrapper: lets the bottom-anchored journey bar clear the mobile tab bar (see index.css) */}
       <div data-above-tabbar className="contents"><JourneyBar /></div>
       <ScrollRestoration getKey={(l) => (l.key === "default" ? l.pathname + l.search : l.key)} />

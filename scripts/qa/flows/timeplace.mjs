@@ -139,7 +139,7 @@ export default [
       t.expect(ll === pL, `${nf(pL)} letters in the letters list`, nf(ll), "src/features/letters/LettersExplorer.tsx");
       t.step("back; the year-by-year table; the letters of the busiest year");
       await page.goBack();
-      await page.waitForURL(`**/places/${p.slug}`);
+      await page.waitForURL(new RegExp(`/places/${p.slug}(\\?|$)`));      // the address now keeps the tab (?tab=letters)
       const summary = page.locator("main summary").filter({ hasText: "Show these numbers as a table" });
       await summary.first().waitFor({ timeout: 10_000 }).catch(() => {});
       if (await summary.count()) await summary.first().click();

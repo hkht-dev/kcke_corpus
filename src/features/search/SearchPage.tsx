@@ -448,7 +448,7 @@ function ResultCard({ doc }: { doc: PagefindDoc }) {
           {kind === "Talk" && m.collection && <span className="text-faint">{COLLECTION_LABEL[m.collection] ?? m.collection}</span>}
         </div>
       )}
-      <p className="mt-2.5 font-serif text-[1.02rem] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-ink"
+      <p className="measure mt-2.5 font-serif text-[1.02rem] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-ink"
         dangerouslySetInnerHTML={{ __html: `…${doc.excerpt}…` }} />
     </Link>
   );
@@ -468,7 +468,7 @@ export function GoTo({ target }: { target: RefTarget }) {
         </div>
         <kbd className="kbd hidden sm:inline-flex">Enter ↵</kbd>
       </div>
-      {verse.data?.translation && <p className="mt-3 line-clamp-3 font-serif text-[1.02rem] leading-relaxed text-ink/90">{plainText(verse.data.translation).replace(/\*+/g, "")}</p>}
+      {verse.data?.translation && <p className="measure mt-3 line-clamp-3 font-serif text-[1.02rem] leading-relaxed text-ink/90">{plainText(verse.data.translation).replace(/\*+/g, "")}</p>}
     </Link>
   );
 }

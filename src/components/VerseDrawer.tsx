@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, BookOpen, SearchX, X } from "lucide-react";
-import { useCiteCounts } from "@/lib/data";
+import { useChapterTitle, useCiteCounts } from "@/lib/data";
 import { BOOK_TITLES, divisionKey, divisionLabel, to, verseBook } from "@/lib/refs";
 import { usePrefs, useUi } from "@/lib/store";
 import { Loading, nf } from "@/components/ui";
@@ -89,6 +89,7 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
   const key = divisionKey(rid);
   const label = r ? fullLabel(rid, v) : shortLabel(id);
   const n = cites.data?.[rid] ?? 0;
+  const chapterTitle = useChapterTitle(key, v?.chapter_title);   // the index's, where the file carries another chapter's title
   const paras = v?.purport_paragraphs?.length ? v.purport_paragraphs.map((p) => p.text) : v?.purport_full?.trim() ? v.purport_full.split(/\n{2,}/) : [];
   const lead = paras.slice(0, paras[0] && paras[0].length < 500 ? 2 : 1);
   const script = (v?.verse_text_devanagari ?? "").trim();
@@ -105,7 +106,7 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
         <div className="min-w-0 flex-1">
           <div className="eyebrow">{BOOK_TITLES[book] ?? book}</div>
           <h2 className="h-section mt-0.5">{label}</h2>
-          {v?.chapter_title ? <div className="mt-0.5 truncate text-sm text-muted">{String(v.chapter_title)}</div> : null}
+          {chapterTitle ? <div className="mt-0.5 truncate text-sm text-muted">{chapterTitle}</div> : null}
         </div>
         <button type="button" onClick={onClose} aria-label="Close verse panel" className={icon}><X className="size-4" /></button>
       </header>

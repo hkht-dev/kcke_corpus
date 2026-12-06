@@ -175,3 +175,30 @@ export function blockAt(blocks: Block[], where: { p: number } | { at: number }):
   }
   return hit;
 }
+
+/* ---------- places and links the reader's pages share (kept here: a module without React, used by several route chunks) ---------- */
+/** The reader's position store (./lib: loadPositions, savePosition) keeps the verse reached in a chapter of the verse
+ *  books under the chapter's key ("BG_2") and the paragraph reached in a prose chapter under "b:<code>/<stem>"; the
+ *  place itself is the paragraph's address ("p12"). */
+export const prosePosKey = (code: string, stem: string) => `b:${code}/${stem}`;
+export function parseProsePosKey(key: string): { code: string; stem: string } | null {
+  const m = /^b:([A-Z0-9_]+)\/([A-Z0-9_]+)$/.exec(key);
+  return m ? { code: m[1], stem: m[2] } : null;
+}
+/** "#p12" → the block of paragraph 12; "#c3456" → the block that holds character 3456 of the file's text (the count of
+ *  a JavaScript string, as the passages of the search by meaning are located). Anything else: null. */
+export function placeOf(hash: string, blocks: Block[]): Block | null {
+  const m = /^#([pc])(\d{1,9})$/.exec(hash);
+  if (!m) return null;
+  return blockAt(blocks, m[1] === "p" ? { p: Number(m[2]) } : { at: Number(m[2]) });
+}
+
+/** The texts that stand before the chapters of a verse book are kept in the source as a prose "book" of their own
+ *  (BG_FRONT_MATTER: the Foreword, Preface and Introduction of Bhagavad-gītā As It Is). Verse book → that prose book
+ *  (`code`) and the key of the chapter that follows its last text (`first`). */
+export const FRONT_MATTER: Record<string, { code: string; first: string }> = { BG: { code: "BG_FRONT_MATTER", first: "BG_1" } };
+/** … and back: the verse book whose chapters follow the texts of this prose book, if it is such front matter. */
+export function followedBy(proseCode: string): { book: string; first: string } | undefined {
+  const book = Object.keys(FRONT_MATTER).find((b) => FRONT_MATTER[b].code === proseCode);
+  return book ? { book, first: FRONT_MATTER[book].first } : undefined;
+}

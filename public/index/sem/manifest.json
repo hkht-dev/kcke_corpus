@@ -1,6 +1,6 @@
 {
  "format": 1,
- "built": "2026-12-05T23:57:15Z",
+ "built": "2026-12-06T05:23:23Z",
  "stage3": "93e699cb29cb011f91bf",
  "dims": 64,
  "kinds": [
@@ -35,8 +35,12 @@
   "book": 2165,
   "with_vector": 52664,
   "duplicate_talk_units": 890,
-  "neighbour_sources": 51774,
-  "on_map": 51774,
+  "neighbour_sources": 51723,
+  "thin_units": 205,
+  "not_target_units": 1,
+  "rail_works": 31103,
+  "rail_files": 880,
+  "on_map": 51723,
   "words": 78648,
   "stems": 60798,
   "dropped_stems": 21,
@@ -113,7 +117,11 @@
     "epochs": 8,
     "seed": 1,
     "library": "gensim 4.4.0",
-    "trained_words": 31735
+    "trained_words": 31735,
+    "trained": "2026-12-05T23:02:18Z",
+    "trained_on": "93e699cb29cb011f91bf",
+    "token_cover": 0.995719,
+    "sha256": "3e041267f4095733190b65dc16b0112cf032ec4f511618ca47b15a5fbce76a46"
    },
    "sif_a": 0.001,
    "pcs_removed": 1,
@@ -134,11 +142,17 @@
    "extra_min": 0.1,
    "width": 18,
    "layout": "per unit: k nearest, then extra per other collection in the order verse, talk, letter, book (own collection skipped); u16 indices (65535 = none), then u8 scores",
-   "work": "a talk, a letter, a prose chapter; for a verse its chapter",
+   "work": "a talk (the two files of one recording are one work), a letter, a prose chapter; for a verse its chapter",
    "candidates": 64,
    "twin": 0.95,
    "same_work": 1,
    "score": "uint8 = cosine × 255",
+   "min_spoken": 16,
+   "min_talk": 20,
+   "not_target": [
+    "letter_digest"
+   ],
+   "apart": "a talk segment with fewer than min_spoken transcribed tokens (outside [notes], (notes) and speaker marks), and every segment of a talk with fewer than min_talk in all, has no neighbours and is nobody's neighbour; letter files whose source_subtype is in not_target are nobody's neighbour",
    "shards": [
     [
      0,
@@ -715,106 +729,122 @@
    "chance": 0.000232
   }
  },
+ "rail": {
+  "limit": 8,
+  "share": 0.6,
+  "verse_block": 50,
+  "book_shards": 8,
+  "works": 31103,
+  "files": 880,
+  "bytes": 16070864,
+  "largest": 89050,
+  "sha256": "c4e805bb41dab8e731f9278c5113136728194252998184701721ccbeb6fea0ff",
+  "layout": "rail/v/<chapter>-<(verse number − 1) div verse_block>.json · rail/t/<first 4 characters of the talk id>.json · rail/l/<first 6 characters of the second part of the letter id>.json · rail/b/<FNV-1a of the chapter stem mod book_shards>.json; characters other than A–Z a–z 0–9 _ become _; sha256 = SHA-256 of the lines '<path> <SHA-256 of the file>\\n' in path order"
+ },
  "files": {
   "cluster.bin": {
    "bytes": 52821,
-   "sha256": "a9e21874a8d96b50b46854eb69cd75e0ab61eb692b21a027933d64e917afa150"
+   "sha256": "a91a26b97e3e455e0386ec1e2e04011e1e811c71b0c6af0e2acb817b2ed51478"
   },
   "clusters.json": {
-   "bytes": 34432,
-   "sha256": "c18751a977951f813a3dd35c0d1d8092db348c8264748007edd09661ec94b665"
+   "bytes": 34272,
+   "sha256": "2862e74d2f3c25a9c14fa33dbd9a517722d1eaa9a34204db93b347c35acb6409"
   },
   "labels.json": {
    "bytes": 1298460,
    "sha256": "bd60156e184dc4ac7be263153e45cd91556659180b708a7583e0c9e663117c81"
   },
+  "leads.json": {
+   "bytes": 200789,
+   "sha256": "366c950ea0125b0dd7be89704dacebbbb2d3bbc35fc21d5919ba8faf6770280e"
+  },
   "map.bin": {
    "bytes": 211284,
-   "sha256": "ce40bf9e3714fd33174d81a3cfb8ca6815ac190c497756c75ae4cda9afe9e0d9"
+   "sha256": "d54e2dea2df0e50e4281cb73e3703378f22d7bec55dc4e590006f9ec268a4a0e"
   },
   "nb/00.bin": {
    "bytes": 135054,
-   "sha256": "8ed28d186b47d65bce78c5521aea5ad2d006148e690d434906eab5d2751e1ae3"
+   "sha256": "93ae6d385bcbcb4e378ca91d9d5959190f8cdca95deecf01636642a50b4d492e"
   },
   "nb/01.bin": {
    "bytes": 136242,
-   "sha256": "19b380f47007b93337b0046a05a5daca08196ed57d2806faa0b29f54bf681d8d"
+   "sha256": "b171c580568c262b0669224bc9be55765994244e91b4e43b802bba14d126f4f5"
   },
   "nb/02.bin": {
    "bytes": 136404,
-   "sha256": "51c5a34874a602d3ff512cf73f745febbeb66c0a8237c933fa6421f99d56f27a"
+   "sha256": "a949dcbd68e244726ace272de52019fc64f21ce9f59616625b711af9040a085a"
   },
   "nb/03.bin": {
    "bytes": 137916,
-   "sha256": "8ad7dd630de4a81d167af51208aff510ae7692a587b99409fe6cde42111e7a8d"
+   "sha256": "aeeb0c82155054e8495c405db7c6c429be0f160b6732081c10627008169acc57"
   },
   "nb/04.bin": {
    "bytes": 149526,
-   "sha256": "2c5e8850da9ddb2f71053cccef2ce1c55d04800599ad717624a47c1187de30da"
+   "sha256": "7a7e71f0b8adc3ac2f6c7f89c88e08f8aa942cd81f8cb875b4366b798a1b8245"
   },
   "nb/05.bin": {
    "bytes": 135702,
-   "sha256": "385a167c53308f013656f67c4357ea7632b8e92b2a7e290efbd9007c51fa7abd"
+   "sha256": "3b2d570fb611ec2de359744956d4a24bbd92d883098e3158698586413e1d041f"
   },
   "nb/06.bin": {
    "bytes": 140454,
-   "sha256": "63c895cd62ad4811aa2a4556e58548e60a1a65f6536c0a2aad05411b8b0b3371"
+   "sha256": "df4dfb263318602b6635531638c5a48bf6984e7197f72455a4df3a65f55972a0"
   },
   "nb/07.bin": {
    "bytes": 135324,
-   "sha256": "dfef327e7a399781a01e291508aab129a6807a6d6580f85d460a5926f66af4a0"
+   "sha256": "0a8eb46d9861afb2e7b076803da1334a982f753e9d0323efd43e2a054e036618"
   },
   "nb/08.bin": {
    "bytes": 135432,
-   "sha256": "e596eff5068dcc5d9b1b2097ad42f1d62a4a2ee12ac906e44b398ca4a6e16e89"
+   "sha256": "9e6ddd66a797c5ab95ee5f556f92547b144fc9c5f0f65b1dfdce50e8ea70a050"
   },
   "nb/09.bin": {
    "bytes": 135216,
-   "sha256": "023e0afdbe5836b38f6ace1f851c6f5f2eb1804bfb2c98c79998065eb778f03f"
+   "sha256": "174683b87cdc22b5ee07c70b23d238101efd1322b3419b23e222cb6661138e54"
   },
   "nb/10.bin": {
    "bytes": 135270,
-   "sha256": "77be771ae35dee7750776a56f9ff925c30ab1e1051e6f6a3a31d3b5546be5616"
+   "sha256": "1aa8fe286344ebbb1b6499c6851ab677448ea7f572c74bbb73bcdafc6f7a3a26"
   },
   "nb/11.bin": {
    "bytes": 135000,
-   "sha256": "02e63ce8e11f35790c575eea32b8990bbe006d0093df8eb3304dccba4f5573c4"
+   "sha256": "6c5dc4dedbbfd5168296d18cda025a9b6ce597a0558411f38cde48d6466b4240"
   },
   "nb/12.bin": {
    "bytes": 135216,
-   "sha256": "fa79b496c57fff486df5f8aa820bebdbde77cd95fc8bced711017d89034a583a"
+   "sha256": "e3596e52433af3c767d29314433e5ac55698d90bb9738ef3410bf1ae00c7900d"
   },
   "nb/13.bin": {
    "bytes": 135054,
-   "sha256": "e6ebb40cf4edbd0f6e04a8aafed1db6ffb68b6f28eaf981cfba967988b2399a7"
+   "sha256": "18c590dd6c975b1d507122ee1a8cd5b86c487155ae6a3682632c872c11a8a50f"
   },
   "nb/14.bin": {
    "bytes": 135594,
-   "sha256": "5141bf095831526c8ad106ec1a1873788685009d1920d4bd96dc0e6c2ecca664"
+   "sha256": "823251912e4c82826aa362b57742b39cab4e81a005fb10d1e5137ee14c8d4f70"
   },
   "nb/15.bin": {
    "bytes": 135108,
-   "sha256": "118da94c30d7b7949ecfb9b52e3fd65da20a036e81583206f48cc77b7a3716d3"
+   "sha256": "f2f17acfc0c6838dbfcf48b568fb66b0d139285ba13216f842c43190a90ae72b"
   },
   "nb/16.bin": {
    "bytes": 135486,
-   "sha256": "3b62e88f2e69d93850a6fb78fcc2c039227288ddda2c9d6351e19d5b06a6d48e"
+   "sha256": "6b42e26d9b67d88cf1546b25626442d2d0ebfa7d98dcde775a062837e755dc75"
   },
   "nb/17.bin": {
    "bytes": 135000,
-   "sha256": "9b939a7d4f0ad4d0e5a76ee3578505ebb5d05aa9b33b26cec3cc687068034ccd"
+   "sha256": "d1b8a1a740aa202e1a5703b267b2cf987a3fd3a3b70da0cd60eb82e6b9a75512"
   },
   "nb/18.bin": {
    "bytes": 135000,
-   "sha256": "215787654b990513e05c0ea174925e25db2cac3159669a836811f1ec243b7717"
+   "sha256": "1cd67aeb298ef19b6de50b69d36a5985032fdca4a38dd8c4ff9fb09833da299e"
   },
   "nb/19.bin": {
    "bytes": 135000,
-   "sha256": "91935e1294542a2c21b5fdadb93e46c74af01cb25914636398e757fd4b70d2c5"
+   "sha256": "3f2d98b3895e5b60db521d7434dba73ae33273eb1d68a6622664f14678374a49"
   },
   "nb/20.bin": {
    "bytes": 123336,
-   "sha256": "fc809708f194b54e9b25674927a230e705fa80be22a3a0e7b6ef81c7a17c6459"
+   "sha256": "f833c9e8ebb9c2beadf1183657c585641e10ab40c76eaf0856c1c176dd6551c1"
   },
   "post/000.bin": {
    "bytes": 42164,
@@ -1842,7 +1872,7 @@
   },
   "umeta.bin": {
    "bytes": 105642,
-   "sha256": "9c8a8f9bc9020538e6cd4b05f7be4afffe1fa1d52c605e5b5dab79d126f111ee"
+   "sha256": "fa557168d01f2916057981552a1e9fcf80c6505ecafa3569f5150b7692740d88"
   },
   "uvec.bin": {
    "bytes": 1690272,
@@ -1867,7 +1897,7 @@
    "labels.json"
   ],
   "raw": 4940425,
-  "gzip": 3010256,
+  "gzip": 3010334,
   "postings_file_median": 55329,
   "postings_file_max": 107371,
   "note": "plus manifest.json and one postings file per distinct stem of the query (stem id mod 256)"

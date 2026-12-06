@@ -137,7 +137,10 @@ function Verse({ id }: { id: string }) {
   if (inGroup && group.data && group.data.id !== id) return <Navigate replace to={to.verse(group.data.id) + loc.hash} state={{ asked: id }} />;
 
   const chapterHref = `${to.chapter(key)}#v-${id}`;
-  const chapterTitle = (v?.chapter_title as string | undefined) || ch.data?.title || "";
+  /* the chapter's title as the index gives it — the verse files of 13 chapters carry another chapter's title, which the
+     index puts right (scripts/overrides/chapter_titles.json; "" where no title can be given: the label stands then).
+     The file's own title only when the chapter file could not be read. */
+  const chapterTitle = ch.data ? ch.data.title : ch.isLoading ? "" : ((v?.chapter_title as string | undefined) ?? "");
   const crumbs = [{ label: "Scriptures", to: to.library() }, { label: BOOK_TITLES[book] ?? book, to: to.book(book) }, ...(key !== book ? [{ label: divisionLabel(key), to: chapterHref }] : []), { label }];
 
   if (failed) {

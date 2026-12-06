@@ -235,10 +235,11 @@ export function Tally({ n, noun, plural, of, children, className }: { n: number;
 }
 
 /** "Explore its constellation": from a talk, a letter, a person or a place to the map of everything tied to it — the
- *  same link, in the same words, as beside "Often quoted together" on a verse page. `children` replaces the words. */
-export function ConstellationLink({ kind, id, className, children }: { kind: "verse" | "person" | "place" | "talk" | "letter"; id: string; className?: string; children?: ReactNode }) {
+ *  same link, in the same words, as beside "Often quoted together" on a verse page. `children` replaces the words;
+ *  `button`: drawn as a small button, for a row of buttons in a page's heading. */
+export function ConstellationLink({ kind, id, className, children, button }: { kind: "verse" | "person" | "place" | "talk" | "letter"; id: string; className?: string; children?: ReactNode; button?: boolean }) {
   return (
-    <Link to={to.constellation(kind, id)} className={cn("inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent max-sm:min-h-11", className)}>
+    <Link to={to.constellation(kind, id)} className={cn(button ? "btn btn-sm" : "inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent max-sm:min-h-11", className)}>
       <Orbit className="size-4 shrink-0" aria-hidden />{children ?? "Explore its constellation"}
     </Link>
   );

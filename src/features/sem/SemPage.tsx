@@ -1,8 +1,15 @@
 /**
  * /meaning — search by meaning. A thought in the reader's own words; passages from the verses and purports, the talks,
- * the letters and the books ranked by closeness of meaning, computed in this browser from the files of /index/sem
- * (src/features/sem/engine.ts; method and measurements in docs/SEM_NOTES.md). The address carries the thought (?q=) and
- * the collections (?kind=verse,talk): every search is a step of the browser's history.
+ * the letters and the books ranked four fifths by the words of the thought they use and one fifth by related words,
+ * computed in this browser from the files of /index/sem (src/features/sem/engine.ts; method and measurements in
+ * docs/SEM_NOTES.md). The address carries the thought (?q=) and the collections (?kind=verse,talk): every search is a
+ * step of the browser's history.
+ *
+ * What the page promises is what was measured (review of 6 Dec 2026): the first sentence says how the ranking is made;
+ * a thought of which no passage holds half says "No close passage" instead of "closest first", and every card names
+ * the reader's words it has; a work appears once (its other passages fold under its card) and the collections take
+ * turns while they are about equally close; the excerpt is one continuous piece around the closest sentence; a card
+ * opens its text at that sentence (arrive.ts).
  */
 import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type RefObject } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -12,8 +19,9 @@ import { ErrorState, Page, PageHeader, Skeleton, Spinner, nf } from "@/component
 import { cn } from "@/lib/cn";
 import { corpusUrl, getJSON } from "@/lib/data";
 import { usePageTitle } from "@/features/shell/title";
-import { closestSentences, KINDS, unitsOf, type Excerpt, type Manifest, type SemKind } from "./core";
-import { describe, isMissing, loadManifest, loadSearch, loadUnits, search, textOf, type SearchCore, type SearchResult, type UnitInfo } from "./engine";
+import { withMark } from "./arrive";
+import { arrange, cardKey, closestSentences, KINDS, unitsOf, type Card, type Excerpt, type Manifest, type SemKind } from "./core";
+import { describe, isMissing, loadLeads, loadManifest, loadSearch, loadUnits, search, textOf, type SearchCore, type SearchResult, type UnitInfo } from "./engine";
 import CloseInMeaning from "./CloseInMeaning";
 import { Emph, KIND_META, KindBadge, NeighbourList, NeighbourSkeleton, subLine, useInView, useNeighbours } from "./ui";
 
@@ -54,8 +62,8 @@ function useMeaning(q: string, kinds: SemKind[], warm: boolean) {
   const [core, setCore] = useState<SearchCore | null>(null);
   const [attempt, setAttempt] = useState(0);
   const kindKey = kinds.join(",");
-  // the files are fetched when the page opens, so they are usually here by the time a thought has been typed (not for
-  // ?like= alone, which shows the rail and loads what the rail loads: the unit list and one neighbour file)
+  // the files are fetched from the reader's first keystroke (or with the thought an address carries), so they are
+  // usually here by the time a thought has been typed — a reader who only looks at the page downloads nothing
   useEffect(() => {
     if (!warm) return;
     let live = true;
@@ -85,7 +93,7 @@ export default function SemPage() {
   const [shown, setShown] = useState(STEP);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
-  const { run, core, busy, retry } = useMeaning(urlQ, kinds, !like || !!urlQ);
+  const { run, core, busy, retry } = useMeaning(urlQ, kinds, !!urlQ || !!text.trim());
   const man = useQuery({ queryKey: ["sem", "manifest"], queryFn: loadManifest, staleTime: Infinity, retry: (n, e) => !isMissing(e) && n < 1 });
   const missing = isMissing(man.error) || (run.status === "error" && isMissing(run.error));
 
@@ -149,7 +157,7 @@ export default function SemPage() {
   const firstBytes = man.data?.first_query.gzip;
   const header = (
     <PageHeader eyebrow="Discover" title="Search by meaning"
-      lede="Type a thought in your own words. Passages from the verses and purports, the talks, the letters and the books come back ranked by closeness of meaning — also when they say it in other words." />
+      lede="Type a thought in your own words. Passages from the verses and purports, the talks, the letters and the books come back ranked mostly by the words of your thought that they use, and a little by related words." />
   );
 
   // the index is not on the server yet: say so, and ask for nothing more
@@ -186,10 +194,11 @@ export default function SemPage() {
         </div>
       </form>
 
-      <p className="mt-2 text-sm text-muted" data-sem-note>
-        Ranked by closeness of meaning, computed on this device from the texts themselves — a statistical ranking, not an
-        interpretation. It complements <Link to={wordSearch(urlQ)} className="text-accent underline-offset-4 hover:underline">word search</Link>,
-        which is better for exact words, names and phrases.
+      <p className="measure mt-2 text-sm text-muted" data-sem-note>
+        Four fifths of the ranking is how many of your words a passage uses (or words of the same root), one fifth is
+        related words learnt from these texts — a statistical ranking computed on this device, not an interpretation.
+        For exact words, names and phrases, and for letters, <Link to={wordSearch(urlQ)} className="text-accent underline-offset-4 hover:underline">word search</Link> is
+        better.
       </p>
 
       {(urlQ || !like) && (
@@ -218,7 +227,7 @@ export default function SemPage() {
             )
         )}
 
-        {urlQ && run.status === "error" && <ErrorState error={run.error} title="Search by meaning could not run." onRetry={retry} />}
+        {urlQ && run.status === "error" && <div data-sem-error><ErrorState error={run.error} title="Search by meaning could not run." onRetry={retry} /></div>}
 
         {urlQ && ready && <Results key={`${ready.res.query}|${ready.res.kinds}`} res={ready.res} core={ready.core} shown={shown} more={() => setShown((s) => s + STEP)} listRef={listRef} onListKey={onListKey} stale={busy} />}
       </section>
@@ -269,12 +278,16 @@ function Welcome({ onPick, man }: { onPick: (q: string) => void; man?: Manifest 
         </div>
       </div>
       <HowItWorks man={man} open />
+      <p className="text-sm text-muted">
+        <Link to="/meaning/map" className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline sm:min-h-0" data-map-link>Map by meaning →</Link>{" "}
+        every passage as a dot, placed near the passages that share its words.
+      </p>
     </div>
   );
 }
 
 type Eval = {
-  question?: { n?: number; by_ranker?: Record<string, { all?: { r10?: number } }> };
+  question?: { n?: number; by_ranker?: Record<string, Partial<Record<"all" | SemKind, { r10?: number }>>> };
   paraphrase?: { n?: number; by_ranker?: Record<string, { p10?: number }>; meaning_vs_words_p10?: { won?: number; lost?: number } };
 };
 
@@ -298,12 +311,24 @@ function HowItWorks({ man, open }: { man?: Manifest; open?: boolean }) {
             the ten closest passages were on the thought, against {pct(p.by_ranker.words?.p10)} for a word search over the same
             passages (better for {p.meaning_vs_words_p10?.won} thoughts, worse for {p.meaning_vs_words_p10?.lost}). On {nf(qn.n)} questions
             taken from the texts, which share their words, it is about level with word search: {pct(qn.by_ranker.meaning?.all?.r10)} against {pct(qn.by_ranker.words?.all?.r10)} find
-            their passage among the first ten. Letters with names and particulars are found better by word search.
+            their passage among the first ten. By collection, this search against word search: {KINDS.map((k, n) => (
+              <Fragment key={k}>{n > 0 && ", "}{KIND_META[k].plural.toLowerCase()} {pct(qn.by_ranker?.meaning?.[k]?.r10)} against {pct(qn.by_ranker?.words?.[k]?.r10)}</Fragment>
+            ))} — better for the verses, about level for talks and books, worse for the letters, whose names and particulars
+            word search finds better.
           </p>
         )}
         <p>
-          The ranking is computed on this device from files of this site{man ? <> (the first search downloads about {mb(man.first_query.gzip)} MB, once)</> : null};
-          your words are not sent to any service. The verses are searched in translation and purport; songs are not included.
+          A talk or a chapter appears once, with its closest passage; its other passages are listed under it. When
+          passages of several collections are about equally close, the collections take turns. When no passage holds
+          half of your thought, the page says “No close passage” — the passages listed then only share single words
+          with it — and every passage names the words of yours that it has.
+        </p>
+        <p data-sem-weight>
+          The ranking is computed on this device from files of this site; your words are not sent to any service.
+          {man ? <> The index is downloaded once per visit, from your first keystroke: about {mb(man.first_query.gzip)} MB. Each search then fetches one
+            small file for each of its words{man.first_query.postings_file_max ? <> (up to {Math.round(man.first_query.postings_file_max / 1000)} kB each)</> : null} and
+            the texts of the passages it shows.</> : null}{" "}
+          The verses are searched in translation and purport; songs are not included.
         </p>
       </div>
     </details>
@@ -316,7 +341,8 @@ function Results({ res, core, shown, more, listRef, onListKey, stale }: {
   listRef: RefObject<HTMLOListElement | null>; onListKey: (e: ReactKeyboardEvent<HTMLOListElement>) => void; stale: boolean;
 }) {
   const { parsed, hits } = res;
-  const units = useMemo(() => hits.map((h) => describe(core.table, h.i)), [hits, core]);
+  // one card per work, the collections in turn while about equally close (core.arrange)
+  const cards = useMemo(() => arrange(hits, (i) => cardKey(core.table, i), (i) => core.table.kind[i]), [hits, core]);
   const unknown = parsed.unknown.length > 0 && (
     <p className="mt-1 text-sm text-muted" data-unknown>
       Not in the texts, so not used: {parsed.unknown.map((w, k) => <Fragment key={w}>{k > 0 && ", "}<b className="font-semibold text-ink">{w}</b></Fragment>)}
@@ -350,19 +376,31 @@ function Results({ res, core, shown, more, listRef, onListKey, stale }: {
     );
   }
   return (
-    <div className={cn("transition-opacity", stale && "opacity-60")} data-sem-results={res.query} data-stale={stale ? "1" : "0"}>
-      <p className="text-sm text-muted" aria-live="polite" data-sem-status>
-        <b className="font-semibold tabular-nums text-ink">{nf(hits.length)}</b> passages, closest first <span className="tabular-nums text-faint">· {Math.max(1, Math.round(res.ms))} ms</span>
-      </p>
+    <div className={cn("transition-opacity", stale && "opacity-60")} data-sem-results={res.query} data-stale={stale ? "1" : "0"} data-sem-close={res.close ? "1" : "0"}>
+      {res.close
+        ? (
+          <p className="text-sm text-muted" aria-live="polite" data-sem-status>
+            <b className="font-semibold tabular-nums text-ink">{nf(hits.length)}</b> passages from <b className="font-semibold tabular-nums text-ink">{nf(cards.length)}</b> texts, closest first <span className="tabular-nums text-faint">· {Math.max(1, Math.round(res.ms))} ms</span>
+          </p>
+        )
+        : (
+          <div className="card measure p-4 text-sm text-muted" role="status" data-sem-status data-sem-far>
+            <p className="font-display text-lg text-ink">No close passage</p>
+            <p className="mt-1">
+              No passage holds even half of this thought. The {nf(cards.length)} texts below are the nearest by single words — each says which
+              of your words it has. Other words may find more, or <Link to={wordSearch(res.query)} className="text-accent underline-offset-4 hover:underline">word search</Link>.
+            </p>
+          </div>
+        )}
       {unknown}
       <ol ref={listRef} onKeyDown={onListKey} className="mt-3 space-y-3">
-        {units.slice(0, shown).map((u, k) => <li key={u.i}><ResultCard u={u} res={res} core={core} first={k === 0} /></li>)}
+        {cards.slice(0, shown).map((c, k) => <li key={c.head.i}><ResultCard card={c} res={res} core={core} first={k === 0} /></li>)}
       </ol>
-      {shown < hits.length
-        ? <div className="flex justify-center py-6"><button type="button" className="btn h-11" onClick={more}>Show {Math.min(STEP, hits.length - shown)} more</button></div>
+      {shown < cards.length
+        ? <div className="flex justify-center py-6"><button type="button" className="btn h-11" onClick={more}>Show {Math.min(STEP, cards.length - shown)} more</button></div>
         : (
           <p className="py-6 text-center text-sm text-faint">
-            These are the {nf(hits.length)} closest passages. For every passage with particular words, use <Link to={wordSearch(res.query)} className="text-accent underline-offset-4 hover:underline">word search</Link>.
+            These are the {nf(hits.length)} nearest passages. For every passage with particular words, use <Link to={wordSearch(res.query)} className="text-accent underline-offset-4 hover:underline">word search</Link>.
           </p>
         )}
       <HowItWorks man={core.man} />
@@ -370,19 +408,39 @@ function Results({ res, core, shown, more, listRef, onListKey, stale }: {
   );
 }
 
-function ResultCard({ u, res, core, first }: { u: UnitInfo; res: SearchResult; core: SearchCore; first: boolean }) {
+const WORDS_SHOWN = 8;
+
+/** Which of the reader's words the passage has — the reason it is listed, and how much of the thought it holds. */
+function WordsHere({ i, res }: { i: number; res: SearchResult }) {
+  const all = res.terms.length;
+  if (all < 2 && !res.parsed.unknown.length) return null;      // one word: every passage listed has it
+  const has = (res.found.get(i) ?? []).map((k) => res.terms[k].word);
+  return (
+    <p className="mt-2 text-xs text-faint" data-words={`${has.length}/${all}`}>
+      {has.length === 0
+        ? "None of your words is in this passage; it is listed for related words."
+        : has.length === all
+          ? `Has all ${all} of your words that count.`
+          : <>Has {has.length} of your {all} words: <span className="text-muted">{has.slice(0, WORDS_SHOWN).join(", ")}{has.length > WORDS_SHOWN ? " …" : ""}</span></>}
+    </p>
+  );
+}
+
+function ResultCard({ card, res, core, first }: { card: Card; res: SearchResult; core: SearchCore; first: boolean }) {
+  const u = useMemo(() => describe(core.table, card.head.i), [core, card]);
   const ref = useRef<HTMLElement>(null);
   const seen = useInView(ref, "300px");
   const raw = useQuery({ queryKey: ["raw", u.file], queryFn: () => getJSON<unknown>(corpusUrl(u.file)), enabled: seen || first, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1 });
   const ex = useMemo(
-    () => (raw.data ? closestSentences(textOf(u, raw.data), res.parsed, core.words, core.wv, res.qv, res.weight, core.man.model.fusion.lexical) : null),
+    () => (raw.data ? closestSentences(textOf(u, raw.data), res.parsed, core.words, core.wv, res.qv, res.weight, core.man.model.fusion.lexical, 5, 360, 520, u.kind === "talk") : null),
     [raw.data, u, res, core],
   );
   const [more, setMore] = useState(false);
   const sub = subLine(u);
   return (
     <article ref={ref} className="card p-4 sm:p-5" data-unit={u.i} data-kind={u.kind}>
-      <Link to={u.href} data-hit className="group block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-surface">
+      {/* the link carries the closest sentence: the text opens at it, marked (arrive.ts) */}
+      <Link to={withMark(u.href, ex?.best)} data-hit className="group block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-surface">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <KindBadge kind={u.kind} />
           <h2 className="h-card min-w-0 flex-1 basis-40 leading-snug group-hover:text-accent">{u.title}</h2>
@@ -390,6 +448,8 @@ function ResultCard({ u, res, core, first }: { u: UnitInfo; res: SearchResult; c
         {sub && <p className="mt-1 text-xs text-muted">{sub}</p>}
         <Passage ex={ex} loading={raw.isPending} failed={raw.isError} />
       </Link>
+      <WordsHere i={u.i} res={res} />
+      {card.more.length > 0 && <MoreOfThisWork card={card} core={core} kind={u.kind} />}
       <div className="mt-1 flex">
         <button type="button" className="btn btn-ghost btn-sm -ml-2 min-h-11 sm:min-h-8" aria-expanded={more} onClick={() => setMore((m) => !m)} data-more>
           {more ? "Hide passages like this" : "More like this"}
@@ -400,16 +460,45 @@ function ResultCard({ u, res, core, first }: { u: UnitInfo; res: SearchResult; c
   );
 }
 
-/** The 2–3 sentences closest to the thought, exactly as written, in their order; the closest one marked. */
+const PARTS_SHOWN = 6;
+
+/** The other passages of the same talk or chapter that are among the nearest: listed under its one card. */
+function MoreOfThisWork({ card, core, kind }: { card: Card; core: SearchCore; kind: SemKind }) {
+  const book = kind === "book";
+  // a passage of a book is linked by its first words (leads.json, fetched once when such a line is shown)
+  const leads = useQuery({ queryKey: ["sem", "leads"], queryFn: loadLeads, enabled: book, staleTime: Infinity, retry: 0 });
+  const parts = card.more.slice(0, PARTS_SHOWN).map((h) => describe(core.table, h.i));
+  const n = card.more.length;
+  return (
+    <p className="mt-2 text-sm text-muted" data-more-parts={n}>
+      {n} more {book ? (n === 1 ? "passage" : "passages") : (n === 1 ? "part" : "parts")} of this {book ? "chapter" : "talk"}:{" "}
+      {parts.map((p, k) => (
+        <Fragment key={p.i}>
+          {k > 0 && " · "}
+          <Link to={book && leads.data ? withMark(p.href, leads.data.lead[p.i - leads.data.first]) : p.href}
+            className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline sm:min-h-0">
+            {book ? `passage ${core.table.part[p.i] + 1}` : `part ${p.seg}`}
+          </Link>
+        </Fragment>
+      ))}
+      {n > PARTS_SHOWN && <> · and {n - PARTS_SHOWN} more</>}
+    </p>
+  );
+}
+
+/** The sentence closest to the thought with the sentences around it — one continuous piece, exactly as written, the
+ *  closest one marked; in a talk, under the speaker mark of the transcript it stands under. */
 function Passage({ ex, loading, failed }: { ex: Excerpt | null; loading: boolean; failed: boolean }) {
   if (failed) return <p className="mt-3 text-sm text-faint">This passage could not be loaded.</p>;
   if (loading || !ex) return <Skeleton lines={3} className="mt-3.5" />;
   if (!ex.parts.length) return null;
   return (
-    <blockquote className="mt-3 font-serif text-[1.02rem] leading-relaxed text-muted" data-excerpt>
+    <blockquote className="measure mt-3 font-serif text-[1.02rem] leading-relaxed text-muted" data-excerpt>
+      {ex.speaker && <span className="mr-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-faint" data-speaker>{ex.speaker}</span>}
+      {ex.gapBefore[0] && <span aria-hidden className="text-faint">… </span>}
       {ex.parts.map((p, k) => (
         <Fragment key={k}>
-          {ex.gapBefore[k] && <span aria-hidden className="text-faint">… </span>}
+          {p.br && <br />}
           {p.best
             ? <mark className="rounded bg-accent-soft px-0.5 text-ink" data-best><Emph text={p.text} /></mark>
             : <Emph text={p.text} />}

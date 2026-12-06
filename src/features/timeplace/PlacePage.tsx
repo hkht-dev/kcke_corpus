@@ -20,6 +20,7 @@ import { cn } from "@/lib/cn";
 import { CAT_GROUPS, catGroup } from "@/features/lectures/lib";
 import { placeJourneys } from "@/features/journeys/definitions";
 import { LensBanner, useLensFilter, type LensFilter } from "@/features/shell/TimeLens";
+import { ConstellationLink } from "@/features/letters/parts";
 import { MiniMap } from "./MiniMap";
 import { LetterRow, NO_TALLY, REGIONS, SeriesKey, TALKS_LETTERS, TALK_KIND_PLURAL, TalkRow, VirtualList, dayNum, fmtRange, isIso, isoToMs, recordInLens, regionOf, stayOn, tallyPlaces, useRecordings, useSize, useStays, yearOfRecord } from "./shared";
 
@@ -357,6 +358,7 @@ export default function PlacePage() {
           </>
         ) : undefined}
         actions={<>
+          <ConstellationLink kind="place" id={place.slug} button>Constellation<span className="sr-only">: everything tied to {place.name}</span></ConstellationLink>
           {journey && <Link to={to.journey(journey)} className="btn btn-sm" title={`Guided journey: ${journeyTitle}`}><Route aria-hidden className="size-4" />Guided journey<span className="sr-only">: {journeyTitle}</span></Link>}
           <BookmarkButton kind="place" id={place.slug} title={place.name} href={to.place(place.slug)} />
         </>} />
@@ -437,7 +439,7 @@ export default function PlacePage() {
               <h2 id="place-stays" className="h-section">Stays <span className="text-base font-normal tabular-nums text-faint">0</span></h2>
               <p className="mt-1 max-w-3xl text-sm text-muted">
                 {elsewhere.days === 0
-                  ? <>No stay is counted at {place.name}: a stay is made of dated days, and {allTalks.length + allLets.length === 1 ? "the one record from here carries" : `none of the ${nf(allTalks.length + allLets.length)} records from here carries`} a full date.</>
+                  ? <>No stay is counted at {place.name}: a stay is made of dated days, and {allTalks.length + allLets.length === 1 ? "the one record from here carries no full date" : `none of the ${nf(allTalks.length + allLets.length)} records from here carries a full date`}.</>
                   : <>No stay is counted at {place.name}. In the travel record a day belongs to the place where the most was recorded on it, and {elsewhere.days === 1 ? "the one day" : `each of the ${nf(elsewhere.days)} days`} with a dated record from {place.name} {elsewhere.at.length > 0 && <>lies inside a stay at {placeLinks(elsewhere.at)}</>}{elsewhere.none > 0 && <>{elsewhere.at.length > 0 && "; "}{plural(elsewhere.none, "day")} {elsewhere.none === 1 ? "lies" : "lie"} in no stay</>}.</>}
               </p>
             </section>

@@ -5,6 +5,7 @@ import type { LectureStub } from "@/lib/types";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { CAT_GROUPS, talkKindColor, catGroup, talkDate, type CatGroup } from "./lib";
+import { roveKeys } from "./controls";
 
 type Row = { year: string; total: number } & Record<CatGroup, number>;
 const groupLabel = (g: CatGroup) => (g === "other" ? "Other occasions" : catLabel(g));
@@ -18,13 +19,17 @@ function topRounded(x: number, y: number, w: number, h: number, r: number) {
 
 /** Year × category stacked columns. Clicking a segment filters by year + category; the column or its label filters by year.
  *  `rows` are the talks to count — the caller passes each recording once. A talk known only to its year or month
- *  (`dp`) is counted in that year; only a talk with no date at all is left out, and the chart says how many. */
+ *  (`dp`) is counted in that year; only a talk with no date at all is left out, and the chart says how many.
+ *  Keyboard: the columns are one Tab stop and the legend another; the arrow keys move between years (or kinds),
+ *  Enter or Space chooses. */
 export function YearCategoryChart({ rows, year, cat, onPick }: {
   rows: LectureStub[]; year: string | null; cat: string | null; onPick: (year: string | null, cat: string | null) => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(() => (typeof window === "undefined" ? 640 : Math.max(260, Math.min(640, window.innerWidth - 80))));
   const [hover, setHover] = useState<string | null>(null);
+  const [atYear, setAtYear] = useState<string | null>(null);      // the column and the legend chip the keyboard was on last
+  const [atGroup, setAtGroup] = useState<CatGroup | null>(null);
   const h = w < 480 ? 190 : 230;
 
   const { data, undated, totals } = useMemo(() => {
@@ -74,27 +79,33 @@ export function YearCategoryChart({ rows, year, cat, onPick }: {
   const tipLeft = Math.max(0, Math.min(w - TIP_W, hx + bw / 2 + 10 + TIP_W <= w ? hx + bw / 2 + 10 : hx - bw / 2 - 10 - TIP_W));
 
   if (!data.length) return <div ref={box} className="grid h-40 place-items-center text-sm text-muted">No dated talks match these filters.</div>;
+  // the one column and the one legend chip that Tab reaches: where the keyboard was last, else the chosen one, else the first
+  const has = (yr: string | null) => !!yr && data.some((d) => d.year === yr);
+  const tabYear = has(atYear) ? atYear : has(year) ? year : data[0].year;
+  const legend = CAT_GROUPS.filter((g) => totals[g] > 0);
+  const tabGroup = atGroup && legend.includes(atGroup) ? atGroup : selGroup && legend.includes(selGroup) ? selGroup : legend[0];
 
   return (
     <div>
       <div ref={box} className="relative w-full min-w-0" onMouseLeave={() => setHover(null)}>
-        <svg width={w} height={h} role="group" aria-label={`Talks per year, stacked by occasion: ${nf(plotted)} talks from ${data[0].year} to ${data[data.length - 1].year}. The same numbers follow as a table.`} className="block overflow-visible">
+        <svg width={w} height={h} role="group" onKeyDown={roveKeys}
+          aria-label={`Talks per year, stacked by occasion: ${nf(plotted)} talks from ${data[0].year} to ${data[data.length - 1].year}. The arrow keys move between the years; Enter chooses one. The same numbers follow as a table.`} className="block overflow-visible">
           {y.ticks(4).map((t) => (
             <g key={t} transform={`translate(0,${y(t)})`}>
               <line x1={M.l} x2={w - M.r} stroke="var(--line)" strokeWidth={1} />
-              <text x={M.l - 8} dy="0.32em" textAnchor="end" fontSize={10} fill="var(--faint)" style={{ fontVariantNumeric: "tabular-nums" }}>{nf(t)}</text>
+              <text x={M.l - 8} dy="0.32em" textAnchor="end" fontSize={11} fill="var(--faint)" style={{ fontVariantNumeric: "tabular-nums" }}>{nf(t)}</text>
             </g>
           ))}
-          <text x={M.l - 8} y={8} textAnchor="end" fontSize={9} fill="var(--faint)">talks</text>
+          <text x={M.l - 8} y={8} textAnchor="end" fontSize={11} fill="var(--faint)">talks</text>
           {data.map((d) => {
             const bx = (x(d.year) ?? 0) + (x.bandwidth() - bw) / 2;
             const dimYear = !!year && year !== d.year;
             const top = topOf(d);
             return (
-              <g key={d.year} tabIndex={0} role="button" aria-pressed={year === d.year}
+              <g key={d.year} data-rove tabIndex={d.year === tabYear ? 0 : -1} role="button" aria-pressed={year === d.year}
                 aria-label={`${d.year}: ${nf(d.total)} talks. ${CAT_GROUPS.filter((g) => d[g]).map((g) => `${groupLabel(g)} ${d[g]}`).join(", ")}`}
                 className="cursor-pointer outline-none [&:focus-visible>rect:first-child]:stroke-[var(--accent)]"
-                onMouseEnter={() => setHover(d.year)} onFocus={() => setHover(d.year)} onBlur={() => setHover(null)}
+                onMouseEnter={() => setHover(d.year)} onFocus={() => { setHover(d.year); setAtYear(d.year); }} onBlur={() => setHover(null)}
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(year === d.year ? null : d.year, cat); } }}>
                 <rect x={x(d.year)} y={M.t - 6} width={x.bandwidth()} height={h - M.t + 6} rx={6} fill={hover === d.year ? "var(--raised)" : "transparent"} strokeWidth={1.5} stroke="transparent"
                   onClick={() => onPick(year === d.year ? null : d.year, cat)} />
@@ -114,7 +125,7 @@ export function YearCategoryChart({ rows, year, cat, onPick }: {
                     : <rect key={s.key} x={bx} y={y1} width={bw} height={hh} {...common} />;
                 })}
                 {d.total > 0 && (labelAll || peak?.year === d.year) && (
-                  <text x={bx + bw / 2} y={y(d.total) - 5} textAnchor="middle" fontSize={10} fontWeight={peak?.year === d.year ? 600 : 400} fill={peak?.year === d.year ? "var(--ink)" : "var(--muted)"}
+                  <text x={bx + bw / 2} y={y(d.total) - 5} textAnchor="middle" fontSize={11} fontWeight={peak?.year === d.year ? 600 : 400} fill={peak?.year === d.year ? "var(--ink)" : "var(--muted)"}
                     opacity={dimYear ? 0.5 : 1} style={{ fontVariantNumeric: "tabular-nums", pointerEvents: "none" }}>{nf(d.total)}</text>
                 )}
                 <text x={(x(d.year) ?? 0) + x.bandwidth() / 2} y={h - 7} textAnchor="middle" fontSize={11} fontWeight={year === d.year ? 700 : 400}
@@ -135,18 +146,18 @@ export function YearCategoryChart({ rows, year, cat, onPick }: {
                 <li key={g} className="flex items-center gap-1.5 text-muted"><span className="size-2 rounded-sm" style={{ background: talkKindColor(g) }} /><span className="truncate">{groupLabel(g)}</span><span className="ml-auto tabular-nums text-ink">{nf(hv[g])}</span></li>
               ))}
             </ul>
-            <div className="mt-1.5 text-[10px] text-faint">Click a colour to filter</div>
+            <div className="mt-1.5 text-xs text-faint">Click a colour to filter</div>
           </div>
         )}
       </div>
-      <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Categories">
-        {CAT_GROUPS.filter((g) => totals[g] > 0).map((g) => (
-          <button key={g} type="button" aria-pressed={selGroup === g} onClick={() => onPick(year, selGroup === g ? null : g)}
-            className={cn("chip transition-colors hover:text-ink", selGroup === g && "!border-accent !bg-accent-soft !text-ink", !!selGroup && selGroup !== g && "opacity-60")}>
+      <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Categories" onKeyDown={roveKeys}>
+        {legend.map((g) => (
+          <button key={g} type="button" data-rove tabIndex={g === tabGroup ? 0 : -1} onFocus={() => setAtGroup(g)} aria-pressed={selGroup === g} onClick={() => onPick(year, selGroup === g ? null : g)}
+            className={cn("chip transition-colors hover:text-ink max-sm:min-h-11 max-sm:!px-3", selGroup === g && "!border-accent !bg-accent-soft !text-ink", !!selGroup && selGroup !== g && "opacity-60")}>
             <span className="size-2 rounded-sm" style={{ background: talkKindColor(g) }} />{groupLabel(g)}<span className="tabular-nums text-faint">{nf(totals[g])}</span>
           </button>
         ))}
-        {undated > 0 && <span className="chip border-dashed">{nf(undated)} undated not plotted</span>}
+        {undated > 0 && <span className="chip border-dashed max-sm:min-h-11 max-sm:!px-3">{nf(undated)} undated not plotted</span>}
       </div>
       <table className="sr-only table-fixed">
         <caption className="whitespace-normal">Talks per year by occasion ({nf(plotted)} talks{undated > 0 ? `; ${nf(undated)} without a date are not in the table` : ""})</caption>

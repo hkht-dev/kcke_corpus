@@ -9,3 +9,18 @@ export const PILL_FOCUS = "focus-within:border-accent has-[:focus-visible]:outli
  *  wraps from 640 px up): the rows of a page whose counts arrive in parts must not grow and push the list down while
  *  the reader is already looking at it. The height is kept even while the row is still empty. */
 export const ONE_LINE_ROW = "min-h-[1.875rem] max-sm:min-h-12 sm:[&>div]:flex-nowrap";
+
+/** One Tab stop for a row (or column) of like controls: the arrow keys, Home and End move the focus between them.
+ *  Put it on the container as `onKeyDown`, mark every control with `data-rove`, and give `tabIndex` 0 to exactly one of
+ *  them (the chosen one, or the one the reader was on last) and -1 to the others. */
+export function roveKeys(e: { key: string; currentTarget: Element; preventDefault: () => void }, axis: "x" | "y" = "x"): void {
+  const els = Array.from(e.currentTarget.querySelectorAll<HTMLElement | SVGElement>("[data-rove]")).filter((el) => !el.hasAttribute("disabled"));
+  const i = els.indexOf(document.activeElement as HTMLElement);
+  if (i < 0) return;
+  const next = e.key === (axis === "x" ? "ArrowRight" : "ArrowDown") ? (i + 1) % els.length
+    : e.key === (axis === "x" ? "ArrowLeft" : "ArrowUp") ? (i - 1 + els.length) % els.length
+      : e.key === "Home" ? 0 : e.key === "End" ? els.length - 1 : -1;
+  if (next < 0) return;
+  e.preventDefault();
+  els[next].focus();
+}
