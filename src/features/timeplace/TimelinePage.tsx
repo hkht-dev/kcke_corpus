@@ -816,7 +816,7 @@ export default function TimelinePage() {
 
   return (
     <Page wide>
-      <PageHeader eyebrow="Time" title="Master timeline" lede="Thirty-one years of letters, classes, morning walks and conversations on one axis — zoom from decades down to a single day, and see where Śrīla Prabhupāda was at every moment." />
+      <PageHeader eyebrow="Time" title="Timeline" lede="Thirty-one years of letters, classes, morning walks and conversations on one axis — zoom from decades down to a single day, and see where Śrīla Prabhupāda was at every moment." />
       {error ? <ErrorState error={error} /> : (
         <>
           <LensBanner className="mb-4" />

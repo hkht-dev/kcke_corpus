@@ -16,16 +16,23 @@ when named; header, chart name and year buttons say "N records". Kept.
 ## Done (marked)
 - A3b-01 fixed — LAST_DAY rule + recordings without a transcript (all 15 such days checked by program in the browser).
 - A3b-12 fixed — the stay decides the place; other headings reported as the source's.
+- A3a-01, A3a-15, A3a-16, A3a-17, A3a-18, A3a-27, A3a-29, A3a-30, A3a-31, A9d-12 fixed (timeline; checked in Playwright,
+  touch with raw CDP touch events at 375 and 768 px).
+- A3b-08, A3b-20, A3b-21, A3b-22 fixed (/today and the home block).
 - Wording added by me: "He spoke twice", "one letter", "an 8-day stay", "The source places one talk … in London",
-  "One recording is also dated this day" (DayPage.tsx).
+  "One recording is also dated this day" (DayPage.tsx); the year calendar of /today counts "records" (TodayPage.tsx).
+- Foreign files: src/lib/store.ts (2 lines, first builder, A3a-01); src/features/timeplace/Globe3D.tsx (1 line, column
+  height linear, A9d-12); scripts/qa/flows/timeplace.mjs (2 selectors of 3.1-timeline: canvas[aria-label^="Timeline of"]
+  instead of canvas[role="img"], A3a-16). The qa-flows builder rewrote 3.6-today for the new /today counts itself (06:12).
+- Someone else (finding A3a-06) made the home block follow the time lens in OnThisDay.tsx (06:03) — kept.
 
 ## In progress
-- Next: A3a-01, A3a-29, A3a-30, A3b-02, A3b-08, A3b-20, A9d-12 (medium) — verifying the first builder's code, then marking.
+- Running the behaviour tests 3.1-timeline (desktop) and 3.6-today / 3.5-day (--mobile).
+- Next: A3b-02, A3b-23, A2b-18, A3b-18, A3b-28 (day page), A4b-18, A9c-08, A3a-24, A3b-31, the request A3b-17,
+  scripts/qa/flows/audit-timeplace-days.mjs.
 
 ## Left
-- The low findings and ideas; the behaviour tests: scripts/qa/flows/timeplace.mjs fails on two points because of
-  intended changes (3.1-timeline waits for canvas role="img" — the chart is now role="application" (A3a-16); 3.6-today
-  expects the old bar labels "0 talks, 1 letters" (A3b-22)). To do: small Edits there + scripts/qa/flows/audit-timeplace-days.mjs.
+- (see In progress)
 
 ## Requests
 - In: `requests/timeplace-days--timeplace-places--A3b-17.md` (timeline of one year → "The year N, a guided journey") — not done yet.

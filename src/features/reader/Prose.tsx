@@ -9,7 +9,7 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowRight, BookOpen, Clock, History, List, X } from "lucide-react";
 import { useBooks, useProse } from "@/lib/data";
 import type { ProseBook } from "@/lib/types";
-import { BOOK_TITLES, divisionLabel, rawPath, to } from "@/lib/refs";
+import { BOOK_TITLES, divisionLabel, rawPath, to, unwiki } from "@/lib/refs";
 import { useUi } from "@/lib/store";
 import { cn } from "@/lib/cn";
 import { ErrorState, Page, PageHeader, Stat, compact, nf } from "@/components/ui";
@@ -228,9 +228,9 @@ const MARK = "rounded-[2px] bg-accent-soft shadow-[0_0_0_0.5rem_var(--accent-sof
 const DROP_CAP = "first-letter:float-left first-letter:mr-2.5 first-letter:mt-1 first-letter:font-display first-letter:text-[3.6em] first-letter:font-semibold first-letter:leading-[0.82] first-letter:text-accent";
 type ParaBlock = Extract<Block, { kind: "para" }>;
 /** A paragraph of several short lines (a quoted verse in translation, lines of a song) is set as a quotation — the rule
- *  of RichText for every text of the site. Lines the file itself ends with a line-break mark are an address, a signature
- *  or a list: they stay plain lines. */
-const quoteLike = (b: ParaBlock) => !b.breaks && b.lines.length >= 2 && b.lines.every((l) => l.length < 70);
+ *  of RichText for every text of the site, each line measured as it reads, link code taken off. Lines the file itself
+ *  ends with a line-break mark are an address, a signature or a list: they stay plain lines. */
+const quoteLike = (b: ParaBlock) => !b.breaks && b.lines.length >= 2 && b.lines.every((l) => unwiki(l).length < 70);   // measured as the line reads
 
 const ProseBody = memo(function ProseBody({ blocks, flash }: { blocks: Block[]; flash: number | null }) {
   /* paragraphs in a row stand in one column of running text, as they do in the file */
@@ -520,7 +520,7 @@ function ChapterView({ code, stem, book, entry, pending }: { code: string; stem:
   const last = blocks.length ? blocks[blocks.length - 1].pEnd : 0;
   return (
     <Page>
-      <motion.div aria-hidden className="fixed inset-x-0 top-14 z-30 h-0.5 origin-left bg-accent" style={{ scaleX: progress }} />
+      <motion.div aria-hidden className="fixed inset-x-0 top-[var(--header-h,3.5rem)] z-30 h-0.5 origin-left bg-accent" style={{ scaleX: progress }} />
       <PageHeader crumbs={crumbs} eyebrow={<>{bookTitle}{n != null && <> · Chapter {n}</>}{part && <> · part {part.k} of {part.of}</>}</>} title={title} actions={actions}
         lede={others ? <>By {others.author} — not Śrīla Prabhupāda’s own words.{others.note ? <> {others.note}</> : null}</> : undefined} />
       <div className="measure mx-auto mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-line py-2.5 text-xs text-muted">

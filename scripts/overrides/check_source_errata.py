@@ -4,6 +4,7 @@
     python3 scripts/overrides/check_source_errata.py            every listed place still in the mirror?
     python3 scripts/overrides/check_source_errata.py --scan     also look for new faults of the listed kinds
     python3 scripts/overrides/check_source_errata.py --scan --all   … including the 3,854 talk files (slower)
+    python3 scripts/overrides/check_source_errata.py --status   the audit findings marked `upstream`, as a table
 
 The list is `scripts/overrides/source_errata.json`, one entry per unit (verse id or prose chapter id):
 `file` (relative to data/stage3 of zelarhq/kkce-kg-poc = public/corpus/stage3 here), `findings` (audit ids),
@@ -158,8 +159,28 @@ def scan(errata, with_talks):
     return hits, new
 
 
+def status_upstream():
+    """The audit findings whose last status line says `upstream` (docs/audit/fix/status/*.jsonl), as a Markdown table."""
+    last = {}
+    for f in sorted((ROOT / "docs/audit/fix/status").glob("*.jsonl")):
+        for line in f.read_text("utf-8").splitlines():
+            if line.strip():
+                r = json.loads(line)
+                last[r["id"]] = r
+    rows = [r for r in last.values() if r["status"] == "upstream"]
+    print("| Finding | Package | What the builder wrote | Files |")
+    print("|---|---|---|---|")
+    for r in sorted(rows, key=lambda r: (r["package"], r["id"])):
+        files = ", ".join(f"`{x}`" for x in r.get("files", []))
+        print(f'| {r["id"]} | {r["package"]} | {r["summary"].replace("|", "/")} | {files} |')
+    print(f"\n{len(rows)} findings marked upstream", file=sys.stderr)
+
+
 def main():
     args = sys.argv[1:]
+    if "--status" in args:
+        status_upstream()
+        return
     errata = json.loads(LIST.read_text("utf-8"))
     places, missing = check_list(errata)
     print(f"reviewed list: {len(errata)} units, {places} places")

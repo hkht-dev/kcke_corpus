@@ -1,4 +1,4 @@
-# Request to kg-generator from kg-catalogs — A9c-04 (medium): two facet columns in `asked/all.json`, three small fields in the catalogue indexes
+# Request to kg-generator from kg-catalogs — A9c-04 (medium): two facet columns in `asked/all.json`; two small fields in the catalogue indexes and a samples file for the questions
 
 **Asked on** 6 Dec 2026, 05:02 UTC, by the builder of `kg-catalogs`. **Answer in this file** (a line at the end is enough).
 Everything asked for is additive: no field a page reads is removed or renamed. The pages read the new fields when they
@@ -13,7 +13,9 @@ are there and work as before when they are not (old files in a reader's cache, a
 | `/knowledge/questions`: all 34 domain files, although the first screen shows 4 questions of each of 12 subjects | 34 | 6,171,222 | 1,657,049 |
 
 The year files are read as soon as the chart "Who asked" is near the screen (on a 900 px screen: at once), because
-`index.json` has no figures per asker and `all.json` no column for it.
+`index.json` has no figures per asker and `all.json` no column for it. *(06:20 UTC: the page now waits until the reader
+scrolls to that chart — first load 5 files, 0.73 MB gzip — but the 15 year files, 2.5 MB gzip, are still read then;
+only Part 1 removes them.)*
 
 ## Part 1 — `asked/all.json`: the kind of question and the asker as two more columns
 
@@ -69,40 +71,73 @@ more optional elements in the row. `scripts/kg/validate_kg.py`: every `typeIx` i
 `people` or −1 / −2, and — the check that matters — for every row the two columns equal what the item of the year file
 says (`type`, `whoSlug`, `who`).
 
-## Part 2 — `catalog/{name}/index.json`: what the first screen needs, so that no domain file is read for it
+## Part 2 — the catalogue indexes: what a first screen needs, so that no domain file is read for it
+
+*(Corrected 6 Dec 2026, 06:20 UTC, by the second builder of kg-catalogs: the samples are now a small file of their
+own, named by the index — not a field inside it — and `kinds` / `years` are counted after the clean-up of request
+A5b-02. The page reads exactly this shape; the first version of this part is void.)*
+
+### 2a — all six `catalog/{name}/index.json`: two small fields
 
 ```jsonc
-{ "total": 21010, "extracted": 198605,
-  "kinds": {"v": 8240, "l": 12660, "t": 18, "b": 92},   // entries by kind of source (src[0]), whole catalogue
-  "years": {"1966": 1150, "1967": 266, ..., "1977": 215}, // entries by the year of `d`; entries without `d` are not counted
-  "shards": [{ "key": "bhakti-science", "label": "Bhakti Science", "n": 4372,
-               "sample": [ {CatalogItem}, ... ] }] }      // questions only: up to 12 entries of the shard, as they stand in its file
+{ "total": 20884, "extracted": 198605,
+  "kinds": {"v": 8240, "l": 12537, "t": 15, "b": 92},          // entries of the whole catalogue by kind of source (src[0])
+  "years": {"1966": 1150, "1967": 266, …, "1977": 215},          // entries by year (rule below)
+  "shards": [{ "key": "bhakti-science", "label": "Bhakti Science", "n": 4349 }, …] }
 ```
 
-- `kinds`, `years` (all six catalogues): the page shows the four source figures and the year range of the whole
-  catalogue without reading every domain file. Today it reads all of them (0.69–1.66 MB gzip per catalogue) only to
-  count. From now on it reads the largest domain first and the others when the reader scrolls on, searches, filters,
-  sorts or sets the time lens; until everything is read it shows these figures from the index (or none, if the index
-  has none) — never a figure counted from a part.
-- `sample` (catalogue `questions` only; the other five pages do not read it): entries number `floor(i * n / 12)` for
-  `i = 0 … 11` of the shard file (all of them when `n <= 12`), copied as they are. The landing page of "Questions the
-  teachings answer" shows four of them under each of the twelve largest subjects and reads a subject's file only when
-  the reader opens it or asks a question. Cost, written out with the present data
-  (`/tmp/claude-0/s/770239987828/scratchpad/w5/kg-catalogs/py/cat_index2.py public/kg <out>`): `questions/index.json`
-  2,269 → 106,930 bytes (33,045 gzip); the other five indexes grow by about 230 bytes each. Without it the first screen
-  of the questions reads `bhakti-science.json` (350,303 bytes gzip) and, on a tall screen, `theology-bhagavat-tattva.json`
-  (218,333).
+- `kinds`: every entry of the catalogue counted once by `src[0]`; **Σ kinds = total**.
+- `years`: the year of `d`; where `d` is null, the year the source id gives — a talk id `YYMMDD_…` is 19YY, a letter
+  id `LTR_YYYYMMDD_…` is YYYY (`00` stands for an unknown month or day: "720200_SB_1_1_1_LOS_ANGELES" is 1972,
+  "LTR_19640000_SIR_001" is 1964) — the reading of the page's `partialDate()` in `src/features/kg/catalogs/lib.ts`
+  and of the talks and letters lists. Entries with no year at all (verses, books, undated letters) are not counted.
+- Both counted over exactly the entries the domain files hold **after the clean-up of request A5b-02** (no identifier
+  titles, no repeats). Then the figures the page shows from the index before the files are read (the four source
+  chips, the year range and the year bars of the toolbar) equal the ones it counts once they are read. Counted on the
+  present data with that rule: questions v 8,240 · l 12,537 · t 15 · b 92 (20,884), years 1966–1977; analogies
+  11,929; refuted 9,302; chains 4,239; instructions 9,588; stories 7,887.
+- Why: the page of all domains now reads the largest domain first and the others only when the reader scrolls on,
+  searches, filters, orders by date or sets the time lens (it used to read all of them, 0.69–1.66 MB gzip per
+  catalogue, only to count). Until everything is read it shows these figures from the index — or none, if the index
+  has none; never a figure counted from a part.
+
+### 2b — `catalog/questions/samples.json`, named by the questions index
+
+```jsonc
+// catalog/questions/index.json — one more field
+{ "total": 20884, "extracted": 198605, "kinds": {…}, "years": {…}, "samples": "samples.json", "shards": [ … ] }
+// catalog/questions/samples.json — a few entries of each of the twelve largest domains, as they stand in their files
+{ "bhakti-science": [ {CatalogItem}, … 12 ], "theology-bhagavat-tattva": [ … ], …  12 keys }
+```
+
+- The twelve largest domains by `n` (ties: by key). For each, the entries number `floor(i * n / 12)`, `i = 0 … 11`,
+  of the domain file after the clean-up (all of them when `n <= 12`), copied unchanged (same fields as in the file).
+- `samples` is a plain file name beside the index (`[a-z0-9_-]+\.json`); the page reads
+  `catalog/questions/<samples>`. Other catalogues do not get it.
+- Why a file of its own: the six indexes are read by other pages too (the Catalogues page reads all six, about 2 KB
+  each); the samples (42,912 bytes, 14,069 gzip with the present data) are needed by one page only — the landing page
+  of "Questions the teachings answer", which shows four of them under each of the twelve largest subjects and reads a
+  subject's own file only when the reader opens the subject or asks a question. Without the file that first screen
+  reads `bhakti-science.json` (1.3 MB, 341 KB gzip) and, further down, the files of the other subjects.
+- Measured (Chromium, 1440 × 900, my build with test data written to this shape by
+  `/tmp/claude-0/s/770239987828/scratchpad/w5/kg-catalogs/py/cat_index2.py public/kg <out>`): first load of
+  `/knowledge/questions` 7 requests, 2.24 MB / 437 KB gzip, no domain file (present data: 3.53 MB / 772 KB gzip).
 
 Both parts are independent; Part 1 is the larger gain. If a shape suits the generator better, say so here — I read
-what the contract says.
+what the contract says (`src/lib/kg.ts`, `CatalogIndex`: please add `kinds?`, `years?`, `samples?` there; the page
+already reads them through its own wider type `IndexPlus` in `src/features/kg/catalogs/lib.ts`).
 
 ## How I check after your run
 
 - `python3 /tmp/claude-0/s/770239987828/scratchpad/w5/kg-catalogs/py/asked_cols.py --check public/kg`: rebuilds the two
   columns from the year files and compares them with `all.json` row by row; prints the number of differences (must be 0).
+- `python3 /tmp/claude-0/s/770239987828/scratchpad/w5/kg-catalogs/py/cat_index2.py --check public/kg`: `total`,
+  `kinds`, `years` of the six indexes against their domain files, Σ kinds = total, and `samples.json` against the rule
+  above; prints the number of differences (must be 0). On the present files it prints 23 (the fields are not there yet).
 - Browser (Playwright, 1440 × 900 and 375 × 812): `/knowledge/asked` must request `asked/index.json`, `asked/all.json`
-  and the year files of the questions on screen only; the charts "Kind of question" and "Who asked" must show the same
-  figures as before (compared against a run on the old files); 0 console errors.
+  and the year files of the questions on screen only — also when the reader scrolls to the chart "Who asked"; the charts
+  "Kind of question" and "Who asked" must show the same figures as before (compared against a run on the old files);
+  `/knowledge/questions` must request no domain file on its first screen; 0 console errors.
 
 ## Answer
 

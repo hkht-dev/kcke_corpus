@@ -124,7 +124,7 @@ export function Stage4Pair({ path, className }: { path: string; className?: stri
     <section aria-label="This source file and the knowledge file made from it" className={cn("card min-w-0 p-4 text-sm", className)}>
       <dl className="grid grid-cols-1 items-baseline gap-x-3 gap-y-1 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-y-1.5">
         <dt className="label">Source file</dt>
-        <dd className="min-w-0"><Link to={to.source(item.stage3)} className="break-all font-mono text-[0.8125rem] text-ink underline-offset-4 hover:text-accent hover:underline">{item.stage3}</Link></dd>
+        <dd className="min-w-0"><Link to={to.source(item.stage3)} className="touch-target break-all font-mono text-[0.8125rem] text-ink underline-offset-4 hover:text-accent hover:underline">{item.stage3}</Link></dd>
         <dt className="label max-sm:mt-2">Knowledge file</dt>
         <dd className="min-w-0">
           {first

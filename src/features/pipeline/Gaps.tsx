@@ -132,7 +132,7 @@ export function MonthFigure({ coll, selected, className, as }: { coll: S4Collect
   return (
     <Figure as={as} className={className} title={`${name}, month by month`}
       lede={<>
-        One column per month, as tall as the number of {many} dated in it.{" "}
+        One column per month, as tall as the number of {many} dated in it; a column lists its {many} (in the Table view every month is a link).{" "}
         {waiting > 0
           ? <>The hatched tops are {many} still waiting, and their months are shaded: <span className="font-medium text-ink">{nf(waiting)}</span> in all{where}.</>
           : <>Every {one} has its knowledge file.</>}
@@ -300,7 +300,7 @@ export function GroupFigure({ coll, rows, selected, className, as }: { coll: S4C
                 <Link to={listHref(coll.key, set.by, b.key, false)} aria-current={b.key === selected ? "true" : undefined}
                   className={cn("group grid min-h-11 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 text-sm outline-none transition-colors hover:bg-[var(--hover)] focus-visible:ring-2 focus-visible:ring-ring sm:min-h-0 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_auto]",
                     b.key === selected && "bg-accent-soft")}>
-                  <span className="order-1 truncate text-ink group-hover:text-accent" title={b.label}>{b.label}</span>
+                  <span className="order-1 line-clamp-2 text-pretty text-ink [overflow-wrap:anywhere] group-hover:text-accent" title={b.label}>{b.label}</span>
                   <span className="order-3 col-span-2 block sm:order-2 sm:col-span-1">
                     <span className="block" style={{ width: `${max ? Math.max((b.files / max) * 100, 1.5) : 0}%` }}>
                       <CoverageMeter complete={b.complete} partial={b.partial} waiting={b.waiting} excluded={b.excluded} color={color} />
@@ -336,6 +336,15 @@ export function GapFigure({ coll, rows, selected, className, as }: { coll: S4Col
 
 /* ───────────────────────────── nothing waiting ───────────────────────────── */
 
+/** "23,773 segments in 22,949 files: 138 recordings are kept under two ids and share their files; 1 more file is not counted" */
+function partsWords(c: S4Collection): string {
+  const parts = `${nf(c.parts.found)} ${c.partPlural === "chunks" ? "parts" : c.partPlural}`;
+  if (c.stage4Files === c.parts.found) return parts;
+  const extra = c.stage4Files - c.parts.distinctFound;
+  const why = [c.aliases > 0 ? `${nf(c.aliases)} recordings are kept under two ids and share their files` : "", extra > 0 ? `${nf(extra)} more file${extra === 1 ? " is" : "s are"} not counted` : ""].filter(Boolean).join("; ");
+  return `${parts} in ${nf(c.stage4Files)} files${why ? `: ${why}` : ""}`;
+}
+
 /** The collections in which every text has its knowledge file: one line each. */
 export function CompleteLines({ colls, className }: { colls: S4Collection[]; className?: string }) {
   if (!colls.length) return null;
@@ -349,7 +358,7 @@ export function CompleteLines({ colls, className }: { colls: S4Collection[]; cla
               <CircleCheck aria-hidden className="size-4 shrink-0 text-success" />
               <span className="min-w-0 flex-1 text-sm text-muted">
                 <span className="font-medium text-ink group-hover:text-accent">{COLL_SHORT[c.key]}</span> — all {nf(c.stage3Files)} {many} have their knowledge file
-                {c.parts.expected > c.stage3Files && <span className="text-faint"> ({nf(c.parts.found)} {c.partPlural === "chunks" ? "parts" : c.partPlural})</span>}
+                {c.parts.expected > c.stage3Files && <span className="text-faint"> ({partsWords(c)})</span>}
               </span>
               <span aria-hidden className="size-2.5 shrink-0 rounded-[3px]" style={{ background: SERIES[c.key] }} />
               <ArrowRight aria-hidden className="size-4 shrink-0 text-faint group-hover:text-accent" />

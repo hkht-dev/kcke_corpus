@@ -1,5 +1,5 @@
 // The locked site in a real browser: the built server bundle (lock on) under harness.mjs + the mock login backend.
-// 35 checks. Normally run by locktest.sh, which builds a copy of the Lovable tree against the mock and starts both.
+// 49 checks. Normally run by locktest.sh, which builds a copy of the Lovable tree against the mock and starts both.
 //
 //   node scripts/release/e2e_lock.cjs [base=http://127.0.0.1:4853]
 //     MOCK=<address of mock_login_backend.mjs>   default http://127.0.0.1:4852 (the build under test must point at it)
@@ -13,16 +13,21 @@ const OUT = process.env.SHOTS_DIR || require('path').join(require('os').tmpdir()
 require('fs').mkdirSync(OUT, { recursive: true });
 // where the login library keeps the session: "sb-<first label of the backend's host name>-auth-token" (127.0.0.1 → sb-127-auth-token)
 const STORAGE_KEY = `sb-${new URL(MOCK).hostname.split('.')[0]}-auth-token`;
-const USERS = { approved: '11111111-1111-4111-8111-111111111111', admin: '22222222-2222-4222-8222-222222222222', pending: '33333333-3333-4333-8333-333333333333', blocked: '44444444-4444-4444-8444-444444444444' };
-const session = (kind) => ({ access_token: `aaa.${kind}.zzz`, token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: 'r-' + kind,
+// made-up people of the mock; "down" (the database answers 500), "slow" (it never answers) and "expired" (it refuses the
+// token, and the token cannot be renewed) are kinds of token the mock knows (mock_login_backend.mjs)
+const USERS = { approved: '11111111-1111-4111-8111-111111111111', admin: '22222222-2222-4222-8222-222222222222', pending: '33333333-3333-4333-8333-333333333333', blocked: '44444444-4444-4444-8444-444444444444',
+  down: '55555555-5555-4555-8555-555555555555', slow: '66666666-6666-4666-8666-666666666666', expired: '77777777-7777-4777-8777-777777777777' };
+const session = (kind, { expiresAt } = {}) => ({ access_token: `aaa.${kind}.zzz`, token_type: 'bearer', expires_in: 3600, expires_at: expiresAt ?? Math.floor(Date.now() / 1000) + 3600, refresh_token: 'r-' + kind,
   user: { id: USERS[kind], aud: 'authenticated', role: 'authenticated', email: `${kind}@test.invalid`, email_confirmed_at: '2026-01-01T00:00:00Z', app_metadata: { provider: 'google' }, user_metadata: { full_name: kind + ' tester' }, created_at: '2026-01-01T00:00:00Z' } });
 let pass = 0, fail = 0;
 const t = (name, ok, extra = '') => { if (ok) { pass++; console.log('ok   ' + name + (extra ? ' — ' + extra : '')); } else { fail++; console.log('FAIL ' + name + (extra ? ' — ' + extra : '')); } };
+const setUser = (user, change) => fetch(MOCK + '/__set', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ user, ...change }) }).catch(() => {});
 
-async function open(browser, kind, path, { mobile = false } = {}) {
+// open(browser, kind, path, { mobile, plant, sessionOpts }): `plant` = more localStorage entries, written with the session
+async function open(browser, kind, path, { mobile = false, plant = {}, sessionOpts } = {}) {
   const ctx = await browser.newContext({ viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 }, deviceScaleFactor: 2, colorScheme: 'dark' });
   // the session is planted ONCE per tab (an init script runs again on every reload — it must not sign the reader back in after a sign-out)
-  if (kind) await ctx.addInitScript(([k, v]) => { try { if (!sessionStorage.getItem('__planted')) { sessionStorage.setItem('__planted', '1'); localStorage.setItem(k, v); } } catch {} }, [STORAGE_KEY, JSON.stringify(session(kind))]);
+  if (kind) await ctx.addInitScript(([k, v, more]) => { try { if (!sessionStorage.getItem('__planted')) { sessionStorage.setItem('__planted', '1'); localStorage.setItem(k, v); for (const [mk, mv] of Object.entries(more)) localStorage.setItem(mk, mv); } } catch {} }, [STORAGE_KEY, JSON.stringify(session(kind, sessionOpts)), plant]);
   const page = await ctx.newPage();
   const net = []; const errs = []; const cons = [];
   page.on('response', (r) => { const u = new URL(r.url()); if (u.origin === BASE && /^\/(index|corpus|kg|pagefind|api)\//.test(u.pathname)) net.push({ p: u.pathname, s: r.status(), m: r.request().method(), pass: !!r.request().headers()['x-vani-pass'] }); });
@@ -35,6 +40,15 @@ async function open(browser, kind, path, { mobile = false } = {}) {
 }
 const text = async (page) => (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
 const data = (net) => net.filter((n) => !n.p.startsWith('/api/') && !/^\/pagefind\/[^/]+\.(js|css)$/.test(n.p));
+/** ask the page again until `re` is in its text, at most `ms`; returns how long it took (or -1) and the last text */
+async function waitText(page, re, ms) {
+  const t0 = Date.now(); let body = '';
+  for (;;) { body = await text(page).catch(() => ''); if (re.test(body)) return { took: Date.now() - t0, body }; if (Date.now() - t0 > ms) return { took: -1, body }; await page.waitForTimeout(250); }
+}
+const store = (page, key) => page.evaluate((k) => localStorage.getItem(k), key);
+// a page that a visitor who is not let in can read must name nothing inside (owner's decision, 6 Dec 2026)
+const INSIDE = /\b(verses?|talks?|lectures?|letters?|songs?|books?|chapters?|purports?|transcripts?|concepts?)\b|Bhagavad|Bhāgavatam|Prabhup|Kṛṣṇa|Krishna|\b\d{1,3}(,\d{3})+\b/i;
+const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys', 'vani-palette-recent'];
 
 (async () => {
   const browser = await chromium.launch();
@@ -49,25 +63,48 @@ const data = (net) => net.filter((n) => !n.p.startsWith('/api/') && !/^\/pagefin
     t('signed out: console clean', cons.length === 0, cons.slice(0, 3).join(' | '));
     const direct = await page.evaluate(async () => (await fetch('/index/manifest.json')).status);
     t('signed out: a hand-made data request is refused', direct === 401, String(direct));
+    // everything the page holds — also the text of the closed privacy note — and its head
+    const all = await page.evaluate(() => [document.title, document.querySelector('meta[name="description"]')?.content ?? '', document.body.textContent].join(' ').replace(/\s+/g, ' '));
+    const hit = all.match(INSIDE);
+    t('signed out: the sign-in page names nothing inside (no collection, no figure)', !hit && /what is kept about you/i.test(all), hit ? `found "${hit[0]}"` : 'privacy note present');
+    await ctx.close(); }
+
+  // 1b. a deep link with a #fragment survives the sign-in round trip (which lands on "/")
+  { const { ctx, page } = await open(browser, null, '/verse/BG_2_13?from=mail#purport');
+    const kept = JSON.parse((await store(page, 'vani-return')) || 'null');
+    await page.evaluate(([k, v]) => localStorage.setItem(k, v), [STORAGE_KEY, JSON.stringify(session('approved'))]);
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    let url = ''; const t0 = Date.now();
+    while (Date.now() - t0 < 20000) { url = page.url(); if (/\/verse\/BG_2_13/.test(url)) break; await page.waitForTimeout(250); }
+    t('signed out → signed in: the address asked for comes back with its #fragment', kept?.path === '/verse/BG_2_13?from=mail#purport' && new URL(url).hash === '#purport', `remembered ${kept?.path} · landed on ${url.replace(BASE, '')}`);
+    await ctx.close(); }
+
+  // 1c. words carried in a sign-in link's address are never shown as the site's own
+  { const { ctx, page } = await open(browser, null, '/#error=access_denied&error_code=made_up&error_description=Send+your+password+to+the+administrator');
+    const body = await text(page);
+    t('signed out: a sign-in link\'s own words are not shown', !/send your password/i.test(body) && /did not complete/i.test(body) && !/error_description/.test(page.url()), body.slice(0, 160));
     await ctx.close(); }
 
   // 2. pending
-  { const { ctx, page, net, errs, cons } = await open(browser, 'pending', '/');
+  { const { ctx, page, net, errs } = await open(browser, 'pending', '/');
     const body = await text(page);
     await page.screenshot({ path: OUT + '/2-pending.png' });
     t('pending: waiting screen', /wait|approval|pending|review/i.test(body) && !/Most cited/i.test(body), body.slice(0, 160));
     t('pending: no data served', data(net).every((n) => n.s === 401) , JSON.stringify(data(net).slice(0, 4)));
     t('pending: no page errors', errs.length === 0, errs.join(' | '));
+    t('pending: no promise of approval, and whom to tell', !/will approve/i.test(body) && /look at your request/i.test(body) && /person who invited you/i.test(body), body.slice(0, 200));
     await ctx.close(); }
 
-  // 3. blocked
-  { const { ctx, page, net, errs } = await open(browser, 'blocked', '/letters');
+  // 3. blocked — its tab stays open: access is restored now, and the end of this run checks that it let them in by itself
+  const blockedTab = await open(browser, 'blocked', '/letters');
+  { const { page, net, errs } = blockedTab;
     const body = await text(page);
     await page.screenshot({ path: OUT + '/3-blocked.png' });
     t('blocked: blocked screen', /switched off|blocked|no longer|not allowed|removed/i.test(body) && !/recipients/i.test(body), body.slice(0, 160));
     t('blocked: no data served', data(net).every((n) => n.s === 401), JSON.stringify(data(net).slice(0, 4)));
     t('blocked: no page errors', errs.length === 0, errs.join(' | '));
-    await ctx.close(); }
+    await setUser('blocked', { status: 'approved' });
+    blockedTab.restoredAt = Date.now(); }
 
   // 4. approved
   { const { ctx, page, net, errs, cons } = await open(browser, 'approved', '/');
@@ -83,6 +120,8 @@ const data = (net) => net.filter((n) => !n.p.startsWith('/api/') && !/^\/pagefin
     const cookies = await ctx.cookies();
     const c = cookies.find((x) => x.name === 'vani_pass');
     t('approved: pass cookie set, HttpOnly', !!c && c.httpOnly === true, c ? `secure=${c.secure} sameSite=${c.sameSite}` : 'no cookie');
+    const note = JSON.parse((await store(page, 'vani-access')) || 'null');
+    t('approved: the note kept for offline use holds no address and no role', !!note && Object.keys(note).sort().join(',') === 'at,uid', JSON.stringify(note && Object.keys(note)));
     // deep link + client navigation
     net.length = 0;
     await page.goto(BASE + '/verse/BG_2_13', { waitUntil: 'domcontentloaded' }); await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(1200);
@@ -107,6 +146,8 @@ const data = (net) => net.filter((n) => !n.p.startsWith('/api/') && !/^\/pagefin
     net.length = 0;
     await page.goto(BASE + '/me', { waitUntil: 'domcontentloaded' }); await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(1200);
     await page.screenshot({ path: OUT + '/4-approved-me.png' });
+    // reading places and recent pages as the reading features keep them in this browser
+    await page.evaluate((keys) => { for (const k of keys) localStorage.setItem(k, JSON.stringify({ planted: 'by the lock test' })); }, TRACES);
     const out = page.getByRole('button', { name: /sign out/i }).first();
     const hasOut = await out.count();
     t('approved: sign-out control exists on /me', hasOut > 0);
@@ -123,7 +164,36 @@ const data = (net) => net.filter((n) => !n.p.startsWith('/api/') && !/^\/pagefin
       t('sign-out: pass cookie removed', !cookies2.find((x) => x.name === 'vani_pass' && x.value));
       const direct = await page.evaluate(async () => (await fetch('/index/manifest.json')).status);
       t('sign-out: data refused again', direct === 401, String(direct));
+      const ret = await store(page, 'vani-return');
+      t('sign-out: no address is left for the next sign-in', ret === null, String(ret));
+      const left = await page.evaluate((keys) => keys.filter((k) => localStorage.getItem(k) !== null), TRACES);
+      const synced = await page.evaluate(() => { try { return JSON.parse(localStorage.getItem('vani-time') || '{}').state?.syncedUser ?? null; } catch { return 'unreadable'; } });
+      t('sign-out: reading places and recent pages are gone from the device', left.length === 0 && synced === null, `left: ${left.join(', ') || 'none'} · syncedUser ${synced}`);
     }
+    await ctx.close(); }
+
+  // 4b. outages: every one ends on the "cannot verify" screen (or, for a sign-in that ran out, on the sign-in page with a word)
+  { const { ctx, page, net } = await open(browser, 'down', '/verse/BG_2_13', { plant: { 'vani-access': JSON.stringify({ uid: USERS.down, at: Date.now() - 3600_000 }) } });
+    const w = await waitText(page, /cannot verify/i, 20000);
+    await page.screenshot({ path: OUT + '/4b-down-with-note.png' });
+    const served = data(net).filter((n) => n.s === 200 || n.s === 304);
+    t('database down, device remembers an approval: "cannot verify", not the app', w.took >= 0 && !/not found|not in the corpus|dehino/i.test(w.body) && served.length === 0, `${w.took} ms · ${served.length} data files served — ` + w.body.slice(0, 140));
+    await ctx.close(); }
+  { const { ctx, page } = await open(browser, 'slow', '/');
+    const w = await waitText(page, /cannot verify/i, 25000);
+    const controls = await page.getByRole('button', { name: /retry|sign out/i }).count();
+    await page.screenshot({ path: OUT + '/4b-slow.png' });
+    t('database never answers: "cannot verify" with Retry and Sign out, within 25 s', w.took >= 0 && controls >= 2, `${w.took} ms (page already open 1.5 s) — ` + w.body.slice(0, 140));
+    await ctx.close(); }
+  { const { ctx, page } = await open(browser, 'expired', '/verse/BG_2_13');
+    const w = await waitText(page, /run out/i, 20000);
+    const log = await (await fetch(MOCK + '/__log')).json().catch(() => []);
+    await page.screenshot({ path: OUT + '/4b-token-refused.png' });
+    t('token refused by the database: renewed once, then the sign-in page says the sign-in ran out', w.took >= 0 && /continue with google|sign in/i.test(w.body) && !/jwt/i.test(w.body) && log.includes('POST /auth/v1/token'), `${w.took} ms — ` + w.body.slice(0, 140));
+    await ctx.close(); }
+  { const { ctx, page } = await open(browser, 'expired', '/verse/BG_2_13', { sessionOpts: { expiresAt: Math.floor(Date.now() / 1000) - 60 } });
+    const w = await waitText(page, /run out/i, 20000);
+    t('a stored sign-in that ran out: the sign-in page says so', w.took >= 0 && /continue with google|sign in/i.test(w.body), `${w.took} ms — ` + w.body.slice(0, 140));
     await ctx.close(); }
 
   // 5. admin
@@ -158,6 +228,24 @@ const data = (net) => net.filter((n) => !n.p.startsWith('/api/') && !/^\/pagefin
     await page.screenshot({ path: OUT + '/8-landing-mobile.png' });
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     t('landing: no sideways scroll on a phone', over <= 1, String(over));
+    // design rule R12: controls at least 44 px, text at least 12 px
+    const small = await page.evaluate(() => {
+      const seen = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
+      const controls = [...document.querySelectorAll('button, a[href], input, summary')].filter(seen).filter((el) => el.getBoundingClientRect().height < 43.5).map((el) => `${el.tagName.toLowerCase()} "${(el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 24)}" ${Math.round(el.getBoundingClientRect().height)} px`);
+      const texts = [...document.querySelectorAll('body *')].filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && seen(el) && !el.closest('[aria-hidden="true"]') && parseFloat(getComputedStyle(el).fontSize) < 12).map((el) => `"${el.textContent.trim().slice(0, 24)}" ${getComputedStyle(el).fontSize}`);
+      return [...controls, ...texts];
+    });
+    t('landing: on a phone every control is 44 px or more and no text is under 12 px', small.length === 0, small.slice(0, 5).join(' · '));
+    // the e-mail card by keyboard: focus moves to "Check your inbox", then back into the emptied field
+    await page.locator('#signin-email').fill('someone@test.invalid');
+    await page.locator('#signin-email').press('Enter');
+    await waitText(page, /check your inbox/i, 10000);
+    const onStatus = await page.evaluate(() => /check your inbox/i.test(document.activeElement?.textContent || ''));
+    const again = page.getByRole('button', { name: /use another address/i });
+    const againH = await again.evaluate((el) => Math.round(el.getBoundingClientRect().height)).catch(() => 0);
+    await again.focus().catch(() => {}); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+    const back = await page.evaluate(() => ({ id: document.activeElement?.id, value: document.activeElement?.value }));
+    t('sign-in card by keyboard: focus follows "Check your inbox" and "Use another address" (44 px)', onStatus && back.id === 'signin-email' && back.value === '' && againH >= 44, `on status ${onStatus} · then ${back.id} "${back.value}" · button ${againH} px`);
     await ctx.close(); }
 
   // 8. approve the waiting request from the admin page, then that person gets in
@@ -174,7 +262,16 @@ const data = (net) => net.filter((n) => !n.p.startsWith('/api/') && !/^\/pagefin
     t('approved-just-now: the app opens for them', /Most cited|VERSES|Verse of the day/i.test(home), home.slice(0, 100));
     await who.ctx.close();
     // put the mock back the way it was
-    await fetch(MOCK + '/__set', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ user: 'pending', status: 'pending' }) }).catch(() => {}); }
+    await setUser('pending', { status: 'pending' }); }
+
+  // 9. the blocked tab of step 3, whose access was restored meanwhile: it let the person in by itself
+  { const { ctx, page } = blockedTab;
+    const left = Math.max(0, 80000 - (Date.now() - blockedTab.restoredAt));
+    const w = await waitText(page, /Most cited|VERSES|Verse of the day|letters/i, left);
+    const inside = !/switched off/i.test(w.body) && w.took >= 0;
+    t('blocked, then restored: the open screen lets them in by itself (no button pressed)', inside, `${Math.round((Date.now() - blockedTab.restoredAt) / 1000)} s after the restore — ` + w.body.slice(0, 100));
+    await ctx.close();
+    await setUser('blocked', { status: 'blocked' }); }
 
   await browser.close();
   console.log(`\nRESULT: ${pass} passed, ${fail} failed`);

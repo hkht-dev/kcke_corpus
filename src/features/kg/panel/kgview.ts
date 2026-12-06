@@ -37,6 +37,8 @@ export const onceNote = (kind: KgKind) => `recorded once, in this ${TEXT_NOUN[ki
 export const doorAnswer = (label: string, kind: KgKind, has: boolean | null) =>
   has === false ? `“${label}” is ${onceNote(kind)}.` : has === null ? `“${label}” could not be looked up just now — please try again.` : "";
 export const isKgKind = (s: string | undefined): s is KgKind => s === "v" || s === "l" || s === "t" || s === "b";
+/** The file asked for is not there (getJSON throws "404 <address>"), as against a fault that may pass (offline, a server error). */
+export const is404 = (e: unknown) => /^404\b/.test(String((e as Error | null)?.message ?? ""));
 
 /** Book code of a prose chapter stem when the books index has not resolved it: the part before "_CH<digits>"
     (POY_CH05 -> POY; TLC_LORD_CHAITANYA_S_MISSION has no chapter number, so its "_CH" must not split it), else the

@@ -347,11 +347,18 @@ export default [
       await until(() => page.evaluate((w) => document.documentElement.classList.contains(w), want), `the theme to move from ${theme0 || "?"} to ${want}`);
       t.step("press + (the = key)");
       const s0 = await page.evaluate(() => Number(getComputedStyle(document.documentElement).getPropertyValue("--reading-scale").trim() || "1"));
-      // the toast stays for 1.6 s only: look for it from the moment the key is pressed
-      const toast = page.getByRole("status").filter({ hasText: /Reading size \d+%/ }).first().waitFor({ timeout: 5000 }).then(() => true, () => false);
+      // the toast stays for 1.6 s only — on a busy machine a poll can miss it: the page itself notes every message the
+      // moment it is drawn (a MutationObserver on the live regions), from before the key is pressed
+      await page.evaluate(() => {
+        window.__said = [];
+        const note = () => { for (const el of document.querySelectorAll('[role="status"]')) { const s = (el.textContent ?? "").replace(/\s+/g, " ").trim(); if (s && !window.__said.includes(s)) window.__said.push(s); } };
+        new MutationObserver(note).observe(document.body, { subtree: true, childList: true, characterData: true });
+      });
       await page.keyboard.press("=");
       await until(async () => Math.abs((await page.evaluate(() => Number(getComputedStyle(document.documentElement).getPropertyValue("--reading-scale").trim() || "1"))) - (s0 + 0.05)) < 0.006, `reading scale ${(s0 + 0.05).toFixed(2)}`);
-      t.expect(await toast, "the message “Reading size N%”", "no such message", "src/features/shell/Shortcuts.tsx");
+      const pct = Math.round((s0 + 0.05) * 100);
+      const said = await until(async () => (await page.evaluate(() => window.__said ?? [])).find((s) => /Reading size \d+%/.test(s)), "the message “Reading size N%”", { timeout: 5000 }).catch(() => null);
+      t.expect(said === `Reading size ${pct}%`, `the message “Reading size ${pct}%”`, said ? `“${said}”` : "no such message", "src/features/shell/Shortcuts.tsx");
       t.step("press . (zen), then Esc");
       await page.keyboard.press(".");
       await until(() => page.evaluate(() => document.documentElement.classList.contains("zen")), "zen mode (html.zen)");

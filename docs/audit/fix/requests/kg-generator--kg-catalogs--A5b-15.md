@@ -20,14 +20,27 @@ case and diacritics (`py/cast.py`, `py/cast_merge.py`, list in `cast_tally.json`
    Caitanya Mahāprabhu 1,357 stories (Śrī Caitanya Mahāprabhu 1,030 + Caitanya Mahāprabhu 185 + Lord Caitanya
    Mahāprabhu 101 + Lord Śrī Caitanya Mahāprabhu 41), Kṛṣṇa 1,404, Brahmā 216, Rūpa Gosvāmī 156.
 
-## What the page does now (`src/features/kg/catalogs/lib.ts`)
+## What the page does now (`xkey`, `xlabel`, `tallyExtra` in `src/features/kg/catalogs/lib.ts`)
 
-- point 3: it folds exactly those honorifics when it groups names (`xkey`), shows the spelling that occurs most often,
-  and keeps the three spellings of Śrīla Prabhupāda as one. It does **not** fold "King", "Mahārāja" as a title of a
-  different person, or "Vāsudeva" / "Vasudeva" (two different persons under one folded spelling — 6 and 100 stories):
-  no rule on the spelling alone is safe there.
-- point 1: an id is shown through the concept's label when `concepts/search.json` has it, otherwise as words
-  ("Concept_Vyasadeva" → "Vyasadeva", without the diacritics — the page has nothing better).
+*(Brought up to date 6 Dec 2026, 06:25 UTC, by the second builder of kg-catalogs: the folding was widened after this
+request was first written. Counted with a port of the page's rules, `py/cast_fold.py stories` in the scratch folder
+named above.)*
+
+- point 3: the page groups names under one key when they differ only by a leading title of respect (Śrī, Śrīla,
+  Śrīmatī, Śrīmān, Lord), by the place of "Mahārāja" ("Mahārāja Parīkṣit" = "Parīkṣit Mahārāja"), by the older
+  spellings "Krishna", "Chaitanya", "Goswami", or by diacritics; "Lord Caitanya" is Caitanya Mahāprabhu; the spellings
+  of Śrīla Prabhupāda are one. Each group shows the spelling used most often. Result on the stories: 4,942 names →
+  4,717; Caitanya Mahāprabhu 1,435 stories (11 spellings: Śrī Caitanya Mahāprabhu 1,030, Caitanya Mahāprabhu 185,
+  Lord Caitanya Mahāprabhu 101, Lord Caitanya 52, …), Kṛṣṇa 1,422, Mahārāja Parīkṣit 253, Rūpa Gosvāmī 163.
+  It cannot do more from the spelling alone, and two cases remain wrong in the way the review describes:
+  - **one person, two names**: "Nārada Muni" (136 stories) and "Nārada" (81) are two chips; so are
+    "Nṛsiṁhadeva" / "Nṛsiṁha-deva" and others of that kind;
+  - **two persons, one name**: "Vasudeva" (Kṛṣṇa's father, about 100 stories) and "Vāsudeva" / "Lord Vāsudeva" (Kṛṣṇa,
+    7) fold to one key, since diacritics are folded; likewise the several persons called Bharata, Hayagrīva the
+    disciple and Lord Hayagrīva, Mukunda Datta and Mukunda the disciple.
+- point 1: a node id is shown as the name it stands for — the concept's label from `concepts/search.json` on the card
+  when the concept is there, otherwise its words ("Concept_Vyasadeva" → "Vyasadeva", without diacritics) — and it joins
+  the group of that name (Vyāsadeva: 90 + 13 ids + …).
 - point 2: shown as it is.
 
 ## What I ask for

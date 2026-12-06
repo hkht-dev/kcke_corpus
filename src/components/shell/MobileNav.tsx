@@ -14,7 +14,7 @@ export function TabBar({ pathname }: { pathname: string }) {
   const at = TABS.findIndex((t) => t.id === here);
   return (
     <nav data-shell="tabbar" aria-label="Quick navigation"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--glass-border)] bg-[var(--glass-dense)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 transition-transform duration-300 ease-[var(--ease)] [view-transition-name:site-tabbar] lg:hidden">
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--glass-border)] bg-[var(--glass-dense)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 transition-[translate] duration-300 ease-[var(--ease)] [view-transition-name:site-tabbar] lg:hidden [.chrome-away_&]:translate-y-full [.tabbar-off_&]:hidden">
       <ul className="relative mx-auto grid h-[3.75rem] max-w-lg grid-cols-5">
         {/* one mark, which slides to the tab of the page (a CSS transition: still for readers who asked for less motion) */}
         {at >= 0 && (

@@ -59,3 +59,10 @@ Terms set as two italic words with an editor's word between them (7 pairs: `*āt
 2.5.21; `*mā* (*mām*)` SB 2.9.21; `*atri* to *nārada*` SB 1.19.9-10; `*pradyumnāya, aniruddhāya* and *saṅkarṣaṇāya*`
 SB 1.5.37) and glosses that hold an alternative reading with its own dash (`*kaḥ*—Brahmā (or *arkaḥ*—Sūrya)`: NOI 2,
 SB 1.7.18, 1.11.36, 6.18.45, 8.5.28, 8.6.19) or a ";" of their own (SB 6.16.41, SB 7.5.19) are as the books print them.
+
+## Answer (upstream, 6 Dec 2026)
+
+Done. Every place above was found again in its file by program and is in `docs/UPSTREAM_REPORT.md` § 4 (the two
+run-on translations, CC_ADI_07_102 and CC_MADHYA_23_052, also in § 2 with what precedes the stray asterisk), and in
+the reviewed list `scripts/overrides/source_errata.json` (kind `word-for-word`, no reader note, since the page handles
+them); `python3 scripts/overrides/check_source_errata.py` reports when the source has corrected one.

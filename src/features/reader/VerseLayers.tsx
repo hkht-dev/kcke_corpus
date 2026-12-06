@@ -212,7 +212,7 @@ export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, 
                           <Term text={s.term} />
                         </span>
                       </button>
-                      <span className="text-faint"> — </span>
+                      <span className="text-faint">{s.dash}</span>
                     </>
                   )}
                   <Inline text={s.meaning} />

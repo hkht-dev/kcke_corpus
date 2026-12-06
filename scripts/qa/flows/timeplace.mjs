@@ -15,7 +15,7 @@ export default [
     id: "3.1-timeline", rows: ["3.1"], title: "Timeline: a year button narrows the view, zoom changes it, “all years” restores it",
     async run(t) {
       const { page } = t; const ly = t.need("lensYear");
-      await t.go("/timeline", { wait: 'main canvas[role="img"][aria-label^="Timeline of"]' });
+      await t.go("/timeline", { wait: 'main canvas[aria-label^="Timeline of"]' });      // role=application since A3a-16 (worked with keys)
       const inViewCount = async () => num(await page.locator('main section[aria-label="Items in the selected period"] h2').innerText());
       const stable = async (what) => { let last = -1, since = Date.now(); return until(async () => { const n = await inViewCount(); if (n !== last) { last = n; since = Date.now(); return false; } return Date.now() - since > 700 ? n : false; }, what, { timeout: 12_000, every: 150 }); };
       const all = await stable("the number of items in view");
@@ -25,7 +25,7 @@ export default [
       await until(async () => (await page.locator(`main button[data-year="${year}"]`).getAttribute("aria-pressed")) === "true", `the ${year} button pressed`);
       const inYear = await stable(`the items of ${year}`);
       t.expect(inYear > 0 && inYear < all, `fewer items in view than the ${nf(all)} of all years`, inYear, "src/features/timeplace/TimelinePage.tsx");
-      const label = await page.locator('main canvas[role="img"]').getAttribute("aria-label");
+      const label = await page.locator('main canvas[aria-label^="Timeline of"]').getAttribute("aria-label");
       t.expect(label.includes(String(year)), `the chart labelled with ${year}`, label.slice(0, 120), "src/features/timeplace/TimelinePage.tsx");
       t.step("Zoom in");
       await page.getByRole("button", { name: "Zoom in" }).click();
@@ -223,7 +223,8 @@ export default [
       const [y0, l0, w0] = await lede();
       t.expect(y0 === want.years && l0 === want.L && w0 === want.T, `${want.years} years — ${nf(want.L)} recordings (talks and recordings without a transcript) and ${nf(want.T)} letters (days.json)`, `${y0} years — ${nf(l0)} recordings and ${nf(w0)} letters`, TODAY);
       const strip = want.g.filter((g) => g.year >= 1947 && g.year <= 1977);
-      const bars = page.locator('main [role="list"][aria-label="Records per year"] a');
+      // on a phone a bar is 7 px wide: a picture with the same label, not a link (A3b-22); the year cards open the days there
+      const bars = page.locator(`main [role="list"][aria-label="Records per year"] ${t.mobile ? '[role="img"]' : "a"}`);
       await bars.first().waitFor({ timeout: 10_000 });
       // "1970: 2 talks, 1 recording without a transcript, 3 letters" → the year's recordings (2 + 1) and letters (3)
       const read = (l) => { const n = (re) => num((l.match(re) ?? [])[1]) || 0; return `${l.split(":")[0]}: ${n(/([\d,]+) talks?\b/) + n(/([\d,]+) recordings? without/)} recordings, ${n(/([\d,]+) letters?\b/)} letters`; };
@@ -243,8 +244,9 @@ export default [
       await page.waitForURL((u) => !new URL(u).searchParams.has("md"));
       await heading(page, (s) => s === mdLabel(md), `“${mdLabel(md)}” again`);
       const top = [...strip].sort((a, b) => b.nL + b.nT - a.nL - a.nT || a.year - b.year)[0];
-      t.step(`open ${top.year} from the year strip`);
-      await page.locator(`main [role="list"][aria-label="Records per year"] a[aria-label^="${top.year}:"]`).click();
+      t.step(`open ${top.year} from the year ${t.mobile ? "card" : "strip"}`);
+      if (t.mobile) await page.locator("main ol h2 a", { hasText: new RegExp(`^${top.year}$`) }).tap();
+      else await page.locator(`main [role="list"][aria-label="Records per year"] a[aria-label^="${top.year}:"]`).click();
       await page.waitForURL(`**/day/${top.date}`);
       await heading(page, (s) => s.includes(String(top.year)), `the day page of ${top.date}`);
     },
@@ -279,8 +281,20 @@ export default [
     async run(t) {
       const { page } = t; const qa = t.need("qa");
       const QA = "src/features/lectures/QaPage.tsx";
+      // all years are read one file at a time (qa/<year>.json): the count of all years is final only once every year is
+      // read — a count taken before (5,009 of 14,549 on a busy machine) is no measure of anything
+      const years = Object.keys(t.index("public/index/qa/index.json")?.years ?? {});
+      const read = new Set();
+      page.on("response", (r) => { const m = r.url().match(/\/index\/qa\/(\d{4})\.json/); if (m && r.ok()) read.add(m[1]); });
       await t.go("/qa", { wait: 'main [role="group"][aria-label="Questions per year. Choose a year"]' });
+      await until(() => years.length && years.every((y) => read.has(y)), `every year of the questions read (${years.length} files qa/<year>.json)`, { timeout: 30_000 });
       const all = await settledTally(page, "questions?", { timeout: 25_000, settle: 1200 });
+      {
+        const note = ((await page.locator("main details summary").filter({ hasText: /^\s*The index lists/ }).first().innerText({ timeout: 1000 }).catch(() => "")) ?? "").replace(/\s+/g, " ");
+        const m = note.match(/lists ([\d,]+) entries in all; ([\d,]+)/);
+        const [listed, left] = m ? [num(m[1]), num(m[2])] : [qa.total, 0];
+        t.expect(listed === qa.total && all === listed - left, `${nf(qa.total)} questions of all years (qa/index.json), less those the page names as not questions`, `${nf(all)}${note ? `; the page says “${note.slice(0, 140)}”` : ""}`, QA);
+      }
       t.step(`choose the year ${qa.year}`);
       const bar = page.locator(`main [role="group"][aria-label="Questions per year. Choose a year"] button[aria-label^="${qa.year}:"]`);
       await bar.click();

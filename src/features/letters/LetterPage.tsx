@@ -14,6 +14,7 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
 import { CloseInMeaning } from "@/features/sem";
 import { isWidgetTarget } from "@/features/shell/dom";
+import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
 import { CITED_VERSE, ConstellationLink, Holding, RAIL, RailCard, useBothIn } from "./parts";
 import {
   addressParts, byDate, dateParts, isFullDate, listHeading, longList, niceDate, parseLetter, plural, recipientSlugs, reflow, sameSpelling, snippet, titleCase,
@@ -30,6 +31,9 @@ const PAPER: CSSProperties = {
     "linear-gradient(180deg, color-mix(in oklab, var(--accent) 6%, transparent), transparent 45%)",
   ].join(", "),
 };
+
+/** The keys the handler in LetterPage adds, for the "?" list of shortcuts ("On this page"). */
+const PAGE_KEYS: PageKey[] = [{ keys: ["←"], label: "Earlier letter" }, { keys: ["→"], label: "Later letter" }];
 
 export default function LetterPage() {
   const { id = "" } = useParams<{ id: string }>();
@@ -66,6 +70,7 @@ export default function LetterPage() {
   const parsed = useMemo(() => (ready && letter.data ? parseLetter(letter.data) : null), [ready, letter.data]);
 
   // ← / → move through the archive chronologically
+  usePageKeys(PAGE_KEYS);
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
@@ -162,7 +167,7 @@ export default function LetterPage() {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] xl:gap-14">
         <div className="min-w-0">
           {raw && (
-            <p className="mx-auto mb-4 flex max-w-[46rem] items-start gap-2 text-sm text-muted">
+            <p data-no-quote className="mx-auto mb-4 flex max-w-[46rem] items-start gap-2 text-sm text-muted">
               <Info className="mt-0.5 size-4 shrink-0 text-letters" aria-hidden />
               <span>
                 Personal correspondence — read in context.

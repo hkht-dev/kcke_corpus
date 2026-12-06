@@ -202,7 +202,7 @@ function Open({ stats, manifest, series }: { stats: Stats; manifest?: Manifest; 
   ];
   return (
     <VizCard title="What the sources leave open" sub="Nothing is hidden or patched: these gaps are counted straight from the source files."
-      footer={<>How the files are weighed and checked is described on the <Link to={to.about()} className="text-accent hover:underline">About</Link> page; the files themselves are on the <Link to={to.openData()} className="text-accent hover:underline">Open data</Link> page.</>}>
+      footer={<>How the files are weighed and checked is described on the <Link to={to.about()} className="text-accent hover:underline">About</Link> page; the files themselves are on the <Link to={to.openData()} className="text-accent hover:underline">Data files</Link> page.</>}>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {tiles.map((q) => (
           <div key={q.label} className="rounded-xl border border-line bg-bg/40 p-4">

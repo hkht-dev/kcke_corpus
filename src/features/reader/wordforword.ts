@@ -33,6 +33,9 @@ export interface Syn {
   /** the term with the file's emphasis marks ("*dehinaḥ*", "*ātman* (*ātmani*)", "kāmam"): drawn with them, so
    *  that what the file sets in italics is italic and what it sets in roman is roman */
   term: string;
+  /** the file's dash between term and gloss, as the page draws it: "—" with the page's own spaces around it (" — ");
+   *  a dash the file types otherwise exactly as typed, spaces and all ("--" in BG_8_10 and CC_MADHYA_12_219) */
+  dash: string;
   /** the gloss, with its own emphasis marks (for <Inline>) and without the mark that closes the pair */
   meaning: string;
   /** the mark that closes the pair in the file: ";", or after the last pair "." / ";" / nothing */
@@ -91,7 +94,8 @@ export function splitSynonyms(text: string, known?: ReadonlySet<string>): SynPie
   return out;
 }
 
-const shown = (p: SynPiece): Syn => ({ word: plainTerm(p.term), term: dropLoneAsterisk(p.term.trim()), meaning: dropLoneAsterisk(p.gloss.trim()), end: p.end.trim() });
+const drawnDash = (d: string) => { const t = d.trim(); return !t || t === "—" || t === "–" ? ` ${t || "—"} ` : d; };
+const shown = (p: SynPiece): Syn => ({ word: plainTerm(p.term), term: dropLoneAsterisk(p.term.trim()), dash: drawnDash(p.dash), meaning: dropLoneAsterisk(p.gloss.trim()), end: p.end.trim() });
 
 /** The pairs of a verse file, in the order and the words of its `synonyms_text`. Only a file without that text falls
  *  back on its `synonyms` list (no verse of the present corpus does). */

@@ -1,15 +1,16 @@
 /** Global side drawer showing a verse (useUi().drawerVerse). Owned by the reader feature. */
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, BookOpen, SearchX, X } from "lucide-react";
-import { useChapterTitle, useCiteCounts } from "@/lib/data";
+import { useChapterTitle, useCiteCounts, useVerseChapter, useVerseToc } from "@/lib/data";
 import { BOOK_TITLES, divisionKey, divisionLabel, to, verseBook } from "@/lib/refs";
 import { usePrefs, useUi } from "@/lib/store";
-import { Loading, nf } from "@/components/ui";
+import { Loading, nf, useModal } from "@/components/ui";
 import { Inline, RichText } from "@/components/RichText";
 import { cn } from "@/lib/cn";
-import { fullLabel, isBengali, shortLabel, useResolvedVerse, VerseNotFound } from "@/features/reader/lib";
+import { canonicalId, fullLabel, isBengali, parseId, shortLabel, useResolvedVerse, VerseNotFound } from "@/features/reader/lib";
 import { scriptOfBook, useReadingFonts } from "@/features/reader/skeleton";
 
 export function VerseDrawer() {
@@ -33,25 +34,11 @@ export function VerseDrawer() {
   }, [id]);
   // navigating anywhere closes it
   useEffect(() => { close(); }, [loc.pathname, close]);
-  // Esc, focus and scroll lock while open
-  const isOpen = !!id;
-  useEffect(() => {
-    if (!isOpen) return;
-    const before = document.activeElement as HTMLElement | null;
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
-    document.addEventListener("keydown", key);
-    const root = document.documentElement;
-    const gap = window.innerWidth - root.clientWidth;
-    const o = root.style.overflow, pr = document.body.style.paddingRight;
-    root.style.overflow = "hidden";
-    if (gap > 0) document.body.style.paddingRight = `${gap}px`;
-    const t = window.setTimeout(() => panel.current?.focus(), 30);
-    return () => {
-      document.removeEventListener("keydown", key); window.clearTimeout(t);
-      root.style.overflow = o; document.body.style.paddingRight = pr;
-      before?.focus?.({ preventScroll: true });
-    };
-  }, [isOpen, close]);
+  // a modal like every other overlay of the site (useModal, @/components/ui): focus moves in and stays in it — Tab and
+  // Shift+Tab go round the panel's own controls —, the page behind is inert and does not scroll, Esc closes, Back
+  // closes on a phone, and focus returns to the reference that opened it (finding A9b-01). Drawn into <body> so that
+  // the page beside it can be made inert.
+  useModal(!!id, close, panel);
 
   const back = () => {
     const prev = trail[trail.length - 1];
@@ -61,7 +48,8 @@ export function VerseDrawer() {
     openVerse(prev);
   };
 
-  return (
+  if (typeof document === "undefined") return null;
+  return createPortal(
     <AnimatePresence>
       {id && (
         <div key="verse-drawer" className="fixed inset-0 z-[60]">
@@ -74,7 +62,8 @@ export function VerseDrawer() {
           </motion.aside>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
 
@@ -113,15 +102,7 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 scrollbar-thin">
         {q.isLoading || !fontsReady ? <Loading label="Opening the verse…" /> : !v ? (
-          <div className="py-10 text-center">
-            <SearchX className="mx-auto size-9 text-faint" />
-            <p className="mt-4 font-display text-xl text-ink">{shortLabel(id)} was not found</p>
-            <p className="mx-auto mt-2 max-w-xs text-sm text-muted">The citation does not match a verse in the corpus — the numbering in the transcript may differ from the published edition.</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-2">
-              {missKey && <Link onClick={onClose} to={to.chapter(missKey)} className="btn btn-primary"><BookOpen className="size-4" />Open {divisionLabel(missKey)}</Link>}
-              <Link onClick={onClose} to={to.book(book)} className="btn">Browse {BOOK_TITLES[book] ?? "the scriptures"}</Link>
-            </div>
-          </div>
+          <NotFound id={id} chapterKey={missKey} onClose={onClose} />
         ) : (
           <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
             {r && r.via === "range" && <p className="mb-5 rounded-xl bg-accent-soft/60 px-3 py-2 text-center text-xs text-muted">{shortLabel(id)} is translated together with its neighbours as <span className="text-ink">{label}</span>.</p>}
@@ -154,5 +135,56 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
         </footer>
       )}
     </>
+  );
+}
+
+const LILA_ORDER = ["ADI", "MADHYA", "ANTYA"];
+/** Where a division stands in its book, for comparing: Śrīmad-Bhāgavatam [canto, chapter], Caitanya-caritāmṛta
+ *  [līlā, chapter], Bhagavad-gītā [chapter]. */
+function placeOf(key: string): number[] {
+  const p = key.split("_");
+  if (p[0] === "CC") return [LILA_ORDER.indexOf(p[1]), parseInt(p[2], 10)];
+  return p.slice(1).map((x) => parseInt(x, 10));
+}
+const after = (a: number[], b: number[]) => { for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
+
+/** Why a reference opens no verse, said in the reader's terms (finding A1a-10). Three cases:
+ *   · the part of the book is not in the library — its Śrīmad-Bhāgavatam ends with Canto 10, Chapter 13, and purports
+ *     cite the later chapters and cantos often (the review counted 465 such references): said so, with where it ends;
+ *   · the chapter is there but has no verse of that number: said so, with its last verse, and the chapter offered;
+ *   · the number names no chapter of the book, or no book of the library: said so.
+ *  The resolver (useResolvedVerse) has already read the book's contents and the chapter's list, so both come from the
+ *  cache. The old text spoke of "the transcript" also where the reference stood in a purport. */
+function NotFound({ id, chapterKey, onClose }: { id: string; chapterKey: string | null; onClose: () => void }) {
+  const stem = canonicalId(id), book = verseBook(stem), name = BOOK_TITLES[book];
+  const key = chapterKey ?? divisionKey(stem);
+  const toc = useVerseToc(name && !chapterKey ? book : undefined);
+  const ch = useVerseChapter(chapterKey ?? undefined);
+  const lastDiv = toc.data?.groups.at(-1)?.divisions.at(-1);
+  const lastVerse = ch.data?.verses.at(-1);
+  const p = parseId(stem);
+  let title = `${shortLabel(id)} was not found`;
+  let why: string;
+  if (!name || !p) why = "The reference does not name a verse of the five books in the library.";
+  else if (chapterKey) {
+    const where = chapterKey === book ? name : `${divisionLabel(chapterKey)} of ${name}`;     // Īśopaniṣad and Nectar of Instruction are one division
+    why = lastVerse
+      ? `${where} ends with Text ${lastVerse.label}: the number in the reference does not match the edition in the library.`
+      : `${where} has no verse of this number in the library.`;
+  } else if (book === "SB" && lastDiv && after(placeOf(key), placeOf(lastDiv.key))) {
+    const [canto] = placeOf(key), [lastCanto] = placeOf(lastDiv.key);
+    title = `${canto > lastCanto ? `Canto ${canto}` : divisionLabel(key).replace(" · ", ", ")} is not in the library`;
+    why = `The library's ${name} ends with ${divisionLabel(lastDiv.key).replace(" · ", ", ")}${lastDiv.title ? ` (“${lastDiv.title}”)` : ""}. ${shortLabel(id)} comes after it.`;
+  } else why = `${name} in the library has no ${divisionLabel(key)}: the number in the reference does not match the edition in the library.`;
+  return (
+    <div className="py-10 text-center" data-not-found={chapterKey ? "verse" : name ? "chapter" : "book"}>
+      <SearchX aria-hidden className="mx-auto size-9 text-faint" />
+      <p className="mt-4 font-display text-xl text-ink">{title}</p>
+      <p className="mx-auto mt-2 max-w-xs text-sm text-muted">{why}</p>
+      <div className="mt-6 flex flex-wrap justify-center gap-2">
+        {chapterKey && <Link onClick={onClose} to={to.chapter(chapterKey)} className="btn btn-primary"><BookOpen className="size-4" />Open {divisionLabel(chapterKey)}</Link>}
+        <Link onClick={onClose} to={name ? to.book(book) : to.library()} className="btn">Browse {name ?? "the scriptures"}</Link>
+      </div>
+    </div>
   );
 }

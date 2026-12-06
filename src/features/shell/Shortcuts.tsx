@@ -28,6 +28,7 @@ import type { LectureStub, LetterStub, Manifest, ProseBook, VerseChapter, VerseT
 import { activeNav, NAV_GROUPS } from "@/components/shell/nav";
 import { cn } from "@/lib/cn";
 import { isTypingTarget, isWidgetTarget, prefersReducedMotion, trapTab } from "./dom";
+import { usePageKeyLists } from "./pageKeys";
 
 /* ------------------------------------------------------------------ the shortcut table */
 export type ShortcutGroup = "General" | "Reading" | "Display" | "Go to";
@@ -121,21 +122,8 @@ export function ShortcutsSwitch({ className, note = true }: { className?: string
   );
 }
 
-/* ------------------------------------------------------------------ keys a page adds */
-/** A key that one page handles itself, for the "?" list. `keys` as in Shortcut: ["f"], ["←"], or a chord. */
-export interface PageKey { keys: readonly string[]; also?: readonly (readonly string[])[]; label: string }
-const usePageKeyLists = create<{ lists: (readonly PageKey[])[] }>(() => ({ lists: [] }));
-/**
- * List the keys this page handles itself in the "?" overlay ("On this page"), for as long as the page is mounted.
- * Pass a constant (a module-level array, or one made with useMemo): a new array on every render re-registers it.
- */
-export function usePageKeys(keys: readonly PageKey[] | null | undefined) {
-  useEffect(() => {
-    if (!keys?.length) return;
-    usePageKeyLists.setState((s) => ({ lists: [...s.lists, keys] }));
-    return () => usePageKeyLists.setState((s) => ({ lists: s.lists.filter((l) => l !== keys) }));
-  }, [keys]);
-}
+/* ------------------------------------------------------------------ keys a page adds (./pageKeys) */
+export { usePageKeys, type PageKey } from "./pageKeys";
 
 /* ------------------------------------------------------------------ shell state */
 /** What had focus when the overlay was asked to open — noted here, before its filter box takes focus. */

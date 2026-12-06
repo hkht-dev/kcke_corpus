@@ -157,7 +157,7 @@ export default function About() {
 
   return (
     <Page>
-      <PageHeader eyebrow="About" title="One body of teaching, fully connected"
+      <PageHeader eyebrow="One body of teaching, fully connected" title="About"
         lede={<span className="block max-w-2xl">Vāṇī Atlas presents the recorded teachings of His Divine Grace A.C. Bhaktivedanta Swami Prabhupāda — his books, lectures, conversations and letters{manifest ? <>, <Fig k="years.first" v={manifest.years[0]} />–<Fig k="years.last" v={manifest.years[1]} /></> : null} — as one cross-referenced library, with the songs of the ācāryas beside them. <em>Vāṇī</em> means the spoken and written word of the teacher. It is a private library: only readers approved by an administrator can open it.</span>} />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -255,7 +255,7 @@ export default function About() {
         <p className="mt-1 max-w-2xl text-sm text-muted">Some files in the mirror are by other authors or other hands. Where the data marks them, the site shows them under their own tier, apart from his teaching.</p>
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
           {a?.D1 ? (
-            <Tier code="D1" title="Disciple translation" Icon={BookOpen} tone="text-books" files={a.D1} profile={d1?.authority_profile}
+            <Tier code="D1" title="Disciple translation" Icon={BookOpen} tone="text-muted" files={a.D1} profile={d1?.authority_profile}
               sample={{ label: verseLabel(SAMPLE_D1), path: rawPath.verse(SAMPLE_D1) }}>
               Verses of the Śrīmad-Bhāgavatam completed by disciples after Śrīla Prabhupāda’s own translation ends; the edition note in each file says exactly where.
             </Tier>

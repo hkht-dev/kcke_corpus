@@ -59,6 +59,12 @@ function span(date: string): [string, string] | null {
   if (!d || d === "00") return [`${y}-${m}-01`, `${y}-${m}-31`];
   return [date.slice(0, 10), date.slice(0, 10)];
 }
+/** A date ("1972-03-15", "1972-03-00", "1972-00-00"; null or "" for none) touches the period; no date touches none — unless no period is set. */
+export function datedIn(date: string | null | undefined, p: Period): boolean {
+  if (!p.from && !p.to) return true;
+  const s = date ? span(date) : null;
+  return !!s && (!p.to || s[0] <= p.to) && (!p.from || s[1] >= p.from);
+}
 const placeKey = (s: string) => fold(s).replace(/[^a-z0-9]+/g, "");
 
 /** What a tally gives: which of the units pass, and the counts beside every filter. */
@@ -212,10 +218,14 @@ export class SearchTable {
   /** Inside the period: a talk or letter whose date touches it; any verse, book chapter or song (they carry no date). */
   inPeriod(unit: number, p: Period): boolean {
     if (!p.from && !p.to) return true;
-    if (!this.isDatedKind(unit)) return true;
-    const s = span(this.dates[unit]);
-    return !!s && (!p.to || s[0] <= p.to) && (!p.from || s[1] >= p.from);
+    return !this.isDatedKind(unit) || datedIn(this.dates[unit], p);
   }
+  /** 0, 1, … every unit of the index, in table order (made once). */
+  everyUnit(): number[] {
+    if (!this.every) this.every = Array.from({ length: this.units }, (_, i) => i);
+    return this.every;
+  }
+  private every: number[] | null = null;
   /** The units with a year, oldest or newest first (a whole-year or whole-month date stands at its first day); ties keep their order. */
   byDate(units: number[], newestFirst: boolean): number[] {
     const dated = units.filter((u) => this.hasYear(u));

@@ -112,7 +112,7 @@ function Samples({ e, mirror, kind }: { e: Entry; mirror: Mirror; kind: (typeof 
             return (
               <li key={p} className="flex flex-wrap items-center gap-x-3 font-mono text-xs sm:text-sm max-sm:min-h-11">
                 {s && kind.k !== "removed" ? <Link to={s4To.item(s.kind, s.id)} className="break-all text-ink hover:text-accent" title="Its knowledge file and status" data-id="">{name}</Link>
-                  : <span className={cn("break-all", kind.k === "removed" ? "text-muted line-through decoration-letters/50" : "text-ink")} data-id="">{name}</span>}
+                  : <span className={cn("break-all", kind.k === "removed" ? "text-muted line-through decoration-danger/50" : "text-ink")} data-id="">{name}</span>}
                 {page && <Link to={page} className="font-sans text-xs text-muted underline decoration-dotted hover:text-accent touch-target">read the text</Link>}
               </li>
             );
@@ -120,7 +120,7 @@ function Samples({ e, mirror, kind }: { e: Entry; mirror: Mirror; kind: (typeof 
           const rel = relPath(p); const page = kind.k === "removed" ? null : renderedRoute(rel);
           return (
             <li key={p} className="flex flex-wrap items-center gap-x-3 font-mono text-xs sm:text-sm max-sm:min-h-11">
-              {kind.k === "removed" ? <span className="break-all text-muted line-through decoration-letters/50" data-id="">{rel}</span>
+              {kind.k === "removed" ? <span className="break-all text-muted line-through decoration-danger/50" data-id="">{rel}</span>
                 : <Link to={to.source(rel)} className="break-all text-ink hover:text-accent" data-id="">{rel}</Link>}
               {page && <Link to={page} className="font-sans text-xs text-muted underline decoration-dotted hover:text-accent touch-target">read</Link>}
             </li>

@@ -25,7 +25,12 @@ Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/shell-features`. Ports 5356
 - A9c-12 — perf of the sign-in page: parts belong to A9c-03 (design-css), A15-01 (shared-build), gate files.
 
 ## In progress
-- Shortcuts.tsx: writing the new version.
+- Written (not yet built or checked in a browser): `Shortcuts.tsx` (A9b-07, A4a-06, A4a-18, A4a-20, A4a-25, A4a-29),
+  new `pageKeys.ts`, `title.ts` (O-02, A9b-08), `RouteError.tsx` (A9a-17, A9a-18), `TimeLens.tsx` (A3a-02, A3a-07,
+  A3a-09, A3a-10, A3a-11, A3a-22, A3a-33, A9d-17, A13-16).
+- Foreign file edited: `src/features/reader/VersePage.tsx` (page keys listed for "?"; 2 small edits).
+- Now: page keys in Chapter, LecturePage, LetterPage, DayPage, Prose, SearchPage, SemPage; the switch in DisplayMenu;
+  then type check, build, browser probes, marks.
 
 ## Left
 - All 22 findings.

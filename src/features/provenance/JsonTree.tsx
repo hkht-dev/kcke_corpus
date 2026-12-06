@@ -15,13 +15,13 @@ function Scalar({ v }: { v: unknown }) {
     if (s.length <= LONG || all) {
       return (
         <span className="text-chart-6">{s}
-          {s.length > LONG && <button type="button" onClick={() => setAll(false)} className="ml-2 rounded border border-line px-1.5 font-sans text-[11px] text-muted hover:text-accent max-sm:text-xs">collapse</button>}
+          {s.length > LONG && <button type="button" onClick={() => setAll(false)} className="ml-2 rounded border border-line px-1.5 font-sans text-[11px] text-muted hover:text-accent max-sm:my-0.5 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:px-3 max-sm:text-xs">collapse</button>}
         </span>
       );
     }
     return (
       <span className="text-chart-6">{s.slice(0, LONG)}<span className="text-faint">…</span>
-        <button type="button" onClick={() => setAll(true)} className="ml-2 rounded border border-line px-1.5 font-sans text-[11px] text-muted hover:text-accent max-sm:text-xs">
+        <button type="button" onClick={() => setAll(true)} className="ml-2 rounded border border-line px-1.5 font-sans text-[11px] text-muted hover:text-accent max-sm:my-0.5 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:px-3 max-sm:text-xs">
           show all {s.length.toLocaleString("en-US")} chars
         </button>
       </span>
@@ -46,7 +46,7 @@ const Node = memo(function Node({ k, v, level, depth, comma }: { k?: string; v: 
 
   return (
     <div>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="group flex w-full items-start rounded text-left hover:bg-raised/60">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="group flex w-full items-start rounded text-left hover:bg-raised/60 max-sm:min-h-11 max-sm:py-2.5">
         <ChevronRight className={cn("mt-1 size-4 shrink-0 text-faint transition-transform group-hover:text-accent", open && "rotate-90")} />
         <span className="ml-1 min-w-0 break-words">
           {key}<span className="text-faint">{l}</span>
@@ -62,7 +62,7 @@ const Node = memo(function Node({ k, v, level, depth, comma }: { k?: string; v: 
                 : <Node key={item as string} k={item as string} v={(v as Record<string, unknown>)[item as string]} level={level + 1} depth={depth} comma={i < size - 1} />
             ))}
             {size > limit && (
-              <button type="button" onClick={() => setLimit(limit + PAGE * 5)} className="my-1 ml-5 rounded-full border border-line px-3 py-0.5 font-sans text-xs text-muted hover:border-accent/60 hover:text-accent">
+              <button type="button" onClick={() => setLimit(limit + PAGE * 5)} className="my-1 ml-5 rounded-full border border-line px-3 py-0.5 font-sans text-xs text-muted hover:border-accent/60 hover:text-accent max-sm:min-h-11">
                 Show more — {(size - limit).toLocaleString("en-US")} of {size.toLocaleString("en-US")} remaining
               </button>
             )}
@@ -77,6 +77,8 @@ const Node = memo(function Node({ k, v, level, depth, comma }: { k?: string; v: 
 /**
  * Lightweight collapsible JSON viewer. Nothing below a collapsed node is rendered, big arrays/objects are paged and
  * long strings are clipped, so even the ~1 MB lecture files open instantly. Change `depth` (with a new `key`) to re-expand.
+ * On phones every row and button is itself 44 px high (R12): .touch-target cannot be used here, the tree scrolls
+ * sideways and would cut its area off.
  */
 export function JsonTree({ value, depth = 1, className }: { value: unknown; depth?: number; className?: string }) {
   return (

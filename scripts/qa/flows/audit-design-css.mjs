@@ -1,0 +1,183 @@
+/* Audit build, package design-css — the global styles (src/index.css): where a new page starts, where Back and an
+ * in-app link to an anchor land. The suite runs with "reduce motion" on; these flows switch it off again, because the
+ * faults showed only with the default setting (the window's scroll-behavior was smooth, so the router's own scrolls were
+ * animated and lost against the long lists). Ids come from the index (t.need), never from this file. */
+import { FlowError, SkipFlow, heading, sleep, until } from "./lib.mjs";
+
+const CSS = "src/index.css", LAYOUT = "src/components/Layout.tsx";
+
+/** The default motion setting of a reader who has not asked for less motion. */
+const defaultMotion = (page) => page.emulateMedia({ reducedMotion: "no-preference" });
+const scrollY = (page) => page.evaluate(() => Math.round(window.scrollY));
+/** Scroll the window at once (not animated) and give a long list time to draw. */
+async function scrollWindow(page, y) {
+  await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), y);
+  await sleep(500);
+  return scrollY(page);
+}
+/** Window offsets sampled every frame from now until `stop()`; each sample also says whether `drawn` holds. */
+async function sampleFrames(page, drawn) {
+  await page.evaluate((drawn) => {
+    const test = new Function(`return (${drawn})`);
+    window.__frames = []; window.__sampling = true;
+    const tick = () => { window.__frames.push([Math.round(window.scrollY), !!test()]); if (window.__sampling) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }, drawn);
+  return async () => page.evaluate(() => { window.__sampling = false; return window.__frames; });
+}
+/** The new page must stay at its top for a while (a list that measures its rows must not carry it down). */
+async function staysAtTop(t, what, file = CSS) {
+  const ys = [];
+  for (let i = 0; i < 12; i++) { ys.push(await scrollY(t.page)); await sleep(120); }
+  const top = await t.page.evaluate(() => { const h = document.querySelector("main h1"); return h ? Math.round(h.getBoundingClientRect().top) : null; });
+  t.expect(ys.every((y) => y === 0), `${what}: the window at the top (scrollY 0) during 1.5 s`, ys.join(" "), file);
+  t.expect(top != null && top >= 0 && top < 400, `${what}: the page title on screen`, top, file);
+}
+
+export default [
+  {
+    id: "11.3-new-page-top", rows: ["11.3"], title: "A new page starts at its top when the reader comes from far down a long chapter (Talks from the tab bar or the menu; Letters from the footer)",
+    async run(t) {
+      const { page } = t; const c = t.need("chapter");
+      await defaultMotion(page);
+      await t.go(`/read/${c.book}/${c.key}`, { wait: "main h1" });
+      await page.locator(`#v-${c.verses[Math.floor(c.verses.length / 2)]}`).waitFor({ state: "attached" });
+      t.step("scroll 4,000 px down the chapter");
+      const from = await scrollWindow(page, 4000);
+      if (from < 3000) throw new SkipFlow(`the chapter ${c.key} is too short to scroll 4,000 px (${from})`);
+      if (t.mobile) {
+        t.step("tap Talks in the tab bar");
+        await page.locator('nav[data-shell="tabbar"] a[href="/lectures"]').click();
+      } else {
+        t.step("header menu Listen & Letters → Talks");
+        await page.locator("header").getByRole("button", { name: /Listen/ }).first().click();
+        await page.locator('header a[href="/lectures"]').first().click();
+      }
+      await heading(page, /^Talks$/, "the Talks page");
+      await staysAtTop(t, "Talks");
+      t.step("scroll to the foot of the Talks page, footer link Letters");
+      const H = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+      await scrollWindow(page, H);
+      const link = page.locator('footer a[href="/letters"]').first();
+      if (!(await link.isVisible())) throw new SkipFlow("the footer shows no Letters link on this screen");
+      await link.click();
+      await heading(page, /^Letters$/, "the Letters page");
+      await staysAtTop(t, "Letters");
+    },
+  },
+  {
+    id: "11.3-verse-from-chapter", rows: ["11.3", "1.4"], title: "From a verse deep in a chapter to the verse page: the verse page is never drawn scrolled down (no glide from the old offset)",
+    async run(t) {
+      const { page } = t; const c = t.need("chapter");
+      const id = c.verses[Math.floor(c.verses.length * 0.6)];
+      await defaultMotion(page);
+      await t.go(`/read/${c.book}/${c.key}`, { wait: "main h1" });
+      const row = page.locator(`#v-${id}`);
+      await row.waitFor({ state: "attached" });
+      t.step(`scroll to ${id} in the chapter`);
+      await row.evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
+      await sleep(500);
+      const from = await scrollY(page);
+      if (from < 1500) throw new SkipFlow(`${id} is only ${from} px down the chapter`);
+      const stop = await sampleFrames(page, `!document.getElementById(${JSON.stringify(`v-${id}`)}) && !!document.querySelector("main h1")`);
+      t.step(`open the verse page from its label (${from} px down)`);
+      await page.locator(`#v-${id} a[href="/verse/${id}"]`).first().click();
+      await page.waitForURL(`**/verse/${id}`);
+      await page.locator("main article").first().waitFor({ timeout: 20_000 });
+      await sleep(800);
+      const frames = (await stop()).filter(([, drawn]) => drawn);
+      const bad = frames.filter(([y]) => y !== 0);
+      t.metric("frames", frames.length);
+      t.expect(frames.length > 0 && bad.length === 0, "every frame of the verse page drawn at the top (scrollY 0)", `${bad.length} of ${frames.length} frames scrolled down (first: ${bad[0]?.[0]})`, CSS);
+    },
+  },
+  {
+    id: "1.4-read-in-chapter-lands", rows: ["1.4"], title: "'Read in chapter' opens the chapter with the verse at the top of the reading area, as its address does when typed",
+    async run(t) {
+      const { page } = t; const c = t.need("chapter");
+      await defaultMotion(page);
+      for (const id of [t.need("verse").id, c.verses[Math.floor(c.verses.length * 0.75)]]) {
+        await t.go(`/verse/${id}`, { wait: "main article" });
+        t.step(`${id}: Read in chapter`);
+        const link = page.locator("main a", { hasText: /^\s*Read in chapter\s*$/ }).first();
+        await link.scrollIntoViewIfNeeded();
+        await link.click();
+        await page.waitForURL(new RegExp(`/read/.+#v-${id}$`));
+        const sel = `#v-${id}`;
+        await page.locator(sel).waitFor({ state: "attached" });
+        let got = null;
+        try {
+          await until(async () => {
+            got = await page.evaluate((s) => { const el = document.querySelector(s); if (!el) return null; return { top: Math.round(el.getBoundingClientRect().top), want: Math.round(parseFloat(getComputedStyle(el).scrollMarginTop) || 0) }; }, sel);
+            return got && Math.abs(got.top - got.want) <= 12;
+          }, `${id} at the top of the reading area`, { timeout: 6000 });
+          await sleep(600);
+          got = await page.evaluate((s) => { const el = document.querySelector(s); return { top: Math.round(el.getBoundingClientRect().top), want: Math.round(parseFloat(getComputedStyle(el).scrollMarginTop) || 0) }; }, sel);
+        } catch { /* reported below */ }
+        t.expect(got && Math.abs(got.top - got.want) <= 12, `${id} ${got?.want ?? "?"} px below the window top (±12), and staying there`, got ? `${got.top} px` : "not on the page", CSS);
+      }
+    },
+  },
+  {
+    id: "11.5-back-to-list-place", rows: ["11.5"], title: "Back from a talk opened far down the Talks list returns to that place in the list, not near the top",
+    async run(t) {
+      const { page } = t;
+      await defaultMotion(page);
+      await t.go("/lectures", { wait: "main h1" });
+      await page.locator('main a[href^="/lectures/"]').first().waitFor();
+      const H = await page.evaluate(() => document.documentElement.scrollHeight);
+      if (H < 100_000) throw new SkipFlow(`the Talks list is only ${H} px long`);
+      t.step("scroll 60,000 px down the list");
+      await scrollWindow(page, 60_000);
+      await sleep(600);
+      const left = await page.evaluate(() => {
+        const a = [...document.querySelectorAll('main a[href^="/lectures/"]')].find((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.top > 200 && r.top < innerHeight - 200 && !x.closest(".sticky"); });
+        if (!a) return null; a.setAttribute("data-flow-pick", "1");
+        return { y: Math.round(scrollY), href: a.getAttribute("href"), top: Math.round(a.getBoundingClientRect().top) };
+      });
+      if (!left) throw new FlowError("no talk on screen 60,000 px down the list");
+      t.step(`open ${left.href}`);
+      await page.locator('a[data-flow-pick="1"]').click();
+      await page.waitForURL(`**${left.href}`);
+      await page.locator("main h1").first().waitFor();
+      await sleep(1500);
+      t.step("Back");
+      await page.goBack();
+      await page.waitForURL("**/lectures");
+      await sleep(2500);
+      const back = await page.evaluate((href) => {
+        const a = [...document.querySelectorAll(`main a[href="${href}"]`)].find((x) => !x.closest(".sticky"));
+        return { y: Math.round(scrollY), top: a ? Math.round(a.getBoundingClientRect().top) : null, vh: innerHeight };
+      }, left.href);
+      t.metric("rowShift", back.top == null ? "gone" : back.top - left.top);
+      t.expect(Math.abs(back.y - left.y) < back.vh, `the window within one screen of ${left.y} px`, `${back.y} px`, LAYOUT);
+      if (back.top == null || back.top < 0 || back.top > back.vh) t.warn(`the talk left (${left.href}) is ${back.top == null ? "not drawn" : `at ${back.top} px, off screen`} after Back (it was at ${left.top} px)`);
+    },
+  },
+  {
+    id: "11.5-verse-to-talk-segment", rows: ["11.5"], title: "From a verse's list of talks to a talk segment: the footer is never on screen while the talk loads, then the segment is at the top",
+    async run(t) {
+      const { page } = t; const v = t.need("verse");
+      await defaultMotion(page);
+      await t.go(`/verse/${v.id}`, { wait: "main article" });
+      const chip = page.locator('main a[href^="/lectures/"][href*="#S"]').first();
+      await chip.waitFor({ state: "attached", timeout: 20_000 });
+      await chip.scrollIntoViewIfNeeded();
+      await sleep(400);
+      const href = await chip.getAttribute("href");
+      const from = await scrollY(page);
+      const seg = href.split("#")[1];
+      const stop = await sampleFrames(page, `location.pathname.startsWith("/lectures/") && !document.getElementById(${JSON.stringify(seg)}) && (() => { const f = document.querySelector('footer[data-shell="footer"]'); if (!f) return false; const r = f.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; })()`);
+      t.step(`open ${href} (${from} px down the verse page)`);
+      await chip.click();
+      await page.waitForURL(`**${href.split("#")[0]}*`);
+      await page.locator(`#${seg}`).waitFor({ state: "attached", timeout: 20_000 });
+      await sleep(1500);
+      const inFooter = (await stop()).filter(([, f]) => f).length;
+      t.expect(inFooter === 0, "no frame with the footer on screen while the talk loads", `${inFooter} frames`, CSS);
+      const top = await page.evaluate((s) => Math.round(document.getElementById(s).getBoundingClientRect().top), seg);
+      const vh = await page.evaluate(() => innerHeight);
+      t.expect(top >= 0 && top <= vh / 2, `${seg} in the upper half of the screen`, `${top} px`, "src/features/lectures/LecturePage.tsx");
+    },
+  },
+];

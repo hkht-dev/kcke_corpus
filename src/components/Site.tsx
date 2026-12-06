@@ -10,7 +10,10 @@
  * the whole path on every page: a page that needs the rest of its own path reads it from the address (useLocation),
  * as the source browser (/source/…) does.
  */
-import { Outlet, useRoutes, type RouteObject } from "react-router-dom";
+import { Navigate, Outlet, useRoutes, type RouteObject } from "react-router-dom";
+import { to } from "@/lib/refs";
+import { kgTo } from "@/lib/kg";
+import { songTo } from "@/features/songs/lib";
 // the few IAST letters the bundled serif faces lack: comes with the site, not the sign-in page (see the file)
 import "./fonts/iast.css";
 import { Layout } from "./Layout";
@@ -40,12 +43,28 @@ function PageBoundary() {
   return <RouteBoundary><Outlet /></RouteBoundary>;
 }
 
+/**
+ * A shortened address leads one level up, the way the breadcrumbs do, instead of to the not-found page: addresses are
+ * this library's citations, and people trim and retype them. Only parents that have no page of their own are listed;
+ * a feature may answer its own (the pipeline does: /stage4 → /pipeline, /stage4/v → /pipeline/verses). A listed path
+ * never shadows a page: a route with a fixed segment ranks above one with a parameter (/songs/books before /songs/:id).
+ */
+const PARENTS: [path: string, target: string][] = [
+  ["/day", to.today()],
+  ["/verse", to.library()], ["/compare", to.library()],
+  ["/songs/books", songTo.library("books")], ["/songs/authors", songTo.library("authors")], ["/songs/moods", to.songs()],
+  ["/constellation/:kind", to.constellation()],
+  ["/knowledge/concept", kgTo.atlas()], ["/knowledge/domain", kgTo.hub()], ["/knowledge/unit", kgTo.hub()], ["/knowledge/unit/:kind", kgTo.hub()],
+  ["/embed/:kind", to.embed()],
+];
+const upOneLevel: RouteObject[] = PARENTS.map(([path, target]) => ({ path, element: <Navigate to={target} replace /> }));
+
 const pages: RouteObject[] = [
   // embed frames: no header or footer
   ...embedBare.map((r) => ({ ...r, element: <RouteBoundary standalone>{r.element}</RouteBoundary> })),
   {
     element: <RouteBoundary standalone><Layout /></RouteBoundary>,
-    children: [{ element: <PageBoundary />, children: [...home, ...reader, ...lectures, ...letters, ...timeplace, ...explore, ...language, ...search, ...provenance, ...me, ...journeys, ...network, ...highlights, ...embed, ...kg, ...songs, ...pipeline, ...sem, { path: "*", element: <NotFound /> }] }],
+    children: [{ element: <PageBoundary />, children: [...home, ...reader, ...lectures, ...letters, ...timeplace, ...explore, ...language, ...search, ...provenance, ...me, ...journeys, ...network, ...highlights, ...embed, ...kg, ...songs, ...pipeline, ...sem, ...upOneLevel, { path: "*", element: <NotFound /> }] }],
   },
 ];
 

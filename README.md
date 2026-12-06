@@ -37,13 +37,10 @@ built and how it was checked; `docs/STATUS_REPORT.md` says what is done, what is
 npm install
 ```
 
-```bash
-npm run dev
-```
-
 Without a sign-in backend configured (no `VITE_SUPABASE_URL`), the lock is open: that is intended for development.
 
-To test a production build without copying the data into it:
+Test a production build, without copying the data into it (the way every session on the shared machine works —
+`vite dev` watchers hit the machine's file limits there, HANDOFF.md §9):
 
 ```bash
 BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build --outDir /tmp/vani-dist --emptyOutDir
@@ -57,15 +54,20 @@ node scripts/qa/serve.mjs --dist /tmp/vani-dist --port 4780
 node scripts/qa/smoke.mjs --base http://127.0.0.1:4780
 ```
 
+On your own computer only, the development server: `npm run dev` (Vite, port 8080).
+
 ## Refresh the data
 
 ```bash
-npm run sync
+SOURCE_DIR=../kkce-kg-poc LOCK_DIR=<the lock folder of savepoint.sh> bash scripts/ops/sync_source.sh
 ```
 
-The sync copies stage 3 and stage 4 unchanged (it refuses unknown files, mass deletions and an older source), records
-what was added or changed, and the generators rebuild what became stale (`npm run index:status` shows which).
-Details: `docs/DATA_PIPELINE.md`.
+This is the one way new source content comes in (CLAUDE.md rule 1). It fast-forwards your clone of the source (never
+pushes to it), then, under the repository lock of `scripts/ops/savepoint.sh`, mirrors stage 3 and stage 4 unchanged
+(the mirror tool refuses unknown files, mass deletions and an older source), records what was added or changed,
+rebuilds what became stale (`npm run index:status` shows which), validates the knowledge digest and verifies both
+mirrors byte for byte. `npm run sync` (`scripts/sync_corpus.sh`) is the lower-level tool it wraps — no lock, no
+validation, no mirror check; the scheduled workflow calls it. Details: `docs/DATA_PIPELINE.md`.
 
 ## Publish
 
@@ -84,5 +86,8 @@ procedure) and `docs/LOVABLE_DEPLOY.md` (how the pieces fit).
 | `docs/DATA_PIPELINE.md` · `docs/INDEX_NOTES.md` | syncing the mirrors · what the indexes contain |
 | `docs/STAGE4_LINKS.md` · `docs/KG_PIPELINE.md` | stage 3 ↔ stage 4 links and coverage · the knowledge digest |
 | `docs/SEARCH_NOTES.md` · `docs/SEO.md` | search · link previews and search engines (only for an open build) |
+| `docs/SEM_NOTES.md` | search by meaning: the data, its generator and how to rebuild it |
+| `docs/BUILD_BRIEF.md` · `docs/DESIGN_RULES.md` · `docs/reviews/2026-12-05-design-review.md` | how builders work · the binding design rules · the design review they come from |
+| `docs/AUDIT_PROMPT.md` · `docs/audit/` | the prompt for an independent end-to-end review · the review of 6 Dec and the work on its findings |
 
 Texts © The Bhaktivedanta Book Trust International, Inc.

@@ -21,3 +21,13 @@ device records; the document should say the same.
    and "The site's own code has no advertising or analytics trackers." Please align the document's statement (and
    "can be read only by you": other readers and the atlas's administrators cannot read it; the database itself is run
    by the hosting service — A7b-32).
+
+---
+
+**Answer from docs-guides, 6 Dec 2026.** Done in `docs/LOVABLE_SUPABASE.md` §9 (recorded as `docs-guides-x3`, fixed):
+the four keys are rows of the table ("*not uploaded*"), the `vani-time` row says the last 150 pages, a note under the
+table names `DEVICE_TRACES` (export, delete, change of account), and the suggested statement now matches "Your data,
+plainly": the site's own code has no trackers, the hosting's visitor-statistics script is on every page and what it
+reports, other readers and administrators cannot read the copy while the database is run by the hosting service, and
+what **Delete my data** leaves (look of the site, books saved for offline). Checked against store.ts, MePage.tsx,
+mydata.ts and sync.ts.

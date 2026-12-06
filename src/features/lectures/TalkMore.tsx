@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { useReducedMotion } from "framer-motion";
 import { ArrowDown, CalendarDays, FileAudio, MapPin, Search } from "lucide-react";
 import { Sheet, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
@@ -27,7 +26,6 @@ export function TalkMoreSheet({ open, onClose, id, twinId, title, hasQuestions, 
   d: string | null; dateLabel: string; dateHref: string | null; loc: string | null; place: string | null; cat: string;
   recording: string | null; blocks: TalkBlock[]; onFind: () => void;
 }) {
-  const reduce = useReducedMotion();
   // opening the sheet is reason enough to read the questions: their number stands beside their entry
   const qs = useTalkQuestions([id, twinId], open && hasQuestions);
   // which blocks are on the page now (a panel with nothing to show takes no room and is left out)
@@ -116,7 +114,6 @@ export function TalkMoreSheet({ open, onClose, id, twinId, title, hasQuestions, 
         )}
 
         <ConstellationLink kind="talk" id={id} className="px-0" />
-        {reduce ? null : null}
       </div>
     </Sheet>
   );

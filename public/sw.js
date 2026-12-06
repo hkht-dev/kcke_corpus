@@ -6,7 +6,7 @@
  *                          through this worker: on install, the code the shell names (entry script, style sheet,
  *                          preloaded modules); and the code a page reports it loaded before this worker controlled it
  *                          (message "vani-keep-code"), so the app also starts offline after a single visit
- *   /index/**              stale-while-revalidate
+ *   /index/**              stale-while-revalidate, capped at INDEX_MAX entries (least recently used out)
  *   /corpus/stage3/**      stale-while-revalidate into a runtime cache capped at CORPUS_MAX entries (least recently
  *                          used out); /corpus/stage4/** and /kg/** the same, each with its own cap
  *   /pagefind/**           files named by their content: cache-first; the others stale-while-revalidate; capped
@@ -40,6 +40,7 @@ const KG = "vani-kg-v1";
 const STAGE4 = "vani-stage4-v1";
 const SEARCH = "vani-search-v1";
 const KEEP = [SHELL, ASSETS, INDEX, CORPUS, KG, STAGE4, SEARCH];
+const INDEX_MAX = 400; // the index is about 100 MB in 4,400 files (19 KB on average); a reader uses a few per page
 const CORPUS_MAX = 300;
 const KG_MAX = 400;
 const STAGE4_MAX = 50; // the stage 4 files are large (about 120 KB each)
@@ -206,7 +207,7 @@ self.addEventListener("fetch", (event) => {
 
   if (path.startsWith("/corpus/stage3/")) { event.respondWith(staleWhileRevalidate(event, request, CORPUS, CORPUS_MAX)); return; }
   if (path.startsWith("/corpus/stage4/")) { event.respondWith(staleWhileRevalidate(event, request, STAGE4, STAGE4_MAX)); return; }
-  if (path.startsWith("/index/")) { event.respondWith(staleWhileRevalidate(event, request, INDEX)); return; }
+  if (path.startsWith("/index/")) { event.respondWith(staleWhileRevalidate(event, request, INDEX, INDEX_MAX)); return; }
   if (path.startsWith("/kg/")) { event.respondWith(staleWhileRevalidate(event, request, KG, KG_MAX)); return; }
   if (path.startsWith("/pagefind/")) {
     event.respondWith(HASHED_SEARCH.test(path) ? keptFirst(event, request, SEARCH, SEARCH_MAX) : staleWhileRevalidate(event, request, SEARCH, SEARCH_MAX));

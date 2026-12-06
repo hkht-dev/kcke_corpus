@@ -5,9 +5,9 @@ RELEASING.md, UPSTREAM_REPORT.md) where they say something untrue or stale. Each
 or the data, never against another document.
 Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/docs-guides`.
 
-## State — 06:22 UTC
+## State — 06:45 UTC
 
-- In progress: A6b-01 — docs/STAGE4_LINKS.md figures against public/index/stage4/summary.json.
+- In progress: the read-through of the first-read guides against the code (docs-guides-x4 …).
 
 ## Done
 
@@ -23,7 +23,21 @@ Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/docs-guides`.
 - A10d-19 partly — docs/DATA_PIPELINE.md (sync_source.sh, sem builder, kg ← stage 3, record formats, counts);
   README.md → request `requests/docs-records--docs-guides--A10d-19.md`.
 
+- A6b-01 fixed — docs/STAGE4_LINKS.md: every figure recomputed from public/index/stage4/summary.json (21:10:23Z,
+  4dae31fe7d87), note under "Numbers" on where they come from; request `requests/pipeline--docs-guides--A6b-01.md`
+  (optional generated block, not blocking).
+- docs-guides-x3 fixed — docs/LOVABLE_SUPABASE.md §9 (answer to `requests/docs-guides--me-page--A7b-27.md`): the four
+  device-only keys, `vani-time` keeps 150 pages, DEVICE_TRACES note; the suggested privacy statement matches /me
+  (hosting's statistics script, "the site's own code has no trackers", who can read the copy).
+- A8b-08 needs-owner — draft `docs/LETTERS_AND_PEOPLE.md` (facts checked, six points to decide, how to build it
+  without touching the mirrors); request `requests/docs-records--docs-guides--A8b-08.md` (open decision 12, §10 row,
+  tracker).
+- A6b-16 partly — the list is upstream's (`docs/UPSTREAM_REPORT.md`, `scripts/overrides/source_errata.json`, 45 of
+  the 46 verses; CC_MADHYA_06_261 probably as printed); left: the page note (upstream's requests to index-a and
+  reader-verse) and the owner sending the report. Answer in `requests/docs-guides--upstream--A6b-16.md`.
+
 ## Left
 
-A6b-01, A8b-08, A6b-16; then the first-read guides against the code (docs-guides-x3 …): LOVABLE_DEPLOY.md (counts,
-og/ skip, per-page heads), BUILD_BRIEF.md, INDEX_NOTES.md, KG_PIPELINE.md, SEARCH_NOTES.md.
+The first-read guides against the code (docs-guides-x4 …): LOVABLE_DEPLOY.md (size, counts, og/ skip, fallback
+branch, client file, per-page heads), BUILD_BRIEF.md, INDEX_NOTES.md, SEARCH_NOTES.md (KG_PIPELINE.md is generated —
+index-a's A10c-15).

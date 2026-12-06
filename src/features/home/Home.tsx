@@ -19,6 +19,7 @@ import { KgNotice } from "@/features/kg/KgNotice";
 import { headingOnly } from "@/features/reader/proseText";
 import { GROUPS as JOURNEY_GROUPS } from "@/features/journeys/parts";
 import { CorpusPulseEmbed, OnThisDayEmbed, PipelineTeaserEmbed, SongsTeaserEmbed } from "./embeds";
+import { ShortcutKey } from "@/components/shell/keys";
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -118,7 +119,7 @@ function Hero({ manifest, quick, failed, onRetry }: { manifest: T.Manifest | und
             className="group flex w-full items-center gap-3 rounded-2xl border border-line bg-surface/90 px-4 py-4 text-left shadow-[0_18px_60px_-28px_var(--accent)] backdrop-blur transition hover:border-accent/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-5 sm:py-5">
             <Search className="size-5 shrink-0 text-accent" />
             <span className="min-w-0 flex-1 truncate text-base text-faint sm:text-lg">Search, or jump to “Bg. 2.13”, a place, a person…</span>
-            <kbd className="kbd hidden shrink-0 sm:inline-flex">⌘K</kbd>
+            <ShortcutKey className="hidden shrink-0 sm:inline-flex" />
             <ArrowRight className="size-4 shrink-0 text-faint transition group-hover:translate-x-0.5 group-hover:text-accent" />
           </button>
           {quick.length > 0 && (

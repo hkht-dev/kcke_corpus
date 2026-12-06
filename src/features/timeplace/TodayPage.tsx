@@ -67,20 +67,20 @@ function YearCalendar({ md, real, counts, narrow, inLens }: { md: string; real: 
   };
   const top = useMemo(() => [...counts].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0]))[0], [counts]);
   if (!counts.size) return null;
-  const words = (k: string) => { const c = counts.get(k); return c ? `${nf(c.n)} ${c.n === 1 ? "talk or letter" : "talks and letters"} in ${c.years} ${c.years === 1 ? "year" : "years"}` : "nothing dated"; };
+  const words = (k: string) => { const c = counts.get(k); return c ? `${nf(c.n)} ${c.n === 1 ? "record" : "records"} in ${c.years} ${c.years === 1 ? "year" : "years"}` : "nothing dated"; };      // talks, recordings without a transcript and letters together: records
   return (
     <section aria-label="The whole year" className="mt-12">
       <h2 className="h-section mb-1">The whole year</h2>
       <p className="mb-3 max-w-3xl text-sm text-muted">
-        Talks and letters dated to each day of the year, {inLens ? "inside the time lens" : "all years together"}{top ? ` — the most on ${mdLabel(top[0])} (${words(top[0])})` : ""}.{" "}
+        Talks, recordings and letters dated to each day of the year, {inLens ? "inside the time lens" : "all years together"}{top ? ` — the most on ${mdLabel(top[0])} (${words(top[0])})` : ""}.{" "}
         {narrow ? "The month and day fields at the top of this page open another day." : "Choose a day to open it; with the keyboard, the arrow keys move through the days."}
       </p>
       <div className="card max-w-3xl p-3 sm:p-4">
         <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-          <span>Talks and letters per day</span>
+          <span>Records per day</span>
           {STEPS.map(([a, b]) => <span key={a} className="inline-flex items-center gap-1.5"><span aria-hidden className="size-3 rounded-[3px]" style={{ background: stepFill(a) }} />{b === Infinity ? `${a} and more` : `${a}–${b}`}</span>)}
         </div>
-        <div ref={ref} onKeyDown={onKey} role={narrow ? "img" : "group"} aria-label={narrow ? `Talks and letters on each of the 366 days of the year${top ? `; the most on ${mdLabel(top[0])}: ${words(top[0])}` : ""}` : "The days of the year"} className="grid gap-y-px sm:gap-y-0.5">
+        <div ref={ref} onKeyDown={onKey} role={narrow ? "img" : "group"} aria-label={narrow ? `Records on each of the 366 days of the year${top ? `; the most on ${mdLabel(top[0])}: ${words(top[0])}` : ""}` : "The days of the year"} className="grid gap-y-px sm:gap-y-0.5">
           {MONTHS.map((name, mi) => (
             <div key={name} className="grid grid-cols-[2rem_repeat(31,minmax(0,1fr))] items-center gap-x-px sm:gap-x-0.5">
               <span aria-hidden={narrow || undefined} className="text-[11px] text-muted max-sm:text-xs">{name.slice(0, 3)}</span>

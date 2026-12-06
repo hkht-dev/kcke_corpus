@@ -36,14 +36,24 @@ check.cjs, check_manifest.cjs, check_books.cjs, measure.cjs, targets.cjs, cls.cj
 - Dictionary: the word cloud is drawn only once the list above it is there (it was pushed down by 0.03 CLS at 1360).
 - /slokas passes `counting` while the manifest is on its way (ready for manifest.slokaLetters).
 
-## In progress
-- Re-measuring layout shifts after the two changes above; updating scripts/qa/flows/audit-language.mjs so that
-  5.1-word-figures follows the new counts (uses) when index-a's data lands.
+- scripts/qa/flows/audit-language.mjs: 5.1-word-figures follows `u`/`mn`/`b` when present; new flow 5.1-word-all
+  (skips while no entry has `f`). Both pass on index-a's sample output (flow runner copy in w5/language/fakeroot,
+  whose public/index links dict/ and manifest.json to out5b) and on today's data, desktop and phone.
+- Marked: language-x1 (phone targets, 1st builder's work verified), language-x2 (layout shifts), language-x3 (page
+  side of A1b-03). Note to index-a: requests/index-a--language--A1b-03.md.
+- Flow 5.3-forgiving failed once at /search?q=krsna (search page, not mine): the search answered after 24 s with the
+  machine at load 66 on 4 cores; the flow waits 20 s. To be re-run when the load is lower.
 
-## Left
-- Demanding-reader tour of the word pages (keyboard only, 375 px, three themes, every diacritic) → language-x1 …
-- Mark language-x ids: phone targets of the first builder (word page book rows, verse chips, foot links; sort button;
-  cloud words; /slokas book chips) and the layout-shift work.
+## In progress
+- Demanding-reader tour of the word pages (keyboard only, 375 px, three themes, every diacritic) → language-x4 …
+  - tour.cjs: a word page for every IAST sign (ṝ ḷ ñ ṅ ḍ ṭ ṁ ḥ ṇ ś ṣ ṛ ū ī), apostrophes, spaces, comma, full stop,
+    a capital, the '#' words that begin with a quotation mark, asterisks: all open as themselves, 0 errors.
+  - FOUND (language-x4, edited, build pending — another builder's half-written file breaks the build): typed exactly,
+    a word did not come first when another headword folds to the same letters (nṝṇām → nṛṇām first; dekhi' → dekhi;
+    Viṣṇudāsa → viṣṇudāsa) — 5,197 headwords share their key; and /dictionary/<Capitalised> (a name selected in a
+    translation) went to the most frequent fold-twin instead of the word itself for 3,621 headwords (Ābhāṣata →
+    abhāṣata). Fix: Dictionary.tsx orders the exact-key group by nearness (identical, other case, other punctuation);
+    WordPage.tsx tries the word in small letters before the fold-twins and reads the address as NFC.
 
 ## Requests
 - Out: `requests/index-a--language--A1b-12.md` (manifest.slokaLetters) — no answer yet; index-a's private copy

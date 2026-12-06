@@ -149,7 +149,8 @@ export default [
         t.expect(said === p.letters, `${p.name}: ${nf(p.letters)} letters in the picker, as on the person's page`, nf(said), LIST);
       }
       const p = sample[0];
-      t.step(`choose ${p.name}`);
+      t.step(`type “${p.name}” again and choose it`);
+      await page.locator('main input[aria-label="Find a recipient"]').fill(p.name);
       await box.locator('[role="option"]').filter({ hasText: p.name }).first().click();
       await page.waitForURL(new RegExp(`[?&]to=${p.slug}(&|$)`));
       const shown = await until(async () => { const n = await page.evaluate(() => { for (const el of document.querySelectorAll("main [aria-live]")) { const m = /^\s*([\d,]+)\s+letters?\b/i.exec(el.textContent ?? ""); if (m) return Number(m[1].replace(/,/g, "")); } return null; }); return n === p.letters ? n : null; }, `${nf(p.letters)} letters listed for ${p.name}`, { timeout: 10_000 });

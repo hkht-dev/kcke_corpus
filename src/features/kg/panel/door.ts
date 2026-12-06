@@ -17,7 +17,7 @@ import { useHref, useLinkClickHandler, useNavigate } from "react-router-dom";
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { getJSON } from "@/lib/data";
 import { conceptShard, kgTo, kgUrl, type ConceptShard } from "@/lib/kg";
-import type { HasPage } from "./kgview";
+import { is404, type HasPage } from "./kgview";
 
 export type Door = "open" | "none" | "ask";
 
@@ -49,8 +49,8 @@ export async function lookUpConcept(qc: QueryClient, id: string): Promise<boolea
     learn(id, has);
     return has;
   } catch (e) {
-    // getJSON throws "404 <address>" when there is no such shard file at all: then there is no record either
-    if (e instanceof Error && /^404\b/.test(e.message)) { learn(id, false); return false; }
+    // no such shard file at all: then there is no record either
+    if (is404(e)) { learn(id, false); return false; }
     return null;
   }
 }

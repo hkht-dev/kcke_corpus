@@ -11,7 +11,7 @@
 # the save is committed (or there was nothing to commit) AND pushed; 1 when the commit or every push attempt failed.
 set -uo pipefail
 C="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$C" || exit 1
-L="${LOCK_DIR:-${TMPDIR:-/tmp}}"
+L="${LOCK_DIR:-${TMPDIR:-/tmp}}"; mkdir -p "$L" || exit 1
 MSG="${1:-wip: work in progress}"
 BRANCH=$(git rev-parse --abbrev-ref HEAD)
 [ "$BRANCH" != HEAD ] || { echo "detached HEAD — check out the working branch first"; exit 1; }
@@ -32,9 +32,10 @@ BRANCH=$(git rev-parse --abbrev-ref HEAD)
     # "Type-check: clean | N errors" when the shared type check (scripts/ops/tsc_loop.sh, same LOCK_DIR) covers the
     # tree as saved — no .ts/.tsx file changed after that check started — so that the commits that can be released
     # again are named in the history: git log --format='%h %(trailers:key=Type-check,valueonly)'
-    TC=""
-    if [ -s "$L/tsc-latest.txt" ] && [ -e "$L/tsc-stamp" ] && [ -z "$(find src lovable/overlay/src -newer "$L/tsc-stamp" \( -name '*.ts' -o -name '*.tsx' \) -print -quit 2>/dev/null)" ]; then
-      TC=$(head -n 1 "$L/tsc-latest.txt" | sed -nE 's/^# type check of the whole tree, started ([0-9:]+ UTC), took [0-9]+ s: ([0-9]+) errors \(exit ([0-9]+)\)$/\2 \3 \1/p')
+    # (TSC_RESULT / TSC_STAMP: a result and its start stamp of another check — wait_and_release.sh passes its own)
+    TC=""; TR="${TSC_RESULT:-$L/tsc-latest.txt}"; TS="${TSC_STAMP:-$L/tsc-stamp}"
+    if [ -s "$TR" ] && [ -e "$TS" ] && [ -z "$(find src lovable/overlay/src -newer "$TS" \( -name '*.ts' -o -name '*.tsx' \) -print -quit 2>/dev/null)" ]; then
+      TC=$(head -n 1 "$TR" | sed -nE 's/^# type check of the whole tree, started ([0-9:]+ UTC), took [0-9]+ s: ([0-9]+) errors \(exit ([0-9]+)\)$/\2 \3 \1/p')
       case "$TC" in "0 0 "*) TC="clean (shared check started ${TC#0 0 })" ;; [1-9]*) TC="${TC%% *} errors (shared check started ${TC#* * })" ;; *) TC="" ;; esac
     fi
     TRAILERS="${TC:+Type-check: $TC}"

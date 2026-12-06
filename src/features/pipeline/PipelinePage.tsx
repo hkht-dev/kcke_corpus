@@ -37,9 +37,13 @@ function Headline({ s, scope }: { s: S4Summary; scope: S4Collection | null }) {
   const excluded = total(colls, (c) => c.excluded), waiting = total(colls, waitingOf);
   const s4Files = total(colls, (c) => c.stage4Files), bytes = total(colls, (c) => c.stage4Bytes);
   const [one, many] = scope ? COLL_UNIT[scope.key] : ["text", "texts"];
+  const orphans = total(colls, (c) => c.orphans);
+  const perPart = scope
+    ? (scope.parts.expected > scope.stage3Files ? `one per ${scope.part === "chunk" ? "part" : scope.part} · ` : "")
+    : "one per verse, letter, talk segment and part of a book chapter · ";
   const tiles: ReactNode[] = [
     <Stat key="files" label="Knowledge files" value={nf(s4Files)} icon={<Files />}
-      sub={s4Files ? <>{scope && scope.parts.expected > scope.stage3Files ? `one per ${scope.part} · ` : ""}{s4Bytes(bytes)} in all</> : "none extracted yet"} />,
+      sub={s4Files ? <>{perPart}{orphans ? `${nf(orphans)} belong to no text · ` : "every file belongs to a text · "}{s4Bytes(bytes)} in all</> : "none extracted yet"} />,
     <Stat key="waiting" label="Waiting" value={nf(waiting)} icon={<Hourglass />} tone={waiting ? "warn" : "success"}
       sub={waiting ? (scope ? `${waiting === 1 ? one : many} without their knowledge file yet` : perCollection(colls, waitingOf)) : `every ${one} has its file`} />,
     ...(partial > 0 ? [<Stat key="partial" label="Partly extracted" value={nf(partial)} tone="warn" sub={scope ? `some of their ${scope.partPlural} have a file` : perCollection(colls, (c) => c.partial)} />] : []),
@@ -96,7 +100,7 @@ export default function PipelinePage() {
 
   if (collection && !fixed) {
     return (
-      <Page>
+      <Page wide>
         <PageHeader crumbs={[{ label: "Extraction coverage", to: s4To.dashboard() }, { label: collection }]} title="Unknown collection" />
         <Empty icon={<Workflow />} title={collection} action={<Button to={s4To.dashboard()} variant="primary" className="max-sm:h-11">See every collection</Button>}>
           The collections are verses, lectures (talks), letters, prose (books) and songs.

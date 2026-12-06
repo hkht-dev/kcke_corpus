@@ -9,12 +9,13 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ArrowUpRight, BookOpen, ChevronDown, ChevronsDownUp, ChevronsUpDown, List, Loader2, RotateCcw } from "lucide-react";
 import { useBooks, useVerse, useVerseChapter } from "@/lib/data";
 import type { VerseStub } from "@/lib/types";
-import { BOOK_TITLES, divisionKey, divisionLabel, to, verseBook } from "@/lib/refs";
+import { BOOK_TITLES, divisionKey, divisionLabel, to, unwiki, verseBook } from "@/lib/refs";
 import { usePrefs, useUi } from "@/lib/store";
 import { ErrorState, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
 import { isWidgetTarget } from "@/features/shell/dom";
+import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
 import { arrival, markShown } from "@/features/lectures/position";
 import { btn, NavArrow, PrevNext } from "./bits";
 import { PageSkeleton, scriptOfBook, useReadingFonts, warmReadingFonts } from "./skeleton";
@@ -23,7 +24,12 @@ import { VerseLayers, type Layers } from "./VerseLayers";
 import { bareTitle, FRONT_MATTER, headingOnly } from "./proseText";
 
 const short = (label: string) => label.slice(label.lastIndexOf(".") + 1);
-const scaled = (rem: number) => `calc(${rem}rem * var(--reading-scale, 1))`;
+/** The keys the handler in ChapterView adds, for the "?" list of shortcuts ("On this page"). */
+const PAGE_KEYS: PageKey[] = [
+  { keys: ["j"], label: "Next verse" }, { keys: ["k"], label: "Previous verse" }, { keys: ["e"], label: "Open or close the current verse" },
+  { keys: ["←"], label: "Previous chapter" }, { keys: ["→"], label: "Next chapter" },
+];
+const scaled =(rem: number) => `calc(${rem}rem * var(--reading-scale, 1))`;
 
 /** The address of a chapter is /read/<its own book>/<its key>, in capitals — as a verse's address is put right
  *  (/verse/bg_2_13 → /verse/BG_2_13). Another book's code or another letter case is sent on to it. */
@@ -178,6 +184,7 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
      as on a verse page and a prose chapter (the neighbours are read from a ref brought up to date before paint) ---- */
   const turn = useRef({ prev: prev?.href, next: next?.href });
   useLayoutEffect(() => { turn.current = { prev: prev?.href, next: next?.href }; });
+  usePageKeys(PAGE_KEYS);
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e) || !verses.length) return;
@@ -233,7 +240,7 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
       />
 
       {/* sticky strip: mobile minimap + chapter tools */}
-      <div className="no-print sticky top-14 z-20 -mx-4 mb-2 border-b border-line bg-bg/90 px-4 py-1 backdrop-blur sm:-mx-6 sm:px-6 sm:py-2">
+      <div className="no-print sticky top-[var(--header-h,3.5rem)] z-20 -mx-4 mb-2 border-b border-line bg-bg/90 px-4 py-1 backdrop-blur sm:-mx-6 sm:px-6 sm:py-2">
         <div className="flex items-center gap-2">
           <Minimap verses={verses} active={active} scale={scale} onJump={jump} horizontal className="min-w-0 flex-1 lg:hidden" />
           <div className="hidden min-w-0 flex-1 items-baseline gap-2 lg:flex">
@@ -367,7 +374,7 @@ const VerseRow = memo(function VerseRow({ stub, open, near, active, onToggle, la
       {full ? <VerseLayers verse={q.data!} id={stub.id} layers={layers} compact /> : (
         <>
           {stub.iast && <div lang="sa-Latn" className="whitespace-pre-line text-center font-serif italic leading-[1.75] text-ink/90" style={{ fontSize: scaled(1.15) }}>{stub.iast}</div>}
-          {stub.tr && <p className="measure mx-auto mt-6 text-pretty font-serif font-semibold leading-[1.6] text-ink" style={{ fontSize: scaled(1.2) }}>{stub.tr.replace(/\*+/g, "")}</p>}
+          {stub.tr && <p className="measure mx-auto mt-6 text-pretty font-serif font-semibold leading-[1.6] text-ink" style={{ fontSize: scaled(1.2) }}>{unwiki(stub.tr).replace(/\*+/g, "")}</p>}
           {open && q.isError && <p className="measure mx-auto mt-3 text-sm text-faint">The full text of this verse could not be loaded.</p>}
         </>
       )}

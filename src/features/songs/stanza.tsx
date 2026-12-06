@@ -165,16 +165,19 @@ function CopyStanzaLink({ songId, n }: { songId: string; n: number }) {
   );
 }
 
-/** One stanza on the song page. */
-export function StanzaBlock({ s, songId, view, wfw, canon, authority, sourceUrl }: { s: Stanza; songId: string; view: SongView; wfw: boolean; canon: SongCanon | undefined; authority: VerseAuthority | undefined; sourceUrl: string | null }) {
+/** One stanza on the song page. `columns`: the page sets lyric and English side by side on wide screens (the reader
+ *  chose both and the song has both); every stanza then keeps the same two columns, so the lyric and the English
+ *  stand in the same place from stanza to stanza. One column keeps the measure of running text (R9, about 71
+ *  characters a line), centred like the verse page. */
+export function StanzaBlock({ s, songId, view, columns, wfw, canon, authority, sourceUrl }: { s: Stanza; songId: string; view: SongView; columns: boolean; wfw: boolean; canon: SongCanon | undefined; authority: VerseAuthority | undefined; sourceUrl: string | null }) {
   const src = useStanzaSource(s, canon, authority);
   const kind = src.english.kind;
   // a lyric written in English by its author is the English of the stanza: it stays in the "Translation" view
   const lyricSide = (view !== "translation" || kind === "author") && (src.lyric.length > 0 || !!src.missing);
   const englishSide = view !== "lyrics" && (kind === "own" || kind === "verse" || s.note.length > 0 || !!src.unresolved);
-  const two = view === "both" && lyricSide && englishSide;
+  const two = columns && view === "both";
   return (
-    <section id={`st${s.n}`} data-cite-label={`stanza ${s.n}`} className="scroll-mt-32 py-8 sm:py-10">
+    <section id={`st${s.n}`} data-cite-label={`stanza ${s.n}`} className={cn("scroll-mt-32 py-8 sm:py-10", two ? "max-lg:mx-auto max-lg:max-w-[41rem]" : "mx-auto max-w-[41rem]")}>
       <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">
         <a href={`#st${s.n}`} aria-label={`Stanza ${s.n} (link)`} className="grid size-9 shrink-0 place-items-center rounded-full border border-accent/40 font-display text-base tabular-nums text-accent outline-none hover:bg-accent-soft focus-visible:ring-2 focus-visible:ring-accent max-sm:size-11">{s.n}</a>
         <CopyStanzaLink songId={songId} n={s.n} />
@@ -198,7 +201,7 @@ export function StanzaBlock({ s, songId, view, wfw, canon, authority, sourceUrl 
           </div>
         )}
         {englishSide && (
-          <div className="min-w-0">
+          <div className={cn("min-w-0", two && "lg:col-start-2")}>
             {kind === "own" && (
               <div data-cite-label={`stanza ${s.n}, reference translation`}>
                 <div className="label mb-2">{englishLabel("own")}</div>

@@ -113,6 +113,8 @@ export const normPath = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p
 export const hlHref = (h: Pick<Highlight, "path" | "anchor">) => `${h.path}${h.anchor ? `#${h.anchor}` : ""}`;
 /** Pages whose text is the knowledge layer itself: whatever is highlighted there is AI-extracted. */
 export const KG_PAGE = /^\/(knowledge|stage4)(\/|$)/;
+/** AI-extracted study notes, not a passage of the source: show with <KgNotice/>, never as a quotation (rule 7). */
+export const isAiHighlight = (h: Pick<Highlight, "kind">): boolean => h.kind === "kg";
 
 /**
  * An address of a page of this site, or null. One leading slash followed by neither a slash nor a backslash (so

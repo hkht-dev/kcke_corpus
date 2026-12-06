@@ -692,7 +692,73 @@ def stage3_file(kind, uid):
     return raw
 
 
-def source_passages(kind, uid):
+_SPK_RULE = []      # [(label_kind, clean_label) of scripts/build_index.py, or None]: loaded at the first talk
+_MARKLIKE = re.compile(r"(?:^|\n)[ \t]*\**[^\s*:\n][^:\n]{0,48}:")     # a paragraph that opens with "Words:" — perhaps a speaker mark
+
+
+def index_speaker_rule():
+    """The index's reading of a transcript's speaker marks (scripts/build_index.py: label_kind, clean_label — index-b's rule,
+    which the talk pages follow): the digest names the speaker of a passage by the same rule. None when that file cannot be
+    read; then every label of the stage-3 turns counts as a speaker (build_report says so)."""
+    if not _SPK_RULE:
+        rule = None
+        try:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("_vani_build_index", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_index.py"))
+            m_ = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(m_)
+            rule = (m_.label_kind, m_.clean_label)
+        except Exception:
+            rule = None
+        _SPK_RULE.append(rule)
+    return _SPK_RULE[0]
+
+
+def is_speaker_mark(label, seg_text):
+    """Is the label of a stage-3 turn a speaker mark of the transcript? Not when it is an italic word of the talk followed by a
+    colon ("*Māyā-balena*: …", "*Tapasya*: …"), nor when the index's rule finds no speaker in it — a sentence opening ("But just
+    see", "Kṛṣṇa says"), a number ("Twenty-three"), a line of a verse: the stage-3 parser took those for speakers."""
+    if seg_text and ("*" + label + "*") in seg_text and ("**" + label) not in seg_text and re.search(
+            r"(?<!\*)\*" + re.escape(label) + r"\*\s*:", seg_text):
+        return False
+    rule = index_speaker_rule()
+    return True if rule is None else bool(rule[0](rule[1](label)))
+
+
+def text_before_turn(seg_text, turn_text, label):
+    """the words of a segment that stand before its first turn (the stage-3 turns of 4,760 segments begin after the segment
+    does): without the mark that opens the turn; "" when there are none or the turn cannot be found in the segment"""
+    h = turn_text.lstrip()[:50]
+    if len(h) < 20 or not seg_text:
+        return ""
+    pos = seg_text.find(h)
+    if pos <= 0:
+        return ""
+    pre = seg_text[:pos].rstrip()
+    lab = (label or "").strip().strip("*: ")
+    if lab:
+        i = pre.rfind(lab)
+        if i >= 0 and len(pre) - i <= len(lab) + 8:
+            pre = pre[:i]
+    pre = pre.rstrip()
+    return pre if len(pre) >= 40 else ""
+
+
+_BOLDMARK = re.compile(r"(?:^|\n[ \t]*\n)[ \t]*\*\*([^*\n]{1,60}?)[ \t]*(?::[ \t]*\*\*|\*\*[ \t]*:)[ \t]*")
+
+
+def split_at_marks(text):
+    """[(label of the bold speaker mark that opens the piece, or None, the piece)]: text cut where a paragraph opens with
+    "**Name:**" (the marks of the transcript that the stage-3 turns left out)"""
+    out, last, lab = [], 0, None
+    for m in _BOLDMARK.finditer(text):
+        out.append((lab, text[last:m.start()]))
+        lab, last = _WS.sub(" ", m.group(1)).strip(" '\"“‘"), m.end()
+    out.append((lab, text[last:]))
+    return [(l_, t_) for l_, t_ in out if len(t_.strip()) >= 2]
+
+
+def source_passages(kind, uid, st=None):
     """-> ({part: Passages}, authority code of the file, author the file names) from the stage-3 text of the unit; the part
     key is None for verses and letters, the segment number for talks, the chunk number for book chapters"""
     raw = stage3_file(kind, uid)
@@ -721,18 +787,49 @@ def source_passages(kind, uid):
         rows.append(["ps", "", S(raw.get("postscript"))])
         out[None] = Passages([r for r in rows if r[2].strip()])
     elif kind == "l":
+        # the speaker of every passage: "" Śrīla Prabhupāda · a label · "?" not recorded. A label that is no speaker mark (see
+        # is_speaker_mark) continues the speech of the passage before it, across segments, as the transcript's own rule has it;
+        # the words before a segment's first turn are his only where the passage before them is his and no paragraph of
+        # them opens with a mark-like "Words:" — otherwise "?": his words are never given to somebody else's name, and
+        # nobody's words are given to him by a guess
+        prev = None
         for sg in raw.get("segments") or []:
             if not isinstance(sg, dict):
                 continue
             rows, seg = [], None
+            stext = sg.get("text") if isinstance(sg.get("text"), str) else ""
             for t in sg.get("speaker_turns") or []:
                 k = turn_key(t.get("turn_id")) if isinstance(t, dict) else None
                 if k is None or not isinstance(t.get("text"), str):
                     continue
-                seg = k[0] if seg is None else seg
                 sp = _WS.sub(" ", t.get("speaker") or "").strip().strip("*: ") if isinstance(t.get("speaker"), str) else ""
+                if seg is None:
+                    seg = k[0]
+                    pre = text_before_turn(stext, t["text"], t.get("speaker") if isinstance(t.get("speaker"), str) else "")
+                    for lab0, piece in split_at_marks(pre):      # bold speaker marks the stage-3 turns left out
+                        plain_mark = bool(_MARKLIKE.search(piece))
+                        if lab0 is None or not is_speaker_mark(lab0, stext):
+                            prev = "" if prev == "" and not plain_mark else (prev if lab0 is not None and prev and not plain_mark else "?")
+                        elif _NONALNUM.sub("", fold(lab0)) in _SP_NAMES:
+                            prev = "" if not plain_mark else "?"
+                        else:
+                            prev = lab0
+                        rows.append(["", prev, readable(piece)])
+                        if st is not None:
+                            st["passages:text_before_first_turn" + ("" if prev == "" else ":speaker_not_known" if prev == "?" else ":other_speaker")] += 1
                 his = t.get("speaker_role") == "primary_lecturer" or _NONALNUM.sub("", fold(sp)) in _SP_NAMES
-                rows.append(["T" + k[1], "" if his else (sp or "?"), readable(_SPEAKER.sub("", t["text"]))])
+                if his:
+                    who = ""
+                elif not sp:
+                    who = "?"
+                elif is_speaker_mark(sp, stext):
+                    who = sp
+                else:
+                    who = prev if prev is not None else "?"
+                    if st is not None:
+                        st["passages:turn_label_is_no_speaker" + ("" if who == "" else ":speaker_not_known" if who == "?" else ":speaker_before")] += 1
+                rows.append(["T" + k[1], who, readable(_SPEAKER.sub("", t["text"]))])
+                prev = who
             if seg is None:
                 si = sg.get("segment_index")
                 seg = si if isinstance(si, int) and not isinstance(si, bool) else None
@@ -1936,7 +2033,7 @@ def process_unit(task):
     st = out["st"]
     # ---- the stage-3 text of the unit, and whose words it is
     try:
-        src, code3, author3 = source_passages(kind, uid)
+        src, code3, author3 = source_passages(kind, uid, st)
     except Exception as e:
         src, code3, author3 = {}, None, None
         out["bad"].append(uid + " (stage-3 text): " + type(e).__name__ + " " + str(e)[:80])
@@ -3367,6 +3464,8 @@ def finish(A, meta, out_dir, rep, t0, limits, mode):
     warnings += [["PIPELINE:" + k, st[k]] for k in sorted(st) if k.startswith(("skip:", "shape:")) and st[k]]
     warnings += [["PIPELINE:cites_unresolved_corpus_book", st["cites_unresolved_corpus_book"]], ["PIPELINE:cites_other_scripture", st["cites_other_scripture"]]]
     warnings += [["PIPELINE:stage4_folder_not_read:" + x["folder"], x["files"]] for x in rep.get("folders_not_read") or () if not x.get("known")]
+    if A.coll and index_speaker_rule() is None:
+        warnings.append(["PIPELINE:speaker_rule_of_build_index_not_loaded", 1])     # every label of the stage-3 turns was taken as a speaker
     status = dict(sorted(A.status_units.items(), key=lambda kv: (-kv[1], kv[0])))
     fl = defaultdict(Counter)                      # review topics: spelling variants (case, diacritics, Krishna/Kṛṣṇa) are one topic
     for key, v in st.items():
@@ -3421,7 +3520,8 @@ def finish(A, meta, out_dir, rep, t0, limits, mode):
     trace = {"items": st["trace:items"], "itemsWithId": st["trace:items_with_id"], "claims": st["claims"], "claimsWithPassage": st["trace:claims_with_passage"],
              "claimsInSourceWords": st["trace:claims_in_the_words_of_the_source"]}
     rep["trace"] = dict(trace, claims_in_parts_with_text=st["trace:claims"], units_without_stage3_text=st["trace:units_without_stage3_text"],
-                        evidence_records_read=st["evidence_records"])
+                        evidence_records_read=st["evidence_records"],
+                        talk_speakers=dict(pick("passages:", 10), rule="label_kind of scripts/build_index.py" if index_speaker_rule() else "not loaded"))
     rep["wording"] = {"quoted_stretches_checked": st["quoted:checked"], "in_the_source": st["quoted:verbatim"], "marks_dropped": st["quoted:marks_dropped"],
                       "of_which_no_source_text": st["quoted:no_source_text"], "citation_quotes": st["cite_quotes"], "citation_quotes_in_the_source": st["cite_quotes_verbatim"],
                       "citation_quotes_left_out": st["cite_quotes_not_in_the_text"], "texts_given_the_name_srila_prabhupada": st["wording:srila_prabhupada"],

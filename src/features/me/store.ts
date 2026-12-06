@@ -175,6 +175,8 @@ interface TimeState {
   base: Record<string, SectionTimes>;
   /** days with time on songs or knowledge pages that the account did not take yet (before migration 0005) */
   heldDays: string[];
+  /** when the account last refused those sections (0: never); they are offered again a day later */
+  refusedAt: number;
   add: (section: Section, seconds: number, item?: { href: string; title: string; kind: string; resume?: string }) => void;
   /**
    * Take in what the account holds, for every day the pull covered (`scope.days`, or every day from `scope.from` on;
@@ -193,7 +195,7 @@ interface TimeState {
   reset: () => void;
 }
 export const useTime = create<TimeState>()(persist((set, get) => ({
-  days: {}, items: {}, goalMinutes: DEFAULT_GOAL, goalDirty: false, dirtyDays: [], syncedUser: null, owner: null, base: {}, heldDays: [],
+  days: {}, items: {}, goalMinutes: DEFAULT_GOAL, goalDirty: false, dirtyDays: [], syncedUser: null, owner: null, base: {}, heldDays: [], refusedAt: 0,
   add: (section, seconds, item) => set((s) => {
     const k = dayKey();
     const d = s.days[k] ?? { total: 0, bySection: {} };
@@ -327,6 +329,7 @@ export const useTime = create<TimeState>()(persist((set, get) => ({
       dirtyDays, base: cleanBase(p.base, dirtyDays), heldDays: strList(p.heldDays, (d) => DAY_RE.test(d), 20_000),
       syncedUser: typeof p.syncedUser === "string" ? p.syncedUser : null,
       owner: typeof p.owner === "string" ? p.owner : null,
+      refusedAt: finite(p.refusedAt) ?? 0,
     };
   },
 }));

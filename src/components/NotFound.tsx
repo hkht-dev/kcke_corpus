@@ -5,6 +5,7 @@ import { to } from "@/lib/refs";
 import { usePageTitle } from "@/features/shell/title";
 import { Page } from "./ui";
 import { Backdrop } from "./RouteError";
+import { ShortcutKey } from "./shell/keys";
 
 // The error screen lives in ./RouteError (light: it is also the top-level error element, next to the access gate).
 export { RouteError } from "./RouteError";
@@ -23,7 +24,7 @@ export const NotFound = () => {
   return (
     <Page className="relative isolate">
       <Backdrop />
-      <div className="mx-auto max-w-2xl py-16 text-center sm:py-24">
+      <div className="mx-auto max-w-2xl py-16 text-center sm:py-24" data-page="not-found">
         <div aria-hidden className="gradient-text font-display text-[7rem] font-semibold leading-none tracking-tighter sm:text-[10rem]">404</div>
         <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">This page is not in the corpus</h1>
         <p className="mx-auto mt-4 max-w-md text-pretty text-muted">
@@ -31,7 +32,7 @@ export const NotFound = () => {
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
           <Link to={to.home()} viewTransition className="btn btn-primary"><House aria-hidden className="size-4" />Go home</Link>
-          <button type="button" onClick={() => setPalette(true)} className="btn"><Search aria-hidden className="size-4" />Search the corpus <kbd className="kbd ml-1">⌘K</kbd></button>
+          <button type="button" onClick={() => setPalette(true)} className="btn"><Search aria-hidden className="size-4" />Search the corpus <ShortcutKey className="ml-1 max-sm:hidden" /></button>
         </div>
         <div className="divider-ornament mt-12">or start from</div>
         <ul className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">

@@ -70,6 +70,11 @@ R1–R12). Whoever adds or changes a page follows these; a rule is changed here 
   team", "orphans", "quarantined" in headings or navigation; those words may appear in the detail tables with a
   one-line explanation.
 - New knowledge pages: `/knowledge/asked` "Question atlas", `/knowledge/time` "Themes over time".
+- Menu names settled on 6 Dec 2026 (audit A9a-02): "Timeline", "Explore hub" (eyebrow "The corpus in pictures"),
+  "Analogies", "Instructions", "Stories" (the catalogues), "Highlights & notes", "Data files" (not "Open data": the files
+  are for approved readers only), "About" (eyebrow "One body of teaching, fully connected"). One exception:
+  `/today` and `/day/…` are headed by the date they show, under the eyebrow "On this day"; menu and tab say "On this day".
+  "Embed" is out of the menu while embeds are on hold (the page and its address stay).
 
 ## Fonts
 Inter (interface), Source Serif 4 (reading text), Fraunces (display), Noto Serif Devanagari and Noto Serif Bengali

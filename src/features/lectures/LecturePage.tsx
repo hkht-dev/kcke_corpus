@@ -1,10 +1,11 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigationType, useParams } from "react-router-dom";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
-import { ArrowLeft, ArrowRight, BookOpenText, Braces, CalendarDays, ChevronDown, ChevronUp, Clock, Copy, History, Mail, MapPin, Minus, Plus, Search, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpenText, Braces, CalendarDays, ChevronDown, ChevronUp, Clock, Copy, Ellipsis, FileAudio, History, Mail, MapPin, Minus, Plus, Search, X } from "lucide-react";
 import { useDays, useLecture, useLectureMap, useLectures, useLetterMap, usePeople } from "@/lib/data";
 import { catLabel, fmtDate, rawPath, to, verseLabel } from "@/lib/refs";
 import { usePrefs } from "@/lib/store";
+import { useIdle } from "@/lib/stage4";
 import type { LectureCol, LectureStub, RawLecture } from "@/lib/types";
 import { ErrorState, Page, PageHeader, nf } from "@/components/ui";
 import { AuthorityBadge } from "@/components/AuthorityBadge";
@@ -14,6 +15,7 @@ import { cn } from "@/lib/cn";
 import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
 import { CloseInMeaning } from "@/features/sem";
 import { continuesChord, isWidgetTarget } from "@/features/shell/dom";
+import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
 import { CHIP_ON, CITED_VERSE, ConstellationLink, Holding, RAIL, RailCard, useBothIn } from "@/features/letters/parts";
 import { NameChip, RefContext, SegmentView, voiceName } from "./Transcript";
 import {
@@ -22,9 +24,20 @@ import {
 } from "./lib";
 import { FIND_MAX, FIND_MIN, buildFindIndex, canHighlight, clearPaint, findAll, findNeedle, matchRange, paintCurrent, paintMatches, type FindIndex } from "./find";
 import { arrival, clearPos, keepPlace, loadPos, markShown, savePos, type TalkPos } from "./position";
+import { QUESTIONS_ANCHOR, TalkQuestionsCard } from "./TalkQuestions";
+import { TalkMoreSheet, type TalkBlock } from "./TalkMore";
 
+/** The keys the handler in LecturePage adds, for the "?" list of shortcuts ("On this page"). */
+const PAGE_KEYS: PageKey[] = [
+  { keys: ["f"], label: "Find in this talk" },
+  { keys: ["j"], also: [["]"]], label: "Next part of the talk" }, { keys: ["k"], also: [["["]], label: "Previous part of the talk" },
+];
 /** The line of the viewport (px from its top) that counts as "where the reader is". */
 const READ_LINE = 170;
+/** A block of the page that "More about this talk" can bring into view: an anchor, the focus, room under the sticky bar. */
+const BLOCK = "scroll-mt-32 rounded-2xl";
+/** The side column stands beside the transcript from this width on (lg); below it, it follows the whole transcript. */
+const SIDE_BY_SIDE = "(min-width: 1024px)";
 
 const guessCol = (id: string): LectureCol => {
   const m = id.match(/^[0-9A-Za-z]+_(BG|SB|CC)(?:_|$)/);
@@ -127,12 +140,16 @@ function TwinNote({ other, second }: { other: LectureStub; second: boolean }) {
   );
 }
 
-function Rail({ segs, active, onJump, onFind }: { segs: { n: number; wc: number; qa: boolean; refs: number }[]; active: number; onJump: (n: number) => void; onFind: () => void }) {
+function Rail({ segs, active, onJump, onFind, onMore }: { segs: { n: number; wc: number; qa: boolean; refs: number }[]; active: number; onJump: (n: number) => void; onFind: () => void; onMore: () => void }) {
   const total = segs.length;
   return (
-    <nav aria-label="Segments of this talk" className="sticky top-24 hidden w-14 flex-col xl:flex" style={{ height: `min(calc(100dvh - 8rem), ${Math.max(220, total * 56 + 44)}px)` }}>
-      <button type="button" onClick={onFind} aria-label="Find in this talk" title="Find in this talk (f)"
-        className="mb-3 ml-auto grid size-8 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted hover:border-accent hover:text-accent"><Search className="size-3.5" /></button>
+    <nav aria-label="Segments of this talk" className="sticky top-24 hidden w-14 flex-col xl:flex" style={{ height: `min(calc(100dvh - 8rem), ${Math.max(260, total * 56 + 84)}px)` }}>
+      <div className="mb-3 ml-auto flex shrink-0 flex-col gap-2">
+        <button type="button" onClick={onFind} aria-label="Find in this talk" title="Find in this talk (f)"
+          className="grid size-8 place-items-center rounded-full border border-line bg-surface text-muted hover:border-accent hover:text-accent"><Search className="size-3.5" /></button>
+        <button type="button" onClick={onMore} aria-haspopup="dialog" aria-label="More about this talk: save it, when and where it was given, and what is linked to it" title="More about this talk"
+          className="grid size-8 place-items-center rounded-full border border-line bg-surface text-muted hover:border-accent hover:text-accent"><Ellipsis className="size-3.5" /></button>
+      </div>
       <div className="mb-2 text-right font-sans text-[11px] font-semibold tabular-nums text-ink">S{pad2(active)}<span className="font-normal text-faint"> / {total}</span></div>
       <ol className="flex min-h-0 flex-1 flex-col gap-[3px]">
         {segs.map((s) => (
@@ -245,9 +262,21 @@ export default function LecturePage() {
   const [active, setActive] = useState(1);
   const [flash, setFlash] = useState<number | null>(null);
   const [resume, setResume] = useState<TalkPos | null>(null);      // a remembered position, offered on a fresh visit
+  const [moreOpen, setMoreOpen] = useState(false);                 // "More about this talk"
+  // where the side column stands beside the text, its questions are read once the page is quiet; below that width they
+  // wait until the reader comes near them or opens "More about this talk"
+  const [sideBySide, setSideBySide] = useState(() => typeof window !== "undefined" && !!window.matchMedia?.(SIDE_BY_SIDE).matches);
+  useEffect(() => {
+    const m = window.matchMedia?.(SIDE_BY_SIDE);
+    if (!m) return;
+    const on = () => setSideBySide(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  const idle = useIdle();
   const articleRef = useRef<HTMLDivElement>(null);
   const timer = useRef(0);
-  useEffect(() => { setFocus(null); setOnlyP(false); setAllRefs(false); setAllTv(false); setActive(1); setResume(null); setFindOpen(false); setFindQ(""); }, [id]);
+  useEffect(() => { setFocus(null); setOnlyP(false); setAllRefs(false); setAllTv(false); setActive(1); setResume(null); setFindOpen(false); setFindQ(""); setMoreOpen(false); }, [id]);
 
   const progress = useMotionValue(0);
   const spring = useSpring(progress, { stiffness: 140, damping: 28, mass: 0.4 });
@@ -391,6 +420,7 @@ export default function LecturePage() {
     showMatch(next);
   };
 
+  usePageKeys(PAGE_KEYS);
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -416,9 +446,12 @@ export default function LecturePage() {
   if (lec.isError) {
     return (
       <Page>
-        <PageHeader crumbs={[{ label: "Talks", to: to.lectures() }, { label: id }]} title="Talk not found" lede="This talk is not in the corpus, or its file could not be loaded." />
-        <ErrorState error={lec.error} />
-        <Link to={to.lectures()} className="mt-6 inline-block text-accent underline">Browse all talks</Link>
+        {/* as tall as the screen, like the placeholder it replaces: the footer stays below instead of jumping up */}
+        <div className="min-h-dvh">
+          <PageHeader crumbs={[{ label: "Talks", to: to.lectures() }, { label: id }]} title="Talk not found" lede="This talk is not in the corpus, or its file could not be loaded." />
+          <ErrorState error={lec.error} />
+          <Link to={to.lectures()} className="mt-6 inline-block text-accent underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Browse all talks</Link>
+        </div>
       </Page>
     );
   }
@@ -432,17 +465,31 @@ export default function LecturePage() {
   const year = (meta.d ?? meta.dp)?.slice(0, 4);
   const findStatus = !found ? "" : found.count === 0 ? "No match" : `${findAt + 1} of ${nf(found.count)}${found.count >= FIND_MAX ? "+" : ""}`;
   const iconBtn = "grid size-8 shrink-0 place-items-center rounded-full border border-line text-muted hover:text-ink disabled:opacity-40 max-sm:size-11";
+  /** the file name of the talk's sound recording in the archive (in 3,842 of the 3,854 talk files); the sound is not on this site */
+  const recording = (raw as RawLecture & { source_paths?: { audio_file?: string | null } }).source_paths?.audio_file?.trim() || null;
+  const hasQuestions = !!(stub?.qa || twin?.qa);
+  /** what "More about this talk" can step to, in the order it lists them; each is listed only while it is on the page */
+  const blocks: TalkBlock[] = [
+    { anchor: QUESTIONS_ANCHOR, label: "Questions asked in this talk" },
+    { anchor: "talk-voices", label: "Voices in this talk", count: voices.length },
+    { anchor: "talk-verses", label: "Verses cited", count: meta.refs.length },
+    { anchor: "talk-knowledge", label: "Knowledge layer", ai: true },
+    { anchor: "talk-day", label: "Same day", count: sameDayTalks.length + sameDayLetters.length },
+    { anchor: "talk-neighbours", label: "Earlier and later talk" },
+    { anchor: "talk-other", label: "Other talks on this verse" },
+    { anchor: "talk-meaning", label: "Close in meaning" },
+  ];
   const toggle = "btn btn-sm max-sm:h-11";
 
   return (
     <Page wide>
-      <motion.div aria-hidden className="fixed inset-x-0 top-14 z-30 h-[3px] origin-left bg-accent" style={{ scaleX: reduce ? progress : spring }} />
+      <motion.div aria-hidden className="fixed inset-x-0 top-[var(--header-h,3.5rem)] z-30 h-[3px] origin-left bg-accent" style={{ scaleX: reduce ? progress : spring }} />
       <PageHeader
         crumbs={[{ label: "Talks", to: to.lectures() }, { label: COL_LABEL[col], to: `${to.lectures()}?col=${col}` }, { label: year ?? "Undated", to: year ? `${to.lectures()}?y=${year}` : undefined }]}
         eyebrow={<span className="inline-flex items-center gap-2"><span className="size-2 rounded-full" style={{ background: talkKindColor(meta.cat) }} />{catLabel(meta.cat)}</span>}
         title={meta.title}
         lede={occasion}
-        actions={<>{embed}<BookmarkButton kind="lecture" id={id} title={meta.title} href={to.lecture(id)} /></>}
+        actions={<span className="no-print contents">{/* on paper: the text, not the controls (index.css, print) */}{embed}<BookmarkButton kind="lecture" id={id} title={meta.title} href={to.lecture(id)} /></span>}
       />
       <div className="-mt-3 mb-8 space-y-3">
         <div className="flex flex-wrap items-center gap-2 font-sans text-sm">
@@ -462,25 +509,35 @@ export default function LecturePage() {
           <span className="chip !py-1 !text-sm tabular-nums max-sm:min-h-11 max-sm:!px-3"><Clock className="size-3.5" />{nf(meta.wc)} words · {readTime(meta.wc)} read</span>
           <span className="chip !py-1 !text-sm tabular-nums max-sm:min-h-11 max-sm:!px-3">{segments.length} {segments.length === 1 ? "segment" : "segments"}</span>
           <AuthorityBadge profile={raw.authority_profile} className="!py-1 !text-sm max-sm:min-h-11 max-sm:!px-3" />
-          <Link to={to.source(rawPath.lecture(id, col))} className="ml-auto inline-flex items-center gap-1.5 text-xs text-muted hover:text-accent max-sm:min-h-11"><Braces className="size-3.5" />View source JSON</Link>
+          <Link to={to.source(rawPath.lecture(id, col))} className="no-print ml-auto inline-flex items-center gap-1.5 text-xs text-muted hover:text-accent max-sm:min-h-11"><Braces className="size-3.5" />View source JSON</Link>
         </div>
         {tv.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 font-sans text-sm text-muted">
             <span className="inline-flex items-center gap-1.5"><BookOpenText className="size-4 text-accent" aria-hidden />{tv.length === 1 ? "This class is on" : "This class is on the verses"}</span>
             {shownTv.map((v) => <VerseRef key={v} id={v} className={cn(VERSE_CHIP, "!py-1 !text-sm max-sm:min-h-11 max-sm:items-center max-sm:!px-3")}>{verseLabel(v)}</VerseRef>)}
-            {tv.length > 6 && <button type="button" aria-expanded={allTv} onClick={() => setAllTv(!allTv)} className="text-xs text-accent hover:underline">{allTv ? "Show fewer" : `Show all ${tv.length}`}</button>}
-            <Link to={`${to.lectures()}?tv=${refKey(tv[0])}`} className="text-xs text-muted hover:text-accent">Other classes on {verseLabel(tv[0])} →</Link>
+            {tv.length > 6 && <button type="button" aria-expanded={allTv} onClick={() => setAllTv(!allTv)} className="no-print text-xs text-accent hover:underline max-sm:min-h-11">{allTv ? "Show fewer" : `Show all ${tv.length}`}</button>}
+            <Link to={`${to.lectures()}?tv=${refKey(tv[0])}`} className="no-print text-xs text-muted hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Other classes on {verseLabel(tv[0])} →</Link>
           </div>
+        )}
+        {/* the archive names the talk's sound recording; nothing on this site plays it */}
+        {recording && (
+          <p className="flex items-start gap-2 font-sans text-xs text-muted">
+            <FileAudio className="mt-px size-3.5 shrink-0 text-faint" aria-hidden />
+            <span className="min-w-0">Recording in the archive: <span className="break-all text-ink">{recording}</span> · the sound itself is not on this site.</span>
+          </p>
         )}
         {twin && <TwinNote other={twin} second={!!stub?.dupOf} />}
       </div>
 
       <div className="grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,1fr)_19rem] xl:grid-cols-[3.5rem_minmax(0,1fr)_20rem]">
-        <div className="hidden xl:block"><Rail segs={railSegs} active={active} onJump={go} onFind={openFind} /></div>
+        <div className="no-print hidden xl:block"><Rail segs={railSegs} active={active} onJump={go} onFind={openFind} onMore={() => setMoreOpen(true)} /></div>
 
         <div className="min-w-0">
-          {/* one sticky bar: segment steps where the rail does not fit — and, while it is open, the find box on every width */}
-          <div className={cn("sticky top-[4.1rem] z-20 mb-2 flex items-center gap-2 rounded-full border border-line bg-surface/95 px-2 py-1.5 shadow-e1 backdrop-blur focus-within:border-accent", !findOpen && "xl:hidden")}>
+          {/* one sticky bar: segment steps where the rail does not fit — and, while it is open, the find box on every width.
+              It stands right under the header (3.5 rem and its 1 px border) on a band of the page's own colour, so that no
+              line of the transcript shows between the two; the part menu gives way before any button does. */}
+          <div className={cn("no-print sticky top-[var(--header-h,3.5rem)] z-20 -mx-2 mb-2 bg-bg px-2 pt-2", !findOpen && "xl:hidden")}>
+          <div className="flex items-center gap-2 rounded-full border border-line bg-surface px-2 py-1.5 shadow-e1 focus-within:border-accent max-sm:gap-1.5">
             {findOpen ? (
               <form role="search" aria-label="Find in this talk" className="flex min-w-0 flex-1 items-center gap-1.5" onSubmit={(e) => { e.preventDefault(); findStep(1); }}>
                 <Search className="ml-1.5 size-4 shrink-0 text-faint max-sm:hidden" aria-hidden />
@@ -500,27 +557,30 @@ export default function LecturePage() {
               <>
                 <label htmlFor="seg-jump" className="sr-only">Jump to segment</label>
                 <select id="seg-jump" value={active} onChange={(e) => go(Number(e.target.value))}
-                  className="h-8 rounded-full border border-line bg-bg px-2.5 font-sans text-xs font-medium tabular-nums text-ink max-sm:h-11">
+                  className="h-8 min-w-0 flex-1 truncate rounded-full border border-line bg-bg px-2.5 font-sans text-xs font-medium tabular-nums text-ink max-sm:h-11 sm:max-w-[15rem] sm:flex-none">
                   {railSegs.map((s) => <option key={s.n} value={s.n}>S{pad2(s.n)} of {railSegs.length}{s.refs ? " · verse" : ""}{s.qa ? " · Q&A" : ""}</option>)}
                 </select>
-                <div className="h-1 flex-1 overflow-hidden rounded-full bg-line" aria-hidden><div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${(active / Math.max(1, railSegs.length)) * 100}%` }} /></div>
+                {/* on a phone the line at the top of the screen shows the progress; here the room goes to the buttons */}
+                <div className="h-1 min-w-4 flex-1 overflow-hidden rounded-full bg-line max-sm:hidden" aria-hidden><div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${(active / Math.max(1, railSegs.length)) * 100}%` }} /></div>
                 <button type="button" aria-label="Previous segment" onClick={() => go(active - 1)} disabled={active <= 1} className={iconBtn}><ChevronUp className="size-4" /></button>
                 <button type="button" aria-label="Next segment" onClick={() => go(active + 1)} disabled={active >= railSegs.length} className={iconBtn}><ChevronDown className="size-4" /></button>
                 <button type="button" aria-label="Find in this talk" onClick={openFind} className={iconBtn}><Search className="size-3.5" /></button>
+                <button type="button" aria-haspopup="dialog" aria-label="More about this talk: save it, when and where it was given, and what is linked to it" title="More about this talk" onClick={() => setMoreOpen(true)} className={iconBtn}><Ellipsis className="size-4" /></button>
               </>
             )}
           </div>
+          </div>
 
-          <div className="mx-auto max-w-[44rem]">
+          <div className="measure mx-auto">
             {resume && (
-              <div role="status" className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-accent/40 bg-accent-soft px-4 py-2.5 font-sans text-sm text-ink">
+              <div role="status" className="no-print mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-accent/40 bg-accent-soft px-4 py-2.5 font-sans text-sm text-ink">
                 <History className="size-4 shrink-0 text-accent" aria-hidden />
                 <span className="min-w-0 flex-1">You stopped reading {segments.length > 1 ? <>in segment {resume.seg} of {segments.length}</> : <>part-way through this talk</>}.</span>
                 <button type="button" onClick={() => { restore(resume, true); setResume(null); }} className="btn btn-sm btn-primary">Continue from there</button>
                 <button type="button" aria-label="Dismiss: read from the beginning" onClick={() => { clearPos(id); setResume(null); }} className="grid size-7 place-items-center rounded-full text-muted hover:text-ink"><X className="size-4" /></button>
               </div>
             )}
-            <div className="flex flex-wrap items-center gap-2 font-sans text-xs text-muted">
+            <div className="no-print flex flex-wrap items-center gap-2 font-sans text-xs text-muted">
               <div className="flex items-center rounded-full border border-line bg-surface shadow-e1">
                 <button type="button" aria-label="Smaller text" onClick={() => setReadingScale(readingScale - 0.1)} className="grid size-8 place-items-center rounded-full hover:text-ink max-sm:size-11"><Minus className="size-3.5" /></button>
                 <span className="w-10 text-center tabular-nums" aria-live="polite">{Math.round(readingScale * 100)}%</span>
@@ -539,8 +599,8 @@ export default function LecturePage() {
                 <kbd className="kbd">j</kbd> / <kbd className="kbd">k</kbd> next or previous segment · <kbd className="kbd">f</kbd> find
               </span>
             </div>
-            {findOpen && !findQ && <p className="mt-2 font-sans text-xs text-faint">Diacritics are optional: “krsna” also finds Kṛṣṇa.</p>}
-            {findOpen && !canHighlight() && <p className="mt-2 font-sans text-xs text-faint">This browser cannot tint every match; the current match is shown as selected text.</p>}
+            {findOpen && !findQ && <p className="no-print mt-2 font-sans text-xs text-faint">Diacritics are optional: “krsna” also finds Kṛṣṇa.</p>}
+            {findOpen && !canHighlight() && <p className="no-print mt-2 font-sans text-xs text-faint">This browser cannot tint every match; the current match is shown as selected text.</p>}
 
             <article ref={articleRef} className="mt-2">
               <RefContext.Provider value={resolve}>
@@ -555,8 +615,10 @@ export default function LecturePage() {
             {/* knowledge layer of this talk (kg feature): AI-extracted study notes, kept apart from the transcript; nothing when there is none.
                 The second file of a recording has no extraction of its own — it shows the one made from the first file — so the
                 panel waits for the index, which says whether this is such a file (and never asks for a file that does not exist). */}
-            {(map.data || map.isError) && <KnowledgePanel kind="l" id={stub?.dupOf ?? id} className="mt-8" />}
-            <nav aria-label="Earlier and later talk" className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {(map.data || map.isError) && (
+              <div id="talk-knowledge" tabIndex={-1} className={cn("no-print mt-8 empty:hidden", BLOCK)}><KnowledgePanel kind="l" id={stub?.dupOf ?? id} /></div>
+            )}
+            <nav id="talk-neighbours" tabIndex={-1} aria-label="Earlier and later talk" className={cn("no-print mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2", BLOCK)}>
               {before ? (
                 <Link to={to.lecture(before.id)} className="card group p-4 transition-colors hover:border-accent">
                   <div className="label flex items-center gap-1.5"><ArrowLeft className="size-3.5" aria-hidden />Earlier talk</div>
@@ -573,14 +635,15 @@ export default function LecturePage() {
               )}
             </nav>
             {/* passages from other works closest in wording (search by meaning); loads only near the window */}
-            <CloseInMeaning key={`m-${id}`} kind="talk" id={id} className="mt-10" />
+            <div id="talk-meaning" tabIndex={-1} className={cn("no-print mt-10 empty:hidden", BLOCK)}><CloseInMeaning key={`m-${id}`} kind="talk" id={id} /></div>
           </div>
         </div>
 
-        <aside className={RAIL} aria-label="About this talk">
+        <aside className={cn(RAIL, "no-print")} aria-label="About this talk">
           {/* the talk among everything tied to it: its speakers, its place, its day, the verses it cites (finding A10b-06) */}
           <ConstellationLink kind="talk" id={id} className="px-1" />
           {dialogue && (
+            <div id="talk-voices" tabIndex={-1} className={BLOCK}>
             <RailCard title="Voices in this talk" aside={count(voices.length)}>
               <div className="mb-3">
                 <div className="flex h-2 gap-0.5 overflow-hidden rounded-full" aria-hidden>
@@ -602,23 +665,28 @@ export default function LecturePage() {
               </ul>
               {focus && <button type="button" onClick={() => setFocus(null)} className="mt-2 text-xs text-accent hover:underline max-sm:min-h-11">Clear highlight</button>}
             </RailCard>
+            </div>
           )}
 
           {meta.refs.length > 0 && (
+            <div id="talk-verses" tabIndex={-1} className={BLOCK}>
             <RailCard title="Verses cited" aside={count(meta.refs.length)}>
               <div className="flex flex-wrap gap-1.5">
                 {shownRefs.map((r) => <VerseRef key={r} id={r} className={CITED_VERSE}>{verseLabel(r)}</VerseRef>)}
               </div>
-              {meta.refs.length > 18 && <button type="button" aria-expanded={allRefs} onClick={() => setAllRefs(!allRefs)} className="mt-2 text-xs text-accent hover:underline">{allRefs ? "Show fewer" : `Show all ${meta.refs.length}`}</button>}
+              {meta.refs.length > 18 && <button type="button" aria-expanded={allRefs} onClick={() => setAllRefs(!allRefs)} className="mt-2 text-xs text-accent hover:underline max-sm:min-h-11">{allRefs ? "Show fewer" : `Show all ${meta.refs.length}`}</button>}
             </RailCard>
+            </div>
           )}
 
           {meta.d && (sameDayTalks.length > 0 || sameDayLetters.length > 0) && (
+            <div id="talk-day" tabIndex={-1} className={BLOCK}>
             <RailCard title="Same day" aside={count(sameDayTalks.length + sameDayLetters.length)}>
               {sameDayTalks.map((l) => <TalkLink key={l.id} l={l} />)}
               {sameDayLetters.length > 0 && <SameDayLetters ids={sameDayLetters.slice(0, 12)} />}
-              <Link to={to.day(meta.d)} className="mt-2 inline-flex items-center gap-1 text-sm text-accent hover:underline">Open {fmtDate(meta.d, { day: "numeric", month: "long", year: "numeric" })}<ArrowRight className="size-3.5" aria-hidden /></Link>
+              <Link to={to.day(meta.d)} className="mt-2 inline-flex items-center gap-1 text-sm text-accent hover:underline max-sm:min-h-11">Open {fmtDate(meta.d, { day: "numeric", month: "long", year: "numeric" })}<ArrowRight className="size-3.5" aria-hidden /></Link>
             </RailCard>
+            </div>
           )}
 
           {(before || after) && (
@@ -628,11 +696,17 @@ export default function LecturePage() {
             </RailCard>
           )}
 
-          {topicRefs.length > 0 && lectures.data && <OtherTalks key={id} verses={topicRefs} all={lectures.data} selfId={id} twinId={twin?.id} />}
+          {topicRefs.length > 0 && lectures.data && <div id="talk-other" tabIndex={-1} className={BLOCK}><OtherTalks key={id} verses={topicRefs} all={lectures.data} selfId={id} twinId={twin?.id} /></div>}
+          {/* the questions of this talk in the Q&A index; at the end of the column, so that nothing above moves when they arrive */}
+          {hasQuestions && <TalkQuestionsCard key={`q-${id}`} id={id} twinId={twin?.id} eager={sideBySide && idle} onJump={go} />}
           {/* stage 3 → stage 4 status of this file (pipeline feature); renders nothing until that feature exists */}
           <Stage4Card kind="l" id={id} />
         </aside>
       </div>
+      <TalkMoreSheet open={moreOpen} onClose={() => setMoreOpen(false)} id={id} twinId={twin?.id} title={meta.title} hasQuestions={hasQuestions}
+        d={meta.d} dateLabel={meta.d ? fmtDate(meta.d, { day: "numeric", month: "long", year: "numeric" }) : meta.dp ? talkDateLabel(meta) : "Undated"}
+        dateHref={meta.d ? to.day(meta.d) : meta.dp ? `${to.lectures()}?y=${meta.dp.slice(0, 4)}` : null}
+        loc={meta.loc} place={meta.place} cat={meta.cat} recording={recording} blocks={blocks} onFind={openFind} />
     </Page>
   );
 }

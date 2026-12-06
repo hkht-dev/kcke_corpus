@@ -468,10 +468,18 @@ select count(*) as administrators from public.user_roles where role = 'admin';
 | Bookmarks and private notes | `vani-saved` | `saved_items` |
 | Highlights and their notes | `vani-highlights` | `highlights` |
 | Which verses, chapters, talks and letters were opened | `vani-progress` | `reading_progress` |
-| Time per recently read page, last page read | `vani-time`, `vani-last` | *not uploaded* |
+| Seconds spent on each of the last 150 pages read ("Recently read" on *My Atlas*); the last text opened | `vani-time` (its `items`), `vani-last` | *not uploaded* |
+| The verse reached in each chapter | `vani-reader-pos` | *not uploaded* |
+| The passage reached in each talk | `vani-talk-pos` | *not uploaded* |
+| The stops visited on guided journeys | `vani-journeys` | *not uploaded* |
+| The pages last opened from quick search | `vani-palette-recent` | *not uploaded* |
 | Which books were saved for offline reading | `vani-offline` | *not uploaded* |
 | The texts kept for reading without a connection: pages opened recently (about 300) and books saved whole | the browser's cache storage (not `localStorage`); removed at sign-out and whenever a check finds the reader not let in | *not uploaded* |
 | Name and picture from the sign-in provider | — | the login service (`auth.users`), `profiles.display_name` |
+
+The five keys kept in this browser only — `vani-last`, `vani-reader-pos`, `vani-talk-pos`, `vani-journeys`,
+`vani-palette-recent` — are listed in `src/features/me/store.ts` (`DEVICE_TRACES`): **Export my data** includes them,
+**Delete my data** removes them, and so does a change of account on the device.
 
 "Active" means the tab is visible and there was a scroll, key press, pointer movement or touch in the last 60 seconds.
 The personal record is sent about once a minute and when the tab is hidden; per day and section the larger value wins,
@@ -484,9 +492,16 @@ Suggested wording for the site's privacy statement:
 > your email address (with Google sign-in also your name), whether you were approved or blocked, and a record of those
 > decisions; the administrators can see this. To show your reading time, streak, progress, bookmarks, notes and
 > highlights, the site records them in your browser and keeps a copy in your account so that they follow you across
-> devices. Only your own signed-in session can read or change that copy. We use no advertising or analytics trackers and
-> we do not sell or share your data. **Delete my data** on the *My Atlas* page clears this device and your whole reading
-> record in the account. It does not remove the account itself — ask an administrator for that.
+> devices. Other readers and the administrators cannot read that copy; the database itself is run by the site's hosting
+> service. The site's own code has no advertising or analytics trackers, and we do not sell your data. The hosting
+> service, Lovable, runs its own visitor-statistics script on every page: it reports to Lovable the address of each page
+> opened, clicks, the time spent on a page and errors, and the site's owner sees them there as visitor statistics.
+> **Delete my data** on the *My Atlas* page clears your reading record on this device and in the account (the look of
+> the site and books saved for offline reading stay). It does not remove the account itself — ask an administrator for
+> that.
+
+The page itself says the same under "Your data, plainly" on *My Atlas* (`src/features/me/MePage.tsx`,
+`PrivacySection`); keep the two in step.
 
 Notes for the operator:
 

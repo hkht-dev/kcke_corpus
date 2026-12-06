@@ -26,22 +26,40 @@ code before this build), `check_dom.mjs --all` (all 402 chapter pages in a real 
   - a piece by another author is named as soon as books.json carries `by` / `tier` / `byNote` (A10e-01, index-a).
 - It was in the middle of the browser check of the place logic (offer, j/k, redirects, special chapters).
 
+## Judgement of the first builder's change (05:50–06:05)
+
+Sound; kept and finished. `check_prose.mjs` over all 402 files: 0 account / order / heading-line failures, 18 files
+differ from the code before this build, each for a reason named in A12-11. `check_dom.mjs --all` (05:53 build): all
+402 pages in the browser, 0 text failures, 0 id failures, 0 console errors. `place_check.cjs`: #p / #c / #S, typed
+hash, reload, Back, ← →, offer, dismiss, j / k, redirects, special chapters all as intended. Two faults found and fixed:
+`/read` listed a prose place as a broken chip (`/read/b:POP/…#v-p25`) — Library.tsx now lists verse chapters only; and
+`/books/POP/POY_CH04`, `/books/POP/NOPE` asked for a file that does not exist (404 in the console) — the chapter file is
+now asked for at once only when the stem begins with the book's code.
+
 ## Findings
 
-(Filled in as each is closed; the status line of each is in the status file written by `scripts/audit/mark.py`.)
+| finding | status | note |
+|---|---|---|
+| A12-11 | fixed (06:00) | proseText.ts / Prose.tsx; checked over all 402 files and pages |
 
-## In progress
+## In progress (06:16)
 
-- 05:50 — judging the first builder's change; rebuilding and re-running its checks.
+- Chapter.tsx (A1a-07 address correction + not found, A1a-17 / A1a-29 address follows the reading, hash changes, grouped
+  verses, ← →; A9b-09 grid tint capped at 0.5 and numbers in --ink; A1a-22 verse label 44 px on phones; A1a-30
+  "Previous: Introduction" on BG_1), BookToc.tsx (A1a-07 /read/bg, Book not found; A1a-22 heat map a picture on
+  phones; A1a-30 "Before the chapters"), Library.tsx (A10c-03 card figure, Continue reading) — written, type-check
+  clean; being built and checked in the browser (scratch `probe/chapter.cjs`).
+- Behaviour tests written: `scripts/qa/flows/audit-reader-books.mjs` (9 flows) — not yet run.
 
 ## Left
 
-A12-11, A10c-03, A9b-09, A1a-07, A1a-17, A1a-22, A1a-30, A1a-29; requests in: A5a-06 (kg-atlas), A3b-17
-(timeplace-places).
+A10c-03, A9b-09, A1a-07, A1a-17, A1a-22, A1a-30, A1a-29 to check and mark; requests in: A5a-06 (kg-atlas: works,
+answer to write), A3b-17 (timeplace-places: waits for `bookJourneySlug` in journeys/definitions.ts).
 
 ## Foreign files touched
 
-(none yet by this builder)
+- `src/lib/data.ts` (shared-text): `useBooks(on = true)` — one line, so a page can skip books.json when it does not
+  need it (the Gītā's first chapter and its contents page ask for it; other chapters do not).
 
 ## Requests written
 

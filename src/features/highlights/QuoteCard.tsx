@@ -1,4 +1,7 @@
-/* Share card for any selected passage: quote + source + site name, three theme-aware styles, exported as a 2× PNG. */
+/* Share card for a selected passage of a source text: quote + source + site name, three theme-aware styles, exported
+   as a 2× PNG. Never offered for AI-extracted study notes (SelectionToolbar): those are not words of the text.
+   The credit follows the collection: Śrīla Prabhupāda's works name the Book Trust; a song names no rights holder and says
+   that its English is a reference rendering by a translator the source does not name. */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { motion, useReducedMotion } from "framer-motion";
@@ -86,7 +89,13 @@ function Pills<T extends string>({ label, value, onChange, options }: { label: s
   );
 }
 
-export default function QuoteCard({ quote, title, url, onClose }: { quote: string; title: string; url: string; onClose: () => void }) {
+/** The line under the buttons, by collection (see the head of this file). */
+const CREDIT = {
+  bbt: "Text © The Bhaktivedanta Book Trust International, Inc.",
+  song: "Song text as given in the source file. The English is a reference rendering; the source does not name its translator.",
+} as const;
+
+export default function QuoteCard({ quote, title, url, credit = null, onClose }: { quote: string; title: string; url: string; credit?: "bbt" | "song" | null; onClose: () => void }) {
   const [style, setStyle] = useState<Style>("folio");
   const [shape, setShape] = useState<Shape>("square");
   const [busy, setBusy] = useState<Job | null>(null);
@@ -107,6 +116,9 @@ export default function QuoteCard({ quote, title, url, onClose }: { quote: strin
   let where = "";
   try { const u = new URL(url); where = `${u.host}${u.pathname}`; } catch { where = url; }
   const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
+  const source = clip(title || SITE, 140);
+  // a song's English on the card itself, where a cropped picture still carries it
+  const rendering = credit === "song" && /translation|rendering/i.test(title) ? "English: reference rendering, translator not named" : null;
 
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
@@ -223,7 +235,8 @@ export default function QuoteCard({ quote, title, url, onClose }: { quote: strin
                 {style === "folio" ? (
                   <div className="relative mt-4 shrink-0 text-center">
                     <div className="mx-auto mb-3 h-px w-14 bg-accent/55" />
-                    <div className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-accent">{clip(title || SITE, 70)}</div>
+                    <div className="font-sans text-[11px] font-semibold uppercase leading-snug tracking-[0.2em] text-accent">{source}</div>
+                    {rendering && <div className="mt-1 font-sans text-[10px] tracking-wide text-muted">{rendering}</div>}
                     <div className="mt-2 font-serif text-[13.5px] font-semibold tracking-tight text-ink">{SITE}</div>
                     <div className="mt-0.5 truncate font-sans text-[8.5px] tracking-wide text-faint">{where}</div>
                   </div>
@@ -231,7 +244,8 @@ export default function QuoteCard({ quote, title, url, onClose }: { quote: strin
                   <div className="relative mt-5 flex shrink-0 items-end justify-between gap-5">
                     <div className="min-w-0">
                       <div className={cn("font-sans text-[9px] font-semibold uppercase tracking-[0.24em]", style === "aurora" ? "text-faint" : "opacity-70")}>Source</div>
-                      <div className="mt-0.5 font-serif text-[15px] font-semibold leading-snug">{clip(title || SITE, 70)}</div>
+                      <div className="mt-0.5 font-serif text-[15px] font-semibold leading-snug">{source}</div>
+                      {rendering && <div className={cn("mt-0.5 font-sans text-[10px] tracking-wide", style === "aurora" ? "text-muted" : "opacity-80")}>{rendering}</div>}
                       <div className={cn("mt-0.5 truncate font-sans text-[8.5px] tracking-wide", style === "aurora" ? "text-faint" : "opacity-70")}>{where}</div>
                     </div>
                     <div className={cn("shrink-0 font-serif text-[15px] font-semibold tracking-tight", style === "aurora" && "text-accent")}>{SITE}</div>
@@ -276,7 +290,7 @@ export default function QuoteCard({ quote, title, url, onClose }: { quote: strin
               </button>
             </div>
             {err && <p role="alert" className="text-xs text-danger">{err}</p>}
-            <p className="text-[11px] leading-snug text-faint">Text © The Bhaktivedanta Book Trust International, Inc.</p>
+            {credit && <p className="text-xs leading-snug text-faint">{CREDIT[credit]}</p>}
           </div>
         </div>
       </motion.div>

@@ -12,6 +12,7 @@ import { toBlob } from "html-to-image";
 import type { RawVerse } from "@/lib/types";
 import { Dialog } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { unwiki } from "@/lib/refs";
 import { btn, iconBtn, Segmented } from "./bits";
 import { isBengali, longLabel, translatorOf } from "./lib";
 
@@ -79,7 +80,7 @@ export function ShareCard({ verse, id, onClose }: { verse: RawVerse; id: string;
 
   const dev = (verse.verse_text_devanagari ?? "").trim();
   const iast = (verse.verse_text_iast || verse.verse_text || "").trim();
-  const tr = (verse.translation ?? "").replace(/\*+/g, "").trim();
+  const tr = unwiki(verse.translation ?? "").replace(/\*+/g, "").trim();
   const long = iast.split("\n").filter(Boolean).length > 6;      // a verse of many lines: the translation alone
   const reference = longLabel(id, verse);
   const scriptName = isBengali(dev) ? "Bengali" : "Devanāgarī";

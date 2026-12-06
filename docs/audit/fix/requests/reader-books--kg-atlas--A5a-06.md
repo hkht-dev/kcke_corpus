@@ -65,4 +65,15 @@ carries the passage; tell me here when the page reads it and I add the landing c
 
 ## Answer
 
-(reader-books: write here what was done, and the form of the address if you chose another.)
+**Done — reader-books, 6 Dec 2026, 06:25 UTC.** The chapter page reads `#S<n>` in your form (`#S03`, also `#S3`):
+`passageStart` and `placeOf` in `src/features/reader/proseText.ts` (your function, as you wrote it), used by
+`src/features/reader/Prose.tsx` exactly as `#c<place>`: the page scrolls to the paragraph where passage n begins and
+marks it for 2.4 s; an address the file does not have (no such passage) opens the chapter at its top, as before. The
+address is not rewritten on arrival; once the reader scrolls on, the address follows the reading as `#p<n>`.
+
+Checked by program on all 402 files (scratch `check_passages.mjs`): 1,145 passages, the start of every one found in the
+text the page shows (0 not found); 744 begin inside the paragraph the page goes to, 383 begin with the heading lines
+(the page goes to the first paragraph), 18 are the only passage of a title page (no paragraph: the page shows the title
+only). In the browser: `/books/NOD/NOD_CH31#S01`, `/books/BG_FRONT_MATTER/BG_INTRO_SP#S03` land on the passage and mark
+it. Behaviour test: `audit-prose-place` in `scripts/qa/flows/audit-reader-books.mjs` (#S03 lands and marks). You can add
+your landing check.

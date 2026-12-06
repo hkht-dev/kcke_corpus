@@ -14,7 +14,7 @@ import { useManifest, useVerseChapter, useVerseToc } from "@/lib/data";
 import { BOOK_TITLES, fmtDate, to, verseLabel } from "@/lib/refs";
 import type { VerseBook, VerseStub } from "@/lib/types";
 import { KgNotice } from "@/features/kg/KgNotice";
-import { hlHref, useHighlights, type Highlight } from "@/features/highlights/store";
+import { hlHref, isAiHighlight, useHighlights, type Highlight } from "@/features/highlights/store";
 import { useHlSync } from "@/features/highlights/sync";
 import { ensureStyle } from "@/features/highlights/paint";
 import { Ring } from "./Ring";
@@ -708,17 +708,17 @@ function SavedRow({ it, editing, waiting, onEdit, onNote, onRemove }: { it: Save
 /* ------------------------------------------------------------------ highlights & notes */
 /**
  * A highlight made on AI-extracted text (the knowledge layer). Such text is never shown as a passage of the work it
- * is about without the notice (CLAUDE.md rule 7). The highlights store is to mark these itself (finding A7b-01, the
- * highlights package); until it does, a highlight on a knowledge page or a stage-4 page is taken as one, and so is
- * one that carries a mark of the knowledge layer in any of the forms that fix may give it.
+ * is about without the notice (CLAUDE.md rule 7). The highlights store marks these itself (`kind: "kg"`, finding
+ * A7b-01; older entries are marked when read back), so this asks it.
  */
 function aiHighlight(h: Highlight): boolean {
-  const x = h as Highlight & { kg?: unknown; kind?: unknown; source?: unknown; section?: unknown };
-  return x.kg === true || x.kind === "kg" || x.source === "kg" || /^\/(knowledge|stage4)(\/|$)/.test(h.path)
-    || (typeof x.section === "string" && /knowledge layer|ai-extracted|study notes/i.test(x.section));
+  return isAiHighlight(h);
 }
 function HighlightsSection() {
   const items = useHighlights((s) => s.items);
+  const dirty = useHighlights((s) => s.dirty);
+  const { user } = useSession();
+  const { problem } = useSyncPaused(!!user);
   useEffect(() => { ensureStyle(); }, []);
   const pages = useMemo(() => new Set(items.map((h) => h.path)).size, [items]);
   const withNote = useMemo(() => items.filter((h) => h.note.trim()).length, [items]);
@@ -740,6 +740,7 @@ function HighlightsSection() {
                   <span className="flex flex-wrap items-baseline gap-x-2 text-xs text-faint">
                     <span className="font-medium text-muted group-hover:text-accent">{h.title || h.path}</span>
                     <span>{format(h.createdAt, "d MMM yyyy")}</span>
+                    {problem && h.id in dirty && <span className="text-muted">not yet in your account</span>}
                   </span>
                   <span className="mt-1 line-clamp-3 font-serif text-[15px] leading-relaxed text-ink">
                     <span className="rounded-[0.2em] box-decoration-clone px-0.5" style={{ background: `var(--vani-hl-${h.color})` }}>{h.quote}</span>

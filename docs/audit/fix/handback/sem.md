@@ -37,14 +37,29 @@ current as the work goes, so that a third builder can start from it.
   (18 sections); validator re-counts it from the mirror and now really compares the first words in `leads.json`
   with the mirror (its docstring claimed it, the code did not).
 
-## In progress (06:12)
+- Marked (06:10–06:16): fixed A4b-20, -21, -22, -23, -25, -26, -31, -38, A10b-01; partly A9d-09. "Built" written into
+  `search--sem--A4b-31.md` (with answers to search's two questions) and `explore--sem--A10b-01.md`; new request
+  `songs--sem--A9d-09.md` (the stanza column at tablet width).
+- A foreign edit in my file, accepted: shared-text (finding A4b-36) made `textOf` in `src/features/sem/engine.ts` read
+  link code as its label (`unwiki`, 06:16) — the excerpts of /meaning and the words carried by `?hl=` now read as the
+  page does.
+- Found: 10 of the 2,165 first words in `leads.json` hold link code ("[[sb/7/5/23-24|[SB 7.5.23] ]]") or are cut inside
+  it; their `?hl=` is then not found whole (the page shows the label) and only a shorter beginning is marked. Checked in
+  scratch (`…/w5/sem/lead/`): reading the code as its label before cutting finds all 64 passages that have link code
+  near their start whole on the page (before: 54). Goes into the generator before the real run.
 
-- Scratch build with the title-page rule: `$S/build3.log` → `$S/out3` (S = the scratch folder above); then validate,
-  compare with `public/index/sem` by program, then the real run `with_data_lock.sh python3 scripts/build_all.py
-  --only sem` (not the whole build_all: `index` is stale because index-a/index-b are porting into build_index.py and
-  will make that run themselves — sem runs again after it, ≈ 6 min with the kept model).
+## In progress (06:25)
+
+- Scratch build with the title-page rule: `$S/build3.log` → `$S/out3` (S = the scratch folder above); neighbours done
+  (1,606 skipped as the same text elsewhere); then validate, compare with `public/index/sem` by program.
+- The real run: agreed with index-a in `index-a--index-b--real-run.md` — index-a runs `build_all.py --skip kg,sem` at
+  06:28 (new `build_index.py`), then sem runs `LOCK_DIR=… with_data_lock.sh python3 scripts/build_all.py --only sem`
+  (sem reads `lectures.json`, `letters.json`, `books.json`, `verses/` of the new index), then `validate_sem.py --current`.
 
 ## Left
 
-- Mark all 14 findings (none marked yet); update `docs/SEM_NOTES.md` (small edits; owned by docs-guides);
-  write "built" into the two notices; run the flows `audit-sem-*` again; smoke `/meaning`, `/meaning/map`.
+- Mark A10b-11, A2a-27, A2b-39, A4b-35 after the real run (data findings); A9d-09: the three foreign parts are in the
+  tree now (talks-ui: transcript column `measure`; provenance: About lede `max-w-2xl`; songs: stanza `max-w-[41rem]`
+  below `lg`) — to be measured in a browser, then `fixed`.
+- `docs/SEM_NOTES.md` (docs-guides' file) is stale in §3.2–3.5, §4.6, §4.7, §8–§12: a request with the exact
+  corrections; run the flows `audit-sem-*` and `6.4-meaning` again; smoke `/meaning`, `/meaning/map`.

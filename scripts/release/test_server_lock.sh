@@ -167,6 +167,19 @@ t "vary set" yes "$(hdr -H "X-Vani-Pass: $PASS" $B/index/manifest.json | grep -i
 t "content intact (bytes)" "$(lcurl -f "$DATA_ORIGIN/index/manifest.json" | sha16 || echo "the data origin did not answer")" "$(body -H "X-Vani-Pass: $PASS" $B/index/manifest.json | sha16)"
 t "missing file with pass" 404 "$(code -H "X-Vani-Pass: $PASS" $B/index/nope.json)"
 t "traversal with pass" 404 "$(code --path-as-is -H "X-Vani-Pass: $PASS" "$B/index/..%2f..%2fpackage.json")"
+# A few hundred stage 4 files name the e-mail address of the person who supplied an input file: the mirror keeps it,
+# a reader never gets it (the server withholds it as the raw-file viewer does). One such file, found in the data:
+SAMPLE=$(cd "$REPO" && timeout 30 grep -rl --include='*.json' -m1 -E '"input_file_supplied_by": *"[^"]*@' data/stage4 2>/dev/null | head -n 1 || true)
+if [ -n "$SAMPLE" ]; then
+  S4="/corpus/stage4/${SAMPLE#data/stage4/}"
+  body -H "X-Vani-Pass: $PASS" "$B$S4" > "$TMP/s4.json"
+  t "stage 4: no e-mail address reaches the reader" 0 "$(grep -cE '[^[:space:]"]@[^[:space:]"]+[.][A-Za-z]' "$TMP/s4.json" || true)"
+  t "stage 4: the rest of that file is there, the address marked as withheld" yes "$(node -e 'const d=require("fs").readFileSync(process.argv[1],"utf8");JSON.parse(d);console.log(d.includes("[withheld]")?"yes":"no")' "$TMP/s4.json" 2>/dev/null || echo "not JSON")"
+  t "stage 4: the answer says something was withheld" "x-data-withheld: e-mail" "$(hdr -H "X-Vani-Pass: $PASS" "$B$S4" | grep -i '^x-data-withheld')"
+else
+  skip "stage 4: no file with a supplier's address found in data/stage4 (nothing to withhold)" 3
+fi
+t "stage 4: a file without an address arrives byte for byte" "$(lcurl -f "$DATA_ORIGIN/corpus/stage4/kg_extracted_v8/BG_2_13_kg_v8_claude.json" | sha16 || echo "the data origin did not answer")" "$(body -H "X-Vani-Pass: $PASS" $B/corpus/stage4/kg_extracted_v8/BG_2_13_kg_v8_claude.json | sha16)"
 t "GET session valid" '{"ok":true,"enforced":true,"ready":true,"valid":true' "$(body -H "X-Vani-Pass: $PASS" $B/api/access/session | cut -c1-52)"
 t "GET session valid (cookie, broken header)" '{"ok":true,"enforced":true,"ready":true,"valid":true' "$(body -H 'X-Vani-Pass: x' -H "Cookie: vani_pass=$PASS" $B/api/access/session | cut -c1-52)"
 t "GET session without pass" '{"ok":true,"enforced":true,"ready":true,"valid":false}' "$(body $B/api/access/session)"

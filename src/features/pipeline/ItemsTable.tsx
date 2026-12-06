@@ -44,13 +44,18 @@ const FLAG_TITLE: Record<S4FlagName, string> = {
   extra: "It has one more knowledge file than its parts call for",
   irregular: "One of its knowledge files lacks some of the usual sections",
 };
-const norm = (s: string) => fold(s).replace(/[^a-z0-9]+/g, " ").trim();
+/** Folded for search: no diacritics, lower case, letters and digits of every script kept (a Devanagari or Cyrillic query must not fold to nothing). */
+const norm = (s: string) => fold(s).replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
 
+/** What a row is found by: its id, its title and its date both as the row shows it ("2 December 1974") and as 1974-12-02. */
 function useHaystack(rows: S4Rows | undefined) {
   return useMemo(() => {
     if (!rows) return [];
     const { id } = rows.cols, label = rows.label;
-    return id.map((x, i) => norm(`${x} ${rows.kind === "v" ? verseLabel(x) : label?.[i] ?? ""} ${rows.date?.[i] ?? ""}`));
+    return id.map((x, i) => {
+      const d = rows.date?.[i] ?? "";
+      return ` ${norm(`${x} ${rows.kind === "v" ? verseLabel(x) : label?.[i] ?? ""} ${d} ${d ? dateWords(d) : ""}`)} `;
+    });
   }, [rows]);
 }
 
@@ -100,7 +105,10 @@ export function ItemsTable({ coll, by, group, onClearGroup }: { coll: S4Collecti
 
   const idx = useMemo(() => {
     if (!rows) return [] as number[];
-    const c = rows.cols, gi = groupIndex >= 0 && by ? rows.gi[by] : null, nq = norm(query), bit = flag ? S4_FLAG[flag] : 0;
+    // a query of signs only (no letter, no digit, in any script) matches nothing, rather than everything
+    const c = rows.cols, gi = groupIndex >= 0 && by ? rows.gi[by] : null, nq = norm(query), none = !!query.trim() && !nq, bit = flag ? S4_FLAG[flag] : 0;
+    if (none) return [] as number[];
+    const needle = /^\p{N}/u.test(nq) ? ` ${nq}` : nq;   // a number matches from the start of a word: "2 December 1974" is not inside "12 December 1974"
     const keep = (i: number) => {
       switch (st) {
         case "complete": return c.st[i] === 2 && c.exp[i] > 0;
@@ -115,7 +123,7 @@ export function ItemsTable({ coll, by, group, onClearGroup }: { coll: S4Collecti
       if (!keep(i)) continue;
       if (gi && gi[i] !== groupIndex) continue;
       if (bit && (c.fl[i] & bit) === 0) continue;
-      if (nq && !hay[i].includes(nq)) continue;
+      if (nq && !hay[i].includes(needle)) continue;
       out.push(i);
     }
     if (sort !== "order") {
@@ -147,9 +155,9 @@ export function ItemsTable({ coll, by, group, onClearGroup }: { coll: S4Collecti
     <div className="min-w-0">
       <div role="group" aria-label={`Filter the ${many}`} className={ROW}>
         <label className="relative w-44 shrink-0 sm:w-auto sm:min-w-[13rem] sm:max-w-xs sm:flex-1">
-          <span className="sr-only">Search the {many} by title or id</span>
+          <span className="sr-only">Search the {many} by title{rows?.date ? ", id or date" : " or id"}</span>
           <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint" />
-          <input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Title or id…" autoComplete="off" spellCheck={false}
+          <input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={rows?.date ? "Title, id or date…" : "Title or id…"} autoComplete="off" spellCheck={false}
             className="input h-11 rounded-full pl-9 text-sm sm:h-8" />
         </label>
         <Choice size="sm" aria-label="Show" value={st} onChange={(v) => set({ st: v === "all" ? null : v })} className="shrink-0 flex-nowrap"
@@ -185,7 +193,7 @@ export function ItemsTable({ coll, by, group, onClearGroup }: { coll: S4Collecti
           : idx.length === 0 ? <Empty icon={<Search />} title="Nothing matches" className="py-10">No {one} fits these filters.</Empty>
             : (
               <div role="table" aria-label={`${KIND_LABEL[coll.kind]}s and their knowledge files`} aria-rowcount={idx.length + 1} className="card mt-3 min-w-0 overflow-hidden">
-                <div role="row" style={tracks} className={cn("hidden items-center gap-3 border-b border-line bg-raised/60 px-4 py-2 md:grid", cols)}>
+                <div role="row" aria-rowindex={1} style={tracks} className={cn("hidden items-center gap-3 border-b border-line bg-raised/60 px-4 py-2 md:grid", cols)}>
                   <span role="columnheader"><span className="sr-only">Status</span></span>
                   <span role="columnheader" className="label">{KIND_LABEL[coll.kind]}</span>
                   {hasDate && <span role="columnheader" className="label">Date</span>}
@@ -195,7 +203,7 @@ export function ItemsTable({ coll, by, group, onClearGroup }: { coll: S4Collecti
                   <span role="columnheader" className="label text-right">File size</span>
                   <span role="columnheader" className="label text-right">Open</span>
                 </div>
-                <div ref={scroller} tabIndex={0} aria-label={`${KIND_LABEL[coll.kind]}s (scrollable)`} className="scrollbar-thin overflow-y-auto overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring" style={{ height: Math.min(idx.length * ROW_H, 620) }}>
+                <div ref={scroller} role="rowgroup" tabIndex={0} className="scrollbar-thin overflow-y-auto overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring" style={{ height: Math.min(idx.length * ROW_H, 620) }}>
                   <div style={{ height: virt.getTotalSize(), position: "relative" }}>
                     {virt.getVirtualItems().map((v) => {
                       const i = idx[v.index], c = rows.cols, id = c.id[i];

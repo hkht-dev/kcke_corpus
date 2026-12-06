@@ -2,15 +2,19 @@
  * Shared UI primitives.
  * Stable since wave 1: Page, PageHeader, Loading, ErrorState, Empty, Stat, Chip, nf, compact (props unchanged; new props are optional).
  * Added: Button, IconButton, Tabs (+TabPanel), Segmented, Tooltip, Badge, Dialog, Sheet, Kbd, SectionTitle, Skeleton, Spinner.
+ * Added (audit build, 6 Dec 2026): NotFoundState, loadFailure / isNotFound, useModal, useBackCloses, usePrefetchOnIntent /
+ * prefetchRoute; Stat `size="sm"` and `to`.
  */
 import {
-  cloneElement, useCallback, useEffect, useId, useRef, useState,
+  cloneElement, isValidElement, useCallback, useContext, useEffect, useId, useRef, useState,
   type ButtonHTMLAttributes, type CSSProperties, type HTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type ReactElement, type ReactNode, type Ref, type RefObject,
 } from "react";
 import { createPortal } from "react-dom";
-import { Link } from "react-router-dom";
+import { Link, matchRoutes, type RouteObject } from "react-router-dom";
+import { QueryClientContext } from "@tanstack/react-query";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronRight, TriangleAlert, X } from "lucide-react";
+import { ArrowLeft, ChevronRight, RotateCw, Search, SearchX, TriangleAlert, WifiOff, X } from "lucide-react";
+import { useUi } from "@/lib/store";
 import { cn } from "@/lib/cn";
 
 /* ───────────────────────────── layout ───────────────────────────── */
@@ -19,8 +23,12 @@ export function Page({ children, className, wide }: { children: ReactNode; class
   return <main className={cn("mx-auto w-full px-4 sm:px-6 py-8", wide ? "max-w-[1400px]" : "max-w-6xl", className)}>{children}</main>;
 }
 
+/** One step of a breadcrumb trail. A step with `to` is a page above this one (a link); the LAST step without `to` is the
+ *  page itself (aria-current="page"). A step in the middle without `to` is plain text: a grouping that has no page. */
+export type Crumb = { label: string; to?: string };
+
 export function PageHeader({ eyebrow, title, lede, actions, crumbs, gradient, className }: {
-  eyebrow?: ReactNode; title: ReactNode; lede?: ReactNode; actions?: ReactNode; crumbs?: { label: string; to?: string }[];
+  eyebrow?: ReactNode; title: ReactNode; lede?: ReactNode; actions?: ReactNode; crumbs?: Crumb[];
   /** paint the eyebrow with the accent gradient (true) or the aurora gradient ("aurora") */
   gradient?: boolean | "aurora"; className?: string;
 }) {
@@ -28,18 +36,21 @@ export function PageHeader({ eyebrow, title, lede, actions, crumbs, gradient, cl
     <header className={cn("mb-8", className)}>
       {crumbs && (
         <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1 text-sm text-muted">
-          {crumbs.map((c, i) => (
-            <span key={i} className="flex items-center gap-1">
-              {i > 0 && <ChevronRight aria-hidden className="size-3.5 text-faint" />}
-              {c.to
-                ? <Link to={c.to} className="rounded-sm underline-offset-4 transition-colors hover:text-accent hover:underline">{c.label}</Link>
-                : <span aria-current="page" className="text-ink">{c.label}</span>}
-            </span>
-          ))}
+          {crumbs.map((c, i) => {
+            const here = i === crumbs.length - 1 && !c.to;     // only the last step can be the page itself
+            return (
+              <span key={i} className="flex items-center gap-1">
+                {i > 0 && <ChevronRight aria-hidden className="size-3.5 text-faint" />}
+                {c.to
+                  ? <Link to={c.to} className="rounded-sm underline-offset-4 transition-colors hover:text-accent hover:underline">{c.label}</Link>
+                  : <span aria-current={here ? "page" : undefined} className={here ? "text-ink" : undefined}>{c.label}</span>}
+              </span>
+            );
+          })}
         </nav>
       )}
       {eyebrow && (
-        <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+        <div className="eyebrow mb-2 flex items-center gap-2">
           <span aria-hidden className="h-px w-6 shrink-0 bg-[image:var(--grad-accent)]" />
           <span className={cn("min-w-0", gradient === "aurora" ? "gradient-text-aurora" : gradient ? "gradient-text" : undefined)}>{eyebrow}</span>
         </div>
@@ -53,6 +64,7 @@ export function PageHeader({ eyebrow, title, lede, actions, crumbs, gradient, cl
   );
 }
 
+/** The heading of a section of a page (R3): `.h-section` for h2, `.h-card` for a sub-section (h3, h4). One size each. */
 export function SectionTitle({ eyebrow, title, lede, actions, as: Tag = "h2", className, id }: {
   eyebrow?: ReactNode; title: ReactNode; lede?: ReactNode; actions?: ReactNode; as?: "h2" | "h3" | "h4"; className?: string; id?: string;
 }) {
@@ -60,7 +72,7 @@ export function SectionTitle({ eyebrow, title, lede, actions, as: Tag = "h2", cl
     <div className={cn("mb-5 flex flex-wrap items-end justify-between gap-3", className)}>
       <div className="min-w-0">
         {eyebrow && <div className="eyebrow mb-1">{eyebrow}</div>}
-        <Tag id={id} className={cn("font-display font-semibold tracking-tight text-ink", Tag === "h2" ? "text-2xl sm:text-3xl" : Tag === "h3" ? "text-xl sm:text-2xl" : "text-lg")}>{title}</Tag>
+        <Tag id={id} className={Tag === "h2" ? "h-section" : "h-card"}>{title}</Tag>
         {lede && <p className="mt-1.5 max-w-2xl text-pretty text-sm text-muted sm:text-base">{lede}</p>}
       </div>
       {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
@@ -107,16 +119,102 @@ export const Loading = ({ label = "Loading…", variant = "spinner", className }
   )
 );
 
-export const ErrorState = ({ error, title = "Could not load this content.", onRetry }: { error: unknown; title?: ReactNode; onRetry?: () => void }) => (
-  <div role="alert" className="card flex items-start gap-3 p-5 text-sm text-muted">
-    <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-danger/12 text-danger"><TriangleAlert aria-hidden className="size-4" /></span>
-    <div className="min-w-0 flex-1">
-      <div className="font-medium text-ink">{title}</div>
-      <div className="mt-0.5 break-words text-faint">{String((error as Error)?.message ?? error)}</div>
-      {onRetry && <button type="button" onClick={onRetry} className="btn btn-sm mt-3">Try again</button>}
+/** Why a file could not be loaded: it is not there (404, 410), the connection is lost, or something else went wrong
+ *  (a server error, a broken file). The loaders throw `"<status> <url>"` (src/lib/data.ts getJSON). */
+export type LoadFailure = "missing" | "offline" | "failed";
+export function loadFailure(error: unknown): LoadFailure {
+  const e = error as { message?: unknown; status?: unknown } | null | undefined;
+  const msg = String(e?.message ?? error ?? "");
+  const status = typeof e?.status === "number" ? e.status : Number(/^(\d{3})\b/.exec(msg)?.[1] ?? NaN);
+  if (status === 404 || status === 410) return "missing";
+  if (Number.isFinite(status)) return "failed";
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return "offline";
+  if (/failed to fetch|networkerror|network ?error|load failed|network request failed|err_internet|err_network/i.test(msg)) return "offline";
+  return "failed";
+}
+/** The file asked for does not exist (as opposed to a request that failed): the page should say "… not found". */
+export const isNotFound = (error: unknown) => loadFailure(error) === "missing";
+
+const FAILURE: Record<LoadFailure, { title: string; text: string }> = {
+  missing: { title: "Not found.", text: "Nothing in the collection is stored at this address. It may be mistyped, or not be in the corpus yet." },
+  offline: { title: "Could not load this content.", text: "The connection seems to be lost. Check it, then try again." },
+  failed: { title: "Could not load this content.", text: "The server did not send it this time. Try again in a moment." },
+};
+
+/**
+ * A request that failed, said in plain words — never a file path or a status code (those go to the console).
+ * "Try again" refetches whatever failed on the page (every query in error), unless the caller passes its own `onRetry`;
+ * a file that is not there gets no "Try again" (asking again would not bring it), unless the caller passes `onRetry`.
+ * Coming back online refetches by itself.
+ */
+export function ErrorState({ error, title, onRetry }: { error: unknown; title?: ReactNode; onRetry?: () => void }) {
+  const kind = loadFailure(error);
+  const qc = useContext(QueryClientContext);
+  const [busy, setBusy] = useState(false);
+  const detail = String((error as Error)?.message ?? error);
+  useEffect(() => { console.info(`[load] ${detail}`); }, [detail]);
+  const again = onRetry ?? (kind !== "missing" && qc
+    ? () => { setBusy(true); void qc.refetchQueries({ type: "active", predicate: (q) => q.state.status === "error" }).finally(() => setBusy(false)); }
+    : undefined);
+  const latest = useRef(again); latest.current = again;
+  const canRetry = !!again;
+  useEffect(() => {
+    if (kind !== "offline" || !canRetry) return;
+    const back = () => latest.current?.();
+    window.addEventListener("online", back);
+    return () => window.removeEventListener("online", back);
+  }, [kind, canRetry]);
+  const Icon = kind === "offline" ? WifiOff : kind === "missing" ? SearchX : TriangleAlert;
+  return (
+    <div role="alert" className="card flex items-start gap-3 p-5 text-sm text-muted">
+      <span className={cn("mt-0.5 grid size-8 shrink-0 place-items-center rounded-full", kind === "missing" ? "bg-raised text-muted" : "bg-danger/12 text-danger")}><Icon aria-hidden className="size-4" /></span>
+      <div className="min-w-0 flex-1">
+        <div className="font-medium text-ink">{title ?? FAILURE[kind].title}</div>
+        <p className="mt-0.5 text-pretty text-muted">{FAILURE[kind].text}</p>
+        {again && (
+          <button type="button" onClick={again} disabled={busy} aria-busy={busy || undefined} className="btn btn-sm mt-3">
+            {busy ? <Spinner className="size-3.5" /> : <RotateCw aria-hidden className="size-3.5" />}Try again
+          </button>
+        )}
+      </div>
     </div>
-  </div>
-);
+  );
+}
+
+/**
+ * The one answer of an item page to an address that matches nothing (A9a-12): eyebrow "Not in the corpus", the heading
+ * "<Thing> not found" (the tab title follows it), one plain sentence, and the ways on — the list the thing belongs to,
+ * then search. Render it inside the page's own <Page>. Use it when the id is unknown or the item's file answers 404
+ * (`isNotFound(error)`); a request that failed otherwise is an <ErrorState> (it offers "Try again").
+ */
+export function NotFoundState({ thing, id, lede, crumbs, back, children }: {
+  /** what was looked for, as a heading begins: "Letter", "Song", "Place" */
+  thing: string;
+  /** the part of the address that matched nothing, quoted in the sentence */
+  id?: string;
+  /** a sentence in place of the default one */
+  lede?: ReactNode;
+  crumbs?: Crumb[];
+  /** the list the thing belongs to: the first way on */
+  back?: { label: string; to: string };
+  /** more ways on (buttons), after the list */
+  children?: ReactNode;
+}) {
+  const openPalette = useUi((s) => s.setPaletteOpen);
+  const said = lede ?? (id
+    ? <>Nothing in the collection has the address “<span className="break-all">{id}</span>”. It may be mistyped, or it may not be in the corpus yet.</>
+    : "Nothing in the collection has this address. It may be mistyped, or it may not be in the corpus yet.");
+  return (
+    <>
+      <PageHeader crumbs={crumbs} eyebrow="Not in the corpus" title={`${thing} not found`} lede={said} />
+      <div className="flex flex-wrap gap-2">
+        {back && <Button to={back.to} icon={<ArrowLeft aria-hidden />}>{back.label}</Button>}
+        {children}
+        <Button onClick={() => openPalette(true)} icon={<Search aria-hidden />}>Search the corpus</Button>
+      </div>
+    </>
+  );
+}
 
 export const Empty = ({ children, icon, title, action, className }: { children?: ReactNode; icon?: ReactNode; title?: ReactNode; action?: ReactNode; className?: string }) => (
   <div className={cn("py-16 text-center text-muted", className)}>
@@ -136,29 +234,49 @@ const TONE_TEXT: Record<Tone, string> = {
   neutral: "text-muted", accent: "text-accent", success: "text-success", warn: "text-warn", danger: "text-danger",
   verses: "text-verses", lectures: "text-lectures", letters: "text-letters", books: "text-books", songs: "text-songs", convo: "text-convo",
 };
+/* A tone on its own 12 % tint: the text is the tone mixed one fifth with ink, so that small text keeps 4.5:1 on the tint over
+   every surface in the three themes (the pure tone falls to 4.0:1 on --raised in light and sepia; A9b-11). */
 const TONE_SOFT: Record<Tone, string> = {
-  neutral: "border-line bg-raised text-muted", accent: "border-accent/30 bg-accent/12 text-accent", success: "border-success/30 bg-success/12 text-success",
-  warn: "border-warn/30 bg-warn/12 text-warn", danger: "border-danger/30 bg-danger/12 text-danger", verses: "border-verses/30 bg-verses/12 text-verses",
-  lectures: "border-lectures/30 bg-lectures/12 text-lectures", letters: "border-letters/30 bg-letters/12 text-letters",
-  books: "border-books/30 bg-books/12 text-books", songs: "border-songs/30 bg-songs/12 text-songs", convo: "border-convo/30 bg-convo/12 text-convo",
+  neutral: "border-line bg-raised text-muted",
+  accent: "border-accent/30 bg-accent/12 text-[color-mix(in_srgb,var(--accent)_80%,var(--ink))]",
+  success: "border-success/30 bg-success/12 text-[color-mix(in_srgb,var(--success)_80%,var(--ink))]",
+  warn: "border-warn/30 bg-warn/12 text-[color-mix(in_srgb,var(--warn)_80%,var(--ink))]",
+  danger: "border-danger/30 bg-danger/12 text-[color-mix(in_srgb,var(--danger)_80%,var(--ink))]",
+  verses: "border-verses/30 bg-verses/12 text-[color-mix(in_srgb,var(--c-verses)_80%,var(--ink))]",
+  lectures: "border-lectures/30 bg-lectures/12 text-[color-mix(in_srgb,var(--c-lectures)_80%,var(--ink))]",
+  letters: "border-letters/30 bg-letters/12 text-[color-mix(in_srgb,var(--c-letters)_80%,var(--ink))]",
+  books: "border-books/30 bg-books/12 text-[color-mix(in_srgb,var(--c-books)_80%,var(--ink))]",
+  songs: "border-songs/30 bg-songs/12 text-[color-mix(in_srgb,var(--c-songs)_80%,var(--ink))]",
+  convo: "border-convo/30 bg-convo/12 text-[color-mix(in_srgb,var(--c-convo)_80%,var(--ink))]",
 };
 const TONE_BAR: Record<Tone, string> = {
   neutral: "bg-line-strong", accent: "bg-accent", success: "bg-success", warn: "bg-warn", danger: "bg-danger",
   verses: "bg-verses", lectures: "bg-lectures", letters: "bg-letters", books: "bg-books", songs: "bg-songs", convo: "bg-convo",
 };
 
-export function Stat({ label, value, sub, className, icon, tone }: { label: string; value: ReactNode; sub?: ReactNode; className?: string; icon?: ReactNode; tone?: Tone }) {
-  return (
-    <div className={cn("card relative p-4", className)}>
-      {tone && <span aria-hidden className={cn("absolute inset-y-3 left-0 w-0.5 rounded-full", TONE_BAR[tone])} />}
+/**
+ * A figure with its label (R10): the number in ink, the collection shown by `tone` (a bar on the left edge).
+ * `size="sm"`: the compact tile for a row of figures INSIDE a card or a list (an inset tile, 24 px figure).
+ * `to`: the whole tile is a link.
+ */
+export function Stat({ label, value, sub, className, icon, tone, size = "md", to }: {
+  label: string; value: ReactNode; sub?: ReactNode; className?: string; icon?: ReactNode; tone?: Tone; size?: "md" | "sm"; to?: string;
+}) {
+  const sm = size === "sm";
+  const body = (
+    <>
+      {tone && <span aria-hidden className={cn("absolute left-0 w-0.5 rounded-full", sm ? "inset-y-2.5" : "inset-y-3", TONE_BAR[tone])} />}
       <div className="flex items-center justify-between gap-2">
         <div className="label">{label}</div>
         {icon && <span aria-hidden className={cn("shrink-0 [&>svg]:size-4", TONE_TEXT[tone ?? "neutral"])}>{icon}</span>}
       </div>
-      <div className="mt-1.5 font-display text-3xl font-semibold leading-none tabular-nums tracking-tight text-ink">{value}</div>
+      <div className={cn("font-display font-semibold leading-none tabular-nums tracking-tight text-ink", sm ? "mt-1 text-2xl" : "mt-1.5 text-3xl")}>{value}</div>
       {sub && <div className="mt-1.5 text-xs text-muted">{sub}</div>}
-    </div>
+    </>
   );
+  const cls = cn("relative", sm ? "rounded-xl border border-line bg-bg/40 p-3.5" : "card p-4",
+    to && "block transition-colors hover:border-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent", className);
+  return to ? <Link to={to} viewTransition className={cls}>{body}</Link> : <div className={cls}>{body}</div>;
 }
 
 export const Chip = ({ children, className, ...p }: HTMLAttributes<HTMLSpanElement>) => <span className={cn("chip", className)} {...p}>{children}</span>;
@@ -280,7 +398,8 @@ export function Tabs<T extends string>({ tabs, value, onChange, className, varia
               ? <motion.span layoutId={`${base}-thumb`} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 40 }} className="absolute inset-0 rounded-full bg-accent-soft" />
               : <motion.span layoutId={`${base}-thumb`} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 40 }} className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-[image:var(--grad-accent)]" />)}
             <span className="relative inline-flex items-center gap-1.5 [&>svg]:size-4">{t.icon}{t.label}
-              {t.count != null && <span className={cn("rounded-full px-1.5 text-[0.6875rem] tabular-nums", on ? "bg-accent/15" : "bg-raised text-faint")}>{t.count}</span>}
+              {/* the count of the selected tab in ink: the accent on its own tint over --accent-soft is 3.7:1 in light (A9b-11) */}
+              {t.count != null && <span className={cn("rounded-full px-1.5 text-[0.6875rem] tabular-nums", on ? "bg-accent/15 text-ink" : "bg-raised text-faint")}>{t.count}</span>}
             </span>
           </button>
         );
@@ -293,7 +412,8 @@ export function TabPanel({ idBase, id, active, children, className }: { idBase: 
 }
 
 export interface SegmentedOption<T extends string = string> { value: T; label: ReactNode; icon?: ReactNode; title?: string }
-/** A compact single-choice control (radiogroup) with a sliding thumb. */
+/** A compact single-choice control (radiogroup) with a sliding thumb. The chosen option has the one look of "selected"
+ *  among its peers (R7): accent text on --accent-soft, as a .tab. */
 export function Segmented<T extends string>({ options, value, onChange, size = "md", className, full, "aria-label": ariaLabel }: {
   options: SegmentedOption<T>[]; value: T; onChange: (v: T) => void; size?: "sm" | "md"; className?: string; full?: boolean; "aria-label": string;
 }) {
@@ -307,8 +427,8 @@ export function Segmented<T extends string>({ options, value, onChange, size = "
         return (
           <button key={o.value} type="button" role="radio" data-rove={o.value} aria-checked={on} title={o.title} tabIndex={on ? 0 : -1} onClick={() => onChange(o.value)}
             className={cn("relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-medium transition-colors",
-              size === "sm" ? "h-7 px-2.5 text-xs" : "h-8 px-3 text-[0.8125rem]", full && "flex-1", on ? "text-ink" : "text-muted hover:text-ink")}>
-            {on && <motion.span layoutId={`${id}-seg`} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 560, damping: 42 }} className="absolute inset-0 rounded-full border border-line bg-surface shadow-e1" />}
+              size === "sm" ? "h-7 px-2.5 text-xs" : "h-8 px-3 text-[0.8125rem]", full && "flex-1", on ? "text-accent" : "text-muted hover:text-ink")}>
+            {on && <motion.span layoutId={`${id}-seg`} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 560, damping: 42 }} className="absolute inset-0 rounded-full bg-accent-soft" />}
             <span className="relative inline-flex items-center gap-1.5 [&>svg]:size-3.5">{o.icon}{o.label}</span>
           </button>
         );
@@ -317,20 +437,135 @@ export function Segmented<T extends string>({ options, value, onChange, size = "
   );
 }
 
+/* ───────────────────────────── Back closes a layer ───────────────────────────── */
+
+/*
+ * On a phone or a tablet (below the lg breakpoint, or a touch screen), a layer over the page — the site menu, a sheet, a
+ * dialog, the verse panel, the search palette, the time lens, a toolbar menu — has an entry of its own in the browser's
+ * history while it is open. The phone's Back (Android's Back, the iOS edge swipe) then closes the layer and the reader
+ * stays on the page, at the same place (A13-04). Closed by its own button, Escape or a tap outside, the layer takes its
+ * entry away again, so that no dead step is left behind. A link followed from inside the layer takes the place of the
+ * layer's entry, so that Back from the new page returns to the page the layer was opened on, not to a copy of it.
+ * The router never sees a layer's entry: it is the same address, with the router's own state copied into it.
+ */
+const LAYER = "vaniLayer";
+type LayerEntry = { token: number; close: () => void; href: string; own: boolean; popped: boolean };
+const openLayers: LayerEntry[] = [];
+let layerSeq = 0;
+/** history.back() calls of ours whose popstate has not arrived; history changes asked for meanwhile wait for it */
+let pendingBack = 0;
+let waiting: (() => void)[] = [];
+let backTimer = 0;
+let origPush: History["pushState"] | null = null;
+let origReplace: History["replaceState"] | null = null;
+const layerOf = (state: unknown): number => {
+  const v = state && typeof state === "object" ? (state as Record<string, unknown>)[LAYER] : undefined;
+  return typeof v === "number" ? v : 0;
+};
+const withoutLayer = (state: unknown) => {
+  if (!state || typeof state !== "object" || !(LAYER in state)) return state;
+  const rest = { ...(state as Record<string, unknown>) }; delete rest[LAYER]; return rest;
+};
+/** the layer whose entry is replaced by someone else's state no longer has an entry of its own */
+const disown = (token: number) => { const l = openLayers.find((x) => x.token === token); if (l) l.own = false; };
+const backClosesHere = () => typeof window !== "undefined" && !!window.matchMedia?.("(max-width: 1023.98px), (pointer: coarse)").matches;
+
+function flushWaiting() {
+  window.clearTimeout(backTimer);
+  pendingBack = 0;
+  const run = waiting; waiting = [];
+  for (const f of run) f();
+}
+function goBack() {
+  pendingBack++;
+  window.clearTimeout(backTimer);
+  backTimer = window.setTimeout(flushWaiting, 1500);    // a popstate that never comes must not hold the router's changes back
+  history.back();
+}
+function hookHistory() {
+  if (origPush) return;
+  const push = (origPush = history.pushState.bind(history));
+  const replace = (origReplace = history.replaceState.bind(history));
+  history.pushState = function pushState(state: unknown, unused: string, url?: string | URL | null) {
+    if (pendingBack > 0) { waiting.push(() => history.pushState(state, unused, url)); return; }
+    const t = layerOf(history.state);
+    if (t && url != null) { disown(t); replace(state, unused, url); return; }      // a link followed from inside a layer
+    push(state, unused, url);
+  };
+  history.replaceState = function replaceState(state: unknown, unused: string, url?: string | URL | null) {
+    if (pendingBack > 0) { waiting.push(() => history.replaceState(withoutLayer(state), unused, url)); return; }
+    const t = layerOf(history.state);
+    replace(state, unused, url);
+    if (t && !layerOf(state)) disown(t);
+  };
+  window.addEventListener("popstate", (e) => {
+    if (pendingBack > 0) {                       // our own step back, after a layer was closed by its own button
+      e.stopImmediatePropagation();
+      if (--pendingBack === 0) flushWaiting();
+      return;
+    }
+    const at = layerOf(e.state);
+    const closing = openLayers.filter((l) => l.token > at);
+    if (!closing.length) return;
+    // Back from a layer's own entry: the page under it has the same address and the router has nothing to do
+    if (closing.every((l) => l.own) && window.location.href === closing[0].href) e.stopImmediatePropagation();
+    for (const l of closing.reverse()) { l.popped = true; l.close(); }
+  }, true);
+}
+
+/** While `open`, Back closes the layer instead of leaving the page (phones and tablets only). Dialog and Sheet do it
+ *  through useModal; a hand-made layer calls it with its own open state and close function. */
+export function useBackCloses(open: boolean, onClose: () => void) {
+  const close = useRef(onClose); close.current = onClose;
+  useEffect(() => {
+    if (!open || !backClosesHere()) return;
+    hookHistory();
+    const layer: LayerEntry = { token: ++layerSeq, close: () => close.current(), href: window.location.href, own: true, popped: false };
+    openLayers.push(layer);
+    const enter = () => { layer.href = window.location.href; origPush!({ ...((history.state as object | null) ?? {}), [LAYER]: layer.token }, ""); };
+    if (pendingBack > 0) waiting.push(enter); else enter();
+    return () => {
+      const i = openLayers.indexOf(layer); if (i >= 0) openLayers.splice(i, 1);
+      waiting = waiting.filter((f) => f !== enter);
+      if (layer.popped || !layer.own) return;
+      if (layerOf(history.state) === layer.token) goBack();
+    };
+  }, [open]);
+}
+
 /* ───────────────────────────── dialog & sheet ───────────────────────────── */
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 let locks = 0;
-/** Modal behaviour for an open overlay: focus moves in and is trapped, Escape closes, the page behind does not scroll, focus returns on close. */
-function useModal(open: boolean, onClose: () => void, panel: RefObject<HTMLElement | null>) {
+/**
+ * Modal behaviour for an open overlay — the one primitive every overlay shares (A9b-31): focus moves in and is trapped,
+ * Escape closes, the page behind does not scroll and is inert (not focusable, not read by a screen reader), Back closes
+ * on a phone (useBackCloses), and focus returns to where it was on close. `panel` is the overlay's element (role="dialog",
+ * aria-modal="true", tabIndex={-1}); mark what should take focus first with `data-autofocus`.
+ */
+export function useModal(open: boolean, onClose: () => void, panel: RefObject<HTMLElement | null>) {
   const close = useRef(onClose); close.current = onClose;
+  useBackCloses(open, onClose);
   useEffect(() => {
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
     const root = document.documentElement;
     const gutter = window.innerWidth - root.clientWidth;
     if (locks++ === 0) { root.style.overflow = "hidden"; if (gutter > 0) root.style.paddingRight = `${gutter}px`; }
+    // everything beside the overlay's own branch of <body> is inert while it is open (live regions keep speaking)
+    const inert: HTMLElement[] = [];
+    const shut = () => {
+      let top: HTMLElement | null = panel.current;
+      while (top && top.parentElement !== document.body) top = top.parentElement;
+      if (!top || inert.length) return;
+      for (const n of Array.from(document.body.children) as HTMLElement[]) {
+        if (n === top || n.inert || n.matches("script, style, link, [aria-live], [role='status'], [role='alert']")) continue;
+        n.inert = true; inert.push(n);
+      }
+    };
+    shut();
     const raf = requestAnimationFrame(() => {
+      shut();
       const el = panel.current; if (!el || el.contains(document.activeElement)) return;
       (el.querySelector<HTMLElement>("[data-autofocus]") ?? el).focus({ preventScroll: true });
     });
@@ -347,6 +582,7 @@ function useModal(open: boolean, onClose: () => void, panel: RefObject<HTMLEleme
     document.addEventListener("keydown", onKey, true);
     return () => {
       cancelAnimationFrame(raf); document.removeEventListener("keydown", onKey, true);
+      for (const n of inert) n.inert = false;
       if (--locks === 0) { root.style.overflow = ""; root.style.paddingRight = ""; }
       if (prev && document.contains(prev)) prev.focus({ preventScroll: true });
     };
@@ -362,7 +598,7 @@ function OverlayHeader({ title, description, onClose, hideClose, ids }: Pick<Ove
   return (
     <div className="flex shrink-0 items-start gap-3 border-b border-line px-5 py-4">
       <div className="min-w-0 flex-1">
-        {title && <h2 id={ids.t} className="font-display text-xl font-semibold tracking-tight text-ink">{title}</h2>}
+        {title && <h2 id={ids.t} className="h-card">{title}</h2>}
         {description && <p id={ids.d} className="mt-0.5 text-sm text-muted">{description}</p>}
       </div>
       {!hideClose && <button type="button" onClick={onClose} aria-label="Close" className="btn btn-ghost btn-icon btn-sm -mr-1.5"><X aria-hidden className="size-4" /></button>}
@@ -438,4 +674,60 @@ export function Sheet({ open, onClose, title, description, children, footer, sid
 export function useDisclosure(initial = false) {
   const [isOpen, set] = useState(initial);
   return { isOpen, open: useCallback(() => set(true), []), close: useCallback(() => set(false), []), toggle: useCallback(() => set((v) => !v), []) };
+}
+
+/* ───────────────────────────── page code fetched ahead ───────────────────────────── */
+
+const LAZY = Symbol.for("react.lazy");
+type LazyType = { $$typeof?: symbol; _init?: (payload: unknown) => unknown; _payload?: unknown; preload?: () => unknown };
+/** Starts the download of every lazily loaded component in a route's element (React.lazy keeps the promise: the page then
+ *  renders at once when it is opened). A failure is left for the page to show when it is opened. */
+function warm(node: unknown, depth = 0): void {
+  if (depth > 8 || node == null || typeof node !== "object") return;
+  if (Array.isArray(node)) { for (const n of node) warm(n, depth + 1); return; }
+  if (!isValidElement(node)) return;
+  const type = node.type as LazyType;
+  if (type && typeof type === "object" && type.$$typeof === LAZY) {
+    try { if (typeof type.preload === "function") type.preload(); else type._init?.(type._payload); } catch { /* pending or failed */ }
+  }
+  warm((node.props as { children?: unknown } | null)?.children, depth + 1);
+}
+const warmed = new Set<string>();
+/** Fetch the code of the page at `pathname` ahead of time (route tree as given to useRoutes / createBrowserRouter). */
+export function prefetchRoute(routes: RouteObject[], pathname: string) {
+  if (warmed.has(pathname)) return;
+  warmed.add(pathname);
+  const conn = (typeof navigator !== "undefined" ? (navigator as Navigator & { connection?: { saveData?: boolean } }).connection : undefined);
+  if (conn?.saveData || (typeof navigator !== "undefined" && navigator.onLine === false)) return;
+  for (const m of matchRoutes(routes, pathname) ?? []) warm(m.route.element);
+}
+/** Link intent fetches the page's code (A9c-22): a mouse resting on a link for 60 ms, a finger touching it, keyboard focus
+ *  on it. Mount once, with the routes of the site. */
+export function usePrefetchOnIntent(routes: RouteObject[]) {
+  useEffect(() => {
+    let timer = 0;
+    const linkOf = (t: EventTarget | null) => (t instanceof Element ? t.closest<HTMLAnchorElement>("a[href]") : null);
+    const go = (a: HTMLAnchorElement | null) => {
+      if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+      const u = new URL(a.href, window.location.href);
+      if (u.origin !== window.location.origin || u.pathname === window.location.pathname) return;
+      prefetchRoute(routes, u.pathname);
+    };
+    const over = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      window.clearTimeout(timer);
+      const a = linkOf(e.target);
+      if (a) timer = window.setTimeout(() => go(a), 60);
+    };
+    const now = (e: Event) => go(linkOf(e.target));
+    document.addEventListener("pointerover", over, { passive: true });
+    document.addEventListener("touchstart", now, { passive: true });
+    document.addEventListener("focusin", now);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("pointerover", over);
+      document.removeEventListener("touchstart", now);
+      document.removeEventListener("focusin", now);
+    };
+  }, [routes]);
 }

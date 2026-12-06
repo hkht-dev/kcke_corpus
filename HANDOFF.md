@@ -60,7 +60,7 @@ see §8 decision 1). The owner signed in with Google on 5 Dec at 19:34 and holds
 | What | Where | Notes |
 |---|---|---|
 | Source (read only) | `github.com/zelarhq/kkce-kg-poc`, branch `main` | `data/stage3` (texts), `data/stage4` (AI extractions). Never push there. |
-| This repository | `github.com/hkht-dev/kcke_corpus` (public) | Working branch **`claude/kind-dirac-nvp8a3`** — the only branch, so GitHub treats it as default. If a new session is told to use another branch, create it from the tip of this one (`git fetch origin claude/kind-dirac-nvp8a3 && git checkout -b <new> FETCH_HEAD`), push it, and record it here: releases read the data at a pinned commit, so any pushed branch works; the data proxy's fallback branch is `DEFAULT_BRANCH` in `lovable/overlay/src/vani/server/data-proxy.ts`. |
+| This repository | `github.com/hkht-dev/kcke_corpus` (public) | Working branch **`claude/kind-dirac-nvp8a3`**, GitHub's default branch. One other branch exists, `claude/festive-meitner-5ifye5` (the review session's, last commit 03:16 on 6 Dec, 13 behind and 0 ahead of the working branch at 06:35) — not worked on. If a new session is told to use another branch, bring it to the tip of this one (§3 step 1, "Branches"), push it, and record it here: releases read the data at a pinned commit, so any pushed branch works; the data proxy's fallback branch is `DEFAULT_BRANCH` in `lovable/overlay/src/vani/server/data-proxy.ts`. |
 | Lovable repository | `github.com/hkht-dev/v-atlas`, branch `main` | What Lovable builds and hosts (TanStack Start template + our overlay). Written only by `scripts/release/release.sh` (normal pushes). Lovable itself also commits there (e.g. its Google sign-in integration) — the release fast-forwards first. |
 | Lovable project | "Vani Atlas", id `831ca51d-f84b-40e2-9c59-b730ca0ef3e9` | Editor <https://lovable.dev/projects/831ca51d-f84b-40e2-9c59-b730ca0ef3e9>; published <https://vani-atlas.lovable.app> (publish slug `vani-atlas`). Free plan (the "Edit with Lovable" badge and agent/database limits come from it). |
 | Sign-in and database | Lovable Cloud (Supabase) of that project | Tables and rules: `supabase/migrations/0001–0004` (applied live). Administrators approve readers at `/admin/access`. Everything about the lock: `docs/LOVABLE_SUPABASE.md`. |
@@ -71,14 +71,14 @@ Repository layout (the README has the full table):
 
 | Path | What |
 |---|---|
-| `public/corpus/stage3/` | untouched mirror of stage 3 (32,705 files, 701 MB); `public/corpus/SOURCE.json` = source commit |
+| `public/corpus/stage3/` | untouched mirror of stage 3 (32,705 files, 675 MB — 701 MB on disk); `public/corpus/SOURCE.json` = source commit |
 | `data/stage4/` | untouched mirror of stage 4 (50,933 files, 5.96 GB; byte-identical to the source at `4dae31fe7d87`); `data/SOURCE_stage4.json` |
-| `public/index/` (57 MB) | generated indexes, incl. `stage4/` = stage 3 ↔ stage 4 links and coverage |
+| `public/index/` (88 MB, 4,437 files on 6 Dec 06:35) | generated indexes, incl. `stage4/` = stage 3 ↔ stage 4 links and coverage, `sem/` = the data of search by meaning |
 | `public/kg/` (241 MB) | generated knowledge digest (concepts, catalogues, units, questions asked, timeline) |
 | `public/pagefind/` (118 MB) | generated full-text search index (52,624 records) |
 | `src/` | the app; one folder per feature in `src/features/` |
 | `lovable/` | turns the app into the Lovable project: `apply_overlay.sh`, `overlay/` (server: data proxy + access lock) |
-| `scripts/` | generators (`build_all.py` runs the stale ones), sync, `release/` (release + lock tests), `ops/` (day-to-day operations), `qa/` (smoke test and probes), `sem/` (search by meaning, in progress) |
+| `scripts/` | generators (`build_all.py` runs the stale ones), sync, `release/` (release + lock tests), `ops/` (day-to-day operations), `qa/` (smoke test and probes), `sem/` (search by meaning: generator, validator, tests — `docs/SEM_NOTES.md`) |
 | `supabase/migrations/` | the database: readers' own data and access control |
 | `docs/` | the guides (§10) |
 
@@ -87,7 +87,16 @@ Repository layout (the README has the full table):
 1. **Repositories**: attach `hkht-dev/kcke_corpus` (push), `hkht-dev/v-atlas` (push) and `zelarhq/kkce-kg-poc` (read).
    Clone them side by side, e.g. `/home/user/kcke_corpus`, `/home/user/v-atlas`, `/home/user/kkce-kg-poc`. This
    repository is about 7 GB with its data (most of it `data/stage4`); clone it fully — the QA servers serve the data
-   from the working tree.
+   from the working tree, and a shallow clone is not enough for a release (it stops with "too shallow to find the
+   data commit" and names the repair: `git fetch --deepen=500` or `--unshallow`).
+   **Branches.** This repository: the working branch of §2. The Lovable clone: `main` — Lovable builds `main` only,
+   and `release.sh` pushes whatever branch the clone is on to that branch's upstream. A cloud session starts each
+   clone on its own session branch (often a single-branch clone), without an upstream and possibly behind; put them
+   right before anything else — in each clone `git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
+   && git fetch origin`, then in v-atlas `git checkout -B main origin/main` and here
+   `git checkout -B claude/kind-dirac-nvp8a3 origin/claude/kind-dirac-nvp8a3` (each then tracks its upstream; tried
+   on a single-branch clone). If the session must use its own branch here: `git checkout -B <its branch>
+   origin/claude/kind-dirac-nvp8a3 && git push -u origin <its branch>`, and record it in §2.
 2. **Tools**: Node 22 (`npm install` in this repository), Bun 1.4 (`bun install` in v-atlas; install Bun with
    `npm install -g bun` if it is missing), Python 3 with numpy (generators), Playwright with Chromium (preinstalled
    in Claude's cloud image — never `playwright install` there), git, curl, bash.
@@ -292,15 +301,30 @@ last savepoint on GitHub; continue from the code (`git log -- <folder>`), the re
 The full comparison with the feature list is `docs/STATUS_REPORT.md`. In short, in priority order:
 1. ~~Finish the tasks of §6 and release them.~~ Done: every builder finished by 00:45 and its work is live (releases
    9–13). Their open ends are below (items 8–9) and in the tracker rows they name.
-2. Search by meaning is built (release 11). Next for it: "Close in meaning" on talks and letters, a link from `/search`,
-   the corpus map by meaning (data generated), meaning inside the main search (`docs/SEM_NOTES.md`).
+2. Search by meaning is built (release 11; in the menu; "Close in meaning" on verses and prose chapters, and on talks
+   and letters since release 13). Next for it: a link from `/search`, the corpus map by meaning (data generated),
+   meaning inside the main search (`docs/SEM_NOTES.md`).
 3. Behaviour tests: done (48 flows, a release stage since release 9; 49 with search by meaning). Next: a phone run in
    every release (`FLOWS_MOBILE=1`), and flows for the rows still without one.
 4. With the owner (§8): a second real reader approved on the live site; e-mail sign-in tried; a real phone; Safari
    and Firefox.
-5. Songs have no knowledge layer (no stage 4 exists upstream) and are not in the corpus atlas.
+5. Songs have no knowledge layer yet and are not in the corpus atlas. Upstream it is planned: the song model is
+   accepted and its stages 1–3 are built, the stage 4 prompt and corpus entry are not
+   (`docs/KCKE_Vaishnava_Song_Source_Model_v1.md` in the source, read at `e08b4597e`). Also being prepared upstream
+   (same reading): a corpus of pastimes and memoirs — intake done 5–6 Dec, 19,106 chapter files in 83 books, its
+   stage 3 builder's dry run makes 19,816 episodes — not yet in the source's `data/stage3`. When it arrives, the sync
+   stops on the new top-level folder until it is listed in `KNOWN_FOLDERS` (`scripts/mirror_tool.py`; an owner's
+   decision, by design), and the app needs pages for it. Human review of the knowledge items is specified upstream
+   (`docs/KNOWLEDGE_VALIDATION_SYSTEM.md`: a named person decides, append-only ledger), starting with 3,569
+   Bhagavad-gītā items (`docs/CORPUS_SCALE_VALIDATION_PLAN.md`: "proposed plan, not yet adopted"); once reviewed
+   items arrive, the "pending review" label has to come from the data, item by item.
 6. Per-page titles and previews on Lovable (the server sends one head for every address).
-7. Data hygiene: partial dates shown as "undated", duplicate recordings, a people-network slug undercount (`LetterStub.toSlug`), "restore access" clears the block reason.
+7. Data hygiene: the letter index names only the first recipient of a letter to several people (`toSlug`; a
+   `toSlugs` field is asked of the index generator, finding A2b-04) — the people network and the person pages count
+   every recipient, the letters list and its recipient filter do not yet; 50 letters have no date in the source (10
+   more are dated by year or month only and are shown under that year); "restore access" clears the block reason.
+   (Done: talks dated by month or year read "day not recorded" / "year only"; a second file of a recording says "Same
+   recording as …" and the talks list hides it behind "Show duplicate recordings".)
 8. Speed and touch targets left by the speed builder (00:20): phone layouts for the time lens year grid and the song
    toolbar; 44 px `.chip` on phones (as the breadcrumbs do it) and the embed configurator's chips; per-year counts in
    `stats.json` that count each recording once (then the lens needs no talk list); a Devanagari-only font subset
@@ -383,6 +407,7 @@ The tracker's "Open decisions" section has the details; the short list:
 | `docs/DATA_PIPELINE.md`, `docs/INDEX_NOTES.md` | syncing the mirrors; what the indexes contain |
 | `docs/STAGE4_LINKS.md`, `docs/KG_PIPELINE.md` | stage 3 ↔ stage 4 links and coverage; the knowledge digest |
 | `docs/SEARCH_NOTES.md`, `docs/SEO.md` | full-text search; previews and search engines (only for an open build) |
+| `docs/SEM_NOTES.md` | search by meaning: the data, its generator, the packages it needs and how to rebuild it |
 | `docs/AUDIT_PROMPT.md` | the prompt for an independent end-to-end review in another account or session (read-only; ten parallel reviewers; gap matrix, connection map, defects, roadmap for later stages) — written 23:50 at the owner's request |
 
 ## 11. Session log (append-only; newest last)

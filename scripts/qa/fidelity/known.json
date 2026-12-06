@@ -1,0 +1,29 @@
+{
+  "about": "Known faults of the SOURCE (the stage 3 files) that make what a page prints differ from its file, each reviewed, with its reason. A difference listed here does not fail a fidelity check (scripts/qa/fidelity/*.mjs). Only faults of the source belong here — a fault of a page goes to the builder of that page and fails the check until it is fixed. Each entry: id (file stem), field (as the check names it), del and ins (the words of the one difference exactly as the check prints them between [- -] and {+ +}), reason, upstream (where the fault of the source is reported). An entry that no longer occurs is named by the check: remove it.",
+  "verses": [
+    {
+      "id": "CC_MADHYA_17_096", "field": "purport ¶1", "del": ["15.15)]]"], "ins": ["15.15)"],
+      "reason": "Link code of the source's conversion is broken here: the closing \"]]\" stands after the reference \"(Bg. 15.15)\" without its opening \"[[bg/15/15|\". The page shows the reference and not the stray code (src/components/RichText.tsx, WIKI_CLOSE).",
+      "upstream": "for docs/UPSTREAM_REPORT.md (listed in docs/audit/fix/handback/fidelity.md)"
+    },
+    {
+      "id": "CC_MADHYA_22_100", "field": "purport ¶3", "del": ["15.15)]]"], "ins": ["15.15)"],
+      "reason": "The same broken link code as in CC_MADHYA_17_096: a closing \"]]\" after \"(Bg. 15.15)\" without its opening. The page shows the reference and not the stray code.",
+      "upstream": "for docs/UPSTREAM_REPORT.md (listed in docs/audit/fix/handback/fidelity.md)"
+    }
+  ],
+  "letters": [],
+  "songs": [],
+  "prose": [
+    {
+      "id": "NOD_CH13", "field": "text", "del": ["4.30.20]]]"], "ins": ["4.30.20]"],
+      "reason": "Link code of the source's conversion is broken here: \"brahma-bhuta*[*SB 4.30.20] ]]\" has a closing \"]]\" without its opening \"[[\". The page shows the reference \"[SB 4.30.20]\" and not the stray code (src/components/RichText.tsx, WIKI_CLOSE).",
+      "upstream": "for docs/UPSTREAM_REPORT.md (listed in docs/audit/fix/handback/fidelity.md)"
+    },
+    {
+      "id": "NOD_CH35", "field": "text", "del": ["4.30.20]]]"], "ins": ["4.30.20]"],
+      "reason": "The same broken link code as in NOD_CH13: \"brahma-bhuta*[*SB 4.30.20] ]]\", a closing \"]]\" without its opening. The page shows the reference and not the stray code.",
+      "upstream": "for docs/UPSTREAM_REPORT.md (listed in docs/audit/fix/handback/fidelity.md)"
+    }
+  ]
+}

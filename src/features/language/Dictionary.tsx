@@ -138,9 +138,15 @@ export default function Dictionary() {
     for (const r of base) {
       if (r.key === sq) exact.push(r); else if (r.key.startsWith(sq)) prefix.push(r); else if (r.key.includes(sq)) inside.push(r);
     }
+    // Of the words that match once diacritics, hyphens and spaces are dropped, the word typed exactly comes first, then
+    // the same letters in another case, then the same letters with other punctuation: "nṝṇām" before "nṛṇām",
+    // "dekhi'" before "dekhi", "Viṣṇudāsa" before "viṣṇudāsa" (Array.sort keeps the order of the list among equals).
+    const typed = query.text.normalize("NFC"), lower = typed.toLowerCase(), folded = fold(typed);
+    const nearness = (r: Row) => (r.w === typed ? 0 : r.w.toLowerCase() === lower ? 1 : fold(r.w) === folded ? 2 : 3);
+    exact.sort((a, b) => nearness(a) - nearness(b) || (sort === "freq" ? byFreq(a, b) : 0));
     if (sort === "freq") { prefix.sort(byFreq); inside.sort(byFreq); }
     return [...exact, ...prefix, ...inside];
-  }, [mode, f, sq, query.unreadable, base, everything, sort]);
+  }, [mode, f, sq, query.text, query.unreadable, base, everything, sort]);
 
   const maxN = useMemo(() => rows.reduce((m, r) => Math.max(m, r.n), 1), [rows]);
   const cloud = useMemo(() => {

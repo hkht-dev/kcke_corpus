@@ -197,7 +197,7 @@ export default function SongPage() {
         {stanzas.map((s, i) => (
           <div key={s.n}>
             {i > 0 && <Ornament className="mx-auto max-w-[14rem] opacity-70" />}
-            <StanzaBlock s={s} songId={id} view={shown} wfw={wfw} canon={canon.data} authority={authority.data} sourceUrl={p.source_url_en} />
+            <StanzaBlock s={s} songId={id} view={shown} columns={canSwitch && shown === "both"} wfw={wfw} canon={canon.data} authority={authority.data} sourceUrl={p.source_url_en} />
           </div>
         ))}
         {!stanzas.length && <p className="py-12 text-center text-muted">The source file holds no stanzas for this song.</p>}

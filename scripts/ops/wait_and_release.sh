@@ -12,8 +12,11 @@ C="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$C" || exit 1
 : "${LOVABLE_DIR:?set LOVABLE_DIR to your clone of the Lovable repository}"
 OUT="${TMPDIR:-/tmp}/vani-wait-and-release.log"
 for i in $(seq 1 45); do
+  touch "$OUT.tsc-stamp"; t0=$(date +%s)
   if npx tsc --noEmit -p . > "$OUT.tsc" 2>&1; then
-    src=0; bash scripts/ops/savepoint.sh "$1" > "$OUT.save" 2>&1 || src=$?
+    # the save marks its commit "Type-check: clean" when no source file changed after this check started
+    echo "# type check of the whole tree, started $(date -u -d "@$t0" +%H:%M:%S) UTC, took $(( $(date +%s) - t0 )) s: 0 errors (exit 0)" > "$OUT.tsc-result"
+    src=0; TSC_RESULT="$OUT.tsc-result" TSC_STAMP="$OUT.tsc-stamp" bash scripts/ops/savepoint.sh "$1" > "$OUT.save" 2>&1 || src=$?
     grep -E "^(committed|nothing to commit|pushed|NOT |WARNING)" "$OUT.save"
     if [ "$src" != 0 ]; then echo "the save failed (exit $src): nothing released — read $OUT.save, repair, run again"; exit 1; fi
     H=$(git rev-parse HEAD)

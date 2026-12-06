@@ -6,20 +6,28 @@ import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen, BookOpenText, Check, ChevronDown, Ellipsis, Focus, GalleryVerticalEnd, Image as ImageIcon, Layers as LayersIcon, Quote, ScrollText, X } from "lucide-react";
 import { useCiteCounts, useVerse, useVerseChapter } from "@/lib/data";
 import type { RawVerse } from "@/lib/types";
-import { BOOK_TITLES, divisionKey, divisionLabel, rawPath, to, verseBook } from "@/lib/refs";
+import { BOOK_TITLES, divisionKey, divisionLabel, rawPath, to, unwiki, verseBook } from "@/lib/refs";
 import { usePrefs, useUi } from "@/lib/store";
-import { ErrorState, Page, PageHeader, nf } from "@/components/ui";
+import { ErrorState, Page, PageHeader, isNotFound, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
 import { AuthorityBadge, BodySkeleton, btn, CopyButton, iconBtn, MenuButton, menuItem, NavArrow, Ornament, PrevNext, Segmented, SizeControl, SourceLink, TextSkeleton } from "./bits";
-import { authorityOf, canonicalId, editionOf, fullLabel, isBengali, isTyping, longLabel, shortLabel, stemKnown, translatorOf, useDocTitle, useReaderMode, useResolvedVerse, verseQuery, type ReadMode } from "./lib";
+import { authorityOf, canonicalId, editionOf, fullLabel, isBengali, isTyping, longLabel, shortLabel, stemKnown, translatorOf, useDocTitle, useReaderMode, useResolvedVerse, verseQuery, VerseNotFound, type ReadMode } from "./lib";
 import { scriptOfBook, useReadingFonts } from "./skeleton";
 import { VerseLayers, type Layers } from "./VerseLayers";
 import { VerseHub } from "./VerseHub";
 import { ShareCard } from "./ShareCard";
 import { EmbedButton, KnowledgeSlot, RelatedVerses, Stage4Card } from "./Guarded";
 import { CloseInMeaning } from "@/features/sem";
+import { VerseInSongs } from "@/features/songs/VerseInSongs";
 import { isWidgetTarget } from "@/features/shell/dom";
+import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
+
+/** The keys the handler below adds, for the "?" list of shortcuts ("On this page"). */
+const PAGE_KEYS: PageKey[] = [
+  { keys: ["←"], label: "Previous verse" }, { keys: ["→"], label: "Next verse" },
+  { keys: ["f"], label: "Focus view on or off" }, { keys: ["Esc"], label: "Back to the study view" },
+];
 
 const LAYERS: { k: keyof Layers; label: string }[] = [
   { k: "deva", label: "Script" }, { k: "iast", label: "Transliteration" }, { k: "synonyms", label: "Word-for-word" }, { k: "translation", label: "Translation" }, { k: "purport", label: "Purport" },
@@ -71,13 +79,13 @@ function Verse({ id }: { id: string }) {
   const prev = useMemo(() => {
     if (!verses || i < 0) return null;
     const s = i > 0 ? verses[i - 1] : prevCh.data?.verses[prevCh.data.verses.length - 1];
-    if (s) return { href: to.verse(s.id), label: `Text ${s.label}`, sub: s.tr.replace(/\*+/g, ""), vid: s.id };
+    if (s) return { href: to.verse(s.id), label: `Text ${s.label}`, sub: unwiki(s.tr).replace(/\*+/g, ""), vid: s.id };
     return ch.data?.prev ? { href: to.chapter(ch.data.prev), label: divisionLabel(ch.data.prev), sub: "Previous chapter" } : null;
   }, [verses, i, prevCh.data, ch.data?.prev]);
   const next = useMemo(() => {
     if (!verses || i < 0) return null;
     const s = i < verses.length - 1 ? verses[i + 1] : nextCh.data?.verses[0];
-    if (s) return { href: to.verse(s.id), label: `Text ${s.label}`, sub: s.tr.replace(/\*+/g, ""), vid: s.id };
+    if (s) return { href: to.verse(s.id), label: `Text ${s.label}`, sub: unwiki(s.tr).replace(/\*+/g, ""), vid: s.id };
     return ch.data?.next ? { href: to.chapter(ch.data.next), label: divisionLabel(ch.data.next), sub: "Next chapter" } : null;
   }, [verses, i, nextCh.data, ch.data?.next]);
 
@@ -92,6 +100,7 @@ function Verse({ id }: { id: string }) {
      very frame a new verse appears already uses that verse's neighbours (found by the behaviour tests, 23:31). */
   const keys = useRef({ prev, next, mode, share });
   useLayoutEffect(() => { keys.current = { prev, next, mode, share }; });
+  usePageKeys(PAGE_KEYS);
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       const { prev, next, mode, share } = keys.current;
@@ -130,7 +139,7 @@ function Verse({ id }: { id: string }) {
     if (!v) return "";
     const text = (v.verse_text_iast || v.verse_text || "").trim();
     const edition = editionOf(v);
-    return `${text}\n\n“${v.translation.replace(/\*+/g, "").trim()}”\n\n— ${longLabel(id, v)}. Translation by ${translatorOf(v)}${edition ? `, ${edition}` : ""}.\n${window.location.origin}${to.verse(id)}`;
+    return `${text}\n\n“${unwiki(v.translation).replace(/\*+/g, "").trim()}”\n\n— ${longLabel(id, v)}. Translation by ${translatorOf(v)}${edition ? `, ${edition}` : ""}.\n${window.location.origin}${to.verse(id)}`;
   }, [v, id]);
 
   // one of a grouped range: its text is in the file of the group's first verse
@@ -144,7 +153,11 @@ function Verse({ id }: { id: string }) {
   const crumbs = [{ label: "Scriptures", to: to.library() }, { label: BOOK_TITLES[book] ?? book, to: to.book(book) }, ...(key !== book ? [{ label: divisionLabel(key), to: chapterHref }] : []), { label }];
 
   if (failed) {
-    const error = q.error ?? (inGroup ? null : ch.error);
+    const error = q.error ?? (inGroup ? group.error : ch.error);
+    // a request that failed (connection lost, server error) is not a verse that is missing: said so, with "Try again" (A9a-15)
+    if (inCorpus && error && !isNotFound(error) && !(error instanceof VerseNotFound)) {
+      return <Page><PageHeader crumbs={crumbs} title={label} /><ErrorState error={error} title="This verse could not be loaded." /></Page>;
+    }
     return (
       <Page>
         <PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: id }]} eyebrow="Not in the corpus" title="Verse not found" lede="This reference does not match a verse file. It may belong to a combined range, or the citation may be imprecise." />
@@ -152,7 +165,6 @@ function Verse({ id }: { id: string }) {
           {ch.data && <Link to={to.chapter(key)} className={btn}><BookOpen className="size-4" />Open {divisionLabel(key)}</Link>}
           <Link to={to.library()} className={btn}>Browse the scriptures</Link>
         </div>
-        {error ? <div className="mt-6"><ErrorState error={error} /></div> : null}
       </Page>
     );
   }
@@ -172,7 +184,7 @@ function Verse({ id }: { id: string }) {
         actions={<span className="no-print contents">{/* on paper: the text, not the controls (index.css, print) */}
           <NavArrow dir="prev" href={prev?.href} label={prev ? `Previous: ${prev.label}` : "Previous"} />
           <NavArrow dir="next" href={next?.href} label={next ? `Next: ${next.label}` : "Next"} />
-          <BookmarkButton kind="verse" id={id} title={v ? `${label} — ${v.translation.replace(/\*+/g, "").slice(0, 90)}` : label} href={to.verse(id)} />
+          <BookmarkButton kind="verse" id={id} title={v ? `${label} — ${unwiki(v.translation).replace(/\*+/g, "").slice(0, 90)}` : label} href={to.verse(id)} />
         </span>}
       />
 
@@ -193,6 +205,8 @@ function Verse({ id }: { id: string }) {
           {!overlay && <KnowledgeSlot kind="v" id={id} className="no-print mx-auto mt-12 max-w-3xl" />}
           {/* stage 3 → stage 4 status of this verse's file (pipeline feature); renders nothing until that feature exists */}
           {!overlay && <Stage4Card kind="v" id={id} className="mx-auto mt-6 max-w-3xl" />}
+          {/* the song stanzas that are this verse (songs package, A10b-05); nothing when no song holds it */}
+          {!overlay && <VerseInSongs id={id} className="no-print mx-auto mt-6 max-w-3xl" />}
 
           <div className="mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-line pt-5">
             <AuthorityBadge profile={v.authority_profile} />

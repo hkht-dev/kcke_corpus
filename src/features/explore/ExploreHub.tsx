@@ -214,7 +214,7 @@ export default function ExploreHub() {
   };
   return (
     <Page wide>
-      <PageHeader eyebrow="Explore" title="The corpus in pictures"
+      <PageHeader eyebrow="The corpus in pictures" title="Explore hub"
         lede={`${COUNT_WORD[EXPLORE.length] ?? nf(EXPLORE.length)} ways of seeing the teachings whole: their size, their heat, their rhythm in time, the threads of citation that bind every talk and letter back to the verses, and a map of the passages by the words they share. Every mark opens the text behind it.`} />
       {/* the five tiles stand from the first paint; each figure fills in when its file arrives */}
       <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" aria-busy={!c || waiting || undefined}>

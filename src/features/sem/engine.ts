@@ -16,7 +16,7 @@
  * of the server goes to the console.
  */
 import { corpusUrl, getJSON, indexUrl } from "@/lib/data";
-import { BOOK_TITLES, catLabel, rawPath, to, verseBook, verseLabel } from "@/lib/refs";
+import { BOOK_TITLES, catLabel, rawPath, to, unwiki, verseBook, verseLabel } from "@/lib/refs";
 import type { RawLecture, RawLetter, RawProse, RawVerse } from "@/lib/types";
 import { withMark } from "./arrive";
 import * as C from "./core";
@@ -260,12 +260,14 @@ export function describe(t: C.UnitTable, i: number): UnitInfo {
   }
 }
 
-/** The unit's own words, cut from its stage 3 file exactly as scripts/sem/build_sem.py cut them. */
+/** The unit's own words, cut from its stage 3 file exactly as scripts/sem/build_sem.py cut them — the link code of
+ *  verse purports and book chapters ("[[bg/4/9|[Bg. 4.9] ]]") read as its label, as the reading pages show it (unwiki,
+ *  @/lib/refs; finding A4b-36). */
 export function textOf(u: UnitInfo, raw: unknown): string {
   if (u.kind === "verse") {
     const v = raw as RawVerse;
     const pur = v.purport_full || (v.purport_paragraphs ?? []).map((p) => p.text || "").join("\n\n");
-    return [(v.translation || "").trim(), pur.trim()].filter(Boolean).join("\n\n");
+    return unwiki([(v.translation || "").trim(), pur.trim()].filter(Boolean).join("\n\n"));
   }
   if (u.kind === "talk") {
     const s = ((raw as RawLecture).segments ?? []).find((x) => x.segment_index === u.seg);
@@ -277,7 +279,7 @@ export function textOf(u: UnitInfo, raw: unknown): string {
   }
   const c = raw as RawProse & { full_text?: string | null };
   const full = c.full_chapter_text ?? c.full_text ?? (c.chunks ?? []).map((k) => k.text || "").join("\n\n");
-  return u.span ? full.slice(u.span[0], u.span[1]) : full;
+  return unwiki(u.span ? full.slice(u.span[0], u.span[1]) : full);
 }
 
 /** The stage 3 file of a unit (the same request the reading pages make). */

@@ -1,5 +1,5 @@
 /** Shared helpers of the embed feature: option parsing, URL + snippet builders, reference parsing. No React in here. */
-import { fold, to, verseLabel } from "@/lib/refs";
+import { fold, to, unwiki, verseLabel } from "@/lib/refs";
 import type { LectureCol, VerseStub } from "@/lib/types";
 import { DEFAULT_LAYERS, type EmbedOpts } from "./opts";
 
@@ -82,7 +82,7 @@ function balance(s: string): string {
 }
 /** Cut near `max` characters: at a sentence end when one is close, otherwise at a word boundary with an ellipsis. */
 export function excerpt(s: string, max: number): { text: string; cut: boolean } {
-  const t = s.replace(/\r/g, "").trim();
+  const t = unwiki(s.replace(/\r/g, "")).trim();     // link code of the source read as its label, before the cut (A12-02)
   if (t.length <= max) return { text: t, cut: false };
   const head = t.slice(0, max + 1);
   const sent = Math.max(head.lastIndexOf(". "), head.lastIndexOf("? "), head.lastIndexOf("! "), head.lastIndexOf(".\n"));

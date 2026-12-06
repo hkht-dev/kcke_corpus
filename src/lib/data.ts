@@ -14,8 +14,10 @@ export async function getJSON<R>(url: string): Promise<R> {
 export const indexUrl = (p: string) => `${INDEX_BASE}/${p}`;
 export const corpusUrl = (p: string) => `${CORPUS_BASE}/${p}`;
 
+/** A missing file (404) stays missing: it is asked for once (an unknown talk id once gave two requests and two errors). */
+const once404 = (n: number, e: unknown) => n < 1 && !/^404\b/.test(e instanceof Error ? e.message : "");
 function useJSON<R>(key: unknown[], url: string | null): UseQueryResult<R> {
-  return useQuery({ queryKey: key, queryFn: () => getJSON<R>(url!), enabled: !!url, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1 });
+  return useQuery({ queryKey: key, queryFn: () => getJSON<R>(url!), enabled: !!url, staleTime: Infinity, gcTime: 30 * 60_000, retry: once404 });
 }
 const idx = <R,>(p: string | null) => useJSON<R>(["index", p], p ? indexUrl(p) : null);
 const raw = <R,>(p: string | null) => useJSON<R>(["raw", p], p ? corpusUrl(p) : null);

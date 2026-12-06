@@ -40,9 +40,16 @@
  * only a moving ref (a branch, set through DATA_REF or when no commit was recorded) uses the one-day lifetime, and
  * may then serve a file for up to a day after it changed. Every data answer names its snapshot in X-Data-Ref.
  * Hosting compresses responses at the edge — never set Content-Encoding here.
+ *
+ * Personal data: a few hundred stage 4 files name the e-mail address of the person who supplied an input file. The
+ * mirror keeps the files byte for byte (kcke_corpus CLAUDE.md rule 1); a reader never gets the address: a stage 4 .json
+ * answer with an at sign in it is sent through the raw-file viewer's own redaction (src/features/pipeline/redact.ts,
+ * audit A8b-02 — `node scripts/check_stage4_privacy.mjs` proves that module), and loses its Content-Length and ETag.
+ * Every other file is streamed exactly as the source has it.
  */
 
 import { BUILD_DATA_REF } from "../data-ref";
+import { s4MaskEmails, s4Redact } from "../../features/pipeline/redact";
 import { dataAccess, privately } from "./access";
 
 const PREFIXES = ["index", "corpus", "kg", "pagefind"] as const;
@@ -80,6 +87,18 @@ const TYPES: Record<string, string> = {
   // they, and anything unknown, are served as application/octet-stream.
 };
 const contentType = (file: string) => TYPES[file.slice(file.lastIndexOf(".") + 1).toLowerCase()] ?? "application/octet-stream";
+
+/** An at sign in raw JSON text, written out or as a \u escape (the same test as redact.ts): without one, no address. */
+const AT_IN_RAW = /[@＠﹫]|\\u(?:0040|ff20|fe6b)/i;
+/** A stage 4 file as a reader may have it: every e-mail address withheld (see the header). */
+function withoutAddresses(text: string): string {
+  if (!AT_IN_RAW.test(text)) return text;
+  try {
+    return s4Redact(text).text;
+  } catch {
+    return s4MaskEmails(text); // not JSON: mask whatever looks like an address, never pass it on
+  }
+}
 
 type Bag = Record<string, unknown> | undefined;
 type RuntimeRequest = Request & {
@@ -285,6 +304,7 @@ async function fetchData(request: Request, prefix: DataPrefix, segs: string[], u
     return plain(502, "Data source error", { "Cache-Control": "no-store" });
   }
 
+  const stage4Json = prefix === "corpus" && segs[0] === "stage4" && /\.json$/i.test(segs[segs.length - 1] ?? "");
   const out = new Headers({
     "Content-Type": contentType(segs[segs.length - 1] ?? ""),
     "Cache-Control": life.header,
@@ -295,10 +315,18 @@ async function fetchData(request: Request, prefix: DataPrefix, segs: string[], u
   for (const k of ["etag", "last-modified"]) { const v = up.headers.get(k); if (v) out.set(k, v); }
   // fetch() hands back a decoded body: the upstream length is only right when nothing was compressed
   const length = up.headers.get("content-length");
-  if (length && !up.headers.get("content-encoding")) out.set("Content-Length", length);
+  if (length && !up.headers.get("content-encoding") && !stage4Json) out.set("Content-Length", length);
 
   if (head) return new Response(null, { status: 200, headers: out });
-  const res = new Response(up.body, { status: 200, headers: out });
+  let res: Response;
+  if (stage4Json) {
+    const raw = await up.text();
+    const text = withoutAddresses(raw);
+    if (text !== raw) { out.delete("etag"); out.set("X-Data-Withheld", "e-mail"); }
+    res = new Response(text, { status: 200, headers: out });
+  } else {
+    res = new Response(up.body, { status: 200, headers: out });
+  }
   if (cache) {
     try {
       const stored = cache.put(cacheKey, res.clone()).catch(() => undefined);

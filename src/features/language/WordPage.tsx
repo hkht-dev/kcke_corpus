@@ -84,7 +84,8 @@ export default function WordPage() {
   const asked = (useLocation().state as { asked?: string } | null)?.asked;
   // /dictionary/धर्म is looked up as dharma: Devanagari is read as IAST, as in the search boxes
   const query = useMemo(() => readQuery(raw), [raw]);
-  const word = query.transliterated ? query.text : raw;
+  // the headwords are in Unicode NFC; an address typed or pasted in decomposed form (NFD) is looked up as the same word
+  const word = (query.transliterated ? query.text : raw).normalize("NFC");
   const letter = shardOf(word);
   // A word in Roman letters can begin with 21 letters; their files are asked for at once. For any other first sign
   // ("#", or f q w x z — an English word) the table of letters says whether there is a file: none is asked for in vain.
@@ -96,12 +97,16 @@ export default function WordPage() {
   const listed = roman || (!!letters.data && hasEntries(letter, letters.data.letters));
   const shard = useDictShard(word && listed ? letter : undefined);
 
-  // exact key first; then the most frequent entry that matches when diacritics are folded (so /dictionary/krsna works);
+  // exact key first; then the same letters in small type ("Kṛṣṇa" selected in a translation → kṛṣṇa, "Rāma" → rāma);
+  // then the most frequent entry that matches when diacritics are folded (so /dictionary/krsna works);
   // then one that matches when hyphens and spaces are dropped as well (dharmaksetre → dharma-kṣetre)
   const hit = useMemo(() => {
     const d = shard.data as Record<string, DictEntry> | undefined;
     if (!d) return undefined;
-    if (Object.prototype.hasOwnProperty.call(d, word)) return { w: word, e: d[word] };
+    const own = (k: string) => Object.prototype.hasOwnProperty.call(d, k);
+    if (own(word)) return { w: word, e: d[word] };
+    const lower = word.toLowerCase();
+    if (own(lower)) return { w: lower, e: d[lower] };
     const f = fold(word); let best: string | undefined;
     for (const k in d) if (fold(k) === f && (!best || d[k].n > d[best].n)) best = k;
     if (!best) { const s = squash(word); if (s) for (const k in d) if (squash(k) === s && (!best || d[k].n > d[best].n)) best = k; }

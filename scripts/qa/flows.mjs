@@ -7,11 +7,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
+import os from "node:os";
 import { spawn, execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadIds } from "./flows/ids.mjs";
-import { FlowError, SkipFlow, sleep } from "./flows/lib.mjs";
+import { FlowError, SkipFlow, pace, sleep } from "./flows/lib.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -65,7 +66,11 @@ Options:
                     retry is reported as "flaky": a FLAKY line, the count in the totals, its name on the last line,
                     and the error of the first attempt in summary.txt and report.json
   --fail-on-flaky   exit code 1 when a flow was flaky (default: reported, exit code 0)
-  --timeout S       seconds one flow may take before it fails (default 60)
+  --timeout S       seconds one flow may take before it fails (default 60; stretched as the waits are, see --slow)
+  --slow N          every wait N times longer (1 to 10). Default: from the machine's load as each flow starts — 1 on an
+                    idle machine, up to 4 when it is busy. A wait's limit says "the app did not answer", not "the app
+                    was slow": a fault that never shows its result still fails, only later; --slow 1 keeps the limits
+                    as written. The few time limits that are expectations (first search results, …) are not stretched
   --cpu N           the processor slowed down N times, as on a slow phone (Chromium only; 4 to 6 is a cheap phone)
   --motion          animations on, as most readers have them (default: reduced motion, the steadier timing)
   --browser NAME    chromium (default), firefox or webkit — the engine must be installed for Playwright
@@ -88,7 +93,7 @@ into the flows. Exit code: 0 all flows passed (skips allowed; flaky ones too, un
 
 /* ---------------------------------------------------------------- arguments */
 const BOOL = new Set(["mobile", "list", "help", "motion", "fail-on-flaky"]);
-const VALUE = new Set(["base", "dist", "port", "only", "out", "concurrency", "retries", "timeout", "cpu", "browser", "signin", "mock"]);
+const VALUE = new Set(["base", "dist", "port", "only", "out", "concurrency", "retries", "timeout", "cpu", "browser", "signin", "mock", "slow"]);
 const args = {};
 {
   const argv = process.argv.slice(2);
@@ -125,6 +130,11 @@ const LENIENT = /^(note|notes|warn)$/i.test(process.env.FLOWS_CONSOLE ?? "");
 const SIGNIN = args.signin == null ? null : String(args.signin);
 if (SIGNIN && !["approved", "admin"].includes(SIGNIN)) bail("--signin takes approved or admin");
 const MOCK = String(args.mock ?? process.env.MOCK ?? "http://127.0.0.1:4852").replace(/\/$/, "");
+const SLOW = args.slow == null ? null : Number(args.slow);
+if (SLOW != null && !(SLOW >= 1 && SLOW <= 10)) bail("--slow takes a number from 1 to 10");
+/** the machine's load per processor, and the stretch of every wait it calls for (1 idle … 4 busy; --slow overrides) */
+const LOAD = () => os.loadavg()[0] / Math.max(1, os.cpus().length);
+const paceNow = () => SLOW ?? Math.min(4, Math.max(1, Math.round(2 * LOAD()) / 2));
 
 /* ---------------------------------------------------------------- choosing flows */
 {
@@ -208,16 +218,49 @@ const session = (kind) => ({
   user: { id: SIGNIN_USERS[kind], aud: "authenticated", role: "authenticated", app_metadata: { provider: "google" }, user_metadata: { full_name: `${kind} tester` }, created_at: "2026-01-01T00:00:00Z" },
 });
 
+/* Waits on a busy machine: the limit a flow gives a wait (locator.waitFor({ timeout }), page.waitForURL(…, { timeout }),
+   …) is stretched by pace.factor, as Playwright's default limits and until() of lib.mjs are. Patched once on the
+   classes of the first page and locator; a call that hands its options on to another patched call is stretched once. */
+const STRETCHED = Symbol("stretched");
+const WAITS = {
+  page: ["goto", "reload", "goBack", "goForward", "waitForURL", "waitForSelector", "waitForFunction", "waitForLoadState", "waitForNavigation",
+    "waitForResponse", "waitForRequest", "waitForEvent", "click", "dblclick", "tap", "hover", "fill", "press", "type", "check", "uncheck",
+    "selectOption", "focus", "textContent", "innerText", "innerHTML", "getAttribute", "inputValue", "dispatchEvent", "setInputFiles"],
+  locator: ["waitFor", "click", "dblclick", "tap", "hover", "fill", "clear", "press", "pressSequentially", "type", "check", "uncheck",
+    "setChecked", "selectOption", "selectText", "focus", "blur", "scrollIntoViewIfNeeded", "textContent", "innerText", "innerHTML",
+    "getAttribute", "inputValue", "isChecked", "dispatchEvent", "setInputFiles", "dragTo", "boundingBox", "elementHandle"],
+};
+const patched = new WeakSet();
+function stretch(proto, names) {
+  if (!proto || patched.has(proto)) return;
+  patched.add(proto);
+  for (const name of names) {
+    const fn = proto[name];
+    if (typeof fn !== "function") continue;
+    proto[name] = function (...a) {
+      const i = name === "waitForFunction" ? 2 : a.length - 1;      // waitForFunction(fn, arg, options): arg is the page's data
+      const o = a[i];
+      if (pace.factor > 1 && o && typeof o === "object" && Object.getPrototypeOf(o) === Object.prototype && !o[STRETCHED] && typeof o.timeout === "number" && o.timeout > 0)
+        a[i] = { ...o, timeout: Math.round(o.timeout * pace.factor), [STRETCHED]: true };
+      return fn.apply(this, a);
+    };
+  }
+}
+
 async function attempt(flow, n) {
+  pace.factor = paceNow();
+  const f = pace.factor, limit = Math.round(TIMEOUT * f);
   const ctx = await browser.newContext({
     viewport: VIEW, deviceScaleFactor: 1, isMobile: MOBILE && BROWSER !== "firefox", hasTouch: MOBILE, reducedMotion: MOTION ? "no-preference" : "reduce",
     serviceWorkers: "block", timezoneId: "UTC", locale: "en-US", baseURL: BASE, permissions: flow.permissions ?? [],
   });
-  ctx.setDefaultTimeout(10_000);
-  ctx.setDefaultNavigationTimeout(30_000);
+  ctx.setDefaultTimeout(Math.round(10_000 * f));
+  ctx.setDefaultNavigationTimeout(Math.round(30_000 * f));
   // the session is planted once per tab: a reload must not sign the reader in again after a sign-out
   if (SIGNIN) await ctx.addInitScript(([k, v]) => { try { if (!sessionStorage.getItem("__planted")) { sessionStorage.setItem("__planted", "1"); localStorage.setItem(k, v); } } catch { /* storage off */ } }, [SIGNIN_KEY, JSON.stringify(session(SIGNIN))]);
   const page = await ctx.newPage();
+  stretch(Object.getPrototypeOf(page), WAITS.page);
+  stretch(Object.getPrototypeOf(page.locator("body")), WAITS.locator);
   if (CPU > 1) { const cdp = await ctx.newCDPSession(page); await cdp.send("Emulation.setCPUThrottlingRate", { rate: CPU }); }
   const rec = { steps: [], warnings: [], metrics: {}, consoleErrors: [], pageErrors: [], failedRequests: [] };
   const allow = [...IGNORE_CONSOLE, ...(flow.allowConsole ?? [])];
@@ -261,7 +304,7 @@ async function attempt(flow, n) {
   watch(page);
   ctx.on("page", (p) => { if (p !== page) watch(p); });
   const t = {
-    page, ctx, base: BASE, ids: IDS, mobile: MOBILE, attempt: n, browser: BROWSER, cpu: CPU, signedIn: SIGNIN,
+    page, ctx, base: BASE, ids: IDS, mobile: MOBILE, attempt: n, browser: BROWSER, cpu: CPU, signedIn: SIGNIN, pace: f,
     /** what the reader does, in order — shown with a failure as the steps to reproduce it */
     step: (s) => { rec.steps.push(s); },
     warn: (s) => { rec.warnings.push(s); },
@@ -284,7 +327,7 @@ async function attempt(flow, n) {
   try {
     await Promise.race([
       flow.run(t),
-      new Promise((_, rej) => { timer = setTimeout(() => rej(new FlowError(`did not finish within ${TIMEOUT / 1000} s`)), TIMEOUT); }),
+      new Promise((_, rej) => { timer = setTimeout(() => rej(new FlowError(`did not finish within ${Math.round(limit / 1000)} s`)), limit); }),
     ]);
     if (rec.pageErrors.length && !flow.tolerateErrors) throw new FlowError(`the page threw: ${rec.pageErrors[0]}`, { expected: "no uncaught error", actual: rec.pageErrors[0] });
     if (!LENIENT && !flow.tolerateErrors) {
@@ -309,7 +352,7 @@ async function attempt(flow, n) {
     }
   } finally { clearTimeout(timer); }
   await ctx.close().catch(() => {});
-  return { status, ms: Date.now() - t0, error, ...rec, failedRequests: [...new Set(rec.failedRequests)].slice(0, 12), consoleErrors: [...new Set(rec.consoleErrors)].slice(0, 12) };
+  return { status, ms: Date.now() - t0, pace: f, error, ...rec, failedRequests: [...new Set(rec.failedRequests)].slice(0, 12), consoleErrors: [...new Set(rec.consoleErrors)].slice(0, 12) };
 }
 
 const results = [];
@@ -341,7 +384,10 @@ function print(r) {
   console.log(`${MARK[r.status]} ${String(Math.round(r.ms / 100) / 10).padStart(5)}s  ${r.id.padEnd(22)} ${r.rows.join(",").padEnd(10)}${why.slice(0, 300)}`);
 }
 const how = [MOBILE ? "phone screen" : null, BROWSER !== "chromium" ? BROWSER : null, CPU > 1 ? `processor slowed ${CPU}×` : null, MOTION ? "animations on" : null, SIGNIN ? `locked build, signed in as the ${SIGNIN} reader` : null].filter(Boolean);
-console.log(`${selected.length} flows against ${BASE}${how.length ? ` (${how.join(", ")})` : ""}, ${CONC} at a time${commit ? `, repository at ${commit}` : ""}${LENIENT ? " — FLOWS_CONSOLE=note: console errors and failed requests do not fail a flow" : ""}\n`);
+console.log(`${selected.length} flows against ${BASE}${how.length ? ` (${how.join(", ")})` : ""}, ${CONC} at a time${commit ? `, repository at ${commit}` : ""}${LENIENT ? " — FLOWS_CONSOLE=note: console errors and failed requests do not fail a flow" : ""}`);
+const P0 = paceNow();
+if (P0 > 1) console.log(`waits ×${P0}: ${SLOW ? "--slow" : `the machine is busy (load ${os.loadavg()[0].toFixed(1)} on ${os.cpus().length} processors; --slow 1 keeps the limits as written)`}`);
+console.log("");
 let next = 0;
 await Promise.all(Array.from({ length: Math.min(CONC, selected.length) }, async () => { while (next < selected.length) await runFlow(selected[next++]); }));
 await browser.close();
@@ -359,8 +405,11 @@ for (const r of results) for (const row of r.rows) {
 }
 const rowOrder = (a, b) => { const [x, y] = [a.split(".").map(Number), b.split(".").map(Number)]; return x[0] - y[0] || x[1] - y[1]; };
 const flakyIds = results.filter((r) => r.status === "flaky").map((r) => r.id);
+const paces = results.map((r) => r.pace).filter(Boolean);
+const PACE = paces.length ? [Math.min(...paces), Math.max(...paces)] : [1, 1];
 const report = {
   base: BASE, commit, mobile: MOBILE, browser: BROWSER, cpu: CPU, motion: MOTION, signedIn: SIGNIN, consoleRule: LENIENT ? "note" : "fail",
+  waits: { stretchedBy: PACE, slow: SLOW, loadPerProcessor: Math.round(LOAD() * 10) / 10 },
   startedAt: new Date(T0).toISOString(), ms,
   totals: { flows: results.length, pass: count("pass"), flaky: count("flaky"), fail: count("fail"), skip: count("skip") },
   flaky: flakyIds,
@@ -370,7 +419,7 @@ const report = {
 fs.writeFileSync(path.join(OUT, "report.json"), JSON.stringify(report, null, 1));
 const mmss = (x) => `${Math.floor(x / 60000)}m ${String(Math.round((x % 60000) / 1000)).padStart(2, "0")}s`;
 const lines = [
-  `Vāṇī Atlas behaviour tests — ${new Date(T0).toISOString().slice(0, 16).replace("T", " ")} UTC — ${BASE}${commit ? ` — repository ${commit}` : ""}${how.length ? ` — ${how.join(", ")}` : ""}`,
+  `Vāṇī Atlas behaviour tests — ${new Date(T0).toISOString().slice(0, 16).replace("T", " ")} UTC — ${BASE}${commit ? ` — repository ${commit}` : ""}${how.length ? ` — ${how.join(", ")}` : ""}${PACE[1] > 1 ? ` — waits ×${PACE[0] === PACE[1] ? PACE[0] : PACE.join("–")} (busy machine)` : ""}`,
   `${report.totals.pass + report.totals.flaky}/${results.length - report.totals.skip} flows passed, ${report.totals.fail} failed, ${report.totals.flaky} flaky${flakyIds.length ? ` (${flakyIds.join(", ")})` : ""}, ${report.totals.skip} skipped, in ${mmss(ms)}${LENIENT ? " — console errors and failed requests counted as notes only (FLOWS_CONSOLE=note)" : ""}`,
   "",
   "Tracker rows: " + Object.entries(report.rows).map(([k, v]) => `${k} ${v}`).join(" · "),

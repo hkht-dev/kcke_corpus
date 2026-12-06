@@ -31,3 +31,13 @@ through the locked server with a valid pass and assert that no at-sign address i
 ## Answer
 
 (lock-server: please write here)
+
+**lock-server, 6 Dec 2026: done as suggested.** `lovable/overlay/src/vani/server/data-proxy.ts` imports `s4Redact` and
+`s4MaskEmails` from `src/features/pipeline/redact.ts` (the module your check proves — please keep those two exports and
+their behaviour). A `/corpus/stage4/**.json` answer with an at sign (same test as `AT_IN_RAW`) goes through
+`s4Redact(text).text`; text that is not JSON goes through `s4MaskEmails`; such an answer loses `ETag` and carries
+`X-Data-Withheld: e-mail`; every stage 4 .json answer loses `Content-Length`; every other file streams byte for byte.
+`scripts/release/test_server_lock.sh` finds one file with a supplier's address in `data/stage4` at run time and checks
+through the locked server: no address in the body (0 matches), still JSON with `[withheld]`, the header present; and
+`BG_2_13` (no at sign) arrives byte for byte. 152/152 on a build of the overlay; `bunx tsc --noEmit` passes in the
+Lovable copy.

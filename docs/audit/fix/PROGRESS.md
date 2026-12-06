@@ -1,18 +1,18 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 06:14 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 06:24 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 96 fixed, 7 partly, 0 need the owner, 0 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 627 open (96 closed, 13 %).**
+**730 findings: 111 fixed, 8 partly, 2 need the owner, 3 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 606 open (116 closed, 15 %).**
 
 ## By severity
 
 | Severity | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open |
 |---|---|---|---|---|---|---|---|---|---|
-| critical | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
-| high | 19 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 14 |
-| medium | 243 | 46 | 3 | 0 | 0 | 0 | 0 | 0 | 194 |
-| low | 318 | 43 | 3 | 0 | 0 | 0 | 0 | 0 | 272 |
-| upgrade ideas | 144 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 141 |
+| critical | 6 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 5 |
+| high | 19 | 6 | 1 | 0 | 0 | 0 | 2 | 0 | 10 |
+| medium | 243 | 50 | 4 | 0 | 0 | 1 | 0 | 0 | 188 |
+| low | 318 | 52 | 2 | 0 | 0 | 0 | 1 | 0 | 263 |
+| upgrade ideas | 144 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 140 |
 
 ## By package
 
@@ -26,14 +26,14 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | reader-verse | 25 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | at work since 06 Dec 05:52 |
 | reader-books | 8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | at work since 06 Dec 05:52 |
 | language | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
-| timeplace-days | 25 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | at work since 06 Dec 05:52 |
+| timeplace-days | 25 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | at work since 06 Dec 05:52 |
 | timeplace-places | 12 | 8 | 1 | 0 | 0 | 0 | 0 | 0 | 3 | at work since 06 Dec 05:52 |
 | home-journeys-network | 20 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | at work since 06 Dec 05:52 |
 | search | 28 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 26 | at work since 06 Dec 05:52 |
 | palette | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
-| sem | 14 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | at work since 06 Dec 05:52 |
+| sem | 14 | 9 | 1 | 0 | 0 | 0 | 0 | 0 | 4 | at work since 06 Dec 05:52 |
 | explore | 22 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | at work since 06 Dec 05:52 |
-| kg-panel | 8 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 4 | at work since 06 Dec 05:52 |
+| kg-panel | 8 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
 | kg-atlas | 25 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 19 | at work since 06 Dec 05:52 |
 | kg-catalogs | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | at work since 06 Dec 05:52 |
 | kg-generator | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | at work since 06 Dec 05:52 |
@@ -43,7 +43,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | me-page | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | at work since 06 Dec 05:53 |
 | me-data | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | at work since 06 Dec 05:53 |
 | gate-client | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 31 | at work since 06 Dec 05:53 |
-| lock-server | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | at work since 06 Dec 05:52 |
+| lock-server | 26 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 22 | at work since 06 Dec 05:52 |
 | highlights | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | at work since 06 Dec 05:53 |
 | pipeline | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | at work since 06 Dec 05:52 |
 | provenance | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | at work since 06 Dec 05:53 |
@@ -56,10 +56,10 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | qa-smoke | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
 | qa-flows | 13 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 05:53 |
 | release-ops | 19 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
-| sync | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 05:53 |
-| docs-records | 41 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 41 | at work since 06 Dec 05:53 |
-| docs-guides | 9 | 5 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | at work since 06 Dec 05:53 |
-| upstream | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | at work since 06 Dec 05:53 |
+| sync | 12 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | at work since 06 Dec 05:53 |
+| docs-records | 41 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 40 | at work since 06 Dec 05:53 |
+| docs-guides | 9 | 6 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | at work since 06 Dec 05:53 |
+| upstream | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | at work since 06 Dec 05:53 |
 | fidelity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:53 |
 
 ## What the builders left for the coordinator
@@ -89,18 +89,18 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 
 | Id | Severity | Package | Status | Title / what was done |
 |---|---|---|---|---|
-| A8b-01 | critical | lock-server | open | The lock protects the website only: the whole library (130,611 files, about 1 GB) can be read by anyone on GitHub — confirmed without credentials |
+| A8b-01 | critical | lock-server | needs-owner | Owner decision 1 — only the owner can do it. WHAT THE OWNER DOES, in this order (also in docs/OWNER_STEPS_LOCK_SERVER.md, section 1): (1) GitHub → Settings → Developer settings → Fine-grained personal access token: resource owner hkht-dev, repository access ONLY hkht-dev/kcke_corpus, permission Cont |
 | A12-01 | critical | talks-text | open | Talk pages leave out 1,158,346 words (8.8 %) of the transcripts: 2,515 of 3,854 talks are shown incomplete because the page prints speaker_turns, which in the stage 3 files hold less than the segment text |
 | A12-05 | critical | talks-text | open | Talks: words of other speakers are printed under "Śrīla Prabhupāda" (77 to 94 talks and about 23,000 to 25,600 words, by two independent counts) and his own words under names that are not persons ("Tapasya", "Always", "Frog" …; 72 to 86 talks, about 12,600 to 17,200 words) |
 | A7b-01 | critical | highlights | open | An AI paraphrase can be highlighted and is then listed, copied and exported as a quotation of "Bg. 2.13", with no AI notice |
 | A10e-01 | critical | index-a | open | Ten forewords, introductions and closing pieces written by other people carry Śrīla Prabhupāda's authorship and the code P0A in the source files; the app shows "Authority P0A" on them and the knowledge layer ranks their extracted points as book text |
 | A8b-02 | critical | pipeline | open | 378 mirrored stage 4 files carry the e-mail address of the person who supplied the input file (2 distinct addresses): public on GitHub, and shown, copyable and downloadable in the app's raw viewer |
-| A8a-01 | high | lock-server | open | The server lock switches itself off when one database setting is missing at run time, and no release stage tests that state |
+| A8a-01 | high | lock-server | fixed | The server lock now fails closed: it is ON unless VANI_REQUIRE_ACCESS=0 is set on purpose (and stays on even then while GITHUB_DATA_TOKEN is set). A missing or blank SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY / SUPABASE_SERVICE_ROLE_KEY no longer opens the data: data answers 503 (no signing secret) or  |
 | A7b-11 | high | highlights | open | Highlights and notes left on a device by one account are shown to, and pushed into, the next account that signs in there (found by reading the code; confirmed by runs of two other reviewers on the locked local copy) |
 | A12-02 | high | shared-text | open | Raw link code is printed inside the purports of 811 verses (about 1,230 places) and inside 75 prose chapters (293 places): "[[bg/4/9/[Bg. 4.9] ]]" |
 | A12-03 | high | reader-verse | fixed | The first pair of SB 2.5.5 is shown: the list reads 'ātman (ātmani) — by self; bhāvayase — manifest; …; aklamaḥ — without help.' (11 pairs). Cause repaired, not the symptom: the parser (moved to src/features/reader/wordforword.ts, a file without imports so that checks can run it over every verse) cu |
-| A6b-08 | high | upstream | open | In the source (stage 3) the `translation` field of ten verses holds more than the translation — the whole purport (Cc. Madhya 23.51), a chapter colophon (7 Śrīmad-Bhāgavatam verses), markup residue, a sentence twice — and about 17 more carry scanning errors; the mirror is faithful, so the verse page |
-| A1a-15 | high | upstream | open | Sanskrit verses in 'Beyond Birth and Death', chapter 1, are shown with garbled words (source file) |
+| A6b-08 | high | upstream | upstream | Source files wrong (data/stage3/verses/<BOOK>/<id>.json; the mirror is faithful). (a) Field translation holds more than the translation, 21 files: purport or another passage run in CC_MADHYA_23_051 (2,711 characters), CC_MADHYA_23_052, CC_ADI_07_102; translation split into the purport CC_ANTYA_05_12 |
+| A1a-15 | high | upstream | upstream | Source file wrong: data/stage3/other_texts/BBD/BBD_CH01.json has 'of' for 'as' in 15 words (14 lines) of the quoted Sanskrit verses in full_chapter_text — lines 9 sarvofya, 11 tofmāt, 13 arhofi (Bg. 2.30), 35 and 107 titikṣofva (Bg. 2.14), 51 ofya, 53 ivāmbhofi (Bg. 2.67), 59 bhogaiśvarya-profaktānā |
 | A5a-34 | high | index-a | open | 13 chapters of Śrīmad-Bhāgavatam and Śrī Caitanya-caritāmṛta are shown under a chapter title that is not the book's own — 1,008 verses — for example SB 5.18 as 'The Śrī Śuka and Other Cultural Paraphernalia of the Different Islands', SB 9.7 under the title of 9.17, Cc. Madhya 2 under the title of Ma |
 | A7a-01 | high | songs | fixed | Whose English each stanza shows is now decided per stanza and stated where it is true. The songs generator writes index/songs/verse_authority.json from each linked verse file's own authority_profile (1,144 verses, all P0A SRILA_PRABHUPADA_PRIMARY; nothing inferred); the page (src/features/songs/pars |
 | A2a-26 | high | index-b | open | Śrīla Prabhupāda's own words are shown as questions asked by devotees ("Jagadīśa", "Brahmānanda", readers of purports) |
@@ -109,7 +109,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | A5a-05 | high | kg-panel | partly | Counted by program over all 30,957 unit files and 272 concept shards: 43,089 of 295,587 chips (v 20,287 · l 9,906 · t 11,728 · b 1,168; 19,753 units) point to a concept without a record — the review's figures exactly; each of the 43,089 ids stands on exactly one chip; no record is in a wrong shard.  |
 | A4b-10 | high | index-b | open | The citation pictures undercount the Bhagavad-gītā about five-fold: the talk transcripts carry 21,154 Gītā references in their text, the reference fields the index reads hold 4,016 (outside Gītā classes 389 of 16,297) |
 | A8b-06 | high | gate-client | open | Readers are told 'no advertising or analytics trackers' and 'your reading time … can be read only by you', while a statistics script of the hosting reports every page opened, every click and the time spent |
-| A10e-06 | high | sync | open | The sync copies whatever folder appears upstream: the pastime corpus now being prepared there (books about Śrīla Prabhupāda by other authors, in copyright, 30 of 83 books marked permission "NO") would land in the public data repository and in the source browser at the next sync, with no decision and |
+| A10e-06 | high | sync | fixed | The sync now has a list of the collections it may mirror: KNOWN_FOLDERS in scripts/mirror_tool.py (stage 3: verses, lectures, letters, other_texts, songs; stage 4: the four kg_extracted_* folders), each entry 'mirror' or 'skip' (left out on purpose, then recorded under 'excluded'). sync_corpus.sh ch |
 | A1b-03 | high | index-a | open | Word page: the 'Books' tile and the 'Where it appears' chart are worked out from the first 60 verses in corpus order - 'ca' is shown as '1 book - BG', 'krsna' as CC 32 (389 in the data) |
 | A3b-03 | high | home-journeys-network | fixed | Every path now holds a recording once. definitions.ts: a talk stop that is the second file of a recording (dupOf) is left out wherever the first file is on the same path (oncePerRecording: the rule of the day and person pages); it stays only where the first file is filed under another kind or series |
 | A10c-02 | high | provenance | open | About page gives wrong figures for the letters: "6,582 letters to 2,316 people, written from 112 places" — the data has 1,803 recipients and 87 places |
@@ -132,10 +132,18 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | U9a | coordinator | needs-owner | Roadmap U9a (roles: reader, reviewer, administrator). Needs the owner's decision 2 (who administers and who reviews) and a database change that only the owner can apply in the Lovable project; the findings on the administrators' page that need no database change (A8a-19, A8a-20, A8a-21) are with gat |
 | docs-guides-x1 | docs-guides | fixed | docs/SEO.md said three more untrue things, checked against the code: (1) index.html 'default description, Open Graph and Twitter tags pointing to /og/default.png' — index.html carries the plain title/description 'A private library, by invitation.', twitter:card summary and no og:image (owner's decis |
 | docs-guides-x2 | docs-guides | fixed | docs/LOVABLE_SUPABASE.md §1 said a visitor sees 'six key numbers about the corpus, what members find' and §6 that 'six generic share pictures' are sent to every visitor — both untrue since the owner's decision of 6 Dec: Landing.tsx shows only the name, the sign-in card and 'How you get in' (3 steps) |
+| docs-guides-x3 | docs-guides | fixed | docs/LOVABLE_SUPABASE.md §9 (request from me-page, A7b-27/A8b-06/A7b-32): the storage table now lists the four device-only keys it left out (vani-reader-pos, vani-talk-pos, vani-journeys, vani-palette-recent, none uploaded) and says vani-time keeps the seconds of the last 150 pages ('Recently read') |
 | language-x1 | language | fixed | Phone targets of the word pages and the dictionary (R12: standalone controls at least 44 px), found by measuring every control inside <main> at 375 px. Word page: each book row of 'Where it appears' is a 44 px link on a phone (padding taken from the space between the rows); both halves of a verse ch |
+| language-x2 | language | fixed | Nothing of the dictionary or the śloka index moves when the index files arrive late. Measured with the Layout Instability API while one file at a time was held back for 1.3 s: (1) the letter row reserves the line of its counts from the first paint (LetterTabs 'counting'), and each letter is px-1 ins |
+| language-x3 | language | fixed | Page side of A1b-03 (index-a's finding): the word page and the dictionary read the new dictionary contract that src/lib/types.ts declares (DictEntry b, u, mn, f; DictWordFile), so that their figures stay exact when index-a's generator lands, and say honestly what they are based on until then. With b |
 
 ## Needs the owner
 
+- **A8b-08** (medium) — Only the owner can decide the policy. Written: docs/LETTERS_AND_PEOPLE.md, a draft marked 'nothing decided' with the facts checked against the data and code (6,582 letters, 2,316 people; every letter marked very_high / requires_context_check / requires_senior_review by the source and only the first shown, in one line on the letter page; plain word counts with their exact word lists; former legal n
+- **A8b-01** (critical) — Owner decision 1 — only the owner can do it. WHAT THE OWNER DOES, in this order (also in docs/OWNER_STEPS_LOCK_SERVER.md, section 1): (1) GitHub → Settings → Developer settings → Fine-grained personal access token: resource owner hkht-dev, repository access ONLY hkht-dev/kcke_corpus, permission Contents: Read-only, nothing else; note the expiry date. (2) Lovable → Project Settings → Secrets: add G
 
 ## To be corrected upstream
 
+- **A1a-15** (high) — Source file wrong: data/stage3/other_texts/BBD/BBD_CH01.json has 'of' for 'as' in 15 words (14 lines) of the quoted Sanskrit verses in full_chapter_text — lines 9 sarvofya, 11 tofmāt, 13 arhofi (Bg. 2.30), 35 and 107 titikṣofva (Bg. 2.14), 51 ofya, 53 ivāmbhofi (Bg. 2.67), 59 bhogaiśvarya-profaktānāṁ, 61 tayāpahṛta-cetofām, 63 vyavofāyātmikā (Bg. 2.44), 87 yajña-tapofāṁ (Bg. 5.29), 115 nityofyoktā
+- **A6b-08** (high) — Source files wrong (data/stage3/verses/<BOOK>/<id>.json; the mirror is faithful). (a) Field translation holds more than the translation, 21 files: purport or another passage run in CC_MADHYA_23_051 (2,711 characters), CC_MADHYA_23_052, CC_ADI_07_102; translation split into the purport CC_ANTYA_05_124, CC_ANTYA_19_044; chapter colophon inside SB_1_07_058, SB_1_12_036, SB_1_16_036, SB_1_19_040, SB_4
+- **A8b-03** (low) — Source files carry internal locations (values never written anywhere here). (1) A cloud-storage bucket address (gs://...) in every file of data/stage4/kg_extracted_v8/ (20,301 files; no other folder), 101,083 times under 76 key paths: source_record.source_path_or_reference (20,301 files), source_record.raw_text_ref (20,289), source_record.input_file_trace.input_file_supplied_by (15,499), evidence_

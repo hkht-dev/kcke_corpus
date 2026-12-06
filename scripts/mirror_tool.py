@@ -225,6 +225,7 @@ class Upstream:
         self.ex_files = []   # (rel, oid, size) of every left-out file
         self.odd = []        # symlinks, submodules
         self.up = {}         # rel -> (oid, executable, size)
+        self.sizes_known = False
 
 
 def _left_out(parts, pat, skip):
@@ -244,20 +245,24 @@ def _census_add(u, parts, typ, size):
         c["bytes"] += size
 
 
-def upstream_from_clone(clone, path, pat, skip=(), rev="HEAD"):
+def upstream_from_clone(clone, path, pat, skip=(), rev="HEAD", sizes=False):
+    """sizes=True only where the blobs are present (a full clone): in the sync's blob-less clone `ls-tree -l` would
+    download every file one by one just to learn its size"""
     r = git(clone, "rev-parse", "%s:%s" % (rev, path), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     if r.returncode != 0:
         raise Failed("%s does not exist in the source repository" % path)
     u = Upstream()
     u.tree = r.stdout.decode().strip()
-    out = git(clone, "ls-tree", "-r", "-t", "-l", "-z", "%s:%s" % (rev, path), stdout=subprocess.PIPE, check=True).stdout
+    out = git(clone, "ls-tree", "-r", "-t", "-z", *(["-l"] if sizes else []), "%s:%s" % (rev, path),
+              stdout=subprocess.PIPE, check=True).stdout
     skipped = set()
     for rec in out.split(b"\0"):
         if not rec:
             continue
         meta, _, name = rec.partition(b"\t")
-        mode, typ, oid, size = meta.decode("ascii").split()
-        size = int(size) if size.isdigit() else 0
+        fields = meta.decode("ascii").split()
+        mode, typ, oid = fields[:3]
+        size = int(fields[3]) if len(fields) > 3 and fields[3].isdigit() else 0
         rel = name.decode("utf-8", "surrogateescape")
         parts = rel.split("/")
         _census_add(u, parts, typ, size)
@@ -282,7 +287,27 @@ def upstream_from_clone(clone, path, pat, skip=(), rev="HEAD"):
             raise Failed("refusing unsafe path from upstream: %r" % rel)
         u.up[rel] = (oid, mode == "100755", size)
     u.skipped = sorted(s for s in skipped if not any(s.startswith(t + "/") for t in skipped))
+    u.sizes_known = sizes
     return u
+
+
+def fetch_sizes(clone, entries):
+    """[(rel, oid, size)] -> the same with real sizes: the few blobs are fetched in one request (a blob-less clone),
+    then measured with `git cat-file --batch-check`"""
+    oids = sorted({oid for _rel, oid, _size in entries})
+    if not oids:
+        return entries
+    git(clone, "-c", "fetch.negotiationAlgorithm=noop", "fetch", "origin", "--no-tags", "--no-write-fetch-head",
+        "--recurse-submodules=no", "--filter=blob:none", "--stdin", input=("\n".join(oids) + "\n").encode(),
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    r = git(clone, "cat-file", "--batch-check", input=("\n".join(oids) + "\n").encode(), stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL)
+    size = {}
+    for line in r.stdout.decode("ascii", "replace").splitlines():
+        f = line.split()
+        if len(f) == 3 and f[2].isdigit():
+            size[f[0]] = int(f[2])
+    return [(rel, oid, size.get(oid, s)) for rel, oid, s in entries]
 
 
 def upstream_from_dir(src, pat, jobs, skip=()):
@@ -307,6 +332,7 @@ def upstream_from_dir(src, pat, jobs, skip=()):
         if os.path.isdir(os.path.join(src, name)) and name not in u.census and name != ".git":
             u.census[name] = {"type": "tree", "files": 0, "bytes": 0}
     u.skipped = sorted(s for s in skipped if not any(s.startswith(t + "/") for t in skipped))
+    u.sizes_known = True
     return u
 
 
@@ -726,13 +752,44 @@ _REF_PREFIXES = ("previous_", "next_", "parent_", "leads_to_", "applies_to_", "r
                  "from_node", "to_node", "primary_", "read_only_", "canonical_", "target_")
 
 
+_WORD = re.compile(r"[^\W\d_]{3,}")
+_IDISH_KEY = re.compile(r"(?:^|_)(?:id|ids|ref|refs|pointer)$")
+SAME_MEANING = 0.6    # share of words two versions must have in common to count as "the same thing"
+OTHER_MEANING = 0.3   # below this, an id that is still there now stands for something else
+
+
 def _fp(o):
     return hashlib.sha1(json.dumps(o, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8", "surrogatepass")).hexdigest()[:12]
 
 
+def _words(o, out=None, depth=0):
+    """the words of what an object says (its strings, without the values of id- and reference-like keys)"""
+    out = set() if out is None else out
+    if depth > 6:
+        return out
+    if isinstance(o, str):
+        out.update(w.lower() for w in _WORD.findall(o))
+    elif isinstance(o, dict):
+        for k, v in o.items():
+            if not (isinstance(k, str) and _IDISH_KEY.search(k)):
+                _words(v, out, depth + 1)
+    elif isinstance(o, list):
+        for v in o:
+            _words(v, out, depth + 1)
+    return out
+
+
+def _alike(a, b):
+    """overlap of two word sets (0 … 1); tiny sets compare by equality"""
+    if not a or not b:
+        return 1.0 if a == b else 0.0
+    return len(a & b) / float(min(len(a), len(b)))
+
+
 def id_index(obj):
-    """{keypath: {id: fingerprint of what the id stands for}} for identity-like keys: `id` or `*_id`, a value that is
-    unique in the file (a value that repeats is a reference, not an identity)"""
+    """{keypath: {id: (fingerprint, words)}} for identity-like keys: `id` or `*_id`, a value that is unique in the file
+    (a value that repeats is a reference, not an identity). The fingerprint tells whether anything under the id changed;
+    the words tell whether it still means the same thing."""
     found = {}
 
     def walk(o, stack):
@@ -740,7 +797,8 @@ def id_index(obj):
             for k, v in o.items():
                 if (k == "id" or k.endswith("_id")) and isinstance(v, (str, int)) and not isinstance(v, bool) and str(v) != "" \
                         and not k.startswith(_REF_PREFIXES):
-                    found.setdefault(_keypath(stack + [k]), []).append((str(v), _fp({kk: vv for kk, vv in o.items() if kk != k})))
+                    rest = {kk: vv for kk, vv in o.items() if kk != k}
+                    found.setdefault(_keypath(stack + [k]), []).append((str(v), (_fp(rest), frozenset(_words(rest)))))
             for k, v in o.items():
                 if isinstance(v, (dict, list)):
                     stack.append(k)
@@ -771,21 +829,45 @@ def _load_ids(path):
 
 
 def compare_ids(old, new):
-    """per keypath: ids gone, new, edited (same id, other content) and re-assigned (the id now holds what another id held)"""
+    """per keypath: ids gone and new; renamed (a gone id whose content now stands under a new id: old -> new), withdrawn
+    (gone without a successor), edited (same id, content changed), re-assigned (same id, now meaning something else —
+    with the id that held that content before, when there is one)"""
     res = {}
     for kp in sorted(set(old) | set(new)):
         a, b = old.get(kp, {}), new.get(kp, {})
         gone = sorted(set(a) - set(b))
         added = sorted(set(b) - set(a))
-        edited = sorted(i for i in set(a) & set(b) if a[i] != b[i])
-        held = {}
-        for i, fp in a.items():
-            held.setdefault(fp, set()).add(i)
-        reassigned = sorted(i for i in edited + added if held.get(b[i]) and held[b[i]] - {i})
-        if gone or added or edited:
-            res[kp] = {"before": len(a), "after": len(b), "gone": len(gone), "new": len(added), "edited": len(edited),
-                       "reassigned": len(reassigned), "goneIds": gone[:ID_LIST_CAP], "newIds": added[:ID_LIST_CAP],
-                       "reassignedIds": reassigned[:ID_LIST_CAP]}
+        both = sorted(set(a) & set(b))
+        edited = [i for i in both if a[i][0] != b[i][0]]
+        if not (gone or added or edited):
+            continue
+        n = len(a) + len(b)
+        if n >= 3:  # words most items of this list share (field values such as a scope or a family) say nothing about meaning
+            df = Counter(w for v in list(a.values()) + list(b.values()) for w in v[1])
+            common = frozenset(w for w, c in df.items() if c > n / 2)
+            if common:
+                a = {i: (v[0], v[1] - common) for i, v in a.items()}
+                b = {i: (v[0], v[1] - common) for i, v in b.items()}
+        renamed, used = [], set()
+        pairs = sorted(((_alike(a[g][1], b[n][1]), g, n) for g in gone for n in added), reverse=True) if len(gone) * len(added) <= 40000 else []
+        for score, g, n in pairs:
+            if score < SAME_MEANING:
+                break
+            if g in used or n in used:
+                continue
+            used.update((g, n))
+            renamed.append({"from": g, "to": n})
+        reassigned = []
+        for i in edited:
+            if _alike(a[i][1], b[i][1]) >= OTHER_MEANING:
+                continue
+            held = max(((_alike(a[j][1], b[i][1]), j) for j in a if j != i), default=(0, None))
+            reassigned.append({"id": i, "heldBefore": held[1] if held[0] >= SAME_MEANING else None})
+        withdrawn = [g for g in gone if g not in used]
+        res[kp] = {"before": len(a), "after": len(b), "gone": len(gone), "new": len(added), "edited": len(edited),
+                   "renamed": len(renamed), "withdrawn": len(withdrawn), "reassigned": len(reassigned),
+                   "renamedIds": renamed[:ID_LIST_CAP], "withdrawnIds": withdrawn[:ID_LIST_CAP],
+                   "reassignedIds": reassigned[:ID_LIST_CAP], "newIds": [n for n in added if n not in used][:ID_LIST_CAP]}
     return res
 
 
@@ -819,11 +901,12 @@ def id_changes(todo_add, todo_upd, todo_del, staging, mirror, jobs):
         for kp, ids in gone.items():
             for i in ids:
                 gone_at.setdefault((kp, i), rel)
-        if diff:
-            files[rel] = diff
-            for d in diff.values():
-                for k in ("gone", "new", "edited", "reassigned"):
-                    totals[k] += d[k]
+        for d in (diff or {}).values():
+            for k in ("gone", "new", "edited", "renamed", "withdrawn", "reassigned"):
+                totals[k] += d[k]
+        keep = {kp: d for kp, d in (diff or {}).items() if d["gone"] or d["new"] or d["reassigned"]}  # plain edits: counted only
+        if keep:
+            files[rel] = keep
     moved = []
     if gone_at:
         rows2 = rows if not todo_add else rows + _pool_map(_ids_job, [(r, None, staging.path(r)) for r in todo_add if is_json(r)], jobs)
@@ -834,12 +917,13 @@ def id_changes(todo_add, todo_upd, todo_del, staging, mirror, jobs):
                     if src and src != rel:
                         moved.append({"id": i, "key": kp, "from": src, "to": rel})
     summary = {"filesCompared": len(items) - unreadable, "notReadable": unreadable, "filesWithIdChanges": len(files),
-               "gone": totals["gone"], "new": totals["new"], "edited": totals["edited"], "reassigned": totals["reassigned"],
-               "movedBetweenFiles": len(moved)}
+               "gone": totals["gone"], "new": totals["new"], "renamed": totals["renamed"], "withdrawn": totals["withdrawn"],
+               "reassigned": totals["reassigned"], "edited": totals["edited"], "movedBetweenFiles": len(moved)}
     if items:
-        log("ids: %s compared in %.0fs — %s with changed ids (%d gone, %d new, %d re-assigned, %d moved to another file)" % (
-            plural(len(items) - unreadable, "file"), time.time() - t0, plural(len(files), "file"), totals["gone"], totals["new"],
-            totals["reassigned"], len(moved)))
+        log("ids: %s compared in %.0fs — %s with changed ids: %d renamed, %d withdrawn, %d new, %d re-assigned to another "
+            "meaning, %d moved to another file (%d more kept their id with edited content)" % (
+                plural(len(items) - unreadable, "file"), time.time() - t0, plural(len(files), "file"), totals["renamed"],
+                totals["withdrawn"], totals["new"] - totals["renamed"], totals["reassigned"], len(moved), totals["edited"]))
     detail = dict(sorted(files.items())[:ID_FILES_CAP])
     return summary, detail, sorted(moved, key=lambda m: (m["from"], m["key"], m["id"]))
 
@@ -976,8 +1060,13 @@ def cmd_stage(a):
     check_folders(name, a.path, u.census, pat, known, skip)  # before anything else: an unknown collection stops the run
     commit = a.commit or a.head or "local"
     commit_date = utc(a.commit_date or a.head_date) or CL.now_iso()
-    quarantine = (quarantine_record(name, a.path, u, a.quarantine_dir, read_note, commit, commit_date)
-                  if a.quarantine_record else None)
+    quarantine = None
+    if a.quarantine_record:
+        if a.clone and not u.sizes_known:  # only the few set-aside files are fetched, to read their sizes and notes
+            q = [e for e in u.ex_files if e[0].split("/")[0] == a.quarantine_dir]
+            sized = {e[0]: e for e in fetch_sizes(a.clone, q)}
+            u.ex_files = [sized.get(e[0], e) for e in u.ex_files]
+        quarantine = quarantine_record(name, a.path, u, a.quarantine_dir, read_note, commit, commit_date)
 
     if a.clone:
         same_tree = bool(u.tree) and rec.get("tree") == u.tree
@@ -1098,9 +1187,10 @@ def cmd_stage(a):
             obj[k] = v
     if u.top:
         obj["trees"] = u.top
-    obj.update({"files": len(cur), "bytes": total_bytes, "excluded": u.skipped,
-                "excludedFiles": len(u.ex_files), "excludedBytes": sum(x[2] for x in u.ex_files),
-                "collections": [t for t in known if t in u.census], "verified": True})
+    obj.update({"files": len(cur), "bytes": total_bytes, "excluded": u.skipped, "excludedFiles": len(u.ex_files)})
+    if u.sizes_known:
+        obj["excludedBytes"] = sum(x[2] for x in u.ex_files)
+    obj.update({"collections": [t for t in known if t in u.census], "verified": True})
     note = a.note or rec.get("note")
     if note:
         obj["note"] = note
@@ -1188,7 +1278,10 @@ def run_privacy(a, name, todo, up, staging):
     rep = load_json(a.privacy)
     if a.privacy_full or not (rep.get("stages", {}).get(name, {}) or {}).get("lastFullScan"):
         items = [(r, staging.path(r)) for r in sorted(up)]
-        ffound, fdistinct = scan_files(items, a.jobs)
+        if len(todo) == len(up):  # everything is new: the scan of the arrivals was the whole stage
+            ffound, fdistinct = found, distinct
+        else:
+            ffound, fdistinct = scan_files(items, a.jobs)
         full = summarize_privacy(ffound, len(items), fdistinct)
         full["at"] = CL.now_iso()
         log("%s: privacy check of the whole stage (%s) in %.0fs" % (name, plural(len(items), "file"), time.time() - t0))
@@ -1258,7 +1351,7 @@ def cmd_privacy(a):
 
 
 def cmd_quarantine(a):
-    u = upstream_from_clone(a.clone, a.path, a.exclude, rev=a.rev)
+    u = upstream_from_clone(a.clone, a.path, a.exclude, rev=a.rev, sizes=True)
     date = git(a.clone, "log", "-1", "--format=%cI", a.rev, stdout=subprocess.PIPE, check=True).stdout.decode().strip()
     sha = git(a.clone, "rev-parse", a.rev, stdout=subprocess.PIPE, check=True).stdout.decode().strip()
     q = quarantine_record(a.name, a.path, u, a.quarantine_dir, lambda rel, oid: _read_blob(a.clone, oid), sha, date)

@@ -1,7 +1,10 @@
 /**
  * Administrator calls for the locked site (see supabase/migrations/0003_access.sql). Every write goes through a
  * security-definer function that checks the caller's administrator role in the database; the two lists that are
- * read directly (allow-list, audit trail) are readable by administrators only (row level security).
+ * read directly (allow-list, audit trail) are readable by administrators only (row level security) — they answer
+ * anyone else with no rows, so an empty answer is checked against the caller's role before it is believed.
+ * Failures are thrown as AdminCallError with a reason the page can act on; its message is a plain sentence, or the
+ * database's own refusal (written for people: "You cannot change your own access").
  */
 import { supabase } from "./supabaseClient";
 
@@ -23,18 +26,56 @@ export const ADMIN_KEYS = {
   waiting: ["access-admin", "waiting"] as const,
 };
 
+/**
+ * network    the database could not be reached (no connection, an error page, no answer)
+ * not-admin  the caller is no longer an administrator
+ * session    the sign-in is no longer accepted
+ * refused    the database refused this action; the message is its own sentence
+ */
+export type AdminFailure = "network" | "not-admin" | "session" | "refused";
+export class AdminCallError extends Error {
+  readonly reason: AdminFailure;
+  constructor(reason: AdminFailure, message: string) { super(message); this.name = "AdminCallError"; this.reason = reason; }
+}
+export const ADMIN_TEXT: Record<Exclude<AdminFailure, "refused">, string> = {
+  network: "Not saved — the database could not be reached. Check the connection and try again.",
+  "not-admin": "Your account is no longer an administrator.",
+  session: "Your sign-in is no longer accepted.",
+};
+export const failureOf = (e: unknown): AdminFailure | null => (e instanceof AdminCallError ? e.reason : null);
+
 function client() {
-  if (!supabase) throw new Error("Sign-in is not switched on for this site.");
+  if (!supabase) throw new AdminCallError("refused", "Sign-in is not switched on for this site.");
   return supabase;
 }
-const raise = (error: { message?: string } | null): void => { if (error) throw new Error(error.message || "The request failed."); };
+type DbError = { message?: string; code?: string } | null;
+/** The reason for a failed call, from the database's code and the HTTP status (0 = the request never got an answer). */
+function reasonOf(error: NonNullable<DbError>, status: number | undefined): AdminFailure {
+  const message = error.message ?? "";
+  if (error.code === "42501" || /administrators only/i.test(message)) return "not-admin";
+  if (status === 401 || /^PGRST30[0-3]$/.test(error.code ?? "") || /\bjwt\b/i.test(message)) return "session";
+  if (!status || status >= 500 || status === 408 || /failed to fetch|networkerror|load failed|network request failed|fetch failed|aborted/i.test(message)) return "network";
+  return "refused";
+}
+const failure = (error: NonNullable<DbError>, status: number | undefined): AdminCallError => {
+  const reason = reasonOf(error, status);
+  return new AdminCallError(reason, reason === "refused" ? (error.message || "The database refused this.") : ADMIN_TEXT[reason]);
+};
+const raise = (error: DbError, status?: number): void => { if (error) throw failure(error, status); };
+
+/** The two tables answer a non-administrator with no rows: an empty answer counts only once the role is confirmed. */
+async function confirmAdmin(): Promise<void> {
+  const { data, error, status } = await client().rpc("my_access");
+  raise(error, status);
+  if ((data as { is_admin?: boolean } | null)?.is_admin !== true) throw new AdminCallError("not-admin", ADMIN_TEXT["not-admin"]);
+}
 
 /** Everyone who has ever signed in — waiting requests first, then newest first. */
 export async function listMembers(): Promise<Member[]> {
   const out: Member[] = [];
   for (let from = 0; from < 20_000; from += 1000) {
-    const { data, error } = await client().rpc("admin_list_users").range(from, from + 999);
-    raise(error);
+    const { data, error, status } = await client().rpc("admin_list_users").range(from, from + 999);
+    raise(error, status);
     const rows = (data ?? []) as Member[];
     out.push(...rows);
     if (rows.length < 1000) break;
@@ -44,46 +85,74 @@ export async function listMembers(): Promise<Member[]> {
 
 /** How many requests are waiting (a count only — used for the badge in the header). */
 export async function countWaiting(): Promise<number> {
-  const { count, error } = await client().from("user_access").select("user_id", { count: "exact", head: true }).eq("status", "pending");
-  raise(error);
+  const { count, error, status } = await client().from("user_access").select("user_id", { count: "exact", head: true }).eq("status", "pending");
+  raise(error, status);
   return count ?? 0;
 }
 
 export async function setAccess(userId: string, status: MemberStatus, note?: string | null): Promise<void> {
-  const { error } = await client().rpc("admin_set_access", { p_user: userId, p_status: status, p_note: note?.trim() || null });
-  raise(error);
+  const r = await client().rpc("admin_set_access", { p_user: userId, p_status: status, p_note: note?.trim() || null });
+  raise(r.error, r.status);
 }
 
 export async function setAdmin(userId: string, admin: boolean): Promise<void> {
-  const { error } = await client().rpc("admin_set_admin", { p_user: userId, p_admin: admin });
-  raise(error);
+  const r = await client().rpc("admin_set_admin", { p_user: userId, p_admin: admin });
+  raise(r.error, r.status);
 }
 
 export async function listAllowed(): Promise<AllowedEmail[]> {
   const out: AllowedEmail[] = [];
   for (let from = 0; from < 20_000; from += 1000) {
-    const { data, error } = await client().from("access_allowlist").select("email,note,added_at").order("added_at", { ascending: false }).order("email").range(from, from + 999);
-    raise(error);
+    const { data, error, status } = await client().from("access_allowlist").select("email,note,added_at").order("added_at", { ascending: false }).order("email").range(from, from + 999);
+    raise(error, status);
     const rows = (data ?? []) as AllowedEmail[];
     out.push(...rows);
     if (rows.length < 1000) break;
   }
+  if (!out.length) await confirmAdmin();
   return out;
 }
 
-/** Pre-approve addresses one by one, so a single bad one does not stop the rest. */
+/**
+ * What pre-approving each address will do, judged from the lists the administrator has in front of them:
+ *   new       nobody with this address yet: let in at their first sign-in
+ *   listed    already on the list (sending it again would replace its note)
+ *   waiting   someone with this address is waiting: let in at once
+ *   approved  already reads the atlas: nothing changes for them
+ *   blocked   access switched off: stays switched off (only "Restore access" lets them in)
+ */
+export type EmailPlan = "new" | "listed" | "waiting" | "approved" | "blocked";
+export function planEmails(emails: string[], allowed: AllowedEmail[] | undefined, members: Member[] | undefined): { email: string; plan: EmailPlan }[] {
+  const listed = new Set((allowed ?? []).map((a) => a.email.toLowerCase()));
+  const people = new Map((members ?? []).filter((m) => m.email).map((m) => [m.email!.toLowerCase(), m.status]));
+  return emails.map((email) => {
+    const status = people.get(email);
+    const plan: EmailPlan = listed.has(email) ? "listed" : status === "pending" ? "waiting" : status === "approved" ? "approved" : status === "blocked" ? "blocked" : "new";
+    return { email, plan };
+  });
+}
+
+/** Pre-approve addresses one by one, so a single bad one does not stop the rest (a lost role or connection does). */
 export async function allowEmails(emails: string[], note?: string | null): Promise<{ added: string[]; failed: { email: string; reason: string }[] }> {
   const added: string[] = []; const failed: { email: string; reason: string }[] = [];
   for (const email of emails) {
-    const { error } = await client().rpc("admin_allow_email", { p_email: email, p_note: note?.trim() || null });
-    if (error) failed.push({ email, reason: error.message }); else added.push(email);
+    const { error, status } = await client().rpc("admin_allow_email", { p_email: email, p_note: note?.trim() || null });
+    if (!error) { added.push(email); continue; }
+    const e = failure(error, status);
+    if (e.reason !== "refused") {
+      if (!added.length) throw e;
+      // some went through: say which, and why the rest did not
+      failed.push(...emails.slice(emails.indexOf(email)).map((rest) => ({ email: rest, reason: e.message })));
+      break;
+    }
+    failed.push({ email, reason: e.message });
   }
   return { added, failed };
 }
 
 export async function removeEmail(email: string): Promise<void> {
-  const { error } = await client().rpc("admin_remove_email", { p_email: email });
-  raise(error);
+  const r = await client().rpc("admin_remove_email", { p_email: email });
+  raise(r.error, r.status);
 }
 
 export const AUDIT_PAGE = 100;
@@ -91,9 +160,11 @@ export const AUDIT_PAGE = 100;
 export async function listAudit(beforeId?: number): Promise<AuditEntry[]> {
   let q = client().from("access_audit").select("id,at,actor,actor_email,action,target_user,target_email,detail").order("id", { ascending: false }).limit(AUDIT_PAGE);
   if (beforeId !== undefined) q = q.lt("id", beforeId);
-  const { data, error } = await q;
-  raise(error);
-  return (data ?? []) as AuditEntry[];
+  const { data, error, status } = await q;
+  raise(error, status);
+  const rows = (data ?? []) as AuditEntry[];
+  if (!rows.length && beforeId === undefined) await confirmAdmin();
+  return rows;
 }
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;

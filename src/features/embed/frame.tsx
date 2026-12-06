@@ -4,6 +4,7 @@ import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type C
 import { useSearchParams } from "react-router-dom";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { unwiki } from "@/lib/refs";
 import { usePrefs } from "@/lib/store";
 import { usePageTitle } from "@/features/shell/title";
 import { HEIGHT_MSG, OPTS_MSG, SITE, parseOpts, type EmbedOpts } from "./lib";
@@ -185,7 +186,7 @@ export function CardMessage({ title, children, compact }: { title: string; child
 
 /** Inline corpus markdown (**bold**, *italic*) without the in-site verse drawer links, which have no drawer here. */
 export function Md({ text }: { text: string }) {
-  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g);
+  const parts = unwiki(text).split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g);     // link code of the source shown as its label (A12-02)
   return <>{parts.map((p, i) => {
     if (p.startsWith("**") && p.endsWith("**") && p.length > 4) return <strong key={i}>{p.slice(2, -2)}</strong>;
     if (p.startsWith("*") && p.endsWith("*") && p.length > 2) return <em key={i}>{p.slice(1, -1)}</em>;

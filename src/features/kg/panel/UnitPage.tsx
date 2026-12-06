@@ -5,13 +5,13 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, BookOpenText, Braces, Copy, Download, FileCheck2, Sparkles } from "lucide-react";
 import { kgTo, kgUrl, useKgUnit, type KgKind, type KgPart, type KgUnit } from "@/lib/kg";
-import { useBooks, useLectureMap, useLectures, useLetter, useLetterMap, useLetters, divisionKey } from "@/lib/data";
+import { useBooks, useLectureMap, useLectures, useLetter, useLetterMap, useLetters, useVerse, divisionKey } from "@/lib/data";
 import { BOOK_TITLES, catLabel, divisionLabel, fmtDate, to, verseBook, verseLabel } from "@/lib/refs";
-import { Empty, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
 import { KgNotice } from "@/features/kg/KgNotice";
-import { KIND_LABEL, SECTIONS, bookCodeOf, buildView, headline, isEmptyView, isKgKind, normaliseParts, partNoun, sectionCount, sourceHref, type KgView } from "./kgview";
+import { KIND_LABEL, SECTIONS, TEXT_NOUN, bookCodeOf, buildView, headline, is404, isEmptyView, isKgKind, normaliseParts, partNoun, sectionCount, sourceHref, type KgView } from "./kgview";
 import { DomainTags, LABEL, ReviewLine, SectionBody, type SectionCtx } from "./sections";
 import { ConceptMap } from "./ConceptMap";
 
@@ -49,7 +49,12 @@ function useLate(key: string, waiting: boolean, ms: number): boolean {
 
 function VerseUnit({ id }: { id: string }) {
   const book = verseBook(id);
-  return <UnitView kind="v" id={id} ready info={{
+  /* Verses are drawn at once (the head comes from the address). Only when the notes are not there (404) is the verse's
+     own file asked for, to tell a verse without notes from an address that names no verse (request A9a-14). */
+  const unit = useKgUnit("v", id);
+  const own = useVerse(unit.isError && is404(unit.error) ? id : undefined);
+  const exists = own.data ? true : own.isError && is404(own.error) ? false : null;
+  return <UnitView kind="v" id={id} ready exists={exists} checking={own.isLoading} info={{
     title: verseLabel(id), meta: [BOOK_TITLES[book] ?? book, BOOK_TITLES[book] ? divisionLabel(divisionKey(id)) : ""].filter(Boolean),
     href: to.verse(id), bookmark: { kind: "verse", id, href: to.verse(id) },
   }} />;
@@ -64,6 +69,7 @@ function TalkUnit({ id }: { id: string }) {
      and say "No knowledge layer for this item yet": review finding A5b-28.) */
   if (map.data === undefined && !index.isError) return <Holding />;
   const l = map.data?.get(id);
+  if (map.data && !l) return <NoSuchText kind="l" id={id} />;     // the index lists every talk: this address names none
   const first = l?.dupOf ? map.data?.get(l.dupOf) : undefined;
   if (first) return <Navigate replace to={`${kgTo.unit("l", first.id)}${loc.hash}`} state={{ secondFile: id }} />;
   const cameFrom = (loc.state as { secondFile?: unknown } | null)?.secondFile;
@@ -102,7 +108,9 @@ function LetterUnit({ id }: { id: string }) {
   const l = now === "index" ? map.data?.get(id) : undefined;
   const m = now === "own" ? own.data?.metadata : undefined;
   const recipient = l?.to ?? m?.recipient_name?.split(/\s+[—–]\s+/)[0].trim();
-  return <UnitView kind="t" id={id} ready={now !== null} info={{
+  // no such letter: its own file is not there, and the index (when it could be read) does not list it either
+  const exists = map.data?.has(id) || own.data ? true : own.isError && is404(own.error) ? false : null;
+  return <UnitView kind="t" id={id} ready={now !== null} exists={exists} info={{
     title: recipient ? `Letter to ${recipient}` : id.replace(/_/g, " "),
     meta: l ? [dateLabel(l.d, l.dp), l.loc ?? ""].filter(Boolean) : m ? [dateLabel(m.date_written)] : [],
     href: to.letter(id), bookmark: { kind: "letter", id, href: to.letter(id) },
@@ -114,7 +122,7 @@ function ChapterUnit({ id }: { id: string }) {
   const book = books?.find((b) => b.chapters.some((c) => c.id === id));
   const ch = book?.chapters.find((c) => c.id === id);
   const code = book?.code ?? bookCodeOf(id);
-  return <UnitView kind="b" id={id} ready={books !== undefined || q.isError} info={{
+  return <UnitView kind="b" id={id} ready={books !== undefined || q.isError} exists={books ? !!book : null} info={{
     title: ch?.title || id.replace(/_/g, " "), meta: book ? [book.title, ch?.n != null ? `Chapter ${ch.n}` : ""].filter(Boolean) : [],
     href: to.proseChapter(code, id), bookCode: code,
     bookmark: { kind: "chapter", id, href: to.proseChapter(code, id), title: ch?.title && book ? `${ch.title} — ${book.title}` : undefined },
@@ -138,7 +146,7 @@ export default function UnitPage() {
 }
 
 /** The id as a file name every browser and system accepts: without diacritics, anything else unusual as "_".
-    (Given 721016_SB_1_2_5_VṚNDĀVANA as it is, Chromium saved the export as "download", without ending — 823 talks
+    (Given 721016_SB_1_2_5_VṚNDĀVANA as it is, Chromium saved the export as "download", without ending — 832 talks
     have Ā, Ṛ, Ī or dots in their id: review finding A5b-21. The file itself holds the id unchanged.) */
 const fileStem = (id: string) => id.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9._-]+/g, "_").replace(/^[._]+|[._]+$/g, "") || "export";
 
@@ -155,7 +163,30 @@ function exportJson(unit: KgUnit) {
     instead of showing and then being pushed away, and nothing is drawn that would have to move later (A5b-18). */
 const Holding = () => <Page wide><div className="min-h-dvh"><Loading label="Gathering the notes…" /></div></Page>;
 
-function UnitView({ kind, id, info, ready, note }: { kind: KgKind; id: string; info: SourceInfo; ready: boolean; note?: ReactNode }) {
+/** Where each kind of text is listed (the h1 of that page). */
+const LIBRARY: Record<KgKind, { label: string; href: string }> = {
+  v: { label: "Scriptures", href: to.library() }, l: { label: "Talks", href: to.lectures() },
+  t: { label: "Letters", href: to.letters() }, b: { label: "Books", href: to.proseBooks() },
+};
+/** The address names no text of the library (a mistyped or an old address): said plainly, with no "Read the original"
+    and no "being prepared" — neither the text nor its notes exist (request A9a-14 of kg-catalogs). */
+function NoSuchText({ kind, id }: { kind: KgKind; id: string }) {
+  return (
+    <Page wide>
+      <PageHeader eyebrow={<>Knowledge view · {KIND_LABEL[kind]}</>} title="No text with this id"
+        crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: `${KIND_LABEL[kind]} notes` }, { label: "Unknown item" }]}
+        lede={<>The library has no {TEXT_NOUN[kind]} with the id <span className="break-all font-medium text-ink">{id}</span>. The address may be mistyped, or out of date.</>} />
+      <div className="flex flex-wrap gap-2">
+        <Link to={LIBRARY[kind].href} className="btn max-sm:h-11">{LIBRARY[kind].label}<ArrowRight aria-hidden className="size-4" /></Link>
+        <Link to={kgTo.hub()} className="btn max-sm:h-11">Knowledge hub</Link>
+      </div>
+    </Page>
+  );
+}
+
+/** exists: false — the address names no text (then nothing else is drawn) · true / null — a text, or not known.
+    checking: whether the text exists is being asked just now (verses, after their notes answered 404). */
+function UnitView({ kind, id, info, ready, exists = null, checking = false, note }: { kind: KgKind; id: string; info: SourceInfo; ready: boolean; exists?: boolean | null; checking?: boolean; note?: ReactNode }) {
   const q = useKgUnit(kind, id);
   const parts = useMemo(() => normaliseParts(q.data?.parts), [q.data]);
   const all = useMemo(() => buildView(parts), [parts]);
@@ -190,6 +221,7 @@ function UnitView({ kind, id, info, ready, note }: { kind: KgKind; id: string; i
     <Link to={info.href} className="btn btn-primary max-sm:h-11"><BookOpenText aria-hidden className="size-4" />Read the original<ArrowRight aria-hidden className="size-4" /></Link>
   );
 
+  if (exists === false) return <NoSuchText kind={kind} id={id} />;
   if (!ready) return <Holding />;
   return (
     <Page wide>
@@ -209,9 +241,13 @@ function UnitView({ kind, id, info, ready, note }: { kind: KgKind; id: string; i
       {note}
       <KgNotice className="mb-6" />
 
-      {q.isLoading ? <div className="min-h-dvh"><Loading label="Gathering the notes…" /></div>
-        : !has ? (
-          <Empty icon={<Sparkles />} title="No knowledge layer for this item yet" action={<div className="flex min-w-0 flex-wrap justify-center gap-2">{original}<Link to={kgTo.hub()} className="btn max-sm:h-11">Explore the knowledge layer</Link></div>}>
+      {q.isLoading || checking ? <div className="min-h-dvh"><Loading label="Gathering the notes…" /></div>
+        : q.isError && !is404(q.error) ? (
+          // a fault that may pass (offline, a server error): not "not prepared" — the reader can try again
+          <ErrorState error={q.error} title="The study notes could not be read just now." onRetry={() => void q.refetch()} />
+        ) : !has ? (
+          // one primary action on the screen: "Read the original" under the head (R6)
+          <Empty icon={<Sparkles />} title="No knowledge layer for this item yet" action={<Link to={kgTo.hub()} className="btn max-sm:h-11">Explore the knowledge layer</Link>}>
             The study notes for this {KIND_LABEL[kind].toLowerCase()} have not been prepared — the knowledge layer is still being built, text by text. The original is ready to read.
           </Empty>
         ) : (

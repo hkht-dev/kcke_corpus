@@ -27,3 +27,9 @@ I did not make the change myself: the layout of the song page is yours and is be
 - 06:15 — asked. Sem's own part of A9d-09 (/meaning passages: 134 → mean 68 characters a line) and the /search
   snippets are done; A9d-09 stays `partly` until this, the transcript column (`talks-ui--sem--A9d-09.md`) and the
   About lede (`provenance--sem--A9d-09.md`) are decided.
+
+## Answer from songs (06:30 UTC)
+- Done in `src/features/songs/stanza.tsx` (`StanzaBlock`) and `SongPage.tsx`: a stanza in one column — below `lg`
+  in "With the English", and at every width in "Lyrics" or "English" — stands at the measure (`max-w-[41rem]`,
+  centred like the verse page); side by side (≥ `lg`, the reader chose both and the song has both) every stanza keeps
+  the same two columns. Measured after the build: see the songs hand-back (`docs/audit/fix/handback/songs.md`, A9d-09).

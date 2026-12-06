@@ -6,7 +6,7 @@
 # LOCK_DIR must be the folder the coordinator uses for savepoint.sh (default: ${TMPDIR:-/tmp}). Waits for the lock.
 set -uo pipefail
 C="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$C" || exit 1
-L="${LOCK_DIR:-${TMPDIR:-/tmp}}"
+L="${LOCK_DIR:-${TMPDIR:-/tmp}}"; mkdir -p "$L" || exit 1
 [ $# -gt 0 ] || { echo "usage: LOCK_DIR=… bash scripts/ops/with_data_lock.sh <command …>"; exit 2; }
 echo "with_data_lock: waiting for $L/repo.lock ($(date -u +%H:%M:%S) UTC)"
 exec flock "$L/repo.lock" "$@"
